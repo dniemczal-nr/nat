@@ -2,7 +2,7 @@
 
 #No AML alert
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_062_MakeMainEmployee
 @ignore

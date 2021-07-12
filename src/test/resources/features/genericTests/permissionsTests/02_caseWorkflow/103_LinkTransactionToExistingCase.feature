@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_103_LinkTransactionToExistingCase_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @NetRevealGenericPermissionsCase1
 @GEN_103_LinkTransactionToExistingCase
@@ -14,7 +14,7 @@ Feature: Permissions - 103 - Case - Link Transaction(s) To Existing Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link a transaction(s) to existing case (mass action)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
     And I search all Transactions on Transactions Page

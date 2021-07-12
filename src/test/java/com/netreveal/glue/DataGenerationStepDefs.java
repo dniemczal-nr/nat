@@ -35,7 +35,7 @@ public class DataGenerationStepDefs {
         final String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();
         String uploadDir = (SimpleSupport.setUploadDir("ISP Waiting Folder")).replace("[ORGUNIT]", orgunit);
         String localPath = ("./TestFiles/DataAquisition");
-        new SshClient(getIspSmbdHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
+        new SshClient(getSmbdHostname(), getSmbdUsername(), getSmbdPassword(), getSmbdPublicKey())
                 .uploadFileToWaitingFolder(localPath, uploadDir);
     }
 
@@ -46,7 +46,7 @@ public class DataGenerationStepDefs {
         final String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();
         String uploadDir = (SimpleSupport.setUploadDir("ISP Waiting Folder")).replace("[ORGUNIT]", orgunit);
         String localPath = ("./TestFiles/DataAquisition");
-        new SshClient(getIspSmbdHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
+        new SshClient(getSmbdHostname(), getSmbdUsername(), getSmbdPassword(), getSmbdPublicKey())
                 .uploadDsFileToWaitingFolder(localPath, uploadDir);
     }
 
@@ -54,7 +54,7 @@ public class DataGenerationStepDefs {
     public void iPutGeneratedFilesIntoHortonworks() throws IOException {
         String uploadDir = SimpleSupport.setUploadDir("Hortonworks Folder");
         String localPath = ("./TestFiles/DataAquisition/temp/transactions");
-        new SshClient(getIspHortonworksHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
+        new SshClient(getHortonworksHostname(), getSmbdUsername(), getSmbdPassword(), getSmbdPublicKey())
                 .uploadFileToHortonworksFolder(localPath, uploadDir);
     }
 
@@ -62,7 +62,7 @@ public class DataGenerationStepDefs {
     public void iPutGeneratedFilesIntoHortonworksDs() throws IOException {
         String uploadDir = SimpleSupport.setUploadDir("Hortonworks Ds Folder");
         String localPath = ("./TestFiles/DataAquisition/temp/transactions_Ds");
-        new SshClient(getIspHortonworksHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
+        new SshClient(getHortonworksHostname(), getSmbdUsername(), getSmbdPassword(), getSmbdPublicKey())
                 .uploadDsFileToHortonworksFolder(localPath, uploadDir);
     }
 
@@ -73,7 +73,7 @@ public class DataGenerationStepDefs {
         final String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();
         String batchDirectory = (SimpleSupport.setUploadDir("ISP Waiting Folder")).replace("[ORGUNIT]", orgunit);
         String localPath = ("./TestFiles/DataAquisition/temp/batch");
-        new SshClient(getIspSmbdHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
+        new SshClient(getSmbdHostname(), getSmbdUsername(), getSmbdPassword(), getSmbdPublicKey())
                 .waitForFilesToBeProcessed(localPath, batchDirectory);
     }
 
@@ -84,21 +84,21 @@ public class DataGenerationStepDefs {
         final String orgunit = workbook.getSheetAt(0).getRow(10).getCell(1).getStringCellValue();
         String batchDirectory = (SimpleSupport.setUploadDir("ISP Waiting Folder")).replace("[ORGUNIT]", orgunit);
         String localPath = ("./TestFiles/DataAquisition/temp/batch");
-        new SshClient(getIspSmbdHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
+        new SshClient(getSmbdHostname(), getSmbdUsername(), getSmbdPassword(), getSmbdPublicKey())
                 .waitForFilesToBeProcessed(localPath, batchDirectory);
     }
 
     @Then("^I run detection and processing for all generated files$")
     public void iRunDetectionAndProcessingForAllGeneratedFiles() throws Exception {
         String scriptsDirectory = SimpleSupport.setUploadDir("Scripts Folder");
-        new SshClient(getIspHortonworksHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
+        new SshClient(getHortonworksHostname(), getSmbdUsername(), getSmbdPassword(), getSmbdPublicKey())
                 .runAllGeneratedFiles(scriptsDirectory);
     }
 
     @Then("^I run detection and processing for all generated Ds files$")
     public void iRunDetectionAndProcessingForAllGeneratedDsFiles() throws Exception {
         String scriptsDirectory = SimpleSupport.setUploadDir("Ds Scripts Folder");
-        new SshClient(getIspHortonworksHostname(), getIspSmbdUsername(), getIspSmbdPassword(), getIspSmbdPublicKey())
+        new SshClient(getHortonworksHostname(), getSmbdUsername(), getSmbdPassword(), getSmbdPublicKey())
                 .runAllGeneratedDsFiles(scriptsDirectory);
     }
 

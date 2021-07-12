@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_224_DeleteAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @GEN_224_DeleteAssociatedParty
 
@@ -21,7 +21,7 @@ Feature: Permissions - 224 - Associated Party - Delete Associated Party
     Then I assert that remembered Associated Party is not present on Associated Parties Page
     When I close NetReveal Environment
     Given I open NetReveal Environment
-    And I log into NetReveal as "<user>" - ISP
+    And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I search remembered Associated Party on Associated Parties Page

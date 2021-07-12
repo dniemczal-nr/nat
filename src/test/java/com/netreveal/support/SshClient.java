@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static com.netreveal.support.Utils.readFileAsString;
-import static com.util.Config.getIspSmbdAcquisitionFolder;
+import static com.util.Config.getSmbdAcquisitionFolder;
 import static com.util.Config.getLocalDataGenerationPath;
 import static org.awaitility.Awaitility.await;
 
@@ -142,7 +142,7 @@ public class SshClient {
                 .getCell(1, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).getStringCellValue();
         List<String> timestampsList = (DataGeneration.getColumnFromExcelFile(workbook, 1, 13));
         timestampsList.sort(Comparator.comparing(String::toString));
-        Set<String> timestampUnique = new HashSet<String>(timestampsList);
+        Set<String> timestampUnique = new HashSet<>(timestampsList);
         timestampUnique = timestampUnique.stream().sorted().collect(Collectors.toCollection(LinkedHashSet::new));
         inputStream.close();
         SSHClient ssh = new SSHClient();
@@ -210,7 +210,7 @@ public class SshClient {
                 .getCell(1, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).getStringCellValue();
         List<String> timestampsList = (DataGeneration.getColumnFromExcelFile(workbook, 1, 13));
         timestampsList.sort(Comparator.comparing(String::toString));
-        Set<String> timestampUnique = new HashSet<String>(timestampsList);
+        Set<String> timestampUnique = new HashSet<>(timestampsList);
         timestampUnique = timestampUnique.stream().sorted().collect(Collectors.toCollection(LinkedHashSet::new));
         inputStream.close();
         SSHClient ssh = new SSHClient();
@@ -361,7 +361,7 @@ public class SshClient {
         uploadAllFilesFromFolderToSsh((localDirectory + "/temp/batch/"), uploadDir);
         sftp.put(
                 localDirectory + "/endofday" + orgunit + ".txt",
-                getIspSmbdAcquisitionFolder() + orgunit + "/endofday" + orgunit + ".txt");
+                getSmbdAcquisitionFolder() + orgunit + "/endofday" + orgunit + ".txt");
         ssh.disconnect();
         ssh.close();
     }
@@ -380,10 +380,10 @@ public class SshClient {
         sftp.getFileTransfer().setPreserveAttributes(false);
         uploadAllFilesFromFolderToSsh((localDirectory + "/temp/batch/"), uploadDir);
         System.out.println(localDirectory + "/endofday" + orgunit + ".txt");
-        System.out.println(getIspSmbdAcquisitionFolder() + orgunit + "/endofday" + orgunit + ".txt");
+        System.out.println(getSmbdAcquisitionFolder() + orgunit + "/endofday" + orgunit + ".txt");
         sftp.put(
                 localDirectory + "/endofday" + orgunit + ".txt",
-                getIspSmbdAcquisitionFolder() + orgunit + "/endofday" + orgunit + ".txt");
+                getSmbdAcquisitionFolder() + orgunit + "/endofday" + orgunit + ".txt");
         ssh.disconnect();
         ssh.close();
     }

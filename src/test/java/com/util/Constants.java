@@ -31,54 +31,40 @@ public class Constants {
     public static final String sProjectsharePath = "ProjectsharePath";
     public static final String sProjectshareUsername = "ProjectshareUsername";
     public static final String sProjectsharePassword = "ProjectsharePassword";
-    public static final String sUserDataAmlAnalystUsername = "userDataAmlAnalystUsername";
-    public static final String sUserDataAmlOfficerUsername = "userDataAmlOfficerUsername";
-    public static final String sUserDataAmlGovernanceUsername = "userDataAmlGovernanceUsername";
-    public static final String sUserDataReviewerUsername = "userDataReviewerUsername";
-    public static final String sUserDataRelationshipManagerUsername = "userDataRelationshipManagerUsername";
-    public static final String sUserDataAssistantRelationshipManagerUsername
-            = "userDataAssistantRelationshipManagerUsername";
-    public static final String sUserDataGeneralManagerUsername = "userDataGeneralManagerUsername";
-    public static final String sUserDataAmlGovernance2Username = "userDataAmlGovernance2Username";
-    public static final String sUserDataGroupDelegateUsername = "userDataGroupDelegateUsername";
     public static final String sUserDataQualityAssuranceLocalUsername = "userDataQualityAssuranceLocalUsername";
-    public static final String sUserDataQualityAssuranceUsername = "userDataQualityAssuranceUsername";
     public static final String sUserDataItAdministratorMonitoringUsername = "userDataItAdministratorMonitoringUsername";
-    public static final String sUserDataItAdministratorDispositiveUsername
-            = "userDataItAdministratorDispositiveUsername";
-    public static final String sUserDataL1AnalystUsername = "userDataL1AnalystUsername";
-    public static final String sUserDataL1AnalystExternalCcUsername = "userDataL1AnalystExternalCcUsername";
-    public static final String sUserDataL1SupervisorUsername = "userDataL1SupervisorUsername";
     public static final String sUserDataL1SupervisorExternalCcUsername = "userDataL1SupervisorExternalCcUsername";
-    public static final String sUserDataL2SupervisorUsername = "userDataL2SupervisorUsername";
-    public static final String sUserDataL2AnalystUsername = "userDataL2AnalystUsername";
-    public static final String sUserDataCompetenceCenterManagerUsername = "userDataCompetenceCenterManagerUsername";
     public static final String sUserDataAmlOfficerHeadOfficeUsername = "userDataAmlOfficerHeadOfficeUsername";
-    public static final String sUserDataQaTeamUsername = "userDataQaTeamUsername";
     public static final String sUserDataFirstLevelControlsUsername = "userDataFirstLevelControlsUsername";
-    public static final String sUserDataComplianceAuditUsername = "userDataComplianceAuditUsername";
     public static final String sUserDataSarsHeadOfficeFunctionUsername = "userDataSarsHeadOfficeFunctionUsername";
-    public static final String sUserDataFiAnalystUsername = "userDataFiAnalystUsername";
-    public static final String sUserDataKycFiL1AnalystUsername = "userDataKycFiL1AnalystUsername";
-    public static final String sUserDataKycFiCompetenceCenterManagerUsername
-            = "userDataKycFiCompetenceCenterManagerUsername";
-    public static final String sUserDataOrganizzazioneUsername = "userDataOrganizzazioneUsername";
-    public static final String sUserDataKycFiQaTeamUsername = "userDataKycFiQaTeamUsername";
-    public static final String sUserDataDcoUsername = "userDataDcoUsername";
 
     public static final String sUserDataAmlAnalystPassword = "userDataAmlAnalystPassword";
     public static final String sUserDataAmlOfficerPassword = "userDataAmlOfficerPassword";
     public static final String sUserDataAmlGovernancePassword = "userDataAmlGovernancePassword";
     public static final String sUserDataReviewerPassword = "userDataReviewerPassword";
-    public static final String sUserDataRelationshipManagerPassword = "userDataRelationshipManagerPassword";
-    public static final String sUserDataAssistantRelationshipManagerPassword
-            = "userDataAssistantRelationshipManagerPassword";
     public static final String sUserDataGeneralManagerPassword = "userDataGeneralManagerPassword";
     public static final String sUserDataAmlGovernance2Password = "userDataAmlGovernance2Password";
     public static final String sUserDataGroupDelegatePassword = "userDataGroupDelegatePassword";
-    public static final String sUserDataQualityAssuranceLocalPassword = "userDataQualityAssuranceLocalPassword";
     public static final String sUserDataQualityAssurancePassword = "userDataQualityAssurancePassword";
-    public static final String sUserDataItAdministratorMonitoringPassword = "userDataItAdministratorMonitoringPassword";
-    public static final String sUserDataItAdministratorDispositivePassword
-            = "userDataItAdministratorDispositivePassword";
+
+    public static final String sSmbdBinDirectory = "smbdBinDirectory";
+    public static final String sSmbdAcquisitionFolder = "smbdAcquisitionFolder";
+    public static final String sQaBatchSwiftMessagesDirectory = "qaBatchSwiftMessagesDirectory";
+    public static final String sSmbdHostname = "smbdHostname";
+    public static final String sSmbdUsername = "smbdUsername";
+    public static final String sSmbdPassword = "smbdPassword";
+    public static final String sSmbdIp = "smbdIp";
+    public static final String sDataGenerationPath = "dataGenerationPath";
+    public static final String sSmbdPublicKey = "smbdPublicKey";
+    public static final String sSmbdUrl = "smbdUrl";
+    public static final String sHortonworksHostname = "hortonworksHostname";
+    public static final String sHortonworksCbTransactions = "hortonworksCbTransactions";
+    public static final String sHortonworksDsTransactions = "hortonworksDsTransactions";
+    public static final String sHortonworksDsScriptsFolder = "hortonworksDsScriptsFolder";
+    public static final String sHortonworksScriptsFolder = "hortonworksScriptsFolder";
+    public static final String sHortonworksScripts = "hortonworksScripts";
+    public static final String sHortonworksDsScripts = "hortonworksDsScripts";
+    public static final String sWaitingFolder = "waitingFolder";
+    public static final String sBadFolderPath = "badFolderPath";
+
 }

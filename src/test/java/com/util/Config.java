@@ -141,128 +141,12 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
-    public static String getUserDataAmlAnalystUsername() {
-        return getProperty(sUserDataAmlAnalystUsername, false);
-    }
-
-    public static String getUserDataAmlOfficerUsername() {
-        return getProperty(sUserDataAmlOfficerUsername, false);
-    }
-
-    public static String getUserDataAmlGovernanceUsername() {
-        return getProperty(sUserDataAmlGovernanceUsername, false);
-    }
-
-    public static String getUserDataReviewerUsername() {
-        return getProperty(sUserDataReviewerUsername, false);
-    }
-
-    public static String getUserDataRelationshipManagerUsername() {
-        return getProperty(sUserDataRelationshipManagerUsername, false);
-    }
-
-    public static String getUserDataAssistantRelationshipManagerUsername() {
-        return getProperty(sUserDataAssistantRelationshipManagerUsername, false);
-    }
-
-    public static String getUserDataGeneralManagerUsername() {
-        return getProperty(sUserDataGeneralManagerUsername, false);
-    }
-
-    public static String getUserDataAmlGovernance2Username() {
-        return getProperty(sUserDataAmlGovernance2Username, false);
-    }
-
-    public static String getUserDataGroupDelegateUsername() {
-        return getProperty(sUserDataGroupDelegateUsername, false);
-    }
-
     public static String getUserDataQualityAssuranceLocalUsername() {
         return getProperty(sUserDataQualityAssuranceLocalUsername, false);
     }
 
-    public static String getUserDataQualityAssuranceUsername() {
-        return getProperty(sUserDataQualityAssuranceUsername, false);
-    }
-
-    public static String getUserDataItAdministratorMonitoringUsername() {
-        return getProperty(sUserDataItAdministratorMonitoringUsername, false);
-    }
-
-    public static String getUserDataItAdministratorDispositiveUsername() {
-        return getProperty(sUserDataItAdministratorDispositiveUsername, false);
-    }
-
-    public static String getUserDataL1AnalystUsername() {
-        return getProperty(sUserDataL1AnalystUsername, false);
-    }
-
-    public static String getUserDataL1AnalystExternalCcUsername() {
-        return getProperty(sUserDataL1AnalystExternalCcUsername, false);
-    }
-
-    public static String getUserDataL1SupervisorUsername() {
-        return getProperty(sUserDataL1SupervisorUsername, false);
-    }
-
-    public static String getUserDataL1SupervisorExternalCcUsername() {
-        return getProperty(sUserDataL1SupervisorExternalCcUsername, false);
-    }
-
-    public static String getUserDataL2SupervisorUsername() {
-        return getProperty(sUserDataL2SupervisorUsername, false);
-    }
-
-    public static String getUserDataL2AnalystUsername() {
-        return getProperty(sUserDataL2AnalystUsername, false);
-    }
-
-    public static String getUserDataCompetenceCenterManagerUsername() {
-        return getProperty(sUserDataCompetenceCenterManagerUsername, false);
-    }
-
     public static String getUserDataAmlOfficerHeadOfficeUsername() {
         return getProperty(sUserDataAmlOfficerHeadOfficeUsername, false);
-    }
-
-    public static String getUserDataQaTeamUsername() {
-        return getProperty(sUserDataQaTeamUsername, false);
-    }
-
-    public static String getUserDataFirstLevelControlsUsername() {
-        return getProperty(sUserDataFirstLevelControlsUsername, false);
-    }
-
-    public static String getUserDataComplianceAuditUsername() {
-        return getProperty(sUserDataComplianceAuditUsername, false);
-    }
-
-    public static String getUserDataSarsHeadOfficeFunctionUsername() {
-        return getProperty(sUserDataSarsHeadOfficeFunctionUsername, false);
-    }
-
-    public static String getUserDataFiAnalystUsername() {
-        return getProperty(sUserDataFiAnalystUsername, false);
-    }
-
-    public static String getUserDataKycFiL1AnalystUsername() {
-        return getProperty(sUserDataKycFiL1AnalystUsername, false);
-    }
-
-    public static String getUserDataKycFiCompetenceCenterManagerUsername() {
-        return getProperty(sUserDataKycFiCompetenceCenterManagerUsername, false);
-    }
-
-    public static String getUserDataOrganizzazioneUsername() {
-        return getProperty(sUserDataOrganizzazioneUsername, false);
-    }
-
-    public static String getUserDataKycFiQaTeamUsername() {
-        return getProperty(sUserDataKycFiQaTeamUsername, false);
-    }
-
-    public static String getUserDataDcoUsername() {
-        return getProperty(sUserDataDcoUsername, false);
     }
 
     public static String getUserDataAmlAnalystPassword() {
@@ -281,14 +165,6 @@ public class Config {
         return getProperty(sUserDataReviewerPassword, false);
     }
 
-    public static String getUserDataRelationshipManagerPassword() {
-        return getProperty(sUserDataRelationshipManagerPassword, false);
-    }
-
-    public static String getUserDataAssistantRelationshipManagerPassword() {
-        return getProperty(sUserDataAssistantRelationshipManagerPassword, false);
-    }
-
     public static String getUserDataGeneralManagerPassword() {
         return getProperty(sUserDataGeneralManagerPassword, false);
     }
@@ -301,136 +177,56 @@ public class Config {
         return getProperty(sUserDataGroupDelegatePassword, false);
     }
 
-    public static String getUserDataQualityAssuranceLocalPassword() {
-        return getProperty(sUserDataQualityAssuranceLocalPassword, false);
-    }
-
     public static String getUserDataQualityAssurancePassword() {
         return getProperty(sUserDataQualityAssurancePassword, false);
     }
 
-    public static String getUserDataItAdministratorMonitoringPassword() {
-        return getProperty(sUserDataItAdministratorMonitoringPassword, false);
+    public static String getSmbdBinDirectory() {
+        return getProperty(sSmbdBinDirectory, false);
     }
 
-    public static String getUserDataItAdministratorDispositivePassword() {
-        return getProperty(sUserDataItAdministratorDispositivePassword, false);
+    public static String getSmbdAcquisitionFolder() {
+        return getProperty(sSmbdAcquisitionFolder, false);
     }
 
-    public static String getUserDataL1AnalystPassword() {
-        return getProperty(sUserDataL1AnalystPassword, false);
+    public static String getQaBatchSwiftMessagesDirectory() {
+        return getProperty(sQaBatchSwiftMessagesDirectory, false);
     }
 
-    public static String getUserDataL1AnalystExternalCcPassword() {
-        return getProperty(sUserDataL1AnalystExternalCcPassword, false);
+    public static String getSmbdHostname() {
+        return getProperty(sSmbdHostname, false);
     }
 
-    public static String getUserDataL1SupervisorPassword() {
-        return getProperty(sUserDataL1SupervisorPassword, false);
+    public static String getSmbdUsername() {
+        return getProperty(sSmbdUsername, false);
     }
 
-    public static String getUserDataL1SupervisorExternalCcPassword() {
-        return getProperty(sUserDataL1SupervisorExternalCcPassword, false);
+    public static String getHortonworksHostname() {
+        return getProperty(sHortonworksHostname, false);
     }
 
-    public static String getUserDataL2SupervisorPassword() {
-        return getProperty(sUserDataL2SupervisorPassword, false);
+    public static String getHortonworksCbTransactions() {
+        return getProperty(sHortonworksCbTransactions, false);
     }
 
-    public static String getUserDataL2AnalystPassword() {
-        return getProperty(sUserDataL2AnalystPassword, false);
+    public static String getHortonworksDsTransactions() {
+        return getProperty(sHortonworksDsTransactions, false);
     }
 
-    public static String getUserDataCompetenceCenterManagerPassword() {
-        return getProperty(sUserDataCompetenceCenterManagerPassword, false);
+    public static String getHortonworksScripts() {
+        return getProperty(sHortonworksScripts, false);
     }
 
-    public static String getUserDataAmlOfficerHeadOfficePassword() {
-        return getProperty(sUserDataAmlOfficerHeadOfficePassword, false);
+    public static String getHortonworksDsScripts() {
+        return getProperty(sHortonworksDsScripts, false);
     }
 
-    public static String getUserDataQaTeamPassword() {
-        return getProperty(sUserDataQaTeamPassword, false);
+    public static String getSmbdPassword() {
+        return getProperty(sSmbdPassword, false);
     }
 
-    public static String getUserDataFirstLevelControlsPassword() {
-        return getProperty(sUserDataFirstLevelControlsPassword, false);
-    }
-
-    public static String getUserDataComplianceAuditPassword() {
-        return getProperty(sUserDataComplianceAuditPassword, false);
-    }
-
-    public static String getUserDataSarsHeadOfficeFunctionPassword() {
-        return getProperty(sUserDataSarsHeadOfficeFunctionPassword, false);
-    }
-
-    public static String getUserDataKycFiL1AnalystPassword() {
-        return getProperty(sUserDataKycFiL1AnalystPassword, false);
-    }
-
-    public static String getUserDataKycFiCompetenceCenterManagerPassword() {
-        return getProperty(sUserDataKycFiCompetenceCenterManagerPassword, false);
-    }
-
-    public static String getUserDataOrganizzazionePassword() {
-        return getProperty(sUserDataOrganizzazionePassword, false);
-    }
-
-    public static String getUserDataKycFiQaTeamPassword() {
-        return getProperty(sUserDataKycFiQaTeamPassword, false);
-    }
-
-    public static String getUserDataDcoPassword() {
-        return getProperty(sUserDataDcoPassword, false);
-    }
-
-    public static String getIspSmbdBinDirectory() {
-        return getProperty(sIspSmbdBinDirectory, false);
-    }
-
-    public static String getIspSmbdAcquisitionFolder() {
-        return getProperty(sIspSmbdAcquisitionFolder, false);
-    }
-
-    public static String getIspQaBatchSwiftMessagesDirectory() {
-        return getProperty(sIspQaBatchSwiftMessagesDirectory, false);
-    }
-
-    public static String getIspSmbdHostname() {
-        return getProperty(sIspSmbdHostname, false);
-    }
-
-    public static String getIspSmbdUsername() {
-        return getProperty(sIspSmbdUsername, false);
-    }
-
-    public static String getIspHortonworksHostname() {
-        return getProperty(sIspHortonworksHostname, false);
-    }
-
-    public static String getIspHortonworksCbTransactions() {
-        return getProperty(sIspHortonworksCbTransactions, false);
-    }
-
-    public static String getIspHortonworksDsTransactions() {
-        return getProperty(sIspHortonworksDsTransactions, false);
-    }
-
-    public static String getIspHortonworksScripts() {
-        return getProperty(sIspHortonworksScripts, false);
-    }
-
-    public static String getIspHortonworksDsScripts() {
-        return getProperty(sIspHortonworksDsScripts, false);
-    }
-
-    public static String getIspSmbdPassword() {
-        return getProperty(sIspSmbdPassword, false);
-    }
-
-    public static String getIspSmbdPublicKey() {
-        return getProperty(sIspSmbdPublicKey, false);
+    public static String getSmbdPublicKey() {
+        return getProperty(sSmbdPublicKey, false);
     }
 
     public static String getLocalDataGenerationPath() {
@@ -441,11 +237,11 @@ public class Config {
         return getProperty(sDoneFolderPath, false);
     }
 
-    public static String getIspWaitingFolder() {
-        return getProperty(sIspWaitingFolder, false);
+    public static String getWaitingFolder() {
+        return getProperty(sWaitingFolder, false);
     }
 
-    public static String getIspBadFolderPath() {
-        return getProperty(sIspBadFolderPath, false);
+    public static String getBadFolderPath() {
+        return getProperty(sBadFolderPath, false);
     }
 }

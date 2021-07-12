@@ -18,7 +18,7 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = "//input[contains(@name,'password')]")
     private WebElement passwordField;
 
-    @FindBy(xpath = "//input[contains(@type,'submit')]")
+    @FindBy(xpath = "//button[contains(@type,'submit')]")
     private WebElement loginButton;
 
     @FindBy(xpath = "//input[@value=\"Login\"]")

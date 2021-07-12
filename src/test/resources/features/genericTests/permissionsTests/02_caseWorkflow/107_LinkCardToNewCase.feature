@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_107_LinkCardToNewCase_D1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @NetRevealGenericPermissionsCase1
 @GEN_107_LinkCardToNewCase
@@ -15,7 +15,7 @@ Feature:  Permissions - 107 - Case - Link Card(s) to New Case
     Given I open NetReveal Environment
 
   Scenario Outline: Checking if user with permissions can link card(s) to new case (mass action)
-    When I log into NetReveal as "<user>" - ISP
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Cards"
     And I search all Cards on Cards Page

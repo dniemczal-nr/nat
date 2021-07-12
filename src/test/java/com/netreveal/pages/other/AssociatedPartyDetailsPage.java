@@ -3,7 +3,6 @@ package com.netreveal.pages.other;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
@@ -581,8 +580,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void countNumberOfArrestDetailsInformation() {
-        Integer counter = 0;
-        Integer row = 1;
+        int counter = 0;
+        int row = 1;
         while (true) {
             String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
             if (utils.isElementPresent(By.xpath(path))) {
@@ -597,8 +596,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isOneMoreArrestDetailsAssociatedInformation() {
-        Integer counter = 0;
-        Integer row = 1;
+        int counter = 0;
+        int row = 1;
         while (true) {
             String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
             if (utils.isElementPresent(By.xpath(path))) {
@@ -1099,14 +1098,14 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
                 break;
         }
         String stringNumberOfRecords = scenarioDataContainer.getValue("numberOfRecords");
-        Integer numberOfRecords = Integer.valueOf(stringNumberOfRecords);
-        int counter = 0;
+        int numberOfRecords = Integer.parseInt(stringNumberOfRecords);
+        int counter;
         counter = driver.findElements(By.xpath(path)).size();
         return (counter == numberOfRecords - 1);
     }
 
     public void countDisplayingRecords(String entity) {
-        int counter = 0;
+        int counter;
         String customerPath = "//div[contains(@id,'AssociatedParty_AssociatedCustomers')]//tr"
                 + "/td[contains(@class,' CUSTOMER_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("customerName") + "')]";

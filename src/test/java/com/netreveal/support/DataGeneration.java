@@ -21,8 +21,8 @@ public class DataGeneration {
      *
      */
     public void modifyExistingWorkbookCb() throws Exception {
-        String dateFromServer = new SshClient(getIspSmbdHostname(), getIspSmbdUsername(),
-                getIspSmbdPassword(), getIspSmbdPublicKey())
+        String dateFromServer = new SshClient(getSmbdHostname(), getSmbdUsername(),
+                getSmbdPassword(), getSmbdPublicKey())
                 .getFileContentFromSstp();
         ZipSecureFile.setMinInflateRatio(0);
         FileInputStream inputStream = new FileInputStream(getInputExcelFile("CB"));
@@ -32,7 +32,7 @@ public class DataGeneration {
         final int month = fillRunTimestampMonth(workbook, getDate(dateFromServer));
         final int day = fillRunTimestampDay(workbook, getDate(dateFromServer));
         List<String> timestampsList = getColumnFromExcelFile(workbook, 1, 13);
-        Set<String> timestampUnique = new HashSet<String>(timestampsList);
+        Set<String> timestampUnique = new HashSet<>(timestampsList);
         deleteFilesFromFolder(".\\TestFiles\\DataAquisition\\temp\\transactions");
         deleteFilesFromFolder(".\\TestFiles\\DataAquisition\\temp\\batch");
         for (String unique : timestampUnique) {
@@ -108,8 +108,8 @@ public class DataGeneration {
     }
 
     public void modifyExistingWorkbookDs() throws Exception {
-        String dateFromServer = new SshClient(getIspSmbdHostname(), getIspSmbdUsername(),
-                getIspSmbdPassword(), getIspSmbdPublicKey())
+        String dateFromServer = new SshClient(getSmbdHostname(), getSmbdUsername(),
+                getSmbdPassword(), getSmbdPublicKey())
                 .getDsFileContentFromSstp();
         FileInputStream inputStream = new FileInputStream(getInputExcelFile("DS"));
         Workbook workbook = WorkbookFactory.create(inputStream);
@@ -118,7 +118,7 @@ public class DataGeneration {
         final int month = fillRunTimestampMonth(workbook, getDate(dateFromServer));
         final int day = fillRunTimestampDay(workbook, getDate(dateFromServer));
         List<String> timestampsList = getColumnFromExcelFile(workbook, 1, 13);
-        Set<String> timestampUnique = new HashSet<String>(timestampsList);
+        Set<String> timestampUnique = new HashSet<>(timestampsList);
         deleteFilesFromFolder(".\\TestFiles\\DataAquisition\\temp\\transactions_Ds");
         deleteFilesFromFolder(".\\TestFiles\\DataAquisition\\temp\\batch");
         for (String unique : timestampUnique) {
@@ -160,7 +160,7 @@ public class DataGeneration {
     }
 
     private List<String> getStringsToPasteInTxtFile(Workbook workbook, String timestamp) {
-        ArrayList<String> list = new ArrayList<String>();
+        ArrayList<String> list = new ArrayList<>();
         int workingRow = 1;
         Sheet sheet = workbook.getSheetAt(1);
         Row row = sheet.getRow(workingRow);
@@ -184,7 +184,7 @@ public class DataGeneration {
     }
 
     static List<String> getColumnFromExcelFile(Workbook workbook, int sheet, int column) {
-        ArrayList<String> list = new ArrayList<String>();
+        ArrayList<String> list = new ArrayList<>();
         int workingRow = 1;
         Sheet workingSheet = workbook.getSheetAt(sheet);
         Row row = workingSheet.getRow(workingRow);
@@ -221,29 +221,26 @@ public class DataGeneration {
 
     private int fillRunTimestampYear(Workbook workbook, Calendar date) {
         Sheet sheet = workbook.getSheetAt(0);
-        int year = date.get(Calendar.YEAR);
         //Row row = sheet.getRow(16);
         //Cell cell = row.getCell(1);
         //cell.setCellValue(year);
-        return year;
+        return date.get(Calendar.YEAR);
     }
 
     private int fillRunTimestampMonth(Workbook workbook, Calendar date) {
         Sheet sheet = workbook.getSheetAt(0);
-        int month = date.get(Calendar.MONTH);
         //Row row = sheet.getRow(16);
         //Cell cell = row.getCell(2);
         //cell.setCellValue(String.format("%02d", month));
-        return month;
+        return date.get(Calendar.MONTH);
     }
 
     private int fillRunTimestampDay(Workbook workbook, Calendar date) {
         Sheet sheet = workbook.getSheetAt(0);
-        int day = date.get(Calendar.DAY_OF_MONTH);
         //Row row = sheet.getRow(16);
         //Cell cell = row.getCell(3);
         //cell.setCellValue(String.format("%02d", day));
-        return day;
+        return date.get(Calendar.DAY_OF_MONTH);
     }
 
     private Calendar getDate(String date) {
@@ -277,11 +274,11 @@ public class DataGeneration {
         FileInputStream inputStream = new FileInputStream(getInputExcelFile("CB"));
         Workbook workbook = WorkbookFactory.create(inputStream);
         List<String> scenarioList = getColumnFromExcelFile(workbook, 1, 0);
-        Set<String> scenarioUnique = new HashSet<String>(scenarioList);
+        Set<String> scenarioUnique = new HashSet<>(scenarioList);
         scenarioUnique = scenarioUnique.stream().sorted().collect(Collectors.toCollection(LinkedHashSet::new));
         String signature = workbook.getSheetAt(0).getRow(12).getCell(1).getStringCellValue();
         DatabaseOperations databaseOperations = new DatabaseOperations();
-        List<String> raport = new ArrayList<String>();
+        List<String> raport = new ArrayList<>();
         int workingRow = 1;
         for (String unique : scenarioUnique) {
             raport.add(unique);
@@ -308,22 +305,22 @@ public class DataGeneration {
                         }
                         results = (times == 2);
                     }
-                    String resoultString = "";
+                    String resultString;
                     if (results) {
-                        resoultString = "Passed";
+                        resultString = "Passed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.GREEN.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     } else {
-                        resoultString = "Failed";
+                        resultString = "Failed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.RED.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     }
                     raport.add(row2.getCell(9).toString() + "  " + row2.getCell(5).getStringCellValue() + "  "
-                            + resoultString + "\n");
+                            + resultString + "\n");
                     Cell cell = row2.getCell(11);
-                    cell.setCellValue(resoultString);
+                    cell.setCellValue(resultString);
                     cell.setCellStyle(style);
                 } else if (row2.getCell(5).getStringCellValue().equals("DETECTION")) {
                     boolean results = false;
@@ -331,42 +328,42 @@ public class DataGeneration {
                             Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).getStringCellValue().equals("")) {
                         results = (txnId.contains(row2.getCell(14).getStringCellValue()));
                     }
-                    String resoultString = "";
+                    String resultString;
                     if (results) {
-                        resoultString = "Passed";
+                        resultString = "Passed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.GREEN.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     } else {
-                        resoultString = "Failed";
+                        resultString = "Failed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.RED.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     }
                     raport.add(row2.getCell(9).toString() + "  " + row2.getCell(5).getStringCellValue() + "  "
-                            + resoultString + "\n");
+                            + resultString + "\n");
                     Cell cell = row2.getCell(11, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
-                    cell.setCellValue(resoultString);
+                    cell.setCellValue(resultString);
                     cell.setCellStyle(style);
                 } else {
                     boolean results = (txnId.contains(row2.getCell(14,
                             Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).getStringCellValue()));
-                    String resoultString = "";
+                    String resultString;
                     if (results) {
-                        resoultString = "Failed";
+                        resultString = "Failed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.RED.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     } else {
-                        resoultString = "Passed";
+                        resultString = "Passed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.GREEN.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     }
                     raport.add(row2.getCell(9).toString() + "  " + row2.getCell(5).getStringCellValue() + "  "
-                            + resoultString + "\n");
+                            + resultString + "\n");
                     Cell cell = row2.getCell(11, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
-                    cell.setCellValue(resoultString);
+                    cell.setCellValue(resultString);
                     cell.setCellStyle(style);
                 }
                 workingRow = workingRow + 1;
@@ -412,14 +409,14 @@ public class DataGeneration {
         ZipSecureFile.setMinInflateRatio(0);
         Workbook workbook = WorkbookFactory.create(inputStream);
         List<String> scenarioList = getColumnFromExcelFile(workbook, 1, 0);
-        Set<String> scenarioUnique = new HashSet<String>(scenarioList);
+        Set<String> scenarioUnique = new HashSet<>(scenarioList);
         scenarioUnique = scenarioUnique.stream().sorted().collect(Collectors.toCollection(LinkedHashSet::new));
         String signature = workbook.getSheetAt(0).getRow(12).getCell(1).getStringCellValue();
         DatabaseOperations databaseOperations = new DatabaseOperations();
-        List<String> raport = new ArrayList<String>();
+        List<String> report = new ArrayList<>();
         int workingRow = 1;
         for (String unique : scenarioUnique) {
-            raport.add(unique);
+            report.add(unique);
             String txnId = databaseOperations.getDsDetection(unique, signature, 13);
             Sheet sheet2 = workbook.getSheetAt(1);
             Row row2 = sheet2.getRow(workingRow);
@@ -445,22 +442,22 @@ public class DataGeneration {
                         }
                         results = (times == 2);
                     }
-                    String resoultString = "";
+                    String resultString;
                     if (results) {
-                        resoultString = "Passed";
+                        resultString = "Passed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.GREEN.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     } else {
-                        resoultString = "Failed";
+                        resultString = "Failed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.RED.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     }
-                    raport.add(row2.getCell(9).toString() + "  " + row2.getCell(5).getStringCellValue() + "  "
-                            + resoultString + "\n");
+                    report.add(row2.getCell(9).toString() + "  " + row2.getCell(5).getStringCellValue() + "  "
+                            + resultString + "\n");
                     Cell cell = row2.getCell(11);
-                    cell.setCellValue(resoultString);
+                    cell.setCellValue(resultString);
                     cell.setCellStyle(style);
                 } else if (row2.getCell(5).getStringCellValue().equals("DETECTION")) {
                     boolean results = false;
@@ -468,42 +465,42 @@ public class DataGeneration {
                             Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).getStringCellValue().equals("")) {
                         results = (txnId.contains(row2.getCell(14).getStringCellValue()));
                     }
-                    String resoultString = "";
+                    String resultString;
                     if (results) {
-                        resoultString = "Passed";
+                        resultString = "Passed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.GREEN.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     } else {
-                        resoultString = "Failed";
+                        resultString = "Failed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.RED.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     }
-                    raport.add(row2.getCell(9).toString() + "  " + row2.getCell(5).getStringCellValue() + "  "
-                            + resoultString + "\n");
+                    report.add(row2.getCell(9).toString() + "  " + row2.getCell(5).getStringCellValue() + "  "
+                            + resultString + "\n");
                     Cell cell = row2.getCell(11, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
-                    cell.setCellValue(resoultString);
+                    cell.setCellValue(resultString);
                     cell.setCellStyle(style);
                 } else {
                     boolean results = (txnId.contains(row2.getCell(14,
                             Row.MissingCellPolicy.CREATE_NULL_AS_BLANK).getStringCellValue()));
-                    String resoultString = "";
+                    String resultString;
                     if (results) {
-                        resoultString = "Failed";
+                        resultString = "Failed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.RED.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     } else {
-                        resoultString = "Passed";
+                        resultString = "Passed";
                         style = workbook.createCellStyle();
                         style.setFillForegroundColor(IndexedColors.GREEN.getIndex());
                         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
                     }
-                    raport.add(row2.getCell(9).toString() + "  " + row2.getCell(5).getStringCellValue() + "  "
-                            + resoultString + "\n");
+                    report.add(row2.getCell(9).toString() + "  " + row2.getCell(5).getStringCellValue() + "  "
+                            + resultString + "\n");
                     Cell cell = row2.getCell(11, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
-                    cell.setCellValue(resoultString);
+                    cell.setCellValue(resultString);
                     cell.setCellStyle(style);
                 }
                 workingRow = workingRow + 1;

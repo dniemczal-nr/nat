@@ -194,21 +194,21 @@ public class SimpleSupport {
     public static String setUploadDir(String dir) {
         switch (dir) {
             case "SMBD acquisition folder":
-                return getIspSmbdAcquisitionFolder();
-            case "ISP Waiting Folder":
-                return getIspWaitingFolder();
+                return getSmbdAcquisitionFolder();
+            case "Waiting Folder":
+                return getWaitingFolder();
             case "Hortonworks Folder":
-                return getIspHortonworksCbTransactions();
+                return getHortonworksCbTransactions();
             case "Hortonworks Ds Folder":
-                return getIspHortonworksDsTransactions();
+                return getHortonworksDsTransactions();
             case "Scripts Folder":
-                return getIspHortonworksScripts();
+                return getHortonworksScripts();
             case "Ds Scripts Folder":
-                return getIspHortonworksDsScripts();
+                return getHortonworksDsScripts();
             case "SMBD bin directory":
-                return getIspSmbdBinDirectory();
+                return getSmbdBinDirectory();
             case "SWIFT":
-                return getIspQaBatchSwiftMessagesDirectory();
+                return getQaBatchSwiftMessagesDirectory();
             default:
                 throw new IllegalArgumentException();
         }
