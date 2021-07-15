@@ -6305,7 +6305,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @SWIFT
     @ChangingStatus
-  Scenario Outline: 20-115 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-115 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -6442,7 +6442,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @SWIFT
     @ChangingStatus
-  Scenario Outline: 20-116 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-116 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -6512,7 +6512,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @SWIFT
     @ChangingStatus
-  Scenario Outline: 20-117 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-117 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -6565,7 +6565,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @SWIFT
     @ChangingStatus
-  Scenario Outline: 20-118 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-118 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -6615,7 +6615,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @SWIFT
     @ChangingStatus
-  Scenario Outline: 20-119 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-119 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -6642,8 +6642,10 @@ Feature: 20 Alert Details Screen
       | User                         | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
       | TSS L2 Investigator NO group | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | Off    |
       | TSS L2 Investigator NO group | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | Off    |
       | TSS L2 Trainee NO group      | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | Off    |
       | TSS L2 Trainee NO group      | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | Off    |
 
     @P3
     @EBE000320-4315_ON
@@ -6651,8 +6653,10 @@ Feature: 20 Alert Details Screen
       | User                         | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
       | TSS L2 Investigator NO group | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | On     |
       | TSS L2 Investigator NO group | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | On     |
       | TSS L2 Trainee NO group      | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | On     |
       | TSS L2 Trainee NO group      | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | On     |
 
   @20-120
     @ignore
@@ -6664,53 +6668,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @SWIFT
     @ChangingStatus
-  Scenario Outline: 20-120 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2018      |
-      | Alert Source           | <Source>        |
-      | Message ID             | <Message ID>    |
-      | Check Reason           | <Check Reason>  |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
-    And I open the first not locked alert from the search results list on All Alerts screen
-    And I provide outcome "<Outcome>" for all matches
-    And I confirm the review for all matches on the WLM SWIFT Alert Details screen
-    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
-    And I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
-    And I am on Main Menu
-    And I log out
-
-    @P3
-    @EBE000320-4315_OFF
-    Examples:
-      | User                         | Action                          | Status Before       | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
-      | TSS L2 Investigator NO group | Request Transaction Information | L2 Review Requested | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | Off    |
-      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Review Requested | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | Off    |
-
-    @P3
-    @EBE000320-4315_ON
-    Examples:
-      | User                         | Action                          | Status Before       | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
-      | TSS L2 Investigator NO group | Request Transaction Information | L2 Review Requested | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | On     |
-      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Review Requested | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | On     |
-
-  @20-121
-    @ignore
-    @Functional
-    @Positive
-    @Workflows
-    @BasePlat
-    @Permissions
-    @WLM
-    @SWIFT
-    @ChangingStatus
-  Scenario Outline: 20-121 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-120 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -6738,31 +6696,39 @@ Feature: 20 Alert Details Screen
       | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
       | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
       | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
       | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
       | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
       | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
       | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
       | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
 
     @P3
     @EBE000320-4315_ON
@@ -6771,33 +6737,41 @@ Feature: 20 Alert Details Screen
       | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | On     |
       | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | On     |
       | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
       | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | On     |
       | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | On     |
       | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
       | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | On     |
       | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | On     |
       | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
       | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | On     |
       | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | On     |
       | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
       | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | On     |
       | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | On     |
       | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | On     |
       | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
       | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | On     |
       | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | On     |
       | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | On     |
       | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
       | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | On     |
       | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | On     |
       | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | On     |
       | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
       | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | On     |
       | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | On     |
       | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | On     |
       | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
 
-  @20-122
+  @20-121
     @ignore
     @Functional
     @Positive
@@ -6807,65 +6781,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @SWIFT
     @ChangingStatus
-  Scenario Outline: 20-122 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I switch All Alerts screen view to "Watch List Manager"
-    And I provide and submit a search criteria on All Alerts screen:
-      | field                  | value           |
-      | Created Between (From) | 01/01/2018      |
-      | Alert Source           | <Source>        |
-      | Message ID             | <Message ID>    |
-      | Check Reason           | <Check Reason>  |
-      | Active/Inactive        | Active          |
-      | Status                 | <Status Before> |
-    And I open the first not locked alert from the search results list on All Alerts screen
-    And I provide outcome "<Outcome>" for all matches
-    And I confirm the review for all matches on the WLM SWIFT Alert Details screen
-    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
-    And I add a comment and select the Don't Send Email option on the EIM Action Comment screen
-    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
-    And I am on Main Menu
-    And I log out
-
-    @P3
-    @EBE000320-4315_OFF
-    Examples:
-      | User                                  | Action                          | Status Before       | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
-      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
-      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
-
-    @P3
-    @EBE000320-4315_ON
-    Examples:
-      | User                                  | Action                          | Status Before       | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
-      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
-      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
-      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
-      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
-      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
-      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
-
-  @20-123
-    @ignore
-    @Functional
-    @Positive
-    @Workflows
-    @BasePlat
-    @Permissions
-    @WLM
-    @SWIFT
-    @ChangingStatus
-  Scenario Outline: 20-123 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
+  Scenario Outline: 20-121 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -6917,7 +6833,7 @@ Feature: 20 Alert Details Screen
       | TSS L3 Sanction Trainee NO group      | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AA%    | Real Time | Sanctions | On     |
       | TSS L3 Fraud Trainee NO group         | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | %L3-AA%    | Real Time | Fraud     | On     |
 
-  @20-124
+  @20-122
     @ignore
     @Functional
     @Negative
@@ -6927,7 +6843,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @SWIFT
     @ActionUnavailable
-  Scenario Outline: 20-124 Verify that "<User>" user cannot perform "<Action>" action from "<Status Before>" status on WLM SWIFT <Source> Alert Details screen (4-eyes: <4-eyes>)
+  Scenario Outline: 20-122 Verify that "<User>" user cannot perform "<Action>" action from "<Status Before>" status on WLM SWIFT <Source> Alert Details screen (4-eyes: <4-eyes>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -7131,7 +7047,7 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group    | Concern  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
       | TSS L3 Fraud Investigator NO group    | Concern  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
 
-  @20-125
+  @20-123
     @ignore
     @Functional
     @Positive
@@ -7139,7 +7055,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @SWIFT
     @AutomatedEscalation
-  Scenario Outline: 20-125 Verify that Automated Escalation works for WLM SWIFT <Source> alerts (org unit: <Organization Unit>, match: <Match Type>)
+  Scenario Outline: 20-123 Verify that Automated Escalation works for WLM SWIFT <Source> alerts (org unit: <Organization Unit>, match: <Match>)
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -7164,17 +7080,17 @@ Feature: 20 Alert Details Screen
     @P3
     @EBE000320-4315
     Examples:
-      | User                                      | Organization Unit    | Check Reason        | Message ID | Source    | Match Type |
-      | International Units Investigator GB group | Nordea Bank London   | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions  |
-      | International Units Investigator GB group | Nordea Bank London   | tss_g_fraud_iban    | %L1-N%     | Real Time | Fraud      |
-      | International Units Investigator GB group | Nordea Bank London   | tss_g_sanc_ind_name | %L1-N%     | Batch     | Sanctions  |
-      | International Units Investigator GB group | Nordea Bank London   | tss_g_fraud_iban    | %L1-N%     | Batch     | Fraud      |
-      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions  |
-      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_fraud_iban    | %L1-N%     | Real Time | Fraud      |
-      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_sanc_ind_name | %L1-N%     | Batch     | Sanctions  |
-      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_fraud_iban    | %L1-N%     | Batch     | Fraud      |
+      | User                                      | Organization Unit    | Check Reason        | Message ID | Source    | Match     |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_fraud_iban    | %L1-N%     | Real Time | Fraud     |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_sanc_ind_name | %L1-N%     | Batch     | Sanctions |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_fraud_iban    | %L1-N%     | Batch     | Fraud     |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_fraud_iban    | %L1-N%     | Real Time | Fraud     |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_sanc_ind_name | %L1-N%     | Batch     | Sanctions |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_fraud_iban    | %L1-N%     | Batch     | Fraud     |
 
-  @20-126
+  @20-124
     @ignore
     @Functional
     @Positive
@@ -7184,7 +7100,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @SWIFT
     @CPL
-  Scenario Outline: 20-126 Verify that "<User>" user can request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
+  Scenario Outline: 20-124 Verify that "<User>" user can request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -7219,11 +7135,11 @@ Feature: 20 Alert Details Screen
     @EBE000320-4315
     Examples:
       | User                                  | Action  | Status After | Outcome                             | Message ID | Check Reason        | Source    | Comment                                                                 |
-      | TSS L3 Sanction Investigator NO group | Cancel  | L3 Concern   | Sanctions: Cancel - Company Policy  | %L3-P%     | tss_g_sanc_ind_name | Real Time | Request adding to CPL / Cancel / TSS L3 Sanction Investigator NO group  |
-      | TSS L3 Sanction Investigator NO group | Freeze  | L3 Concern   | Sanctions: Freeze                   | %L3-P%     | tss_g_sanc_ind_name | Real Time | Request adding to CPL / Freeze / TSS L3 Sanction Investigator NO group  |
+      | TSS L3 Sanction Investigator NO group | Cancel  | L3 Cancelled | Sanctions: Cancel - Company Policy  | %L3-P%     | tss_g_sanc_ind_name | Real Time | Request adding to CPL / Cancel / TSS L3 Sanction Investigator NO group  |
+      | TSS L3 Sanction Investigator NO group | Freeze  | L3 Frozen    | Sanctions: Freeze                   | %L3-P%     | tss_g_sanc_ind_name | Real Time | Request adding to CPL / Freeze / TSS L3 Sanction Investigator NO group  |
       | TSS L3 Sanction Investigator NO group | Concern | L3 Concern   | Sanctions: Concern - Company Policy | %L3-P%     | tss_g_sanc_ind_name | Batch     | Request adding to CPL / Concern / TSS L3 Sanction Investigator NO group |
 
-  @20-127
+  @20-125
     @ignore
     @Functional
     @Negative
@@ -7233,7 +7149,7 @@ Feature: 20 Alert Details Screen
     @WLM
     @SWIFT
     @CPL
-  Scenario Outline: 20-127 Verify that "<User>" user cannot request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
+  Scenario Outline: 20-125 Verify that "<User>" user cannot request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -7263,7 +7179,7 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group | Seize   | Fraud: Seize                  | %L3-P%     | tss_g_fraud_iban | Real Time |
       | TSS L3 Fraud Investigator NO group | Concern | Fraud: Concern – Fraud        | %L3-P%     | tss_g_fraud_iban | Batch     |
 
-  @20-128
+  @20-126
     @ignore
     @Functional
     @Positive
@@ -7273,7 +7189,7 @@ Feature: 20 Alert Details Screen
     @Outcomes
     @P3
     @EBE000320-4315
-  Scenario Outline: 20-128 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
+  Scenario Outline: 20-126 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
     When I log into NetReveal as "TSS L1 Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -7314,7 +7230,7 @@ Feature: 20 Alert Details Screen
       | L1 New              | %L1-N%     | Batch     |
       | L1 Review Requested | %L1-RR%    | Batch     |
 
-  @20-129
+  @20-127
     @ignore
     @Functional
     @Positive
@@ -7324,7 +7240,7 @@ Feature: 20 Alert Details Screen
     @Outcomes
     @P3
     @EBE000320-4315
-  Scenario Outline: 20-129 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
+  Scenario Outline: 20-127 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
     When I log into NetReveal as "TSS L2 Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -7356,7 +7272,7 @@ Feature: 20 Alert Details Screen
       | L2 Awaiting Information | %L2-AI%    | Batch     |
       | L2 Information Received | %L2-IR%    | Batch     |
 
-  @20-130
+  @20-128
     @ignore
     @Functional
     @Positive
@@ -7366,7 +7282,7 @@ Feature: 20 Alert Details Screen
     @Outcomes
     @P3
     @EBE000320-4315
-  Scenario Outline: 20-130 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
+  Scenario Outline: 20-128 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
     When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -7409,7 +7325,7 @@ Feature: 20 Alert Details Screen
       | L3 Awaiting Advice      | %L3-AA%    |
       | L3 Advice Received      | %L3-AR%    |
 
-  @20-131
+  @20-129
     @ignore
     @Functional
     @Positive
@@ -7419,7 +7335,7 @@ Feature: 20 Alert Details Screen
     @Outcomes
     @P3
     @EBE000320-4315
-  Scenario Outline: 20-131 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Batch Alert Details screen (status: <Status>)
+  Scenario Outline: 20-129 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Batch Alert Details screen (status: <Status>)
     When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -7460,7 +7376,7 @@ Feature: 20 Alert Details Screen
       | L3 Awaiting Advice      | %L3-AA%    |
       | L3 Advice Received      | %L3-AR%    |
 
-  @20-132
+  @20-130
     @ignore
     @Functional
     @Positive
@@ -7470,7 +7386,7 @@ Feature: 20 Alert Details Screen
     @Outcomes
     @P3
     @EBE000320-4315
-  Scenario Outline: 20-132 Verify that all required Fraud match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
+  Scenario Outline: 20-130 Verify that all required Fraud match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
     When I log into NetReveal as "TSS L3 Fraud Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -7504,7 +7420,7 @@ Feature: 20 Alert Details Screen
       | L3 Awaiting Advice      | %L3-AA%    |
       | L3 Advice Received      | %L3-AR%    |
 
-  @20-133
+  @20-131
     @ignore
     @Functional
     @Positive
@@ -7514,7 +7430,7 @@ Feature: 20 Alert Details Screen
     @Outcomes
     @P3
     @EBE000320-4315
-  Scenario Outline: 20-133 Verify that all required Fraud match outcomes are present in "Outcome" dropdown on WLM SWIFT Batch Alert Details screen (status: <Status>)
+  Scenario Outline: 20-131 Verify that all required Fraud match outcomes are present in "Outcome" dropdown on WLM SWIFT Batch Alert Details screen (status: <Status>)
     When I log into NetReveal as "TSS L3 Fraud Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
