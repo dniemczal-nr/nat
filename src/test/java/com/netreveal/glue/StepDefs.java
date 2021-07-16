@@ -7,6 +7,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
+
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
 
