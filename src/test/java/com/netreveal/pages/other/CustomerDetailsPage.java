@@ -576,7 +576,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(caseNameField);
         caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("caseName" + currentThread.getId(), utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("caseName" + currentThread.getId(),
+                utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
     }
