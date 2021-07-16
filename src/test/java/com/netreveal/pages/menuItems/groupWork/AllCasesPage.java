@@ -196,10 +196,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(minorGroupNameField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         minorGroupNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
     }
 
     public void clickSave() {
@@ -222,8 +223,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isNewMinorGroupLinked() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
     }

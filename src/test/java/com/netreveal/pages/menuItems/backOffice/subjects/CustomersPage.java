@@ -176,8 +176,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void getFirstCustomerName() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstMatchingCustomerName);
-        scenarioDataContainer.putValue("customerName", firstMatchingCustomerName.getText());
+        scenarioDataContainer.putValue("customerName" + currentThread.getId(), firstMatchingCustomerName.getText());
     }
 
     public void chooseFirstCustomerCheckbox() {
@@ -239,9 +240,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void getFirstCaseName() {
+        Thread currentThread = Thread.currentThread();
         String caseName = firstCaseName.getText();
         String selectedCaseName = caseName.substring(7);
-        scenarioDataContainer.putValue("caseName", selectedCaseName);
+        scenarioDataContainer.putValue("caseName" + currentThread.getId(), selectedCaseName);
     }
 
     public void selectFirstCase() {

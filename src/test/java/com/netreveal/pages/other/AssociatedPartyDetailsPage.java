@@ -67,7 +67,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    @FindBy(xpath = "//input[contains(@id,'Alert_Score')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "(//span[contains(@class,'AssociatedPartySummary_SummaryFor')])[2]")
@@ -600,42 +600,34 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void fillRequiredToAttachFileFields() {
-        waits.waitForElementVisibility(documentNameField);
+        Thread currentThread = Thread.currentThread();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-        documentNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("documentName", uniqueText);
+        scenarioDataContainer.putValue("documentName" + currentThread.getId(), uniqueText);
         File file = new File("TestFiles/attachments/BEAST.png");
         String absolutePath = file.getAbsolutePath();
-        System.out.println(absolutePath);
-        WebElement addFile = driver.findElement(By.xpath("//input[contains(@name,'DOCUMENT_URL')]"));
+        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
         ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
         addFile.sendKeys(absolutePath);
     }
 
     public boolean isRememberedDocumentPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'docName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]";
+                + scenarioDataContainer.getValue("documentName" + currentThread.getId()) + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
     public void attachDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
-            waits.waitForElementVisibility(documentNameField);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-            documentNameField.sendKeys(uniqueText);
-            File file = new File("TestFiles/attachments/BEAST.png");
-            String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//input[contains(@name,'DOCUMENT_URL')]"));
-            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-            addFile.sendKeys(absolutePath);
-            waits.waitForElementToBeClickableAndClick(saveButton);
+            fillRequiredToAttachFileFields();
         }
     }
 
     public void getFirstAttachedDocumentName() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstAttachedFilesRow);
-        scenarioDataContainer.putValue("documentName", firstAttachedDocumentName.getText());
+        scenarioDataContainer.putValue("documentName" + currentThread.getId(), firstAttachedDocumentName.getText());
     }
 
     public void deleteFirstAttachedDocumentUsingTrashIcon() {

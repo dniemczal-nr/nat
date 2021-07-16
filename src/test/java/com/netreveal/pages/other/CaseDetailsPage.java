@@ -582,10 +582,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(minorGroupNameField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         minorGroupNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
     }
 
     public boolean isRememberedCardPresent() {
@@ -627,8 +628,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstAttachedDocumentName() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstAttachedFilesRow);
-        scenarioDataContainer.putValue("documentName", firstAttachedDocumentName.getText());
+        scenarioDataContainer.putValue("documentName" + currentThread.getId(), firstAttachedDocumentName.getText());
     }
 
     public void deleteFirstAttachedDocumentUsingTrashIcon() {
@@ -636,8 +638,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedDocumentPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'CaseAttachedFile_DocumentName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]";
+                + scenarioDataContainer.getValue("documentName" + currentThread.getId()) + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -667,14 +670,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToAttachFileFields() {
-        waits.waitForElementVisibility(documentNameField);
+        Thread currentThread = Thread.currentThread();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-        documentNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("documentName", uniqueText);
+        scenarioDataContainer.putValue("documentName" + currentThread.getId(), uniqueText);
         File file = new File("TestFiles/attachments/BEAST.png");
         String absolutePath = file.getAbsolutePath();
-        System.out.println(absolutePath);
-        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'AlertFileURL')]"));
+        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
         ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
         addFile.sendKeys(absolutePath);
     }
@@ -717,10 +718,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToAddPersonalAssociatedPartyField() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(associatedPartyLastNameField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         associatedPartyLastNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("associatedPartyName", uniqueText);
+        scenarioDataContainer.putValue("associatedPartyName" + currentThread.getId(), uniqueText);
     }
 
     public void clickSubmit() {
@@ -728,12 +730,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedAssociatedPartyPresent() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(associatedPartySection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
             String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+                    + scenarioDataContainer.getValue("associatedPartyName" + currentThread.getId()) + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -775,12 +778,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCustomerPresent() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(customersSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
             String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("customerName") + "')]";
+                    + scenarioDataContainer.getValue("customerName" + currentThread.getId()) + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -963,9 +967,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstCaseNameAvailableToSelect() {
+        Thread currentThread = Thread.currentThread();
         String caseName = firstCaseName.getText();
         String selectedCaseName = caseName.substring(7);
-        scenarioDataContainer.putValue("caseName", selectedCaseName);
+        scenarioDataContainer.putValue("caseName" + currentThread.getId(), selectedCaseName);
     }
 
     public void selectFirstCase() {
@@ -1152,13 +1157,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCasePresent() {
+        Thread currentThread = Thread.currentThread();
         int i = 2;
         Boolean found = false;
         waits.waitForElementVisibility(casesSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String caseName = scenarioDataContainer.getValue("caseName");
+            String caseName = scenarioDataContainer.getValue("caseName" + currentThread.getId());
             System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
@@ -1303,9 +1309,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstCaseAvailableToSelect() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstCaseName);
         String firstCase = firstCaseName.getText().substring(7);
-        scenarioDataContainer.putValue("caseName", firstCase);
+        scenarioDataContainer.putValue("caseName" + currentThread.getId(), firstCase);
     }
 
     public void selectFirstCaseAvailableToSelect() {
@@ -1313,11 +1320,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCaseLinkedToTask() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(tasksSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String caseName = scenarioDataContainer.getValue("caseName");
+            String caseName = scenarioDataContainer.getValue("caseName" + currentThread.getId());
             System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
@@ -1330,13 +1338,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void addATaskIfThereIsNoTaskAdded() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(tasksSection);
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
             waits.waitForElementVisibility(descriptionField);
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             descriptionField.sendKeys(uniqueText);
-            scenarioDataContainer.putValue("sampleText", uniqueText);
+            scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
             waits.waitForElementVisibility(taskDueDateTime);
             taskDueDateTime.sendKeys(utils.getSampleDate());
             waits.waitForElementToBeClickableAndClick(saveButton);
@@ -1383,17 +1392,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(attachedFileSection);
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
-            waits.waitForElementVisibility(documentNameField);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-            documentNameField.sendKeys(uniqueText);
-            scenarioDataContainer.putValue("documentName", uniqueText);
-            File file = new File("TestFiles/attachments/BEAST.png");
-            String absolutePath = file.getAbsolutePath();
-            System.out.println(absolutePath);
-            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'AlertFileURL')]"));
-            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-            addFile.sendKeys(absolutePath);
-            waits.waitForElementToBeClickableAndClick(saveButton);
+            fillRequiredToAttachFileFields();
         }
     }
 }

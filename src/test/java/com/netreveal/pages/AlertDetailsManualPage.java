@@ -1189,8 +1189,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedDocumentPresent() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]";
+                + scenarioDataContainer.getValue("documentName" + currentThread.getId()) + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -1199,8 +1200,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToAttachFileFields() {
+        Thread currentThread = Thread.currentThread();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-        scenarioDataContainer.putValue("documentName", uniqueText);
+        scenarioDataContainer.putValue("documentName" + currentThread.getId(), uniqueText);
         File file = new File("TestFiles/attachments/BEAST.png");
         String absolutePath = file.getAbsolutePath();
         WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));

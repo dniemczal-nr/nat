@@ -558,9 +558,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void getAlertIdFromFirstAlert() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstAlert);
         String alertId = firstAlert.getText();
-        scenarioDataContainer.putValue("alertId", alertId);
+        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
     }
 
     public String getAssignment() {
@@ -627,9 +628,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void searchRememberedAlert() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
-        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId" + currentThread.getId()));
     }
 
     public void clickSendEmailIcon() {
