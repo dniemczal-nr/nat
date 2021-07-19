@@ -1191,9 +1191,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isRememberedDocumentPresent() {
         Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(alertStatus);
-        String path = "//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName" + currentThread.getId()) + "')]";
-        return utils.isElementPresent(By.xpath(path));
+        WebElement document = driver.findElement(By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("documentName" + currentThread.getId()) + "')]"));
+        return utils.isElementPresent(document);
     }
 
     public void clickAttachFileButton() {

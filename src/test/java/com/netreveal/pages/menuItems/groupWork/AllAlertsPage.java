@@ -48,7 +48,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
     private WebElement assignedToField;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertID')]")
+    @FindBy(xpath = "//input[contains(@id,'SearchAlertId')]")
     private WebElement searchAlertId;
 
     @FindBy(xpath = "//span[contains(text(),'+/- Columns')]")
