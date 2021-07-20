@@ -791,8 +791,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void selectRememberedCustomer() {
+        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("customerName") + "')]";
+                + scenarioDataContainer.getValue("customerName"+ currentThread.getId()) + "')]";
         waits.waitForElementVisibility(firstEntitiesRow);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -802,8 +803,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getCaseName() {
+        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(caseNameField);
-        scenarioDataContainer.putValue("caseName", caseNameField.getAttribute("value"));
+        scenarioDataContainer.putValue("caseName" + currentThread.getId(), caseNameField.getAttribute("value"));
     }
 
     public boolean isRememberedAccountPresent() {
