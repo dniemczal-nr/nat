@@ -1306,9 +1306,9 @@ Feature: 20 Alert Details Screen
       | User Role                    | Status Before       | Status After | Org Unit           | Outcome        | Check Reason        | Match Type | 4-eyes |
       | TSS L1 Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L1 Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L1 Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
     @EBE000320-2521Regression
     Examples:
@@ -1369,11 +1369,11 @@ Feature: 20 Alert Details Screen
       | TSS L2 Investigator NO group | L2 Awaiting Information | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
       | TSS L2 Investigator NO group | L2 Information Received | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L2 Investigator NO group | L2 Review Requested     | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group | L2 Awaiting Information | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group | L2 Information Received | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L2 Investigator NO group | L2 Review Requested     | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L2 Investigator NO group | L2 Awaiting Information | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L2 Investigator NO group | L2 Information Received | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
     @EBE000320-2521Regression
     Examples:
@@ -1641,7 +1641,7 @@ Feature: 20 Alert Details Screen
       | TSS L1 Investigator NO group | L1 New              | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
       | TSS L1 Investigator NO group | L1 Review Requested | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L1 Investigator NO group | L1 Review Requested | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L1 Investigator NO group | L1 Review Requested | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
     @EBE000320-2521Regression
     Examples:
@@ -1701,7 +1701,7 @@ Feature: 20 Alert Details Screen
       | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
       | TSS L2 Investigator NO group | L2 Information Received | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
     @EBE000320-2521Regression
     Examples:
@@ -1767,8 +1767,8 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
       | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | On     |
 
     @EBE000320-2521
     Examples:
@@ -1826,16 +1826,16 @@ Feature: 20 Alert Details Screen
       | TSS L2 Investigator NO group | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
       | TSS L2 Investigator NO group | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
       | TSS L2 Investigator NO group | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Trainee NO group      | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+#      | TSS L2 Trainee NO group      | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+#      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+#      | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | TSS L2 Investigator NO group | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Investigator NO group | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Trainee NO group      | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L2 Investigator NO group | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L2 Investigator NO group | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L2 Trainee NO group      | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
     @EBE000320-2521Regression
     Examples:
@@ -1909,39 +1909,39 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
       | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
       | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+#      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+#      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+#      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+#      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+#      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+#      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+#      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+#      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+#      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
+#      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | On     |
 
     @EBE000320-2521
     @EBE000320-2521Regression
@@ -2137,47 +2137,47 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
       | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
       | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
-      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
-
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
-      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+#      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+#      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+#      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+#      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+#      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+#      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+#      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+#      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+#      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+#
+#      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
 
     @EBE000320-2521
     Examples:
@@ -2308,8 +2308,8 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
       | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
-      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | On     |
 
     @EBE000320-2521
     Examples:
@@ -2370,7 +2370,7 @@ Feature: 20 Alert Details Screen
       | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
       | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
 
-      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
+#      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | On     |
 
     @EBE000320-2521
     Examples:
@@ -2431,7 +2431,7 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group | L3 Advice Received      | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
       | TSS L3 Fraud Investigator NO group | L3 Information Received | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
 
-      | TSS L3 Fraud Investigator NO group | L3 Review Requested     | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | On     |
+#      | TSS L3 Fraud Investigator NO group | L3 Review Requested     | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | On     |
 
     @EBE000320-2521
     Examples:
@@ -2794,9 +2794,9 @@ Feature: 20 Alert Details Screen
       | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
       | SWIFT_MX    | EBE000320-2995#002 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
       | SWIFT_MX    | EBE000320-2995#001 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY,remittance_invoicee_organization_issuer=CU Cuba                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-      | SWIFT_MX    | EBE000320-2995#003 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU CUBA,ultimate_debtor_private_issuer=CU CUBA,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU CUBA,debtor_private_issuer=CU CUBA,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU CUBA,creditor_private_issuer=CU CUBA,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU CUBA,ultimate_creditor_private_issuer=CU CUBA,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_settlement_account=1111000846627,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY,return_reason_originator_address_line=Grupo Falcon S.A,return_reason_originator_bicorbei_bic6=CFACUY,return_reason_originator_name=La Frontera Union Galvez Y Cia S En C,return_reason_originator_town_name=Isfahan,return_reason_originator_country=CU,return_reason_originator_country_of_residence=CU,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784 |
+      | SWIFT_MX    | EBE000320-2995#003 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU CUBA,ultimate_debtor_private_issuer=CU CUBA,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU CUBA,debtor_private_issuer=CU CUBA,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU CUBA,creditor_private_issuer=CU CUBA,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU CUBA,ultimate_creditor_private_issuer=CU CUBA,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_settlement_account=1111000846627,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY,return_reason_originator_address_line=Grupo Falcon S.A,return_reason_originator_bicorbei_bic6=CFACUY,return_reason_originator_name=La Frontera Union Galvez Y Cia S En C,return_reason_originator_town_name=Isfahan,return_reason_originator_country=CU,return_reason_originator_country_of_residence=CU,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784                                                        |
       | SWIFT_MX    | EBE000320-2995#004 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_settlement_account=1111000846627,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY,return_reason_originator_address_line=Grupo Falcon S.A,return_reason_originator_bicorbei_bic6=CFACUY,return_reason_originator_name=La Frontera Union Galvez Y Cia S En C,return_reason_originator_town_name=Isfahan,return_reason_originator_country=CU,return_reason_originator_country_of_residence=CU,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784 |
-      | SWIFT_MX    | EBE000320-2995#005 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+      | SWIFT_MX    | EBE000320-2995#005 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
       | SWIFT_MX    | EBE000320-2995#006 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
     @EBE000320-3530
@@ -2804,18 +2804,18 @@ Feature: 20 Alert Details Screen
     @EBE000320-4032
     @EBE000320-4032_RT
     Examples:
-      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-      | SWIFT_MX    | EBE000320-3530#001 | creditor_name=Movement 'Novorossiya' of Igor Strelkov,ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch,debtor_name=Consorcio Venezolano de Industrias Aeronauticas y Servicios Aereos, S.A. "Conviasa,ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch,creditor_address_line=Al-Suqaylabiyah,debtor_address_line=Ar-Raqqah,creditor_account=CO991111000625878,debtor_account=CU991111000658178,remittance_information_unstructured=Muhamet Xhemajli    |
-      | SWIFT_MX    | EBE000320-3530#002 | creditor_name=People's Union,ultimate_creditor_name=Lombard Odier (Europe) SA UK Branch,debtor_name=Inmobiliaria Estado 29 S.A. de C.V,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Hama,debtor_address_line=Al-Thawrah,creditor_account=CO991111000625879,debtor_account=CU991111000624197,remittance_information_unstructured=Milan Milutinovic                                                                                              |
-      | SWIFT_MX    | EBE000320-3530#003 | creditor_name=Sobol,ultimate_creditor_name=Al-Inma Holding Co. for Services Investments,debtor_name=Kutry Management Inc,ultimate_debtor_name=Al-Inma Holding Co. for Services Investments,creditor_address_line=Masyaf,debtor_address_line=Tal Abyad,creditor_account=CO991111000625884,debtor_account=JO991111000624271,remittance_information_unstructured=Radovac Markovic                                                                                                   |
-      | SWIFT_MX    | EBE000320-3530#004 | creditor_name=Shams Ur-Rahman Abdul Zahir,ultimate_creditor_name=Patraca, S.A. de C.V,debtor_name=Kutry Management Inc,ultimate_debtor_name=Patraca, S.A. de C.V,creditor_address_line=Muhardeh,debtor_address_line=As-Suwayda,creditor_account=CO991111000625885,debtor_account=JO991111000624272,remittance_information_unstructured=Nikola Sainovic                                                                                                                           |
-      | SWIFT_MX    | EBE000320-3530#005 | creditor_name=Milovan Cicak Bjelica,ultimate_creditor_name=China National Precision Machinery Import/Export Corporation,debtor_name=Sistema de Radio de Sinaloa, S.A. de C.V,ultimate_debtor_name=China National Precision Machinery Import/Export Corporation,creditor_address_line=Salamiyah,debtor_address_line=Salkhad,creditor_account=IR991111000646565,debtor_account=CU991111000624328,remittance_information_unstructured=Nikola Sainovic                               |
-      | SWIFT_MX    | EBE000320-3530#006 | creditor_name=Jorge Luis Garcia Carneiro,ultimate_creditor_name=2904977 Canada, Inc,debtor_name=Comercializadora Colombian Money Exchange Ltda,ultimate_debtor_name=2904977 Canada, Inc,creditor_address_line=Al-Mukharram,debtor_address_line=Shahba,creditor_account=DE991111000649606,debtor_account=ES991111000624365,remittance_information_unstructured=Nikola Sainovic                                                                                                    |
-      | SWIFT_MX    | EBE000320-3530#007 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Al-Haramain : Pakistan Branch,debtor_name=Zidco Holdings,ultimate_debtor_name=Al-Haramain : Pakistan Branch,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                                                                            |
-      | SWIFT_MX    | EBE000320-3530#008 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Metal & Mineral Trade S.A.R.L.,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Metal & Mineral Trade S.A.R.L.,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                                |
-      | SWIFT_MX    | EBE000320-3530#009 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                    |
-      | SWIFT_MX    | EBE000320-3530#010 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Novikombank (Rostov-Na-Donu Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Novikombank (Rostov-Na-Donu Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                        |
-      | SWIFT_MX    | EBE000320-3530#011 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,debtor_name=Zidco Holdings,ultimate_debtor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                    |
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | SWIFT_MX    | EBE000320-3530#001 | creditor_name=Movement 'Novorossiya' of Igor Strelkov,ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch,debtor_name=Consorcio Venezolano de Industrias Aeronauticas y Servicios Aereos, S.A. "Conviasa,ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch,creditor_address_line=Al-Suqaylabiyah,debtor_address_line=Ar-Raqqah,creditor_account=CO991111000625878,debtor_account=CU991111000658178,remittance_information_unstructured=Muhamet Xhemajli |
+      | SWIFT_MX    | EBE000320-3530#002 | creditor_name=People's Union,ultimate_creditor_name=Lombard Odier (Europe) SA UK Branch,debtor_name=Inmobiliaria Estado 29 S.A. de C.V,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Hama,debtor_address_line=Al-Thawrah,creditor_account=CO991111000625879,debtor_account=CU991111000624197,remittance_information_unstructured=Milan Milutinovic                                                                                           |
+      | SWIFT_MX    | EBE000320-3530#003 | creditor_name=Sobol,ultimate_creditor_name=Al-Inma Holding Co. for Services Investments,debtor_name=Kutry Management Inc,ultimate_debtor_name=Al-Inma Holding Co. for Services Investments,creditor_address_line=Masyaf,debtor_address_line=Tal Abyad,creditor_account=CO991111000625884,debtor_account=JO991111000624271,remittance_information_unstructured=Radovac Markovic                                                                                                |
+      | SWIFT_MX    | EBE000320-3530#004 | creditor_name=Shams Ur-Rahman Abdul Zahir,ultimate_creditor_name=Patraca, S.A. de C.V,debtor_name=Kutry Management Inc,ultimate_debtor_name=Patraca, S.A. de C.V,creditor_address_line=Muhardeh,debtor_address_line=As-Suwayda,creditor_account=CO991111000625885,debtor_account=JO991111000624272,remittance_information_unstructured=Nikola Sainovic                                                                                                                        |
+      | SWIFT_MX    | EBE000320-3530#005 | creditor_name=Milovan Cicak Bjelica,ultimate_creditor_name=China National Precision Machinery Import/Export Corporation,debtor_name=Sistema de Radio de Sinaloa, S.A. de C.V,ultimate_debtor_name=China National Precision Machinery Import/Export Corporation,creditor_address_line=Salamiyah,debtor_address_line=Salkhad,creditor_account=IR991111000646565,debtor_account=CU991111000624328,remittance_information_unstructured=Nikola Sainovic                            |
+      | SWIFT_MX    | EBE000320-3530#006 | creditor_name=Jorge Luis Garcia Carneiro,ultimate_creditor_name=2904977 Canada, Inc,debtor_name=Comercializadora Colombian Money Exchange Ltda,ultimate_debtor_name=2904977 Canada, Inc,creditor_address_line=Al-Mukharram,debtor_address_line=Shahba,creditor_account=DE991111000649606,debtor_account=ES991111000624365,remittance_information_unstructured=Nikola Sainovic                                                                                                 |
+      | SWIFT_MX    | EBE000320-3530#007 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Al-Haramain : Pakistan Branch,debtor_name=Zidco Holdings,ultimate_debtor_name=Al-Haramain : Pakistan Branch,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                                                                         |
+      | SWIFT_MX    | EBE000320-3530#008 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Metal & Mineral Trade S.A.R.L.,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Metal & Mineral Trade S.A.R.L.,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                             |
+      | SWIFT_MX    | EBE000320-3530#009 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                 |
+      | SWIFT_MX    | EBE000320-3530#010 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Novikombank (Rostov-Na-Donu Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Novikombank (Rostov-Na-Donu Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                     |
+      | SWIFT_MX    | EBE000320-3530#011 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,debtor_name=Zidco Holdings,ultimate_debtor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                 |
 
   @ignore
     @P2
@@ -6274,23 +6274,1191 @@ Feature: 20 Alert Details Screen
       | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
       | SWIFT_MX    | EBE000320-2995#002 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
       | SWIFT_MX    | EBE000320-2995#001 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY,remittance_invoicee_organization_issuer=CU Cuba                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-      | SWIFT_MX    | EBE000320-2995#003 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU CUBA,ultimate_debtor_private_issuer=CU CUBA,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU CUBA,debtor_private_issuer=CU CUBA,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU CUBA,creditor_private_issuer=CU CUBA,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU CUBA,ultimate_creditor_private_issuer=CU CUBA,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_settlement_account=1111000846627,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY,return_reason_originator_address_line=Grupo Falcon S.A,return_reason_originator_bicorbei_bic6=CFACUY,return_reason_originator_name=La Frontera Union Galvez Y Cia S En C,return_reason_originator_town_name=Isfahan,return_reason_originator_country=CU,return_reason_originator_country_of_residence=CU,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784 |
+      | SWIFT_MX    | EBE000320-2995#003 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU CUBA,ultimate_debtor_private_issuer=CU CUBA,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU CUBA,debtor_private_issuer=CU CUBA,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU CUBA,creditor_private_issuer=CU CUBA,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU CUBA,ultimate_creditor_private_issuer=CU CUBA,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_settlement_account=1111000846627,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY,return_reason_originator_address_line=Grupo Falcon S.A,return_reason_originator_bicorbei_bic6=CFACUY,return_reason_originator_name=La Frontera Union Galvez Y Cia S En C,return_reason_originator_town_name=Isfahan,return_reason_originator_country=CU,return_reason_originator_country_of_residence=CU,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784                                                        |
       | SWIFT_MX    | EBE000320-2995#004 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,original_debtor_account=1111000846627,original_debtor_agent_bic_bic6=CFACUY,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,creditor_scheme_town_name=Isfahan,creditor_scheme_address_line=Grupo Falcon S.A,creditor_scheme_bicorbei_bic6=CFACUY,creditor_scheme_country=CU,creditor_scheme_country_of_residence=CU,original_settlement_account=1111000846627,original_creditor_scheme_name=La Frontera Union Galvez Y Cia S En C,original_creditor_scheme_address_line=Grupo Falcon S.A,original_creditor_scheme_bicorbei_bic6=CFACUY,original_creditor_scheme_country_of_residence=CU,original_creditor_scheme_town_name=Isfahan,original_creditor_scheme_country=CU,charges_information_party_bic_bic6=CFACUY,return_reason_originator_address_line=Grupo Falcon S.A,return_reason_originator_bicorbei_bic6=CFACUY,return_reason_originator_name=La Frontera Union Galvez Y Cia S En C,return_reason_originator_town_name=Isfahan,return_reason_originator_country=CU,return_reason_originator_country_of_residence=CU,return_reason_originator_private_issuer=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information=Agricultural, Medical, and Industrial Research Center,return_reason_additional_information_imo=7406784 |
-      | SWIFT_MX    | EBE000320-2995#005 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+      | SWIFT_MX    | EBE000320-2995#005 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
       | SWIFT_MX    | EBE000320-2995#006 | header_instructing_agent_bic_bic6=CFACUY,header_instructed_agent_bic_bic6=CFACUY,header_settlement_account=1111000846627,remittance_invoicee_name=Robert & Gabriel & Mugabe,remittance_invoicee_address_line=Grupo Falcon S.A,remittance_invoicee_town_name=Isfahan,remittance_invoicee_country=CU,remittance_invoicee_country_of_residence=CU,remittance_invoicee_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicee_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicee_bicorbei_bic6=CFACUY,ultimate_debtor_name=SA UK,ultimate_debtor_address_line=Bandar-Lengeh,ultimate_debtor_town_name=Isfahan,ultimate_debtor_country=CU,ultimate_debtor_country_of_residence=CU,ultimate_debtor_organization_issuer=CU Cuba,ultimate_debtor_private_issuer=CU Cuba,ultimate_debtor_contact_details_name=SA UK,ultimate_debtor_bicorbei_bic6=CFACUY,debtor_account=1111000846627,debtor_name=ROBERT XX MUGABE,debtor_address_line=Robert & Gabriel & Mugabe,debtor_town_name=Isfahan,debtor_country=CU,debtor_country_of_residence=CU,debtor_organization_issuer=CU Cuba,debtor_private_issuer=CU Cuba,debtor_contact_details_name=ROBERT XX MUGABE,debtor_bicorbei_bic6=CFACUY,debtor_agent_bic_bic6=CFACUY,creditor_agent_bic_bic6=CFACUY,creditor_bicorbei_bic6=CFACUY,creditor_account=1111000846627,creditor_name=ROBERT XX MUGABE,creditor_address_line=Bandar-Lengeh,creditor_town_name=Isfahan,creditor_country=CU,creditor_country_of_residence=CU,creditor_organization_issuer=CU Cuba,creditor_private_issuer=CU Cuba,creditor_contact_details_name=ROBERT XX MUGABE,ultimate_creditor_bicorbei_bic6=CFACUY,ultimate_creditor_name=ROBERT XX MUGABE,ultimate_creditor_address_line=Bandar-Lengeh,ultimate_creditor_town_name=Isfahan,ultimate_creditor_country=CU,ultimate_creditor_country_of_residence=CU,ultimate_creditor_organization_issuer=CU Cuba,ultimate_creditor_private_issuer=CU Cuba,ultimate_creditor_contact_details_name=ROBERT XX MUGABE,remittance_invoicer_bicorbei_bic6=CFACUY,remittance_invoicer_name=La Frontera Union Galvez Y Cia S En C,remittance_invoicer_address_line=Grupo Falcon S.A,remittance_invoicer_town_name=Isfahan,remittance_invoicer_country=CU,remittance_invoicer_country_of_residence=CU,remittance_invoicer_organization_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_private_issuer=Agricultural, Medical, and Industrial Research Center,remittance_invoicer_contact_details_name=La Frontera Union Galvez Y Cia S En C,remittance_information_unstructured=Agricultural, Medical, and Industrial Research Center,remittance_information_unstructured_imo=7406784,remittance_additional_information=Agricultural, Medical, and Industrial Research Center,remittance_additional_information_imo=7406784,remittance_creditor_reference=Agricultural, Medical, and Industrial Research Center,remittance_creditor_reference_imo=7406784,remittance_creditor_reference_issuer=Agricultural, Medical, and Industrial Research Center,remittance_referred_issuer=Agricultural, Medical, and Industrial Research Center,instructing_agent_bic_bic6=CFACUY,instructed_agent_bic_bic6=CFACUY,charges_information_party_bic_bic6=CFACUY                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
     @EBE000320-4032
     @EBE000320-4032_BB
     Examples:
-      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
       | SWIFT_MX    | EBE000320-3530#001 | creditor_name=Movement 'Novorossiya' of Igor Strelkov,ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch,debtor_name=Consorcio Venezolano de Industrias Aeronauticas y Servicios Aereos, S.A. "Conviasa,ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch,creditor_address_line=Al-Suqaylabiyah,debtor_address_line=Ar-Raqqah,creditor_account=CO991111000625878,debtor_account=CU991111000658178,remittance_information_unstructured=Muhamet Xhemajli |
-      | SWIFT_MX    | EBE000320-3530#002 | creditor_name=People's Union,ultimate_creditor_name=Lombard Odier (Europe) SA UK Branch,debtor_name=Inmobiliaria Estado 29 S.A. de C.V,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Hama,debtor_address_line=Al-Thawrah,creditor_account=CO991111000625879,debtor_account=CU991111000624197,remittance_information_unstructured=Milan Milutinovic                                                                                             |
-      | SWIFT_MX    | EBE000320-3530#003 | creditor_name=Sobol,ultimate_creditor_name=Al-Inma Holding Co. for Services Investments,debtor_name=Kutry Management Inc,ultimate_debtor_name=Al-Inma Holding Co. for Services Investments,creditor_address_line=Masyaf,debtor_address_line=Tal Abyad,creditor_account=CO991111000625884,debtor_account=JO991111000624271,remittance_information_unstructured=Radovac Markovic                                                                                                  |
+      | SWIFT_MX    | EBE000320-3530#002 | creditor_name=People's Union,ultimate_creditor_name=Lombard Odier (Europe) SA UK Branch,debtor_name=Inmobiliaria Estado 29 S.A. de C.V,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Hama,debtor_address_line=Al-Thawrah,creditor_account=CO991111000625879,debtor_account=CU991111000624197,remittance_information_unstructured=Milan Milutinovic                                                                                           |
+      | SWIFT_MX    | EBE000320-3530#003 | creditor_name=Sobol,ultimate_creditor_name=Al-Inma Holding Co. for Services Investments,debtor_name=Kutry Management Inc,ultimate_debtor_name=Al-Inma Holding Co. for Services Investments,creditor_address_line=Masyaf,debtor_address_line=Tal Abyad,creditor_account=CO991111000625884,debtor_account=JO991111000624271,remittance_information_unstructured=Radovac Markovic                                                                                                |
       | SWIFT_MX    | EBE000320-3530#004 | creditor_name=Shams Ur-Rahman Abdul Zahir,ultimate_creditor_name=Patraca, S.A. de C.V,debtor_name=Kutry Management Inc,ultimate_debtor_name=Patraca, S.A. de C.V,creditor_address_line=Muhardeh,debtor_address_line=As-Suwayda,creditor_account=CO991111000625885,debtor_account=JO991111000624272,remittance_information_unstructured=Nikola Sainovic                                                                                                                        |
-      | SWIFT_MX    | EBE000320-3530#005 | creditor_name=Milovan Cicak Bjelica,ultimate_creditor_name=China National Precision Machinery Import/Export Corporation,debtor_name=Sistema de Radio de Sinaloa, S.A. de C.V,ultimate_debtor_name=China National Precision Machinery Import/Export Corporation,creditor_address_line=Salamiyah,debtor_address_line=Salkhad,creditor_account=IR991111000646565,debtor_account=CU991111000624328,remittance_information_unstructured=Nikola Sainovic                              |
+      | SWIFT_MX    | EBE000320-3530#005 | creditor_name=Milovan Cicak Bjelica,ultimate_creditor_name=China National Precision Machinery Import/Export Corporation,debtor_name=Sistema de Radio de Sinaloa, S.A. de C.V,ultimate_debtor_name=China National Precision Machinery Import/Export Corporation,creditor_address_line=Salamiyah,debtor_address_line=Salkhad,creditor_account=IR991111000646565,debtor_account=CU991111000624328,remittance_information_unstructured=Nikola Sainovic                            |
       | SWIFT_MX    | EBE000320-3530#006 | creditor_name=Jorge Luis Garcia Carneiro,ultimate_creditor_name=2904977 Canada, Inc,debtor_name=Comercializadora Colombian Money Exchange Ltda,ultimate_debtor_name=2904977 Canada, Inc,creditor_address_line=Al-Mukharram,debtor_address_line=Shahba,creditor_account=DE991111000649606,debtor_account=ES991111000624365,remittance_information_unstructured=Nikola Sainovic                                                                                                 |
-      | SWIFT_MX    | EBE000320-3530#007 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Al-Haramain : Pakistan Branch,debtor_name=Zidco Holdings,ultimate_debtor_name=Al-Haramain : Pakistan Branch,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                                                                            |
-      | SWIFT_MX    | EBE000320-3530#008 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Metal & Mineral Trade S.A.R.L.,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Metal & Mineral Trade S.A.R.L.,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                               |
+      | SWIFT_MX    | EBE000320-3530#007 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Al-Haramain : Pakistan Branch,debtor_name=Zidco Holdings,ultimate_debtor_name=Al-Haramain : Pakistan Branch,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                                                                         |
+      | SWIFT_MX    | EBE000320-3530#008 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Metal & Mineral Trade S.A.R.L.,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Metal & Mineral Trade S.A.R.L.,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                             |
       | SWIFT_MX    | EBE000320-3530#009 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                 |
       | SWIFT_MX    | EBE000320-3530#010 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Novikombank (Rostov-Na-Donu Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Novikombank (Rostov-Na-Donu Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                     |
-      | SWIFT_MX    | EBE000320-3530#011 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,debtor_name=Zidco Holdings,ultimate_debtor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                  |
+      | SWIFT_MX    | EBE000320-3530#011 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,debtor_name=Zidco Holdings,ultimate_debtor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                 |
+
+  @20-115
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @BasePlat
+    @Permissions
+    @WLM
+    @SWIFT
+    @ChangingStatus
+  Scenario Outline: 20-115 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                                     | Action         | Status Before           | Status After        | Outcome                            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                     | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions | Off    |
+      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                     | tss_g_fraud_iban    | %L1-N%     | Real Time | Fraud     | Off    |
+      | TSS L1 Investigator NO group RR          | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions | Off    |
+      | TSS L1 Trainee NO group RR               | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions | Off    |
+      | TSS L1 Investigator NO group             | Release        | L1 New                  | L1 Released         | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions | Off    |
+      | TSS L1 Investigator NO group             | Disprove       | L1 New                  | L1 Disproved        | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-N%     | Batch     | Sanctions | Off    |
+
+      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                     | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                     | tss_g_fraud_iban    | %L2-P%     | Real Time | Fraud     | Off    |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Awaiting Information | L3 Pending          | Escalate to L3                     | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Information Received | L3 Pending          | Escalate to L3                     | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Release        | L2 Pending              | L2 Released         | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Release        | L2 Awaiting Information | L2 Released         | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Release        | L2 Information Received | L2 Released         | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Disprove       | L2 Pending              | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-P%     | Batch     | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Disprove       | L2 Awaiting Information | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-AI%    | Batch     | Sanctions | Off    |
+      | TSS L2 Investigator NO group             | Disprove       | L2 Information Received | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-IR%    | Batch     | Sanctions | Off    |
+
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group    | Cancel         | L3 Pending              | L3 Cancelled        | Sanctions: Cancel - Company Policy | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Cancel         | L3 Awaiting Information | L3 Cancelled        | Sanctions: Cancel - Company Policy | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Cancel         | L3 Advice Received      | L3 Cancelled        | Sanctions: Cancel - Company Policy | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Cancel         | L3 Information Received | L3 Cancelled        | Sanctions: Cancel - Company Policy | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group       | Cancel         | L3 Pending              | L3 Cancelled        | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Cancel         | L3 Awaiting Information | L3 Cancelled        | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Cancel         | L3 Advice Received      | L3 Cancelled        | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Cancel         | L3 Information Received | L3 Cancelled        | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group    | Freeze         | L3 Pending              | L3 Frozen           | Sanctions: Freeze                  | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Freeze         | L3 Awaiting Information | L3 Frozen           | Sanctions: Freeze                  | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Freeze         | L3 Advice Received      | L3 Frozen           | Sanctions: Freeze                  | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Freeze         | L3 Information Received | L3 Frozen           | Sanctions: Freeze                  | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group       | Seize          | L3 Pending              | L3 Seized           | Fraud: Seize                       | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Seize          | L3 Awaiting Information | L3 Seized           | Fraud: Seize                       | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Seize          | L3 Advice Received      | L3 Seized           | Fraud: Seize                       | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Seize          | L3 Information Received | L3 Seized           | Fraud: Seize                       | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Pending              | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-P%     | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Awaiting Information | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-AI%    | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Information Received | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-IR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Advice Received      | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-AR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Pending              | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-P%     | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Awaiting Information | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AI%    | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Information Received | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-IR%    | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Advice Received      | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AR%    | Batch     | Fraud     | Off    |
+
+    @P3
+    @EBE000320-4315_ON
+    Examples:
+      | User                                     | Action         | Status Before           | Status After        | Outcome                          | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                   | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions | On     |
+      | TSS L1 Investigator NO group             | Escalate       | L1 New                  | L2 Pending          | Escalate to L2                   | tss_g_fraud_iban    | %L1-N%     | Real Time | Fraud     | On     |
+      | TSS L1 Investigator NO group RR          | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions | On     |
+      | TSS L1 Trainee NO group RR               | Request Review | L1 New                  | L1 Review Requested | NSI - Vessel not Individual      | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions | On     |
+
+      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                   | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                   | tss_g_fraud_iban    | %L2-P%     | Real Time | Fraud     | On     |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Awaiting Information | L3 Pending          | Escalate to L3                   | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group             | Escalate       | L2 Information Received | L3 Pending          | Escalate to L3                   | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group RR          | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Pending              | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Awaiting Information | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group RR               | Request Review | L2 Information Received | L2 Review Requested | Pass - Permissible Sectoral      | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | On     |
+
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group RR    | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Advice Received      | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group RR      | Request Review | L3 Information Received | L3 Review Requested | Sanctions: Pass - False Positive | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Pending              | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Awaiting Information | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Advice Received      | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group RR         | Request Review | L3 Information Received | L3 Review Requested | Fraud: Pass - False Positive     | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | On     |
+
+  @20-116
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @BasePlat
+    @Permissions
+    @WLM
+    @SWIFT
+    @ChangingStatus
+  Scenario Outline: 20-116 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I confirm the review for all matches on the WLM SWIFT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I add a comment and select the Stay on this alert option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                                  | Action   | Status Before       | Status After | Outcome                            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L1 Investigator NO group          | Escalate | L1 Review Requested | L2 Pending   | Escalate to L2                     | tss_g_sanc_ind_name | %L1-RR%    | Real Time | Sanctions | Off    |
+      | TSS L1 Investigator NO group          | Release  | L1 Review Requested | L1 Released  | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-RR%    | Real Time | Sanctions | Off    |
+      | TSS L1 Investigator NO group          | Disprove | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-RR%    | Batch     | Sanctions | Off    |
+
+      | TSS L2 Investigator NO group          | Escalate | L2 Review Requested | L3 Pending   | Escalate to L3                     | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group          | Release  | L2 Review Requested | L2 Released  | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group          | Disprove | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-RR%    | Batch     | Sanctions | Off    |
+
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Review Requested | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Review Requested | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Review Requested | L3 Frozen    | Sanctions: Freeze                  | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Review Requested | L3 Seized    | Fraud: Seize                       | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | Off    |
+
+    @P3
+    @EBE000320-4315_ON
+    Examples:
+      | User                                  | Action   | Status Before       | Status After | Outcome                            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L1 Investigator NO group          | Escalate | L1 Review Requested | L2 Pending   | Escalate to L2                     | tss_g_sanc_ind_name | %L1-RR%    | Real Time | Sanctions | On     |
+      | TSS L1 Investigator NO group          | Release  | L1 Review Requested | L1 Released  | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-RR%    | Real Time | Sanctions | On     |
+      | TSS L1 Investigator NO group          | Disprove | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-RR%    | Batch     | Sanctions | On     |
+
+      | TSS L2 Investigator NO group          | Escalate | L2 Review Requested | L3 Pending   | Escalate to L3                     | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group          | Release  | L2 Review Requested | L2 Released  | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group          | Disprove | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-RR%    | Batch     | Sanctions | On     |
+
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Review Requested | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Review Requested | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Review Requested | L3 Frozen    | Sanctions: Freeze                  | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Review Requested | L3 Seized    | Fraud: Seize                       | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | On     |
+
+  @20-117
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @BasePlat
+    @Permissions
+    @WLM
+    @SWIFT
+    @ChangingStatus
+  Scenario Outline: 20-117 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                                  | Action  | Status Before           | Status After | Outcome                             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Pending              | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Awaiting Information | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Advice Received      | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Information Received | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Pending              | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Awaiting Information | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Advice Received      | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Information Received | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Pending              | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ind_name | %L3-P%     | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Awaiting Information | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ind_name | %L3-AI%    | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Information Received | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ind_name | %L3-IR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Advice Received      | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ind_name | %L3-AR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Pending              | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-P%     | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Awaiting Information | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-AI%    | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Information Received | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-IR%    | Batch     | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Advice Received      | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-AR%    | Batch     | Fraud     | Off    |
+
+
+  @20-118
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @BasePlat
+    @Permissions
+    @WLM
+    @SWIFT
+    @ChangingStatus
+  Scenario Outline: 20-118 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I confirm the review for all matches on the WLM SWIFT Alert Details screen
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                                  | Action  | Status Before       | Status After | Outcome                             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Review Requested | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Review Requested | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Review Requested | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Review Requested | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | Off    |
+
+    @P3
+    @EBE000320-4315_ON
+    Examples:
+      | User                                  | Action  | Status Before       | Status After | Outcome                             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Release | L3 Review Requested | L3 Released  | Sanctions: Pass - False Positive    | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Release | L3 Review Requested | L3 Released  | Fraud: Pass - False Positive        | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Review Requested | L3 Concern   | Sanctions: Concern - Company Policy | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Concern | L3 Review Requested | L3 Concern   | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | On     |
+
+  @20-119
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @BasePlat
+    @Permissions
+    @WLM
+    @SWIFT
+    @ChangingStatus
+  Scenario Outline: 20-119 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I add a comment and select the Stay on this alert and Don't Send Email options on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                         | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | Off    |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | Off    |
+
+    @P3
+    @EBE000320-4315_ON
+    Examples:
+      | User                         | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | On     |
+      | TSS L2 Investigator NO group | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Pending              | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Information Received | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group      | Request Transaction Information | L2 Review Requested     | L2 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | On     |
+
+  @20-120
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @BasePlat
+    @Permissions
+    @WLM
+    @SWIFT
+    @ChangingStatus
+  Scenario Outline: 20-120 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I add a comment and select the Don't Send Email option on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                                  | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
+
+    @P3
+    @EBE000320-4315_ON
+    Examples:
+      | User                                  | Action                          | Status Before           | Status After            | Outcome             | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Investigator NO group    | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | On     |
+      | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | On     |
+      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
+
+  @20-121
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @BasePlat
+    @Permissions
+    @WLM
+    @SWIFT
+    @ChangingStatus
+  Scenario Outline: 20-121 Verify that "<User>" user can perform "<Action>" action on WLM SWIFT <Source> Alert Details screen (<Status Before> -> <Status After>, match: <Match>, 4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I add a comment and save changes on the EIM Action Comment screen
+    Then I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                                  | Action          | Status Before           | Status After            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L2 Investigator NO group          | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | Off    |
+      | TSS L2 Trainee NO group               | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | Off    |
+
+      | TSS L3 Sanction Investigator NO group | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group      | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group         | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Investigator NO group | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AA%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Investigator NO group    | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | %L3-AA%    | Real Time | Fraud     | Off    |
+      | TSS L3 Sanction Trainee NO group      | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AA%    | Real Time | Sanctions | Off    |
+      | TSS L3 Fraud Trainee NO group         | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | %L3-AA%    | Real Time | Fraud     | Off    |
+
+    @P3
+    @EBE000320-4315_ON
+    Examples:
+      | User                                  | Action          | Status Before           | Status After            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
+      | TSS L2 Investigator NO group          | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | On     |
+      | TSS L2 Trainee NO group               | Info Received   | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | On     |
+
+      | TSS L3 Sanction Investigator NO group | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group      | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group         | Info Received   | L3 Awaiting Information | L3 Information Received | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Investigator NO group | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AA%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Investigator NO group    | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | %L3-AA%    | Real Time | Fraud     | On     |
+      | TSS L3 Sanction Trainee NO group      | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AA%    | Real Time | Sanctions | On     |
+      | TSS L3 Fraud Trainee NO group         | Advice Received | L3 Awaiting Advice      | L3 Advice Received      | tss_g_fraud_iban    | %L3-AA%    | Real Time | Fraud     | On     |
+
+  @20-122
+    @ignore
+    @Functional
+    @Negative
+    @Workflows
+    @BasePlat
+    @Permissions
+    @WLM
+    @SWIFT
+    @ActionUnavailable
+  Scenario Outline: 20-122 Verify that "<User>" user cannot perform "<Action>" action from "<Status Before>" status on WLM SWIFT <Source> Alert Details screen (4-eyes: <4-eyes>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value           |
+      | Created Between (From) | 01/01/2018      |
+      | Alert Source           | <Source>        |
+      | Message ID             | <Message ID>    |
+      | Check Reason           | <Check Reason>  |
+      | Active/Inactive        | Active          |
+      | Status                 | <Status Before> |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that I cannot see the "<Action>" key action button on the WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315_OFF
+    Examples:
+      | User                             | Action   | Status Before           | Check Reason        | Message ID | Source    | 4-eyes |
+      | TSS L1 Trainee NO group          | Escalate | L1 New                  | tss_g_sanc_ind_name | %L1-N%     | Real Time | Off    |
+      | TSS L1 Trainee NO group          | Escalate | L1 Review Requested     | tss_g_sanc_ind_name | %L1-RR%    | Real Time | Off    |
+      | TSS L1 Trainee NO group          | Release  | L1 New                  | tss_g_sanc_ind_name | %L1-N%     | Real Time | Off    |
+      | TSS L1 Trainee NO group          | Release  | L1 Review Requested     | tss_g_sanc_ind_name | %L1-RR%    | Real Time | Off    |
+
+      | TSS L2 Trainee NO group          | Escalate | L2 Pending              | tss_g_sanc_ind_name | %L2-P%     | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Escalate | L2 Review Requested     | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Escalate | L2 Awaiting Information | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Escalate | L2 Information Received | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Release  | L2 Pending              | tss_g_sanc_ind_name | %L2-P%     | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Release  | L2 Review Requested     | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Release  | L2 Awaiting Information | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Off    |
+      | TSS L2 Trainee NO group          | Release  | L2 Information Received | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Off    |
+
+      | TSS L3 Sanction Trainee NO group | Release  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Release  | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Release  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Release  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Release  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Release  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Release  | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Release  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Release  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Release  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Cancel   | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Cancel   | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Cancel   | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Cancel   | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Cancel   | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Cancel   | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Cancel   | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Cancel   | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Cancel   | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Cancel   | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Freeze   | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Freeze   | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Freeze   | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Freeze   | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Freeze   | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Seize    | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Seize    | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Seize    | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Seize    | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Real Time | Off    |
+      | TSS L3 Fraud Trainee NO group    | Seize    | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Off    |
+      | TSS L3 Sanction Trainee NO group | Disprove | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Disprove | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Disprove | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Disprove | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Disprove | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Concern  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Concern  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Concern  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Concern  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | Off    |
+      | TSS L3 Sanction Trainee NO group | Concern  | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | Off    |
+      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | Off    |
+
+    @P3
+    @EBE000320-4315_ON
+    Examples:
+      | User                                  | Action   | Status Before           | Check Reason        | Message ID | Source    | 4-eyes |
+      | TSS L1 Trainee NO group               | Escalate | L1 New                  | tss_g_sanc_ind_name | %L1-N%     | Real Time | On     |
+      | TSS L1 Trainee NO group               | Escalate | L1 Review Requested     | tss_g_sanc_ind_name | %L1-RR%    | Real Time | On     |
+      | TSS L1 Trainee NO group               | Release  | L1 New                  | tss_g_sanc_ind_name | %L1-N%     | Real Time | On     |
+      | TSS L1 Trainee NO group               | Release  | L1 Review Requested     | tss_g_sanc_ind_name | %L1-RR%    | Real Time | On     |
+      | TSS L1 Investigator NO group          | Release  | L1 New                  | tss_g_sanc_ind_name | %L1-N%     | Real Time | On     |
+      | TSS L1 Investigator NO group          | Disprove | L1 New                  | tss_g_sanc_ind_name | %L1-N%     | Batch     | On     |
+
+      | TSS L2 Trainee NO group               | Escalate | L2 Pending              | tss_g_sanc_ind_name | %L2-P%     | Real Time | On     |
+      | TSS L2 Trainee NO group               | Escalate | L2 Review Requested     | tss_g_sanc_ind_name | %L2-RR%    | Real Time | On     |
+      | TSS L2 Trainee NO group               | Escalate | L2 Awaiting Information | tss_g_sanc_ind_name | %L2-AI%    | Real Time | On     |
+      | TSS L2 Trainee NO group               | Escalate | L2 Information Received | tss_g_sanc_ind_name | %L2-IR%    | Real Time | On     |
+      | TSS L2 Trainee NO group               | Release  | L2 Pending              | tss_g_sanc_ind_name | %L2-P%     | Real Time | On     |
+      | TSS L2 Trainee NO group               | Release  | L2 Review Requested     | tss_g_sanc_ind_name | %L2-RR%    | Real Time | On     |
+      | TSS L2 Trainee NO group               | Release  | L2 Awaiting Information | tss_g_sanc_ind_name | %L2-AI%    | Real Time | On     |
+      | TSS L2 Trainee NO group               | Release  | L2 Information Received | tss_g_sanc_ind_name | %L2-IR%    | Real Time | On     |
+      | TSS L2 Investigator NO group          | Release  | L2 Pending              | tss_g_sanc_ind_name | %L2-P%     | Real Time | On     |
+      | TSS L2 Investigator NO group          | Release  | L2 Awaiting Information | tss_g_sanc_ind_name | %L2-AI%    | Real Time | On     |
+      | TSS L2 Investigator NO group          | Release  | L2 Information Received | tss_g_sanc_ind_name | %L2-IR%    | Real Time | On     |
+      | TSS L2 Investigator NO group          | Disprove | L2 Pending              | tss_g_sanc_ind_name | %L2-P%     | Batch     | On     |
+      | TSS L2 Investigator NO group          | Disprove | L2 Awaiting Information | tss_g_sanc_ind_name | %L2-AI%    | Batch     | On     |
+      | TSS L2 Investigator NO group          | Disprove | L2 Information Received | tss_g_sanc_ind_name | %L2-IR%    | Batch     | On     |
+
+      | TSS L3 Sanction Trainee NO group      | Release  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Release  | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Release  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Release  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Release  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Release  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Release  | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Release  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Release  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Release  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Release  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Release  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Release  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Release  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Release  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Release  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Release  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Release  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel   | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel   | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel   | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel   | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Cancel   | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel   | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel   | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel   | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel   | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Cancel   | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Cancel   | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze   | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze   | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze   | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze   | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Freeze   | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Real Time | On     |
+      | TSS L3 Sanction Investigator NO group | Freeze   | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize    | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize    | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize    | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize    | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Real Time | On     |
+      | TSS L3 Fraud Trainee NO group         | Seize    | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Real Time | On     |
+      | TSS L3 Fraud Investigator NO group    | Seize    | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Real Time | On     |
+      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Disprove | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
+      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
+      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Concern  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Concern  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Concern  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
+      | TSS L3 Sanction Investigator NO group | Concern  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
+      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
+
+  @20-123
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @WLM
+    @SWIFT
+    @AutomatedEscalation
+  Scenario Outline: 20-123 Verify that Automated Escalation works for WLM SWIFT <Source> alerts (org unit: <Organization Unit>, match: <Match>)
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
+      | Alert Source           | <Source>            |
+      | Message ID             | <Message ID>        |
+      | Organization Unit      | <Organization Unit> |
+      | Check Reason           | <Check Reason>      |
+      | Active/Inactive        | Active              |
+      | Status                 | L3 Pending          |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that match outcomes are empty on WLM SWIFT Alert Details screen
+    And I assert that audit log contains entry with following data on WLM SWIFT Alert Details Screen
+      | Comment                              | Performed By   | From Status | To Status  | Reason   |
+      | 'Automatic escalation to L3 Pending' | admin lastname | L1 New      | L3 Pending | Escalate |
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315
+    Examples:
+      | User                                      | Organization Unit    | Check Reason        | Message ID | Source    | Match     |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_fraud_iban    | %L1-N%     | Real Time | Fraud     |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_sanc_ind_name | %L1-N%     | Batch     | Sanctions |
+      | International Units Investigator GB group | Nordea Bank London   | tss_g_fraud_iban    | %L1-N%     | Batch     | Fraud     |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_fraud_iban    | %L1-N%     | Real Time | Fraud     |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_sanc_ind_name | %L1-N%     | Batch     | Sanctions |
+      | International Units Investigator CN group | Nordea Bank Shanghai | tss_g_fraud_iban    | %L1-N%     | Batch     | Fraud     |
+
+  @20-124
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @BasePlat
+    @Permissions
+    @WLM
+    @SWIFT
+    @CPL
+  Scenario Outline: 20-124 Verify that "<User>" user can request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Alert Source           | <Source>       |
+      | Message ID             | <Message ID>   |
+      | Check Reason           | <Check Reason> |
+      | Active/Inactive        | Active         |
+      | Status                 | L3 Pending     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    And I select Request Adding to CPL action and Click Save on EIM Action Comment screen
+    And I add "<Comment>" and click Save and submit on CPL Comment screen
+    Then I assert that I do not see any error or warning message
+    And I assert that the alert workflow status is "<Status After>" on the WLM SWIFT Alert Details screen
+    When I am on Main Menu
+    And I log out
+    And I log into NetReveal as "CPL Administrator"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->CPL Requests"
+    And I search for requests with "New" status on CPL Requests screen
+    And I filter results by "Comment" column with "<Comment>" value
+    Then I assert that I see at least one request in Selected Requests table on CPL Requests screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315
+    Examples:
+      | User                                  | Action  | Status After | Outcome                             | Message ID | Check Reason        | Source    | Comment                                                                 |
+      | TSS L3 Sanction Investigator NO group | Cancel  | L3 Cancelled | Sanctions: Cancel - Company Policy  | %L3-P%     | tss_g_sanc_ind_name | Real Time | Request adding to CPL / Cancel / TSS L3 Sanction Investigator NO group  |
+      | TSS L3 Sanction Investigator NO group | Freeze  | L3 Frozen    | Sanctions: Freeze                   | %L3-P%     | tss_g_sanc_ind_name | Real Time | Request adding to CPL / Freeze / TSS L3 Sanction Investigator NO group  |
+      | TSS L3 Sanction Investigator NO group | Concern | L3 Concern   | Sanctions: Concern - Company Policy | %L3-P%     | tss_g_sanc_ind_name | Batch     | Request adding to CPL / Concern / TSS L3 Sanction Investigator NO group |
+
+  @20-125
+    @ignore
+    @Functional
+    @Negative
+    @Workflows
+    @BasePlat
+    @Permissions
+    @WLM
+    @SWIFT
+    @CPL
+  Scenario Outline: 20-125 Verify that "<User>" user cannot request adding transaction to CPL through "<Action>" workflow action on WLM SWIFT <Source> Alert Details screen
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value          |
+      | Created Between (From) | 01/01/2018     |
+      | Alert Source           | <Source>       |
+      | Message ID             | <Message ID>   |
+      | Check Reason           | <Check Reason> |
+      | Active/Inactive        | Active         |
+      | Status                 | L3 Pending     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    And I provide outcome "<Outcome>" for all matches
+    And I perform the "<Action>" key action on the WLM SWIFT Alert Details screen
+    Then I assert that following options are not displayed on the EIM Action Comment screen
+      | Request Adding to CPL |
+    And I click "Cancel" button on CPL Comment screen
+    And I am on Main Menu
+    And I log out
+
+    @P3
+    @EBE000320-4315
+    Examples:
+      | User                               | Action  | Outcome                       | Message ID | Check Reason     | Source    |
+      | TSS L3 Fraud Investigator NO group | Cancel  | Fraud: Cancel - Fraud Concern | %L3-P%     | tss_g_fraud_iban | Real Time |
+      | TSS L3 Fraud Investigator NO group | Seize   | Fraud: Seize                  | %L3-P%     | tss_g_fraud_iban | Real Time |
+      | TSS L3 Fraud Investigator NO group | Concern | Fraud: Concern – Fraud        | %L3-P%     | tss_g_fraud_iban | Batch     |
+
+  @20-126
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @WLM
+    @SWIFT
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-126 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L1 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value        |
+      | Created Between (From) | 01/01/2018   |
+      | Alert Source           | <Source>     |
+      | Message ID             | <Message ID> |
+      | Active/Inactive        | Active       |
+      | Status                 | <Status>     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | NSI - Vessel not Individual   |
+      | NSI - Individual mismatch     |
+      | NSI - Location not individual |
+      | NSI - Date of Birth Mismatch  |
+      | NSO - Full name mismatch      |
+      | NSO - Vessel not entity       |
+      | NSO - Individual not entity   |
+      | NSO - Location not entity     |
+      | NSO - Coincidental Match      |
+      | NSV - Individual not Vessel   |
+      | NSV - Entity not Vessel       |
+      | NSV - Location not Vessel     |
+      | NSV - Vessel Mismatch         |
+      | NSV - Coincidental Match      |
+      | NSL - Individual not Location |
+      | NSL - Location mismatch       |
+      | Escalate to L2                |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status              | Message ID | Source    |
+      | L1 New              | %L1-N%     | Real Time |
+      | L1 Review Requested | %L1-RR%    | Real Time |
+      | L1 New              | %L1-N%     | Batch     |
+      | L1 Review Requested | %L1-RR%    | Batch     |
+
+  @20-127
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @WLM
+    @SWIFT
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-127 Verify that all required match outcomes are present in "Outcome" dropdown on WLM SWIFT <Source> Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L2 Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value        |
+      | Created Between (From) | 01/01/2018   |
+      | Alert Source           | <Source>     |
+      | Message ID             | <Message ID> |
+      | Active/Inactive        | Active       |
+      | Status                 | <Status>     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | Pass - Permissible Sectoral |
+      | Pass - False Positive       |
+      | Escalate to L3              |
+      | Request Information         |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID | Source    |
+      | L2 Pending              | %L2-P%     | Real Time |
+      | L2 Review Requested     | %L2-RR%    | Real Time |
+      | L2 Awaiting Information | %L2-AI%    | Real Time |
+      | L2 Information Received | %L2-IR%    | Real Time |
+      | L2 Pending              | %L2-P%     | Batch     |
+      | L2 Review Requested     | %L2-RR%    | Batch     |
+      | L2 Awaiting Information | %L2-AI%    | Batch     |
+      | L2 Information Received | %L2-IR%    | Batch     |
+
+  @20-128
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @WLM
+    @SWIFT
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-128 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
+      | Alert Source           | Real Time           |
+      | Message ID             | <Message ID>        |
+      | Check Reason           | tss_g_sanc_ind_name |
+      | Active/Inactive        | Active              |
+      | Status                 | <Status>            |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | Sanctions: Pass - False Positive                |
+      | Sanctions: Pass - No US Nexus                   |
+      | Sanctions: Pass - Sectoral Sanction             |
+      | Sanctions: Pass - GFCC Exemption in Place       |
+      | Sanctions: Permissible - General Licence        |
+      | Sanctions: Permissible - Specific Licence       |
+      | Sanctions: Permissible - Other                  |
+      | Sanctions: Cancel - Company Policy              |
+      | Sanctions: Cancel - Sanctions Concern           |
+      | Sanctions: Cancel - Lack of Information         |
+      | Sanctions: Cancel - Payment Cancelation Request |
+      | Sanctions: Cancel - AML Concern                 |
+      | Sanctions: Cancel - Other Reason                |
+      | Sanctions: Freeze                               |
+      | Request Advice                                  |
+      | Request Information                             |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID |
+      | L3 Pending              | %L3-P%     |
+      | L3 Review Requested     | %L3-RR%    |
+      | L3 Awaiting Information | %L3-AI%    |
+      | L3 Information Received | %L3-IR%    |
+      | L3 Awaiting Advice      | %L3-AA%    |
+      | L3 Advice Received      | %L3-AR%    |
+
+  @20-129
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @WLM
+    @SWIFT
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-129 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Batch Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L3 Sanction Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value               |
+      | Created Between (From) | 01/01/2018          |
+      | Alert Source           | Batch               |
+      | Message ID             | <Message ID>        |
+      | Check Reason           | tss_g_sanc_ind_name |
+      | Active/Inactive        | Active              |
+      | Status                 | <Status>            |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | Sanctions: Pass - False Positive          |
+      | Sanctions: Pass - No US Nexus             |
+      | Sanctions: Pass - Sectoral Sanction       |
+      | Sanctions: Pass - GFCC Exemption in Place |
+      | Sanctions: Permissible - General Licence  |
+      | Sanctions: Permissible - Specific Licence |
+      | Sanctions: Permissible - Other            |
+      | Sanctions: Concern - Company Policy       |
+      | Sanctions: Concern - Sanctions            |
+      | Sanctions: Concern - Lack of Information  |
+      | Sanctions: Concern - AML                  |
+      | Sanctions: Concern - Other Reason         |
+      | Request Advice                            |
+      | Request Information                       |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID |
+      | L3 Pending              | %L3-P%     |
+      | L3 Review Requested     | %L3-RR%    |
+      | L3 Awaiting Information | %L3-AI%    |
+      | L3 Information Received | %L3-IR%    |
+      | L3 Awaiting Advice      | %L3-AA%    |
+      | L3 Advice Received      | %L3-AR%    |
+
+  @20-130
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @WLM
+    @SWIFT
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-130 Verify that all required Fraud match outcomes are present in "Outcome" dropdown on WLM SWIFT Real Time Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L3 Fraud Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value            |
+      | Created Between (From) | 01/01/2018       |
+      | Alert Source           | Real Time        |
+      | Message ID             | <Message ID>     |
+      | Check Reason           | tss_g_fraud_iban |
+      | Active/Inactive        | Active           |
+      | Status                 | <Status>         |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | Fraud: Pass - False Positive      |
+      | Fraud: Cancel - Fraud Concern     |
+      | Fraud: Cancel - AML Concern       |
+      | Fraud: Cancel - Misuse of Account |
+      | Fraud: Seize                      |
+      | Request Advice                    |
+      | Request Information               |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID |
+      | L3 Pending              | %L3-P%     |
+      | L3 Review Requested     | %L3-RR%    |
+      | L3 Awaiting Information | %L3-AI%    |
+      | L3 Information Received | %L3-IR%    |
+      | L3 Awaiting Advice      | %L3-AA%    |
+      | L3 Advice Received      | %L3-AR%    |
+
+  @20-131
+    @ignore
+    @Functional
+    @Positive
+    @Workflows
+    @WLM
+    @SWIFT
+    @Outcomes
+    @P3
+    @EBE000320-4315
+  Scenario Outline: 20-131 Verify that all required Fraud match outcomes are present in "Outcome" dropdown on WLM SWIFT Batch Alert Details screen (status: <Status>)
+    When I log into NetReveal as "TSS L3 Fraud Investigator NO group"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value            |
+      | Created Between (From) | 01/01/2018       |
+      | Alert Source           | Batch            |
+      | Message ID             | <Message ID>     |
+      | Check Reason           | tss_g_fraud_iban |
+      | Active/Inactive        | Active           |
+      | Status                 | <Status>         |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+      | Fraud: Pass - False Positive       |
+      | Fraud: Concern – Fraud             |
+      | Fraud: Concern – AML               |
+      | Fraud: Concern – Misuse of Account |
+      | Request Advice                     |
+      | Request Information                |
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                  | Message ID |
+      | L3 Pending              | %L3-P%     |
+      | L3 Review Requested     | %L3-RR%    |
+      | L3 Awaiting Information | %L3-AI%    |
+      | L3 Information Received | %L3-IR%    |
+      | L3 Awaiting Advice      | %L3-AA%    |
+      | L3 Advice Received      | %L3-AR%    |

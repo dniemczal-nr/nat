@@ -237,7 +237,7 @@ public class LoginHelper {
             case "tss l2 investigator no group":
                 loginPage.loginToNetReveal(Config.getUserDataTssL2InvestigatorNoGroupUsername());
                 break;
-            case "sepa l2 investigator no group rr":
+            case "tss l2 investigator no group rr":
                 loginPage.loginToNetReveal(Config.getUserDataTssL2InvestigatorNoGroupRrUsername());
                 break;
             case "tss l2 trainee no group":
@@ -261,7 +261,7 @@ public class LoginHelper {
             case "tss l3 fraud investigator no group":
                 loginPage.loginToNetReveal(Config.getUserDataTssL3FraudInvestigatorNoGroupUsername());
                 break;
-            case "sepa l3 fraud investigator no group rr":
+            case "tss l3 fraud investigator no group rr":
                 loginPage.loginToNetReveal(Config.getUserDataTssL3FraudInvestigatorNoGroupRrUsername());
                 break;
             case "tss l3 fraud trainee no group":

@@ -547,16 +547,7 @@ public class Utils extends BasePage<Utils> {
         WebElement minMaxButton = driver.findElement(By.xpath("//a[text()='" + sectionName + "']//ancestor::div//"
                 + "a[@class='minMaxButton']"));
         waits.waitForElementToBeClickable(minMaxButton);
-        //fix for All Matches section bug - when section is maximised as default and button title is reverted
-        if (sectionName.equals("All Matches")
-                && driver.findElement(By.xpath("//span[@class = 'screenID']"))
-                .getText()
-                .equals("NORDWLM__RTAlertDetails")) {
-            Utils utils = new Utils();
-            if (!utils.isButtonPresentInSection("New Task", sectionName)) {
-                minMaxButton.click();
-            }
-        } else if (minMaxButton.getAttribute("title").equals("Maximise")) {
+        if (minMaxButton.getAttribute("title").equals("Maximise")) {
             minMaxButton.click();
         }
     }
