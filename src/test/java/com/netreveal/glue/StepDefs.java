@@ -211,6 +211,12 @@ public class StepDefs {
         loginPage = loginPage.get().open(getLoginURL());
     }
 
+    @Given("^I open NetReveal RT Environment$")
+    public void iOpenNetRevealRtEnvironment() {
+        loginPage = LoginPage.initLoginPage();
+        loginPage = loginPage.get().open(getLoginRtURL());
+    }
+
     @Then("^I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
         assertThat(loginPage.getLoginFormTitle()).contains("Login");
