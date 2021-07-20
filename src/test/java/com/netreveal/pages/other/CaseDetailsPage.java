@@ -793,7 +793,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void selectRememberedCustomer() {
         Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("customerName"+ currentThread.getId()) + "')]";
+                + scenarioDataContainer.getValue("customerName" + currentThread.getId()) + "')]";
         waits.waitForElementVisibility(firstEntitiesRow);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
