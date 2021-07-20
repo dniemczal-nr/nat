@@ -8,7 +8,6 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
-import static com.util.Constants.sDBDriverName;
 
 public class Config {
 
@@ -48,12 +47,11 @@ public class Config {
         if (withAppHostNamePrefix) {
             value = bundle.getString(appHostName + "." + s);
             System.out.println("Property Loaded: '" + appHostName + "." + s + "=" + value + "'");
-            return value;
         } else {
             value = bundle.getString(s);
             System.out.println("Property Loaded: '" + s + "=" + value + "'");
-            return value;
         }
+        return value;
     }
 
     public static String getLoginURL() {
@@ -85,7 +83,7 @@ public class Config {
     }
 
     public static String getDBDriverName() {
-        return getProperty(sDBDriverName, false);
+        return getProperty(Constants.sDBDriverName, false);
     }
 
     public static String getAppHostName() {

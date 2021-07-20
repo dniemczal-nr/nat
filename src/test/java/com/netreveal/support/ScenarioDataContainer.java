@@ -18,10 +18,12 @@ public class ScenarioDataContainer {
     private HashMap<String, String> container = new HashMap<>();
 
     public void putValue(String key, String value) {
-        container.put(key, value);
+        Thread currentThread = Thread.currentThread();
+        container.put(key + currentThread.getId(), value);
     }
 
     public String getValue(String key) {
-        return container.get(key);
+        Thread currentThread = Thread.currentThread();
+        return container.get(key + currentThread.getId());
     }
 }

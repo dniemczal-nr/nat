@@ -32,7 +32,7 @@ public class DebuggingRunner extends BaseUITest {
     @Test(groups = {"cucumber"},
             description = "Runs Cucumber Scenarios",
             dataProvider = "scenarios")
-    public void scenario(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) throws Throwable {
+    public void scenario(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) {
         // the 'featureWrapper' parameter solely exists to display the feature file in a test report
         testNGCucumberRunner.runScenario(pickleWrapper.getPickle());
     }

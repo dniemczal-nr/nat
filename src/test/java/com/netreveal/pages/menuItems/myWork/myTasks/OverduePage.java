@@ -214,16 +214,14 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
             for (int i = 3; i < 14; i++) {
                 String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'" + user + "')]";
                 waits.waitForElementVisibility(overdueTaskSection);
-                if (utils.isElementPresent(By.xpath(userPath))) {
-                    break;
-                } else {
+                if (!utils.isElementPresent(By.xpath(userPath))) {
                     waits.waitForElementToBeClickableAndClick(newTaskButton);
                     String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
                     descriptionField.sendKeys(uniqueText);
                     scenarioDataContainer.putValue("sampleText", uniqueText);
                     waits.waitForElementToBeClickableAndClick(saveButton);
-                    break;
                 }
+                break;
             }
         }
     }

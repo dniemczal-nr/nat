@@ -410,9 +410,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
 
-    private String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
-
     public boolean verifyCaseCreatedSuccessfully() {
+        String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
     }
 
@@ -495,10 +494,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("cardNumber") + "')]";
         waits.waitForElementVisibility(getHeader());
         waits.waitForElementVisibility(cardsSection);
-        if (utils.isElementPresent(By.xpath(path))) {
-            return true;
-        }
-        return false;
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void clickCurrentAlertButton() {
@@ -582,11 +578,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(minorGroupNameField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         minorGroupNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public boolean isRememberedCardPresent() {
@@ -628,9 +623,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstAttachedDocumentName() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstAttachedFilesRow);
-        scenarioDataContainer.putValue("documentName" + currentThread.getId(), firstAttachedDocumentName.getText());
+        scenarioDataContainer.putValue("documentName", firstAttachedDocumentName.getText());
     }
 
     public void deleteFirstAttachedDocumentUsingTrashIcon() {
@@ -638,9 +632,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedDocumentPresent() {
-        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'CaseAttachedFile_DocumentName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName" + currentThread.getId()) + "')]";
+                + scenarioDataContainer.getValue("documentName") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -670,9 +663,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToAttachFileFields() {
-        Thread currentThread = Thread.currentThread();
         String fileName = "BEAST.png";
-        scenarioDataContainer.putValue("documentName" + currentThread.getId(), fileName);
+        scenarioDataContainer.putValue("documentName", fileName);
         File file = new File("TestFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
         WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
@@ -718,11 +710,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToAddPersonalAssociatedPartyField() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(associatedPartyLastNameField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         associatedPartyLastNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("associatedPartyName" + currentThread.getId(), uniqueText);
+        scenarioDataContainer.putValue("associatedPartyName", uniqueText);
     }
 
     public void clickSubmit() {
@@ -730,13 +721,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedAssociatedPartyPresent() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(associatedPartySection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
             String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("associatedPartyName" + currentThread.getId()) + "')]";
+                    + scenarioDataContainer.getValue("associatedPartyName") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -778,22 +768,20 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCustomerPresent() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(customersSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
             String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("customerName" + currentThread.getId()) + "')]";
+                    + scenarioDataContainer.getValue("customerName") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
     }
 
     public void selectRememberedCustomer() {
-        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("customerName" + currentThread.getId()) + "')]";
+                + scenarioDataContainer.getValue("customerName") + "')]";
         waits.waitForElementVisibility(firstEntitiesRow);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -803,9 +791,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getCaseName() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(caseNameField);
-        scenarioDataContainer.putValue("caseName" + currentThread.getId(), caseNameField.getAttribute("value"));
+        scenarioDataContainer.putValue("caseName", caseNameField.getAttribute("value"));
     }
 
     public boolean isRememberedAccountPresent() {
@@ -969,10 +956,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstCaseNameAvailableToSelect() {
-        Thread currentThread = Thread.currentThread();
         String caseName = firstCaseName.getText();
         String selectedCaseName = caseName.substring(7);
-        scenarioDataContainer.putValue("caseName" + currentThread.getId(), selectedCaseName);
+        scenarioDataContainer.putValue("caseName", selectedCaseName);
     }
 
     public void selectFirstCase() {
@@ -1159,14 +1145,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCasePresent() {
-        Thread currentThread = Thread.currentThread();
         int i = 2;
         Boolean found = false;
         waits.waitForElementVisibility(casesSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String caseName = scenarioDataContainer.getValue("caseName" + currentThread.getId());
+            String caseName = scenarioDataContainer.getValue("caseName");
             System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
@@ -1311,10 +1296,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstCaseAvailableToSelect() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstCaseName);
         String firstCase = firstCaseName.getText().substring(7);
-        scenarioDataContainer.putValue("caseName" + currentThread.getId(), firstCase);
+        scenarioDataContainer.putValue("caseName", firstCase);
     }
 
     public void selectFirstCaseAvailableToSelect() {
@@ -1322,12 +1306,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedCaseLinkedToTask() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(tasksSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String caseName = scenarioDataContainer.getValue("caseName" + currentThread.getId());
+            String caseName = scenarioDataContainer.getValue("caseName");
             System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
@@ -1340,14 +1323,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void addATaskIfThereIsNoTaskAdded() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(tasksSection);
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
             waits.waitForElementVisibility(descriptionField);
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             descriptionField.sendKeys(uniqueText);
-            scenarioDataContainer.putValue("sampleText" + currentThread.getId(), uniqueText);
+            scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementVisibility(taskDueDateTime);
             taskDueDateTime.sendKeys(utils.getSampleDate());
             waits.waitForElementToBeClickableAndClick(saveButton);

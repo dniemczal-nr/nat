@@ -369,16 +369,14 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void getCustomerIdFromFirstAvailableCustomer() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstCustomerId);
         String customerId = firstCustomerId.getText();
-        scenarioDataContainer.putValue("customerId" + currentThread.getId(), customerId);
+        scenarioDataContainer.putValue("customerId", customerId);
     }
 
     public boolean isSelectedCustomerLinked() {
-        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'ID')][contains(text(),'"
-                + scenarioDataContainer.getValue("customerId" + currentThread.getId()) + "')]";
+                + scenarioDataContainer.getValue("customerId") + "')]";
         System.out.println(path);
         waits.waitForElementVisibility(endOfInteractiveTable);
         return utils.isElementPresent(By.xpath(path));
@@ -457,10 +455,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isRememberedAlertDescriptionPresent() throws InterruptedException {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(endOfInteractiveTable);
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText" + currentThread.getId()) + "')]";
+                + scenarioDataContainer.getValue("sampleText") + "')]";
         boolean isNextPagePresent = utils.isElementPresent(
                 driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
         while (isNextPagePresent) {
@@ -495,7 +492,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
-        Boolean result = utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
+        boolean result = utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
         return result;
     }
 
@@ -510,8 +507,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
-        Thread currentThread = Thread.currentThread();
-        String caseName = scenarioDataContainer.getValue("caseName" + currentThread.getId());
+        String caseName = scenarioDataContainer.getValue("caseName");
         System.out.println(caseName);
         boolean found = false;
         boolean nextPagePresent = utils.isElementPresent(goToNextPage);
@@ -551,8 +547,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void selectRememberedCase() {
-        Thread currentThread = Thread.currentThread();
-        String caseName = scenarioDataContainer.getValue("caseName" + currentThread.getId());
+        String caseName = scenarioDataContainer.getValue("caseName");
         System.out.println(caseName);
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
@@ -573,11 +568,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void fillRequiredToCreateNewCaseFields() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(caseNameField);
         caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("caseName" + currentThread.getId(),
-                utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
     }

@@ -600,9 +600,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void fillRequiredToAttachFileFields() {
-        Thread currentThread = Thread.currentThread();
         String fileName = "BEAST.png";
-        scenarioDataContainer.putValue("documentName" + currentThread.getId(), fileName);
+        scenarioDataContainer.putValue("documentName", fileName);
         File file = new File("TestFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
         WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
@@ -611,9 +610,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedDocumentPresent() {
-        Thread currentThread = Thread.currentThread();
         String path = "//td[contains(@class,'docName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName" + currentThread.getId()) + "')]";
+                + scenarioDataContainer.getValue("documentName") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -625,9 +623,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void getFirstAttachedDocumentName() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(firstAttachedFilesRow);
-        scenarioDataContainer.putValue("documentName" + currentThread.getId(), firstAttachedDocumentName.getText());
+        scenarioDataContainer.putValue("documentName", firstAttachedDocumentName.getText());
     }
 
     public void deleteFirstAttachedDocumentUsingTrashIcon() {

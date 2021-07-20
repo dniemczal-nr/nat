@@ -359,14 +359,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
     private WebElement tasksSection;
 
-    private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
-
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
 
     public boolean isThereSuccessLabel() {
         waits.waitForElementVisibility(getHeader());
+        String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
         return successLabel.getText().contains(succesLabelCorrect);
     }
 
@@ -549,7 +548,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(backButton);
     }
 
-    public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) throws InterruptedException {
+    public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) {
         waits.waitForElementVisibility(firstAvailableAlert);
         String path = "(//td[@class=' ASSIGNED_TO'][contains(text(),'" + assignment + "')])[1]";
         return utils.isElementPresent(By.xpath(path));
@@ -1189,10 +1188,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedDocumentPresent() {
-        Thread currentThread = Thread.currentThread();
         waits.waitForElementVisibility(alertStatus);
         By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName" + currentThread.getId()) + "')]");
+                + scenarioDataContainer.getValue("documentName") + "')]");
         return utils.isElementPresent(locator);
     }
 
@@ -1201,9 +1199,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToAttachFileFields() {
-        Thread currentThread = Thread.currentThread();
         String fileName = "BEAST.png";
-        scenarioDataContainer.putValue("documentName" + currentThread.getId(), fileName);
+        scenarioDataContainer.putValue("documentName", fileName);
         File file = new File("TestFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
         WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
