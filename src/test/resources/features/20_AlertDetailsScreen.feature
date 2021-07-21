@@ -1328,7 +1328,7 @@ Feature: 20 Alert Details Screen
     @Positive
     @ActionEscalate
     @ChangingStatus
-    @Audi@Sanity20-27tLog
+    @AuditLog
     @EBE000320-1823
     @EBE000320-1618
     @EBE000320-2269
