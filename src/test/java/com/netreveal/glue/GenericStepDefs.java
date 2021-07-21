@@ -2024,4 +2024,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             Assert.fail(redundantAlerts + missingAlerts);
         }
     }
+
+    @When("I scroll to element with id: \"([^\"]*)\"$")
+    public void iScrollToElementWithId(String elementId) {
+        WebElement element = driver.findElement(By.id(elementId));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
+    }
 }
