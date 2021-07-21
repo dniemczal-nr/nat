@@ -10,8 +10,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         return new CustomersPage().get();
     }
 
-    @FindBy(xpath = "(//tr[td[contains(@class,'CUSTOMER_CATEGORY')][contains(text(),'Retail')]]"
-            + "/td[contains(@class,'CUSTOMER_NAME')][not(preceding-sibling::td/img[@alt='Row locked'])])[1]/a")
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')][not(preceding-sibling::td/img[@alt='Row locked'])])[1]/a")
     private WebElement firstMatchingCustomerName;
 
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')][1]/a")

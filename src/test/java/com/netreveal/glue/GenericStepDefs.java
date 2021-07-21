@@ -188,10 +188,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + "';", element);
     }
 
-    @When("^I add comment to test: \"([^\"]*)\"$")
-    public void iAddComment(String value) throws Throwable {
-    }
-
     @When("^I enter value: \"([^\"]*)\" to filter field: \"([^\"]*)\"$")
     public void iEnterValueToFilterField(String value, String shortFieldName) throws Throwable {
         String xpath = ".//input[contains(@id,'" + shortFieldName + "') and @placeholder='Type a value']";
@@ -208,7 +204,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I press ENTER in field: \"([^\"]*)\"$")
-    public void iPressENTER(String fieldName) throws Throwable {
+    public void iPressENTER(String fieldName) {
         String xpath = ".//input[contains(@id,'" + fieldName + "') and @placeholder='Type a value'] | "
                 + ".//select[contains(@name,'" + fieldName + "')]/following-sibling::div/ul/li/input";
         WebElement textbox = driver.findElement(By.xpath(xpath));
@@ -292,16 +288,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I run test for following jira stories: \"([^\"]*)\"$")
-    public void iRunTestForFollowingJiraStories(String jiras) throws Throwable {
-    }
-
-    @When("^I clear step specific jiras$")
-    public void iClearStepSpecificJiraStories() throws Throwable {
-    }
-
     @When("^I select value: \"([^\"]*)\" from tokenized list with name: \"([^\"]*)\"$")
-    public void iSelectValueFromTokenizedListWithName(String value, String listName) throws Throwable {
+    public void iSelectValueFromTokenizedListWithName(String value, String listName) {
         By xpath = By.xpath(".//span[label[contains(text(),'" + listName
                 + "')]]/following-sibling::span/div | .//span/div[@id='" + listName + "']");
         WebElement element = driver.findElement(xpath);
@@ -324,7 +312,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I hove over element with title: \"([^\"]*)\"$")
-    public void iHoveOverElementWithTitle(String title) throws Throwable {
+    public void iHoveOverElementWithTitle(String title) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ELEMENT_TITLE"), title);
         waits.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
@@ -352,7 +340,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I see workflow actions specified by configuration parameter: \"([^\"]*)\"$")
-    public void iSeeWorkflowActionSpecifiedByConfParam(String statusParameterName) throws Throwable {
+    public void iSeeWorkflowActionSpecifiedByConfParam(String statusParameterName) {
         String expectedWorkflowActions = utils.getConfiguration(statusParameterName);
         List<String> expectedWWActionsList = new LinkedList<>(Arrays.asList(expectedWorkflowActions.split(",")));
 
@@ -386,7 +374,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I see workflow action reasons specified by configuration parameter: \"([^\"]*)\"$")
-    public void iSeeWorkflowActionReasonsSpecifiedByConfParam(String statusParameterName) throws Throwable {
+    public void iSeeWorkflowActionReasonsSpecifiedByConfParam(String statusParameterName) {
         String expectedWorkflowActions = utils.getConfiguration(statusParameterName);
 
         List<String> expectedWWActionsList = new LinkedList<>(Arrays.asList(expectedWorkflowActions.split(",")));
@@ -438,7 +426,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I see that active workflow item has following status: \"([^\"]*)\"$")
-    public void iSeeThatWorkflowItemHasFollowingStatus(String status) throws Throwable {
+    public void iSeeThatWorkflowItemHasFollowingStatus(String status) {
         By xpath = By.xpath(".//div[contains(@id,'KeyAction')]//a[contains(text(),'Key Actions')]");
         WebElement element = driver.findElement(xpath);
         String currentStatus = element.getText().split(":")[0];
@@ -976,7 +964,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I do not see field with label: \"([^\"]*)\" in section: \"([^\"]*)\"$")
-    public void iDoNotSeeFieldWithGivenName(String fieldName, String sectionName) throws Throwable {
+    public void iDoNotSeeFieldWithGivenName(String fieldName, String sectionName) {
         By xpath = By.xpath(String.format(utils.getLocatorPropValue("XPATH_FIELD_BASED_ON_LABEL"),
                 fieldName));
         List<WebElement> fields;
@@ -1033,7 +1021,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see value: \"([^\"]*)\" in Altinn Form$")
-    public void iSeeValueInAltinnForm(String value) throws Throwable {
+    public void iSeeValueInAltinnForm(String value) {
         String xpath = ".//span[@class='fieldvalue' and text()='"
                 + value + "'] | .//tbody/tr[@class='columnvalue']/td[text()='" + value + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -1090,7 +1078,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
-    public void iSeeValueInDropdownListWithName(String value, String dropdownName) throws Throwable {
+    public void iSeeValueInDropdownListWithName(String value, String dropdownName) {
         Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
         WebElement option = select.getFirstSelectedOption();
         String defaultItem = option.getText();
@@ -1161,7 +1149,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see status: \"([^\"]*)\"$")
-    public void iSeeStatus(String statusName) throws Throwable {
+    public void iSeeStatus(String statusName) {
         String currentStatus = "";
         String xpath = ".//h3/a[@id='EIM_CaseKeyActiontab']";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
@@ -1463,7 +1451,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see column: \"([^\"]*)\" in section: \"([^\"]*)\"$")
-    public void iSeeColumnNamed(String columnName, String sectionName) throws Throwable {
+    public void iSeeColumnNamed(String columnName, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
         try {
             section.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_NAME"),
@@ -1731,7 +1719,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I do not see any element with id: \"([^\"]*)\" in section: \"([^\"]*)\"$")
-    public void iDoNotSeeAnyElementWithId(String elementId, String sectionName) throws Throwable {
+    public void iDoNotSeeAnyElementWithId(String elementId, String sectionName) {
         waits.waitForElementVisibility(By.id(elementId));
         WebElement section = utils.getSectionByName(sectionName);
         int position = section.findElements(By.xpath(".//div[contains(@id,'" + elementId + "')]")).size();
@@ -1762,7 +1750,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I see html attribute: \"([^\"]*)\" in field: \"([^\"]*)\"$")
-    public void iSeeHtmlAttributeInField(String attribute, String fieldName) throws Throwable {
+    public void iSeeHtmlAttributeInField(String attribute, String fieldName) {
         String xpath = ".//input[@type='text' or @type='password'][@name='"
                 + fieldName + "'] | .//textarea[@name='" + fieldName + "']";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));

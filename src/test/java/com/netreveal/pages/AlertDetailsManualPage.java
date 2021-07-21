@@ -359,14 +359,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
     private WebElement tasksSection;
 
-    private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
-
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
 
     public boolean isThereSuccessLabel() {
         waits.waitForElementVisibility(getHeader());
+        String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
         return successLabel.getText().contains(succesLabelCorrect);
     }
 
@@ -549,7 +548,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(backButton);
     }
 
-    public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) throws InterruptedException {
+    public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) {
         waits.waitForElementVisibility(firstAvailableAlert);
         String path = "(//td[@class=' ASSIGNED_TO'][contains(text(),'" + assignment + "')])[1]";
         return utils.isElementPresent(By.xpath(path));
@@ -1189,9 +1188,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedDocumentPresent() {
-        String path = "//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]";
-        return utils.isElementPresent(By.xpath(path));
+        waits.waitForElementVisibility(alertStatus);
+        By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("documentName") + "')]");
+        return utils.isElementPresent(locator);
     }
 
     public void clickAttachFileButton() {
@@ -1199,9 +1199,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToAttachFileFields() {
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-        scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File("TestFiles/attachments/BEAST.png");
+        String fileName = "BEAST.png";
+        scenarioDataContainer.putValue("documentName", fileName);
+        File file = new File("TestFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
         WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
         ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());

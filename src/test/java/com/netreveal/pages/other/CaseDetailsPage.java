@@ -410,9 +410,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
 
-    private String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
-
     public boolean verifyCaseCreatedSuccessfully() {
+        String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
     }
 
@@ -495,10 +494,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("cardNumber") + "')]";
         waits.waitForElementVisibility(getHeader());
         waits.waitForElementVisibility(cardsSection);
-        if (utils.isElementPresent(By.xpath(path))) {
-            return true;
-        }
-        return false;
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void clickCurrentAlertButton() {
@@ -667,14 +663,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToAttachFileFields() {
-        waits.waitForElementVisibility(documentNameField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-        documentNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File("TestFiles/attachments/BEAST.png");
+        String fileName = "BEAST.png";
+        scenarioDataContainer.putValue("documentName", fileName);
+        File file = new File("TestFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
-        System.out.println(absolutePath);
-        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'AlertFileURL')]"));
+        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
         ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
         addFile.sendKeys(absolutePath);
     }
@@ -1383,17 +1376,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(attachedFileSection);
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
-            waits.waitForElementVisibility(documentNameField);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-            documentNameField.sendKeys(uniqueText);
-            scenarioDataContainer.putValue("documentName", uniqueText);
-            File file = new File("TestFiles/attachments/BEAST.png");
-            String absolutePath = file.getAbsolutePath();
-            System.out.println(absolutePath);
-            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'AlertFileURL')]"));
-            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-            addFile.sendKeys(absolutePath);
-            waits.waitForElementToBeClickableAndClick(saveButton);
+            fillRequiredToAttachFileFields();
         }
     }
 }

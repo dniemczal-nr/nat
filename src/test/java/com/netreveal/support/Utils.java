@@ -386,14 +386,12 @@ public class Utils extends BasePage<Utils> {
         if (text.equals("")) {
             return timestamp.toString();
         } else {
-            String result = text + " " + timestamp.toString();
-            return result;
+            return text + " " + timestamp.toString();
         }
     }
 
     public String getSampleDate() {
-        String date = "30/04/2025, 00:00:00";
-        return date;
+        return "30/04/2025, 00:00:00";
     }
 
 

@@ -48,7 +48,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
     private WebElement assignedToField;
 
-    @FindBy(xpath = "//input[contains(@id,'AlertID')]")
+    @FindBy(xpath = "//input[contains(@id,'SearchAlertId')]")
     private WebElement searchAlertId;
 
     @FindBy(xpath = "//span[contains(text(),'+/- Columns')]")
@@ -111,8 +111,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]"
-            + "/a[contains(text(),\"A\")])[1]")
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAvailableAlert;
 
     @FindBy(xpath = "(//span[contains(@id,'MyAlertCreateNewCaseLinkAlert')])[1]")
