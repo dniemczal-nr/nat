@@ -97,7 +97,11 @@ public class EimActionCommentPage extends CommonNetRevealPage<EimActionCommentPa
 
     public boolean isActionLabelVisible(String labelName) {
         waits.waitForElementVisibility(commentField);
-        return utils.isElementPresent(By.xpath("//label[contains(text(),'" + labelName + "')]"));
+        if (labelName.equals("Don't Send Email")) {
+            return utils.isElementPresent(By.xpath("//label[contains(text(),'Don')][contains(text(),'t Send Email')]"));
+        } else {
+            return utils.isElementPresent(By.xpath("//label[contains(text(),'" + labelName + "')]"));
+        }
     }
 
     public void selectReason(String reason) {

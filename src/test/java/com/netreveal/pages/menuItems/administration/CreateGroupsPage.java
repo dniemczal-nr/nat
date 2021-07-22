@@ -5,6 +5,8 @@ import com.netreveal.support.pages.UserGroup;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.sql.Timestamp;
+
 public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
 
     @FindBy(xpath = "//input[contains(@id, 'GroupName')]")
@@ -22,7 +24,8 @@ public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
 
     public void createGroup(UserGroup userGroup) {
         waits.waitForElementVisibility(groupName);
-        groupName.sendKeys(userGroup.getName());
+        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+        groupName.sendKeys(userGroup.getName() + " " + timestamp);
         description.sendKeys(userGroup.getDescription());
         saveButton.click();
     }

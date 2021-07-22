@@ -222,8 +222,8 @@ Feature: 29 Match Exclusion
     Then I reload match exclusion configuration on Reload Match Exclusion Configuration screen
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
-    And I have file "ME#005.txt" available in SVN
-    And I send this "ME#005.txt" through NetReveal SVN
+    And I have file "ME#005.txt" available in SVN directory "http://proddev-svn/svn/norkom/APPSRoot/Projects/Services/Nordea_Upgr/ConfigRepository/branches/testData/7.1.XX/Messages/MessagesForAutoTests"
+    And I send this "ME#005.txt" through NetReveal SVN directory "http://proddev-svn/svn/norkom/APPSRoot/Projects/Services/Nordea_Upgr/ConfigRepository/branches/testData/7.1.XX/Messages/MessagesForAutoTests"
     Then The message gets successfully processed
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

@@ -19,6 +19,7 @@ Feature: Standard lists screen
   @Functional
   @P2
   @Sanity
+  @Sanity35-1
   Scenario: Verify edit row action on a list
     When I log into NetReveal as "admin"
     And I am on Main Menu

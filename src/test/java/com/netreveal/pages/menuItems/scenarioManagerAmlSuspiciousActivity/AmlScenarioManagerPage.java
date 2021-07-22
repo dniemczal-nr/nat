@@ -188,6 +188,20 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
                 By.xpath(".//tr[1]//td[3]//a")).getText());
     }
 
+    public void selectConfigurationThatIsCurrentlyInProductionAndSaveItsName() {
+        waitForProcessingToFinish();
+        for (int i = 1; i < 40; i += 2) {
+            String path = ".//tr[" + i + "]//td//span[contains(text(),'In production')]";
+            if (utils.isElementPresent(By.xpath(path))) {
+                waits.waitForElementToBeClickableAndClick(configurationTableBody
+                        .findElement(By.xpath(".//tr[" + i + "]//td[1]//div")));
+                scenarioDataContainer.putValue(configurationName, configurationTableBody.findElement(
+                        By.xpath(".//tr[" + i + "]//td[3]//a")).getText());
+                break;
+            }
+        }
+    }
+
     public void saveUploadedConfigurationName() {
         scenarioDataContainer.putValue(configurationName, alertMessage.findElement(By.xpath(".//a"))
                 .getText());

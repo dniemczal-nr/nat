@@ -26,7 +26,7 @@ Feature: 73 SEPA Checks and Indexes
     @EBE000320-2544Regression
     @EBE000320-3061Regression
     @Sanity
-    @Sanity-73-1
+    @Sanity73-1
     Examples:
       | Message Id                                     | Check                                                                      | Index                |
       | 414-RtrnRsnOrigAddrssLn-tss_g_sanc_ent_name#p4 | Return Reason Originator Address Line against Global Sanctions Entity Name | tss_g_sanc_ent_name  |
@@ -865,6 +865,7 @@ Feature: 73 SEPA Checks and Indexes
   # PrivatePlus > Private Documents > Scoping > SEPA > SEPA Batch test data > FF 73-3 300 batch messages (EBE000320-2544)
     @EBE000320-2544
     @Sanity
+    @Sanity73-3
     Examples:
       | Message Id                                                | Check                                                                             | Index                        |
       | 105-CrdtrNm-tss_l_sanc_ind_alias#p4                       | Creditor Name against Local Sanctions Individual Name                             | tss_l_sanc_ind_alias         |

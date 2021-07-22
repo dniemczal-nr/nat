@@ -60,7 +60,6 @@ Feature: 91 Single Lookup Screen Feature
   @91-3
     @Positive
     @P3
-    @EBE000320-2883
   Scenario Outline: Verify that detection checks where alerts are generated are displayed at the top
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -73,9 +72,16 @@ Feature: 91 Single Lookup Screen Feature
     And I am on Main Menu
     And I log out
 
+    @EBE000320-2883
+    @Sanity
+    @Sanity91-3
+    Examples:
+      | Data Source | Fields:Values                                                |
+      | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE |
+
+    @EBE000320-2883
     Examples:
       | Data Source | Fields:Values                                                                                                                                                                      |
-      | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE                                                                                                                       |
       | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,creditor_agent_bic:IR,ultimate_debtor_organization_issuer:IR                                                          |
       | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,creditor_country:IR,remittance_additional_information:EK 30064,debtor_address_line:S Muhadjir                         |
       | SWIFT_MX    | organisation:Nordea Bank Denmark,creditor_name:ROBERT MUGABE,creditor_scheme_name:C P Trevor,ultimate_creditor_address_line:BELARUS                                                |
