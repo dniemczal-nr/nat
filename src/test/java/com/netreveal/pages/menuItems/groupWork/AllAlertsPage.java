@@ -838,6 +838,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         String correctSortPath = "//th[contains(@aria-label,'" + field + "')]/div"
                 + "/span[contains(@class,'DataTables_sort_icon')]"
                 + "[contains(@class,'-1-" + filteringDirectionInHtml + "')]";
+        utils.waitForTableProcessingToFinish();
         while (!utils.isElementPresent(By.xpath(correctSortPath))) {
             waits.waitForElementToBeClickableAndClick(By.xpath(changeSortOrderPath));
             utils.waitForTableProcessingToFinish();
