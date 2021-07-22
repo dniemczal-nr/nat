@@ -826,4 +826,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         return msgIds;
     }
+
+    public void sortResults(String field, String filteringDirection) {
+        String changeSortOrderPath = "//th[contains(@aria-label,'" + field + "')]/div/span";
+        String filteringDirectionInHtml = "";
+        if (filteringDirection.toLowerCase().contains("asc")) {
+            filteringDirectionInHtml = "n";
+        } else if (filteringDirection.toLowerCase().contains("desc")) {
+            filteringDirectionInHtml = "s";
+        }
+        String correctSortPath = "//th[contains(@aria-label,'" + field + "')]/div"
+                + "/span[contains(@class,'DataTables_sort_icon')]"
+                + "[contains(@class,'-1-" + filteringDirectionInHtml + "')]";
+        while (!utils.isElementPresent(By.xpath(correctSortPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(changeSortOrderPath));
+            utils.waitForTableProcessingToFinish();
+        }
+    }
 }

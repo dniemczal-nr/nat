@@ -6399,4 +6399,10 @@ public class StepDefs {
                     .contains(expectedOption);
         }
     }
+
+    @When("^I sort results by \"(.*)\" \"(.*)\" on All Alerts screen$")
+    public void iSortResultsByOnAllAlertsScreen(String field, String filteringDirection) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.sortResults(field, filteringDirection);
+    }
 }
