@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@RRR" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 # You can use AlertStatusUpdater.feature to generate alerts in required status
 
@@ -1314,7 +1314,7 @@ Feature: 20 Alert Details Screen
     @EBE000320-2521Regression
     Examples:
       | User Role                    | Status Before | Status After | Org Unit            | Outcome        | Check Reason           |
-      | TSS L1 Investigator DK group | L1 New        | L2 Pending   | Nordea Bank Denmark | Escalate to L2 | tss_g_sanc_ind_name_fl |
+#      | TSS L1 Investigator DK group | L1 New        | L2 Pending   | Nordea Bank Denmark | Escalate to L2 | tss_g_sanc_ind_name_fl |
 
   @ignore
     @20-28
@@ -1379,7 +1379,7 @@ Feature: 20 Alert Details Screen
     @EBE000320-2521Regression
     Examples:
       | User Role                    | Status Before | Status After | Org Unit           | Outcome        | Check Reason         |
-      | TSS L2 Investigator NO group | L2 Pending    | L3 Pending   | Nordea Bank Norway | Escalate to L3 | tss_g_sanc_ship_name |
+#      | TSS L2 Investigator NO group | L2 Pending    | L3 Pending   | Nordea Bank Norway | Escalate to L3 | tss_g_sanc_ship_name |
 
   @ignore
     @20-29
@@ -1647,7 +1647,7 @@ Feature: 20 Alert Details Screen
     @EBE000320-2521Regression
     Examples:
       | User Role                    | Status Before | Status After | Org Unit            | Outcome                     | Check Reason           |
-      | TSS L1 Investigator DK group | L1 New        | L1 Released  | Nordea Bank Denmark | NSI - Vessel not Individual | tss_g_sanc_ind_name_fl |
+#      | TSS L1 Investigator DK group | L1 New        | L1 Released  | Nordea Bank Denmark | NSI - Vessel not Individual | tss_g_sanc_ind_name_fl |
 
   @ignore
     @20-33
@@ -1707,7 +1707,7 @@ Feature: 20 Alert Details Screen
     @EBE000320-2521Regression
     Examples:
       | User Role                    | Status Before | Status After | Org Unit           | Outcome | Check Reason         |
-      | TSS L2 Investigator NO group | L2 Pending    | L2 Released  | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
+#      | TSS L2 Investigator NO group | L2 Pending    | L2 Released  | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
 
   @ignore
     @20-34
@@ -1774,7 +1774,7 @@ Feature: 20 Alert Details Screen
     @EBE000320-2521
     Examples:
       | User Role                                 | Status Before | Status After | Org Unit             | Outcome | Check Reason        |
-      | international units investigator cn group | L3 Pending    | L3 Released  | Nordea Bank Shanghai | Pass    | tss_g_sanc_ent_bic6 |
+#      | international units investigator cn group | L3 Pending    | L3 Released  | Nordea Bank Shanghai | Pass    | tss_g_sanc_ent_bic6 |
 
   @ignore
     @20-35
@@ -1841,7 +1841,7 @@ Feature: 20 Alert Details Screen
     @EBE000320-2521Regression
     Examples:
       | User Role               | Status Before | Status After            | Org Unit           | Outcome             | Check Reason         |
-      | TSS L2 Trainee NO group | L2 Pending    | L2 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ship_name |
+#      | TSS L2 Trainee NO group | L2 Pending    | L2 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ship_name |
 
   @ignore
     @20-36
@@ -2280,7 +2280,7 @@ Feature: 20 Alert Details Screen
     @EBE000320-2521
     Examples:
       | User Role                                 | Status Before | Status After | Outcome | Check Reason     | Org Unit             |
-      | international units investigator cn group | L3 Pending    | L3 Cancelled | Cancel  | tss_g_fraud_iban | Nordea Bank Shanghai |
+#      | international units investigator cn group | L3 Pending    | L3 Cancelled | Cancel  | tss_g_fraud_iban | Nordea Bank Shanghai |
 
   @ignore
     @20-42
@@ -2341,7 +2341,7 @@ Feature: 20 Alert Details Screen
     @EBE000320-2521
     Examples:
       | User Role                                 | Status Before | Status After | Outcome           | Check Reason           | Org Unit           |
-      | international units investigator gb group | L3 Pending    | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ind_name_fl | Nordea Bank London |
+#      | international units investigator gb group | L3 Pending    | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
   @ignore
     @20-43
@@ -2402,7 +2402,7 @@ Feature: 20 Alert Details Screen
     @EBE000320-2521
     Examples:
       | User Role                                 | Status Before | Status After | Outcome      | Org Unit             | Check Reason     |
-      | international units investigator cn group | L3 Pending    | L3 Seized    | Fraud: Seize | Nordea Bank Shanghai | tss_g_fraud_iban |
+#      | international units investigator cn group | L3 Pending    | L3 Seized    | Fraud: Seize | Nordea Bank Shanghai | tss_g_fraud_iban |
 
   @ignore
     @20-44
@@ -2648,6 +2648,7 @@ Feature: 20 Alert Details Screen
       | Type/Sub-Type          | Filtering Transactions |
       | Data Source            | <Data Source>          |
       | Message ID             | %<Message ID>          |
+    And I sort results by "Age in Days" "ascending" on All Alerts screen
     And I open the first alert from the search results list on All Alerts screen
     Then I assert that I see following highlighted matches in parsed fields section on Alert Details SEPA screen:
       | <Highlighted Matches> |
@@ -2705,10 +2706,10 @@ Feature: 20 Alert Details Screen
     @EBE000320-4032
     @EBE000320-4032_RT
     Examples:
-      | Data Source | Message ID                               | Highlighted Matches                                         |
-      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_local#005 | remittance_information_unstructured=91917739900001          |
-      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_local#023 | remittance_information_unstructured=919177300000009900001   |
-      | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#012 | remittance_information_unstructured=7406784 9010723 9165786 |
+      | Data Source | Message ID                               | Highlighted Matches                     |
+      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_local#005 | remittance_information_unstructured=17  |
+      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_local#023 | remittance_information_unstructured=17  |
+      | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#012 | remittance_information_unstructured=723 |
 
     @EBE000320-3009
     @EBE000320-2995Regression
@@ -2770,18 +2771,18 @@ Feature: 20 Alert Details Screen
     @EBE000320-4032
     @EBE000320-4032_RT
     Examples:
-      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-      | SWIFT_MX    | EBE000320-3530#001 | creditor_name=Movement 'Novorossiya' of Igor Strelkov,ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch,debtor_name=Consorcio Venezolano de Industrias Aeronauticas y Servicios Aereos, S.A. "Conviasa,ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch,creditor_address_line=Al-Suqaylabiyah,debtor_address_line=Ar-Raqqah,creditor_account=CO991111000625878,debtor_account=CU991111000658178,remittance_information_unstructured=Muhamet Xhemajli |
-      | SWIFT_MX    | EBE000320-3530#002 | creditor_name=People's Union,ultimate_creditor_name=Lombard Odier (Europe) SA UK Branch,debtor_name=Inmobiliaria Estado 29 S.A. de C.V,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Hama,debtor_address_line=Al-Thawrah,creditor_account=CO991111000625879,debtor_account=CU991111000624197,remittance_information_unstructured=Milan Milutinovic                                                                                           |
-      | SWIFT_MX    | EBE000320-3530#003 | creditor_name=Sobol,ultimate_creditor_name=Al-Inma Holding Co. for Services Investments,debtor_name=Kutry Management Inc,ultimate_debtor_name=Al-Inma Holding Co. for Services Investments,creditor_address_line=Masyaf,debtor_address_line=Tal Abyad,creditor_account=CO991111000625884,debtor_account=JO991111000624271,remittance_information_unstructured=Radovac Markovic                                                                                                |
-      | SWIFT_MX    | EBE000320-3530#004 | creditor_name=Shams Ur-Rahman Abdul Zahir,ultimate_creditor_name=Patraca, S.A. de C.V,debtor_name=Kutry Management Inc,ultimate_debtor_name=Patraca, S.A. de C.V,creditor_address_line=Muhardeh,debtor_address_line=As-Suwayda,creditor_account=CO991111000625885,debtor_account=JO991111000624272,remittance_information_unstructured=Nikola Sainovic                                                                                                                        |
-      | SWIFT_MX    | EBE000320-3530#005 | creditor_name=Milovan Cicak Bjelica,ultimate_creditor_name=China National Precision Machinery Import/Export Corporation,debtor_name=Sistema de Radio de Sinaloa, S.A. de C.V,ultimate_debtor_name=China National Precision Machinery Import/Export Corporation,creditor_address_line=Salamiyah,debtor_address_line=Salkhad,creditor_account=IR991111000646565,debtor_account=CU991111000624328,remittance_information_unstructured=Nikola Sainovic                            |
-      | SWIFT_MX    | EBE000320-3530#006 | creditor_name=Jorge Luis Garcia Carneiro,ultimate_creditor_name=2904977 Canada, Inc,debtor_name=Comercializadora Colombian Money Exchange Ltda,ultimate_debtor_name=2904977 Canada, Inc,creditor_address_line=Al-Mukharram,debtor_address_line=Shahba,creditor_account=DE991111000649606,debtor_account=ES991111000624365,remittance_information_unstructured=Nikola Sainovic                                                                                                 |
-      | SWIFT_MX    | EBE000320-3530#007 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Al-Haramain : Pakistan Branch,debtor_name=Zidco Holdings,ultimate_debtor_name=Al-Haramain : Pakistan Branch,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                                                                         |
-      | SWIFT_MX    | EBE000320-3530#008 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Metal & Mineral Trade S.A.R.L.,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Metal & Mineral Trade S.A.R.L.,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                             |
-      | SWIFT_MX    | EBE000320-3530#009 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                 |
-      | SWIFT_MX    | EBE000320-3530#010 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Novikombank (Rostov-Na-Donu Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Novikombank (Rostov-Na-Donu Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                     |
-      | SWIFT_MX    | EBE000320-3530#011 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,debtor_name=Zidco Holdings,ultimate_debtor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                 |
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | SWIFT_MX    | EBE000320-3530#001 | creditor_name=Movement 'Novorossiya' of Igor Strelkov,ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch,debtor_name=Consorcio Venezolano de Industrias Aeronauticas y Servicios Aereos, S.A. "Conviasa,ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch,creditor_address_line=Al-Suqaylabiyah,debtor_address_line=Ar-Raqqah,creditor_account=CO991111000625878,debtor_account=CU991111000658178,remittance_information_unstructured=312816 Muhamet Xhemajli |
+      | SWIFT_MX    | EBE000320-3530#002 | creditor_name=People's Union,ultimate_creditor_name=Lombard Odier (Europe) SA UK Branch,debtor_name=Inmobiliaria Estado 29 S.A. de C.V,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Hama,debtor_address_line=Al-Thawrah,creditor_account=CO991111000625879,debtor_account=CU991111000624197,remittance_information_unstructured=Milan Milutinovic                                                                                                  |
+      | SWIFT_MX    | EBE000320-3530#003 | creditor_name=Sobol,ultimate_creditor_name=Al-Inma Holding Co. for Services Investments,debtor_name=Kutry Management Inc,ultimate_debtor_name=Al-Inma Holding Co. for Services Investments,creditor_address_line=Masyaf,debtor_address_line=Tal Abyad,creditor_account=CO991111000625884,debtor_account=JO991111000624271,remittance_information_unstructured=206512 Radovac Markovic                                                                                                |
+      | SWIFT_MX    | EBE000320-3530#004 | creditor_name=Shams Ur-Rahman Abdul Zahir,ultimate_creditor_name=Patraca, S.A. de C.V,debtor_name=Kutry Management Inc,ultimate_debtor_name=Patraca, S.A. de C.V,creditor_address_line=Muhardeh,debtor_address_line=As-Suwayda,creditor_account=CO991111000625885,debtor_account=JO991111000624272,remittance_information_unstructured=8056 Nikola Sainovic                                                                                                                          |
+      | SWIFT_MX    | EBE000320-3530#005 | creditor_name=Milovan Cicak Bjelica,ultimate_creditor_name=China National Precision Machinery Import/Export Corporation,debtor_name=Sistema de Radio de Sinaloa, S.A. de C.V,ultimate_debtor_name=China National Precision Machinery Import/Export Corporation,creditor_address_line=Salamiyah,debtor_address_line=Salkhad,creditor_account=IR991111000646565,debtor_account=CU991111000624328,remittance_information_unstructured=1648 Nikola Sainovic                              |
+      | SWIFT_MX    | EBE000320-3530#006 | creditor_name=Jorge Luis Garcia Carneiro,ultimate_creditor_name=2904977 Canada, Inc,debtor_name=Comercializadora Colombian Money Exchange Ltda,ultimate_debtor_name=2904977 Canada, Inc,creditor_address_line=Al-Mukharram,debtor_address_line=Shahba,creditor_account=DE991111000649606,debtor_account=ES991111000624365,remittance_information_unstructured=Nikola Sainovic                                                                                                        |
+      | SWIFT_MX    | EBE000320-3530#007 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Al-Haramain : Pakistan Branch,debtor_name=Zidco Holdings,ultimate_debtor_name=Al-Haramain : Pakistan Branch,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                                                                                |
+      | SWIFT_MX    | EBE000320-3530#008 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Metal & Mineral Trade S.A.R.L,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Metal & Mineral Trade S.A.R.L,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=8003 Nikola Sainovic                                                                                                                 |
+      | SWIFT_MX    | EBE000320-3530#009 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=8003 Nikola Sainovic                                                   |
+      | SWIFT_MX    | EBE000320-3530#010 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Novikombank (Rostov-Na-Donu Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Novikombank (Rostov-Na-Donu Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=8003 Nikola Sainovic                                                                                                       |
+      | SWIFT_MX    | EBE000320-3530#011 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,debtor_name=Zidco Holdings,ultimate_debtor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                        |
 
   @ignore
     @P2
@@ -6175,6 +6176,7 @@ Feature: 20 Alert Details Screen
       | Type/Sub-Type          | Filtering Transactions |
       | Data Source            | <Data Source>          |
       | Message ID             | %<Message ID>          |
+    And I sort results by "Age in Days" "ascending" on All Alerts screen
     And I open the first alert from the search results list on All Alerts screen
     Then I assert that I see following highlighted matches in parsed fields section on Alert Details SEPA screen:
       | <Highlighted Matches> |
@@ -6193,10 +6195,10 @@ Feature: 20 Alert Details Screen
     @EBE000320-4032
     @EBE000320-4032_BB
     Examples:
-      | Data Source | Message ID                               | Highlighted Matches                                         |
-      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_local#005 | remittance_information_unstructured=91917739900001          |
-      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_local#023 | remittance_information_unstructured=919177300000009900001   |
-      | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#012 | remittance_information_unstructured=7406784 9010723 9165786 |
+      | Data Source | Message ID                               | Highlighted Matches                     |
+      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_local#005 | remittance_information_unstructured=17  |
+      | SWIFT_MX    | EBE000320-2625#p3#Concatenated_local#023 | remittance_information_unstructured=17  |
+      | SWIFT_MX    | EBE000320-2625#p3#blank_space_global#012 | remittance_information_unstructured=723 |
 
     @EBE000320-4032
     @EBE000320-4032_BB
@@ -6249,18 +6251,18 @@ Feature: 20 Alert Details Screen
     @EBE000320-4032
     @EBE000320-4032_BB
     Examples:
-      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-      | SWIFT_MX    | EBE000320-3530#001 | creditor_name=Movement 'Novorossiya' of Igor Strelkov,ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch,debtor_name=Consorcio Venezolano de Industrias Aeronauticas y Servicios Aereos, S.A. "Conviasa,ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch,creditor_address_line=Al-Suqaylabiyah,debtor_address_line=Ar-Raqqah,creditor_account=CO991111000625878,debtor_account=CU991111000658178,remittance_information_unstructured=Muhamet Xhemajli |
-      | SWIFT_MX    | EBE000320-3530#002 | creditor_name=People's Union,ultimate_creditor_name=Lombard Odier (Europe) SA UK Branch,debtor_name=Inmobiliaria Estado 29 S.A. de C.V,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Hama,debtor_address_line=Al-Thawrah,creditor_account=CO991111000625879,debtor_account=CU991111000624197,remittance_information_unstructured=Milan Milutinovic                                                                                           |
-      | SWIFT_MX    | EBE000320-3530#003 | creditor_name=Sobol,ultimate_creditor_name=Al-Inma Holding Co. for Services Investments,debtor_name=Kutry Management Inc,ultimate_debtor_name=Al-Inma Holding Co. for Services Investments,creditor_address_line=Masyaf,debtor_address_line=Tal Abyad,creditor_account=CO991111000625884,debtor_account=JO991111000624271,remittance_information_unstructured=Radovac Markovic                                                                                                |
-      | SWIFT_MX    | EBE000320-3530#004 | creditor_name=Shams Ur-Rahman Abdul Zahir,ultimate_creditor_name=Patraca, S.A. de C.V,debtor_name=Kutry Management Inc,ultimate_debtor_name=Patraca, S.A. de C.V,creditor_address_line=Muhardeh,debtor_address_line=As-Suwayda,creditor_account=CO991111000625885,debtor_account=JO991111000624272,remittance_information_unstructured=Nikola Sainovic                                                                                                                        |
-      | SWIFT_MX    | EBE000320-3530#005 | creditor_name=Milovan Cicak Bjelica,ultimate_creditor_name=China National Precision Machinery Import/Export Corporation,debtor_name=Sistema de Radio de Sinaloa, S.A. de C.V,ultimate_debtor_name=China National Precision Machinery Import/Export Corporation,creditor_address_line=Salamiyah,debtor_address_line=Salkhad,creditor_account=IR991111000646565,debtor_account=CU991111000624328,remittance_information_unstructured=Nikola Sainovic                            |
-      | SWIFT_MX    | EBE000320-3530#006 | creditor_name=Jorge Luis Garcia Carneiro,ultimate_creditor_name=2904977 Canada, Inc,debtor_name=Comercializadora Colombian Money Exchange Ltda,ultimate_debtor_name=2904977 Canada, Inc,creditor_address_line=Al-Mukharram,debtor_address_line=Shahba,creditor_account=DE991111000649606,debtor_account=ES991111000624365,remittance_information_unstructured=Nikola Sainovic                                                                                                 |
-      | SWIFT_MX    | EBE000320-3530#007 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Al-Haramain : Pakistan Branch,debtor_name=Zidco Holdings,ultimate_debtor_name=Al-Haramain : Pakistan Branch,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                                                                         |
-      | SWIFT_MX    | EBE000320-3530#008 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Metal & Mineral Trade S.A.R.L.,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Metal & Mineral Trade S.A.R.L.,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                             |
-      | SWIFT_MX    | EBE000320-3530#009 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                 |
-      | SWIFT_MX    | EBE000320-3530#010 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Novikombank (Rostov-Na-Donu Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Novikombank (Rostov-Na-Donu Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=Nikola Sainovic                                                                                                     |
-      | SWIFT_MX    | EBE000320-3530#011 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,debtor_name=Zidco Holdings,ultimate_debtor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                 |
+      | Data Source | Message ID         | Highlighted Matches                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | SWIFT_MX    | EBE000320-3530#001 | creditor_name=Movement 'Novorossiya' of Igor Strelkov,ultimate_creditor_name=Bank Insinger de Beaufort NV (UK Branch,debtor_name=Consorcio Venezolano de Industrias Aeronauticas y Servicios Aereos, S.A. "Conviasa,ultimate_debtor_name=Bank Insinger de Beaufort NV (UK Branch,creditor_address_line=Al-Suqaylabiyah,debtor_address_line=Ar-Raqqah,creditor_account=CO991111000625878,debtor_account=CU991111000658178,remittance_information_unstructured=312816 Muhamet Xhemajli |
+      | SWIFT_MX    | EBE000320-3530#002 | creditor_name=People's Union,ultimate_creditor_name=Lombard Odier (Europe) SA UK Branch,debtor_name=Inmobiliaria Estado 29 S.A. de C.V,ultimate_debtor_name=Lombard Odier (Europe) SA UK Branch,creditor_address_line=Hama,debtor_address_line=Al-Thawrah,creditor_account=CO991111000625879,debtor_account=CU991111000624197,remittance_information_unstructured=Milan Milutinovic                                                                                                  |
+      | SWIFT_MX    | EBE000320-3530#003 | creditor_name=Sobol,ultimate_creditor_name=Al-Inma Holding Co. for Services Investments,debtor_name=Kutry Management Inc,ultimate_debtor_name=Al-Inma Holding Co. for Services Investments,creditor_address_line=Masyaf,debtor_address_line=Tal Abyad,creditor_account=CO991111000625884,debtor_account=JO991111000624271,remittance_information_unstructured=206512 Radovac Markovic                                                                                                |
+      | SWIFT_MX    | EBE000320-3530#004 | creditor_name=Shams Ur-Rahman Abdul Zahir,ultimate_creditor_name=Patraca, S.A. de C.V,debtor_name=Kutry Management Inc,ultimate_debtor_name=Patraca, S.A. de C.V,creditor_address_line=Muhardeh,debtor_address_line=As-Suwayda,creditor_account=CO991111000625885,debtor_account=JO991111000624272,remittance_information_unstructured=8056 Nikola Sainovic                                                                                                                          |
+      | SWIFT_MX    | EBE000320-3530#005 | creditor_name=Milovan Cicak Bjelica,ultimate_creditor_name=China National Precision Machinery Import/Export Corporation,debtor_name=Sistema de Radio de Sinaloa, S.A. de C.V,ultimate_debtor_name=China National Precision Machinery Import/Export Corporation,creditor_address_line=Salamiyah,debtor_address_line=Salkhad,creditor_account=IR991111000646565,debtor_account=CU991111000624328,remittance_information_unstructured=1648 Nikola Sainovic                              |
+      | SWIFT_MX    | EBE000320-3530#006 | creditor_name=Jorge Luis Garcia Carneiro,ultimate_creditor_name=2904977 Canada, Inc,debtor_name=Comercializadora Colombian Money Exchange Ltda,ultimate_debtor_name=2904977 Canada, Inc,creditor_address_line=Al-Mukharram,debtor_address_line=Shahba,creditor_account=DE991111000649606,debtor_account=ES991111000624365,remittance_information_unstructured=Nikola Sainovic                                                                                                        |
+      | SWIFT_MX    | EBE000320-3530#007 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Al-Haramain : Pakistan Branch,debtor_name=Zidco Holdings,ultimate_debtor_name=Al-Haramain : Pakistan Branch,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                                                                                |
+      | SWIFT_MX    | EBE000320-3530#008 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Metal & Mineral Trade S.A.R.L,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Metal & Mineral Trade S.A.R.L,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=8003 Nikola Sainovic                                                                                                                 |
+      | SWIFT_MX    | EBE000320-3530#009 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Gazprombank (Joint - Stock Company) (Nizhniy Novgorod Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=8003 Nikola Sainovic                                                   |
+      | SWIFT_MX    | EBE000320-3530#010 | creditor_name=Abd-Al-Majid Al-Zindani,ultimate_creditor_name=Novikombank (Rostov-Na-Donu Branch,debtor_name=Tejar la Mojosa S.A,ultimate_debtor_name=Novikombank (Rostov-Na-Donu Branch,creditor_address_line=Al-Rastan,debtor_address_line=Daraa,creditor_account=CA991111000658174,debtor_account=CU991111000624387,remittance_information_unstructured=8003 Nikola Sainovic                                                                                                       |
+      | SWIFT_MX    | EBE000320-3530#011 | creditor_name=Se-Bong Paek,ultimate_creditor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,debtor_name=Zidco Holdings,ultimate_debtor_name=Sberbank (Main Settlement Centre - Ruble Settlements Only,creditor_address_line=Al-Qusayr,debtor_address_line=Al-Sanamayn,creditor_account=LU991111000649791,debtor_account=MX991111000624386,remittance_information_unstructured=Nikola Sainovic                                                                        |
 
   @20-115
     @ignore
