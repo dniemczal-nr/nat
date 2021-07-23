@@ -8,7 +8,6 @@ Feature: [BASE][P1] ODD Case Read Only
     Given I open environment
     Then I am on login page
 
-
   @DNBPLATMIG-2367
   Scenario:  ODD ReadOnly
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
@@ -24,7 +23,6 @@ Feature: [BASE][P1] ODD Case Read Only
     Then I see menu option: "Help->About"
     And I logout from application
     Then I am on login page
-
 
   @DNBPLATMIG-1990
   Scenario: Test for Home Page: DNB_WLM_HomePage
@@ -60,7 +58,8 @@ Feature: [BASE][P1] ODD Case Read Only
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2367,DNBPLATMIG-1990
+  @DNBPLATMIG-2367
+  @DNBPLATMIG-1990
   Scenario:  Test for Home Page: DNB_InvestigatorHomePage
     Then I am on login page
     And I log into application by login: "admin" and password: "password"
@@ -89,7 +88,8 @@ Feature: [BASE][P1] ODD Case Read Only
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2367,DNBPLATMIG-1990
+  @DNBPLATMIG-2367
+  @DNBPLATMIG-1990
   Scenario: Key Actions no permission
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen

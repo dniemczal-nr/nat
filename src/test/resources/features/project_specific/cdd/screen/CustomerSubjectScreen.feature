@@ -11,7 +11,8 @@ Feature: [CDD][P2] Customer Subject Screen
   Background:
     Given I open environment
 
-  @DNBPLATMIG-1563,DNBPLATMIG-2095
+  @DNBPLATMIG-1563
+  @DNBPLATMIG-2095
   Scenario: Be able to see the risk score for all the org. units a customer is present
     ## ---- CDD PART ----
     When I log into application by login: "admin" and password: "password"

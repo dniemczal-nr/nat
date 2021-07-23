@@ -7,7 +7,8 @@ Feature: [AML][P2] Processing - AML Investigator and Control AML Home Page
   Background:
     Given I open environment
 
-  @DNBPLATMIG-486,DNBPLATMIG-198
+  @DNBPLATMIG-486
+  @DNBPLATMIG-198
   Scenario:  Home Page - AML Investigator and Control AML Home Page
     When I log into application by login: "dnb_aml_uk_invest" and password: "Password1"
     And I create new Alert with alertDescription: "Description", type: "AML", organizationUnit: "UK SME", score: "99"

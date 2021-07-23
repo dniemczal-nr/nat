@@ -29,7 +29,8 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I select menu option: "Logout" to call screen
     Then I am on login page
 
-  @DNBPLATMIG-1207,DNBPLATMIG-1205
+  @DNBPLATMIG-1207
+  @DNBPLATMIG-1205
   Scenario: Check counters in WLM Batch Alert main screen. Customer with two alerts
     Then I am on login page
     When I log into application by login: "wlm_batch_workflow" and password: "Password1"
@@ -104,7 +105,8 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     Then I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2056,DNBPLATMIG-1757
+  @DNBPLATMIG-2056
+  @DNBPLATMIG-1757
   Scenario: Exclude button should be visible in WLM Batch alert detail page for Controller and Investigator user
     Then I am on login page
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"

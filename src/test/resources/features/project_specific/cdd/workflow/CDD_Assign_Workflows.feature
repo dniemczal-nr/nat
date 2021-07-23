@@ -9,7 +9,6 @@ Feature: [BASE][P1] CDD Workflow
   Background:
     Given I open environment
 
-
   @DNBPLATMIG-1254
   Scenario: CDD Workflow - Check Assign action (Status: New)
     Then I am on login page

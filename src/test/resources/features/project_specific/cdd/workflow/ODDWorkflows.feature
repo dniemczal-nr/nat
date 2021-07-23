@@ -9,7 +9,6 @@ Feature: [BASE][P1] ODD Workflow
   Background:
     Given I open environment
 
-
   @DNBPLATMIG-1254
   Scenario: ODD Workflow - Check Assign action (Status: New)
     Then I am on login page

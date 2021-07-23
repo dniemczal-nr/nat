@@ -7,7 +7,8 @@ Feature: [AML][P2] Processing - Dashboard
   Background:
     Given I open environment
 
-  @DNBPLATMIG-493,DNBPLATMIG-866
+  @DNBPLATMIG-493
+  @DNBPLATMIG-866
   Scenario:  Dashboards - New functionality on Cases Dashboard
     When I log into application by login: "testerek12" and password: "Password1"
     And I create new AML Case with narrativeCase: "test for dashboards AML", type: "AML", organizationUnit: "Norway Eiendom"

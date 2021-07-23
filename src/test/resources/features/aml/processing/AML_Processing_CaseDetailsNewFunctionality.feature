@@ -103,7 +103,9 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I log into application by login: "amlinvestigator" and password: "Password1"
 
 
-  @DNBPLATMIG-389,DNBPLATMIG-839,DNBPLATMIG-959
+  @DNBPLATMIG-389
+  @DNBPLATMIG-839
+  @DNBPLATMIG-959
   Scenario:   Case details -  Length of case name, containing implicated person
     When I run test for following jira stories: "DNBPLATMIG-761"
     And I log into application by login: "admin" and password: "password"

@@ -11,7 +11,9 @@ Feature: [BASE][P1] ODD Workflow
   Background:
     Given I open environment
 
-  @DNBPLATMIG-1335,DNBPLATMIG-2085,DNBPLATMIG-2172
+  @DNBPLATMIG-1335
+  @DNBPLATMIG-2085
+  @DNBPLATMIG-2172
   Scenario: ODD Workflow (Status: New)
     Then I am on login page
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"

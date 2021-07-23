@@ -7,7 +7,8 @@ Feature: [AML][P2] Processing - check: add Entity Links for Altinn Cases
   Background:
     Given I open environment
 
-  @DNBPLATMIG-613,DNBPLATMIG-1033
+  @DNBPLATMIG-613
+  @DNBPLATMIG-1033
   Scenario: Entity section - Add Entity Links for Altinn Cases
     And I log into application by login: "admin" and password: "password"
     And I create new AML Case with narrativeCase: "Test for Entity Links", type: "AML", organizationUnit: "Norway Eiendom"

@@ -7,7 +7,8 @@ Feature: [CDD][P2] CDD_ODD Home Page
   Background:
     Given I open environment
 
-  @DNBPLATMIG-636,DNBPLATMIG-2089
+  @DNBPLATMIG-636
+  @DNBPLATMIG-2089
   Scenario: I check HomePage for CDD Alerts
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I enter value: "New" to filter field: "Status"
@@ -27,7 +28,8 @@ Feature: [CDD][P2] CDD_ODD Home Page
     And I see success containing message: "Workflow action completed"
     Then I logout from application
 
-  @DNBPLATMIG-636,DNBPLATMIG-2089
+  @DNBPLATMIG-636
+  @DNBPLATMIG-2089
   Scenario: I check HomePage for ODD Alerts
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I click on tab with label: "ODD Alerts"

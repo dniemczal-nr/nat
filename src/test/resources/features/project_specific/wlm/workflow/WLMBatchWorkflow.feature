@@ -11,7 +11,10 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
   Background:
     Given I open environment
 
-  @DNBPLATMIG-1202,DNBPLATMIG-2469,DNBPLATMIG-1832,DNBPLATMIG-2190
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2190
   Scenario: Check workflow actions
     Then I am on login page
     When I log into application by login: "wlm_batch" and password: "Password1"
@@ -71,7 +74,9 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I select menu option: "Logout" to call screen
     Then I am on login page
 
-  @DNBPLATMIG-1331,DNBPLATMIG-2469,DNBPLATMIG-1832
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
   Scenario: Check workflow actions for WLM - Employee
     Then I am on login page
     When I log into application by login: "wlm_batch" and password: "Password1"
@@ -133,7 +138,9 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I select menu option: "Logout" to call screen
     Then I am on login page
 
-  @DNBPLATMIG-1254,DNBPLATMIG-1832,DNBPLATMIG-1202
+  @DNBPLATMIG-1254
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-1202
   Scenario: Check if assign to me/assign works correctly for WLM alerts
     Then I am on login page
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
@@ -173,7 +180,8 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2215,@DNBPLATMIG-1878
+  @DNBPLATMIG-2215
+  @DNBPLATMIG-1878
   Scenario: Check if assign to me mass action works correctly for WLM alerts
     Then I am on login page
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
@@ -197,7 +205,8 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2166,DNBPLATMIG-1202
+  @DNBPLATMIG-2166
+  @DNBPLATMIG-1202
   Scenario: Check if assign to me/assign works correctly for WLM alerts
     Then I am on login page
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
@@ -235,7 +244,8 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-1847,DNBPLATMIG-1202
+  @DNBPLATMIG-1847
+  @DNBPLATMIG-1202
   Scenario: Check if Link To New/Link to Existing case works correctly for WLM alerts
     Then I am on login page
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
@@ -275,7 +285,8 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     Then I am on login page
 
 
-  @DNBPLATMIG-1257,DNBPLATMIG-2690
+  @DNBPLATMIG-1257
+  @DNBPLATMIG-2690
   Scenario: Check Mass close WLM Action on Homepage
     Then I am on login page
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"

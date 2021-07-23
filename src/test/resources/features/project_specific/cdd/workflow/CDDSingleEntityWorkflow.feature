@@ -11,9 +11,10 @@ Feature: [BASE][P1] CDD Workflow
   Background:
     Given I open environment
 
-
-
-  @DNBPLATMIG-1335,DNBPLATMIG-2085,DNBPLATMIG-2089,DNBPLATMIG-2172
+  @DNBPLATMIG-1335
+  @DNBPLATMIG-2085
+  @DNBPLATMIG-2089
+  @DNBPLATMIG-2172
   Scenario: CDD Workflow - Check Assign action (Status: New, Status: Under Investigation)
     Then I am on login page
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
@@ -27,7 +28,10 @@ Feature: [BASE][P1] CDD Workflow
     And I select menu option: "Logout" to call screen
     Then I am on login page
 
-  @DNBPLATMIG-1335,DNBPLATMIG-2085,DNBPLATMIG-2089,DNBPLATMIG-2172
+  @DNBPLATMIG-1335
+  @DNBPLATMIG-2085
+  @DNBPLATMIG-2089
+  @DNBPLATMIG-2172
   Scenario: CDD Workflow - Check Request Information action (Status: Awaiting Information)
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I enter value: "New" to filter field: "Status"

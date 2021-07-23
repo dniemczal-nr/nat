@@ -9,7 +9,6 @@ Feature: [BASE][P1] CDD Workflow
   Background:
     Given I open environment
 
-
   @DNBPLATMIG-1254
   Scenario: Check if assign to me/reassign works correctly for CDD Cases
     Then I am on login page
@@ -101,7 +100,6 @@ Feature: [BASE][P1] CDD Workflow
     And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
     And I logout from application
     Then I am on login page
-
 
   @DNBPLATMIG-2290
   Scenario: Check if Link to Link to New Case works correctly for CDD Cases for Controller user

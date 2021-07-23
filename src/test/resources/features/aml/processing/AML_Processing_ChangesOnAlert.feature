@@ -176,7 +176,8 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-417,DNBPLATMIG-853
+  @DNBPLATMIG-417
+  @DNBPLATMIG-853
   Scenario:  Changes on Alert - Find Alert by Scenario
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen

@@ -7,7 +7,8 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
   Background:
     Given I open environment
 
-  @DNBPLATMIG-571,DNBPLATMIG-981
+  @DNBPLATMIG-571
+  @DNBPLATMIG-981
   Scenario:  Activities section - invisible to non-Norwegian status
     And I log into application by login: "admin" and password: "password"
     And I create new AML Case with narrativeCase: "Test for Activities tab", type: "AML", organizationUnit: "Norway Eiendom"
