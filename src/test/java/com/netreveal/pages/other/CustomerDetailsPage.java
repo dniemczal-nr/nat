@@ -493,11 +493,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isRememberedAlertIdPresent() {
+        waits.waitForElementToBeClickableAndClick(alertIdentifierTableHeader);
+        waits.waitForElementToBeClickableAndClick(alertIdentifierTableHeader);
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
-        waits.waitForElementToBeClickableAndClick(alertIdentifierTableHeader);
         waits.waitForElementVisibility(firstEntityRow);
         return utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
     }
