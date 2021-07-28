@@ -731,9 +731,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
+            waits.waitForElementToBeClickableAndClick(associatedPartyNameTableHeader);
+            waits.waitForElementToBeClickableAndClick(associatedPartyNameTableHeader);
             String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("associatedPartyName") + "')]";
-            waits.waitForElementToBeClickableAndClick(associatedPartyNameTableHeader);
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }

@@ -519,7 +519,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         boolean nextPagePresent = utils.isElementPresent(goToNextPage);
         while (nextPagePresent) {
             if (caseName.length() > 25) {
-                String displayedCaseName = caseName.substring(0, 25);
+                String displayedCaseName = caseName.substring(0, 24);
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
                 waits.waitForElementToBeClickableAndClick(caseNameTableHeader);
                 waits.waitForElementVisibility(firstEntityRow);
@@ -538,7 +538,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             nextPagePresent = utils.isElementPresent(goToNextPage);
         }
         if (caseName.length() > 25) {
-            String displayedCaseName = caseName.substring(0, 25);
+            String displayedCaseName = caseName.substring(0, 24);
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
             waits.waitForElementToBeClickableAndClick(caseNameTableHeader);
             waits.waitForElementVisibility(firstEntityRow);
