@@ -1166,11 +1166,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             while (!found) {
                 waits.waitForElementVisibility(firstEntitiesRow);
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-                String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'"
-                        + i + "')]";
                 waits.waitForElementToBeClickableAndClick(assocCaseNameTableHeader);
                 waits.waitForElementVisibility(casesSection);
                 found = utils.isElementPresent(By.xpath(path));
+                String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'"
+                        + i + "')]";
                 if (!found && utils.isElementPresent(By.xpath(nextPagePath))) {
                     waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
                     String currentPagePath = "//a[contains(@class,'disabled')][contains(text(),'" + i + "')]";
