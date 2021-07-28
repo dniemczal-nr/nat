@@ -410,6 +410,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
 
+    @FindBy(xpath = "//th[contains(@class,'ASSOCIATED_PARTY_NAME')]")
+    private WebElement associatedPartyNameTableHeader;
+
+    @FindBy(xpath = "//th[contains(@class,'ASSOC_CASE_NAME')]")
+    private WebElement assocCaseNameTableHeader;
+
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
@@ -727,6 +733,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } else {
             String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+            waits.waitForElementToBeClickableAndClick(associatedPartyNameTableHeader);
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -1159,9 +1166,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             while (!found) {
                 waits.waitForElementVisibility(firstEntitiesRow);
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-                System.out.println(path);
                 String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'"
                         + i + "')]";
+                waits.waitForElementToBeClickableAndClick(assocCaseNameTableHeader);
                 waits.waitForElementVisibility(casesSection);
                 found = utils.isElementPresent(By.xpath(path));
                 if (!found && utils.isElementPresent(By.xpath(nextPagePath))) {

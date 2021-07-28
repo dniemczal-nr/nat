@@ -194,6 +194,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'CustCurrentMonitors')]")
     private WebElement customersCurrentMonitorsSection;
 
+    @FindBy(xpath = "//th[contains(@class,'ALERT_IDENTIFIER')]")
+    private WebElement alertIdentifierTableHeader;
+
+    @FindBy(xpath = "//th[contains(@class,'CASE_NAME')]")
+    private WebElement caseNameTableHeader;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -491,9 +497,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 + scenarioDataContainer.getValue("alertId") + "')]";
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
+        waits.waitForElementToBeClickableAndClick(alertIdentifierTableHeader);
         waits.waitForElementVisibility(firstEntityRow);
-        boolean result = utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
-        return result;
+        return utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
     }
 
     public void fillRequiredToCreateNewAlertFields() {
@@ -515,12 +521,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
-                System.out.println(path);
+                waits.waitForElementToBeClickableAndClick(caseNameTableHeader);
                 waits.waitForElementVisibility(firstEntityRow);
                 found = utils.isElementPresent(By.xpath(path));
             } else {
-                String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-                System.out.println(path);
+                String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";;
+                waits.waitForElementToBeClickableAndClick(caseNameTableHeader);
                 waits.waitForElementVisibility(firstEntityRow);
                 found = utils.isElementPresent(By.xpath(path));
             }
@@ -534,12 +540,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
-            System.out.println(path);
+            waits.waitForElementToBeClickableAndClick(caseNameTableHeader);
             waits.waitForElementVisibility(firstEntityRow);
             found = utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-            System.out.println(path);
+            waits.waitForElementToBeClickableAndClick(caseNameTableHeader);
             waits.waitForElementVisibility(firstEntityRow);
             found = utils.isElementPresent(By.xpath(path));
         }
