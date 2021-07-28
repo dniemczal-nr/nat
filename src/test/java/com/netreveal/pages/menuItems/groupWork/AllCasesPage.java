@@ -103,6 +103,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstCaseRow;
 
+    @FindBy(xpath = "(//tr[contains(@id,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstCaseEntitiesRow;
+
     @FindBy(xpath = "//img[contains(@alt,'Link selected cases to current case')]")
     private WebElement linkCaseToCurrentCaseButton;
 
@@ -222,9 +225,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isNewMinorGroupLinked() {
+        waits.waitForElementToBeClickableAndClick(minorGroupNameColumn);
+        waits.waitForElementToBeClickableAndClick(minorGroupNameColumn);
+        waits.waitForElementVisibility(firstCaseEntitiesRow);
         String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        waits.waitForElementToBeClickableAndClick(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
     }
 
