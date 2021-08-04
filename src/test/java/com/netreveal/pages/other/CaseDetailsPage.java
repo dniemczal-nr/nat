@@ -416,6 +416,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//th[contains(@class,'ASSOC_CASE_NAME')]")
     private WebElement assocCaseNameTableHeader;
 
+    @FindBy(xpath = "//input[contains(@title, 'Name')]")
+    private WebElement nameValue;
+
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
@@ -731,10 +734,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            waits.waitForElementToBeClickableAndClick(associatedPartyNameTableHeader);
-            waits.waitForElementToBeClickableAndClick(associatedPartyNameTableHeader);
+            String associatedPartyName = scenarioDataContainer.getValue("associatedPartyName");
+            nameValue.sendKeys(associatedPartyName);
+            waits.waitForElementVisibility(associatedPartySection);
             String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+                    + associatedPartyName + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -1167,7 +1171,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             while (!found) {
                 waits.waitForElementVisibility(firstEntitiesRow);
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-                waits.waitForElementToBeClickableAndClick(assocCaseNameTableHeader);
+                nameValue.sendKeys(caseName);
                 waits.waitForElementVisibility(casesSection);
                 found = utils.isElementPresent(By.xpath(path));
                 String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'"
