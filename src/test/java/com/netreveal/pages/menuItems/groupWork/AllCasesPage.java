@@ -226,8 +226,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public boolean isNewMinorGroupLinked() throws InterruptedException {
         waits.waitForElementVisibility(firstCaseEntitiesRow);
+        String minorGroup = scenarioDataContainer.getValue("minorGroupName");
         String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + minorGroup + "')]";
         waits.waitForElementVisibility(By.xpath("//form/nav"));
         boolean isNextPagePresent = utils.isElementPresent(
                 driver.findElement(By.xpath("//a[contains(@title, 'Go To Next Page')]")));

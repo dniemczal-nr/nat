@@ -478,6 +478,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
         while (isNextPagePresent) {
             if (utils.isElementPresent(By.xpath(path))) {
+                alertIdValue.clear();
                 return true;
             }
             driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")).click();
@@ -486,7 +487,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             isNextPagePresent = utils.isElementPresent(
                     driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
         }
-        return utils.isElementPresent(By.xpath(path));
+        boolean elementPresent = utils.isElementPresent(By.xpath(path));
+        alertIdValue.clear();
+        return elementPresent;
     }
 
     public void clickLinkCustomerToNewAlertButton() {
@@ -508,7 +511,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'" + alertId + "')]";
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'" + alertId + "')]";
         waits.waitForElementVisibility(firstEntityRow);
-        return utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
+        boolean elementPresent = utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
+        alertIdValue.clear();
+        return elementPresent;
     }
 
     public void fillRequiredToCreateNewAlertFields() {
@@ -539,6 +544,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 found = utils.isElementPresent(By.xpath(path));
             }
             if (found) {
+                caseNameDescriptionValue.clear();
                 return true;
             }
             goToNextPage.click();
@@ -555,6 +561,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             waits.waitForElementVisibility(firstEntityRow);
             found = utils.isElementPresent(By.xpath(path));
         }
+        caseNameDescriptionValue.clear();
         return found;
     }
 
@@ -604,8 +611,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void countNumberOfArrestDetailsInformation() {
-        Integer counter = 0;
-        Integer row = 1;
+        int counter = 0;
+        int row = 1;
         while (true) {
             String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
             if (utils.isElementPresent(By.xpath(path))) {
@@ -620,8 +627,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isOneMoreArrestDetailsAssociatedInformation() {
-        Integer counter = 0;
-        Integer row = 1;
+        int counter = 0;
+        int row = 1;
         while (true) {
             String path = "(//a[contains(text(),'Date Charged:')])[" + row + "]";
             if (utils.isElementPresent(By.xpath(path))) {

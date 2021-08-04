@@ -590,7 +590,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(minorGroupNameField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         minorGroupNameField.sendKeys(uniqueText);
-        scenarioDataContainer.putValue("sampleText", uniqueText);
+        scenarioDataContainer.putValue("minorGroupName", uniqueText);
     }
 
     public boolean isRememberedCardPresent() {
