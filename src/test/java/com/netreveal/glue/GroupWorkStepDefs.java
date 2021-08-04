@@ -568,7 +568,7 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I assert that new Minor Group is linked to Case in Entities Tab on Case Details Page$")
-    public void iAssertThatNewMinorGroupIsLinkedToCaseInEntitiesTabOnCaseDetailsPage() {
+    public void iAssertThatNewMinorGroupIsLinkedToCaseInEntitiesTabOnCaseDetailsPage() throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
         assertThat(allCasesPage.isNewMinorGroupLinked()).isTrue();
     }

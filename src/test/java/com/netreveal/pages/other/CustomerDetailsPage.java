@@ -203,6 +203,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//td[contains(@id, 'alertID')]/input")
     private WebElement alertIdValue;
 
+    @FindBy(xpath = "//input[contains(@id, 'caseDescription')]")
+    private WebElement caseNameDescriptionValue;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -467,17 +470,18 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(endOfInteractiveTable);
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(endOfInteractiveTable);
         boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+                driver.findElement(By.xpath("//a[contains(@title, 'Go To Next Page')]")));
         while (isNextPagePresent) {
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
             }
-            driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
+            driver.findElement(By.xpath("//a[contains(@title, 'Go To Next Page')]")).click();
             Thread.sleep(3000);
 
             isNextPagePresent = utils.isElementPresent(
-                    driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+                    driver.findElement(By.xpath("//a[contains(@title, 'Go To Next Page')]")));
         }
         return utils.isElementPresent(By.xpath(path));
     }
@@ -516,6 +520,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
         String caseName = scenarioDataContainer.getValue("caseName");
+        caseNameDescriptionValue.sendKeys(caseName);
         System.out.println(caseName);
         boolean found = false;
         boolean nextPagePresent = utils.isElementPresent(goToNextPage);
@@ -523,12 +528,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 24);
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
-                waits.waitForElementToBeClickableAndClick(caseNameTableHeader);
                 waits.waitForElementVisibility(firstEntityRow);
                 found = utils.isElementPresent(By.xpath(path));
             } else {
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";;
-                waits.waitForElementToBeClickableAndClick(caseNameTableHeader);
                 waits.waitForElementVisibility(firstEntityRow);
                 found = utils.isElementPresent(By.xpath(path));
             }
@@ -542,12 +545,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 24);
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
-            waits.waitForElementToBeClickableAndClick(caseNameTableHeader);
             waits.waitForElementVisibility(firstEntityRow);
             found = utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-            waits.waitForElementToBeClickableAndClick(caseNameTableHeader);
             waits.waitForElementVisibility(firstEntityRow);
             found = utils.isElementPresent(By.xpath(path));
         }

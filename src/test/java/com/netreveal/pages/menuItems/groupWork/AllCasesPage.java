@@ -224,12 +224,23 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-    public boolean isNewMinorGroupLinked() {
-        waits.waitForElementToBeClickableAndClick(minorGroupNameColumn);
-        waits.waitForElementToBeClickableAndClick(minorGroupNameColumn);
+    public boolean isNewMinorGroupLinked() throws InterruptedException {
         waits.waitForElementVisibility(firstCaseEntitiesRow);
         String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(By.xpath("//form/nav"));
+        boolean isNextPagePresent = utils.isElementPresent(
+                driver.findElement(By.xpath("//a[contains(@title, 'Go To Next Page')]")));
+        while (isNextPagePresent) {
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+            driver.findElement(By.xpath("//a[contains(@title, 'Go To Next Page')]")).click();
+            Thread.sleep(3000);
+
+            isNextPagePresent = utils.isElementPresent(
+                    driver.findElement(By.xpath("//a[contains(@title, 'Go To Next Page')]")));
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 
