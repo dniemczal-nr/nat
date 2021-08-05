@@ -740,7 +740,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                     + associatedPartyName + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
-            return utils.isElementPresent(By.xpath(path));
+            boolean elementPresent = utils.isElementPresent(By.xpath(path));
+            nameValue.clear();
+            return elementPresent;
         }
     }
 
@@ -1158,7 +1160,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isRememberedCasePresent() {
         int i = 2;
-        Boolean found = false;
+        boolean found = false;
         waits.waitForElementVisibility(casesSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
@@ -1185,6 +1187,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 }
                 i++;
             }
+            nameValue.clear();
             return found;
         }
     }

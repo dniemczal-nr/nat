@@ -206,6 +206,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id, 'caseDescription')]")
     private WebElement caseNameDescriptionValue;
 
+    @FindBy(xpath = "//input[contains(@title, 'Name')]")
+    private WebElement associatedPartyNameValue;
+
 
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
@@ -317,10 +320,14 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
+        String associatedPartyName = scenarioDataContainer.getValue("sampleText");
+        associatedPartyNameValue.sendKeys(associatedPartyName);
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]"
-                + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
+                + "/a[contains(text(),'" + associatedPartyName + "')]";
         waits.waitForElementVisibility(endOfAssoPartyTable);
-        return utils.isElementPresent(By.xpath(path));
+        boolean elementPresent = utils.isElementPresent(By.xpath(path));
+        associatedPartyNameValue.clear();
+        return elementPresent;
     }
 
     public void clickOnFirstRelatedAsIcon() {
