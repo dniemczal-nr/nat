@@ -17,8 +17,8 @@ Feature: NetReveal Menu Items test for Admin
       | page                                                                      | title                                               |
 #      | My Work->Home                                                             |                                                     |
       | My Work->My Alerts->My Active Alerts                                      | My Alerts                                           |
-      | My Work->My Alerts->Create Alert                                          | Create Alert                                        |
-      | My Work->Get Next Alert                                                   |                                                     |
+#      | My Work->My Alerts->Create Alert                                          | Create Alert                                        |
+#      | My Work->Get Next Alert                                                   |                                                     |
       | My Work->Get Next TF Alert                                                |                                                     |
       | My Work->My Cases->My Active Cases                                        | My Cases                                            |
       | My Work->My Cases->Create Case                                            | Create Case                                         |
@@ -50,7 +50,7 @@ Feature: NetReveal Menu Items test for Admin
 
       | Back Office->Subjects->Customers                                          | Search Subjects                                     |
       | Back Office->Subjects->Associated Parties                                 | Search Subjects                                     |
-      | Back Office->Subjects->Counterparties                                     | Search Subjects                                     |
+#      | Back Office->Subjects->Counterparties                                     | Search Subjects                                     |
       | Back Office->Accounts                                                     | Search Accounts                                     |
       | Back Office->Transactions                                                 | Search Transactions                                 |
 #      | Back Office->Policies                                                     | Insurance Investigator: Policy Search |
@@ -112,7 +112,7 @@ Feature: NetReveal Menu Items test for Admin
       | Administration->Batch Process Monitor                                     | Batch Process Monitor                               |
       | Administration->Queuing and Routing->Manage Queues                        | Manage Queues                                       |
       | Administration->Queuing and Routing->Manage Subscribers                   | Manage Subscribers                                  |
-      | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                                        |
+#      | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                                        |
       | Administration->Queuing and Routing->Manage Expressions                   | Manage Expressions                                  |
       | Administration->Queuing and Routing->Import Configuration                 | Import Workflow Rules Configuration                 |
       | Administration->Queuing and Routing->Export Configuration                 | Export Configuration                                |
@@ -142,9 +142,9 @@ Feature: NetReveal Menu Items test for Admin
       | Workflow Configurator->Reload Workflows                                   |                                                     |
       | Workflow Configurator->Consistency Checking Tools                         | Consistency Checking Tools                          |
 
-      | Watchlist Manager->Lists->DowJones PFA                                    | Dow Jones List Manager                              |
-#      |Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager   |
-#      | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager |
+#      | Watchlist Manager->Lists->DowJones PFA                                    | Dow Jones List Manager                              |
+      |Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager   |
+      | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager |
 #      | Watchlist Manager->Lists->Factiva                                         | Dow Jones List Manager  |
 #      | Watchlist Manager->Lists->Accuity                                         | Accuity List Manager    |
       | Watchlist Manager->Administration->Data Source Manager                    | DataSource Manager                                  |
@@ -184,20 +184,20 @@ Feature: NetReveal Menu Items test for Admin
 #      | Scenario Manager->System Log                                              | System Log                                 |
 #      | Scenario Manager->Bulk Operations                                         | Scenario Manager - Bulk Operations         |
 
-      | Scenario Manager - AML Suspicious Activity->Scenario Manager              |                                                     |
-      | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations            |
-      | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                           |
+#      | Scenario Manager - AML Suspicious Activity->Scenario Manager              |                                                     |
+#      | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations            |
+#      | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                           |
 
 #      | Scenario Manager - AML Insurance->Scenario Manager                        | Configurations                             |
 #      | Scenario Manager - AML Insurance->Shared List Management                  | AML - Insurance Configurations             |
 
-      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                                  |
-      | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | Import Risk Model                                   |
-      | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | Export Risk Model                                   |
-      | Scenario Manager - CDD->Scenario Manager                                  |                                                     |
-      | Scenario Manager - CDD->Shared List Management                            | CDD - Customer Acceptance Configurations            |
-      | Scenario Manager - CDD->Refresh                                           | Refresh CDD/ODD processing and risk model and lists |
-      | Scenario Manager - CDD->Rescore All                                       | CDD - Rescore All                                   |
+#      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                                  |
+#      | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | Import Risk Model                                   |
+#      | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | Export Risk Model                                   |
+#      | Scenario Manager - CDD->Scenario Manager                                  |                                                     |
+#      | Scenario Manager - CDD->Shared List Management                            | CDD - Customer Acceptance Configurations            |
+#      | Scenario Manager - CDD->Refresh                                           | Refresh CDD/ODD processing and risk model and lists |
+#      | Scenario Manager - CDD->Rescore All                                       | CDD - Rescore All                                   |
 
       | Services Manager->Services Configuration                                  | Services Manager                                    |
       | Services Manager->Import Configuration                                    | Import Configuration                                |
