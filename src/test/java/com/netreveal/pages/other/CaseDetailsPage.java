@@ -410,6 +410,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
 
+    @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
+    private WebElement nextPageButton;
+
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
@@ -725,9 +728,29 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
+            String associatedPartyName = scenarioDataContainer.getValue("associatedPartyName");
             String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+                    + associatedPartyName + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
+            boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
+            if (!isNextPagePresent) {
+                return utils.isElementPresent(By.xpath(path));
+            } else {
+                while (isNextPagePresent) {
+                    if (utils.isElementPresent(By.xpath(path))) {
+                        return utils.isElementPresent(By.xpath(path));
+                    }
+                    if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+                        nextPageButton.click();
+                        try {
+                            Thread.sleep(2000);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                    isNextPagePresent = utils.isElementPresent(nextPageButton);
+                }
+            }
             return utils.isElementPresent(By.xpath(path));
         }
     }
