@@ -197,6 +197,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id, 'alertID')]")
     private WebElement alertIdValue;
 
+    @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
+    private WebElement nextPageButton;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -310,6 +313,25 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]"
                 + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(endOfAssoPartyTable);
+        boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
+        if (!isNextPagePresent) {
+            return utils.isElementPresent(By.xpath(path));
+        } else {
+            while (isNextPagePresent) {
+                if (utils.isElementPresent(By.xpath(path))) {
+                    return utils.isElementPresent(By.xpath(path));
+                }
+                if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+                    nextPageButton.click();
+                    try {
+                        Thread.sleep(2000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+                isNextPagePresent = utils.isElementPresent(nextPageButton);
+            }
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 
