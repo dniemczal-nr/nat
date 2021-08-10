@@ -46,6 +46,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[contains(@class, 'ab-notification')]")
     private WebElement notificationMessage;
 
+    @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
+    protected WebElement processingTable;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();

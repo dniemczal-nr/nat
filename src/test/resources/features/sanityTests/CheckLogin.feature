@@ -15,4 +15,4 @@ Feature: NetReveal login permission procedure tests per user
 
     Examples:
       | user         |
-      | admin        |
+      | wronguser        |

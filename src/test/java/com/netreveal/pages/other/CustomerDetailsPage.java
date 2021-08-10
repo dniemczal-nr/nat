@@ -194,6 +194,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'CustCurrentMonitors')]")
     private WebElement customersCurrentMonitorsSection;
 
+    @FindBy(xpath = "//input[contains(@id, 'alertID')]")
+    private WebElement alertIdValue;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -487,12 +490,19 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isRememberedAlertIdPresent() {
+        String alertId = scenarioDataContainer.getValue("alertId");
+        System.out.println("Alert ID: " + alertId);
+        alertIdValue.click();
+        alertIdValue.sendKeys(alertId);
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+                + alertId + "')]";
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+                + alertId + "')]";
         waits.waitForElementVisibility(firstEntityRow);
         boolean result = utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
+        alertIdValue.clear();
+        waits.waitForProcessingToFinish(processingTable);
         return result;
     }
 
