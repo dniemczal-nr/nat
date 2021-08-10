@@ -1179,24 +1179,29 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
-            while (!found) {
-                waits.waitForElementVisibility(firstEntitiesRow);
-                String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-                System.out.println(path);
-                String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'"
-                        + i + "')]";
-                waits.waitForElementVisibility(casesSection);
-                found = utils.isElementPresent(By.xpath(path));
-                if (!found && utils.isElementPresent(By.xpath(nextPagePath))) {
-                    waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
-                    String currentPagePath = "//a[contains(@class,'disabled')][contains(text(),'" + i + "')]";
-                    waits.waitForElementVisibility(By.xpath(currentPagePath));
-                } else {
-                    break;
+            waits.waitForElementVisibility(firstEntitiesRow);
+            String path = "//td[contains(@class,'CASE_IDENTIFIER')][contains(text(),'" + caseName + "')]";
+            System.out.println(path);
+            boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
+            if (!isNextPagePresent) {
+                return utils.isElementPresent(By.xpath(path));
+            } else {
+                while (isNextPagePresent) {
+                    if (utils.isElementPresent(By.xpath(path))) {
+                        return utils.isElementPresent(By.xpath(path));
+                    }
+                    if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+                        nextPageButton.click();
+                        try {
+                            Thread.sleep(2000);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                    isNextPagePresent = utils.isElementPresent(nextPageButton);
                 }
-                i++;
             }
-            return found;
+            return utils.isElementPresent(By.xpath(path));
         }
     }
 
