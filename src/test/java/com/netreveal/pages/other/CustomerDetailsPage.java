@@ -514,7 +514,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public boolean isRememberedAlertIdPresent() {
         String alertId = scenarioDataContainer.getValue("alertId");
         System.out.println("Alert ID: " + alertId);
+        waits.waitForProcessingToFinish(processingTable);
         alertIdValue.click();
+        alertIdValue.clear();
         alertIdValue.sendKeys(alertId);
         waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"

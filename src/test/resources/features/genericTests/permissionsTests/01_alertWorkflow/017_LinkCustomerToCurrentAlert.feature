@@ -32,4 +32,3 @@ Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
     Examples:
       | user  |
       | admin |
-      | userA |
