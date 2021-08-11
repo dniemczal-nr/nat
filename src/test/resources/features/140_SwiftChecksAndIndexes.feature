@@ -10,13 +10,12 @@
 Feature: 140 SWIFT Checks and Indexes
 
   @140-1
-    @Positive
-    @Functional
-    @ignore
-    @P2
-    @Checks
-    @Indexes
-    @api
+  @Positive
+  @Functional
+  @ignore
+  @P2
+  @Checks
+  @Indexes
   Scenario Outline: Verify that SWIFT message hit <Check> and <Index> on "<Match Data>" data
     Then I assert that SWIFT message "<Message Id>" hit "<Check>" check on "<Index>" on "<Match Data>" data
 
