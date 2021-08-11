@@ -18,11 +18,17 @@ Feature: Standard lists screen
   @Modify
   @Functional
   @P2
+  @Sanity
+  @Sanity35-1
   Scenario: Verify edit row action on a list
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I click on link with text: "EU Country list"
+    And I click add row icon on Standard Lists screen
+    And I add row with following data on Standard Lists screen:
+      | field        | value           |
+      | Country Name | AutoTestCountry |
     And I add remarks "edit test" to first entry on Standard lists screen
     Then I assert that I can see "edit test" remarks on the first entry on Standard Lists screen
 
@@ -48,7 +54,7 @@ Feature: Standard lists screen
     Then I assert that I can see row with Country Name "AutoTestCountry" on Standard Lists screen
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
-    And I send this "StandardListsTestMessage[1].txt" through NetReveal SVN
+    And I send this "StandardListsTestMessage[1].txt" through NetReveal SVN directory "http://proddev-svn/svn/norkom/APPSRoot/Projects/Services/Nordea_Upgr/ConfigRepository/branches/testData/7.1.XX/Messages/MessagesForAutoTests"
     Then The message gets successfully processed
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -70,7 +76,7 @@ Feature: Standard lists screen
     Then I assert that I see that last build time for "country" index correspond with today's date on Standard Lists screen
     And I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
-    And I send this "StandardListsTestMessage[2].txt" through NetReveal SVN
+    And I send this "StandardListsTestMessage[2].txt" through NetReveal SVN directory "http://proddev-svn/svn/norkom/APPSRoot/Projects/Services/Nordea_Upgr/ConfigRepository/branches/testData/7.1.XX/Messages/MessagesForAutoTests"
     Then The message gets successfully processed
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

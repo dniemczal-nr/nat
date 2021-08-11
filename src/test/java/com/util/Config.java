@@ -13,6 +13,7 @@ public class Config {
 
     private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname).toUpperCase();
+    private static final String appRtHostName = System.getProperty(appHostnameKey, sDefaultRtAppHostname).toUpperCase();
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
     private static final String gridUrl = System.getProperty(gridUrlKey);
     private static final String headlessMode = System.getProperty(headlessKey);
@@ -64,6 +65,12 @@ public class Config {
         return loginURL;
     }
 
+    public static String getLoginRtURL() {
+        String loginURL = "http://" + appRtHostName + ":" + getAppPort() + appsLoginURL;
+        System.out.println("Login URL: " + loginURL);
+        return loginURL;
+    }
+
     public static String getDBConnectString() {
         return getProperty(sDBConnectionString, true);
     }
@@ -106,6 +113,10 @@ public class Config {
     public static String getSvnMessageDirectory() {
         return getProperty(sSVNMessageDirectory, false)
                 .replace("XX", getCurrentIterationNumber());
+    }
+
+    public static String getSvnMessageDirectory(String directory) {
+        return directory.replace("XX", getCurrentIterationNumber());
     }
 
     public static String getSvnSmbdTestdataDirectory() {

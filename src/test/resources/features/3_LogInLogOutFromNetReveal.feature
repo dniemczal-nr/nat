@@ -13,6 +13,8 @@ Feature: 3 Log in and log out from NetReveal
   @OpenJdk
   @NetReveal
   @P1
+  @Sanity
+  @Sanity3-1
   Scenario: 3-1 Log in and log out from NetReveal as Admin
     When I log into NetReveal as "admin"
     And I am on Main Menu

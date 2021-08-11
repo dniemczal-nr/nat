@@ -126,6 +126,8 @@ Feature: 30 Scenario Manager AML SA Screen
   @NetReveal
   @P2
   @EBE000320-1236
+  @Sanity
+  @Sanity30-2
   Scenario Outline: Verify that in the <Scenario Field> scenario, data label condition value field is not truncated.
     When I log into NetReveal as "admin"
     And I am on Main Menu 
@@ -307,6 +309,8 @@ Feature: 30 Scenario Manager AML SA Screen
   @EBE000320-1036
   @EBE000320-1931
   @EBE000320-1905
+  @Sanity
+  @Sanity30-5
   Scenario: 30-5 Verify that logged user with AML Scenario Manager role can copy scenario, edit and promote it to production
     When I log into NetReveal as "AML Scenario Manager"
     And I am on Main Menu
@@ -337,12 +341,14 @@ Feature: 30 Scenario Manager AML SA Screen
   @Functional
   @Positive
   @EBE000320-1931
+  @Sanity
+  @Sanity30-6
   Scenario: 30-6 Verify that logged user with AML Scenario Manager role can download and upload configuration
     When I log into NetReveal as "AML Scenario Manager"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - AML Suspicious Activity->Scenario Manager"
     And I go to "Production" tab on AML Scenario Manager screen
-    Then I assert that I can select first displayed configuration and I save its name on AML Scenario Manager screen
+    Then I assert that I can select configuration that is currently in production and I save its name on AML Scenario Manager screen
     When I download selected configuration on AML Scenario Manager screen
     Then I assert that the configuration was downloaded successfully on AML Scenario Manager screen
     When I go to "Development" tab on AML Scenario Manager screen
@@ -361,6 +367,8 @@ Feature: 30 Scenario Manager AML SA Screen
   @Functional
   @Positive
   @EBE000320-1931
+  @Sanity
+  @Sanity30-7
   Scenario: 30-7 Verify that logged user with AML Scenario Manager role can create a new configuration
     When I log into NetReveal as "AML Scenario Manager"
     And I am on Main Menu

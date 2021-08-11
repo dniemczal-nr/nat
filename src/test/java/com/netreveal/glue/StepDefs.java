@@ -211,6 +211,12 @@ public class StepDefs {
         loginPage = loginPage.get().open(getLoginURL());
     }
 
+    @Given("^I open NetReveal RT Environment$")
+    public void iOpenNetRevealRtEnvironment() {
+        loginPage = LoginPage.initLoginPage();
+        loginPage = loginPage.get().open(getLoginRtURL());
+    }
+
     @Then("^I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
         assertThat(loginPage.getLoginFormTitle()).contains("Login");
@@ -507,7 +513,7 @@ public class StepDefs {
 
     @Given("^I have file \"(.*)\" available in SVN directory \"(.*)\"$")
     public void iHaveFileAvailableInSvnDirectory(String filename, String directory) {
-        assertThat(new SvnClient().getMessageFromFileFromSvn(filename, getSvnMessageDirectory() + directory))
+        assertThat(new SvnClient().getMessageFromFileFromSvn(filename, directory))
                 .isNotEmpty();
     }
 
@@ -515,6 +521,12 @@ public class StepDefs {
     public void iSendThisThroughNetRevealSvn(String filename) {
         sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
         sendTestMessagePage.sendRealTimeMessageFromFileFromSvn(filename);
+    }
+
+    @When("^I send this \"(.*)\" through NetReveal SVN directory \"(.*)\"$")
+    public void iSendThisThroughNetRevealSvnDirectory(String filename, String directory) {
+        sendTestMessagePage = SendTestMessagePage.initSendTestMessagePage();
+        sendTestMessagePage.sendRealTimeMessageFromFileFromSvn(filename, directory);
     }
 
     @Then("^The message gets successfully processed$")
@@ -3413,6 +3425,15 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
     }
 
+    @Then("^I assert that I can select configuration that is currently in production and I save its name on AML"
+            + " Scenario Manager screen$")
+    public void iAssertThatICanSelectConfigurationThatIsCurrentlyInProductionAndISaveItsNameOnAmlScenarioManagerScreen()
+    {
+        amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
+        amlScenarioManagerPage.selectConfigurationThatIsCurrentlyInProductionAndSaveItsName();
+        assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
+    }
+
     @Then("^I assert that the configuration was downloaded successfully on AML Scenario Manager screen$")
     public void iAssertThatTheConfigurationWasDownloadedSuccessfullyOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
@@ -4345,7 +4366,7 @@ public class StepDefs {
     public void iSelectRequestAddingToCplActionAndClickSaveOnEimActionCommentScreen() {
         eimActionCommentPage = EimActionCommentPage.initEimActionCommentPage();
         eimActionCommentPage.selectRequestAddingToCpl();
-        eimActionCommentPage.clickSaveButton();
+        eimActionCommentPage.addCommentAndSave("AutoTest");
     }
 
     @When("^I add \"(.*)\" and click Save and submit on CPL Comment screen$")
@@ -4546,8 +4567,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that I see following highlighted matches in parsed fields section "
-            + "on Alert Details SEPA RT screen:$")
-    public void iAssertThatISeeFollowingHighlightedMatchesInParsedFieldsSectionOnAlertDetailsSepaRtScreen(
+            + "on Alert Details SEPA screen:$")
+    public void iAssertThatISeeFollowingHighlightedMatchesInParsedFieldsSectionOnAlertDetailsSepaScreen(
             DataTable dataTable) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         Map<String, String> actualHighlightedMatches = alertDetailsWlmSepaPage.getHighlightedParsedFieldsAsMap();
@@ -6306,5 +6327,92 @@ public class StepDefs {
     public void iClickOnTheFirstValueInTheResultsTableOnTheAmlCaseEntitiesScreen(String value) {
         amlCaseEntitiesPage = AmlCaseEntitiesPage.initAmlCaseEntitiesPage();
         amlCaseEntitiesPage.clickOnFirstValueInResultsTable(value);
+    }
+
+    @When("^I perform the \"(.*)\" key action on the WLM SEPA Batch Alert Details screen$")
+    public void iPerformTheKeyActionOnTheWlmSepaBatchAlertDetailsScreen(String actionName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.clickKeyActionButton(actionName);
+    }
+
+    @Then("^I assert that the alert workflow status is \"(.*)\" on the WLM SEPA Batch Alert Details screen$")
+    public void iAssertThatTheAlertWorkflowStatusIsOnTheWlmSepaBatchAlertDetailsScreen(String status) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.getKeyActionsSectionHeader()).contains(status);
+    }
+
+    @When("^I confirm the review for all matches on the WLM SEPA Batch Alert Details screen$")
+    public void iConfirmTheReviewForAllMatchesOnTheWlmSepaBatchAlertDetailsScreen() {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.confirmReviewForAllMatches();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" key action button on the WLM SEPA Batch Alert Details screen$")
+    public void iAssertThatICannotSeeTheKeyActionButtonOnTheWlmSepaBatchAlertDetailsScreen(String actionName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(alertDetailsWlmSepaPage.isKeyActionButtonDisplayed(actionName)).isFalse();
+    }
+
+    @When("^I perform the \"(.*)\" key action on the WLM SWIFT Alert Details screen$")
+    public void iPerformTheKeyActionOnTheWlmSwiftAlertDetailsScreen(String actionName) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.clickKeyActionButton(actionName);
+    }
+
+    @Then("^I assert that the alert workflow status is \"(.*)\" on the WLM SWIFT Alert Details screen$")
+    public void iAssertThatTheAlertWorkflowStatusIsOnTheWlmSwiftAlertDetailsScreen(String status) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.getKeyActionsSectionHeader()).contains(status);
+    }
+
+    @When("^I confirm the review for all matches on the WLM SWIFT Alert Details screen$")
+    public void iConfirmTheReviewForAllMatchesOnTheWlmSwiftAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.confirmReviewForAllMatches();
+    }
+
+    @Then("^I assert that I cannot see the \"(.*)\" key action button on the WLM SWIFT Alert Details screen$")
+    public void iAssertThatICannotSeeTheKeyActionButtonOnTheWlmSwiftAlertDetailsScreen(String actionName) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.isKeyActionButtonDisplayed(actionName)).isFalse();
+    }
+
+    @Then("^I assert that match outcomes are empty on WLM SWIFT Alert Details screen$")
+    public void iAssertThatMatchOutcomesAreEmptyOnWlmSwiftAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        assertThat(alertDetailsWlmSwiftPage.getListOfOutcomes()).isEmpty();
+    }
+
+    @Then("^I assert that audit log contains entry with following data on WLM SWIFT Alert Details Screen$")
+    public void iAssertThatAuditLogContainsEntryWithFollowingDataOnWlmSwiftAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<Map<String, String>> expected = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsWlmSwiftPage.getCommonRowsInAuditLogTable(expected)).containsAllIn(expected);
+    }
+
+    @Then("^I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:$")
+    public void iAssertThatOutcomeDropdownContainsFollowingOptionsOnWlmSwiftAlertDetailsScreen(DataTable dataTable) {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        List<String> expectedOptions = dataTable.asList(String.class);
+        for (String expectedOption : expectedOptions) {
+            assertThat(alertDetailsWlmSwiftPage.getListOfOutcomeDropdownOptions())
+                    .contains(expectedOption);
+        }
+    }
+
+    @When("^I sort results by \"(.*)\" \"(.*)\" on All Alerts screen$")
+    public void iSortResultsByOnAllAlertsScreen(String field, String filteringDirection) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.sortResults(field, filteringDirection);
+    }
+
+    @Then("^I assert that SWIFT message \"(.*)\" hit \"(.*)\" check on \"(.*)\" on \"(.*)\" data$")
+    public void iAssertThatSwiftMessageHitCheckOnOnData(String txnId, String check, String index, String matchData)
+            throws SQLException {
+        Map<String, String> expectedRow = new HashMap<>();
+        expectedRow.put("CHECK_NAME", check);
+        expectedRow.put("INDEX_NAME", index);
+        expectedRow.put("MATCH_DATA", matchData);
+        assertThat(Queries.getChecksWithIndexesAndMatchDataByTxnId(txnId)).contains(expectedRow);
     }
 }

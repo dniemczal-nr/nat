@@ -77,8 +77,10 @@ public class CreateUserPage extends CommonNetRevealPage<CreateUserPage> {
         user.fillTextField(confirmPasswordField, user.getConfirmPassword());
         user.fillTextField(firstNameField, user.getFirstName());
         user.fillTextField(lastNameField, user.getLastName());
-        utils.selectElementByVisibleText(homePageDropdown, user.getHomePage());
-        if (!user.getTimeZone().equals("")) {
+        if (user.getHomePage() != null) {
+            utils.selectElementByVisibleText(homePageDropdown, user.getHomePage());
+        }
+        if (user.getTimeZone() != null) {
             utils.selectElementByVisibleText(timeZoneDropdown, user.getTimeZone());
         }
     }

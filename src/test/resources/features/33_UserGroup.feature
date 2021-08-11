@@ -20,6 +20,8 @@ Feature: 33 User Group
   @Groups
   @Functional
   @P2
+  @Sanity
+  @Sanity33-1
   Scenario: Create a group and add members to it
     When I log into NetReveal as "admin"
     And I am on Main Menu

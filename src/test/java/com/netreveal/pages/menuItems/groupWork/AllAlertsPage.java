@@ -33,7 +33,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name = 'SCENARIO']")
     private WebElement scenarioTextboxGeneric;
 
-    @FindBy(xpath = "//input[@name = 'AT_MESSAGE_IDENTIFIER']")
+    @FindBy(xpath = "//input[@name = 'AT_MSG_ID']")
     private WebElement messageIdTextBoxWlm;
 
     @FindBy(xpath = "//input[contains(@id, 'MessageIDSearch')]")
@@ -211,6 +211,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     /**
      * Fills all alerts search fields.
+     *
      * @param allAlerts data class for all alerts search fields
      */
     public void fillAllAlertsFields(AllAlerts allAlerts) {
@@ -824,5 +825,23 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementToBeClickableAndClick(matchingAlertsFirstPage);
         }
         return msgIds;
+    }
+
+    public void sortResults(String field, String filteringDirection) {
+        String changeSortOrderPath = "//th[contains(@aria-label,'" + field + "')]/div/span";
+        String filteringDirectionInHtml = "";
+        if (filteringDirection.toLowerCase().contains("asc")) {
+            filteringDirectionInHtml = "n";
+        } else if (filteringDirection.toLowerCase().contains("desc")) {
+            filteringDirectionInHtml = "s";
+        }
+        String correctSortPath = "//th[contains(@aria-label,'" + field + "')]/div"
+                + "/span[contains(@class,'DataTables_sort_icon')]"
+                + "[contains(@class,'-1-" + filteringDirectionInHtml + "')]";
+        utils.waitForTableProcessingToFinish();
+        while (!utils.isElementPresent(By.xpath(correctSortPath))) {
+            waits.waitForElementToBeClickableAndClick(By.xpath(changeSortOrderPath));
+            utils.waitForTableProcessingToFinish();
+        }
     }
 }

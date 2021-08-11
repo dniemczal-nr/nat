@@ -16,6 +16,8 @@ Feature: 7 Open each item from menu
     @Positive
     @Functional
     @P1
+    @Sanity
+    @Sanity7-1
   Scenario Outline: 7-1 Open <Page> item from menu and verify that its title is displayed correctly
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -43,17 +45,14 @@ Feature: 7 Open each item from menu
       | My Work->My Notifications->Inbox                                          | EIM: Notifications                                |
       | My Work->My Notifications->Sent Items                                     | EIM: Notifications                                |
       | My Work->My Notifications->Deleted Items                                  | EIM: Notifications                                |
-      | My Work->My Disclosures->Pending Review                                   | EIM: Disclosures Home                             |
-      | My Work->My Disclosures->Pending Approval                                 | EIM: Disclosures Home                             |
+      | My Work->My Disclosures->Pending                                          | EIM: My Disclosures                               |
+      | My Work->My Disclosures->Previous                                         | EIM: My Disclosures                               |
 
       | Group Work->All Alerts                                                    | EIM: Search Alerts                                |
       | Group Work->Alerting Subjects                                             | EIM: Alerting Subjects                            |
       | Group Work->All Cases                                                     | EIM: Search All Cases                             |
       | Group Work->All Minor Groups                                              | EIM: Search Minor Groups                          |
-      | Group Work->Disclosures: Home                                             | EIM: Disclosures Home                             |
       | Group Work->All Disclosures                                               | EIM: Search Disclosures                           |
-      | Group Work->All E-Files->FinCEN                                           | EIM: Search E-Files                               |
-      | Group Work->All E-Files->FinCEN SAR (2012)                                | EIM: Search E-Files                               |
       | Group Work->Transaction Worklist                                          | EIM: Transaction Worklist                         |
       | Group Work->All Screening Batches                                         | EIM: All Screening Batches                        |
 
@@ -180,7 +179,6 @@ Feature: 7 Open each item from menu
       | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration  | Export Match Exclusion Configuration              |
       | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration  | Import Match Exclusion Configuration              |
       | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker          | Match Exclusion Rule Checker                      |
-      | Watchlist Manager->Ad hoc Lookup                                          | Ad hoc Lookup                                     |
       | Watchlist Manager->Email Admin Table                                      | Email Request Admin Table                         |
 
       | Scenario Manager->Scenario Manager                                        | Configurations                                    |
@@ -217,7 +215,6 @@ Feature: 7 Open each item from menu
       | Services Manager->Operations->Monitoring Configuration                    | Operations Monitoring Details                     |
 #      | Services Manager->Operations->Monitoring                                      |                                                   |
       | Services Manager->Acquisition Progress                                    | Acquisition Progress                              |
-      | Services Manager->Acquisition Results                                     | Check Alerts after acquisition                    |
 
       | Command And Control->Configuration                                        | Command And Control                               |
       | Command And Control->Export Configuration                                 | Command And Control                               |
