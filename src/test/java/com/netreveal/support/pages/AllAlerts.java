@@ -41,9 +41,9 @@ public class AllAlerts {
                 break;
             case "Message ID":
                 if (alertSource != null && alertSource.equals("Batch")) {
-                messageId = value;
+                    messageId = value;
                 } else {
-                messageId = messagePrefix + value;
+                    messageId = messagePrefix + value;
                 }
                 break;
             case "Message ID no prefix":
