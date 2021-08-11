@@ -6405,4 +6405,14 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.sortResults(field, filteringDirection);
     }
+
+    @Then("^I assert that SWIFT message \"(.*)\" hit \"(.*)\" check on \"(.*)\" on \"(.*)\" data$")
+    public void iAssertThatSwiftMessageHitCheckOnOnData(String txnId, String check, String index, String matchData)
+            throws SQLException {
+        Map<String, String> expectedRow = new HashMap<>();
+        expectedRow.put("CHECK_NAME", check);
+        expectedRow.put("INDEX_NAME", index);
+        expectedRow.put("MATCH_DATA", matchData);
+        assertThat(Queries.getChecksWithIndexesAndMatchDataByTxnId(txnId)).contains(expectedRow);
+    }
 }

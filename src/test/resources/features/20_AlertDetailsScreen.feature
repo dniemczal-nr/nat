@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@RRR" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 # You can use AlertStatusUpdater.feature to generate alerts in required status
 
@@ -1280,6 +1280,8 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
@@ -1346,6 +1348,8 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
@@ -1621,6 +1625,8 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
@@ -1679,6 +1685,8 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
@@ -1739,6 +1747,8 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
@@ -1806,9 +1816,10 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
-    And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
     And I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
     Then I assert that following options are displayed on the EIM Action Comment screen
       | Stay on this alert |
@@ -1873,6 +1884,8 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
@@ -2084,6 +2097,8 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I perform the "Request Advice" key action on the WLM SEPA RT Alert Details screen
@@ -2245,6 +2260,8 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
@@ -2312,6 +2329,8 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen
@@ -2373,6 +2392,8 @@ Feature: 20 Alert Details Screen
       | Check Reason           | <Check Reason>         |
       | Active/Inactive        | Active                 |
       | Status                 | <Status Before>        |
+    And I filter results by "Number of Matches From" column with "1" value
+    And I filter results by "Number of Matches To" column with "1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide outcome "<Outcome>" for all matches
     And I confirm the review if the alert is in the Review Requested status on the WLM SEPA RT Alert Details screen

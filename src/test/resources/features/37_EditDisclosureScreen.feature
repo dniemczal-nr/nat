@@ -212,6 +212,8 @@ Feature: 37 Edit Disclosure Screen
     And I am on Main Menu
     And I log out
 
+  #In case of lack of data execute test @36-4
+
   @37-6
   @Positive
   @Disclosures
