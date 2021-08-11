@@ -522,6 +522,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
                 + alertId + "')]";
         waits.waitForElementVisibility(firstEntityRow);
+        alertIdValue.click();
         boolean result = utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
         alertIdValue.clear();
         waits.waitForProcessingToFinish(processingTable);
