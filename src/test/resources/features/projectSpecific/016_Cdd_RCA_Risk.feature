@@ -17,8 +17,8 @@ Feature: Project Specific - 016 - Cdd RCA Risk - Verify RCA Risk is configured c
     And I click element by id: "sys_sm_section_prod_configurations_sort2"
     And I click on link in row: "1" in field "cell_sys_sm_field_configuration_id" in section id: "sys_sm_section_prod_configurations"
     And I click element by id: "bInfoListsParentNode"
-    And I click on link with text: "EmploymentStatusRisk"
-    And I click button with label: "RcaRisk"
+    And I click on link with text: "RcaRisk"
+    And I click button with label: "Manage Data"
     Then I compare value: "RcaRisk Data" with: "RcaRisk Data"
 
     Examples:
