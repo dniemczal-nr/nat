@@ -552,11 +552,13 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
                 System.out.println(path);
                 waits.waitForElementVisibility(firstEntityRow);
+                waits.waitForProcessingToFinish(processingTable);
                 found = utils.isElementPresent(By.xpath(path));
             } else {
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
                 System.out.println(path);
                 waits.waitForElementVisibility(firstEntityRow);
+                waits.waitForProcessingToFinish(processingTable);
                 found = utils.isElementPresent(By.xpath(path));
             }
             if (found) {
@@ -571,10 +573,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
             System.out.println(path);
             waits.waitForElementVisibility(firstEntityRow);
+            waits.waitForProcessingToFinish(processingTable);
             found = utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
             System.out.println(path);
+            waits.waitForProcessingToFinish(processingTable);
             waits.waitForElementVisibility(firstEntityRow);
             found = utils.isElementPresent(By.xpath(path));
         }

@@ -588,7 +588,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             for (int row = 0; row < 5; row++) {
                 String path = "//tr[contains(@id,'EIM_AlertTasksrow" + row + "')]"
                         + "/td[contains(@class,'AlertTasks_Description')]"
-                        + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
+                        + "/a[contains(text(),'" + scenarioDataContainer.getValue("taskDescription") + "')]";
                 found = utils.isElementPresent(By.xpath(path));
                 if (found) {
                     return found;
