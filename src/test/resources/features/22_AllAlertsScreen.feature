@@ -1926,3 +1926,152 @@ Feature: 22 All Alerts Screen
       | AML Investigator | AML                         |
       | AML Investigator | AML - Corresponding Banking |
       | AML Investigator | AML - Suspicious Activity   |
+
+  @ignore
+    @22-36
+    @WLM
+    @Screens
+    @Visibility
+    @SanctionsView
+    @FraudView
+    @Positive
+    @Functional
+    @NetReveal
+    @P2
+  Scenario Outline: 22-36 Verify that All Alerts <View> view displays only active L3 alerts with a match against <Reason> check reason for SWIFT (copy of TC24)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    Then I assert that currently displayed view equals "<View>" on All Alerts screen
+    When I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Data Source            | SWIFT      |
+      | Message ID             | <Msg Id>   |
+    Then I assert that there are only "<Level>" alerts in Matching Alerts section on All Alerts screen
+    And I assert that there are only alerts with "<Reason>" check reason in Matching Alerts section on All Alerts screen
+    When I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that the title of the page contains: "EIM: Alert:"
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-1628
+    @EBE000320-3015Regression
+    Examples:
+      | User Role                    | View                         | Level | Reason | Msg Id |
+#      | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3    | sanc   |        |
+#      | qa_l3_fraud_investigator     | Watch List Manager Fraud     | L3    | fraud  |        |
+    @EBE000320-3015
+    Examples:
+      | User Role                    | View                         | Level | Reason | Msg Id                   |
+      | qa_l3_sanctions_investigator | Watch List Manager Sanctions | L3    | sanc   | 3014_3015_loc_matches_dk |
+
+  @ignore
+    @22-37
+    @WLM
+    @Screens
+    @Visibility
+    @SanctionsView
+    @FraudView
+    @Negative
+    @Functional
+    @NetReveal
+    @P2
+  Scenario Outline: 22-37 Verify that All Alerts <View> view displays active <Status> alerts with a match against <Check> checks for SWIFT (copy of TC25)
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Data Source            | SWIFT      |
+      | Type/Sub-Type          | WLM        |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status>   |
+    Then I assert that there is at least one alert with "<Check>" Detection Check displayed in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-1628
+    Examples:
+      | User Role                    | Status                  | Check     | View                         |
+      | qa_l3_sanctions_investigator | L3 Awaiting Advice      | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Advice Received      | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Awaiting Information | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Information Received | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Pending              | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Review Requested     | Sanctions | Watch List Manager Sanctions |
+
+      | qa_l3_fraud_investigator     | L3 Awaiting Advice      | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Advice Received      | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Awaiting Information | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Information Received | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Pending              | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Review Requested     | Fraud     | Watch List Manager Fraud     |
+
+      | qa_l3_sanctions_investigator | L3 Awaiting Advice      | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Advice Received      | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Awaiting Information | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Information Received | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Pending              | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Review Requested     | Sanctions | Watch List Manager           |
+
+      | qa_l3_fraud_investigator     | L3 Awaiting Advice      | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Advice Received      | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Awaiting Information | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Information Received | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Pending              | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Review Requested     | Fraud     | Watch List Manager           |
+
+  @ignore
+    @22-38
+    @WLM
+    @Screens
+    @Visibility
+    @SanctionsView
+    @FraudView
+    @Positive
+    @Regression
+    @Functional
+    @NetReveal
+    @P2
+  Scenario Outline: 22-38 Verify that All Alerts Watch List Manager View displays <Active/Inactive> alerts in status <Status> for SWIFT (copy of TC27)
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    Then I assert that currently displayed view equals "Watch List Manager" on All Alerts screen
+    When I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2018        |
+      | Data Source            | SWIFT             |
+      | Type/Sub-Type          | WLM               |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-1628
+    Examples:
+      | Active/Inactive | Status                  |
+      | Active          | L1 New                  |
+      | Active          | L1 Review Requested     |
+      | Active          | L2 Awaiting Information |
+      | Active          | L2 Information Received |
+      | Active          | L2 Pending              |
+      | Active          | L2 Review Requested     |
+      | Active          | L3 Awaiting Advice      |
+      | Active          | L3 Advice Received      |
+      | Active          | L3 Awaiting Information |
+      | Active          | L3 Information Received |
+      | Active          | L3 Pending              |
+      | Active          | L3 Review Requested     |
+
+      | Inactive        | L1 Released             |
+      | Inactive        | L2 Released             |
+      | Inactive        | L3 Released             |
+      | Inactive        | L3 Frozen               |
+      | Inactive        | L3 Seized               |
