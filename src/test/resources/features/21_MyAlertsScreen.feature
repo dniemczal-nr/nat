@@ -897,7 +897,7 @@ Feature: 21 My Alerts Screen
     And I log out
 
   @ignore
-  @22-21
+  @21-21
   @WLM
   @Screens
   @Positive
