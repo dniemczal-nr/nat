@@ -601,6 +601,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void clickLinkCustomerToNewCaseButton() {
+        waits.waitForElementVisibility(linkCustomerToNewCaseButton);
         waits.waitForElementToBeClickable(linkCustomerToNewCaseButton);
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", linkCustomerToNewCaseButton);
