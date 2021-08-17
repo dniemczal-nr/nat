@@ -197,9 +197,9 @@ Feature: 73 SEPA Checks and Indexes
       | 234-RemitAddInf-tss_l_sanc_ship_imo#p4                     | Remittance Creditor Reference against Local Sanctions Ship IMO                    | tss_l_sanc_ship_imo           |
       | 234-RemitAddInf-tss_l_sanc_ship_imo#p4                     | Return Reason Additional Information against Local Sanctions Ship IMO             | tss_l_sanc_ship_imo           |
       | 236-RemitInfUnstrctrd-tss_l_sanc_ship_imo#p8               | Remittance Information Unstructured against Local Sanctions Ship IMO              | tss_l_sanc_ship_imo           |
-      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                    | Remittance Additional Information against Local Sanctions Ship MMSI               | tss_l_sanc_ship_mmsi          |
-      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                    | Remittance Creditor Reference against Local Sanctions Ship MMSI                   | tss_l_sanc_ship_mmsi          |
-      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                    | Return Reason Additional Information against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi          |
+#      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                    | Remittance Additional Information against Local Sanctions Ship MMSI               | tss_l_sanc_ship_mmsi          |
+#      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                    | Remittance Creditor Reference against Local Sanctions Ship MMSI                   | tss_l_sanc_ship_mmsi          |
+#      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                    | Return Reason Additional Information against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi          |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Agent BIC against Local Sanctions Entity BIC6                            | tss_l_sanc_ent_bic6           |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor BICORBEI against Local Sanctions Entity BIC6                             | tss_l_sanc_ent_bic6           |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Scheme BICORBEI against Local Sanctions Entity BIC6                      | tss_l_sanc_ent_bic6           |
@@ -873,7 +873,7 @@ Feature: 73 SEPA Checks and Indexes
       | 122-CrdtrAddrssLn-tss_l_sanc_ind_alias_fwl#p4             | Creditor Address Line against Local Sanctions Individual Name                     | tss_l_sanc_ind_alias_fwl     |
       | 175-CrdtrNm-tss_l_sanc_ind_maiden#p4                      | Creditor Name against Local Sanctions Individual Name                             | tss_l_sanc_ind_maiden        |
       | 231-RemitCrdtrRf-tss_l_sanc_ship_alias#p4                 | Remittance Creditor Reference against Local Sanctions Ship Name                   | tss_l_sanc_ship_alias        |
-      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Return Reason Additional Information against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi         |
+#      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Return Reason Additional Information against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi         |
       | 17-RemitCrdtrRfrnc-tss_l_sanc_aircraft_alt#p4             | Remittance Creditor Reference against Local Sanctions Aircraft Name               | tss_l_sanc_aircraft_alt      |
       | 343-RtrnRsnAddInf-tss_g_sanc_aircraft_name#p4             | Return Reason Additional Information against Global Sanctions Aircraft Name       | tss_g_sanc_aircraft_name     |
       | 344-CrdtrAddrLn-tss_g_sanc_ent_alt#p4                     | Creditor Address Line against Global Sanctions Entity Name                        | tss_g_sanc_ent_alt           |
@@ -1025,8 +1025,8 @@ Feature: 73 SEPA Checks and Indexes
       | 234-RemitAddInf-tss_l_sanc_ship_imo#p4                    | Remittance Creditor Reference against Local Sanctions Ship IMO                    | tss_l_sanc_ship_imo          |
       | 234-RemitAddInf-tss_l_sanc_ship_imo#p4                    | Return Reason Additional Information against Local Sanctions Ship IMO             | tss_l_sanc_ship_imo          |
       | 236-RemitInfUnstrctrd-tss_l_sanc_ship_imo#p8              | Remittance Information Unstructured against Local Sanctions Ship IMO              | tss_l_sanc_ship_imo          |
-      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Remittance Additional Information against Local Sanctions Ship MMSI               | tss_l_sanc_ship_mmsi         |
-      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Remittance Creditor Reference against Local Sanctions Ship MMSI                   | tss_l_sanc_ship_mmsi         |
+#      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Remittance Additional Information against Local Sanctions Ship MMSI               | tss_l_sanc_ship_mmsi         |
+#      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Remittance Creditor Reference against Local Sanctions Ship MMSI                   | tss_l_sanc_ship_mmsi         |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Charges Information Party BIC against Local Sanctions Entity BIC6                 | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Agent BIC against Local Sanctions Entity BIC6                            | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor BICORBEI against Local Sanctions Entity BIC6                             | tss_l_sanc_ent_bic6           |
