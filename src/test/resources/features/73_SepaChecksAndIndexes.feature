@@ -1476,7 +1476,7 @@ Feature: 73 SEPA Checks and Indexes
     Examples:
       | Message                    | Message Id             | Check                                  | Index |
       | cplChecksRange25_MAX_T.xml | cplChecksRange25_MAX_T | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
-      | cplChecksRange25_MIN_T.xml | cplChecksRange05_MIN_T | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
+      | cplChecksRange25_MIN_T.xml | cplChecksRange25_MIN_T | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
 
       | cplChecksRange05_MAX_T.xml | cplChecksRange05_MAX_T | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
       | cplChecksRange05_MIN_T.xml | cplChecksRange05_MIN_T | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
