@@ -885,11 +885,11 @@ Feature: 73 SEPA Checks and Indexes
     Examples:
       | Message Id                                                | Check                                                                             | Index                        |
       | 105-CrdtrNm-tss_l_sanc_ind_alias#p4                       | Original Creditor Scheme Name against Local Sanctions Individual Name             | tss_l_sanc_ind_alias         |
-      | 107-RemitInfUnstrctrd-tss_l_sanc_ind_alias#p8             | Remittance Information Unstructured against Local Sanctions Individual Name       | tss_l_sanc_ind_alias         |
+#      | 107-RemitInfUnstrctrd-tss_l_sanc_ind_alias#p8             | Remittance Information Unstructured against Local Sanctions Individual Name       | tss_l_sanc_ind_alias         |
       | 109-UltmtCrdtrAddrssLn-tss_l_sanc_ind_alias_fiil#p8       | Ultimate Creditor Address Line against Local Sanctions Individual Name            | tss_l_sanc_ind_alias_fiil    |
       | 110-UltmtCrdtrCnctDtlsNm-tss_l_sanc_ind_alias_fiil#p8     | Ultimate Creditor Contact Details Name against Local Sanctions Individual Name    | tss_l_sanc_ind_alias_fiil    |
-      | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4              | Debtor Address Line against Local Sanctions Individual Name                       | tss_l_sanc_ind_alias_fil     |
-      | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4              | Debtor Name against Local Sanctions Individual Name                               | tss_l_sanc_ind_alias_fil     |
+#      | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4              | Debtor Address Line against Local Sanctions Individual Name                       | tss_l_sanc_ind_alias_fil     |
+#      | 112-DbtrAddrssLn-tss_l_sanc_ind_alias_fil#p4              | Debtor Name against Local Sanctions Individual Name                               | tss_l_sanc_ind_alias_fil     |
       | 114-CrdtrSchmNm-tss_l_sanc_ind_alias_fimil#p4             | Creditor Scheme Name against Local Sanctions Individual Name                      | tss_l_sanc_ind_alias_fimil   |
       | 115-CrdtrCntctDtlsNm-tss_l_sanc_ind_alias_fl#p4           | Creditor Contact Details Name against Local Sanctions Individual Name             | tss_l_sanc_ind_alias_fl      |
       | 115-CrdtrCntctDtlsNm-tss_l_sanc_ind_alias_fl#p4           | Remittance Creditor Reference against Local Sanctions Individual Name             | tss_l_sanc_ind_alias_fl      |
@@ -901,7 +901,7 @@ Feature: 73 SEPA Checks and Indexes
       | 122-CrdtrAddrssLn-tss_l_sanc_ind_alias_fwl#p4             | Remittance Additional Information against Local Sanctions Individual Name         | tss_l_sanc_ind_alias_fwl     |
       | 124-UltmtCrdtrNm-tss_l_sanc_ind_alias_fwl#p8              | Ultimate Creditor Name against Local Sanctions Individual Name                    | tss_l_sanc_ind_alias_fwl     |
       | 125-RemitInvcrAddrssLn-tss_l_sanc_alias_miil#p4           | Remittance Invoicer Address Line against Local Sanctions Individual Name          | tss_l_sanc_ind_alias_miil    |
-      | 126-UlmtDbtrCntctDtlsNm-tss_l_sanc_ind_alias_miil#p8      | Ultimate Debtor Contact Details Name against Local Sanctions Individual Name      | tss_l_sanc_ind_alias_miil    |
+#      | 126-UlmtDbtrCntctDtlsNm-tss_l_sanc_ind_alias_miil#p8      | Ultimate Debtor Contact Details Name against Local Sanctions Individual Name      | tss_l_sanc_ind_alias_miil    |
       | 127-CrdtrSchmAddrssLn-tss_l_sanc_ind_alias_mil#p4         | Creditor Scheme Address Line against Local Sanctions Individual Name              | tss_l_sanc_ind_alias_mil     |
       | 127-CrdtrSchmAddrssLn-tss_l_sanc_ind_alias_mil#p4         | Remittance Invoicee Name against Local Sanctions Individual Name                  | tss_l_sanc_ind_alias_mil     |
       | 129-DbtrCntctDtlsNm-tss_l_sanc_ind_alias_ml#p4            | Debtor Contact Details Name against Local Sanctions Individual Name               | tss_l_sanc_ind_alias_ml      |
@@ -1335,7 +1335,7 @@ Feature: 73 SEPA Checks and Indexes
       | 524-CrdtrAddrssLn-tss_g_sanc_ind_name#p4                  | Original Creditor Scheme Name against Global Sanctions Individual Name            | tss_g_sanc_ind_name          |
       | 526-UltmtDbtrCntctDtlsNm-tss_g_sanc_ind_name#p8           | Ultimate Debtor Contact Details Name against Global Sanctions Individual Name     | tss_g_sanc_ind_name          |
       | 527-RtrnRsnAddInf-tss_g_sanc_ind_name_fiil#p4             | Return Reason Additional Information against Global Sanctions Individual Name     | tss_g_sanc_ind_name_fiil     |
-      | 528-RemitInvcrCntctDtlsNm-tss_g_sanc_ind_name_fiimiil#p4  | Remittance Invoicer Contact Details Name against Global Sanctions Individual Name | tss_g_sanc_ind_name_fiimiil  |
+#      | 528-RemitInvcrCntctDtlsNm-tss_g_sanc_ind_name_fiimiil#p4  | Remittance Invoicer Contact Details Name against Global Sanctions Individual Name | tss_g_sanc_ind_name_fiimiil  |
       | 529-RemitInfUnstrctrd-tss_g_sanc_ind_name_fil#p8          | Remittance Information Unstructured against Global Sanctions Individual Name      | tss_g_sanc_ind_name_fil      |
       | 531-OrgnlCrdtrSchmAddrssLn-tss_g_sanc_ind_name_fimil#p4   | Original Creditor Scheme Address Line against Global Sanctions Individual Name    | tss_g_sanc_ind_name_fimil    |
       | 531-OrgnlCrdtrSchmAddrssLn-tss_g_sanc_ind_name_fimil#p4   | Remittance Invoicer Name against Global Sanctions Individual Name                 | tss_g_sanc_ind_name_fimil    |
