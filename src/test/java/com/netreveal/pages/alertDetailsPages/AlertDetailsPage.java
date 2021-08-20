@@ -30,6 +30,12 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//a[@title='Save' and not(contains(@class, 'disabledButton'))]")
     private WebElement saveButtonEnabled;
 
+    @FindBy(xpath = "//img[contains(@alt,'Add a note to Alert')]")
+    private WebElement addNoteButton;
+
+    @FindBy(xpath = "//textarea[contains(@name,'COMMENT_TEXT')]")
+    private WebElement addNoteTextField;
+
     @FindBy(xpath = "//a[@title='Save' and contains(@class, 'disabledButton')]")
     private WebElement saveButtonDisabled;
 
@@ -308,5 +314,21 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 historicalAmlAlertsTable.findElement(By.xpath("./tbody")),
                 historicalAmlAlertsTable.findElement(By.xpath("./thead/tr[contains(@role,'row')]")));
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
+    }
+
+    public boolean isAddNoteButtonPresent() {
+        return utils.isElementPresent(addNoteButton);
+    }
+
+    public void addNoteToAlert(String note) {
+        waits.waitForElementVisibility(addNoteButton);
+        waits.waitForElementToBeClickableAndClick(addNoteButton);
+        addNoteTextField.sendKeys(note);
+        clickSaveButton();
+    }
+
+    public boolean isNotePresent(String note) {
+        String path = "//td[contains(@class,'AlertNote')]/textarea[contains(text(),'" + note + "')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 }
