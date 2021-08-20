@@ -807,7 +807,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void openFirstAlert() {
         utils.waitForTableProcessingToFinish();
-        alertsTable.findElement(By.xpath("(//a[contains(@title,'Alert Identifier')])[1]")).click();
+        // RRR temp 2, powinno byc 1
+        alertsTable.findElement(By.xpath("(//a[contains(@title,'Alert Identifier')])[2]")).click();
         waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
     }
 
