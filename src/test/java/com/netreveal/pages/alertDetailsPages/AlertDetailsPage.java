@@ -3,6 +3,7 @@ package com.netreveal.pages.alertDetailsPages;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.ArrayList;
@@ -29,12 +30,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     @FindBy(xpath = "//a[@title='Save' and not(contains(@class, 'disabledButton'))]")
     private WebElement saveButtonEnabled;
-
-    @FindBy(xpath = "//img[contains(@alt,'Add a note to Alert')]")
-    private WebElement addNoteButton;
-
-    @FindBy(xpath = "//textarea[contains(@name,'COMMENT_TEXT')]")
-    private WebElement addNoteTextField;
 
     @FindBy(xpath = "//a[@title='Save' and contains(@class, 'disabledButton')]")
     private WebElement saveButtonDisabled;
@@ -63,6 +58,11 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
 
     @FindBy(xpath = "(//td[contains(@class,'HIST_CASE_NAME')]/a[text()])[1]")
     private WebElement firstCaseNameValueInHistoricalAmlAlertsTable;
+
+    private static final String sFirstActionString = "(//div[contains(@id,'KeyAction')]"
+            + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a)[1]";
+    @FindBy(xpath = sFirstActionString)
+    private WebElement firstAction;
 
     /**
      *
@@ -172,6 +172,23 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         WebElement button = keyActionsSection.findElement(By.xpath(".//span[text()='" + buttonText + "']"));
         utils.moveToElement(button);
         waits.waitForElementToBeClickableAndClick(button);
+    }
+
+    public void selectKeyActionButton(String buttonText) {
+        WebElement element = driver.findElement(By.xpath("//div[contains(@class,'collapsibleButtons')]/a"
+                + "/span[contains(text(),'" + buttonText + "')]"));
+        keyAction(element);
+    }
+
+    private void keyAction(WebElement action) {
+        waits.waitForElementToBeClickable(firstAction);
+        new Actions(driver).pause(3000)
+                .moveToElement(driver.findElement(By.xpath(sFirstActionString)))
+                .pause(3000)
+                .moveToElement(action)
+                .click(action)
+                .build()
+                .perform();
     }
 
     public List<String> getListOfVisibleKeyActions() {
@@ -314,17 +331,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 historicalAmlAlertsTable.findElement(By.xpath("./tbody")),
                 historicalAmlAlertsTable.findElement(By.xpath("./thead/tr[contains(@role,'row')]")));
         return utils.getCommonRowsFromTwoMapLists(matchesTable, expected);
-    }
-
-    public boolean isAddNoteButtonPresent() {
-        return utils.isElementPresent(addNoteButton);
-    }
-
-    public void addNoteToAlert(String note) {
-        waits.waitForElementVisibility(addNoteButton);
-        waits.waitForElementToBeClickableAndClick(addNoteButton);
-        addNoteTextField.sendKeys(note);
-        clickSaveButton();
     }
 
     public boolean isNotePresent(String note) {
