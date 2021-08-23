@@ -832,6 +832,7 @@ Feature: 22 All Alerts Screen
     @Functional
     @NetReveal
     @P2
+    @SepaScreens
   Scenario Outline: 22-21 Verify that <User> can see only <Options> in Type/Subtype dropdown on All Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -883,6 +884,7 @@ Feature: 22 All Alerts Screen
     @Functional
     @NetReveal
     @P2
+    @SepaScreens
   Scenario Outline: 22-22 Verify that <User> can open alert from All Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -928,6 +930,7 @@ Feature: 22 All Alerts Screen
     @NetReveal
     @Permissions
     @P1
+    @SepaScreens
   Scenario Outline: 22-23 Verify that <User> see only <Options> org units options on All Alerts screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -978,6 +981,7 @@ Feature: 22 All Alerts Screen
     @Functional
     @NetReveal
     @P2
+    @SepaScreens
   Scenario Outline: 22-24 Verify that All Alerts <View> view displays only active L3 alerts with a match against <Reason> check reason
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1018,6 +1022,7 @@ Feature: 22 All Alerts Screen
     @Functional
     @NetReveal
     @P2
+    @SepaScreens
   Scenario Outline: 22-25 Verify that All Alerts <View> view displays active <Status> alerts with a match against <Check> checks
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1077,6 +1082,7 @@ Feature: 22 All Alerts Screen
     @Regression
     @NetReveal
     @P2
+    @SepaScreens
   Scenario Outline: 22-26 Verify that All Alerts <View> view does not display inactive alerts
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -1109,6 +1115,7 @@ Feature: 22 All Alerts Screen
     @Functional
     @NetReveal
     @P2
+    @SepaScreens
   Scenario Outline: 22-27 Verify that All Alerts Watch List Manager View displays <Active/Inactive> alerts in status <Status>
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -1158,6 +1165,7 @@ Feature: 22 All Alerts Screen
   @WLM
   @P2
   @EBE000320-1277
+  @SepaScreens
   Scenario: Verify that SWIFT_MX data source and related checks are available on All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -1592,6 +1600,7 @@ Feature: 22 All Alerts Screen
     @WLM
     @P2
     @EBE000320-1277
+    @SepaScreens
   Scenario Outline: 22-29 Verify that alert can be found with <Check> detection check on All Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -1617,6 +1626,7 @@ Feature: 22 All Alerts Screen
     @Visibility
     @Negative
     @EBE000320-2288
+    @SepaScreens
   Scenario Outline: 22-30 Verify that <User role> does not see CPL data-source in the "Data Source" dropdown on All Alerts screen
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
@@ -1645,6 +1655,7 @@ Feature: 22 All Alerts Screen
     @Permissions
     @Positive
     @EBE000320-2288
+    @SepaScreens
   Scenario Outline: 22-31 Verify that a user with the CPL Requestor role can access the "All Alerts" screen and search for <Status> alerts
     When I log into NetReveal as "CPL Requestor"
     And I am on Main Menu
