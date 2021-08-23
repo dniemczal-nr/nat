@@ -59,6 +59,8 @@ Feature: CPL Entry Creation
       | cplRequestsTestMessage01.xml | CplRequestorsComment_79-2 |
 
     @AddRequestToCpl_EBE000320-2525
+    @Sanity
+    @SanityCreateCplRequest
     Examples:
       | Request message                    | Comment                               |
       | cplChecksRange25_10000_request.xml | cplChecksRange25_10000_requestComment |
