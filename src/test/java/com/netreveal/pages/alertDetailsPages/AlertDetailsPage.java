@@ -161,19 +161,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         }
     }
 
-    public void clickKeyActionButton(String buttonText) {
-        waits.waitForElementVisibility(topKeyActionsSection);
-        utils.waitForTableProcessingToFinish();
-        WebElement keyActionsSection = getKeyActionsSection();
-        if (utils.isElementPresent(By.xpath("//div[@class='collapsibleButtons full']"))) {
-            utils.moveToElement(keyActionsSection.findElement(By.xpath(
-                    ".//div[@class='collapsibleButtons full']")));
-        }
-        WebElement button = keyActionsSection.findElement(By.xpath(".//span[text()='" + buttonText + "']"));
-        utils.moveToElement(button);
-        waits.waitForElementToBeClickableAndClick(button);
-    }
-
     public void selectKeyActionButton(String buttonText) {
         WebElement element = driver.findElement(By.xpath("//div[contains(@class,'collapsibleButtons')]/a"
                 + "/span[contains(text(),'" + buttonText + "')]"));

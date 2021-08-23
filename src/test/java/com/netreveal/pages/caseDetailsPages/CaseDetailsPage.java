@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.ScenarioDataContainer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
@@ -104,6 +105,11 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     @FindBy(xpath = "//span[text()='Audit']")
     private WebElement auditHistory;
 
+    private static final String sFirstActionString = "(//div[contains(@id,'KeyAction')]"
+            + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a)[1]";
+    @FindBy(xpath = sFirstActionString)
+    private WebElement firstAction;
+
     /**
      *
      */
@@ -137,11 +143,21 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         return caseName.getText();
     }
 
-    public void clickKeyActionButton(String buttonText) {
-        waits.waitForElementToBeClickable(keyActionsSection);
-        utils.moveToElement(keyActionsSection);
-        utils.moveToElement(keyActionsSection.findElement(By.partialLinkText(buttonText)));
-        waits.waitForElementToBeClickableAndClick(keyActionsSection.findElement(By.linkText(buttonText)));
+    public void selectKeyActionButton(String buttonText) {
+        WebElement element = driver.findElement(By.xpath("//div[contains(@class,'collapsibleButtons')]/a"
+                + "/span[contains(text(),'" + buttonText + "')]"));
+        keyAction(element);
+    }
+
+    private void keyAction(WebElement action) {
+        waits.waitForElementToBeClickable(firstAction);
+        new Actions(driver).pause(3000)
+                .moveToElement(driver.findElement(By.xpath(sFirstActionString)))
+                .pause(3000)
+                .moveToElement(action)
+                .click(action)
+                .build()
+                .perform();
     }
 
     private void openCaseManagementSection() {
