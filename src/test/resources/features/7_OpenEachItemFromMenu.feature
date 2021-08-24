@@ -1341,3 +1341,21 @@ Feature: 7 Open each item from menu
     Examples:
       | User Role              | Page                  | Tab                       |
       | MLRO Nordea Bank Group | Back Office->Subjects | Search for Counterparties |
+
+  @ignore
+    @7-6
+    @P3
+    @Negative
+    @Functional
+  Scenario Outline: 7-6 Make sure taht user "<User Role>" cannot open the menu item "<Page>"
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    Then I assert that I cannot open menu item: "<Page>"
+    And I log out
+
+    @EBE000320-3537
+    @Sanity
+    @Sanity7-6
+    Examples:
+      | User Role                    | Page                                         |
+      | wlm user administrator group | Administration->Authentication->LDAP Servers |
