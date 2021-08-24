@@ -125,7 +125,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     public List<String> getListOfPrimaryKeyActions() {
-        By xpath = By.xpath("(//div[(@class ='collapsibleButtons full')])[1]");
+        By xpath = By.xpath("(//div[(@class ='collapsibleButtons')])[1]");
         Actions action = new Actions(driver);
         action.moveToElement(driver.findElement(xpath),100,0).perform();
         return primaryKeyActionsSection.findElements(By.xpath(".//span"))
