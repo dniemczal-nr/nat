@@ -195,4 +195,4 @@ public class Constants {
     public static final String sMqChannel = "MqChannel";
     public static final String sQueueManager = "QueueManager";
     public static final String sQueuePort = "QueuePort";
-    public static final String currentIterationNumber = "32";}
+    public static final String currentIterationNumber = "32";
