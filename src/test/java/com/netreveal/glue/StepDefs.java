@@ -853,7 +853,7 @@ public class StepDefs {
     @When("^I go to EIM: screen by clicking on \"(.*)\" button on Alert Details screen$")
     public void iGoToEimScreenByClickingOnButtonOnAlertDetailsScreen(String button) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.clickKeyActionButton(button);
+        alertDetailsPage.selectKeyActionButton(button);
     }
 
     @Then("^I assert that I don't see \"(.*)\" link in Matching Alerts section$")
@@ -983,22 +983,22 @@ public class StepDefs {
 
     @Then("^I assert that I can see the Add Note icon on Alert Details screen$")
     public void iAssertThatICanSeeTheAddNoteIconOnAlertDetailsScreen() {
-        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        assertThat(alertDetailsPage.isElementPresent("Add Note Icon")).isTrue();
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isElementPresent("Add Note Icon")).isTrue();
     }
 
     @When("^I click on Add a note to alert icon, populate text field with \"(.*)\" "
             + "value on Add Note pop-up and save changes on Alert Details screen$")
     public void iClickOnAddANoteToAlertIconPopulateTextFieldWithValueOnAddNotePopUpAndSaveChangesOnAlertDetailsScreen(
             String note) {
-        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.addNote(note);
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        alertDetailsAmlPage.addNote(note);
     }
 
     @Then("^I assert that a record \"(.*)\" is added in the Notes tab on Alert Details screen$")
     public void iAssertThatARecordIsAddedInTheNotesTabOnAlertDetailsScreen(String note) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        assertThat(alertDetailsPage.findProvidedNotesText(note)).isTrue();
+        assertThat(alertDetailsPage.isNotePresent(note)).isTrue();
     }
 
     @When("^I select Assign to me option for an unlocked alert on All Alerts screen$")

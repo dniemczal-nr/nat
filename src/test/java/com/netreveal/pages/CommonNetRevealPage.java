@@ -20,6 +20,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//a[@id=\"back\"]")
     private WebElement backButton;
 
+    @FindBy(xpath = "//span[contains(text(),'Save')]")
+    private WebElement saveButton;
+
     @FindBy(xpath = "//div[@class=\"warning\"]")
     private WebElement warning;
 
@@ -131,6 +134,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public void clickBackButton() {
         waits.waitForElementToBeClickableAndClick(By.xpath("//img[contains(@src, \"back.png\")]"));
+    }
+
+    public void clickSaveButton() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public String getPageFooter() {
