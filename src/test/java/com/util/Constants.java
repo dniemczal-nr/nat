@@ -196,3 +196,4 @@ public class Constants {
     public static final String sQueueManager = "QueueManager";
     public static final String sQueuePort = "QueuePort";
     public static final String currentIterationNumber = "32";
+}
