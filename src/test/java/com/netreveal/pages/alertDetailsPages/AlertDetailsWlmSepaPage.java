@@ -63,7 +63,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//span[contains(@id, 'AllMatchesOutcome_Save')]")
     private WebElement saveButtonFromOutcomeSectiton;
 
-    @FindBy(xpath = "/span[contains(@class, 'CompleteSWIFTMessage')]")
+    @FindBy(xpath = "//div[@id='NORD_WLM_CompleteSWIFTMessage']//div[@id='sectionContent-section3850']")
     private WebElement completeSwiftmessageSection;
 
     @FindBy(xpath = "//div[contains(@id, 'MessageInfo')]//div[@class = 'sectionContent']")
