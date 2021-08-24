@@ -2,7 +2,7 @@
 
 #No employee
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_037_LinkEmployeeToNewAlert
 @ignore
