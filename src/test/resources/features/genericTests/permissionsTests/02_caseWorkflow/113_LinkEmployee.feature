@@ -28,6 +28,6 @@ Feature:  Permissions - 113 - Case - Link An Employee
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

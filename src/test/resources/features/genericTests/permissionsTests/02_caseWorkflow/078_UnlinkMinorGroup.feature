@@ -26,6 +26,6 @@ Feature:  Permissions - 078 - Case - Unlink Minor Group
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

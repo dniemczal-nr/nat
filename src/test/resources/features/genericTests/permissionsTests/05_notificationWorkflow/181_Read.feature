@@ -22,5 +22,5 @@ Feature:  Permissions - 181 - Notifications - Read
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

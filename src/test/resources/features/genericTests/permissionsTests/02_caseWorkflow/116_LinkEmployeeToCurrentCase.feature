@@ -37,6 +37,6 @@ Feature:  Permissions - 116 - Case - Link Employee(s) to Current Case
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

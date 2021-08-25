@@ -29,6 +29,6 @@ Feature: Permissions - 100 - Case - Link A Transaction To New Case
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

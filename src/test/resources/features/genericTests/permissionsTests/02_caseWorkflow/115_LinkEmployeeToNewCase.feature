@@ -32,6 +32,6 @@ Feature:  Permissions - 115 - Case - Link An Employee to New Case
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

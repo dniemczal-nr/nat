@@ -31,6 +31,6 @@ Feature:  Permissions - 107 - Case - Link Card(s) to New Case
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

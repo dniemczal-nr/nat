@@ -26,5 +26,5 @@ Feature: Permissions - 156 - Case - Remove Task
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

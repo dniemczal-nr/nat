@@ -23,5 +23,5 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

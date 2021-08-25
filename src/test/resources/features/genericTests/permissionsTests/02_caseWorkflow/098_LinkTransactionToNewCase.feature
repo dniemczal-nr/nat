@@ -30,6 +30,6 @@ Feature: Permissions - 098 - Case - Link Transaction To New Case
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

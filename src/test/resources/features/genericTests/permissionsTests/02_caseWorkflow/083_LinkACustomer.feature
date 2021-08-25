@@ -35,6 +35,6 @@ Feature: Permissions - 083 - Case - Link a Customer
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

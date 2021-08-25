@@ -25,6 +25,6 @@ Feature: Permissions - 136 - Case - Unlink a Customer
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

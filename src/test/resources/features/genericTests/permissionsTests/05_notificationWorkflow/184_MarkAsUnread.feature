@@ -22,5 +22,5 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

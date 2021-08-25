@@ -25,7 +25,7 @@ Feature:  Permissions - 073 - Case - Link to a New Minor Group
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |
       
