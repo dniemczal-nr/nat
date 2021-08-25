@@ -26,7 +26,6 @@ Feature: Permissions - 137 - Case - Unlink an Account
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddoddinvesitgator |
       | test-cddinvesitgator |
       | test-cddsupervisor |
       | test-cddwlmuser |

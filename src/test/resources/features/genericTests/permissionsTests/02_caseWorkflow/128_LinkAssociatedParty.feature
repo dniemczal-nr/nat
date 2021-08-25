@@ -31,7 +31,6 @@ Feature: Permissions - 128 - Case - Link An Associated Party
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddoddinvesitgator |
       | test-cddinvesitgator |
       | test-cddsupervisor |
       | test-cddwlmuser |

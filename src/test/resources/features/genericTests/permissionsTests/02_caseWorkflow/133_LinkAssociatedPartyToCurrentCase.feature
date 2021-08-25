@@ -33,7 +33,6 @@ Feature: Permissions - 133 - Case - Link Associated Party To Current Case
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddoddinvesitgator |
       | test-cddinvesitgator |
       | test-cddsupervisor |
       | test-cddwlmuser |

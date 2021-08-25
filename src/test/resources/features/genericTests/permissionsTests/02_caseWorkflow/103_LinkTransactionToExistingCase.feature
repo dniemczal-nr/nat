@@ -32,7 +32,6 @@ Feature: Permissions - 103 - Case - Link Transaction(s) To Existing Case
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddoddinvesitgator |
       | test-cddinvesitgator |
       | test-cddsupervisor |
       | test-cddwlmuser |

@@ -33,7 +33,6 @@ Feature: Permissions - 101 - Case - Link Transaction(s) To Current Case
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddoddinvesitgator |
       | test-cddinvesitgator |
       | test-cddsupervisor |
       | test-cddwlmuser |

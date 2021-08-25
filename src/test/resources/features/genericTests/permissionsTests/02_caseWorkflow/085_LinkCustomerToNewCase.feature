@@ -29,7 +29,6 @@ Feature: Permissions - 085 - Case - Link Customer(s) To New Case
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddoddinvesitgator |
       | test-cddinvesitgator |
       | test-cddsupervisor |
       | test-cddwlmuser |
