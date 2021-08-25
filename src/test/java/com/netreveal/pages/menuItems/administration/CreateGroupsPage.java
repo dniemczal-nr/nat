@@ -12,9 +12,6 @@ public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
     @FindBy(xpath = "//input[contains(@id, 'GroupName')]")
     private WebElement groupName;
 
-    @FindBy(xpath = "//input[@name='NAME']")
-    private WebElement groupName2;
-
     @FindBy(xpath = "//input[contains(@id, 'GroupDesc')]")
     private WebElement description;
 
