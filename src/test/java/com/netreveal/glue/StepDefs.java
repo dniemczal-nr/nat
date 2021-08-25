@@ -1320,7 +1320,7 @@ public class StepDefs {
     @When("^In Key Actions section I click on \"(.*)\" button on Case Details screen$")
     public void inKeyActionsSectionIClickOnButtonOnCaseDetailsScreen(String actionButton) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.selectKeyActionButton(actionButton);
+        caseDetailsPage.selectKeyActionButton2(actionButton);
     }
 
     @Then("^I assert that I am on Case Details screen and I see case is in status \"(.*)\"$")
