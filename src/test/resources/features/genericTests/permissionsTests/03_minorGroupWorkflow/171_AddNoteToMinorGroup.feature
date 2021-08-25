@@ -22,3 +22,7 @@ Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |

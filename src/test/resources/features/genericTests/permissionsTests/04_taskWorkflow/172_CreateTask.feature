@@ -30,3 +30,5 @@ Feature:  Permissions - 172 - Tasks - Create Task
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

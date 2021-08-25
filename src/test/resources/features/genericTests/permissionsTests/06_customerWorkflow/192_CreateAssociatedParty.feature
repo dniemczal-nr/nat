@@ -24,3 +24,7 @@ Feature: Permissions - 192 - Customer - Create Associated Party
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |

@@ -23,3 +23,5 @@ Feature: Permissions - 007 - Alert - Add Note
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

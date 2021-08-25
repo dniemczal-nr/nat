@@ -20,3 +20,7 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |

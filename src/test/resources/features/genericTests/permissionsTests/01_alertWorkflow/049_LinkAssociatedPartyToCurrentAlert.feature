@@ -35,3 +35,5 @@ Feature: Permissions - 049 - Alert - Link Associated Party(s) To Current Alert
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

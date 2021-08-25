@@ -22,3 +22,5 @@ Feature: Permissions - 209 - Associated Party - Add Associated Information
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

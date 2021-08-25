@@ -25,3 +25,7 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |

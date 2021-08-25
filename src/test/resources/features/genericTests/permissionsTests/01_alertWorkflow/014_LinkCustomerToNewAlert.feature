@@ -28,3 +28,5 @@ Feature: Permissions - 014 - Alert - Link Customer To New Alert
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

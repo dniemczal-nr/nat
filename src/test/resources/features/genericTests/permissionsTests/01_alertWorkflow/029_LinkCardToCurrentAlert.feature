@@ -27,3 +27,5 @@ Feature: Permissions - 029 - Alert - Link Card To Current Alert
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

@@ -28,3 +28,7 @@ Feature: Permissions - 153 - Case - Unink Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |

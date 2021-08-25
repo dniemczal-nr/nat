@@ -25,3 +25,5 @@ Feature: Permissions - 215 - Associated Party - Add Note
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

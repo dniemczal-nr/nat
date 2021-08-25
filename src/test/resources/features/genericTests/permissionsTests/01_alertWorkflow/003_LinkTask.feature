@@ -25,3 +25,5 @@ Feature: Permissions - 003 - Alert - Link Task
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

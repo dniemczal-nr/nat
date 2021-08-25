@@ -40,3 +40,5 @@ Feature: Permissions - 012 - Alert - Send Notification
     Examples:
       | user  | massActionUser |
       | admin | System User    |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

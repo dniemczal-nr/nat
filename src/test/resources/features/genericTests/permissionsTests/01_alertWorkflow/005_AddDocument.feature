@@ -23,3 +23,5 @@ Feature: Permissions - 005 - Alert - Add Document
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

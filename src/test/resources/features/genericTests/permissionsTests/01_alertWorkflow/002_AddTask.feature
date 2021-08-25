@@ -22,3 +22,5 @@ Feature: Permissions - 002 - Alert - Add Task
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

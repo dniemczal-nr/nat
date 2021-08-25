@@ -23,3 +23,7 @@ Feature: Permissions - 189 - Customer - Update Associated Information
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |
