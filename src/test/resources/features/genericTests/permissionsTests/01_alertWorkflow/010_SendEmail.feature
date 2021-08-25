@@ -25,3 +25,6 @@ Feature: Permissions - 010 - Alert - Send Email
     Examples:
       | user  |
       | admin |
+      | test-wlmsupervisor |
+      | test-sanandpepsupervisor |
+      | test-tfsupervisor |

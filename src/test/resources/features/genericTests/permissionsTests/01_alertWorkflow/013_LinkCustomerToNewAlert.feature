@@ -28,3 +28,5 @@ Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

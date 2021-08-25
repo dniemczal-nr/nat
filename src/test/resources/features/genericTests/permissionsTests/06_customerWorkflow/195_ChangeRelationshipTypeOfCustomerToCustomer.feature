@@ -25,3 +25,7 @@ Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to 
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |

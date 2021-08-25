@@ -30,3 +30,9 @@ Feature: Permissions - 089 - Case - Link Customer(s) To Existing Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddoddinvesitgator |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |
+      | test-cddwlmuser |

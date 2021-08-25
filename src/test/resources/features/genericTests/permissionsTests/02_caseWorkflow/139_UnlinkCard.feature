@@ -24,3 +24,9 @@ Feature: Permissions - 139 - Case - Unlink a Card
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddoddinvesitgator |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |
+      | test-cddwlmuser |

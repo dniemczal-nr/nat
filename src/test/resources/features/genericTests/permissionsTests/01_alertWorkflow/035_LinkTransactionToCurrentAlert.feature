@@ -29,3 +29,5 @@ Feature: Permissions - 035 - Alert - Link Transaction To Current Alert
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

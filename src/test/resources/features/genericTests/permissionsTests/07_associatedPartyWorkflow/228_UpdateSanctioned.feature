@@ -22,3 +22,5 @@ Feature: Permissions - 228 - Associated Party - Update Sanctioned
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

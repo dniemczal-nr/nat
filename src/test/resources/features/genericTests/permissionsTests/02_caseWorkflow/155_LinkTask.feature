@@ -27,3 +27,7 @@ Feature: Permissions - 155 - Case - Link Task
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |

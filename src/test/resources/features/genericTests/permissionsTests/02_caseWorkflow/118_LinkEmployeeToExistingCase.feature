@@ -30,3 +30,9 @@ Feature:  Permissions - 118 - Case - Link Employee(s) to Existing Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddoddinvesitgator |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |
+      | test-cddwlmuser |

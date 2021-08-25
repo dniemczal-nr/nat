@@ -21,3 +21,7 @@ Feature: Permissions - 169 - Minor Groups - Edit Minor Group
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |

@@ -36,3 +36,5 @@ Feature:  Permissions - 178 - Tasks - Update
     Examples:
       | user  | actionUser  |
       | admin | System User |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

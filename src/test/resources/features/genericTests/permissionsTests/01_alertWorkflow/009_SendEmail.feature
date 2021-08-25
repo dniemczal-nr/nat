@@ -24,3 +24,7 @@ Feature: Permissions - 009 - Alert - Send Email
     Examples:
       | user  |
       | admin |
+      | test-wlmsupervisor |
+      | test-sanandpepsupervisor |
+      | test-tfsupervisor |
+

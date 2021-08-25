@@ -25,3 +25,7 @@ Feature: Permissions - 151 - Case - Link to Another Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |

@@ -27,3 +27,5 @@ Feature: Permissions - 021 - Alert - Link Account To New Alert
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

@@ -23,3 +23,5 @@ Feature: Permissions - 227 - Associated Party - Update Associated Party PEP Type
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

@@ -33,3 +33,5 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

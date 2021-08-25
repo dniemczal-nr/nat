@@ -32,3 +32,5 @@ Feature: Permissions - 016 - Alert - Link Customer To Current Alert
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

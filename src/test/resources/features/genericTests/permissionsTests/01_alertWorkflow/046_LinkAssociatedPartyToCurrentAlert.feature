@@ -29,3 +29,5 @@ Feature: Permissions - 046 - Alert - Link Associated Party To Current Alert
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

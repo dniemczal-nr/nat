@@ -22,3 +22,7 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
     Examples:
       | user  | actionUser  |
       | admin | System User |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |

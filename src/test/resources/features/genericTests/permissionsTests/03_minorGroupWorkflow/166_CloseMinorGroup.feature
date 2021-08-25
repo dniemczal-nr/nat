@@ -21,3 +21,7 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvesitgator |
+      | test-cddsupervisor |
