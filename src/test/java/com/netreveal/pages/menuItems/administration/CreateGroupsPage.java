@@ -25,8 +25,12 @@ public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
     public void createGroup(UserGroup userGroup) {
         waits.waitForElementVisibility(groupName);
         Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+        System.out.println("RRR 01");
         groupName.sendKeys(userGroup.getName() + " " + timestamp);
+        System.out.println("RRR 02 group name: " + groupName.getText());
         description.sendKeys(userGroup.getDescription());
+        System.out.println("RRR 03 desc: " + description.getText());
         saveButton.click();
+        System.out.println("RRR 04 saved");
     }
 }
