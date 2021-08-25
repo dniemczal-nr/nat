@@ -143,12 +143,6 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         return caseName.getText();
     }
 
-    public void selectKeyActionButton2(String buttonText) {
-        WebElement x =  driver.findElement(By.xpath("//div[contains(@id,'KeyAction')]"
-                + "//span[contains(text(),'Create Disclosure')]"));
-        x.click();
-    }
-
     public void selectKeyActionButton(String buttonText) {
         WebElement element = driver.findElement(By.xpath("//div[contains(@class,'collapsibleButtons')]/a"
                 + "/span[contains(text(),'" + buttonText + "')]"));
