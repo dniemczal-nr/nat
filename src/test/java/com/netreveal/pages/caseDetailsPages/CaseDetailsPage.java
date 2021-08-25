@@ -144,8 +144,8 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     }
 
     public void selectKeyActionButton2(String buttonText) {
-        waits.waitForElementToBeClickableAndClick(By.xpath("(//div[contains(@id,'KeyAction')]"
-                + "//span[contains(text(),'Create Disclosure')])[1]"));
+        waits.waitForElementToBeClickableAndClick(By.xpath("//div[contains(@id,'KeyAction')]"
+                + "//span[contains(text(),'Create Disclosure')]"));
     }
 
     public void selectKeyActionButton(String buttonText) {
