@@ -138,10 +138,10 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
         }
         return caseDetailsPage;
     }
-
-    public String getCaseName() {
-        return caseName.getText();
-    }
+//    RRR temp
+//    public String getCaseName() {
+//        return caseName.getText();
+//    }
 
     public void selectKeyActionButton(String buttonText) {
         WebElement element = driver.findElement(By.xpath("//div[contains(@class,'collapsibleButtons')]/a"
