@@ -12,6 +12,9 @@ public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
     @FindBy(xpath = "//input[contains(@id, 'GroupName')]")
     private WebElement groupName;
 
+    @FindBy(xpath = "//input[@name='NAME']")
+    private WebElement groupName2;
+
     @FindBy(xpath = "//input[contains(@id, 'GroupDesc')]")
     private WebElement description;
 
@@ -26,10 +29,10 @@ public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
         waits.waitForElementVisibility(groupName);
         Timestamp timestamp = new Timestamp(System.currentTimeMillis());
         System.out.println("RRR 01");
-        //groupName.sendKeys(userGroup.getName() + " " + timestamp);
-        groupName.sendKeys("TEST");
+        groupName2.sendKeys(userGroup.getName() + " " + timestamp);
+        description.sendKeys("TEST");
         System.out.println("RRR 02 group name: " + groupName.getText());
-        description.sendKeys(userGroup.getDescription());
+        //description.sendKeys(userGroup.getDescription());
         System.out.println("RRR 03 desc: " + description.getText());
         saveButton.click();
         System.out.println("RRR 04 saved");
