@@ -20,11 +20,11 @@ Feature: Permissions - 150 - Case - Send Notification
     Then I assert that Notification is present on Case Details Page
 
     Examples:
-      | user  | massActionUser |
-      | admin | System User    |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddoddinvesitgator |
-      | test-cddinvesitgator |
-      | test-cddsupervisor |
-      | test-cddwlmuser |
+      | user                    | massActionUser |
+      | admin                   | System User    |
+      | test-wlminvestigator    | System User    |
+      | test-wlmsupervisor      | System User    |
+      | test-cddoddinvesitgator | System User    |
+      | test-cddinvesitgator    | System User    |
+      | test-cddsupervisor      | System User    |
+      | test-cddwlmuser         | System User    |
