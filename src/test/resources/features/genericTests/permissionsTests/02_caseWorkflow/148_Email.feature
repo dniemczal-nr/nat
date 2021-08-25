@@ -24,7 +24,6 @@ Feature: Permissions - 148 - Case - Email
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddoddinvesitgator |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

@@ -23,5 +23,5 @@ Feature: Permissions - 154 - Case - Add Task
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

@@ -26,5 +26,5 @@ Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to 
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

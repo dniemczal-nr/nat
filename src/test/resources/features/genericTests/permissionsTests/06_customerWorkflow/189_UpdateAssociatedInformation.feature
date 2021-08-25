@@ -25,5 +25,5 @@ Feature: Permissions - 189 - Customer - Update Associated Information
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

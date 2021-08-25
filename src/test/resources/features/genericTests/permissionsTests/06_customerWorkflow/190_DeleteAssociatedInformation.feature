@@ -27,5 +27,5 @@ Feature: Permissions - 190 - Customer - Delete Associated Information
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

@@ -27,5 +27,5 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

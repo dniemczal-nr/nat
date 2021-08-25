@@ -25,7 +25,6 @@ Feature:  Permissions - 075 - Case - Link to a Existing Minor Group
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddoddinvesitgator |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

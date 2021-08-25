@@ -23,5 +23,5 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

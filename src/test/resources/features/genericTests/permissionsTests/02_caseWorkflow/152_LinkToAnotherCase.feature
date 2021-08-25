@@ -30,5 +30,5 @@ Feature: Permissions - 152 - Case - Link to Another Case
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
