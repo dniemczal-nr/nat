@@ -1,4 +1,4 @@
-.#mvn clean verify -Dcucumber.filter.tags="@GEN_134_LinkAssociatedPartyToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@GEN_134_LinkAssociatedPartyToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
         #Functionality Not working as intednded
 
@@ -28,11 +28,11 @@ Feature: Permissions - 134 - Case - Link Associated Party(s) To Existing Case
     Then I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | user                    |
+      | admin                   |
+      | test-wlminvestigator    |
+      | test-wlmsupervisor      |
       | test-cddoddinvesitgator |
-      | test-cddinvesitgator |
-      | test-cddsupervisor |
-      | test-cddwlmuser |
+      | test-cddinvesitgator    |
+      | test-cddsupervisor      |
+      | test-cddwlmuser         |
