@@ -20,9 +20,9 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     Then I assert that Minor Group is assigned to "<actionUser>" on Minor Group Details Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | System User |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvesitgator |
-      | test-cddsupervisor |
+      | user                 | actionUser  |
+      | admin                | System User |
+      | test-wlminvestigator | System User |
+      | test-wlmsupervisor   | System User |
+      | test-cddinvesitgator | System User |
+      | test-cddsupervisor   | System User |

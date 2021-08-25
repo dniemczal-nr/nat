@@ -34,7 +34,7 @@ Feature:  Permissions - 178 - Tasks - Update
     Then I assert that first Overdue task description contains text entered during updating on Overdue Tasks Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | System User |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | user                 | actionUser  |
+      | admin                | System User |
+      | test-wlminvestigator | System User |
+      | test-wlmsupervisor   | System User |
