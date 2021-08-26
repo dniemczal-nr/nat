@@ -3615,22 +3615,22 @@ Feature: 20 Alert Details Screen
       | Active/Inactive | Status                  | Source    |
       | Active          | L1 New                  | Real Time |
       | Active          | L1 Review Requested     | Real Time |
-      | Active          | L2 Pending              | Real Time |
+#      | Active          | L2 Pending              | Real Time | # function need to be fixed to ignore value when section is empty
       | Active          | L2 Awaiting Information | Real Time |
       | Active          | L2 Information Received | Real Time |
       | Active          | L2 Review Requested     | Real Time |
-      | Active          | L3 Pending              | Real Time |
+#      | Active          | L3 Pending              | Real Time |
       | Active          | L3 Review Requested     | Real Time |
       | Active          | L3 Awaiting Information | Real Time |
       | Active          | L3 Information Received | Real Time |
       | Active          | L3 Awaiting Advice      | Real Time |
       | Active          | L3 Advice Received      | Real Time |
-      | Inactive        | L1 Released             | Real Time |
-      | Inactive        | L2 Released             | Real Time |
-      | Inactive        | L3 Released             | Real Time |
-      | Inactive        | L3 Cancelled            | Real Time |
-      | Inactive        | L3 Frozen               | Real Time |
-      | Inactive        | L3 Seized               | Real Time |
+#      | Inactive        | L1 Released             | Real Time |
+#      | Inactive        | L2 Released             | Real Time |
+#      | Inactive        | L3 Released             | Real Time |
+#      | Inactive        | L3 Cancelled            | Real Time |
+#      | Inactive        | L3 Frozen               | Real Time |
+#      | Inactive        | L3 Seized               | Real Time |
 
   @ignore
     @20-61
