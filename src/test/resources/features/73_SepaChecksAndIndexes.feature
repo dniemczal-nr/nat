@@ -1474,7 +1474,7 @@ Feature: 73 SEPA Checks and Indexes
 #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
     @EBE000320-2525
     Examples:
-      | Message                    | Message Id      | Check                                  | Index              |
+      | Message                  | Message Id           | Check                                  | Index              |
       | cplChecksRange25_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
       | cplChecksRange25_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
 
