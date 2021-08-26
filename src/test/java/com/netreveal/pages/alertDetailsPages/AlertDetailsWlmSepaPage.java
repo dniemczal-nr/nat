@@ -110,6 +110,11 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//table[contains(@id, 'AuditLog') and ('listTable')]/tbody")
     private WebElement auditLogTableBody;
 
+    private static final String sFirstActionString = "(//div[contains(@id,'KeyAction')]"
+            + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a)[1]";
+    @FindBy(xpath = sFirstActionString)
+    private WebElement firstAction;
+
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
     }
@@ -125,9 +130,16 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     }
 
     public List<String> getListOfPrimaryKeyActions() {
-        By xpath = By.xpath("(//div[(@class ='collapsibleButtons')])[1]");
-        Actions action = new Actions(driver);
-        action.moveToElement(driver.findElement(xpath),100,0).perform();
+        By xpath = By.xpath("(//div[contains(@class, 'collapsibleButtons')])[1]");
+        WebElement action = driver.findElement(xpath);
+        waits.waitForElementToBeClickable(firstAction);
+        new Actions(driver).pause(3000)
+                .moveToElement(driver.findElement(By.xpath(sFirstActionString)))
+                .pause(3000)
+                .moveToElement(action)
+                .click(action)
+                .build()
+                .perform();
         return primaryKeyActionsSection.findElements(By.xpath(".//span"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
@@ -278,7 +290,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         openTab("All Matches");
         waits.waitForElementVisibility(allMatchesTable);
         return allMatchesTable.findElements(
-                By.xpath(".//td[@class=' MATCH_OUTCOME'][text()=not(*)]"))
+                        By.xpath(".//td[@class=' MATCH_OUTCOME'][text()=not(*)]"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
