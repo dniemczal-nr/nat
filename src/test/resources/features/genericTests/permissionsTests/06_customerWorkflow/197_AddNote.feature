@@ -25,5 +25,5 @@ Feature: Permissions - 197 - Customer - Add Note
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

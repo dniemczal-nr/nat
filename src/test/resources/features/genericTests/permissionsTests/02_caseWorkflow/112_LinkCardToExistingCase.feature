@@ -33,7 +33,6 @@ Feature: Permissions - 112 - Case - Link Card To Existing Case
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddoddinvesitgator |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
       | test-cddwlmuser |

@@ -24,5 +24,5 @@ Feature:  Permissions - 180 - Notifications - Send
       | admin                | System User |
       | test-wlminvestigator | System User |
       | test-wlmsupervisor   | System User |
-      | test-cddinvesitgator | System User |
+      | test-cddinvestigator | System User |
       | test-cddsupervisor   | System User |

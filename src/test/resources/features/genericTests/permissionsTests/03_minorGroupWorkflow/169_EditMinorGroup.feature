@@ -23,5 +23,5 @@ Feature: Permissions - 169 - Minor Groups - Edit Minor Group
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |

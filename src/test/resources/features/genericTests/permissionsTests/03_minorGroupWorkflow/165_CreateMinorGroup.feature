@@ -21,5 +21,5 @@ Feature: Permissions - 165 - Minor Groups - Create Minor Group
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
-      | test-cddinvesitgator |
+      | test-cddinvestigator |
       | test-cddsupervisor |
