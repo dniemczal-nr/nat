@@ -394,6 +394,10 @@ public class Utils extends BasePage<Utils> {
         return "30/04/2025, 00:00:00";
     }
 
+    public String getSampleDueDate() {
+        return "30/04/2025";
+    }
+
 
     // GENERIC //
     public WebElement getSectionByName(String sectionName) {

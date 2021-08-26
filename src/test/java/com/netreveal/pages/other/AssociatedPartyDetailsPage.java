@@ -325,6 +325,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//div[contains(@class, 'dataTables_processing')]")
     private WebElement processingField;
 
+    @FindBy(xpath = "//input[contains(@name, 'DUE_DATE')]")
+    private WebElement dueDateField;
+
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
         return new AssociatedPartyDetailsPage().get();
     }
@@ -350,6 +353,12 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         chargedOffenceField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public void fillDueDateField() {
+        waits.waitForElementVisibility(dueDateField);
+        dueDateField.clear();
+        dueDateField.sendKeys(utils.getSampleDueDate());
     }
 
     public void clickSaveInformationButton() {
