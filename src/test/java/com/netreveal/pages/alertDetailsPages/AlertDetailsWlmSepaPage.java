@@ -136,10 +136,7 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         new Actions(driver).pause(3000)
                 .moveToElement(driver.findElement(By.xpath(sFirstActionString)))
                 .pause(3000)
-                .moveToElement(action)
-                .click(action)
-                .build()
-                .perform();
+                .moveToElement(action);
         return primaryKeyActionsSection.findElements(By.xpath(".//span"))
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
