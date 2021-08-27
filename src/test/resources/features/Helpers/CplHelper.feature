@@ -73,11 +73,6 @@ Feature: CPL Entry Creation
       | Request message                            | Comment        | Datasource |
       | EBE000320-3999#L1New#AddPaymentToCpl#1.xml | EBE000320-3999 | SWIFT_MX   |
 
-    @RRR
-    Examples:
-      | Request message | Comment     | Datasource |
-      | RRR.xml         | test_Ola_01 | SWIFT_MX   |
-
   @RejectCplRequest
   Scenario Outline: Create CPL request and reject
     Given I have file "<Request message>" available in SVN
