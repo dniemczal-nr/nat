@@ -6415,4 +6415,16 @@ public class StepDefs {
         expectedRow.put("MATCH_DATA", matchData);
         assertThat(Queries.getChecksWithIndexesAndMatchDataByTxnId(txnId)).contains(expectedRow);
     }
+
+    @When("^I select the Datasource \"([^\"]*)\" on Add Payment to CPL screen$")
+    public void iSelectTheDatasourceOnAddPaymentToCPLScreen(String datasource) {
+        addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
+        addPaymentToCplPage.selectDatasource(datasource);
+    }
+
+    @Then("^I assert that Request created successfully on Add Payment to CPL screen$")
+    public void iAssertThatRequestCreatedSuccessfullyOnAddPaymentToCPLScreen() {
+        addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
+        assertThat(addPaymentToCplPage.isRequestCreatedSuccessfully()).isTrue();
+    }
 }

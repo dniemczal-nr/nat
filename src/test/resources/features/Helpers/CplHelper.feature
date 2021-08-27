@@ -30,13 +30,15 @@ Feature: CPL Entry Creation
 
   @AddRequestToCpl
   Scenario Outline: Create CPL request and add request to CPL
-    Given I have file "<Request message>" available in SVN
-    When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
+#    Given I have file "<Request message>" available in SVN
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
+    And I select the Datasource "<Datasource>" on Add Payment to CPL screen
     And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
     And I insert "<Comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
+    Then I assert that Request created successfully on Add Payment to CPL screen
     And I am on Main Menu
     And I log out
     And I log into NetReveal as "admin"
@@ -55,21 +57,26 @@ Feature: CPL Entry Creation
 
     @AddRequestToCpl_EBE000320-2288
     Examples:
-      | Request message              | Comment                   |
-      | cplRequestsTestMessage01.xml | CplRequestorsComment_79-2 |
+      | Request message              | Comment                   | Datasource |
+      | cplRequestsTestMessage01.xml | CplRequestorsComment_79-2 | SWIFT      |
 
     @AddRequestToCpl_EBE000320-2525
     @Sanity
     @SanityCreateCplRequest
     Examples:
-      | Request message                    | Comment                               |
-      | cplChecksRange25_10000_request.xml | cplChecksRange25_10000_requestComment |
-      | cplChecksRange05_1000_request.xml  | cplChecksRange05_1000_requestComment  |
+      | Request message                    | Comment                               | Datasource |
+      | cplChecksRange25_10000_request.xml | cplChecksRange25_10000_requestComment | SWIFT      |
+      | cplChecksRange05_1000_request.xml  | cplChecksRange05_1000_requestComment  | SWIFT      |
 
     @AddRequestToCpl_EBE000320-3999
     Examples:
-      | Request message                            | Comment        |
-      | EBE000320-3999#L1New#AddPaymentToCpl#1.xml | EBE000320-3999 |
+      | Request message                            | Comment        | Datasource |
+      | EBE000320-3999#L1New#AddPaymentToCpl#1.xml | EBE000320-3999 | SWIFT      |
+
+    @RRR
+    Examples:
+      | Request message | Comment     | Datasource |
+      | RRR.xml         | test_Ola_01 | SWIFT_MX   |
 
   @RejectCplRequest
   Scenario Outline: Create CPL request and reject
