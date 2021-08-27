@@ -30,8 +30,8 @@ Feature: CPL Entry Creation
 
   @AddRequestToCpl
   Scenario Outline: Create CPL request and add request to CPL
-#    Given I have file "<Request message>" available in SVN
-    When I log into NetReveal as "admin"
+    Given I have file "<Request message>" available in SVN
+    When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
     And I select the Datasource "<Datasource>" on Add Payment to CPL screen
