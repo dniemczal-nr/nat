@@ -58,20 +58,20 @@ Feature: CPL Entry Creation
     @AddRequestToCpl_EBE000320-2288
     Examples:
       | Request message              | Comment                   | Datasource |
-      | cplRequestsTestMessage01.xml | CplRequestorsComment_79-2 | SWIFT      |
+      | cplRequestsTestMessage01.xml | CplRequestorsComment_79-2 | SWIFT_MX   |
 
     @AddRequestToCpl_EBE000320-2525
     @Sanity
     @SanityCreateCplRequest
     Examples:
       | Request message                    | Comment                               | Datasource |
-      | cplChecksRange25_10000_request.xml | cplChecksRange25_10000_requestComment | SWIFT      |
-      | cplChecksRange05_1000_request.xml  | cplChecksRange05_1000_requestComment  | SWIFT      |
+      | cplChecksRange25_10000_request.xml | cplChecksRange25_10000_requestComment | SWIFT_MX   |
+      | cplChecksRange05_1000_request.xml  | cplChecksRange05_1000_requestComment  | SWIFT_MX   |
 
     @AddRequestToCpl_EBE000320-3999
     Examples:
       | Request message                            | Comment        | Datasource |
-      | EBE000320-3999#L1New#AddPaymentToCpl#1.xml | EBE000320-3999 | SWIFT      |
+      | EBE000320-3999#L1New#AddPaymentToCpl#1.xml | EBE000320-3999 | SWIFT_MX   |
 
     @RRR
     Examples:
