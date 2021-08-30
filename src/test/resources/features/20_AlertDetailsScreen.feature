@@ -7464,3 +7464,137 @@ Feature: 20 Alert Details Screen
       | L3 Information Received | %L3-IR%    |
       | L3 Awaiting Advice      | %L3-AA%    |
       | L3 Advice Received      | %L3-AR%    |
+
+  @ignore
+    @20-132
+    @P2
+    @WLM
+    @Permissions
+    @Functional
+    @Positive
+    @SwiftScreens
+    @SWIFT
+  Scenario Outline: Copy of 20-50 for SWIFT Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Data Source            | SWIFT      |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status>   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "All Matches" section is maximized is by default on Alert Details screen
+    And I assert that "Reviewed?" column is visible in All Matches sections on WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-1629
+    Examples:
+      | User Role                    | Status              |
+      | qa_l1_investigator           | L1 Review Requested |
+      | qa_l3_fraud_investigator     | L3 Review Requested |
+      | qa_l3_sanctions_investigator | L3 Review Requested |
+
+  @ignore
+    @20-133
+    @P2
+    @WLM
+    @Permissions
+    @Functional
+    @Negative
+    @SwiftScreens
+    @SWIFT
+  Scenario Outline: Copy of 20-51 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2000        |
+      | Data Source            | SWIFT             |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "All Matches" section is minimized by default on Alert Details screen
+    When I click on tab with label: "All Matches"
+    Then I assert that "Reviewed?" column is not visible in All Matches sections on WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-1631
+    Examples:
+      | User Role                    | Active/Inactive | Status                  |
+      | qa_l1_investigator           | Active          | L1 New                  |
+      | qa_l1_investigator           | Inactive        | L1 Released             |
+
+      | qa_l1_supervisor             | Active          | L1 New                  |
+      | qa_l1_supervisor             | Inactive        | L1 Released             |
+
+      | qa_l1_trainee                | Active          | L1 New                  |
+      | qa_l1_trainee                | Inactive        | L1 Released             |
+
+      | qa_l2_investigator           | Active          | L2 Pending              |
+      | qa_l2_investigator           | Active          | L2 Awaiting Information |
+      | qa_l2_investigator           | Active          | L2 Information Received |
+
+      | qa_l2_supervisor             | Active          | L2 Pending              |
+      | qa_l2_supervisor             | Active          | L2 Awaiting Information |
+      | qa_l2_supervisor             | Active          | L2 Information Received |
+
+      | qa_l2_trainee                | Active          | L2 Pending              |
+      | qa_l2_trainee                | Active          | L2 Awaiting Information |
+      | qa_l2_trainee                | Active          | L2 Information Received |
+
+      | qa_l3_sanctions_investigator | Active          | L3 Pending              |
+      | qa_l3_sanctions_investigator | Active          | L3 Awaiting Information |
+      | qa_l3_sanctions_investigator | Active          | L3 Information Received |
+      | qa_l3_sanctions_investigator | Active          | L3 Awaiting Advice      |
+      | qa_l3_sanctions_investigator | Active          | L3 Advice Received      |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Released             |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Cancelled            |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Frozen               |
+      | qa_l3_sanctions_investigator | Inactive        | L3 Seized               |
+
+      | qa_l3_fraud_investigator     | Active          | L3 Pending              |
+      | qa_l3_fraud_investigator     | Active          | L3 Awaiting Information |
+      | qa_l3_fraud_investigator     | Active          | L3 Information Received |
+      | qa_l3_fraud_investigator     | Active          | L3 Awaiting Advice      |
+      | qa_l3_fraud_investigator     | Active          | L3 Advice Received      |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Released             |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Cancelled            |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Frozen               |
+      | qa_l3_fraud_investigator     | Inactive        | L3 Seized               |
+
+      | qa_l3_sanctions_trainee      | Active          | L3 Pending              |
+      | qa_l3_sanctions_trainee      | Active          | L3 Awaiting Information |
+      | qa_l3_sanctions_trainee      | Active          | L3 Information Received |
+      | qa_l3_sanctions_trainee      | Active          | L3 Awaiting Advice      |
+      | qa_l3_sanctions_trainee      | Active          | L3 Advice Received      |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Released             |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Cancelled            |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Frozen               |
+      | qa_l3_sanctions_trainee      | Inactive        | L3 Seized               |
+
+      | qa_l3_fraud_trainee          | Active          | L3 Pending              |
+      | qa_l3_fraud_trainee          | Active          | L3 Awaiting Information |
+      | qa_l3_fraud_trainee          | Active          | L3 Information Received |
+      | qa_l3_fraud_trainee          | Active          | L3 Awaiting Advice      |
+      | qa_l3_fraud_trainee          | Active          | L3 Advice Received      |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Released             |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Cancelled            |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Frozen               |
+      | qa_l3_fraud_trainee          | Inactive        | L3 Seized               |
+
+      | qa_l3_supervisor             | Active          | L3 Pending              |
+      | qa_l3_supervisor             | Active          | L3 Awaiting Information |
+      | qa_l3_supervisor             | Active          | L3 Information Received |
+      | qa_l3_supervisor             | Active          | L3 Awaiting Advice      |
+      | qa_l3_supervisor             | Active          | L3 Advice Received      |
+      | qa_l3_supervisor             | Inactive        | L3 Released             |
+      | qa_l3_supervisor             | Inactive        | L3 Cancelled            |
+      | qa_l3_supervisor             | Inactive        | L3 Frozen               |
+      | qa_l3_supervisor             | Inactive        | L3 Seized               |
