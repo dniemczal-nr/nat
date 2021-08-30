@@ -7598,3 +7598,501 @@ Feature: 20 Alert Details Screen
       | qa_l3_supervisor             | Inactive        | L3 Cancelled            |
       | qa_l3_supervisor             | Inactive        | L3 Frozen               |
       | qa_l3_supervisor             | Inactive        | L3 Seized               |
+  @ignore
+  @20-134
+  @P2
+  @WLM
+  @Screens
+  @Visibility
+  @Functional
+  @Positive
+  @SwiftScreens
+  @SWIFT
+  @EBE000320-1631
+  Scenario: Copy of 20-52 for SWIFT Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Person category
+    Given There is an alert with "WSR200727000000008408" ID in the database
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                 |
+      | Alert ID               | WSR200727000000008408 |
+      | Created Between (From) | 01/01/2000            |
+      | Type/Sub-Type          | WLM                   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SWIFT Alert Details screen
+      | U Id:              |
+      | Categorization:    |
+      | Record Type:       |
+      | Gender:            |
+      | Names:             |
+      | Country:           |
+      | Place Of Birth:    |
+      | Addresses:         |
+      | Date of Birth:     |
+      | Category1:         |
+      | Role Datas:        |
+      | Category2:         |
+      | Id Information:    |
+      | Category3:         |
+      | Profile Notes:     |
+      | Active Status:     |
+      | Last Updated Date: |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SWIFT Alert Details screen
+      | type                 |
+      | title                |
+      | first name           |
+      | middle name          |
+      | last name            |
+      | maiden name          |
+      | full name            |
+      | suffix               |
+      | original script name |
+      | single string name   |
+      | country type         |
+      | country              |
+      | country              |
+      | place of birth       |
+      | date of birth        |
+      | birth notes          |
+      | date notes           |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-135
+  @P2
+  @WLM
+  @Screens
+  @Visibility
+  @Functional
+  @Positive
+  @SwiftScreens
+  @SWIFT
+  @EBE000320-1631
+  Scenario: Copy of 20-53 for SWIFT Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Entity category
+    Given There is an alert with "WSR200727000000008181" ID in the database
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                 |
+      | Alert ID               | WSR200727000000008181 |
+      | Created Between (From) | 01/01/2000            |
+      | Type/Sub-Type          | WLM                   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SWIFT Alert Details screen
+      | U Id:              |
+      | Categorization:    |
+      | Record Type:       |
+      | Names:             |
+      | Country:           |
+      | Id Information:    |
+      | Addresses:         |
+      | Category1:         |
+      | Category2:         |
+      | Id Information:    |
+      | Category3:         |
+      | Profile Notes:     |
+      | Active Status:     |
+      | Last Updated Date: |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SWIFT Alert Details screen
+      | type                 |
+      | full name            |
+      | original script name |
+      | single string name   |
+      | country type         |
+      | country              |
+      | doc id value         |
+      | doc id               |
+      | doc id type          |
+      | doc id notes         |
+      | address line         |
+      | address city         |
+      | address country      |
+      | address url          |
+      | address_url          |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-136
+  @P2
+  @WLM
+  @Screens
+  @Visibility
+  @Functional
+  @Positive
+  @SwiftScreens
+  @SWIFT
+  @EBE000320-1631
+  Scenario: 20-54 for SWIFT Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Location category
+    Given There is an alert with "WSR200727000000008322" ID in the database
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                 |
+      | Alert ID               | WSR200727000000008322 |
+      | Created Between (From) | 01/01/2000            |
+      | Type/Sub-Type          | WLM                   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SWIFT Alert Details screen
+      | U Id:                                   |
+      | Categorization:                         |
+      | Sanctions Lists / Other Official Lists: |
+      | Names:                                  |
+      | Country:                                |
+      | Category2:                              |
+      | Category3:                              |
+      | Active Status:                          |
+      | Id Information:                         |
+      | Profile Notes:                          |
+      | Last Updated Date:                      |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SWIFT Alert Details screen
+      | list definition name |
+      | since date           |
+      | to date              |
+      | type                 |
+      | full name            |
+      | original script name |
+      | single string name   |
+      | country type         |
+      | country              |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-137
+  @P2
+  @WLM
+  @Screens
+  @Visibility
+  @Functional
+  @Positive
+  @SwiftScreens
+  @SWIFT
+  @EBE000320-1631
+  Scenario: Copy of  20-55 for SWIFT Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Ship category
+    Given There is an alert with "WSR200727000000008423" ID in the database
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                 |
+      | Alert ID               | WSR200727000000008423 |
+      | Created Between (From) | 01/01/2000            |
+      | Type/Sub-Type          | WLM                   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SWIFT Alert Details screen
+      | U Id:                                   |
+      | Categorization:                         |
+      | Sanctions Lists / Other Official Lists: |
+      | Names:                                  |
+      | Vessel Details:                         |
+      | Id Information:                         |
+      | Addresses:                              |
+      | Country:                                |
+      | Category2:                              |
+      | Category3:                              |
+      | Active Status:                          |
+      | Id Information:                         |
+      | Profile Notes:                          |
+      | Last Updated Date:                      |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SWIFT Alert Details screen
+      | list definition name |
+      | since date           |
+      | to date              |
+      | type                 |
+      | full name            |
+      | original script name |
+      | single_string_name   |
+      | vessel call sign     |
+      | vessel type          |
+      | vessel tonnage       |
+      | vessel grt           |
+      | vessel owner         |
+      | vessel flag          |
+      | doc id value         |
+      | doc id type          |
+      | doc id notes         |
+      | address line         |
+      | address city         |
+      | address country      |
+      | address url          |
+      | country type         |
+      | country              |
+      | list_definition_name |
+      | since_date           |
+      | to_date              |
+      | single string name   |
+      | doc id               |
+      | address_url          |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+  @20-138
+  @P2
+  @WLM
+  @Screens
+  @Visibility
+  @Functional
+  @Positive
+  @SwiftScreens
+  @SWIFT
+  @EBE000320-1631
+  Scenario: Copy of  20-56  for SWIFT Verify that all the necessary fields are available in Watch Record Information Entry section on Alert Details screen for the Aircraft category
+    Given There is an alert with "WSR200727000000008287" ID in the database
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value                 |
+      | Alert ID               | WSR200727000000008287 |
+      | Created Between (From) | 01/01/2000            |
+      | Type/Sub-Type          | WLM                   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that general data fields are visible in Watch Record Information Entry section on WLM SWIFT Alert Details screen
+      | U Id:                                   |
+      | Categorization:                         |
+      | Sanctions Lists / Other Official Lists: |
+      | Names:                                  |
+      | Id Information:                         |
+      | Country:                                |
+      | Addresses:                              |
+      | Category2:                              |
+      | Category3:                              |
+      | Active Status:                          |
+      | Id Information:                         |
+      | Profile Notes:                          |
+      | Last Updated Date:                      |
+    And I assert that specific data fields are visible in Watch Record Information Entry section on WLM SWIFT Alert Details screen
+      | list definition_name |
+      | since date           |
+      | to date              |
+      | type                 |
+      | full name            |
+      | original script name |
+      | single string name   |
+      | doc id value         |
+      | doc id type          |
+      | doc id notes         |
+      | country type         |
+      | country              |
+      | address line         |
+      | address city         |
+      | address country      |
+      | address url          |
+      | list_definition_name |
+      | since_date           |
+      | to_date              |
+      | doc id               |
+      | address_url          |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+    @20-139
+    @P2
+    @WLM
+    @Screens
+    @Visibility
+    @Functional
+    @Positive
+    @SwiftScreens
+    @SWIFT
+    @EBE000320-1629
+    @EBE000320-2713Regression
+  Scenario Outline: Copy of 20-57 for SWIFT Verify that Parsed Fields section contains data table on WLM SWIFT Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value         |
+      | Created Between (From) | 01/01/2018    |
+      | Data Source            | SWIFT         |
+      | Type/Sub-Type          | WLM           |
+      | Message ID             | %<Message ID> |
+    And I open the first alert from the search results list on All Alerts screen
+    Then I assert that I can see "Parsed Fields" tab on Alert Details screen
+    Then I assert that following fields are visible in order on Parsed Fields section on WLM SWIFT Alert Details screen: "<Parsed Fields>"
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-2995
+    Examples:
+      | Message ID                     | Parsed Fields                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+      | SWIFT_TRANSFORMERS_Adress_001_I | transaction_identification, remittance_invoicee_address_line, ultimate_debtor_address_line, debtor_address_line, debtor_address_line_l1, debtor_agent_bic_bic6, debtor_agent_bic_iso2, creditor_agent_bic_bic6, creditor_agent_bic_iso2, creditor_account, creditor_name, creditor_address_line, creditor_address_line_l1, ultimate_creditor_name, ultimate_creditor_address_line, remittance_invoicer_address_line, remittance_information_unstructured                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+      | EBE000320-2995#001             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,original_debtor_account,original_debtor_agent_bic_bic6,original_debtor_agent_bic_iso2,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,creditor_scheme_name,creditor_scheme_town_name,creditor_scheme_address_line,creditor_scheme_bicorbei_bic6,creditor_scheme_bicorbei_iso2,creditor_scheme_country,creditor_scheme_country_of_residence,original_creditor_scheme_name,original_creditor_scheme_address_line,original_creditor_scheme_bicorbei_bic6,original_creditor_scheme_bicorbei_iso2,original_creditor_scheme_country_of_residence,original_creditor_scheme_town_name,original_creditor_scheme_country,charges_information_party_bic_bic6,charges_information_party_bic_iso2                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | EBE000320-2995#002             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,original_debtor_account,original_debtor_agent_bic_bic6,original_debtor_agent_bic_iso2,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,creditor_scheme_name,creditor_scheme_town_name,creditor_scheme_address_line,creditor_scheme_bicorbei_bic6,creditor_scheme_bicorbei_iso2,creditor_scheme_country,creditor_scheme_country_of_residence,original_creditor_scheme_name,original_creditor_scheme_address_line,original_creditor_scheme_bicorbei_bic6,original_creditor_scheme_bicorbei_iso2,original_creditor_scheme_country_of_residence,original_creditor_scheme_town_name,original_creditor_scheme_country,charges_information_party_bic_bic6,charges_information_party_bic_iso2                                                                                                                                                                                                                                                                                                                                                                                                                       |
+      | EBE000320-2995#003             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,original_debtor_account,original_debtor_agent_bic_bic6,original_debtor_agent_bic_iso2,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,creditor_scheme_name,creditor_scheme_town_name,creditor_scheme_address_line,creditor_scheme_bicorbei_bic6,creditor_scheme_bicorbei_iso2,creditor_scheme_country,creditor_scheme_country_of_residence,original_settlement_account,original_creditor_scheme_name,original_creditor_scheme_address_line,original_creditor_scheme_bicorbei_bic6,original_creditor_scheme_bicorbei_iso2,original_creditor_scheme_country_of_residence,original_creditor_scheme_town_name,original_creditor_scheme_country,charges_information_party_bic_bic6,charges_information_party_bic_iso2,return_reason_originator_address_line,return_reason_originator_bicorbei_bic6,return_reason_originator_bicorbei_iso2,return_reason_originator_name,return_reason_originator_town_name,return_reason_originator_country,return_reason_originator_country_of_residence,return_reason_originator_private_issuer,return_reason_additional_information,return_reason_additional_information_imo |
+      | EBE000320-2995#004             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,original_debtor_account,original_debtor_agent_bic_bic6,original_debtor_agent_bic_iso2,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,creditor_scheme_name,creditor_scheme_town_name,creditor_scheme_address_line,creditor_scheme_bicorbei_bic6,creditor_scheme_bicorbei_iso2,creditor_scheme_country,creditor_scheme_country_of_residence,original_settlement_account,original_creditor_scheme_name,original_creditor_scheme_address_line,original_creditor_scheme_bicorbei_bic6,original_creditor_scheme_bicorbei_iso2,original_creditor_scheme_country_of_residence,original_creditor_scheme_town_name,original_creditor_scheme_country,charges_information_party_bic_bic6,charges_information_party_bic_iso2,return_reason_originator_address_line,return_reason_originator_bicorbei_bic6,return_reason_originator_bicorbei_iso2,return_reason_originator_name,return_reason_originator_town_name,return_reason_originator_country,return_reason_originator_country_of_residence,return_reason_originator_private_issuer,return_reason_additional_information,return_reason_additional_information_imo |
+      | EBE000320-2995#005             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,charges_information_party_bic_bic6,charges_information_party_bic_iso2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+      | EBE000320-2995#006             | header_instructing_agent_bic_bic6,header_instructing_agent_bic_iso2,header_instructed_agent_bic_bic6,header_instructed_agent_bic_iso2,header_settlement_account,value_date,transaction_identification,amount,currency,remittance_invoicee_name,remittance_invoicee_address_line,remittance_invoicee_town_name,remittance_invoicee_country,remittance_invoicee_country_of_residence,remittance_invoicee_organization_issuer,remittance_invoicee_private_issuer,remittance_invoicee_contact_details_name,remittance_invoicee_bicorbei_bic6,remittance_invoicee_bicorbei_iso2,ultimate_debtor_name,ultimate_debtor_address_line,ultimate_debtor_town_name,ultimate_debtor_country,ultimate_debtor_country_of_residence,ultimate_debtor_organization_issuer,ultimate_debtor_private_issuer,ultimate_debtor_contact_details_name,ultimate_debtor_bicorbei_bic6,ultimate_debtor_bicorbei_iso2,debtor_account,debtor_name,debtor_address_line,debtor_address_line_l1,debtor_address_line_l2,debtor_town_name,debtor_country,debtor_country_of_residence,debtor_organization_issuer,debtor_private_issuer,debtor_contact_details_name,debtor_bicorbei_bic6,debtor_bicorbei_iso2,debtor_agent_bic_bic6,debtor_agent_bic_iso2,creditor_agent_bic_bic6,creditor_agent_bic_iso2,creditor_bicorbei_bic6,creditor_bicorbei_iso2,creditor_account,creditor_name,creditor_address_line,creditor_address_line_l1,creditor_address_line_l2,creditor_town_name,creditor_country,creditor_country_of_residence,creditor_organization_issuer,creditor_private_issuer,creditor_contact_details_name,ultimate_creditor_bicorbei_bic6,ultimate_creditor_bicorbei_iso2,ultimate_creditor_name,ultimate_creditor_address_line,ultimate_creditor_town_name,ultimate_creditor_country,ultimate_creditor_country_of_residence,ultimate_creditor_organization_issuer,ultimate_creditor_private_issuer,ultimate_creditor_contact_details_name,remittance_invoicer_bicorbei_bic6,remittance_invoicer_bicorbei_iso2,remittance_invoicer_name,remittance_invoicer_address_line,remittance_invoicer_town_name,remittance_invoicer_country,remittance_invoicer_country_of_residence,remittance_invoicer_organization_issuer,remittance_invoicer_private_issuer,remittance_invoicer_contact_details_name,remittance_information_unstructured,remittance_information_unstructured_imo,remittance_additional_information,remittance_additional_information_imo,remittance_creditor_reference,remittance_creditor_reference_imo,remittance_creditor_reference_issuer,remittance_referred_issuer,instructing_agent_bic_bic6,instructing_agent_bic_iso2,instructed_agent_bic_bic6,instructed_agent_bic_iso2,charges_information_party_bic_bic6,charges_information_party_bic_iso2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+
+  @ignore
+    @20-140
+    @P2
+    @WLM
+    @Screens
+    @Visibility
+    @Functional
+    @Positive
+    @SwiftScreens
+    @SWIFT
+    @EBE000320-1629
+    @EBE000320-2713Regression
+  Scenario Outline: Copy of 20-58 for SWIFT Verify that Complete SWIFT Message section contains a message in XML format on WLM SWIFT Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value         |
+      | Created Between (From) | 01/01/2000    |
+      | Type/Sub-Type          | WLM           |
+      | Source                 | Real Time     |
+      | Data Source            | SWIFT         |
+      | Active/Inactive        | Active        |
+      | Message ID             | %<Message ID> |
+    And I open the first alert from the search results list on All Alerts screen
+    Then I assert that I can see "Complete SWIFT Message" tab on Alert Details screen
+    When I click on tab with label: "Complete SWIFT Message"
+    Then I assert that "Document xmlns" is visible in Complete SWIFT Message section on WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-1629
+    @EBE000320-2713Regression
+    @EBE000320-3009Regression
+    Examples:
+      | Message ID                        |
+      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4 |
+
+    @EBE000320-3009
+    Examples:
+      | Message ID         |
+      | EBE000320-2981#001 |
+      | EBE000320-2981#002 |
+      | EBE000320-2981#003 |
+      | EBE000320-2981#004 |
+      | EBE000320-2981#005 |
+      | EBE000320-2981#007 |
+      | EBE000320-2981#008 |
+      | EBE000320-2981#009 |
+      | EBE000320-2981#010 |
+      | EBE000320-2981#011 |
+      | EBE000320-2981#013 |
+      | EBE000320-2981#014 |
+      | EBE000320-2981#015 |
+      | EBE000320-2981#016 |
+      | EBE000320-2981#017 |
+      | EBE000320-2981#019 |
+      | EBE000320-2981#020 |
+      | EBE000320-2981#021 |
+      | EBE000320-2981#022 |
+      | EBE000320-2981#023 |
+      | EBE000320-2981#025 |
+      | EBE000320-2981#026 |
+      | EBE000320-2981#027 |
+      | EBE000320-2981#028 |
+      | EBE000320-2981#029 |
+      | EBE000320-2981#031 |
+      | EBE000320-2981#032 |
+      | EBE000320-2981#033 |
+      | EBE000320-2981#034 |
+      | EBE000320-2981#035 |
+      | EBE000320-3009#001 |
+      | EBE000320-3009#002 |
+
+  @ignore
+  @20-141
+  @P2
+  @WLM
+  @Screens
+  @Visibility
+  @Functional
+  @Positive
+  @SwiftScreens
+  @SWIFT
+  @EBE000320-1629
+  Scenario: Copy of 20-59 for SWIFT Verify that Outcome section contains necessary elements on WLM SWIFT Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Type/Sub-Type          | WLM        |
+      | Source                 | Real Time  |
+      | Data Source            | SWIFT      |
+      | Active/Inactive        | Active     |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "Outcome" section is present on Alert Details screen
+    And I assert that Outcome section contains following buttons on WLM SWIFT Alert Details screen
+      | Cancel |
+      | Save   |
+    And I assert that Outcome section contains "1" dropdown on WLM SWIFT Alert Details screen
+    And I assert that Outcome section contains "1" text area on WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+    @20-142
+    @P2
+    @WLM
+    @Screens
+    @Visibility
+    @Functional
+    @Positive
+    @SwiftScreens
+    @SWIFT
+  Scenario Outline: Copy of 20-60 for SWIFT Verify that bottom Key Actions section contains the same elements as primary Key Actions section on WLM SWIFT Alert Details screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2000        |
+      | Type/Sub-Type          | WLM               |
+      | Source                 | <Source>          |
+      | Data Source            | SWIFT             |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that 'Parsed Fields' section is displayed by default on WLM SWIFT Alert Details screen
+    And I assert that bottom Key Actions section is the same as primary Key Actions section on WLM SWIFT Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-1629
+    @EBE000320-2713
+    Examples:
+      | Active/Inactive | Status                  | Source    |
+      | Active          | L1 New                  | Real Time |
+      | Active          | L1 Review Requested     | Real Time |
+#      | Active          | L2 Pending              | Real Time | # function need to be fixed to ignore value when section is empty
+      | Active          | L2 Awaiting Information | Real Time |
+      | Active          | L2 Information Received | Real Time |
+      | Active          | L2 Review Requested     | Real Time |
+#      | Active          | L3 Pending              | Real Time |
+      | Active          | L3 Review Requested     | Real Time |
+      | Active          | L3 Awaiting Information | Real Time |
+      | Active          | L3 Information Received | Real Time |
+      | Active          | L3 Awaiting Advice      | Real Time |
+      | Active          | L3 Advice Received      | Real Time |
+#      | Inactive        | L1 Released             | Real Time |
+#      | Inactive        | L2 Released             | Real Time |
+#      | Inactive        | L3 Released             | Real Time |
+#      | Inactive        | L3 Cancelled            | Real Time |
+#      | Inactive        | L3 Frozen               | Real Time |
+#      | Inactive        | L3 Seized               | Real Time |
