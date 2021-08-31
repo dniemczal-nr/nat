@@ -695,4 +695,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
         }
     }
+
+    public void getCaseName() {
+        Thread currentThread = Thread.currentThread();
+        String caseName = caseNameField.getAttribute("value");
+        scenarioDataContainer.putValue("caseName" + currentThread.getId(), caseName);
+    }
 }
