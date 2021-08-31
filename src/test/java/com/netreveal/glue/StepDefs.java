@@ -1320,7 +1320,7 @@ public class StepDefs {
     @When("^In Key Actions section I click on \"(.*)\" button on Case Details screen$")
     public void inKeyActionsSectionIClickOnButtonOnCaseDetailsScreen(String actionButton) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickKeyActionButton(actionButton);
+        caseDetailsPage.selectKeyActionButton(actionButton);
     }
 
     @Then("^I assert that I am on Case Details screen and I see case is in status \"(.*)\"$")
@@ -4191,7 +4191,7 @@ public class StepDefs {
     @When("^I perform the \"(.*)\" key action on the WLM SEPA RT Alert Details screen$")
     public void iPerformTheKeyActionOnTheWlmSepaRtAlertDetailsScreen(String actionName) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        alertDetailsWlmSepaPage.clickKeyActionButton(actionName);
+        alertDetailsWlmSepaPage.selectKeyActionButton(actionName);
     }
 
     @Then("^I assert that the alert workflow status is \"(.*)\" on the WLM SEPA RT Alert Details screen$")
@@ -6332,7 +6332,7 @@ public class StepDefs {
     @When("^I perform the \"(.*)\" key action on the WLM SEPA Batch Alert Details screen$")
     public void iPerformTheKeyActionOnTheWlmSepaBatchAlertDetailsScreen(String actionName) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        alertDetailsWlmSepaPage.clickKeyActionButton(actionName);
+        alertDetailsWlmSepaPage.selectKeyActionButton(actionName);
     }
 
     @Then("^I assert that the alert workflow status is \"(.*)\" on the WLM SEPA Batch Alert Details screen$")
@@ -6356,7 +6356,7 @@ public class StepDefs {
     @When("^I perform the \"(.*)\" key action on the WLM SWIFT Alert Details screen$")
     public void iPerformTheKeyActionOnTheWlmSwiftAlertDetailsScreen(String actionName) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
-        alertDetailsWlmSwiftPage.clickKeyActionButton(actionName);
+        alertDetailsWlmSwiftPage.selectKeyActionButton(actionName);
     }
 
     @Then("^I assert that the alert workflow status is \"(.*)\" on the WLM SWIFT Alert Details screen$")
@@ -6414,5 +6414,17 @@ public class StepDefs {
         expectedRow.put("INDEX_NAME", index);
         expectedRow.put("MATCH_DATA", matchData);
         assertThat(Queries.getChecksWithIndexesAndMatchDataByTxnId(txnId)).contains(expectedRow);
+    }
+
+    @When("^I select the Datasource \"([^\"]*)\" on Add Payment to CPL screen$")
+    public void iSelectTheDatasourceOnAddPaymentToCPLScreen(String datasource) {
+        addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
+        addPaymentToCplPage.selectDatasource(datasource);
+    }
+
+    @Then("^I assert that Request created successfully on Add Payment to CPL screen$")
+    public void iAssertThatRequestCreatedSuccessfullyOnAddPaymentToCPLScreen() {
+        addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
+        assertThat(addPaymentToCplPage.isRequestCreatedSuccessfully()).isTrue();
     }
 }

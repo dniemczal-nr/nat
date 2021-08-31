@@ -66,7 +66,7 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
             createCasePage.fillCreateNewCaseFields(simpleSupport.getCreateCase());
             // Create Disclosure
             caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-            caseDetailsPage.clickKeyActionButton("Create Disclosure");
+            caseDetailsPage.selectKeyActionButton("Create Disclosure");
             disclosureNarrativePage = DisclosureNarrativePage.initDisclosureNarrativePage();
             genericStepDefs.iClickOnLinkWithText("Continue");
             disclosureNarrativePage.createDisclosure(20);

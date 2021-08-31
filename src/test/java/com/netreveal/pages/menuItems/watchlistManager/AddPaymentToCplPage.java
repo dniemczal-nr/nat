@@ -28,6 +28,12 @@ public class AddPaymentToCplPage extends CommonNetRevealPage<AddPaymentToCplPage
     @FindBy(xpath = "//textArea[@name='CPL_COMMENT']")
     private WebElement commentBox;
 
+    @FindBy(xpath = "//select[contains(@name,'DATA_SOURCE')]")
+    private WebElement datasourceDropdown;
+
+    @FindBy(xpath = "//input[contains(@value,'Request created successfully')]")
+    private WebElement requestCreatedSuccessfullyLabel;
+
     public static AddPaymentToCplPage initAddPaymentToCplPage() {
         return new AddPaymentToCplPage().get();
     }
@@ -48,5 +54,16 @@ public class AddPaymentToCplPage extends CommonNetRevealPage<AddPaymentToCplPage
         waits.waitForElementVisibility(commentBox);
         waits.waitForElementToBeClickableAndClick(commentBox);
         commentBox.sendKeys(comment);
+    }
+
+    public void selectDatasource(String datasource) {
+        String dataSourcePath = "//select[contains(@name,'DATA_SOURCE')]/option[@value='" + datasource + "_CPL']";
+        waits.waitForElementVisibility(datasourceDropdown);
+        waits.waitForElementToBeClickableAndClick(datasourceDropdown);
+        waits.waitForElementToBeClickableAndClick(By.xpath(dataSourcePath));
+    }
+
+    public boolean isRequestCreatedSuccessfully() {
+        return utils.isElementPresent(requestCreatedSuccessfullyLabel);
     }
 }
