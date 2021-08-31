@@ -1474,15 +1474,15 @@ Feature: 73 SEPA Checks and Indexes
 #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
     @EBE000320-2525
     Examples:
-      | Message                    | Message Id             | Check                                  | Index              |
-      | cplChecksRange25_MAX_T.xml | cplChecksRange25_MAX_T | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
-      | cplChecksRange25_MIN_T.xml | cplChecksRange25_MIN_T | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
+      | Message                  | Message Id           | Check                                  | Index              |
+      | cplChecksRange25_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
+      | cplChecksRange25_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
 
-      | cplChecksRange05_MAX_T.xml | cplChecksRange05_MAX_T | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
-      | cplChecksRange05_MIN_T.xml | cplChecksRange05_MIN_T | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
+      | cplChecksRange05_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
+      | cplChecksRange05_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
 
-      | cplChecksRange05_MAX_T.xml | cplChecksRange05_MAX_T | CPL C Debtor Name and Amount range 0.5 | tss_sanc_mx_cpl_c  |
-      | cplChecksRange05_MIN_T.xml | cplChecksRange05_MIN_T | CPL C Debtor Name and Amount range 0.5 | tss_sanc_mx_cpl_c  |
+      | cplChecksRange05_MAX.xml | cplChecksRange05_MAX | CPL C Debtor Name and Amount range 0.5 | tss_sanc_mx_cpl_c  |
+      | cplChecksRange05_MIN.xml | cplChecksRange05_MIN | CPL C Debtor Name and Amount range 0.5 | tss_sanc_mx_cpl_c  |
 
   @ignore
     @73-5
