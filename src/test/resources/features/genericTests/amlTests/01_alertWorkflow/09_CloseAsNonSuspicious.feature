@@ -4,7 +4,7 @@
 @AmlSaAlerts
 @09_CloseAsNonSuspicious
 
-Feature: Close an Alert as non suspicious
+Feature: AML - 009 - Alert - Close an Alert as non suspicious
 
   Background:
     Given I open NetReveal Environment

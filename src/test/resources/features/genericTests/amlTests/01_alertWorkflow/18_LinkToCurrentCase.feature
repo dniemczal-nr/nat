@@ -4,7 +4,7 @@
 @AmlSaAlerts
 @18_LinkToCurrentCase
 
-Feature: Link an Alert to current Case
+Feature: AML - 018 - Alert - Link an Alert to current Case
 
   Background:
     Given I open NetReveal Environment

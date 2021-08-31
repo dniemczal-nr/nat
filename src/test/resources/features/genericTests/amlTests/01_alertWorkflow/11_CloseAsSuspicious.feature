@@ -4,7 +4,7 @@
 @AmlSaAlerts
 @11_CloseAsSuspicious
 
-Feature: Close an Alert as suspicious
+Feature: AML - 011 - Alert - Close an Alert as suspicious
 
   Background:
     Given I open NetReveal Environment

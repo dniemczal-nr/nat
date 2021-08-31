@@ -4,7 +4,7 @@
 @AmlSaAlerts
 @01_CreateAlert
 
-Feature: Create an Alert
+Feature: AML - 001 - Alert - Create an Alert
 
   Background:
     Given I open NetReveal Environment
@@ -15,10 +15,10 @@ Feature: Create an Alert
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I am providing and submitting a search criteria on Create Alert:
       | field             | value                     |
-      | Assignment        | admin                     |
+      | Assignment        | <user>                    |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Description       | BEST                      |
-      | Organization Unit | ISP-Head Office           |
+      | Organization Unit | Head Office               |
       | Score             | 55                        |
     Then I assert that Alert is created on Alert Details Page
     And I assert that Alert status is "Assigned" on Alert Details Page

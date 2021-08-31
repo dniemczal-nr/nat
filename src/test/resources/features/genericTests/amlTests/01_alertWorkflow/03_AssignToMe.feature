@@ -4,7 +4,7 @@
 @AmlSaAlerts
 @03_AssignToMe
 
-Feature: Assign an Alert
+Feature: AML - 003 - Alert - Assign an Alert
 
   Background:
     Given I open NetReveal Environment

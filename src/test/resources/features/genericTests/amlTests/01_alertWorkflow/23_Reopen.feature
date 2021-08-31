@@ -4,7 +4,7 @@
 @AmlSaAlerts
 @23_Reopen
 
-Feature: Reopen an Alert
+Feature: AML - 023 - Alert - Reopen an Alert
 
   Background:
     Given I open NetReveal Environment

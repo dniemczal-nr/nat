@@ -4,7 +4,7 @@
 @AmlSaAlerts
 @17_LinkToExistingCase
 
-Feature: Link an Alert to existing Case
+Feature: AML - 017 - Alert - Link an Alert to existing Case
 
   Background:
     Given I open NetReveal Environment

@@ -4,7 +4,7 @@
 @AmlSaAlerts
 @02_EditAlert
 
-Feature: Edit an Alert
+Feature: AML - 002 - Alert - Edit an Alert
 
   Background:
     Given I open NetReveal Environment

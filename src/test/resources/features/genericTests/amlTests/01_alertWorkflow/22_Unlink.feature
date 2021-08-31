@@ -4,7 +4,7 @@
 @AmlSaAlerts
 @22_Unlink
 
-Feature: Unlink an Alert
+Feature: AML - 022 - Alert - Unlink an Alert
 
   Background:
     Given I open NetReveal Environment
