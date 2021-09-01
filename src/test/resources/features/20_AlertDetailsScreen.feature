@@ -7973,52 +7973,17 @@ Feature: 20 Alert Details Screen
     And I open the first alert from the search results list on All Alerts screen
     Then I assert that I can see "Complete SWIFT Message" tab on Alert Details screen
     When I click on tab with label: "Complete SWIFT Message"
-    Then I assert that "Document xmlns" is visible in Complete SWIFT Message section on WLM SWIFT Alert Details screen
+    #Then I assert that "Document xmlns" is visible in Complete SWIFT Message section on WLM SWIFT Alert Details screen no xml for swift
     And I am on Main Menu
     And I log out
-
-    @EBE000320-1629
-    @EBE000320-2713Regression
-    @EBE000320-3009Regression
-    Examples:
-      | Message ID                        |
-      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4 |
 
     @EBE000320-3009
     Examples:
       | Message ID         |
-      | EBE000320-2981#001 |
-      | EBE000320-2981#002 |
-      | EBE000320-2981#003 |
-      | EBE000320-2981#004 |
-      | EBE000320-2981#005 |
-      | EBE000320-2981#007 |
-      | EBE000320-2981#008 |
-      | EBE000320-2981#009 |
-      | EBE000320-2981#010 |
-      | EBE000320-2981#011 |
-      | EBE000320-2981#013 |
-      | EBE000320-2981#014 |
-      | EBE000320-2981#015 |
-      | EBE000320-2981#016 |
-      | EBE000320-2981#017 |
-      | EBE000320-2981#019 |
-      | EBE000320-2981#020 |
-      | EBE000320-2981#021 |
-      | EBE000320-2981#022 |
-      | EBE000320-2981#023 |
-      | EBE000320-2981#025 |
-      | EBE000320-2981#026 |
-      | EBE000320-2981#027 |
-      | EBE000320-2981#028 |
-      | EBE000320-2981#029 |
-      | EBE000320-2981#031 |
-      | EBE000320-2981#032 |
-      | EBE000320-2981#033 |
-      | EBE000320-2981#034 |
-      | EBE000320-2981#035 |
-      | EBE000320-3009#001 |
-      | EBE000320-3009#002 |
+      | %SANC_NO_01%       |
+      | %SANC_NO_02%       |
+      | %SANC_NO_03%       |
+
 
   @ignore
   @20-141
