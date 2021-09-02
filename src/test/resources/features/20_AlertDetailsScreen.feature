@@ -6714,10 +6714,10 @@ Feature: 20 Alert Details Screen
       | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Trainee NO group      | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
+#      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Pending              | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
+#      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Advice Received      | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
+#      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Information Received | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+#      | TSS L3 Fraud Trainee NO group         | Request Transaction Information | L3 Review Requested     | L3 Awaiting Information | Request Information | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
       | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Investigator NO group | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
@@ -6733,11 +6733,11 @@ Feature: 20 Alert Details Screen
       | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-AR%    | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-IR%    | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Trainee NO group      | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
-      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
+#      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Pending              | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-P%     | Real Time | Fraud     | Off    |
+#      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Awaiting Information | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
+#      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Advice Received      | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
+#      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Information Received | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
+#      | TSS L3 Fraud Trainee NO group         | Request Advice                  | L3 Review Requested     | L3 Awaiting Advice      | Request Advice      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
 
     @P3
     @EBE000320-4315_ON
