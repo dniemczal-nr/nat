@@ -6345,7 +6345,7 @@ Feature: 20 Alert Details Screen
       | TSS L1 Investigator NO group RR | Request Review | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions | Off    |
       | TSS L1 Trainee NO group RR      | Request Review | L1 New        | L1 Review Requested | NSI - Vessel not Individual | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions | Off    |
       | TSS L1 Investigator NO group    | Release        | L1 New        | L1 Released         | NSI - Vessel not Individual | tss_g_sanc_ind_name | %L1-N%     | Real Time | Sanctions | Off    |
-      | TSS L1 Investigator NO group    | Disprove       | L1 New        | L1 Disproved        | NSI - Vessel not Individual | tss_g_sanc_ind_name | %L1-N%     | Batch     | Sanctions | Off    |
+#      | TSS L1 Investigator NO group    | Disprove       | L1 New        | L1 Disproved        | NSI - Vessel not Individual | tss_g_sanc_ind_name | %L1-N%     | Batch     | Sanctions | Off    |
 
       | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                     | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | Off    |
       | TSS L2 Investigator NO group             | Escalate       | L2 Pending              | L3 Pending          | Escalate to L3                     | tss_g_fraud_iban    | %L2-P%     | Real Time | Fraud     | Off    |
@@ -6360,9 +6360,9 @@ Feature: 20 Alert Details Screen
       | TSS L2 Investigator NO group             | Release        | L2 Pending              | L2 Released         | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-P%     | Real Time | Sanctions | Off    |
       | TSS L2 Investigator NO group             | Release        | L2 Awaiting Information | L2 Released         | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-AI%    | Real Time | Sanctions | Off    |
       | TSS L2 Investigator NO group             | Release        | L2 Information Received | L2 Released         | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-IR%    | Real Time | Sanctions | Off    |
-      | TSS L2 Investigator NO group             | Disprove       | L2 Pending              | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-P%     | Batch     | Sanctions | Off    |
-      | TSS L2 Investigator NO group             | Disprove       | L2 Awaiting Information | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-AI%    | Batch     | Sanctions | Off    |
-      | TSS L2 Investigator NO group             | Disprove       | L2 Information Received | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-IR%    | Batch     | Sanctions | Off    |
+#      | TSS L2 Investigator NO group             | Disprove       | L2 Pending              | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-P%     | Batch     | Sanctions | Off    |
+#      | TSS L2 Investigator NO group             | Disprove       | L2 Awaiting Information | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-AI%    | Batch     | Sanctions | Off    |
+#      | TSS L2 Investigator NO group             | Disprove       | L2 Information Received | L2 Disproved        | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-IR%    | Batch     | Sanctions | Off    |
 
       | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Pending              | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-P%     | Real Time | Sanctions | Off    |
       | TSS L3 Sanction Investigator NO group RR | Request Review | L3 Awaiting Information | L3 Review Requested | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-AI%    | Real Time | Sanctions | Off    |
@@ -6396,14 +6396,14 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group       | Seize          | L3 Awaiting Information | L3 Seized           | Fraud: Seize                       | tss_g_fraud_iban    | %L3-AI%    | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Investigator NO group       | Seize          | L3 Advice Received      | L3 Seized           | Fraud: Seize                       | tss_g_fraud_iban    | %L3-AR%    | Real Time | Fraud     | Off    |
       | TSS L3 Fraud Investigator NO group       | Seize          | L3 Information Received | L3 Seized           | Fraud: Seize                       | tss_g_fraud_iban    | %L3-IR%    | Real Time | Fraud     | Off    |
-      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Pending              | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-P%     | Batch     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Awaiting Information | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-AI%    | Batch     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Information Received | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-IR%    | Batch     | Sanctions | Off    |
-      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Advice Received      | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-AR%    | Batch     | Sanctions | Off    |
-      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Pending              | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-P%     | Batch     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Awaiting Information | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AI%    | Batch     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Information Received | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-IR%    | Batch     | Fraud     | Off    |
-      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Advice Received      | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AR%    | Batch     | Fraud     | Off    |
+#      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Pending              | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-P%     | Batch     | Sanctions | Off    |
+#      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Awaiting Information | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-AI%    | Batch     | Sanctions | Off    |
+#      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Information Received | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-IR%    | Batch     | Sanctions | Off    |
+#      | TSS L3 Sanction Investigator NO group    | Disprove       | L3 Advice Received      | L3 Disproved        | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-AR%    | Batch     | Sanctions | Off    |
+#      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Pending              | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-P%     | Batch     | Fraud     | Off    |
+#      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Awaiting Information | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AI%    | Batch     | Fraud     | Off    |
+#      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Information Received | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-IR%    | Batch     | Fraud     | Off    |
+#      | TSS L3 Fraud Investigator NO group       | Disprove       | L3 Advice Received      | L3 Disproved        | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AR%    | Batch     | Fraud     | Off    |
 
     @P3
     @EBE000320-4315_ON
@@ -6478,20 +6478,19 @@ Feature: 20 Alert Details Screen
     @EBE000320-4315_OFF
     Examples:
       | User                                  | Action   | Status Before       | Status After | Outcome                            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
-      | TSS L1 Investigator NO group          | Escalate | L1 Review Requested | L2 Pending   | Escalate to L2                     | tss_g_sanc_ind_name | %L1-RR%    | Real Time | Sanctions | Off    |
-      | TSS L1 Investigator NO group          | Release  | L1 Review Requested | L1 Released  | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-RR%    | Real Time | Sanctions | Off    |
-      | TSS L1 Investigator NO group          | Disprove | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-RR%    | Batch     | Sanctions | Off    |
+#      | TSS L1 Investigator NO group          | Escalate | L1 Review Requested | L2 Pending   | Escalate to L2                     | tss_g_sanc_ind_name | %L1-RR%    | Real Time | Sanctions | Off    |
+#      | TSS L1 Investigator NO group          | Disprove | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-RR%    | Batch     | Sanctions | Off    |
 
       | TSS L2 Investigator NO group          | Escalate | L2 Review Requested | L3 Pending   | Escalate to L3                     | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | Off    |
-      | TSS L2 Investigator NO group          | Release  | L2 Review Requested | L2 Released  | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | Off    |
-      | TSS L2 Investigator NO group          | Disprove | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-RR%    | Batch     | Sanctions | Off    |
+#      | TSS L2 Investigator NO group          | Release  | L2 Review Requested | L2 Released  | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | Off    |
+#      | TSS L2 Investigator NO group          | Disprove | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-RR%    | Batch     | Sanctions | Off    |
 
       | TSS L3 Sanction Investigator NO group | Cancel   | L3 Review Requested | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
       | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Review Requested | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
       | TSS L3 Sanction Investigator NO group | Freeze   | L3 Review Requested | L3 Frozen    | Sanctions: Freeze                  | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | Off    |
       | TSS L3 Fraud Investigator NO group    | Seize    | L3 Review Requested | L3 Seized    | Fraud: Seize                       | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | Off    |
-      | TSS L3 Sanction Investigator NO group | Disprove | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Sanctions | Off    |
-      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | Off    |
+#      | TSS L3 Sanction Investigator NO group | Disprove | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Sanctions | Off    |
+#      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | Off    |
 
     @P3
     @EBE000320-4315_ON
@@ -6499,18 +6498,18 @@ Feature: 20 Alert Details Screen
       | User                                  | Action   | Status Before       | Status After | Outcome                            | Check Reason        | Message ID | Source    | Match     | 4-eyes |
       | TSS L1 Investigator NO group          | Escalate | L1 Review Requested | L2 Pending   | Escalate to L2                     | tss_g_sanc_ind_name | %L1-RR%    | Real Time | Sanctions | On     |
       | TSS L1 Investigator NO group          | Release  | L1 Review Requested | L1 Released  | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-RR%    | Real Time | Sanctions | On     |
-      | TSS L1 Investigator NO group          | Disprove | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-RR%    | Batch     | Sanctions | On     |
+#      | TSS L1 Investigator NO group          | Disprove | L1 Review Requested | L1 Disproved | NSI - Vessel not Individual        | tss_g_sanc_ind_name | %L1-RR%    | Batch     | Sanctions | On     |
 
       | TSS L2 Investigator NO group          | Escalate | L2 Review Requested | L3 Pending   | Escalate to L3                     | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | On     |
       | TSS L2 Investigator NO group          | Release  | L2 Review Requested | L2 Released  | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-RR%    | Real Time | Sanctions | On     |
-      | TSS L2 Investigator NO group          | Disprove | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-RR%    | Batch     | Sanctions | On     |
+#      | TSS L2 Investigator NO group          | Disprove | L2 Review Requested | L2 Disproved | Pass - Permissible Sectoral        | tss_g_sanc_ind_name | %L2-RR%    | Batch     | Sanctions | On     |
 
       | TSS L3 Sanction Investigator NO group | Cancel   | L3 Review Requested | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
       | TSS L3 Fraud Investigator NO group    | Cancel   | L3 Review Requested | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
       | TSS L3 Sanction Investigator NO group | Freeze   | L3 Review Requested | L3 Frozen    | Sanctions: Freeze                  | tss_g_sanc_ind_name | %L3-RR%    | Real Time | Sanctions | On     |
       | TSS L3 Fraud Investigator NO group    | Seize    | L3 Review Requested | L3 Seized    | Fraud: Seize                       | tss_g_fraud_iban    | %L3-RR%    | Real Time | Fraud     | On     |
-      | TSS L3 Sanction Investigator NO group | Disprove | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Sanctions | On     |
-      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | On     |
+#      | TSS L3 Sanction Investigator NO group | Disprove | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive   | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Sanctions | On     |
+#      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | On     |
 
   @20-117
     @ignore
@@ -6919,26 +6918,26 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Trainee NO group    | Seize    | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Real Time | Off    |
       | TSS L3 Fraud Trainee NO group    | Seize    | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Real Time | Off    |
       | TSS L3 Fraud Trainee NO group    | Seize    | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Real Time | Off    |
-      | TSS L3 Sanction Trainee NO group | Disprove | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | Off    |
-      | TSS L3 Sanction Trainee NO group | Disprove | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | Off    |
-      | TSS L3 Sanction Trainee NO group | Disprove | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | Off    |
-      | TSS L3 Sanction Trainee NO group | Disprove | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | Off    |
-      | TSS L3 Sanction Trainee NO group | Disprove | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Off    |
-      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | Off    |
-      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | Off    |
-      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | Off    |
-      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | Off    |
-      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | Off    |
-      | TSS L3 Sanction Trainee NO group | Concern  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | Off    |
-      | TSS L3 Sanction Trainee NO group | Concern  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | Off    |
-      | TSS L3 Sanction Trainee NO group | Concern  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | Off    |
-      | TSS L3 Sanction Trainee NO group | Concern  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | Off    |
-      | TSS L3 Sanction Trainee NO group | Concern  | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Off    |
-      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | Off    |
-      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | Off    |
-      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | Off    |
-      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | Off    |
-      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | Off    |
+#      | TSS L3 Sanction Trainee NO group | Disprove | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | Off    |
+#      | TSS L3 Sanction Trainee NO group | Disprove | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | Off    |
+#      | TSS L3 Sanction Trainee NO group | Disprove | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | Off    |
+#      | TSS L3 Sanction Trainee NO group | Disprove | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | Off    |
+#      | TSS L3 Sanction Trainee NO group | Disprove | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Off    |
+#      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | Off    |
+#      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | Off    |
+#      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | Off    |
+#      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | Off    |
+#      | TSS L3 Fraud Trainee NO group    | Disprove | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | Off    |
+#      | TSS L3 Sanction Trainee NO group | Concern  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | Off    |
+#      | TSS L3 Sanction Trainee NO group | Concern  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | Off    |
+#      | TSS L3 Sanction Trainee NO group | Concern  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | Off    |
+#      | TSS L3 Sanction Trainee NO group | Concern  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | Off    |
+#      | TSS L3 Sanction Trainee NO group | Concern  | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Off    |
+#      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | Off    |
+#      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | Off    |
+#      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | Off    |
+#      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | Off    |
+#      | TSS L3 Fraud Trainee NO group    | Concern  | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | Off    |
 
     @P3
     @EBE000320-4315_ON
@@ -6949,7 +6948,7 @@ Feature: 20 Alert Details Screen
       | TSS L1 Trainee NO group               | Release  | L1 New                  | tss_g_sanc_ind_name | %L1-N%     | Real Time | On     |
       | TSS L1 Trainee NO group               | Release  | L1 Review Requested     | tss_g_sanc_ind_name | %L1-RR%    | Real Time | On     |
       | TSS L1 Investigator NO group          | Release  | L1 New                  | tss_g_sanc_ind_name | %L1-N%     | Real Time | On     |
-      | TSS L1 Investigator NO group          | Disprove | L1 New                  | tss_g_sanc_ind_name | %L1-N%     | Batch     | On     |
+#      | TSS L1 Investigator NO group          | Disprove | L1 New                  | tss_g_sanc_ind_name | %L1-N%     | Batch     | On     |
 
       | TSS L2 Trainee NO group               | Escalate | L2 Pending              | tss_g_sanc_ind_name | %L2-P%     | Real Time | On     |
       | TSS L2 Trainee NO group               | Escalate | L2 Review Requested     | tss_g_sanc_ind_name | %L2-RR%    | Real Time | On     |
@@ -6962,9 +6961,9 @@ Feature: 20 Alert Details Screen
       | TSS L2 Investigator NO group          | Release  | L2 Pending              | tss_g_sanc_ind_name | %L2-P%     | Real Time | On     |
       | TSS L2 Investigator NO group          | Release  | L2 Awaiting Information | tss_g_sanc_ind_name | %L2-AI%    | Real Time | On     |
       | TSS L2 Investigator NO group          | Release  | L2 Information Received | tss_g_sanc_ind_name | %L2-IR%    | Real Time | On     |
-      | TSS L2 Investigator NO group          | Disprove | L2 Pending              | tss_g_sanc_ind_name | %L2-P%     | Batch     | On     |
-      | TSS L2 Investigator NO group          | Disprove | L2 Awaiting Information | tss_g_sanc_ind_name | %L2-AI%    | Batch     | On     |
-      | TSS L2 Investigator NO group          | Disprove | L2 Information Received | tss_g_sanc_ind_name | %L2-IR%    | Batch     | On     |
+#      | TSS L2 Investigator NO group          | Disprove | L2 Pending              | tss_g_sanc_ind_name | %L2-P%     | Batch     | On     |
+#      | TSS L2 Investigator NO group          | Disprove | L2 Awaiting Information | tss_g_sanc_ind_name | %L2-AI%    | Batch     | On     |
+#      | TSS L2 Investigator NO group          | Disprove | L2 Information Received | tss_g_sanc_ind_name | %L2-IR%    | Batch     | On     |
 
       | TSS L3 Sanction Trainee NO group      | Release  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Real Time | On     |
       | TSS L3 Sanction Trainee NO group      | Release  | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Real Time | On     |
@@ -7020,42 +7019,42 @@ Feature: 20 Alert Details Screen
       | TSS L3 Fraud Investigator NO group    | Seize    | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Real Time | On     |
       | TSS L3 Fraud Investigator NO group    | Seize    | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Real Time | On     |
       | TSS L3 Fraud Investigator NO group    | Seize    | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Real Time | On     |
-      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
-      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
-      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
-      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
-      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | On     |
-      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
-      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
-      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
-      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
-      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | On     |
-      | TSS L3 Sanction Investigator NO group | Disprove | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
-      | TSS L3 Sanction Investigator NO group | Disprove | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
-      | TSS L3 Sanction Investigator NO group | Disprove | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
-      | TSS L3 Sanction Investigator NO group | Disprove | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
-      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
-      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
-      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
-      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
-      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
-      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
-      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
-      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
-      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | On     |
-      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
-      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
-      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
-      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
-      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | On     |
-      | TSS L3 Sanction Investigator NO group | Concern  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
-      | TSS L3 Sanction Investigator NO group | Concern  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
-      | TSS L3 Sanction Investigator NO group | Concern  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
-      | TSS L3 Sanction Investigator NO group | Concern  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
-      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
-      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
-      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
-      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
+#      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
+#      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
+#      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
+#      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
+#      | TSS L3 Sanction Trainee NO group      | Disprove | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | On     |
+#      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
+#      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
+#      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
+#      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
+#      | TSS L3 Fraud Trainee NO group         | Disprove | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | On     |
+#      | TSS L3 Sanction Investigator NO group | Disprove | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
+#      | TSS L3 Sanction Investigator NO group | Disprove | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
+#      | TSS L3 Sanction Investigator NO group | Disprove | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
+#      | TSS L3 Sanction Investigator NO group | Disprove | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
+#      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
+#      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
+#      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
+#      | TSS L3 Fraud Investigator NO group    | Disprove | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
+#      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
+#      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
+#      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
+#      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
+#      | TSS L3 Sanction Trainee NO group      | Concern  | L3 Review Requested     | tss_g_sanc_ind_name | %L3-RR%    | Batch     | On     |
+#      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
+#      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
+#      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
+#      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
+#      | TSS L3 Fraud Trainee NO group         | Concern  | L3 Review Requested     | tss_g_fraud_iban    | %L3-RR%    | Batch     | On     |
+#      | TSS L3 Sanction Investigator NO group | Concern  | L3 Pending              | tss_g_sanc_ind_name | %L3-P%     | Batch     | On     |
+#      | TSS L3 Sanction Investigator NO group | Concern  | L3 Awaiting Information | tss_g_sanc_ind_name | %L3-AI%    | Batch     | On     |
+#      | TSS L3 Sanction Investigator NO group | Concern  | L3 Information Received | tss_g_sanc_ind_name | %L3-IR%    | Batch     | On     |
+#      | TSS L3 Sanction Investigator NO group | Concern  | L3 Advice Received      | tss_g_sanc_ind_name | %L3-AR%    | Batch     | On     |
+#      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Pending              | tss_g_fraud_iban    | %L3-P%     | Batch     | On     |
+#      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Awaiting Information | tss_g_fraud_iban    | %L3-AI%    | Batch     | On     |
+#      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Information Received | tss_g_fraud_iban    | %L3-IR%    | Batch     | On     |
+#      | TSS L3 Fraud Investigator NO group    | Concern  | L3 Advice Received      | tss_g_fraud_iban    | %L3-AR%    | Batch     | On     |
 
   @20-123
     @ignore
@@ -7187,7 +7186,7 @@ Feature: 20 Alert Details Screen
       | User                               | Action  | Outcome                       | Message ID | Check Reason     | Source    |
       | TSS L3 Fraud Investigator NO group | Cancel  | Fraud: Cancel - Fraud Concern | %L3-P%     | tss_g_fraud_iban | Real Time |
       | TSS L3 Fraud Investigator NO group | Seize   | Fraud: Seize                  | %L3-P%     | tss_g_fraud_iban | Real Time |
-      | TSS L3 Fraud Investigator NO group | Concern | Fraud: Concern – Fraud        | %L3-P%     | tss_g_fraud_iban | Batch     |
+#      | TSS L3 Fraud Investigator NO group | Concern | Fraud: Concern – Fraud        | %L3-P%     | tss_g_fraud_iban | Batch     |
 
   @20-126
     @ignore
@@ -7237,8 +7236,8 @@ Feature: 20 Alert Details Screen
       | Status              | Message ID | Source    |
       | L1 New              | %L1-N%     | Real Time |
       | L1 Review Requested | %L1-RR%    | Real Time |
-      | L1 New              | %L1-N%     | Batch     |
-      | L1 Review Requested | %L1-RR%    | Batch     |
+#      | L1 New              | %L1-N%     | Batch     |
+#      | L1 Review Requested | %L1-RR%    | Batch     |
 
   @20-127
     @ignore

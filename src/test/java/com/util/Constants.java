@@ -8,7 +8,7 @@ public class Constants {
     public static final String headlessKey = "headless";
     public static final String gridUrlKey = "gridURL";
 
-    public static final String sDefaultAppHostname = "10.222.21.209";
+    public static final String sDefaultAppHostname = "10.222.21.139";
     public static final String sDefaultRtAppHostname = "10.222.21.59";
     public static final String sDefaultAppPort = "9090";
     public static final String appsLoginURL = "/netreveal/login.do";
