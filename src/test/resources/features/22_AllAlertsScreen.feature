@@ -2131,7 +2131,6 @@ Feature: 22 All Alerts Screen
       | field                  | value      |
       | Created Between (From) | 01/01/2000 |
       | Data Source            | SWIFT      |
-      | Type/Sub-Type          | WLM        |
       | Active/Inactive        | Active     |
       | Status                 | <Status>   |
     Then I assert that there is at least one alert with "<Check>" Detection Check displayed in Matching Alerts section on All Alerts screen
