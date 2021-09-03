@@ -7607,6 +7607,7 @@ Feature: 20 Alert Details Screen
       | qa_l3_supervisor             | Inactive        | L3 Cancelled            |
       | qa_l3_supervisor             | Inactive        | L3 Frozen               |
       | qa_l3_supervisor             | Inactive        | L3 Seized               |
+
   @ignore
   @20-134
   @P2
@@ -8079,3 +8080,64 @@ Feature: 20 Alert Details Screen
 #      | Inactive        | L3 Cancelled            | Real Time |
 #      | Inactive        | L3 Frozen               | Real Time |
 #      | Inactive        | L3 Seized               | Real Time |
+
+
+  @ignore
+    @20-143
+    @P2
+    @WLM
+    @Permissions
+    @Functional
+    @Positive
+    @SwiftScreens
+    @20SwiftScreens
+  Scenario Outline: Copy of 20-50 Verify that there is 'Reviewed' column visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Data Source            | SWIFT      |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status>   |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "All Matches" section is maximized is by default on Alert Details screen
+    And I assert that "Reviewed?" column is visible in All Matches sections on WLM SEPA Alert Details screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-1629
+    Examples:
+      | User Role                    | Status              |
+      | qa_l1_investigator           | L1 Review Requested |
+      | qa_l3_fraud_investigator     | L3 Review Requested |
+      | qa_l3_sanctions_investigator | L3 Review Requested |
+
+  @ignore
+    @20-144
+    @P2
+    @WLM
+    @Permissions
+    @Functional
+    @Negative
+    @SwiftScreens
+    @20SwiftScreens
+  Scenario Outline: Copy of 20-51 Verify that there is 'Reviewed' column is not visible in All Matches section in Alert Details screen for <User Role> for alerts in status <Status>
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2000        |
+      | Data Source            | SWIFT             |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    And I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that "All Matches" section is minimized by default on Alert Details screen
+    When I click on tab with label: "All Matches"
+    Then I assert that "Reviewed?" column is not visible in All Matches sections on WLM SEPA Alert Details screen
+    And I am on Main Menu
+    And I log out
