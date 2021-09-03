@@ -18,7 +18,7 @@ public class MyActiveAlertsPage extends CommonNetRevealPage<MyActiveAlertsPage> 
     @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']")
     private WebElement alertIdTextBox;
 
-    @FindBy(xpath = "//select[contains(@id, 'AlertsSearch__SOURCE_SYSTEM')]")
+    @FindBy(xpath = "//select[contains(@id, 'WLM_MyAlertsSearch_1__AT_DATASOURCE_ID')]")
     private WebElement alertSourceDropDown;
 
     @FindBy(xpath = "//table[contains(@id,'interactiveListTable')]/tbody")

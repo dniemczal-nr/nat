@@ -1067,8 +1067,9 @@ Feature: 21 My Alerts Screen
   @P2
   @EBE000320-1277
   @SwiftScreens
+  @21SwiftScreens
   @SWIFT
-  Scenario: Copy of 21-20 for SWIFT data Verify that SWIFT data source and related checks are available on My Alerts screen
+  Scenario: Verify that SWIFT data source and related checks are available on My Alerts screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
@@ -1685,6 +1686,7 @@ Feature: 21 My Alerts Screen
     @P2
     @EBE000320-1277
     @SwiftScreens
+    @21SwiftScreens
     @SWIFT
   Scenario Outline: Copy of 21-21 for SWIFT data. Verify that alert can be found with <Check> detection check on My Alerts screen
     When I log into NetReveal as "admin"

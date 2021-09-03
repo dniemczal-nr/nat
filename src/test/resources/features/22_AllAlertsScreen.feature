@@ -2075,3 +2075,795 @@ Feature: 22 All Alerts Screen
       | Inactive        | L3 Released             |
       | Inactive        | L3 Frozen               |
       | Inactive        | L3 Seized               |
+
+  @ignore
+    @22-39
+    @WLM
+    @Screens
+    @Visibility
+    @SanctionsView
+    @FraudView
+    @Positive
+    @Functional
+    @NetReveal
+    @SwiftScreens
+    @22SwiftScreens
+    @P2
+  Scenario Outline: Copy of 22-24 Verify that All Alerts <View> view displays only active L3 alerts with a match against <Reason> check reason
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    Then I assert that currently displayed view equals "<View>" on All Alerts screen
+    When I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Data Source            | SWIFT      |
+      | Message ID             | <Msg Id>   |
+    Then I assert that there are only "<Level>" alerts in Matching Alerts section on All Alerts screen
+    And I assert that there are only alerts with "<Reason>" check reason in Matching Alerts section on All Alerts screen
+    When I open the first not locked alert from the search results list on All Alerts screen
+    Then I assert that the title of the page contains: "EIM: Alert:"
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | User Role | View | Msg Id | Level | Reason |
+
+  @ignore
+    @22-40
+    @WLM
+    @Screens
+    @Visibility
+    @SanctionsView
+    @FraudView
+    @Negative
+    @Functional
+    @NetReveal
+    @SwiftScreens
+    @22SwiftScreens
+    @P2
+  Scenario Outline: Copy of 22-25 Verify that All Alerts <View> view displays active <Status> alerts with a match against <Check> checks
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "<View>"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field                  | value      |
+      | Created Between (From) | 01/01/2000 |
+      | Data Source            | SWIFT      |
+      | Type/Sub-Type          | WLM        |
+      | Active/Inactive        | Active     |
+      | Status                 | <Status>   |
+    Then I assert that there is at least one alert with "<Check>" Detection Check displayed in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-1628
+    Examples:
+      | User Role                    | Status                  | Check     | View                         |
+      | qa_l3_sanctions_investigator | L3 Awaiting Advice      | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Advice Received      | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Awaiting Information | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Information Received | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Pending              | Sanctions | Watch List Manager Sanctions |
+      | qa_l3_sanctions_investigator | L3 Review Requested     | Sanctions | Watch List Manager Sanctions |
+
+      | qa_l3_fraud_investigator     | L3 Awaiting Advice      | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Advice Received      | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Awaiting Information | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Information Received | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Pending              | Fraud     | Watch List Manager Fraud     |
+      | qa_l3_fraud_investigator     | L3 Review Requested     | Fraud     | Watch List Manager Fraud     |
+
+      | qa_l3_sanctions_investigator | L3 Awaiting Advice      | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Advice Received      | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Awaiting Information | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Information Received | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Pending              | Sanctions | Watch List Manager           |
+      | qa_l3_sanctions_investigator | L3 Review Requested     | Sanctions | Watch List Manager           |
+
+      | qa_l3_fraud_investigator     | L3 Awaiting Advice      | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Advice Received      | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Awaiting Information | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Information Received | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Pending              | Fraud     | Watch List Manager           |
+      | qa_l3_fraud_investigator     | L3 Review Requested     | Fraud     | Watch List Manager           |
+
+  @ignore
+    @22-41
+    @WLM
+    @Screens
+    @Visibility
+    @SanctionsView
+    @FraudView
+    @Positive
+    @Regression
+    @Functional
+    @NetReveal
+    @SwiftScreens
+    @22SwiftScreens
+    @P2
+  Scenario Outline: Copy of 22-27 Verify that All Alerts Watch List Manager View displays <Active/Inactive> alerts in status <Status>
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    Then I assert that currently displayed view equals "Watch List Manager" on All Alerts screen
+    When I provide and submit a search criteria on All Alerts screen:
+      | field                  | value             |
+      | Created Between (From) | 01/01/2018        |
+      | Data Source            | SWIFT             |
+      | Type/Sub-Type          | WLM               |
+      | Active/Inactive        | <Active/Inactive> |
+      | Status                 | <Status>          |
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-1628
+    Examples:
+      | Active/Inactive | Status                  |
+      | Active          | L1 New                  |
+      | Active          | L1 Review Requested     |
+      | Active          | L2 Awaiting Information |
+      | Active          | L2 Information Received |
+      | Active          | L2 Pending              |
+      | Active          | L2 Review Requested     |
+      | Active          | L3 Awaiting Advice      |
+      | Active          | L3 Advice Received      |
+      | Active          | L3 Awaiting Information |
+      | Active          | L3 Information Received |
+      | Active          | L3 Pending              |
+      | Active          | L3 Review Requested     |
+
+      | Inactive        | L1 Released             |
+      | Inactive        | L2 Released             |
+      | Inactive        | L3 Released             |
+      | Inactive        | L3 Frozen               |
+      | Inactive        | L3 Seized               |
+
+  @ignore
+  @22-42
+  @WLM
+  @Screens
+  @Positive
+  @Functional
+  @NetReveal
+  @WLM
+  @SwiftScreens
+  @22SwiftScreens
+  @P2
+  @EBE000320-1277
+  Scenario: Verify that SWIFT_MX data source and related checks are available on All Alerts screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field       | value    |
+      | Data Source | SWIFT |
+    Then I assert that I can see following values in detection checks dropdown on All Alerts screen:
+      | 22_text against Global Sanctions Aircraft MSN					|
+      | 22_text against Global Sanctions Aircraft Name                  |
+      | 22_text against Global Sanctions Entity Name                    |
+      | 22_text against Global Sanctions Individual Name                |
+      | 22_text against Global Sanctions Ship IMO                       |
+      | 22_text against Global Sanctions Ship MMSI                      |
+      | 22_text against Global Sanctions Ship Name                      |
+      | 22_text against Local Sanctions Aircraft MSN                    |
+      | 22_text against Local Sanctions Aircraft Name                   |
+      | 22_text against Local Sanctions Entity Name                     |
+      | 22_text against Local Sanctions Individual Name                 |
+      | 22_text against Local Sanctions Ship IMO                        |
+      | 22_text against Local Sanctions Ship MMSI                       |
+      | 22_text against Local Sanctions Ship Name                       |
+      | 22_text against Location ISO                                    |
+      | 22_text against Location Name                                   |
+      | 22_text_bic6 against Global Sanctions Entity BIC6               |
+      | 22_text_bic6 against Local Sanctions Entity BIC6                |
+      | 22_text_iso2 against Location ISO                               |
+      | 23_text against Global Sanctions Aircraft MSN                   |
+      | 23_text against Global Sanctions Aircraft Name                  |
+      | 23_text against Global Sanctions Entity Name                    |
+      | 23_text against Global Sanctions Individual Name                |
+      | 23_text against Global Sanctions Ship IMO                       |
+      | 23_text against Global Sanctions Ship MMSI                      |
+      | 23_text against Global Sanctions Ship Name                      |
+      | 23_text against Local Sanctions Aircraft MSN                    |
+      | 23_text against Local Sanctions Aircraft Name                   |
+      | 23_text against Local Sanctions Entity Name                     |
+      | 23_text against Local Sanctions Individual Name                 |
+      | 23_text against Local Sanctions Ship IMO                        |
+      | 23_text against Local Sanctions Ship MMSI                       |
+      | 23_text against Local Sanctions Ship Name                       |
+      | 23_text against Location ISO                                    |
+      | 23_text against Location Name                                   |
+      | 23_text_bic6 against Global Sanctions Entity BIC6               |
+      | 23_text_bic6 against Local Sanctions Entity BIC6                |
+      | 23_text_iso2 against Location ISO                               |
+      | 24_na against Global Sanctions Entity Name                      |
+      | 24_na against Global Sanctions Individual Name                  |
+      | 24_na against Local Sanctions Entity Name                       |
+      | 24_na against Local Sanctions Individual Name                   |
+      | 24_na against Location Name                                     |
+      | 24_text against Global Sanctions Aircraft MSN                   |
+      | 24_text against Global Sanctions Aircraft Name                  |
+      | 24_text against Global Sanctions Entity Name                    |
+      | 24_text against Global Sanctions Individual Name                |
+      | 24_text against Global Sanctions Ship IMO                       |
+      | 24_text against Global Sanctions Ship MMSI                      |
+      | 24_text against Global Sanctions Ship Name                      |
+      | 24_text against Local Sanctions Aircraft MSN                    |
+      | 24_text against Local Sanctions Aircraft Name                   |
+      | 24_text against Local Sanctions Entity Name                     |
+      | 24_text against Local Sanctions Individual Name                 |
+      | 24_text against Local Sanctions Ship IMO                        |
+      | 24_text against Local Sanctions Ship MMSI                       |
+      | 24_text against Local Sanctions Ship Name                       |
+      | 24_text against Location ISO                                    |
+      | 24_text against Location Name                                   |
+      | 24_text_bic6 against Global Sanctions Entity BIC6               |
+      | 24_text_bic6 against Local Sanctions Entity BIC6                |
+      | 24_text_iso2 against Location ISO                               |
+      | 35_isin against Global Sanctions Entity ISIN                    |
+      | 35_isin against Local Sanctions Entity ISIN                     |
+      | 35_iso2 against Location ISO                                    |
+      | 35_text against Global Sanctions Aircraft MSN                   |
+      | 35_text against Global Sanctions Aircraft Name                  |
+      | 35_text against Global Sanctions Entity Name                    |
+      | 35_text against Global Sanctions Individual Name                |
+      | 35_text against Global Sanctions Ship IMO                       |
+      | 35_text against Global Sanctions Ship MMSI                      |
+      | 35_text against Global Sanctions Ship Name                      |
+      | 35_text against Local Sanctions Aircraft MSN                    |
+      | 35_text against Local Sanctions Aircraft Name                   |
+      | 35_text against Local Sanctions Entity Name                     |
+      | 35_text against Local Sanctions Individual Name                 |
+      | 35_text against Local Sanctions Ship IMO                        |
+      | 35_text against Local Sanctions Ship MMSI                       |
+      | 35_text against Local Sanctions Ship Name                       |
+      | 35_text against Location ISO                                    |
+      | 35_text against Location Name                                   |
+      | 35_text_b against Global Sanctions Entity ISIN                  |
+      | 35_text_b against Global Sanctions Entity Name                  |
+      | 35_text_b against Local Sanctions Entity ISIN                   |
+      | 35_text_b against Local Sanctions Entity Name                   |
+      | 35_text_b against Location ISO                                  |
+      | 35_text_b against Location Name                                 |
+      | 35_text_bic6 against Global Sanctions Entity BIC6               |
+      | 35_text_bic6 against Local Sanctions Entity BIC6                |
+      | 35_text_iso2 against Location ISO                               |
+      | 39_text against Global Sanctions Aircraft MSN                   |
+      | 39_text against Global Sanctions Aircraft Name                  |
+      | 39_text against Global Sanctions Entity Name                    |
+      | 39_text against Global Sanctions Individual Name                |
+      | 39_text against Global Sanctions Ship IMO                       |
+      | 39_text against Global Sanctions Ship MMSI                      |
+      | 39_text against Global Sanctions Ship Name                      |
+      | 39_text against Local Sanctions Aircraft MSN                    |
+      | 39_text against Local Sanctions Aircraft Name                   |
+      | 39_text against Local Sanctions Entity Name                     |
+      | 39_text against Local Sanctions Individual Name                 |
+      | 39_text against Local Sanctions Ship IMO                        |
+      | 39_text against Local Sanctions Ship MMSI                       |
+      | 39_text against Local Sanctions Ship Name                       |
+      | 39_text against Location ISO                                    |
+      | 39_text against Location Name                                   |
+      | 39_text_bic6 against Global Sanctions Entity BIC6               |
+      | 39_text_bic6 against Local Sanctions Entity BIC6                |
+      | 39_text_iso2 against Location ISO                               |
+      | 41_bic6 against Global Sanctions Entity BIC6                    |
+      | 41_bic6 against Local Sanctions Entity BIC6                     |
+      | 41_iso2 against Location ISO                                    |
+      | 41_na against Global Sanctions Entity Name                      |
+      | 41_na against Global Sanctions Individual Name                  |
+      | 41_na against Local Sanctions Entity Name                       |
+      | 41_na against Local Sanctions Individual Name                   |
+      | 41_na against Location Name                                     |
+      | 42_bic6 against Global Sanctions Entity BIC6                    |
+      | 42_bic6 against Local Sanctions Entity BIC6                     |
+      | 42_iso2 against Location ISO                                    |
+      | 42_na against Global Sanctions Entity Name                      |
+      | 42_na against Global Sanctions Individual Name                  |
+      | 42_na against Local Sanctions Entity Name                       |
+      | 42_na against Local Sanctions Individual Name                   |
+      | 42_na against Location Name                                     |
+      | 44_iso2 against Location ISO                                    |
+      | 44_text against Global Sanctions Entity Name                    |
+      | 44_text against Local Sanctions Entity Name                     |
+      | 44_text against Location Name                                   |
+      | 44_text_h against Global Sanctions Entity Name                  |
+      | 44_text_h against Local Sanctions Entity Name                   |
+      | 44_text_h against Location ISO                                  |
+      | 44_text_h against Location Name                                 |
+      | 45_text against Global Sanctions Aircraft MSN                   |
+      | 45_text against Global Sanctions Aircraft Name                  |
+      | 45_text against Global Sanctions Entity Name                    |
+      | 45_text against Global Sanctions Individual Name                |
+      | 45_text against Global Sanctions Ship IMO                       |
+      | 45_text against Global Sanctions Ship MMSI                      |
+      | 45_text against Global Sanctions Ship Name                      |
+      | 45_text against Local Sanctions Aircraft MSN                    |
+      | 45_text against Local Sanctions Aircraft Name                   |
+      | 45_text against Local Sanctions Entity Name                     |
+      | 45_text against Local Sanctions Individual Name                 |
+      | 45_text against Local Sanctions Ship IMO                        |
+      | 45_text against Local Sanctions Ship MMSI                       |
+      | 45_text against Local Sanctions Ship Name                       |
+      | 45_text against Location ISO                                    |
+      | 45_text against Location Name                                   |
+      | 45_text_bic6 against Global Sanctions Entity BIC6               |
+      | 45_text_bic6 against Local Sanctions Entity BIC6                |
+      | 45_text_iso2 against Location ISO                               |
+      | 46_text against Global Sanctions Aircraft MSN                   |
+      | 46_text against Global Sanctions Aircraft Name                  |
+      | 46_text against Global Sanctions Entity Name                    |
+      | 46_text against Global Sanctions Individual Name                |
+      | 46_text against Global Sanctions Ship IMO                       |
+      | 46_text against Global Sanctions Ship MMSI                      |
+      | 46_text against Global Sanctions Ship Name                      |
+      | 46_text against Local Sanctions Aircraft MSN                    |
+      | 46_text against Local Sanctions Aircraft Name                   |
+      | 46_text against Local Sanctions Entity Name                     |
+      | 46_text against Local Sanctions Individual Name                 |
+      | 46_text against Local Sanctions Ship IMO                        |
+      | 46_text against Local Sanctions Ship MMSI                       |
+      | 46_text against Local Sanctions Ship Name                       |
+      | 46_text against Location Name                                   |
+      | 47_text against Global Sanctions Aircraft MSN                   |
+      | 47_text against Global Sanctions Aircraft Name                  |
+      | 47_text against Global Sanctions Entity Name                    |
+      | 47_text against Global Sanctions Individual Name                |
+      | 47_text against Global Sanctions Ship IMO                       |
+      | 47_text against Global Sanctions Ship MMSI                      |
+      | 47_text against Global Sanctions Ship Name                      |
+      | 47_text against Local Sanctions Aircraft MSN                    |
+      | 47_text against Local Sanctions Aircraft Name                   |
+      | 47_text against Local Sanctions Entity Name                     |
+      | 47_text against Local Sanctions Individual Name                 |
+      | 47_text against Local Sanctions Ship IMO                        |
+      | 47_text against Local Sanctions Ship MMSI                       |
+      | 47_text against Local Sanctions Ship Name                       |
+      | 47_text against Location ISO                                    |
+      | 47_text against Location Name                                   |
+      | 47_text_bic6 against Global Sanctions Entity BIC6               |
+      | 47_text_bic6 against Local Sanctions Entity BIC6                |
+      | 47_text_iso2 against Location ISO                               |
+      | 49_text against Global Sanctions Aircraft MSN                   |
+      | 49_text against Global Sanctions Aircraft Name                  |
+      | 49_text against Global Sanctions Entity Name                    |
+      | 49_text against Global Sanctions Individual Name                |
+      | 49_text against Global Sanctions Ship IMO                       |
+      | 49_text against Global Sanctions Ship MMSI                      |
+      | 49_text against Global Sanctions Ship Name                      |
+      | 49_text against Local Sanctions Aircraft MSN                    |
+      | 49_text against Local Sanctions Aircraft Name                   |
+      | 49_text against Local Sanctions Entity Name                     |
+      | 49_text against Local Sanctions Individual Name                 |
+      | 49_text against Local Sanctions Ship IMO                        |
+      | 49_text against Local Sanctions Ship MMSI                       |
+      | 49_text against Local Sanctions Ship Name                       |
+      | 49_text against Location ISO                                    |
+      | 49_text against Location Name                                   |
+      | 49_text_bic6 against Global Sanctions Entity BIC6               |
+      | 49_text_bic6 against Local Sanctions Entity BIC6                |
+      | 49_text_iso2 against Location ISO                               |
+      | 50_acc against Global Fraud BBAN                                |
+      | 50_acc against Global Fraud IBAN                                |
+      | 50_acc against Global Sanctions Entity BBAN                     |
+      | 50_acc against Global Sanctions Entity IBAN                     |
+      | 50_acc against Global Sanctions Individual BBAN                 |
+      | 50_acc against Global Sanctions Individual IBAN                 |
+      | 50_acc against Local Fraud BBAN                                 |
+      | 50_acc against Local Fraud IBAN                                 |
+      | 50_acc against Local Sanctions Entity BBAN                      |
+      | 50_acc against Local Sanctions Entity IBAN                      |
+      | 50_acc against Local Sanctions Individual BBAN                  |
+      | 50_acc against Local Sanctions Individual IBAN                  |
+      | 50_bic6 against Global Sanctions Entity BIC6                    |
+      | 50_bic6 against Local Sanctions Entity BIC6                     |
+      | 50_iso2 against Location ISO                                    |
+      | 50_na against Global Sanctions Entity Name                      |
+      | 50_na against Global Sanctions Individual Name                  |
+      | 50_na against Local Sanctions Entity Name                       |
+      | 50_na against Local Sanctions Individual Name                   |
+      | 50_na against Location Name                                     |
+      | 51_bic6 against Global Sanctions Entity BIC6                    |
+      | 51_bic6 against Local Sanctions Entity BIC6                     |
+      | 51_iso2 against Location ISO                                    |
+      | 51_na against Global Sanctions Entity Name                      |
+      | 51_na against Global Sanctions Individual Name                  |
+      | 51_na against Local Sanctions Entity Name                       |
+      | 51_na against Local Sanctions Individual Name                   |
+      | 51_na against Location Name                                     |
+      | 52_bic6 against Global Sanctions Entity BIC6                    |
+      | 52_bic6 against Local Sanctions Entity BIC6                     |
+      | 52_iso2 against Location ISO                                    |
+      | 52_na against Global Sanctions Entity Name                      |
+      | 52_na against Local Sanctions Entity Name                       |
+      | 52_na against Location Name                                     |
+      | 53_acc against Global Fraud BBAN                                |
+      | 53_acc against Global Fraud IBAN                                |
+      | 53_acc against Global Sanctions Entity BBAN                     |
+      | 53_acc against Global Sanctions Entity IBAN                     |
+      | 53_acc against Global Sanctions Individual BBAN                 |
+      | 53_acc against Global Sanctions Individual IBAN                 |
+      | 53_acc against Local Fraud BBAN                                 |
+      | 53_acc against Local Fraud IBAN                                 |
+      | 53_acc against Local Sanctions Entity BBAN                      |
+      | 53_acc against Local Sanctions Entity IBAN                      |
+      | 53_acc against Local Sanctions Individual BBAN                  |
+      | 53_acc against Local Sanctions Individual IBAN                  |
+      | 53_bic6 against Global Sanctions Entity BIC6                    |
+      | 53_bic6 against Local Sanctions Entity BIC6                     |
+      | 53_iso2 against Location ISO                                    |
+      | 53_location against Location Name                               |
+      | 53_na against Global Sanctions Entity Name                      |
+      | 53_na against Local Sanctions Entity Name                       |
+      | 53_na against Location Name                                     |
+      | 54_bic6 against Global Sanctions Entity BIC6                    |
+      | 54_bic6 against Local Sanctions Entity BIC6                     |
+      | 54_iso2 against Location ISO                                    |
+      | 54_location against Location Name                               |
+      | 54_na against Global Sanctions Entity Name                      |
+      | 54_na against Local Sanctions Entity Name                       |
+      | 54_na against Location Name                                     |
+      | 55_bic6 against Global Sanctions Entity BIC6                    |
+      | 55_bic6 against Local Sanctions Entity BIC6                     |
+      | 55_iso2 against Location ISO                                    |
+      | 55_location against Location Name                               |
+      | 55_na against Global Sanctions Entity Name                      |
+      | 55_na against Local Sanctions Entity Name                       |
+      | 55_na against Location Name                                     |
+      | 56_bic6 against Global Sanctions Entity BIC6                    |
+      | 56_bic6 against Local Sanctions Entity BIC6                     |
+      | 56_iso2 against Location ISO                                    |
+      | 56_location against Global Sanctions Entity Name                |
+      | 56_location against Local Sanctions Entity Name                 |
+      | 56_location against Location Name                               |
+      | 56_na against Global Sanctions Entity Name                      |
+      | 56_na against Local Sanctions Entity Name                       |
+      | 56_na against Location Name                                     |
+      | 57_bic6 against Global Sanctions Entity BIC6                    |
+      | 57_bic6 against Local Sanctions Entity BIC6                     |
+      | 57_iso2 against Location ISO                                    |
+      | 57_location against Location Name                               |
+      | 57_na against Global Sanctions Entity Name                      |
+      | 57_na against Local Sanctions Entity Name                       |
+      | 57_na against Location Name                                     |
+      | 58_acc against Global Fraud BBAN                                |
+      | 58_acc against Global Fraud IBAN                                |
+      | 58_acc against Global Sanctions Entity BBAN                     |
+      | 58_acc against Global Sanctions Entity IBAN                     |
+      | 58_acc against Global Sanctions Individual BBAN                 |
+      | 58_acc against Global Sanctions Individual IBAN                 |
+      | 58_acc against Local Fraud BBAN                                 |
+      | 58_acc against Local Fraud IBAN                                 |
+      | 58_acc against Local Sanctions Entity BBAN                      |
+      | 58_acc against Local Sanctions Entity IBAN                      |
+      | 58_acc against Local Sanctions Individual BBAN                  |
+      | 58_acc against Local Sanctions Individual IBAN                  |
+      | 58_bic6 against Global Sanctions Entity BIC6                    |
+      | 58_bic6 against Local Sanctions Entity BIC6                     |
+      | 58_iso2 against Location ISO                                    |
+      | 58_location against Location Name                               |
+      | 58_na against Global Sanctions Entity Name                      |
+      | 58_na against Local Sanctions Entity Name                       |
+      | 58_na against Location Name                                     |
+      | 59_acc against Global Fraud BBAN                                |
+      | 59_acc against Global Fraud IBAN                                |
+      | 59_acc against Global Sanctions Entity BBAN                     |
+      | 59_acc against Global Sanctions Entity IBAN                     |
+      | 59_acc against Global Sanctions Individual BBAN                 |
+      | 59_acc against Global Sanctions Individual IBAN                 |
+      | 59_acc against Local Fraud BBAN                                 |
+      | 59_acc against Local Fraud IBAN                                 |
+      | 59_acc against Local Sanctions Entity BBAN                      |
+      | 59_acc against Local Sanctions Entity IBAN                      |
+      | 59_acc against Local Sanctions Individual BBAN                  |
+      | 59_acc against Local Sanctions Individual IBAN                  |
+      | 59_bic6 against Global Sanctions Entity BIC6                    |
+      | 59_bic6 against Local Sanctions Entity BIC6                     |
+      | 59_iso2 against Location ISO                                    |
+      | 59_na against Global Sanctions Entity Name                      |
+      | 59_na against Global Sanctions Individual Name                  |
+      | 59_na against Local Sanctions Entity Name                       |
+      | 59_na against Local Sanctions Individual Name                   |
+      | 59_na against Location Name                                     |
+      | 70_text against Global Fraud BBAN                               |
+      | 70_text against Global Fraud IBAN                               |
+      | 70_text against Global Sanctions Aircraft MSN                   |
+      | 70_text against Global Sanctions Aircraft Name                  |
+      | 70_text against Global Sanctions Entity BBAN                    |
+      | 70_text against Global Sanctions Entity IBAN                    |
+      | 70_text against Global Sanctions Entity ISIN                    |
+      | 70_text against Global Sanctions Entity Name                    |
+      | 70_text against Global Sanctions Individual BBAN                |
+      | 70_text against Global Sanctions Individual IBAN                |
+      | 70_text against Global Sanctions Individual Name                |
+      | 70_text against Global Sanctions Ship IMO                       |
+      | 70_text against Global Sanctions Ship MMSI                      |
+      | 70_text against Global Sanctions Ship Name                      |
+      | 70_text against Local Fraud BBAN                                |
+      | 70_text against Local Fraud IBAN                                |
+      | 70_text against Local Sanctions Aircraft MSN                    |
+      | 70_text against Local Sanctions Aircraft Name                   |
+      | 70_text against Local Sanctions Entity BBAN                     |
+      | 70_text against Local Sanctions Entity IBAN                     |
+      | 70_text against Local Sanctions Entity ISIN                     |
+      | 70_text against Local Sanctions Entity Name                     |
+      | 70_text against Local Sanctions Individual BBAN                 |
+      | 70_text against Local Sanctions Individual IBAN                 |
+      | 70_text against Local Sanctions Individual Name                 |
+      | 70_text against Local Sanctions Ship IMO                        |
+      | 70_text against Local Sanctions Ship MMSI                       |
+      | 70_text against Local Sanctions Ship Name                       |
+      | 70_text against Location ISO                                    |
+      | 70_text against Location Name                                   |
+      | 70_text_bic6 against Global Sanctions Entity BIC6               |
+      | 70_text_bic6 against Local Sanctions Entity BIC6                |
+      | 70_text_iso2 against Location ISO                               |
+      | 71_text against Global Sanctions Aircraft MSN                   |
+      | 71_text against Global Sanctions Aircraft Name                  |
+      | 71_text against Global Sanctions Entity Name                    |
+      | 71_text against Global Sanctions Individual Name                |
+      | 71_text against Global Sanctions Ship IMO                       |
+      | 71_text against Global Sanctions Ship MMSI                      |
+      | 71_text against Global Sanctions Ship Name                      |
+      | 71_text against Local Sanctions Aircraft MSN                    |
+      | 71_text against Local Sanctions Aircraft Name                   |
+      | 71_text against Local Sanctions Entity Name                     |
+      | 71_text against Local Sanctions Individual Name                 |
+      | 71_text against Local Sanctions Ship IMO                        |
+      | 71_text against Local Sanctions Ship MMSI                       |
+      | 71_text against Local Sanctions Ship Name                       |
+      | 71_text against Location ISO                                    |
+      | 71_text against Location Name                                   |
+      | 71_text_bic6 against Global Sanctions Entity BIC6               |
+      | 71_text_bic6 against Local Sanctions Entity BIC6                |
+      | 71_text_iso2 against Location ISO                               |
+      | 72_text against Global Sanctions Aircraft MSN                   |
+      | 72_text against Global Sanctions Aircraft Name                  |
+      | 72_text against Global Sanctions Entity ISIN                    |
+      | 72_text against Global Sanctions Entity Name                    |
+      | 72_text against Global Sanctions Individual Name                |
+      | 72_text against Global Sanctions Ship IMO                       |
+      | 72_text against Global Sanctions Ship MMSI                      |
+      | 72_text against Global Sanctions Ship Name                      |
+      | 72_text against Local Sanctions Aircraft MSN                    |
+      | 72_text against Local Sanctions Aircraft Name                   |
+      | 72_text against Local Sanctions Entity ISIN                     |
+      | 72_text against Local Sanctions Entity Name                     |
+      | 72_text against Local Sanctions Individual Name                 |
+      | 72_text against Local Sanctions Ship IMO                        |
+      | 72_text against Local Sanctions Ship MMSI                       |
+      | 72_text against Local Sanctions Ship Name                       |
+      | 72_text against Location ISO                                    |
+      | 72_text against Location Name                                   |
+      | 72_text_bic6 against Global Sanctions Entity BIC6               |
+      | 72_text_bic6 against Local Sanctions Entity BIC6                |
+      | 72_text_iso2 against Location ISO                               |
+      | 73_text against Global Sanctions Aircraft MSN                   |
+      | 73_text against Global Sanctions Aircraft Name                  |
+      | 73_text against Global Sanctions Entity Name                    |
+      | 73_text against Global Sanctions Individual Name                |
+      | 73_text against Global Sanctions Ship IMO                       |
+      | 73_text against Global Sanctions Ship MMSI                      |
+      | 73_text against Global Sanctions Ship Name                      |
+      | 73_text against Local Sanctions Aircraft MSN                    |
+      | 73_text against Local Sanctions Aircraft Name                   |
+      | 73_text against Local Sanctions Entity Name                     |
+      | 73_text against Local Sanctions Individual Name                 |
+      | 73_text against Local Sanctions Ship IMO                        |
+      | 73_text against Local Sanctions Ship MMSI                       |
+      | 73_text against Local Sanctions Ship Name                       |
+      | 73_text against Location ISO                                    |
+      | 73_text against Location Name                                   |
+      | 73_text_bic6 against Global Sanctions Entity BIC6               |
+      | 73_text_bic6 against Local Sanctions Entity BIC6                |
+      | 73_text_iso2 against Location ISO                               |
+      | 74_text against Global Sanctions Aircraft MSN                   |
+      | 74_text against Global Sanctions Aircraft Name                  |
+      | 74_text against Global Sanctions Entity Name                    |
+      | 74_text against Global Sanctions Individual Name                |
+      | 74_text against Global Sanctions Ship IMO                       |
+      | 74_text against Global Sanctions Ship MMSI                      |
+      | 74_text against Global Sanctions Ship Name                      |
+      | 74_text against Local Sanctions Aircraft MSN                    |
+      | 74_text against Local Sanctions Aircraft Name                   |
+      | 74_text against Local Sanctions Entity Name                     |
+      | 74_text against Local Sanctions Individual Name                 |
+      | 74_text against Local Sanctions Ship IMO                        |
+      | 74_text against Local Sanctions Ship MMSI                       |
+      | 74_text against Local Sanctions Ship Name                       |
+      | 74_text against Location ISO                                    |
+      | 74_text against Location Name                                   |
+      | 74_text_bic6 against Global Sanctions Entity BIC6               |
+      | 74_text_bic6 against Local Sanctions Entity BIC6                |
+      | 74_text_iso2 against Location ISO                               |
+      | 75_text against Global Sanctions Aircraft MSN                   |
+      | 75_text against Global Sanctions Aircraft Name                  |
+      | 75_text against Global Sanctions Entity Name                    |
+      | 75_text against Global Sanctions Individual Name                |
+      | 75_text against Global Sanctions Ship IMO                       |
+      | 75_text against Global Sanctions Ship MMSI                      |
+      | 75_text against Global Sanctions Ship Name                      |
+      | 75_text against Local Sanctions Aircraft MSN                    |
+      | 75_text against Local Sanctions Aircraft Name                   |
+      | 75_text against Local Sanctions Entity Name                     |
+      | 75_text against Local Sanctions Individual Name                 |
+      | 75_text against Local Sanctions Ship IMO                        |
+      | 75_text against Local Sanctions Ship MMSI                       |
+      | 75_text against Local Sanctions Ship Name                       |
+      | 75_text against Location ISO                                    |
+      | 75_text against Location Name                                   |
+      | 75_text_bic6 against Global Sanctions Entity BIC6               |
+      | 75_text_bic6 against Local Sanctions Entity BIC6                |
+      | 75_text_iso2 against Location ISO                               |
+      | 76_text against Global Sanctions Aircraft MSN                   |
+      | 76_text against Global Sanctions Aircraft Name                  |
+      | 76_text against Global Sanctions Entity Name                    |
+      | 76_text against Global Sanctions Individual Name                |
+      | 76_text against Global Sanctions Ship IMO                       |
+      | 76_text against Global Sanctions Ship MMSI                      |
+      | 76_text against Global Sanctions Ship Name                      |
+      | 76_text against Local Sanctions Aircraft MSN                    |
+      | 76_text against Local Sanctions Aircraft Name                   |
+      | 76_text against Local Sanctions Entity Name                     |
+      | 76_text against Local Sanctions Individual Name                 |
+      | 76_text against Local Sanctions Ship IMO                        |
+      | 76_text against Local Sanctions Ship MMSI                       |
+      | 76_text against Local Sanctions Ship Name                       |
+      | 76_text against Location ISO                                    |
+      | 76_text against Location Name                                   |
+      | 76_text_bic6 against Global Sanctions Entity BIC6               |
+      | 76_text_bic6 against Local Sanctions Entity BIC6                |
+      | 76_text_iso2 against Location ISO                               |
+      | 77_country against Location ISO                                 |
+      | 77_text against Global Sanctions Aircraft MSN                   |
+      | 77_text against Global Sanctions Aircraft Name                  |
+      | 77_text against Global Sanctions Entity ISIN                    |
+      | 77_text against Global Sanctions Entity Name                    |
+      | 77_text against Global Sanctions Individual Name                |
+      | 77_text against Global Sanctions Ship IMO                       |
+      | 77_text against Global Sanctions Ship MMSI                      |
+      | 77_text against Global Sanctions Ship Name                      |
+      | 77_text against Local Sanctions Aircraft MSN                    |
+      | 77_text against Local Sanctions Aircraft Name                   |
+      | 77_text against Local Sanctions Entity ISIN                     |
+      | 77_text against Local Sanctions Entity Name                     |
+      | 77_text against Local Sanctions Individual Name                 |
+      | 77_text against Local Sanctions Ship IMO                        |
+      | 77_text against Local Sanctions Ship MMSI                       |
+      | 77_text against Local Sanctions Ship Name                       |
+      | 77_text against Location ISO                                    |
+      | 77_text against Location Name                                   |
+      | 77_text_bic6 against Global Sanctions Entity BIC6               |
+      | 77_text_bic6 against Local Sanctions Entity BIC6                |
+      | 77_text_iso2 against Location ISO                               |
+      | 78_text against Global Sanctions Aircraft MSN                   |
+      | 78_text against Global Sanctions Aircraft Name                  |
+      | 78_text against Global Sanctions Entity Name                    |
+      | 78_text against Global Sanctions Individual Name                |
+      | 78_text against Global Sanctions Ship IMO                       |
+      | 78_text against Global Sanctions Ship MMSI                      |
+      | 78_text against Global Sanctions Ship Name                      |
+      | 78_text against Local Sanctions Aircraft MSN                    |
+      | 78_text against Local Sanctions Aircraft Name                   |
+      | 78_text against Local Sanctions Entity Name                     |
+      | 78_text against Local Sanctions Individual Name                 |
+      | 78_text against Local Sanctions Ship IMO                        |
+      | 78_text against Local Sanctions Ship MMSI                       |
+      | 78_text against Local Sanctions Ship Name                       |
+      | 78_text against Location ISO                                    |
+      | 78_text against Location Name                                   |
+      | 78_text_bic6 against Global Sanctions Entity BIC6               |
+      | 78_text_bic6 against Local Sanctions Entity BIC6                |
+      | 78_text_iso2 against Location ISO                               |
+      | 79_text against Global Sanctions Aircraft MSN                   |
+      | 79_text against Global Sanctions Aircraft Name                  |
+      | 79_text against Global Sanctions Entity Name                    |
+      | 79_text against Global Sanctions Individual Name                |
+      | 79_text against Global Sanctions Ship IMO                       |
+      | 79_text against Global Sanctions Ship MMSI                      |
+      | 79_text against Global Sanctions Ship Name                      |
+      | 79_text against Local Sanctions Aircraft MSN                    |
+      | 79_text against Local Sanctions Aircraft Name                   |
+      | 79_text against Local Sanctions Entity Name                     |
+      | 79_text against Local Sanctions Individual Name                 |
+      | 79_text against Local Sanctions Ship IMO                        |
+      | 79_text against Local Sanctions Ship MMSI                       |
+      | 79_text against Local Sanctions Ship Name                       |
+      | 79_text against Location ISO                                    |
+      | 79_text against Location Name                                   |
+      | 79_text_bic6 against Global Sanctions Entity BIC6               |
+      | 79_text_bic6 against Local Sanctions Entity BIC6                |
+      | 79_text_iso2 against Location ISO                               |
+      | 94_bic6 against Global Sanctions Entity BIC6                    |
+      | 94_bic6 against Local Sanctions Entity BIC6                     |
+      | 94_iso2 against Location ISO                                    |
+      | 94_text against Location ISO                                    |
+      | 94_text against Location Name                                   |
+      | 94_text_bic6 against Global Sanctions Entity BIC6               |
+      | 94_text_bic6 against Local Sanctions Entity BIC6                |
+      | 94_text_iso2 against Location ISO                               |
+      | 95_bic6 against Global Sanctions Entity BIC6                    |
+      | 95_bic6 against Local Sanctions Entity BIC6                     |
+      | 95_iso2 against Location ISO                                    |
+      | 95_text against Global Sanctions Entity Name                    |
+      | 95_text against Global Sanctions Individual Name                |
+      | 95_text against Local Sanctions Entity Name                     |
+      | 95_text against Local Sanctions Individual Name                 |
+      | 95_text against Location Name                                   |
+      | 97_acc against Global Fraud BBAN                                |
+      | 97_acc against Global Fraud IBAN                                |
+      | 97_acc against Global Sanctions Entity BBAN                     |
+      | 97_acc against Global Sanctions Entity IBAN                     |
+      | 97_acc against Global Sanctions Individual BBAN                 |
+      | 97_acc against Global Sanctions Individual IBAN                 |
+      | 97_acc against Local Fraud BBAN                                 |
+      | 97_acc against Local Fraud IBAN                                 |
+      | 97_acc against Local Sanctions Entity BBAN                      |
+      | 97_acc against Local Sanctions Entity IBAN                      |
+      | 97_acc against Local Sanctions Individual BBAN                  |
+      | 97_acc against Local Sanctions Individual IBAN                  |
+      | CPL A Debtor Account and Creditor Account                       |
+      | CPL A Debtor Party Identifier and Creditor Account              |
+      | CPL B Debtor Name and Creditor Name                             |
+      | CPL C Debtor Name and Amount range 0.5                          |
+      | CPL C Debtor Name and Amount range 2.5                          |
+      | CPL D Creditor Name and Amount range 0.5                        |
+      | CPL D Creditor Name and Amount range 2.5                        |
+      | CPL E Debtor Account and Amount range 0.5                       |
+      | CPL E Debtor Account and Amount range 2.5                       |
+      | CPL E Debtor Party Identifier and Amount range 0.5              |
+      | CPL E Debtor Party Identifier and Amount range 2.5              |
+      | CPL F Creditor Account and Amount range 0.5                     |
+      | CPL F Creditor Account and Amount range 2.5                     |
+      | CPL G Debtor Address Line and Creditor Address Line             |
+      | CPL H-1 Debtor Account and Creditor Address Line                |
+      | CPL H-1 Debtor Account and Creditor City                        |
+      | CPL H-1 Debtor Party Identifier and Creditor Address Line		|
+      | CPL H-1 Debtor Party Identifier and Creditor City               |
+      | CPL H-2 Debtor Name and Creditor Address Line                   |
+      | CPL H-2 Debtor Name and Creditor City                           |
+      | CPL I-1 Debtor Address Line and Creditor Account                |
+      | CPL I-1 Debtor City and Creditor Account                        |
+      | CPL I-2 Debtor Address Line and Creditor Name                   |
+      | CPL I-2 Debtor City and Creditor Name                           |
+      | receiverbic_bic6 against Global Sanctions Entity BIC6           |
+      | receiverbic_bic6 against Local Sanctions Entity BIC6            |
+      | receiverbic_iso2 against Location ISO                           |
+      | senderbic_bic6 against Global Sanctions Entity BIC6             |
+      | senderbic_bic6 against Local Sanctions Entity BIC6              |
+      | senderbic_iso2 against Location ISO							    |
+    And I am on Main Menu
+    And I log out
+
+  @ignore
+    @22-43
+    @WLM
+    @Screens
+    @Positive
+    @Functional
+    @NetReveal
+    @SwiftScreens
+    @22SwiftScreens
+    @WLM
+    @P2
+    @EBE000320-1277
+  Scenario Outline: 22-29 Verify that alert can be found with <Check> detection check on All Alerts screen
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I switch All Alerts screen view to "Watch List Manager"
+    And I provide and submit a search criteria on All Alerts screen:
+      | field           | value        |
+      | Data Source     | SWIFT     |
+      | Detection Check | <Check Name> |
+    Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
+    And I am on Main Menu
+    And I log out
+    Examples:
+      | Check Name                                        |
+      | 22_text against Global Sanctions Individual Name  |
