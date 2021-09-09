@@ -22,4 +22,3 @@ Feature: NetReveal login permission procedure tests per user
       | test-cddsupervisor |
       | test-sanandpepsupervisor |
       | test-tfsupervisor |
-       
