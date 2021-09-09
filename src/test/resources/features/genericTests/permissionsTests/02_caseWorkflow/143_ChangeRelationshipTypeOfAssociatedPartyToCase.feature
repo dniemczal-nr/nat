@@ -28,4 +28,3 @@ Feature: Permissions - 143 - Case - Change relationship type of Associated Party
       | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

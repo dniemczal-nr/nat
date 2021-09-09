@@ -24,3 +24,5 @@ Feature: Permissions - 226 - Associated Party - Update Associated Party PEP
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

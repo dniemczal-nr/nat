@@ -31,5 +31,5 @@ Feature: Permissions - 038 - Alert - Link Employee To Current Alert
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

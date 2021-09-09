@@ -26,4 +26,3 @@ Feature: Permissions - 146 - Case - Add Note
       | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

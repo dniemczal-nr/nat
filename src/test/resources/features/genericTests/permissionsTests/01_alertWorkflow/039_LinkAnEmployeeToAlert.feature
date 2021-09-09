@@ -26,5 +26,5 @@ Feature: Permissions - 039 - Alert - Link Employee To Alert
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

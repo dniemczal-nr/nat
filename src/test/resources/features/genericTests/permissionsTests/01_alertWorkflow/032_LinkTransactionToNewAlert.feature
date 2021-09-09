@@ -28,5 +28,5 @@ Feature: Permissions - 032 - Alert - Link Transaction To New Alert
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

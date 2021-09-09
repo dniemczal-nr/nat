@@ -28,8 +28,5 @@ Feature: Permissions - 090 - Case - Link Account To New Case
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

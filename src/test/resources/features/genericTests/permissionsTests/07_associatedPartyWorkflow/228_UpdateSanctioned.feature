@@ -24,3 +24,5 @@ Feature: Permissions - 228 - Associated Party - Update Sanctioned
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -27,3 +27,5 @@ Feature: Permissions - 222 - Associated Party - Unlink Associated Party
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

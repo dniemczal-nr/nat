@@ -31,4 +31,3 @@ Feature: Permissions - 091 - Case - Link An Account
       | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

@@ -24,3 +24,5 @@ Feature: Permissions - 218 - Associated Party - Create Customer/Associated Party
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -25,3 +25,5 @@ Feature: Permissions - 220 - Associated Party - Change Relationship between Asso
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

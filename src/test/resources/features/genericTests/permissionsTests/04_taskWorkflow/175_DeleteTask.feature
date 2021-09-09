@@ -35,3 +35,5 @@ Feature:  Permissions - 175 - Tasks - Delete Task
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

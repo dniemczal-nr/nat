@@ -25,3 +25,5 @@ Feature: Permissions - 216 - Associated Party - Attach Document
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

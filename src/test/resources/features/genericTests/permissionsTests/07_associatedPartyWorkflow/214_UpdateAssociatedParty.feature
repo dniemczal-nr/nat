@@ -24,3 +24,5 @@ Feature: Permissions - 214 - Associated Party - Update Associated Party
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -27,3 +27,5 @@ Feature: Permissions - 217 - Associated Party - Remove Document
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -26,8 +26,5 @@ Feature:  Permissions - 105 - Case - Link a Card
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

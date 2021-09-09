@@ -26,3 +26,5 @@ Feature: Permissions - 210 - Associated Party - Update Associated Information
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

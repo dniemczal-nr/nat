@@ -25,5 +25,5 @@ Feature: Permissions - 006 - Alert - Remove Document
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

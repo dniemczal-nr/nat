@@ -38,3 +38,5 @@ Feature:  Permissions - 178 - Tasks - Update
       | admin                | System User |
       | test-wlminvestigator | System User |
       | test-wlmsupervisor   | System User |
+      | test-cddinvestigator | System User |
+      | test-cddsupervisor   | System User |

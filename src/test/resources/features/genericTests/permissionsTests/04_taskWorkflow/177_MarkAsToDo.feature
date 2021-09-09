@@ -32,3 +32,5 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

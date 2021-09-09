@@ -34,4 +34,3 @@ Feature: Permissions - 096 - Case - Link Account(s) To Existing Case
       | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

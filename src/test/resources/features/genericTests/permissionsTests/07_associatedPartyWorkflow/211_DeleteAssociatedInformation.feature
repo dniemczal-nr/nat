@@ -27,3 +27,5 @@ Feature: Permissions - 211 - Associated Party - Delete Associated Information
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -27,4 +27,3 @@ Feature: Permissions - 150 - Case - Send Notification
       | test-cddoddinvestigator | System User    |
       | test-cddinvestigator    | System User    |
       | test-cddsupervisor      | System User    |
-      | test-cddwlmuser         | System User    |

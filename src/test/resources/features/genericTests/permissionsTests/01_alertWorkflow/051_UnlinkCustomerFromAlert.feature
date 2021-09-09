@@ -25,5 +25,5 @@ Feature: Permissions - 051 - Alert - Unlink Customer from Alert
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

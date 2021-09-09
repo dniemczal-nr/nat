@@ -34,4 +34,3 @@ Feature: Permissions - 089 - Case - Link Customer(s) To Existing Case
       | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |
