@@ -34,4 +34,3 @@ Feature:  Permissions - 119 - Case - Link An Employee to Existing Case
       | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

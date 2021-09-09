@@ -27,8 +27,5 @@ Feature: Permissions - 140 - Case - Unlink an Employee
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

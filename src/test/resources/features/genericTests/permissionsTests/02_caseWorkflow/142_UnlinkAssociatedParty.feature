@@ -24,8 +24,5 @@ Feature: Permissions - 142 - Case - Unlink an Associated Party
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

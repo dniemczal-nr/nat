@@ -24,3 +24,5 @@ Feature: Permissions - 202 - Customer - Add or Update Customer Exemption Status
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

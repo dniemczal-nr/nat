@@ -39,4 +39,3 @@ Feature:  Permissions - 116 - Case - Link Employee(s) to Current Case
       | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

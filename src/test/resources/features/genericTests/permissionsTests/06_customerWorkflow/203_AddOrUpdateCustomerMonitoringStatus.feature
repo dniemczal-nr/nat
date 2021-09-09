@@ -24,3 +24,5 @@ Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -24,3 +24,5 @@ Feature: Permissions - 225 - Associated Party - Update Associated Party CDD Risk
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

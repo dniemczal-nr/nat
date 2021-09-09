@@ -24,8 +24,5 @@ Feature: Permissions - 138 - Case - Unlink a Transaction
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

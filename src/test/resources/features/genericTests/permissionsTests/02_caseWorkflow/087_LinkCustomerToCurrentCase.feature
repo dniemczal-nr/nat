@@ -35,4 +35,3 @@ Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
       | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

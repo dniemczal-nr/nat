@@ -28,3 +28,5 @@ Feature: Permissions - 212 - Associated Party - Copy Associated Information
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -35,4 +35,3 @@ Feature: Permissions - 094 - Case - Link Account(s) To Current Case
       | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

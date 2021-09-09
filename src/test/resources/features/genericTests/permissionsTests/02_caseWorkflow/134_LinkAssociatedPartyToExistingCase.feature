@@ -34,4 +34,3 @@ Feature: Permissions - 134 - Case - Link Associated Party(s) To Existing Case
       | test-wlmsupervisor      |
       | test-cddinvestigator    |
       | test-cddsupervisor      |
-      | test-cddwlmuser         |

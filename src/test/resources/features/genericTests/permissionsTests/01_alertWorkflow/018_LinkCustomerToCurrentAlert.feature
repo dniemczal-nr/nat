@@ -27,5 +27,5 @@ Feature: Permissions - 018 - Alert - Link Customer To Current Alert
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

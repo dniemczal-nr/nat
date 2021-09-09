@@ -28,8 +28,5 @@ Feature:  Permissions - 108 - Case - Link Card to New Case
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

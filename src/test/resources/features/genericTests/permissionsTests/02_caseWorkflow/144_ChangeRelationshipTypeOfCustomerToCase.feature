@@ -28,4 +28,3 @@ Feature: Permissions - 144 - Case - Change relationship type of Customer to Case
       | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

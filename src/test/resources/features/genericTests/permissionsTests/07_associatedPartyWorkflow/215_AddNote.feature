@@ -27,3 +27,5 @@ Feature: Permissions - 215 - Associated Party - Add Note
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

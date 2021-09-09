@@ -27,3 +27,5 @@ Feature: Permissions - 219 - Associated Party - Remove Customer/Associated Party
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

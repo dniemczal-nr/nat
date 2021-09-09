@@ -27,8 +27,5 @@ Feature: Permissions - 084 - Case - Link Customer To New Case
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

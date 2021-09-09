@@ -32,3 +32,5 @@ Feature:  Permissions - 172 - Tasks - Create Task
       | admin |
       | test-wlminvestigator |
       | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

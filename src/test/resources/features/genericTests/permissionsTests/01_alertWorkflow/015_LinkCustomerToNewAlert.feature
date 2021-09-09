@@ -27,5 +27,5 @@ Feature: Permissions - 015 - Alert - Link Customer To New Alert
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

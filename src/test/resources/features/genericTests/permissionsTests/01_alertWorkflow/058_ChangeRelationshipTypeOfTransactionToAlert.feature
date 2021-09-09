@@ -24,5 +24,5 @@ Feature: Permissions - 058 - Alert - Change relationship type of Transaction to 
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

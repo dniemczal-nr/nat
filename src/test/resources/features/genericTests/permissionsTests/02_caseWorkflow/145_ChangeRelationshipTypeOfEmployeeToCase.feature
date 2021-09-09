@@ -31,4 +31,3 @@ Feature: Permissions - 145 - Case - Change relationship type of Employee to Case
       | test-wlmsupervisor |
       | test-cddinvestigator |
       | test-cddsupervisor |
-      | test-cddwlmuser |

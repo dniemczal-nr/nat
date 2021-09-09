@@ -19,5 +19,5 @@ Feature: Permissions - 001 - Alert - Create Alert
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |
