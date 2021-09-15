@@ -93,9 +93,13 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         waits.waitForElementToBeClickableAndClick(setToProductionButton);
     }
 
-    public String getScenarioAppliesToDataLabels() {
+    public String getScenarioAppliesToDataLabels(String dataLabelCondition) {
         waits.waitForElementVisibility(scenarioAppliesToDataLabels);
-        return scenarioAppliesToDataLabels.getAttribute("innerText").trim();
+        if (dataLabelCondition.startsWith("Cash AND") || dataLabelCondition.startsWith("Corporate AND")) {
+            return scenarioAppliesToDataLabels.getText().trim();
+        } else {
+            return scenarioAppliesToDataLabels.getAttribute("innerText").trim();
+        }
     }
 
     public String getHoveredForTheDataLabel() {
