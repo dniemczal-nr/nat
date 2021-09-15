@@ -95,7 +95,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     public String getScenarioAppliesToDataLabels() {
         waits.waitForElementVisibility(scenarioAppliesToDataLabels);
-        return scenarioAppliesToDataLabels.getText().trim();
+        return scenarioAppliesToDataLabels.getAttribute("innerText").trim();
     }
 
     public String getHoveredForTheDataLabel() {
