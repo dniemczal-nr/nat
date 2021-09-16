@@ -146,7 +146,6 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
     public void selectKeyActionButton(String buttonText) {
         WebElement element = driver.findElement(By.xpath("//div[contains(@class,'collapsibleButtons')]/a"
                 + "/span[contains(text(),'" + buttonText + "')]"));
-        System.out.println("RRR is key action present: " + utils.isElementPresent(element));
         keyAction(element);
     }
 
@@ -159,8 +158,6 @@ public abstract class CaseDetailsPage<T extends CaseDetailsPage<T>> extends Comm
                 .click(action)
                 .build()
                 .perform();
-
-        System.out.println("RRR  key action clicked");
     }
 
     private void openCaseManagementSection() {
