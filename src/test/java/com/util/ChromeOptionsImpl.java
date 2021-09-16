@@ -18,9 +18,9 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("force-device-scale-factor=0.5");
         chromeOptions.addArguments("high-dpi-support=0.5");
         //}
-        chromeOptions.addArguments("--no-proxy-server");
-        chromeOptions.addArguments("--disable-dev-shm-usage");
-        chromeOptions.addArguments("--no-sandbox");
+        //chromeOptions.addArguments("--no-proxy-server");
+        //chromeOptions.addArguments("--disable-dev-shm-usage");
+        //chromeOptions.addArguments("--no-sandbox");
         return chromeOptions;
     }
 
