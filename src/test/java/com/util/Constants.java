@@ -18,6 +18,8 @@ public class Constants {
     public static final String sDBUsername = "DBUsername";
     public static final String sDBPassword = "DBPassword";
 
+    public static final String sRTHostname = "RTHostname";
+
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
