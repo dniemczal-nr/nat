@@ -1,6 +1,4 @@
-@ignore
-@REVIEW_ME
-
+@all
 @common
 @P1
 @ODD_Workflows
@@ -8,7 +6,6 @@ Feature: [BASE][P1] ODD Workflow
 
   Background:
     Given I open environment
-
 
   @DNBPLATMIG-1254
   Scenario: ODD Workflow - Check Assign action (Status: New)
@@ -18,11 +15,13 @@ Feature: [BASE][P1] ODD Workflow
     When I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I see alert status: "New"
+    When I run test for following jira stories: "DNBPLATMIG-1826"
     And I click Key Action button with label: "Assign"
     And I enter value: "test 1" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
+    And I clear step specific jiras
     And I see alert status: "Under Investigation"
     And I click on tab with label: "Alert Management"
     And I see value: "test 1" in field: "ASSIGNED_TO"
@@ -36,6 +35,14 @@ Feature: [BASE][P1] ODD Workflow
     And I click button with label: "Save"
     And I see alert status: "Under Investigation"
     And I see value: "test 1" in field: "ASSIGNED_TO"
+    And I run test for following jira stories: "DNBAPLTMIG-1922,DNBPLATMIG-2558"
+    And I click Key Action button with label: "Request For Information"
+    And I see value: "Investigation in Progress" in dropdown list with name: "REASON_CODE"
+    And I click button with label: "Save"
+    And I clear step specific jiras
+    And I see alert status: "Awaiting Information"
+    And I click on tab with label: "Alert Management"
+    And I see value: "aml analyst" in field: "ASSIGNED_TO"
     And I logout from application
     Then I am on login page
 
@@ -104,12 +111,13 @@ Feature: [BASE][P1] ODD Workflow
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I click Key Action button with label: "Assign To Me"
     And I see case status: "Under Investigation"
+    And I run test for following jira stories: "DNBPLATMIG-2583"
     And I click Key Action button with label: "Link to New Case"
-    And I click button with label: "Save"
     And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
     And I enter value: "BA86762" to text field: "DNB_REPORTING_EMPLOYEE"
     And I enter value: "Internal" to text field: "DNB_REPORTING_EXTERNAL_INST"
     And I click button with label: "Save"
+    And I clear step specific jiras
     And I see case status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
     And I see value: "Aml Investigator" in field: "ASSIGNED_TO"
@@ -118,5 +126,38 @@ Feature: [BASE][P1] ODD Workflow
     And I click button with label: "Save"
     And I see case status: "Altinn Review"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_ALTINN_REVIEW.ACTIONS"
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-1922
+  Scenario: Updated reason codes for ODD alerts
+    Then I am on login page
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "ODD Alerts"
+    When I enter value: "New" to filter field: "Status"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "2" in section name: "CDD Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    And I click Key Action button with label: "Assign To Me"
+    And I click Key Action button with label: "Close"
+    And I see value: "Customer Accepted" in dropdown list with name: "REASON_CODE"
+    And I see value: "Customer outside of strategy" in dropdown list with name: "REASON_CODE"
+    And I see value: "Erroneous Alert" in dropdown list with name: "REASON_CODE"
+    And I see value: "Red flag identified" in dropdown list with name: "REASON_CODE"
+    And I click button with label: "Cancel"
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-2894
+  Scenario: Assign To Me action in status New for Manual ODD Employee
+    Then I am on login page
+    When I log into application by login: "admin" and password: "password"
+    And I click icon button with hint: "Create New Alert"
+    And I select value: "ODD - Employee" from dropdown list with name: "DOMAIN_ID"
+    And I enter value: "Test1234" to text field: "ALERT_TEXT"
+    And I click button with label: "Continue"
+    And I enter value: "123" to text field: "ALERT_SCORE"
+    And I enter value: "01/09/2033" to text field: "DUE_DATE"
+    And I click button with label: "Save"
+    And I do not see button with label: "Assign To Me"
     And I logout from application
     Then I am on login page

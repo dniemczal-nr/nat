@@ -15,9 +15,9 @@ Feature: Common - User - Creating user groups
 #    And I generate random value in variable: "USER_NAME" with prefix: "<PREFIX>"
     And I enter value: "<LOGIN>" to text field: "LOGIN"
     And I click button with label: "Cancel"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
 #    And I click on link with text: "Users"
-#    And I select menu option: "Logout" to call screen
+#    And I logout from application
 #    Then I log into application by login: "<LOGIN>" and password: "<PASSWORD>"
     Examples:
       | LOGIN    | PASSWORD  | CONFIRM_PASSWORD | TEST_USER_FIRST_NAME              | TEST_USER_LAST_NAME | GROUP_NAME                      |

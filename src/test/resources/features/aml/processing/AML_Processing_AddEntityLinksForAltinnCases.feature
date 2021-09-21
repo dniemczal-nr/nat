@@ -7,7 +7,8 @@ Feature: [AML][P2] Processing - check: add Entity Links for Altinn Cases
   Background:
     Given I open environment
 
-  @DNBPLATMIG-613,DNBPLATMIG-1033
+  @DNBPLATMIG-613
+  @DNBPLATMIG-1033
   Scenario: Entity section - Add Entity Links for Altinn Cases
     And I log into application by login: "admin" and password: "password"
     And I create new AML Case with narrativeCase: "Test for Entity Links", type: "AML", organizationUnit: "Norway Eiendom"
@@ -92,6 +93,5 @@ Feature: [AML][P2] Processing - check: add Entity Links for Altinn Cases
 #    And I see value: "6532432" in Altinn Form
 #    And I see value: "76678346" in Altinn Form
 #    And I see value: "09878" in Altinn Form
-#    And I select menu option: "Logout" to call screen
+#    And I logout from application
 #    Then I am on login page
-

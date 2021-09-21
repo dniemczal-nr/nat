@@ -1,4 +1,3 @@
-@REVIEW_ME
 @all
 @wlm
 @P3
@@ -52,4 +51,3 @@ Feature: [WLM][P3] Screen redirection after particular actions
     And I see page with title: "Home Page"
     And I logout from application
     Then I am on login page
-

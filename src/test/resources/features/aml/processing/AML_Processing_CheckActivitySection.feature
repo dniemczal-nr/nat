@@ -7,7 +7,8 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
   Background:
     Given I open environment
 
-  @DNBPLATMIG-571,DNBPLATMIG-981
+  @DNBPLATMIG-571
+  @DNBPLATMIG-981
   Scenario:  Activities section - invisible to non-Norwegian status
     And I log into application by login: "admin" and password: "password"
     And I create new AML Case with narrativeCase: "Test for Activities tab", type: "AML", organizationUnit: "Norway Eiendom"
@@ -110,32 +111,32 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
     And I logout from application
     Then I am on login page
 
-#  @DNBPLATMIG-1070
-#  Scenario:  Activities section - There is possibility to choose change Account Role of a account that we add to a case
-#    And I log into application by login: "admin" and password: "password"
-#    And I create new AML Case with narrativeCase: "Test for Activities tab2", type: "AML", organizationUnit: "Norway Eiendom"
-#    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
-#    And I click icon button with hint: "Link an account to the Case"
-#    And I enter value: "REFACCTEST45420090106" to text field: "ACCOUNT_SOURCE_REF_ID"
-#    And I click button with label: "Search"
-#    And I click on link in row: "1" in field "ACCOUNT_SOURCE_REF_ID" in section name: "Matching Accounts"
-#    And I see value: "144010500 - AMERIRESOURCE TECHNOLOGIES INC-Z2X" in field: " PERSON_ORG_NAME"
-#    And I click icon button with hint: "Account Role", in row: "1" in field " ACCOUNT_ROLE" in section name: "Accounts"
-#    And I select value: "Fullmakt" from dropdown list with name: "ACCOUNT_ROLE"
-#    And I click element by id: "Save_spanicon"
-#    And I see value: "Fullmakt" in field: " ACCOUNT_ROLE"
-#    And I link Case to New Customer as Main Subject with customerId: "10801050000"
-#    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
-#    And I click icon button with hint: "Person/Org Number", in row: "1" in field " PERSON_ORG_NAME" in section name: "Accounts"
-#    And I select value: "10801050000 - ABD ABD AL HAFIZ" from dropdown list with name: "PERSON_ORG_NAME"
-#    And I click element by id: "Save_spanicon"
-#    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-#    And I create Altinn Report with caseReasons: "Annet"
-#    And I click Key Action button with label: "Submit to Altinn"
-#    And I click button with label: "Submit"
-#    And I go to Altinn Form
-#    And I see value: "REFACCTEST45420090106" in Altinn Form
-#    And I see value: "Fullmakt" in Altinn Form
-#    And I logout from application
-#    Then I am on login page
-
+  @DNBPLATMIG-1070
+  Scenario:  Activities section - There is possibility to choose change Account Role of a account that we add to a case
+    And I log into application by login: "admin" and password: "password"
+    And I create new AML Case with narrativeCase: "Test for Activities tab2", type: "AML", organizationUnit: "Norway Eiendom"
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Link an account to the Case"
+    And I enter value: "REFACCTEST56320090105" to text field: "ACCOUNT_SOURCE_REF_ID"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "ACCOUNT_SOURCE_REF_ID" in section name: "Matching Accounts"
+    And I see value: "144010500 - AMERIRESOURCE TECHNOLOGIES INC-Z2X" in field: " PERSON_ORG_NAME"
+    And I click icon button with hint: "Account Role", in row: "1" in field " ACCOUNT_ROLE" in section name: "Accounts"
+    And I select value: "Fullmakt" from dropdown list with name: "ACCOUNT_ROLE"
+    And I click element by id: "Save_spanicon"
+    And I see value: "Fullmakt" in field: " ACCOUNT_ROLE"
+    And I link Case to New Customer as Main Subject with customerId: "10801050000"
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Person/Org Number", in row: "1" in field " PERSON_ORG_NAME" in section name: "Accounts"
+    And I select value: "10801050000 - ABD ABD AL HAFIZ" from dropdown list with name: "PERSON_ORG_NAME"
+    And I click element by id: "Save_spanicon"
+    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    And I create Altinn Report with caseReasons: "Annet"
+    And I click Key Action button with label: "Submit to Altinn"
+    And I click button with label: "Submit"
+    When I run test for following jira stories: "DNBPLATMIG-1638"
+    And I go to Altinn Form
+    And I see value: "REFACCTEST56320090105" in Altinn Form
+    And I see value: "Fullmakt" in Altinn Form
+    And I logout from application
+    Then I am on login page

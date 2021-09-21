@@ -155,10 +155,6 @@ public class Launch {
 
         Launch launch = (Launch) o;
 
-        if (getInternalNo() != launch.getInternalNo()) {
-            return false;
-        }
-
-        return true;
+        return getInternalNo() == launch.getInternalNo();
     }
 }

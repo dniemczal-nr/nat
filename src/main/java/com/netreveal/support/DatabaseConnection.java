@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.util.Properties;
 import java.util.TimeZone;
 
+@SuppressWarnings("ConstantConditions")
 public class DatabaseConnection {
 
     protected static final Logger log = LoggerFactory.getLogger("DatabaseConnection");
@@ -87,6 +88,7 @@ public class DatabaseConnection {
         }
     }
 
+    @SuppressWarnings("unused")
     public static void closeConnection() {
         try {
             connection.close();

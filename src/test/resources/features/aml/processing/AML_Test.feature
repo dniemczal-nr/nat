@@ -17,13 +17,8 @@ Feature: [AML][P2] Processing - Test
     And I click on tab with part of label: "Matches (2) for Alert"
     And I click popup with hint: "PEP Exclusion List", in row: "1" in field "cell_DNB_WLM_ExcludeList_update_RealTime" in section id: "DNB_ListMatches"
 
-
     And I select value: "Not PEP Exclusion List" from dropdown list with name: "EXCLUSION_LIST_ID" in popup section
     And I select value: "Same person" from dropdown list with name: "CATEGORY" in popup section
     And I select value: "Test" from dropdown list with name: "COMMENT" in popup section
     And I click button with label: "Exclude" in popup section
     And I logout from application
-
-
-
-

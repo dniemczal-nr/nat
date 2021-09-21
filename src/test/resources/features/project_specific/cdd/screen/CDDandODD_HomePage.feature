@@ -7,7 +7,8 @@ Feature: [CDD][P2] CDD_ODD Home Page
   Background:
     Given I open environment
 
-  @DNBPLATMIG-636,DNBPLATMIG-2089
+  @DNBPLATMIG-636
+  @DNBPLATMIG-2089
   Scenario: I check HomePage for CDD Alerts
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I enter value: "New" to filter field: "Status"
@@ -27,7 +28,8 @@ Feature: [CDD][P2] CDD_ODD Home Page
     And I see success containing message: "Workflow action completed"
     Then I logout from application
 
-  @DNBPLATMIG-636,DNBPLATMIG-2089
+  @DNBPLATMIG-636
+  @DNBPLATMIG-2089
   Scenario: I check HomePage for ODD Alerts
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I click on tab with label: "ODD Alerts"
@@ -104,4 +106,28 @@ Feature: [CDD][P2] CDD_ODD Home Page
     And I click on select check box in row: "1" in section name: "CDD Alerts"
     And I click icon button with hint: "Assign To Me"
     And I see success containing message: "Workflow action completed"
+    Then I logout from application
+
+  @DNBPLATMIG-1704
+  @DNBPLATMIG-2467
+  Scenario: mass assign in CDD/ODD homepage
+    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+#    CDD
+    And I click on tab with label: "CDD Alerts"
+    And I enter value: "New" to filter field: "Status"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "CDD Alerts"
+    And I click on select check box in row: "1" in section name: "CDD Alerts"
+    And I click button with label: "Assign To Me"
+    And I enter value: "Under Investigation" to filter field: "Status"
+    And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
+    And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section: "CDD Alerts"
+#    ODD
+    And I click on tab with label: "ODD Alerts"
+    And I enter value: "New" to filter field: "Status"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "CDD Alerts"
+    And I click on select check box in row: "1" in section name: "CDD Alerts"
+    And I click button with label: "Assign To Me"
+    And I enter value: "Under Investigation" to filter field: "Status"
+    And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
+    And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section: "CDD Alerts"
     Then I logout from application

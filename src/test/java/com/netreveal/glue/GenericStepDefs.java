@@ -11,8 +11,8 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -33,9 +33,9 @@ import static com.google.common.truth.Truth.assertThat;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
-    public Utils utils;
     private final Generic generic;
     private final ProjectWorklowActions projectWorkflowActions;
+    public Utils utils;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -301,6 +301,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It enters a value to the given text filed - this is a name of the database column from the field definition.
      * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
      * maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
+     *
      * @param value the value can be just a string or the variable from the replacement container e.g. value="Mizgajski"
      * or value="[CUSTOMER_NAME]"
      * @param fieldName e.g. fieldName="SUBJECT_SOURCE_REF_ID"
@@ -325,6 +326,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * definition.
      * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
      * maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
+     *
      * @param value the value can be just a string or the variable from the replacement container e.g. value="Mizgajski"
      * or value="[CUSTOMER_NAME]"
      * @param fieldName e.g. fieldName="SUBJECT_SOURCE_REF_ID"
@@ -424,6 +426,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * I enter value to filter field
      * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
      * maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
+     *
      * @param value the value can be just a string or the variable from the replacement container e.g. value="Mizgajski"
      * or value="[CUSTOMER_NAME]"
      * @param shortFieldName e.g. all
@@ -528,11 +531,24 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /**
+     * It clicks a clickable element with text. It can be used when other more complicated navigating steps don't work
+     *
+     * @param text e.g. text="Search"
+     */
+    @And("^I click element by text: \"([^\"]*)\"$")
+    public void iClickElementByText(String text) throws Throwable {
+        utils.waitForElementVisibility(By.linkText(text));
+        driver.findElement(By.linkText(text)).click();
+        iWaitForProcessingEnd();
+    }
+
+    /**
      * It clicks on the link containing linkText. It's not used very often
      * <p>HTML snippet to inspect: {@code
      * <a class="DTTT_button ui-button ui-state-default ui-button saveSettingsButton"
      * id="ToolTables_WLM_AlertsSearchResults_interactiveListTable_0" title="Select to Save a new view" tabindex="1"
      * aria-controls="WLM_AlertsSearchResults_interactiveListTable"><span>Save View</span></a> }</p>
+     *
      * @param linkText e.g. linkText="Save View"
      * @throws Throwable exception
      */
@@ -579,6 +595,35 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
             Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
             ddList.selectByVisibleText(utils.getOrConvertValue(value));
+            iWaitForProcessingEnd();
+        }
+    }
+
+    /**
+     * It select one value using its part from the dropdown list having a list name listName - this is a name of the
+     * database column from the field definition. The value can be from the replacement container variable
+     * [STORED_VARIABLE]"
+     * <p>HTML snippet to inspect: {@code <select name="SUBJECT_SOURCE" id="WLM_AlertsSearch__SUBJECT_SOURCE">
+     * <option value="" selected="selected"></option>
+     * <option value="CONP">Connected Party</option>
+     * <option value="CUSTOMER">Customer</option>
+     * </select>
+     * }</p>
+     *
+     * @param value e.g. value="Customer" or value="[SUBJECT]" : SUBJECT is a name of the variable and "[]" makes
+     * function to treat SUBJECT as variable and get it from replacement container.
+     * @param listName e.g. listName="SUBJECT_SOURCE"
+     * @throws Throwable exception
+     */
+    @And("^I select part of value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
+    public void iSelectPartOfValueFromDropdownListWithName(String value, String listName) throws Throwable {
+        if (value.isEmpty()) {
+            iSelectFirstValueFromDropdownListWithName(listName);
+        } else {
+            utils.waitForElementVisibility(By.name(listName));
+            String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
+            driver.findElement(By.xpath(xpath)).click();
+            driver.findElement(By.xpath("//option[contains(@value,(" + utils.getOrConvertValue(value) + "))]")).click();
             iWaitForProcessingEnd();
         }
     }
@@ -1066,8 +1111,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     comment = "AT Comment";
                 }
 
-                if (driver.findElements(By.xpath(utils.getLocatorPropValue(
-                        "XPATH_WORKFLOW_ACTION_SECTION_HORIZONTAL")))
+                if (driver.findElements(By.xpath(utils.getLocatorPropValue("XPATH_WORKFLOW_ACTION_SECTION_HORIZONTAL")))
                         .size() > 0) {
                     //                iSelectValueFromDropdownListWithName(actionName, "workflowActionId");
                     //                if (!reason.isEmpty()) {
@@ -1079,8 +1123,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 }
                 if (!assignTo.isEmpty()) {
                     // Click button - may be collapsed
-                    String xpath = String.format(utils.getLocatorPropValue(
-                            "XPATH_BUTTON_LABEL"), actionName);
+                    String xpath = String.format(utils.getLocatorPropValue("XPATH_BUTTON_LABEL"), actionName);
                     WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
                     JavascriptExecutor executor = (JavascriptExecutor) driver;
                     executor.executeScript("arguments[0].click();", element);
@@ -1150,8 +1193,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It clicks on the button with the label.
      * <p>HTML snippet to inspect: {
      * <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.test('WLM_AlertsSearchForm');"><span
-     * id="Search_spanicon" style="">Search</span></a>
-     * }</p>
+     * id="Search_spanicon" style="">Search</span></a> }</p>
      *
      * @param label e.g. label="Search"
      * @throws Throwable exception
@@ -1178,22 +1220,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      */
     @And("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String label) throws Throwable {
-        String plusSign = "//div[span[@class='SectionDivider '][contains(text(),'" + label
-                + "')]]//img[contains(@src,'plus')]";
-        boolean isSectionOpened = driver.findElements(By.xpath(plusSign)).isEmpty();
+        String minusSign = "//div[span[@class='SectionDivider '][contains(text(),'" + label
+                + "')]]//img[contains(@src,'minus')]";
+        boolean isSectionOpened = driver.findElements(By.xpath(minusSign)).isEmpty();
         if (isSectionOpened) {
             String xpath = "//div[span[@class='SectionDivider '][contains(text(),'" + label + "')]]//img";
             driver.findElement(By.xpath(xpath)).click();
         }
     }
 
-
     /**
      * It clicks on the button with the label in popup section.
      * <p>HTML snippet to inspect: {
      * <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.test('WLM_AlertsSearchForm');"><span
-     * id="Search_spanicon" style="">Search</span></a>
-     * }</p>
+     * id="Search_spanicon" style="">Search</span></a> }</p>
      *
      * @param label e.g. label="Search"
      * @throws Throwable exception
@@ -1218,8 +1258,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It clicks on the icon button with the hint in popup section.
      * <p>HTML snippet to inspect: {
      * <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.test('WLM_AlertsSearchForm');"><span
-     * id="Search_spanicon" style="">Search</span></a>
-     * }</p>
+     * id="Search_spanicon" style="">Search</span></a> }</p>
      *
      * @param hint e.g. hint="Search"
      * @throws Throwable exception
@@ -1243,8 +1282,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It check if button with label is available. Expected result: False.
      * <p>HTML snippet to inspect: {
      * <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.test('WLM_AlertsSearchForm');"><span
-     * id="Search_spanicon" style="">Search</span></a>
-     * }</p>
+     * id="Search_spanicon" style="">Search</span></a> }</p>
      *
      * @param label e.g. label="Search"
      * @throws Throwable exception
@@ -1252,7 +1290,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @And("^I do not see button with label: \"([^\"]*)\"$")
     public void iDoNotSeeButtonWithLabel(String label) throws Throwable {
         String xpath = ".//input[@value='" + label + "'] | .//button[text()='" + label + "'] | .//a[@title='" + label
-                + "']/span[text()='" + label + "']";
+                + "']/span[text()='" + label + "'] | .//span[text()='" + label + "']";
         if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
             throw new Exception(label + " was found while it should not be available.");
         }
@@ -1283,8 +1321,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It check if button with label is available. Expected result: True.
      * <p>HTML snippet to inspect: {
      * <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.test('WLM_AlertsSearchForm');"><span
-     * id="Search_spanicon" style="">Search</span></a>
-     * }</p>
+     * id="Search_spanicon" style="">Search</span></a> }</p>
      *
      * @param hint e.g. hint="Link Employee"
      * @throws Throwable exception
@@ -1305,8 +1342,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * send a file should be in the form <input type="file">
      * <p>HTML snippet to inspect: {
      * <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.test('WLM_AlertsSearchForm');"><span
-     * id="Search_spanicon" style="">Search</span></a>
-     * }</p>
+     * id="Search_spanicon" style="">Search</span></a> }</p>
      *
      * @param fileName e.g. fileName="test.txt"
      * @param buttonName e.g. buttonName="Choose File" //     * @param absolutePathToMyFile e.g.
@@ -1381,8 +1417,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It clicks element with label e.g menu item in the view
      * <p>HTML snippet to inspect: {@code
      * <a class="" id="EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_Toolbar_Item_ContextSwitch_Alert1"
-     * title="Select Generic View" onclick="submitButton1820_2125_2434(this)">
-     * <span id
+     * title="Select Generic View" onclick="submitButton1820_2125_2434(this)"> <span id
      * ="EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_Item_ContextSwitch_Alert1_spanicon"
      * style="">Generic</span>
      * </a>}</p>
@@ -1409,8 +1444,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It clicks element with label in section namee.g menu item in the view
      * <p>HTML snippet to inspect: {@code
      * <a class="" id="EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Item_ContextSwitch_Alert1"
-     * title="Select Generic View" onclick="submitButton1820_2125_2434(this)">
-     * <span id
+     * title="Select Generic View" onclick="submitButton1820_2125_2434(this)"> <span id
      * ="EIM_buttonSection_14_context_alertEIM_ContextSwitch_Alert_GenEIM_Toolbar_Item_ContextSwitch_Alert1_spanicon"
      * style="">Generic</span>
      * </a>}</p>
@@ -1841,8 +1875,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It clicks on the icon button which has only a hint.
      * <p>HTML snippet to inspect: {@code
-     * <a class="iconbutton right toolbar-right" onclick="return cursorWait(this);"
-     * href="/netreveal/screen/view
+     * <a class="iconbutton right toolbar-right" onclick="return cursorWait(this);" href="/netreveal/screen/view
      * .do?secure=l9QJ7LCm4HaG-J6Sf4Kk9bQ_ygTwoKO8CbpTqevRyNvVZby7gcAdU4TZAFHAmmcOgCPKP5DxSa2g7d4NQzHd3i3Q7K0*"
      * id="back" accesskey="B" title="[Alt+B] Back">
      * <img src="/netreveal/imgs/toolbar-back.png" alt="Back "></a>}</p>
@@ -1861,8 +1894,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It clicks on the arrow icon button which has only a hint.
      * <p>HTML snippet to inspect: {@code
-     * <a class="iconbutton right toolbar-right" onclick="return cursorWait(this);"
-     * href="/netreveal/screen/view
+     * <a class="iconbutton right toolbar-right" onclick="return cursorWait(this);" href="/netreveal/screen/view
      * .do?secure=l9QJ7LCm4HaG-J6Sf4Kk9bQ_ygTwoKO8CbpTqevRyNvVZby7gcAdU4TZAFHAmmcOgCPKP5DxSa2g7d4NQzHd3i3Q7K0*"
      * id="back" accesskey="B" title="[Alt+B] Back">
      * <img src="/netreveal/imgs/toolbar-back.png" alt="Back "></a>}</p>
@@ -1881,8 +1913,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It clicks on the icon button which has only a hint.
      * <p>HTML snippet to inspect: {@code
-     * <a class="iconbutton right toolbar-right" onclick="return cursorWait(this);"
-     * href="/netreveal/screen/view
+     * <a class="iconbutton right toolbar-right" onclick="return cursorWait(this);" href="/netreveal/screen/view
      * .do?secure=l9QJ7LCm4HaG-J6Sf4Kk9bQ_ygTwoKO8CbpTqevRyNvVZby7gcAdU4TZAFHAmmcOgCPKP5DxSa2g7d4NQzHd3i3Q7K0*"
      * id="back" accesskey="B" title="[Alt+B] Back">
      * <img src="/netreveal/imgs/toolbar-back.png" alt="Back "></a>}</p>
@@ -1902,8 +1933,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It clicks on the tab with the given label.
      * <p>HTML snippet to inspect: {@code
-     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form',
-     * null, null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
+     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form', null,
+     * null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
      * href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
      *
      * @param label e.g. label="Audit Log"
@@ -1919,8 +1950,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It checks invisibility of tab with give label.
      * <p>HTML snippet to inspect: {@code
-     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form',
-     * null, null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
+     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form', null,
+     * null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
      * href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
      *
      * @param label e.g. label="Audit Log"
@@ -1934,8 +1965,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It clicks on the tab with part of the label.
      * <p>HTML snippet to inspect: {@code
-     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form',
-     * null, null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
+     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form', null,
+     * null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
      * href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
      *
      * @param label e.g. label="Audit Log"
@@ -1951,8 +1982,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * Store numeric value from tab with label.
      * <p>HTML snippet to inspect: {@code
-     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form',
-     * null, null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
+     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form', null,
+     * null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
      * href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
      *
      * @param label e.g. label="Audit Log (1234)" 1234 will be stored as label
@@ -1969,8 +2000,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It clicks on the tab with the given label.
      * <p>HTML snippet to inspect: {@code
-     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form',
-     * null, null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
+     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form', null,
+     * null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
      * href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
      *
      * @param name e.g. name="Force Change Password:"
@@ -1998,8 +2029,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It see the tab with the given label.
      * <p>HTML snippet to inspect: {@code
-     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form',
-     * null, null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
+     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form', null,
+     * null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
      * href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
      *
      * @param label e.g. label="Case Details"
@@ -2014,8 +2045,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It see the tab with the given label and given id.
      * <p>HTML snippet to inspect: {@code
-     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form',
-     * null, null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
+     * <a onclick="if (!abCommon.promptForUnsavedChanges(abTabs.test('WLM_AlertAuditLog_EimInt_v46')+'Form', null,
+     * null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
      * href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
      *
      * @param label e.g. label="Case Details"
@@ -2063,8 +2094,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 String sectionFullName = section.getText();
                 String sectionExpectedName = name + "(" + counter + ")";
                 if (!sectionExpectedName.equals(sectionFullName)) {
-                    Assert.fail("Section with given counter was not found"
-                            + "\nExpected name: " + sectionExpectedName
+                    Assert.fail("Section with given counter was not found" + "\nExpected name: " + sectionExpectedName
                             + "\nFound: " + sectionFullName);
                 }
             } else {
@@ -2356,6 +2386,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @And("I check override risk level column")
+    public void iCheckOverrideRiskLevelColumn() {
+        String isOverrided = driver.findElement(By.xpath("(//td[@class='cell_DNB_CDD_OverridesInPillar'])[1]"))
+                .getText();
+        if (isOverrided.equals("Yes")) {
+            assertThat(driver.findElement(By.xpath("//tr[@id='DNB_CDDScoreContributionListOvrrow0']/td[@class"
+                    + "='platformRedBackground cell_DNB_CDD_InitialPillarRiskLevel']")).getText().equals("HIGH"));
+        } else if (isOverrided.equals("No")) {
+            assertThat(driver.findElement(By.xpath("//tr[@id='DNB_CDDScoreContributionListNoOvrrow0']"
+                    + "/td[@class='platformGreenBackground cell_DNB_CDD_InitialPillarRiskLevel']")).getText()
+                    .equals("LOW"));
+        }
+    }
+
     /**
      * It checks if the given value is in the given dropdown field. If no the step (scenario) will fail. The field name
      * is a name of the database column from the field definition.
@@ -2443,9 +2487,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @And("^I see part of value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeePartOfValueInFieldWithLabel(String partOfValue, String fieldName) throws Throwable {
         String xpath = ".//input[@name='" + fieldName + "'] | .//textarea[@name='" + fieldName
-                + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='" + fieldName
-                + "'] | .//span/input[@name='" + fieldName + "'] | .//span/label[text()='" + fieldName
-                + "'] | .//td[contains(@class='" + fieldName + "')]";
+                + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='" + fieldName + "'] | "
+                + ".//span/input[@name='" + fieldName + "'] | .//h1[@id='" + fieldName + "'] | .//span/label[text()"
+                + "='" + fieldName + "'] | .//td[contains(@class='" + fieldName + "')] ";
         utils.waitForElementVisibility(By.xpath(xpath));
         String text = ".//span[contains(text(),'" + partOfValue + "')] | .//td/textarea[contains(text(),'" + partOfValue
                 + "')]";
@@ -2549,6 +2593,29 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @And("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
     public void iSeeValueInDropdownListWithName(String value, String dropdownName) throws Throwable {
         Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
+        WebElement option = select.getFirstSelectedOption();
+        String defaultItem = option.getText();
+    }
+
+
+    /**
+     * It checks if part of the given value is in the given dropdown list. If no the step (scenario) will fail. The
+     * dropdown name  is a name of the database column from the dropdown definition.
+     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000"
+     * name="ALERT_IDENTIFIER">}</p>
+     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
+     * name="COMMENT" >Text area value</textarea>}</p>
+     *
+     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between
+     * angle brackets {@code <textarea>Text area value</textarea>}
+     * @param dropdownName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
+     * @throws Throwable exception
+     */
+
+    @And("^I see part of value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
+    public void iSeePartOfValueInDropdownListWithName(String value, String dropdownName) throws Throwable {
+        Select select = new Select(driver.findElement(
+                By.xpath(".//select[@name='" + dropdownName + "']/" + "option[contains(text(),'" + value + "')]")));
         WebElement option = select.getFirstSelectedOption();
         String defaultItem = option.getText();
     }
@@ -2692,9 +2759,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.waitForElementVisibility(By.xpath(xpath));
 
         for (int i = 0; i < section.findElements(By.xpath(xpath)).size(); i++) {
-            String element =
-                    section.findElement(By.xpath("(//td[contains(@class,'ALERT_IDENTIFIER ')])[" + i + 1 + "]"))
-                            .getText();
+            String element = section
+                    .findElement(By.xpath("(//td[contains(@class,'ALERT_IDENTIFIER ')])[" + i + 1 + "]")).getText();
             assertThat(savedList.contains(element));
         }
     }
@@ -2814,7 +2880,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         //        String convertedValue = utils.getOrConvertValue(xpath);
         //        assertThat(statusName).contains(utils.getOrConvertValue(convertedValue));
         String currentStatus = "";
-        String xpath = ".//h3/a[@id='EIM_AlertKeyActiontab'] | .//h3/a[@id='WLM_BatchAlert_Actions_EimInt_v47tab']";
+        String xpath = ".//h3/a[@id='EIM_AlertKeyActiontab'] | .//h3/a[@id='WLM_BatchAlert_Actions_EimInt_v47tab'] |"
+                + " .//h3/a[@id='DNB_WLM_RTAlertDetails_DropDownActionstab']";
         WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
         currentStatus = element.getText().substring(0, element.getText().indexOf(":"));
         assertThat(currentStatus).matches(statusName);
@@ -2982,7 +3049,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      */
     @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in form name: \"([^\"]*)\"$")
     public void iSeeValueInFieldInRowInFormName(String expectedValue, String fieldName, String rowNumber,
-                                                 String formName) throws Throwable {
+                                                String formName) throws Throwable {
         // there are two types of tables, need to handle both in xpath
         //ROW_NUMBER is predefined variable to store row number in replacement container
         int finalRowNumber = utils.getRowNumber(rowNumber);
@@ -3091,6 +3158,31 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             String text = currentRow.findElement(By.xpath(".//td[" + columnNo + "]")).getText();
             assertThat(text.trim()).isEmpty();
 
+        }
+    }
+
+    /**
+     * It checks if the column in any row on section does not contain certain value. If so the step (scenario) will
+     * fail.
+     * There are two ways to find the section name used in the application builder. The field name  is a name of the
+     * database column from the fieldName definition.
+     *
+     * @param columnName e.g. fieldName="ALERT_IDENTIFIER"
+     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
+     */
+    @And("^I do not see certain value: \"([^\"]*)\" in column name: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    public void iDoNotSeeCertainValueInColumnNameInRowInSection(String value, String columnName,
+                                                                String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        WebElement column = utils.waitForElementVisibility(By.xpath(
+                ".//th[@scope='col' and contains(.,'" + columnName + "')] | .//th[contains(.,'" + columnName + "')]"));
+
+        int columnNo = section.findElements(By.xpath(
+                ".//th[@scope='col' and contains(.,'" + columnName + "')]/preceding-sibling::th | .//th[contains(.,'"
+                        + columnName + "')]/preceding-sibling::th")).size() + 1;
+        for (WebElement currentRow : column.findElements(By.xpath("./../following-sibling::tr"))) {
+            String text = currentRow.findElement(By.xpath(".//td[" + columnNo + "]")).getText();
+            assertThat(!(text.trim()).equals(value));
         }
     }
 
@@ -3810,9 +3902,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It checks if the value is displayed in the given table. Step (scenario) will fail if value is not displayed. Step
-     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME
-     *        | ROW NUMBER | SECTION NAME |-- this row will be omitted | Test           | cell_EIM_AuditComment    |
-     * 1      |    Audit Log | | Add Comment    | STATUS_ID                |     1      |    Audit Log |
+     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME | ROW
+     * NUMBER | SECTION NAME |-- this row will be omitted | Test           | cell_EIM_AuditComment    | 1      |
+     * Audit Log | | Add Comment    | STATUS_ID                |     1      |    Audit Log |
      *
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
@@ -3833,9 +3925,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It checks if the value is displayed in the given table. Step (scenario) will fail if value is not displayed. Step
-     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME
-     *        |    TABLE ID     | ROW NUMBER |-- this row will be omitted | Test           | cell_EIM_AuditComment    |
-     * 234325      |     1      | | Add Comment    | STATUS_ID                |     325455      |     1      |
+     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME |
+     * TABLE ID     | ROW NUMBER |-- this row will be omitted | Test           | cell_EIM_AuditComment    | 234325
+     * |     1      | | Add Comment    | STATUS_ID                |     325455      |     1      |
      *
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
@@ -3855,9 +3947,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It checks if the value is displayed in the given table. Step (scenario) will fail if value is not displayed. Step
-     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME
-     *        |  ROW NUMBER |-- this row will be omitted | Test           | cell_EIM_AuditComment    |      1      | |
-     * Add Comment    | STATUS_ID                |     1       |
+     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME |  ROW
+     * NUMBER |-- this row will be omitted | Test           | cell_EIM_AuditComment    |      1      | | Add Comment
+     * | STATUS_ID                |     1       |
      *
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
@@ -3877,10 +3969,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It checks if the value is displayed in the given table. Step (scenario) will fail if value is not displayed. Step
-     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME
-     *        | ROW NUMBER | SECTION ID                         |-- this row will be omitted | Test           |
-     * cell_EIM_AuditComment    |     1      |    DNB_EIM_65_AlertAuditLogResults | | Add Comment    | STATUS_ID
-     * |     1      |    DNB_EIM_65_AlertAuditLogResults |
+     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME | ROW
+     * NUMBER | SECTION ID                         |-- this row will be omitted | Test           | cell_EIM_AuditComment
+     *    |     1      |    DNB_EIM_65_AlertAuditLogResults | | Add Comment    | STATUS_ID |     1      |
+     * DNB_EIM_65_AlertAuditLogResults |
      *
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
@@ -3900,9 +3992,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It checks if the value is displayed in the given specific table. Step (scenario) will fail if value is not
-     * displayed. Step bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE
-     *    | FIELD NAME    | ROW NUMBER |   SECTION NAME  |-- this row will be omitted | 123456789             |  acctno
-     * |     1      |  Parsed Fields  | | 317 Prospect Avenue   |   addr        |     1      |  Parsed Fields  |
+     * displayed. Step bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE | FIELD NAME
+     *    | ROW NUMBER |   SECTION NAME  |-- this row will be omitted | 123456789             |  acctno |     1      |
+     * Parsed Fields  | | 317 Prospect Avenue   |   addr        |     1      |  Parsed Fields  |
      *
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
@@ -3923,9 +4015,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It checks if the value is displayed in the given field. Step (scenario) will fail if value is not displayed. Step
-     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME
-     *        |-- this row will be omitted | Test           | cell_EIM_AuditComment    | | Add Comment    | STATUS_ID
-     * |
+     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME |--
+     * this row will be omitted | Test           | cell_EIM_AuditComment    | | Add Comment    | STATUS_ID |
      *
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
@@ -3944,9 +4035,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It checks if the value is displayed in the given field. Step (scenario) will fail if value is not displayed. Step
-     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME
-     *        | SECTION_NAME     | -- this row will be omitted | Test           | cell_EIM_AuditComment    | Alert
-     * Management | | Add Comment    | STATUS_ID                | Alert Management |
+     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME |
+     * SECTION_NAME     | -- this row will be omitted | Test           | cell_EIM_AuditComment    | Alert Management | |
+     * Add Comment    | STATUS_ID                | Alert Management |
      *
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
@@ -4309,6 +4400,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @And("^I see any element with id: \"([^\"]*)\"$")
     public void iSeeAnyElementId(String elementId) throws Throwable {
         int isPresent = driver.findElements(By.xpath(".//*[contains(@id,'" + elementId + "')]")).size();
+        assertThat(isPresent > 0);
+    }
+
+    /**
+     * It checks if the element with class does exist. If not the step (scenario) will fail.
+     *
+     * @param elementClass e.g. class="DNB_WLM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button_120"
+     */
+    @And("^I see any element with class: \"([^\"]*)\"$")
+    public void iSeeAnyElementClass(String elementClass) throws Throwable {
+        int isPresent = driver.findElements(By.xpath(".//*[contains(@class,'" + elementClass + "')]")).size();
         assertThat(isPresent > 0);
     }
 
@@ -4743,8 +4845,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.openPlusMinusIcon();
         if (driver.findElements(By.xpath("//a[span[text()='" + columnName + "']]/input")).size() > 0) {
             if (!driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]/input")).isSelected()) {
-                waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath("//a[span[text()='" + columnName
-                        + "']]")));
+                waits.waitForElementToBeClickableAndClick(
+                        driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]")));
                 WebElement element = driver.findElement(By.xpath("//a[span[text()='" + columnName + "']]"));
                 Actions actions = new Actions(driver);
                 actions.moveToElement(element).moveByOffset(-100, 0).click().build().perform();
@@ -4754,12 +4856,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /**
-     * It checks if the value is displayed in the given table.
-     * Step (scenario) will fail if value is not displayed.
-     * Step bases on dataTable so first row is treated as header and it is omitted, e.g.
-     * | VALUE          | FIELD NAME               | ROW NUMBER | SECTION NAME     |-- this row will be omitted
-     * | Test           | cell_EIM_AuditComment    |     1      |    DNB_EIM_65_AlertAuditLogResults |
-     * | Add Comment    | STATUS_ID                |     1      |    DNB_EIM_65_AlertAuditLogResults |
+     * It checks if the value is displayed in the given table. Step (scenario) will fail if value is not displayed. Step
+     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME
+     *        | ROW NUMBER | SECTION NAME     |-- this row will be omitted | Test           | cell_EIM_AuditComment    |
+     *     1      |    DNB_EIM_65_AlertAuditLogResults | | Add Comment    | STATUS_ID                |     1      |
+     * DNB_EIM_65_AlertAuditLogResults |
      *
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
@@ -4768,11 +4869,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeFollowingValuesInTableInSectionName(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
-                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")), valueRow
-                        .get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")),
+                        valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
             } catch (org.openqa.selenium.StaleElementReferenceException ex) {
-                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")), valueRow
-                        .get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
+                iSeeValueInFieldInRowInSectionName(utils.getOrConvertValue(valueRow.get("VALUE")),
+                        valueRow.get("FIELD NAME"), valueRow.get("ROW NUMBER"), valueRow.get("SECTION NAME"));
             }
         }
     }

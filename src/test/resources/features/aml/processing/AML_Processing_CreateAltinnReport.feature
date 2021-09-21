@@ -8,6 +8,7 @@ Feature: [AML][P2] Processing - In Create Altinn Report, there is possible to se
     Given I open environment
 
   @DNBPLATMIG-576
+  @DNBPLATMIG-2633
   Scenario:  Create Altinn Report - Create new case and in Altinn Case Report select many values from Reason-codes fields and check this data in Reporting Institution
     When I log into application by login: "admin" and password: "password"
     And I create new AML Case with narrativeCase: "Test test Create Altinn Report", type: "AML - Manual", organizationUnit: "Norway Eiendom"
@@ -69,7 +70,9 @@ Feature: [AML][P2] Processing - In Create Altinn Report, there is possible to se
     And I select values: "Konkurskriminalitet|Arbeidslivskriminalitet" from multi-choice list with name: "INTERNAL_CASE_REASON_STRAFF"
     And I select value: "E - pengeforetak" from dropdown list with name: "INTERNAL_CASE_REASON_PRODUKT"
     And I select values: "Dokumentfalsk|CEO/BEC Fraud|Sosialmanipulering" from multi-choice list with name: "INTERNAL_CASE_REASON_MODUS"
-    And I select values: "Kontaktet annet finansforetak|Sendt anbefaling FO" from multi-choice list with name: "INTERNAL_CASE_REASON_TILTAK"
+    When I run test for following jira stories: "DNBPLATMIG-2332"
+    And I select values: "Kontaktet annet finansforetak|Sendt anbefaling FO|Rapportert på annet forhold enn indika" from multi-choice list with name: "INTERNAL_CASE_REASON_TILTAK"
+    And I clear step specific jiras
     And I click button with label: "Save"
     When I run test for following jira stories: "DNBPLATMIG-1039"
     And I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
@@ -80,6 +83,6 @@ Feature: [AML][P2] Processing - In Create Altinn Report, there is possible to se
     And I see value: "Arbeidslivskriminalitet, Konkurskriminalitet" in field: "IREASON_STRAFF"
     And I see value: "E - pengeforetak" in field: "IREASON_PRODUKT"
     And I see value: "CEO/BEC Fraud, Dokumentfalsk, Sosialmanipulering" in field: "IREASON_MODUS"
-    And I see value: "Kontaktet annet finansforetak, Sendt anbefaling FO" in field: "IREASON_TILTAK"
+    And I see value: "Kontaktet annet finansforetak, Sendt anbefaling FO, Rapportert på annet forhold enn indika" in field: "IREASON_TILTAK"
     And I logout from application
     Then I am on login page

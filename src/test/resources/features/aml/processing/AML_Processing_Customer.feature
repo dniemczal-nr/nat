@@ -46,9 +46,8 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
     And I click button with label: "Search"
 #    And I see value: "Creating Associated Information 'Addresses'" in field: "cell_EIM_CommentText" in row: "1" in section id: "EIM_CustHistoryAuditLogMatchingListtab"
     And I see at least: "1" rows in section: "EIM_CustHistoryAuditLogMatchingListtab"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
-
 
 #  @DNBPLATMIG-984,DNBPLATMIG-971,DNBPLATMIG-692,DNBPLATMIG-693,DNBPLATMIG-533
 #  Scenario:  Customer - Holistic customer view - See all alerts on customer and alert
@@ -78,7 +77,7 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
 #    And I hove over element with title: "Alert Details"
 #    And I click on link with text: "Subjects"
 #    And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
-#    And I select menu option: "Logout" to call screen
+#    And I logout from application
 #    And I log into application by login: "test_aml_control" and password: "Password1"
 #    And I go to Customer with name: "%CHADWICK BOSEMAN%"
 #    And I click on tab with label: "Alerts"
@@ -94,9 +93,8 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
 #    And I see value: "Norway LC" in field: " ORGUNIT" in row: "1" in section name: "Open AML Alerts"
 #    And I click on tab with label: "All Orgs"
 #    And I see value: "Chile LC" in field: " ORGUNIT" in row: "1" in section name: "All Orgs"
-#    And I select menu option: "Logout" to call screen
+#    And I logout from application
 #    Then I am on login page
-
 
   @DNBPLATMIG-1766
   Scenario: I check Holistic Customer View
@@ -124,6 +122,7 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
     And I go to Customer with id: "5127938123" and name: "%ASALA"
     And I click on tab with label: "Alerts"
     And I check if all alerts are on saved list: "[ALERT_IDENTIFIER]" in section name: "All Alerts"
+    When I run test for following jira stories: "DNBPLATMIG-2603"
     And I can see only alerts with DOMAINS and ORG_UNITS like:
       | DOMAINS                   | ORG_UNITS  |
       | AML                       | Chile LC   |
@@ -131,7 +130,7 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
       | AML - Suspicious Activity | Chile LC   |
       | AML - External            | Chile LC   |
       | WLM                       | Norway LC  |
-      | Sanctions & PEP           | Norway LC  |
+      | WLM - Sanction & PEP           | Norway LC  |
       | Transaction Filtering     | Norway LC  |
       | CDD - ODD                 | Norway SME |
       | CDD - Customer Acceptance | Norway PB  |
@@ -161,10 +160,9 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
     And I check if all alerts are on saved list: "[ALERT_IDENTIFIER]" in section name: "WLM - All Orgs"
     And I can see only alerts with DOMAINS and ORG_UNITS like:
        | DOMAINS      | ORG_UNITS   |
-      | Sanctions & PEP | WLM Norway |
-      | Sanctions & PEP | Germany LC |
-      | Sanctions & PEP | UK LC      |
-      | Sanctions & PEP | Norway SME |
+      | WLM - Sanction & PEP | WLM Norway |
+      | WLM - Sanction & PEP | Germany LC |
+      | WLM - Sanction & PEP | UK LC      |
+      | WLM - Sanction & PEP | Norway SME |
     And I logout from application
     When I am on login page
-

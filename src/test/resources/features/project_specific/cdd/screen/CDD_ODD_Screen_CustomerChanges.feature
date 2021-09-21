@@ -1,6 +1,4 @@
-@ignore
-@REVIEW_ME
-
+@all
 @cdd_odd
 @P2
 @CDD_ODD_AlertDetails
@@ -10,10 +8,19 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
     Given I open environment
 
   @DNBPLATMIG-34
+  @DNBPLATMIG-2733
   Scenario: New fields in Search for Customers screen
     When I log into application by login: "admin" and password: "password"
     When I run test for following jira stories: "DNBPLATMIG-1627"
     And I select menu option: "Back Office->Subjects->Customers" to call screen
+    When I run test for following jira stories: "DNBPLATMIG-2733"
+    And I select value: "Contact Person" from dropdown list with name: "CUSTOMER_CATEGORY_CODE"
+    And I click button with label: "Search"
+    And I see value: "Contact Person" in field: " CUSTOMER_CATEGORY" in row: "1" in section: "Matching Customers"
+    And I select value: "Third Party" from dropdown list with name: "CUSTOMER_CATEGORY_CODE"
+    And I click button with label: "Search"
+    And I see value: "Third Party" in field: " CUSTOMER_CATEGORY" in row: "1" in section: "Matching Customers"
+    And I clear step specific jiras
     And I enter value: "%A%" to text field: "CUSTOMER_NAME"
     And I click section with label: "Supplementary Attributes"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGUNIT_ID"
@@ -32,7 +39,6 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
       | Norway Eiendom | ORGUNIT_CODE | 1          | Matching Customer |
     And I click button with label: "Clear"
     And I logout from application
-
 
   @DNBPLATMIG-34
   Scenario: Check functionalities in CDD Risk tab and CDD Risk All Orgs tab
@@ -96,6 +102,9 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
     And I click on tab with label: "CDD Alerts"
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "CDD Alerts"
     And I click on tab with label: "CDD Risk"
+    When I run test for following jira stories: "DNBPLATMIG-2752"
+    And I check override risk level column
+    And I clear step specific jiras
     When I run test for following jira stories: "DNBPLATMIG-1993"
     And I store numeric value from tab with part of the label: "Score Contributions"
     And I see value: "[Score Contributions]" in text field: "FINAL_RISK_SCORE"

@@ -1,5 +1,4 @@
-@ignore
-@REVIEW_ME
+@all
 @cdd
 @P1
 @AuditLogScreen
@@ -10,7 +9,7 @@ Feature: [CDD][P1] Test Cases for Audit Log screen
 
   @DNBPLATMIG-1189
   Scenario: Check if all needed sections are visible in “Audit Log” screen
-    When I log into application by login: "admin" and password: "pasword"
+    When I log into application by login: "admin" and password: "password"
     And I select menu option: "Scenario Manager - CDD->Conditions for Generating Alerts" to call screen
     And I click element by id: "DNB_CDD_MatchingConditionsDNB_CDD_DeleteAlertRules_AuditLog2_spanicon"
     And I see section with name: "Search Audit Log"
@@ -73,7 +72,3 @@ Feature: [CDD][P1] Test Cases for Audit Log screen
 #    And I see value: "admin lastname" in field: "cell_DNB_CDD_AuditLog_PerformedBy" in row: "1" in section: "Audit Log"
 #    And I logout from application
 #    Then I am on login page
-
-
-
-

@@ -1,5 +1,4 @@
-@ignore
-@REVIEW_ME
+@all
 @common
 @P2
 @StandardListManager
@@ -57,5 +56,3 @@ Feature: [AML][P2] Screen - Standard List Manager
 #    And I see te
     And I logout from application
     Then I am on login page
-
-    

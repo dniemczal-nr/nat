@@ -1,5 +1,4 @@
-@ignore
-@REVIEW_ME
+@all
 @common
 @P2
 @CDD_PerformedBy
@@ -14,6 +13,9 @@ Feature: [CDD][P2] Processing - Performed By
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "10701050000"
     And I click on tab with label: "CDD Risk"
+    When I run test for following jira stories: "DNBPLATMIG-1865"
+    And I see value: "View" in row: "1" in field with header: "RT XML Report" in section name: "Customer CDD Risk History"
+    And I clear step specific jiras
     And I click button with label: "Rescore"
     And I enter value: "New Rescore" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section
@@ -26,6 +28,9 @@ Feature: [CDD][P2] Processing - Performed By
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I go to Customer with id: "10701050000"
     And I click on tab with label: "CDD Risk"
+    When I run test for following jira stories: "DNBPLATMIG-2752"
+    And I check override risk level column
+    And I clear step specific jiras
     And I click button with label: "Rescore"
     And I enter value: "New Rescore 2" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section
@@ -42,4 +47,3 @@ Feature: [CDD][P2] Processing - Performed By
       | Aml Investigator | cell_EIM_CustHistoryAuditLogMatchingList_performedBy | 1          | Audit Log    |
       | admin lastname   | cell_EIM_CustHistoryAuditLogMatchingList_performedBy | 1          | Audit Log    |
     And I logout from application
-

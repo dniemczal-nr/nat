@@ -1,5 +1,4 @@
-@ignore
-@REVIEW_ME
+@all
 @wlm
 @P2
 @BatchWLMAlerts
@@ -8,7 +7,8 @@ Feature: [WLM][P2] Processing - Batch alerts
   Background:
     Given I open environment
 
-  @DNBPLATMIG-34,DNBPLATMIG-123
+  @DNBPLATMIG-34
+  @DNBPLATMIG-123
   Scenario:  Load transactions from file and screen them
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Watchlist Manager->Processing->Batch Processing" to call screen

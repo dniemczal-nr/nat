@@ -13,7 +13,7 @@ Feature: [BASE][P1] WLM Batch Investigator
     Then I see menu option: "Home Page"
     Then I see menu option: "Change Password"
     Then I see menu option: "Logout"
-    Then I see menu option: "My Work->Home"
+    #    Then I see menu option: "My Work->Home"
     Then I see menu option: "My Work->My Alerts->My Active Alerts"
     Then I see menu option: "My Work->My Tasks->Daily View"
     Then I see menu option: "My Work->My Tasks->Weekly View"
@@ -80,7 +80,8 @@ Feature: [BASE][P1] WLM Batch Investigator
     Then I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    When I run test for following jira stories: "DNBPLATMIG-2603"
+    And I select value: "WLM - Sanction & PEP" from dropdown list with name: "DOMAIN_ID"
     And I logout from application
     Then I am on login page
 
@@ -91,7 +92,7 @@ Feature: [BASE][P1] WLM Batch Investigator
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "Active" from dropdown list with name: "Active/Inactive"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Under Investigation" from dropdown list with name: "Status"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -186,5 +187,34 @@ Feature: [BASE][P1] WLM Batch Investigator
     And I click icon button with hint: "Linked As", in row: "1" in field " LINK_TYPE" in section name: "Transactions"
     Then I click button with label: "Save" in popup section
     Then I click icon button with hint: "Unlink Account from Alert", in row: "1" in field " UNLINK_IMG_SRC_IMG" in section name: "Accounts"
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-1994
+  @DNBPLATMIG-2730
+  Scenario:  Test for user with WLM Batch Read and Write Access + WLM Case Read Only role - Main Menu
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    Then I see menu option: "Home Page"
+    #    Then I see menu option: "My Work->Home"
+    Then I see menu option: "My Work->My Alerts->My Active Alerts"
+    Then I see menu option: "My Work->My Tasks->Daily View"
+    Then I see menu option: "My Work->My Tasks->Weekly View"
+    Then I see menu option: "My Work->My Tasks->Overdue"
+    Then I see menu option: "My Work->My Notifications->Inbox"
+    Then I see menu option: "My Work->My Notifications->Sent Items"
+    Then I see menu option: "My Work->My Notifications->Deleted Items"
+    Then I see menu option: "Group Work->All Alerts"
+    Then I see menu option: "Group Work->WLM Historical Alerts"
+    Then I see menu option: "Group Work->All Minor Groups"
+    Then I see menu option: "Back Office->Subjects->Customers"
+    Then I see menu option: "Back Office->Subjects->Associated Parties"
+    Then I see menu option: "Back Office->Subjects->Counterparties"
+    Then I see menu option: "Back Office->Accounts"
+    Then I see menu option: "Back Office->Transactions"
+    Then I see menu option: "Back Office->Cards"
+    Then I see menu option: "Back Office->Events"
+    Then I see menu option: "Back Office->Risk Evaluated Relationships"
+    Then I see menu option: "Back Office->Risk Non Evaluated Relationships"
+    Then I see menu option: "Help->About"
     And I logout from application
     Then I am on login page

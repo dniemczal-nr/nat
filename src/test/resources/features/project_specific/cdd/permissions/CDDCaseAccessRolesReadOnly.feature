@@ -1,5 +1,4 @@
-@ignore
-@REVIEW_ME
+@all
 @common
 @P1
 @CDDCaseAccessRolesReadOnly
@@ -9,15 +8,15 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     Given I open environment
     Then I am on login page
 
-
   @DNBPLATMIG-2367
+  @DNBPLATMIG-2011
   Scenario:  CDD ReadOnly
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I see menu option: "Group Work->All Cases"
     Then I see menu option: "Group Work->All Minor Groups"
-    Then I see menu option: "Back Office-> Subjects->Customers"
-    Then I see menu option: "Back Office-> Subjects->Associated Parties"
-    Then I see menu option: "Back Office-> Subjects->Counterparties"
+    Then I see menu option: "Back Office->Subjects->Customers"
+    Then I see menu option: "Back Office->Subjects->Associated Parties"
+    Then I see menu option: "Back Office->Subjects->Counterparties"
     Then I see menu option: "Back Office->Accounts"
     Then I see menu option: "Back Office->Transactions"
     Then I see menu option: "Back Office->Cards"
@@ -63,7 +62,9 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     Then I am on login page
 
 
-  @DNBPLATMIG-2367,DNBPLATMIG-1990
+  @DNBPLATMIG-2367
+  @DNBPLATMIG-1990
+  @DNBPLATMIG-2011
   Scenario:  Test for Home Page: DNB_InvestigatorHomePage
     Then I am on login page
     And I log into application by login: "admin" and password: "password"
@@ -71,7 +72,7 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     And I enter value: " test_user_case_cddreadonly" to filter field: "Login"
     And I click on link in row: "1" in field "LOGIN" in section name: "Users"
     And I click on tab with label: "Details"
-    And I select value: " DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
+    And I select value: "DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
     And I click button with label: "Save"
     And I logout from application
     Then I am on login page
@@ -80,8 +81,8 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     And I logout from application
     Then I am on login page
 
-
   @DNBPLATMIG-2367
+  @DNBPLATMIG-2011
   Scenario:  Search Cases
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
@@ -91,7 +92,9 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2367, @DNBPLATMIG-1990
+  @DNBPLATMIG-2367
+  @DNBPLATMIG-1990
+  @DNBPLATMIG-2011
   Scenario: Key Actions no permission
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
@@ -104,6 +107,7 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     Then I am on login page
 
   @DNBPLATMIG-2367
+  @DNBPLATMIG-2011
   Scenario: Add Note, export to csv, Audit log
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
@@ -120,6 +124,7 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     Then I am on login page
 
   @DNBPLATMIG-2367
+  @DNBPLATMIG-2011
   Scenario: Unlinking permission denied
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
 ######    Preparing Test Data
@@ -153,7 +158,7 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
 #    And I click on link in row: "1" in field " SOURCE_TXN_NUM" in section name: "List View"
 #    Link to new Case
     And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link to New CDD Case"
+    And I click Key Action button with label: "Link to New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I click button with label: "Save"
@@ -168,7 +173,7 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     And I click Key Action button with label: "Assign To Me"
 #    And I select Entities tab in Assemble and View Alert Information menu and go to: "Accounts"
 #    And I click icon button with hint: "Link an account to the Alert"
-    And I click Key Action button with label: "Link to New CDD Case"
+    And I click Key Action button with label: "Link to New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     ## Test
@@ -205,9 +210,10 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     Then I am on login page
 
   @DNBPLATMIG-2367
+  @DNBPLATMIG-2011
   Scenario: Risc Score Analysis
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
-    Then I select menu option: "Back Office-> Subjects->Customers" to call screen
+    Then I select menu option: "Back Office->Subjects->Customers" to call screen
     And I click button with label: "Clear"
     And I enter value: "%A%" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"

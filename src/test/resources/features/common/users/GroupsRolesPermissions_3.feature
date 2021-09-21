@@ -1,4 +1,4 @@
-@ignore
+@all
 @common
 @P3
 @GroupsRolesPermissions3
@@ -17,7 +17,7 @@ Feature: [BASE][P3] UserPermissions - CDDODDGroupUserPermissions
     And I enter value: "tester_AT3" to text field: "FIRST_NAME"
     And I enter value: "DNB_test3" to text field: "LAST_NAME"
     And I click button with label: "Save"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
 
   @CDDODDGroupUserPermissions
   Scenario Outline: Grant role to user and confirm access to menu and submenu
@@ -31,7 +31,7 @@ Feature: [BASE][P3] UserPermissions - CDDODDGroupUserPermissions
     And I select values: "<GROUP_IN>" from multi-choice list with name: "LIST_FROM"
     And I click button to move from left to right
     And I click button with label: "Save"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I log into application by login: "at_test3_user" and password: "Password1"
     And I follow the path and see screen title according to data table
       | PATH                      | PAGE_TITLE         |
@@ -39,7 +39,7 @@ Feature: [BASE][P3] UserPermissions - CDDODDGroupUserPermissions
       | Back Office->Accounts     | EIM: Search Acc    |
       | Back Office->Transactions | EIM: Search Trans  |
       | Back Office->Cards        | EIM: Search C      |
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Examples:
       | GROUP_IN                                   |
       | Prg-NR_Norway_Bank_CDD_ODD-DNB             |

@@ -1,5 +1,4 @@
-@ignore
-@REVIEW_ME
+@all
 @wlm
 @P3
 @Autosearch

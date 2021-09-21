@@ -64,8 +64,3 @@ Feature: [AML][P3] Processing - More details in the Transaction Search Screen
       | REFACCTEST32120090105 | ACCOUNT_SOURCE_REF_ID | 1          | Contributing Transactions |
     And I logout from application
     Then I am on login page
-
-
-
-
-    

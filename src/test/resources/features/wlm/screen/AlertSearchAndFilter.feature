@@ -1,4 +1,4 @@
-@ignore
+@all
 @wlm
 @P3
 @AlertSearchAndFilter

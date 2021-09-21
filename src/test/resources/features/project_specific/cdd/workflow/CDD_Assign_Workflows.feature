@@ -1,6 +1,4 @@
-@ignore
-@REVIEW_ME
-
+@all
 @common
 @P1
 @CDDWorkflowsAssign
@@ -9,11 +7,18 @@ Feature: [BASE][P1] CDD Workflow
   Background:
     Given I open environment
 
-
   @DNBPLATMIG-1254
+  @DNBPLATMIG-2696
   Scenario: CDD Workflow - Check Assign action (Status: New)
     Then I am on login page
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
+    When I run test for following jira stories: "@DNBPLATMIG-2696"
+    And I click element by id: "<string>"
+    And I click on link with text: "Customer Type"
+    And I see any value in field: "CUSTOMER_TYPE" in row: "1" in section: "Matching Users"
+    And I click on link with text: "Customer Type"
+    And I see any value in field: "CUSTOMER_TYPE" in row: "1" in section: "Matching Users"
+    And I clear step specific jiras
     When I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I see alert status: "New"
@@ -58,7 +63,6 @@ Feature: [BASE][P1] CDD Workflow
     And I click on select check box in row: "1" in section name: "CDD Alerts"
     And I click on select check box in row: "2" in section name: "CDD Alerts"
     And I click icon button with hint: "Assign To Me"
-    And I see alert status: "Under Investigation"
     When I select menu option: "Group Work->All Alerts" to call screen
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"

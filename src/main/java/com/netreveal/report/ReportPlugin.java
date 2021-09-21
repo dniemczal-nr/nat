@@ -5,17 +5,18 @@ import com.netreveal.cucumber.Result;
 import com.netreveal.cucumber.Scenario;
 import com.netreveal.cucumber.Step;
 import com.netreveal.listeners.ExtentTestNgFormatter;
-import io.cucumber.plugin.EventListener;
+import com.netreveal.support.DurationFormatter;
+import io.cucumber.plugin.ConcurrentEventListener;
 import io.cucumber.plugin.event.*;
 
-import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 
-public class ReportPlugin implements EventListener {
+@SuppressWarnings("unused")
+public class ReportPlugin implements ConcurrentEventListener {
 
     private static final ThreadLocal<Feature> featureTestThreadLocal = new InheritableThreadLocal<>();
     private static final ThreadLocal<Scenario> scenarioThreadLocal = new InheritableThreadLocal<>();
@@ -25,7 +26,7 @@ public class ReportPlugin implements EventListener {
     private static final Pattern FEATURE_TAGS_REGEX = Pattern.compile("\\n@(.+)(?=\\nFeature)", Pattern.DOTALL);
     private static final ReportResults result = new ReportResults();
     private final SimpleDateFormat sdt = new SimpleDateFormat("HH:mm:ss MM/dd/yyyy");
-    DecimalFormat decimalFormat = new DecimalFormat("#.00");
+    private static final DurationFormatter durationFormatter = new DurationFormatter();
 
 
     public ReportPlugin() {
@@ -66,9 +67,19 @@ public class ReportPlugin implements EventListener {
      * Event sent before scenario execution. TestCaseStarted event is sent to handler. TestCaseStarted contains the
      * scenario details like uri, line, steps, tags etc.
      */
+    @SuppressWarnings("OptionalGetWithoutIsPresent")
     public void handleCaseStarted(TestCaseStarted testCaseStarted) {
         scenarioThreadLocal.set(new Scenario(testCaseStarted.getTestCase().getName(),
                 sdt.format(new Date(testCaseStarted.getInstant().toEpochMilli()))));
+
+        String featureId = testCaseStarted.getTestCase().getUri().toString()
+                .substring(testCaseStarted.getTestCase().getUri().toString()
+                        .lastIndexOf("/") + 1).replaceAll("[.]", "");
+        Feature feature =
+                ExtentTestNgFormatter.launch.getFeatures().stream()
+                        .filter(x -> x.getFeatureId().equals(featureId)).findFirst().get();
+
+        featureTestThreadLocal.set(feature);
         featureTestThreadLocal.get().addScenario(scenarioThreadLocal.get());
         scenarioThreadLocal.get().handleTags(testCaseStarted.getTestCase().getTags());
     }
@@ -121,8 +132,7 @@ public class ReportPlugin implements EventListener {
 
         }
         stepThreadLocal.get().setStatus(testResult);
-        String duration = decimalFormat.format(testStepFinished.getResult().getDuration().dividedBy(1000000000)
-                .getSeconds());
+        String duration = durationFormatter.format(testStepFinished.getResult().getDuration());
         stepThreadLocal.get().setDuration(duration);
     }
 
@@ -131,8 +141,7 @@ public class ReportPlugin implements EventListener {
      * scenario details and test case result.
      */
     public void handleCaseFinished(TestCaseFinished testCaseFinished) {
-        String duration = decimalFormat.format(testCaseFinished.getResult().getDuration().dividedBy(1000000000)
-                .getSeconds());
+        String duration = durationFormatter.format(testCaseFinished.getResult().getDuration());
         scenarioThreadLocal.get().setDuration(duration);
         String scenarioHash = Integer
                 .toString(featureTestThreadLocal.get().getName().hashCode() + scenarioThreadLocal.get().hashCode());

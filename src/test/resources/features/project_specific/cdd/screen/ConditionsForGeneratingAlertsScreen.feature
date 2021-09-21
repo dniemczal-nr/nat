@@ -1,6 +1,4 @@
-@ignore
-@REVIEW_ME
-
+@all
 @cdd
 @P1
 @ConditionsForGeneratingAlertsScreen
@@ -54,7 +52,8 @@ Feature: [CDD][P1] Test Cases for Conditions for Generating Alerts screen
     And I store value in field: "cell_RMM_RiskModelID" in row: "1" in section name: "Risk Model List"
     And I select menu option: "Scenario Manager - CDD->Conditions for Generating Alerts" to call screen
     And I click button with label: "Update Risk Model"
-    And I see value: "[cell_RMM_RiskModelID] - Current in production" in dropdown list with name: "RISK_MODEL_ID"
+    And I see part of value: "[cell_RMM_RiskModelID]" in dropdown list with name: "RISK_MODEL_ID"
+    And I see part of value: " - Current in production" in dropdown list with name: "RISK_MODEL_ID"
     # Make sure you can export to csv
     And I click icon button with hint: "Export to csv"
     # Test for “Risk Level Transition” field
@@ -70,10 +69,9 @@ Feature: [CDD][P1] Test Cases for Conditions for Generating Alerts screen
     And I click button with label: "Clear"
     When I enter value: "" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_RiskLevelTransition_filterCell_0"
     # Test for “Risk Level Transition” field
-    And I select value: "[cell_RMM_RiskModelID] - Current in production" from dropdown list with name: "RISK_MODEL_ID"
+    And I select part of value: "[cell_RMM_RiskModelID]" from dropdown list with name: "RISK_MODEL_ID"
     And I select value: "No" from dropdown list with name: "GENERATE_ALERT_FINAL_RULE"
     And I click button with label: "Submit"
-
     And I see no rows in section name: "Matching Rules"
     And I select value: "Yes" from dropdown list with name: "GENERATE_ALERT_FINAL_RULE"
     And I click button with label: "Submit"
@@ -83,7 +81,7 @@ Feature: [CDD][P1] Test Cases for Conditions for Generating Alerts screen
     And I click button with label: "Clear"
     When I enter value: "" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_GenerateAlertFinalRule_filterCell_0"
     # Test for “Change Type” field
-    And I select value: "[cell_RMM_RiskModelID] - Current in production" from dropdown list with name: "RISK_MODEL_ID"
+    And I select part of value: "[cell_RMM_RiskModelID]" from dropdown list with name: "RISK_MODEL_ID"
     And I select value: "Customer data" from dropdown list with name: "CHANGE_TYPE"
     And I click button with label: "Submit"
     When I enter value: "Score card data" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_ChangeType_filterCell_0"
@@ -96,7 +94,7 @@ Feature: [CDD][P1] Test Cases for Conditions for Generating Alerts screen
     And I click button with label: "Clear"
     When I enter value: "" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_ChangeType_filterCell_0"
     # Test for “From Level” field
-    And I select value: "[cell_RMM_RiskModelID] - Current in production" from dropdown list with name: "RISK_MODEL_ID"
+    And I select part of value: "[cell_RMM_RiskModelID]" from dropdown list with name: "RISK_MODEL_ID"
         #High
     And I select value: "High" from dropdown list with name: "FROM_LEVEL"
     And I click button with label: "Submit"
@@ -133,7 +131,7 @@ Feature: [CDD][P1] Test Cases for Conditions for Generating Alerts screen
     And I click button with label: "Clear"
     When I enter value: "" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_FromLevel_filterCell_0"
     # Test for “To Level” field
-    And I select value: "[cell_RMM_RiskModelID] - Current in production" from dropdown list with name: "RISK_MODEL_ID"
+    And I select part of value: "[cell_RMM_RiskModelID]" from dropdown list with name: "RISK_MODEL_ID"
         #High
     And I select value: "High" from dropdown list with name: "TO_LEVEL"
     And I click button with label: "Submit"
@@ -166,13 +164,11 @@ Feature: [CDD][P1] Test Cases for Conditions for Generating Alerts screen
     When I enter value: "Standard" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_ToLevel_filterCell_0"
     And I see no rows in section name: "Matching Rules"
     When I enter value: "High" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_ToLevel_filterCell_0"
-
     # clear data
     And I click button with label: "Clear"
     When I enter value: "" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_ToLevel_filterCell_0"
      # “Generate Alert Final Rule”, “Risk Level Transition” and “Suppress Alert” in Matching Alert Rules works properly
-    And I select value: "[cell_RMM_RiskModelID] - Current in production" from dropdown list with name: "RISK_MODEL_ID"
-
+    And I select part of value: "[cell_RMM_RiskModelID]" from dropdown list with name: "RISK_MODEL_ID"
     And I select value: "Yes" from dropdown list with name: "GENERATE_ALERT_FINAL_RULE"
     And I click button with label: "Submit"
     When I enter value: "Yes" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_GenerateAlertFinalRule_filterCell_0"
@@ -180,7 +176,6 @@ Feature: [CDD][P1] Test Cases for Conditions for Generating Alerts screen
     When I enter value: "Yes" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_RiskLevelTransition_filterCell_0"
     And I see no rows in section name: "Matching Rules"
     When I enter value: "No" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_SuppressAlertRules_DeleteAlert_filterCell_0"
-
     And I select value: "No" from dropdown list with name: "GENERATE_ALERT_FINAL_RULE"
     And I click button with label: "Submit"
     When I enter value: "No" to filter field: "DNB_CDD_MatchingConditions_interactiveListTable_DNB_CDD_DeleteAlertRules_GenerateAlertFinalRule_filterCell_0"
@@ -203,7 +198,7 @@ Feature: [CDD][P1] Test Cases for Conditions for Generating Alerts screen
     And I store value in field: "cell_RMM_RiskModelID" in row: "1" in section name: "Risk Model List"
     And I select menu option: "Scenario Manager - CDD->Conditions for Generating Alerts" to call screen
     And I click button with label: "Update Risk Model"
-    And I select value: "[cell_RMM_RiskModelID] - Current in production" from dropdown list with name: "RISK_MODEL_ID"
+    And I select part of value: "[cell_RMM_RiskModelID]" from dropdown list with name: "RISK_MODEL_ID"
     And I click button with label: "Submit"
     And I click button with label: "Clear"
     And I select value: "" from dropdown list with name: "RISK_MODEL_ID"

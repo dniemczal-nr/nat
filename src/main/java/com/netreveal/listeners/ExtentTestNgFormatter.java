@@ -14,6 +14,7 @@ import java.io.*;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
+@SuppressWarnings("FieldMayBeFinal")
 public class ExtentTestNgFormatter implements ISuiteListener, IInvokedMethodListener, IReporter {
 
     protected static final Logger log = LoggerFactory.getLogger(ExtentTestNgFormatter.class);
@@ -137,7 +138,7 @@ public class ExtentTestNgFormatter implements ISuiteListener, IInvokedMethodList
 
             int result = 0;
             if (total > 0) {
-                result = (Integer) 100 * passed / total;
+                result = 100 * passed / total;
             }
 
             if (total > 0 &&  result < threshold && testResult) { // test failed
@@ -166,7 +167,7 @@ public class ExtentTestNgFormatter implements ISuiteListener, IInvokedMethodList
             writer.close();
 
         } catch (Exception e) {
-            testResult = false;
+            System.out.println("Test Result = False");
         }
 
         launch.setEndDate(new SimpleDateFormat("yyyy.MM.dd HH.mm.ss").format(new Date()));
@@ -205,6 +206,7 @@ public class ExtentTestNgFormatter implements ISuiteListener, IInvokedMethodList
         }
     }
 
+    @SuppressWarnings("ConstantConditions")
     public String getPropertyValue(String propertyName) {
         String result = "";
         InputStream inputStream = null;

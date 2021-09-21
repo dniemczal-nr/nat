@@ -8,8 +8,8 @@ import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import org.apache.commons.configuration.PropertiesConfiguration;
 import org.apache.commons.io.FileUtils;
-import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -19,11 +19,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Path;
-import java.sql.Timestamp;
-import java.time.LocalDate;
-import java.util.*;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -35,9 +30,15 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Path;
+import java.sql.Timestamp;
+import java.time.LocalDate;
+import java.util.*;
 
 import static java.lang.Thread.sleep;
 
+@SuppressWarnings("unused")
 public class Utils extends BasePage<Utils> {
 
     private final Waits waits = new Waits();
@@ -54,7 +55,7 @@ public class Utils extends BasePage<Utils> {
         String projectTestPropertiesFile = "config/generic/projectConfiguration.properties";
         String projecttestPropertiesFile = "projectConfiguration.properties";
         String projectLocatorsFile = "projectLocators.properties";
-        String testPropertiesFile = "configuration.properties";
+        @SuppressWarnings("unused") String testPropertiesFile = "configuration.properties";
 
         try {
             InputStream inputStream = getClass().getClassLoader().getResourceAsStream(baseLocatorsFile);
@@ -208,7 +209,7 @@ public class Utils extends BasePage<Utils> {
     public WebElement waitForElementVisibility(By locator) throws NoSuchElementException {
         try {
             String temp = getVariable("TIME_OUT");
-            Integer timeOut = DEFAULT_TIME_OUT;
+            int timeOut = DEFAULT_TIME_OUT;
             if (temp != null) {
                 timeOut = Integer.parseInt(temp);
             }
@@ -253,7 +254,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void callScreen(String menuOption) {
-        List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
                 waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
@@ -355,7 +356,7 @@ public class Utils extends BasePage<Utils> {
             String id = ((NodeList) xPath.compile(".//Id").evaluate(node, XPathConstants.NODESET)).item(0)
                     .getTextContent();
             // simple normalization
-            id = id.replaceAll("(\\r|\\n|\\t)", "").trim();
+            id = id.replaceAll("([\\r\\n\\t])", "").trim();
             // store message id in RC
             //putVariable("MESSAGE_ID_" + getOrConvertValue(messageToFind), id);
             putVariable("MESSAGE_ID", id);
@@ -381,6 +382,7 @@ public class Utils extends BasePage<Utils> {
         } catch (Exception e) {
             System.out.println("Exception: " + e);
         } finally {
+            assert inputStream != null;
             inputStream.close();
         }
         return result;
@@ -459,6 +461,7 @@ public class Utils extends BasePage<Utils> {
      * @param fileName e.g. fileName="test_results.txt"
      * @throws Throwable exception
      */
+    @SuppressWarnings("ResultOfMethodCallIgnored")
     public void putPropertyValue(String propertyName, String propertyValue, String fileName) throws Throwable {
 
         String propFileName = new File(System.getProperty("workspace") + "/" + fileName).getCanonicalPath();
@@ -555,14 +558,12 @@ public class Utils extends BasePage<Utils> {
         if (text.equals("")) {
             return timestamp.toString();
         } else {
-            String result = text + " " + timestamp.toString();
-            return result;
+            return text + " " + timestamp.toString();
         }
     }
 
     public String getSampleDate() {
-        String date = "30/04/2025 00:00:00";
-        return date;
+        return "30/04/2025 00:00:00";
     }
 
 

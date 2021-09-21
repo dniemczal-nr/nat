@@ -45,7 +45,6 @@ Feature: [AML][P3] Screen - Check Read Only User
     And I logout from application
     Then I am on login page
 
-
   @DNBPLATMIG-1115
   Scenario: [AML][P2] User - Read access user able to link employee in Alert
     When I log into application by login: "admin" and password: "password"
@@ -58,4 +57,3 @@ Feature: [AML][P3] Screen - Check Read Only User
     And I do not see icon button with hint: "Link Employee"
     And I logout from application
     Then I am on login page
-

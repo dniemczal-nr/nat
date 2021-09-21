@@ -1,3 +1,4 @@
+@all
 @common
 @P3
 @GroupsRolesPermissions2
@@ -16,7 +17,7 @@ Feature: [BASE][P3] UserPermissions - ITAndGroupSecurityGroupUser
     And I enter value: "tester_AT2" to text field: "FIRST_NAME"
     And I enter value: "DNB_test2" to text field: "LAST_NAME"
     And I click button with label: "Save"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
 
   @ITAndGroupSecurityGroupUserPermissions
   Scenario Outline: Grant role to user and confirm access to menu and submenu
@@ -30,7 +31,7 @@ Feature: [BASE][P3] UserPermissions - ITAndGroupSecurityGroupUser
     And I select values: "<GROUP_IN>" from multi-choice list with name: "LIST_FROM"
     And I click button to move from left to right
     And I click button with label: "Save"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I log into application by login: "at_test2_user" and password: "Password1"
     And I follow the path and see screen title according to data table
       | PATH                                     | PAGE_TITLE                |
@@ -45,7 +46,7 @@ Feature: [BASE][P3] UserPermissions - ITAndGroupSecurityGroupUser
       | Back Office->Accounts                    | EIM: Search Acc           |
       | Back Office->Transactions                | EIM: Search Trans         |
       | Back Office->Cards                       | EIM: Search C             |
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Examples:
       | GROUP_IN      |
       | Prg-NR_IT-DNB |

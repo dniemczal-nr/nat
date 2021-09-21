@@ -1,5 +1,3 @@
-@ignore
-@REVIEW_ME
 @all
 @common
 @P3
@@ -20,5 +18,5 @@ Feature: [BASE][P3] Check for notification sending
     And I click on link in row: "[ROW_NUMBER]" in field "cell_EIM_FirstLineOfNotification_WA" in section id: "EIM_ListNotificationMyNotifNotificationsInbox"
     And I see value: "admin lastname" in text field: "FROM_USER"
     And I see value: "admin lastname" in text field: "TO_USER"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I am on login page

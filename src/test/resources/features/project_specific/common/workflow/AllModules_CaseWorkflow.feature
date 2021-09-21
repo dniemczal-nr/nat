@@ -1,6 +1,4 @@
-@ignore
-@REVIEW_ME
-
+@all
 @common
 @P1
 @Case_Workflows
@@ -12,7 +10,7 @@ Feature: [AML][P1] All modules - Case workflows
   @DNBPLATMIG-1651
   Scenario: WLM - Case workflows
     When I log into application by login: "wlm_case" and password: "Password1"
-    And I create new AML Case with narrativeCase: "WLM Case", type: "Sanctions & PEP", organizationUnit: "Norway Eiendom"
+    And I create new AML Case with narrativeCase: "WLM Case", type: "WLM - Sanctions & PEP", organizationUnit: "Norway Eiendom"
     And I see that active workflow item has following status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
     And I click Key Action button with label: "Close"
@@ -41,7 +39,7 @@ Feature: [AML][P1] All modules - Case workflows
     And I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link To New CDD Case"
+    And I click Key Action button with label: "Link To New Case"
     And I enter value: "CDD Test" to text field: "CASE_NARRATIVE"
     And I select value: "Norway Eiendom" from dropdown list with name: "DOMAIN_CODE"
     And I click button with label: "Save"

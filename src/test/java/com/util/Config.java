@@ -31,6 +31,7 @@ public class Config {
             } catch (MalformedURLException e) {
                 e.printStackTrace();
             }
+            assert loader != null;
             return ResourceBundle.getBundle(fileName, Locale.getDefault(), loader);
         }
     }
@@ -39,6 +40,7 @@ public class Config {
         return properties;
     }
 
+    @SuppressWarnings("SameParameterValue")
     private static String getProperty(String s, boolean withAppHostNamePrefix) {
         String value;
         if (bundle == null) {
@@ -47,12 +49,11 @@ public class Config {
         if (withAppHostNamePrefix) {
             value = bundle.getString(appHostName + "." + s);
             System.out.println("Property Loaded: '" + appHostName + "." + s + "=" + value + "'");
-            return value;
         } else {
             value = bundle.getString(s);
             System.out.println("Property Loaded: '" + s + "=" + value + "'");
-            return value;
         }
+        return value;
     }
 
     public static String getLoginURL() {
@@ -61,6 +62,7 @@ public class Config {
         return loginURL;
     }
 
+    @SuppressWarnings("unused")
     public static String getLogoutURL() {
         String logoutURL = "http://" + appHostName + ":" + getAppPort() + appsLogoutURL;
         System.out.println("Logout URL: " + logoutURL);

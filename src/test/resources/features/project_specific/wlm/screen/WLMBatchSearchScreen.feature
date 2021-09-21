@@ -1,8 +1,6 @@
 #mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
 #
-@ignore
-@REVIEW_ME
-
+@all
 @wlm_batch
 @P2
 @WLMBatch_SearchAlertScreen
@@ -22,7 +20,6 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
     Then I clear step specific jiras
     And I logout from application
     Then I am on login page
-
 
   @DNBPLATMIG-2346
   Scenario: Watch List Manager View
@@ -44,4 +41,3 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
     And I see any value in field: "ALERT_IDENTIFIER" in row: "1" in section: "Matching WLM Alerts"
     And I logout from application
     Then I am on login page
-

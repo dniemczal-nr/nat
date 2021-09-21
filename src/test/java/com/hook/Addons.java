@@ -18,6 +18,7 @@ import static com.frameworkium.core.ui.UITestLifecycle.get;
 
 public class Addons {
     private final GenericStepDefs genericSteps;
+    @SuppressWarnings("unused")
     private LoginPage loginPage;
 
     public Addons(Utils utils) {
@@ -110,7 +111,7 @@ public class Addons {
         if (scenario.isFailed()) {
             getAndUpdatePriority(scenario, true);
             File screenshotFile = ((TakesScreenshot) get().getWebDriver()).getScreenshotAs(OutputType.FILE);
-            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMM_HHmmss");
+            @SuppressWarnings("unused") DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyyMM_HHmmss");
             String screenName =
                     (scenario.getId().substring(scenario.getId().lastIndexOf("/") + 1) + "_" + scenario.getName())
                             .replaceAll("[.:-; ]", "_").replace("-", "_").replace(">", "_") + "_screen.png";

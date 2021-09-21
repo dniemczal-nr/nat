@@ -1,6 +1,4 @@
-@ignore
-@REVIEW_ME
-
+@all
 @aml
 @P2
 @ignore
@@ -30,4 +28,3 @@ Feature: [AML][P2] Processing - Create Case - Test for DRAGON LITE
     And I click button with label: "Save"
     And I logout
     Then I am on login page
-

@@ -1,6 +1,4 @@
-@ignore
-@REVIEW_ME
-
+@all
 @common
 @P1
 @CDDWorkflow_Case
@@ -9,35 +7,42 @@ Feature: [BASE][P1] CDD Workflow
   Background:
     Given I open environment
 
-
   @DNBPLATMIG-1254
-  Scenario: Check if assign to me/reassign works correctly for CDD Cases
+  Scenario: CDD Workflow - Check Assign action (Status: New)
     Then I am on login page
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
-    When I select menu option: "Group Work->All Cases" to call screen
-    And I click element by id: "EIM_SearchOtherAttributes"
-    And I click on link with text: "Clear"
-    And I select current date to
-    And I select value: "CDD" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Under Investigation" from dropdown list with name: "STATUS_ID"
+    When I enter value: "New" to filter field: "Status"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    And I see alert status: "New"
+    When I run test for following jira stories: "DNBPLATMIG-1826"
+    And I click Key Action button with label: "Assign"
+    And I enter value: "test 1" to text field: "USER_NAME"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
-    And I click Key Action button with label: "Assign to me"
-    And I see case status: "Under Investigation"
+    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
+    And I click button with label: "Save"
+    And I clear step specific jiras
+    And I see alert status: "Under Investigation"
+    And I click on tab with label: "Alert Management"
+    And I see value: "test 1" in field: "ASSIGNED_TO"
+    And I click Key Action button with label: "Assign To Me"
+    And I see alert status: "Under Investigation"
     And I see value: "aml analyst" in field: "ASSIGNED_TO"
     And I click Key Action button with label: "Assign"
     And I enter value: "test 1" to text field: "USER_NAME"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_UserNameResults" in section name: "Matching Users"
-    And I click button with label: "Save"
-    And I see case status: "Under Investigation"
-    And I see value: "test 1" in field: "ASSIGNED_TO"
-    And I click Key Action button with label: "Request Info"
+    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see case status: "Awaiting Information"
-    And I click Key Action button with label: "Assign to me"
-    And I see case status: "Awaiting Information"
+    And I see alert status: "Under Investigation"
+    And I see value: "test 1" in field: "ASSIGNED_TO"
+    And I run test for following jira stories: "DNBAPLTMIG-1922,DNBPLATMIG-2558"
+    And I click Key Action button with label: "Request For Information"
+    And I see value: "Investigation in Progress" in dropdown list with name: "REASON_CODE"
+    And I click button with label: "Save"
+    And I clear step specific jiras
+    And I see alert status: "Awaiting Information"
+    And I click on tab with label: "Alert Management"
+    And I see value: "aml analyst" in field: "ASSIGNED_TO"
     And I logout from application
     Then I am on login page
 
@@ -49,7 +54,7 @@ Feature: [BASE][P1] CDD Workflow
     When I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link to New CDD Case"
+    And I click Key Action button with label: "Link to New Case"
     And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I store value in field: "CASE_NAME"
@@ -81,7 +86,7 @@ Feature: [BASE][P1] CDD Workflow
     And I click Key Action button with label: "Recommend to Reject"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I click Key Action button with label: "Link to New CDD Case"
+    And I click Key Action button with label: "Link to New Case"
     And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
     When I run test for following jira stories: "DNBPLATMIG-1851"
     And I select value: "Suspicious Presentation" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
@@ -102,7 +107,6 @@ Feature: [BASE][P1] CDD Workflow
     And I logout from application
     Then I am on login page
 
-
   @DNBPLATMIG-2290
   Scenario: Check if Link to Link to New Case works correctly for CDD Cases for Controller user
     Then I am on login page
@@ -112,7 +116,7 @@ Feature: [BASE][P1] CDD Workflow
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click Key Action button with label: "Assign To Me"
     And I see alert status: "Under Investigation"
-    And I click Key Action button with label: "Link to New CDD Case"
+    And I click Key Action button with label: "Link to New Case"
     And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
     And I enter value: "BA86762" to text field: "DNB_REPORTING_EMPLOYEE"
     And I enter value: "Internal" to text field: "DNB_REPORTING_EXTERNAL_INST"

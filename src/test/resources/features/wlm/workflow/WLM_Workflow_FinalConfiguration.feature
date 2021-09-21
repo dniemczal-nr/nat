@@ -1,5 +1,4 @@
-@ignore
-@REVIEW_ME
+@all
 @wlm
 @P1
 @WLM_AlertWorkflow123
@@ -8,7 +7,8 @@ Feature: [WLM][P1] Final workflow verification
   Background:
     Given I open environment
 
-  @DNBPLATMIG-145,DNBPLATMIG-299
+  @DNBPLATMIG-145
+  @DNBPLATMIG-299
   Scenario:  Check actions Reassign for Investigation and Request Block on alert in status New
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -20,7 +20,8 @@ Feature: [WLM][P1] Final workflow verification
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-145,DNBPLATMIG-299
+  @DNBPLATMIG-145
+  @DNBPLATMIG-299
   Scenario:  Check actions Request Block, Reassign for Investigation and Request Transaction Information on alert in status New
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -34,7 +35,8 @@ Feature: [WLM][P1] Final workflow verification
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-145,DNBPLATMIG-299
+  @DNBPLATMIG-145
+  @DNBPLATMIG-299
   Scenario:  Check actions Request Block and Release on alert in status New
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -46,7 +48,8 @@ Feature: [WLM][P1] Final workflow verification
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-145,DNBPLATMIG-299
+  @DNBPLATMIG-145
+  @DNBPLATMIG-299
   Scenario:  Check actions Request Block and Block on alert in status New
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -58,7 +61,8 @@ Feature: [WLM][P1] Final workflow verification
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-145,DNBPLATMIG-299
+  @DNBPLATMIG-145
+  @DNBPLATMIG-299
   Scenario:  Check actions Request Transaction Information and Reassign for Investigation on alert in status New
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -70,7 +74,8 @@ Feature: [WLM][P1] Final workflow verification
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-145,DNBPLATMIG-299
+  @DNBPLATMIG-145
+  @DNBPLATMIG-299
   Scenario:  Check actions Request Transaction Information and Request Block on alert in status New
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -82,7 +87,8 @@ Feature: [WLM][P1] Final workflow verification
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-145,DNBPLATMIG-299
+  @DNBPLATMIG-145
+  @DNBPLATMIG-299
   Scenario:  Check actions Request Transaction Information and Release actions on alert in status New
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -94,7 +100,8 @@ Feature: [WLM][P1] Final workflow verification
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-145,DNBPLATMIG-299
+  @DNBPLATMIG-145
+  @DNBPLATMIG-299
   Scenario:  Check action Release and Case actions on alert in status New
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -110,7 +117,8 @@ Feature: [WLM][P1] Final workflow verification
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-145,DNBPLATMIG-299
+  @DNBPLATMIG-145
+  @DNBPLATMIG-299
   Scenario:  Check action Reassign for Dual Control
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -126,7 +134,8 @@ Feature: [WLM][P1] Final workflow verification
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-145,DNBPLATMIG-299
+  @DNBPLATMIG-145
+  @DNBPLATMIG-299
   Scenario:  Check warning for illegal Release action
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -136,7 +145,8 @@ Feature: [WLM][P1] Final workflow verification
     And I logout from application
     Then I am on login page
 
-#  @DNBPLATMIG-145,DNBPLATMIG-299
+#  @DNBPLATMIG-145
+#  @DNBPLATMIG-299
 #  Scenario: [WLM[P1] Workflow for user with DNB WLM  Approver role. Full set of action for alert in status Reassigned for Dual Control
 #    When I log into application by login: "admin" and password: "password"
 #    And I go to alert details related to message "AT#T#2019#FOT_DS_USD_WF_01" and store alert ID in ALERT_IDENTIFIER

@@ -1,8 +1,6 @@
 #mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
 #
-@ignore
-@REVIEW_ME
-
+@all
 @odd
 @P1
 @ODD_SingleAEntityWorkflows
@@ -11,7 +9,9 @@ Feature: [BASE][P1] ODD Workflow
   Background:
     Given I open environment
 
-  @DNBPLATMIG-1335,DNBPLATMIG-2085,DNBPLATMIG-2172
+  @DNBPLATMIG-1335
+  @DNBPLATMIG-2085
+  @DNBPLATMIG-2172
   Scenario: ODD Workflow (Status: New)
     Then I am on login page
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
@@ -53,5 +53,5 @@ Feature: [BASE][P1] ODD Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
     And I see alert status: "Under Investigation"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page

@@ -25,13 +25,14 @@ public class ReportResults {
     protected static final Logger log = LoggerFactory.getLogger(ExtentTestNgFormatter.class);
     protected static int buildNo = Integer.parseInt(System.getProperty("buildNo", "-1000"));
 
+    @SuppressWarnings("SameParameterValue")
     private String mergeListWithChar(List<String> list, String sign) {
-        String singleString = "";
+        StringBuilder singleString = new StringBuilder();
         if (list.size() == 0) {
-            return singleString;
+            return singleString.toString();
         }
         for (String t : list) {
-            singleString += t + sign;
+            singleString.append(t).append(sign);
         }
         return singleString.substring(0, singleString.length() - 1);
     }
@@ -178,6 +179,7 @@ public class ReportResults {
 
     }
 
+    @SuppressWarnings("ConstantConditions")
     public String getPropertyValue(String propertyName) {
         String result = "";
         InputStream inputStream = null;

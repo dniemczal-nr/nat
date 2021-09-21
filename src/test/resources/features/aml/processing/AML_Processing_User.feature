@@ -16,6 +16,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
 #    And I enter value: "10/12/2019 00:00:00" to text field: "AUDIT_TIMESTAMP_TO"
     And I select current date and time range
     And I click button with label: "Search"
+    And I wait for end of the processing
     And I see following columns in section
       | COLUMN NAME          | SECTION NAME  |
       | Timestamp            | User Activity |
@@ -174,6 +175,3 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I do not see button with label: "Unlink"
     And I logout from application
     Then I am on login page
-
-
-

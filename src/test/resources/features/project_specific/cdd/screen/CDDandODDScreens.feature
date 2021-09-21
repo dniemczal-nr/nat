@@ -1,8 +1,6 @@
 #mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
 #
-@ignore
-@REVIEW_ME
-
+@all
 @common
 @P2
 @CDDODD_MainAlertScreen
@@ -10,7 +8,6 @@ Feature: [CDD][P2] CDD-ODD - Main Alert Screen
 
   Background:
     Given I open environment
-
 
   @DNBPLATMIG-34
   Scenario: I check fields on main screen for CDD and ODD alerts
@@ -34,7 +31,6 @@ Feature: [CDD][P2] CDD-ODD - Main Alert Screen
     And I create new Case from Customer by toolbar button with caseNarrative: "Test", type: "AML", organizationUnit: "Norway Eiendom"
     And I create Altinn Report with caseReasons: "Annet"
     And I go to Home Page
-
     ## ---- CDD PART ----
     When I log into application by login: "cdd_workflow_check" and password: "Password1"
     Then I run test for following jira stories: "DNBPLATMIG-1237"

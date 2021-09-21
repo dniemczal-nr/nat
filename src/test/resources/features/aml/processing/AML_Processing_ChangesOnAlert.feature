@@ -15,16 +15,18 @@ Feature: [AML][P2] Processing - Changes on Alert
     When I run test for following jira stories: "DNBPLATMIG-789"
     And I see value: "admin lastname" in field: "LAST_UPDATED_BY"
     When I run test for following jira stories: "DNBPLATMIG-758"
-    And I click Key Action button with label: "Assign To Me"
+    #    And I click Key Action button with label: "Assign To Me"
     And I wait here for: "3" seconds
     And I see value: "Triage" in field: "STATUS_RESOURCE_KEY"
     When I run test for following jira stories: "DNBPLATMIG-406"
     And I click Key Action button with label: "Request for Information"
-    And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
+    And I select value: "Further Information Received from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I see value: "Awaiting Information" in field: "STATUS_RESOURCE_KEY"
+    When I run test for following jira stories: "DNBPLATMIG-1703"
     And I click button with label: "Information Received"
+    And I clear step specific jiras
     And I select value: "Further Information Received from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status Test" to text field: "COMMENT"
     And I click button with label: "Save"
@@ -142,7 +144,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I store value in field: "ALERT_IDENTIFIER"
     And I see value: "admin lastname" in field: "ASSIGNED_TO"
     And I click Key Action button with label: "Request for Information"
-    And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
+    And I select value: "Further Information Received from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I see value: "Awaiting Information" in field: "STATUS_RESOURCE_KEY"
@@ -176,7 +178,8 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-417,DNBPLATMIG-853
+  @DNBPLATMIG-417
+  @DNBPLATMIG-853
   Scenario:  Changes on Alert - Find Alert by Scenario
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -211,10 +214,12 @@ Feature: [AML][P2] Processing - Changes on Alert
     Then I am on login page
 
   @DNBPLATMIG-1116
+  @DNBPLATMIG-1327
   Scenario: Changes on Alert - PEP RCA Sanction status On other watch list is editable for all the users on any alert
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
+    And I click button with label: "Clear"
     And I select current date to
     And I click section with label: "Supplementary Attributes"
     And I select value: "SM" from dropdown list with name: "SOURCE_SYSTEM"

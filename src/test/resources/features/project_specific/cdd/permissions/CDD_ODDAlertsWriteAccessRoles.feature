@@ -1,5 +1,4 @@
-@ignore
-@REVIEW_ME
+@all
 @common
 @P1
 @WriteAccessAlertPermissionCDD_ODD
@@ -8,7 +7,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
   Background:
     Given I open environment
 
-        ########## 1986 Test Case 1 ##########
+########## 1986 Test Case 1 ##########
   @DNBPLATMIG-1986
   Scenario: CDD - Test for visibility of key actions in any alert
     And I log into application by login: "cdd_dnb" and password: "Password1"
@@ -66,7 +65,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I logout from application
     Then I am on login page
 
-    ########## 1997 Test Case 1 ##########
+########## 1997 Test Case 1 ##########
   @DNBPLATMIG-1997
   Scenario: ODD - Test for visibility of key actions in any alert
     And I log into application by login: "odd_dnb" and password: "Password1"
@@ -80,6 +79,10 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.ODD.ALERT.STATUS.NEW.ACTIONS"
+    When I run test for following jira stories: "DNBPLATMIG-2405"
+    And I click on tab with label: "Alert Management"
+    And I click button with label: "Save"
+    And I clear step specific jiras
     And I logout from application
     Then I am on login page
 
@@ -125,7 +128,6 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I logout from application
     Then I am on login page
 
-
 ########## Test Case 1 ##########
   @DNBPLATMIG-2168
   Scenario: CDD Alerts Write Access
@@ -143,7 +145,6 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.ODD.ALERT.STATUS.ALERT_UNDER_INVESTIGATION.ACTIONS"
     And I logout from application
     Then I am on login page
-
 
   @DNBPLATMIG-2426
   Scenario: DNB CDD Write Access should not see Cases
@@ -179,7 +180,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
 #    And I click on link in row: "1" in field " SOURCE_TXN_NUM" in section name: "List View"
 #    Link to new Case
     And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link to New CDD Case"
+    And I click Key Action button with label: "Link to New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I click button with label: "Save"
@@ -192,7 +193,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I click on tab with label: "Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
     And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link to New CDD Case"
+    And I click Key Action button with label: "Link to New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
 ######    TEST
@@ -275,7 +276,6 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
       | Permission denied | CASE_NAME_SHORT_25 | 1          | Alerts List  |
     And I logout from application
     Then I am on login page
-
 
   @DNBPLATMIG-2426
   Scenario: DNB ODD Write Access should not see Cases

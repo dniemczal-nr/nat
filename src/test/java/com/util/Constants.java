@@ -1,5 +1,6 @@
 package com.util;
 
+@SuppressWarnings("unused")
 public class Constants {
 
     public static final String propertyFileKey = "prop.file";

@@ -29,6 +29,7 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
     private static final Logger logger = LogManager.getLogger();
 
     private TestNGCucumberRunner testNGCucumberRunner;
+    @SuppressWarnings("FieldMayBeFinal")
     private ThreadLocal<String> scenarioName = new ThreadLocal<>();
 
     @BeforeClass(alwaysRun = true)

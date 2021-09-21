@@ -1,5 +1,4 @@
-@ignore
-@REVIEW_ME
+@all
 @common
 @P3
 @GroupsRolesPermissions1
@@ -18,7 +17,7 @@ Feature: [BASE][P3] UserPermissions - PaymentGroupUser
     And I enter value: "tester_AT1" to text field: "FIRST_NAME"
     And I enter value: "DNB_test1" to text field: "LAST_NAME"
     And I click button with label: "Save"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
 
   Scenario Outline: Grant role to user and confirm access to menu and submenu
     When I log into application by login: "admin" and password: "password"
@@ -31,7 +30,7 @@ Feature: [BASE][P3] UserPermissions - PaymentGroupUser
     And I select values: "<GROUP_IN>" from multi-choice list with name: "LIST_FROM"
     And I click button to move from left to right
     And I click button with label: "Save"
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     And I open environment
     And I log into application by login: "at_test1_user" and password: "Password1"
     And I follow the path and see screen title according to data table
@@ -45,7 +44,7 @@ Feature: [BASE][P3] UserPermissions - PaymentGroupUser
       | My Work->My Tasks->Daily View                | EIM: My Tasks             |
       | Dashboards->Transaction Filtering MIS        | EIM: MIS Report           |
       | Dashboards->Transaction Filtering MIS Alerts | EIM: MIS Alerts           |
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Examples:
       | GROUP_IN                     |
       | Prg-NR_Norway_Payment-DNB    |

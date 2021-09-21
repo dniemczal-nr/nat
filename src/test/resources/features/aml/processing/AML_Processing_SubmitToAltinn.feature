@@ -97,7 +97,6 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I logout from application
     Then I am on login page
 
-
 #  @DNBPLATMIG-34
 #  Scenario:  Submit to Altinn - Altinn case must go to Altinn Review status from Feedback from Submission Failed status
 #    When I run test for following jira stories: "DNBPLATMIG-1038"
@@ -127,5 +126,5 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
 #    And I wait, refresh and check status with name: "Altinn Accepted"
 #    And I go to Altinn Form
 #    And I see value: "ANNET DESTINASJON DOKUMENTASJON " in Altinn Form
-#    And I select menu option: "Logout" to call screen
+#    And I logout from application
 #    Then I am on login page

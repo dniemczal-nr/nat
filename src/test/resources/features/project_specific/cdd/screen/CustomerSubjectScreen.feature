@@ -1,8 +1,6 @@
 #mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
 #
-@ignore
-@REVIEW_ME
-
+@all
 @common
 @P2
 @CustomerSubjectScreen
@@ -11,7 +9,8 @@ Feature: [CDD][P2] Customer Subject Screen
   Background:
     Given I open environment
 
-  @DNBPLATMIG-1563,DNBPLATMIG-2095
+  @DNBPLATMIG-1563
+  @DNBPLATMIG-2095
   Scenario: Be able to see the risk score for all the org. units a customer is present
     ## ---- CDD PART ----
     When I log into application by login: "admin" and password: "password"
@@ -26,4 +25,11 @@ Feature: [CDD][P2] Customer Subject Screen
     And I click on tab with label: "Summary"
     And I see value: "WLM Norway" in field: "ORGUNIT"
     Then I logout from application
-    
+
+  @DNBPLATMIG-2452
+  Scenario: Link type CO is displayed as CO in UI
+    When I log into application by login: "admin" and password: "password"
+    Then I go to Customer with id: "REF_SC005_CUDM333_05"
+    And I click on tab with label: "Subjects"
+    And I see value: "CO" in field: " LINKED_AS" in row: "1" in section: "Customers"
+    Then I logout from application

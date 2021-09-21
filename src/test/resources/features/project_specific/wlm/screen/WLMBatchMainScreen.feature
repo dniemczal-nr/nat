@@ -1,8 +1,5 @@
 #mvn clean test -Denv="http://iedc1nkmdevv0624:9081/netreveal/login.do" -DbuildNo="-1"  -Dtags="@ReadOnlyPermissionCDD_ODD" -DappVersion="7.7" -Dworkspace="" -DgridURL=http://iedc1nkmdevv0694:4445/wd/hub -Dbrowser=Chrome -DprojectName="framework"
-
-@ignore
-@REVIEW_ME
-
+@all
 @wlm_batch
 @P2
 @WLMBatch_MainAlertScreen
@@ -26,10 +23,11 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     Then I click icon button with hint: "CDD Risk"
     And I click button with label: "Close" in popup section
     Then I clear step specific jiras
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-1207,DNBPLATMIG-1205
+  @DNBPLATMIG-1207
+  @DNBPLATMIG-1205
   Scenario: Check counters in WLM Batch Alert main screen. Customer with two alerts
     Then I am on login page
     When I log into application by login: "wlm_batch_workflow" and password: "Password1"
@@ -46,7 +44,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I run test for following jira stories: "DNBPLATMIG-1238"
     And I see section with name: "Matches (2) for Alert [ALERT_IDENTIFIER]"
     And I clear step specific jiras
-    And I select menu option: "Logout" to call screen
+    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-1256
@@ -75,6 +73,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I logout from application
 
   @DNBPLATMIG-1288
+  @DNBPLATMIG-2644
   Scenario: I check UID in Watch List Manager View in Search for Alerts and UID column
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -82,10 +81,12 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I click button with label: "Clear"
     And I select current date to
     And I click section with label: "Supplementary Attributes"
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    Then I run test for following jira stories: "DNBPLATMIG-2644"
+    And I select value: "WLM" from dropdown list with name: "DOMAIN_ID"
     And I enter value: "1" to text field: "REASON_RAISED_ON_REF_ID"
     And I click button with label: "Search"
     And I see at least: "1" rows in section name: "Matching WLM Alerts"
+    And I clear step specific jiras
     And I see column: "UID" in section: "Matching WLM Alerts"
     And I click popup with hint: "UID", in row: "1" in field " REASON_RAISED_ON_REF_ID" in section name: "Matching WLM Alerts"
     And I see following values in table in popup section
@@ -104,7 +105,21 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     Then I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2056,DNBPLATMIG-1757
+  @DNBPLATMIG-2445
+  Scenario:  gender comparison information in the list called Comparison information for watchlist entry ID
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select current date to
+    And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
+    And I click on link in row: "1" in field "cell_DNB_WLM_UID_1_1" in section name: "PEP Matches"
+    And I see value: "GENDER" in text field: "cell_WLM_EntityFields_v47"
+    Then I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-2056
+  @DNBPLATMIG-1757
   Scenario: Exclude button should be visible in WLM Batch alert detail page for Controller and Investigator user
     Then I am on login page
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
@@ -122,4 +137,47 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I click button with label: "Exclude"
     And I see success containing message: "Workflow action completed"
     And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-2653
+  Scenario:  gender comparison information in the list called Comparison information for watchlist entry ID
+    When I log into application by login: "admin" and password: "password"
+    Then I click on tab with label: "WLM Batch Alerts"
+    When I enter value: "Retail" to filter field: "DNB_AML_HMPG_WLMBatchAlerts_interactiveListTable_DNB_AML_HMPG_WLM_CustomerCategory_filterCell_0"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsOnWatchListDesc"
+    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsSanctionedDesc"
+    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsCDDRiskDesc"
+    And I go to Home Page
+    Then I click on tab with label: "WLM Batch Alerts"
+    When I enter value: "Customer" to filter field: "DNB_AML_HMPG_WLMBatchAlerts_interactiveListTable_DNB_AML_HMPG_WLM_CustomerCategory_filterCell_0"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsPEPDesc"
+    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsSELFPEPDesc"
+    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsOnWatchListDesc"
+    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsSanctionedDesc"
+    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsCDDRiskDesc"
+    Then I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-2653
+  Scenario: Owner Relationship in PEP relationship evaluation tab on WLM alert details page
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I enter value: "Charles Taylor" to text field: "SUBJECT_NAME"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
+    And I click on tab with label: "PEP Risk Relationship Evaluation"
+    And I see value: "OWNER" in field: "cell_DNB_WLM_PEPRiskRelEv_RoleDesc_1" in row: "1" in section: "PEP Risk Relationship Evaluation"
+    And I click on tab with part of label: "PEP Matches"
+    And I click on select check box in row: "1" in section name: "PEP Matches"
+    And I select value: "Confirmed PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
+    And I enter value: "Exclude 2" to text field: "COMMENT"
+    And I click button with label: "Exclude"
+    And I click on tab with label: "PEP Risk Relationship Evaluation"
+    And I see value: "OWNER" in field: "cell_DNB_WLM_PEPRiskRelEv_RoleDesc_1" in row: "1" in section: "PEP Risk Relationship Evaluation"
+    Then I logout from application
     Then I am on login page
