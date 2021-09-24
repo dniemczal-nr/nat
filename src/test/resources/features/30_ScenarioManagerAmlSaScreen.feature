@@ -309,7 +309,6 @@ Feature: 30 Scenario Manager AML SA Screen
   @EBE000320-1036
   @EBE000320-1931
   @EBE000320-1905
-  @Sanity
   @Sanity30-5
   Scenario: 30-5 Verify that logged user with AML Scenario Manager role can copy scenario, edit and promote it to production
     When I log into NetReveal as "AML Scenario Manager"

@@ -13,7 +13,6 @@ public class Config {
 
     private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname).toUpperCase();
-    private static final String appRtHostName = System.getProperty(appHostnameKey, sDefaultRtAppHostname).toUpperCase();
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
     private static final String gridUrl = System.getProperty(gridUrlKey);
     private static final String headlessMode = System.getProperty(headlessKey);
@@ -66,7 +65,8 @@ public class Config {
     }
 
     public static String getLoginRtURL() {
-        String loginURL = "http://" + appRtHostName + ":" + getAppPort() + appsLoginURL;
+        String loginURL = "http://" + getProperty(sRTHostname, true)
+                + ":" + getAppPort() + appsLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }

@@ -53,9 +53,17 @@ Feature: Standard lists screen
       | Country Name | AutoTestCountry |
     Then I assert that I can see row with Country Name "AutoTestCountry" on Standard Lists screen
     When I am on Main Menu
+    And I log out
+    Given I open NetReveal RT Environment
+    When I log into NetReveal as "admin"
+    When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I send this "StandardListsTestMessage[1].txt" through NetReveal SVN directory "http://proddev-svn/svn/norkom/APPSRoot/Projects/Services/Nordea_Upgr/ConfigRepository/branches/testData/7.1.XX/Messages/MessagesForAutoTests"
     Then The message gets successfully processed
+    When I am on Main Menu
+    And I log out
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
