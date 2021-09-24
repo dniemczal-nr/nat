@@ -28,6 +28,9 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
     @FindBy(xpath = "//textarea[@name=\"MESSAGE_TEXT\"]")
     private WebElement messageTextField;
 
+    @FindBy(xpath = "//input[contains(@name,'JMS_TEMPLATE_NAME')]")
+    private WebElement jmsTemplateNameField;
+
     @FindBy(id = "Send_spanicon")
     private WebElement send;
 
@@ -157,7 +160,8 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
         String password = getSvnPassword();
         String message = "";
         try {
-            SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
+            SVNRepository repository = SVNRepositoryFactory
+                    .create(SVNURL.parseURIEncoded(getSvnMessageDirectory(directory)));
             ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username,
                     password.toCharArray());
             repository.setAuthenticationManager(authManager);
@@ -172,15 +176,24 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
 
     public void sendRealTimeMessageFromFileFromSvn(String filename) {
         String message = getMessageFromFileFromSvn(filename);
+        message = message.replace("\n", "").replace("\r", "")
+                .replace(" ", "").replace("\t", "");
+        sendRealTimeMessage(message);
+    }
+
+    public void sendRealTimeMessageFromFileFromSvn(String filename, String directory) {
+        String message = getMessageFromFileFromSvn(filename, directory);
+        sendRealTimeMessage(message);
+    }
+
+    public void sendRealTimeMessage(String message) {
         Toolkit toolkit = Toolkit.getDefaultToolkit();
         Clipboard clipboard = toolkit.getSystemClipboard();
         StringSelection copiedString = new StringSelection(message);
         clipboard.setContents(copiedString, null);
+        jmsTemplateNameField.clear();
+        jmsTemplateNameField.sendKeys("mqIsp2FacpPaymentScreeningFiReqBean");
         messageTextField.sendKeys(message);
         send.click();
-    }
-
-    public void sendRealTimeMessageFromFileFromSvn(String filename, String directory) {
-        //TODO
     }
 }
