@@ -2,7 +2,7 @@
 
 #functionality not working as intended
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_048_LinkAssociatedPartyToCurrentAlert
 @ignore
