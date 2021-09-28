@@ -124,6 +124,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[contains(@id,'back')]")
     private WebElement backButton;
 
+    @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
+    private WebElement nextPageButton;
+
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
     }
@@ -222,9 +225,29 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isNewMinorGroupLinked() {
+        String minorGroup = scenarioDataContainer.getValue("sampleText");
         String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + minorGroup + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
+        boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
+        if (!isNextPagePresent) {
+            return utils.isElementPresent(By.xpath(path));
+        } else {
+            while (isNextPagePresent) {
+                if (utils.isElementPresent(By.xpath(path))) {
+                    return utils.isElementPresent(By.xpath(path));
+                }
+                if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+                    nextPageButton.click();
+                    try {
+                        Thread.sleep(2000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+                isNextPagePresent = utils.isElementPresent(nextPageButton);
+            }
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 

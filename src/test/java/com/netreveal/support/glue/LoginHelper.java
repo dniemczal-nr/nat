@@ -153,7 +153,8 @@ public class LoginHelper {
                         Config.getUserDataItAdministratorDispositivePassword(),2);
                 break;
             default:
-                System.out.println("Enter the correct user type: [admin, AmlInquiry, [...]] " + userType);
+                loginPage.loginToNetReveal(userType, Config.getUserDataDefaultPassword(),2);
+                System.out.println("Enter the user type: [admin, [...]] " + userType);
                 break;
         }
     }

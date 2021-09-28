@@ -70,4 +70,5 @@ public class Constants {
     public static final String sUserDataItAdministratorMonitoringPassword = "userDataItAdministratorMonitoringPassword";
     public static final String sUserDataItAdministratorDispositivePassword
             = "userDataItAdministratorDispositivePassword";
+    public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
 }

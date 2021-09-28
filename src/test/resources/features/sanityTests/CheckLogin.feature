@@ -14,5 +14,5 @@ Feature: NetReveal login permission procedure tests per user
     And I am on Main Menu
 
     Examples:
-      | user         |
-      | admin        |
+      | user  |
+      | admin |

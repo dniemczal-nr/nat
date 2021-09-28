@@ -9,6 +9,7 @@ import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
@@ -359,6 +360,63 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
     private WebElement tasksSection;
 
+    @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
+    private WebElement dueDateField;
+
+    @FindBy(xpath = "//a[contains(text(),'Alert Details')]")
+    private WebElement alertDetailHeader;
+
+    @FindBy(xpath = "//li/h3/a[contains(text(),'Alert Score')]")
+    private WebElement alertScoreTabSelected;
+
+    @FindBy(xpath = "//a[contains(@id,'AlertManagement')][contains(@id,'tab')]")
+    private WebElement alertManagementTab;
+
+    @FindBy(xpath = "//span[contains(text(),'Assign')]")
+    private WebElement assignKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Reopen')]")
+    private WebElement reopenKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Unlink')]")
+    private WebElement unlinkKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Link to Current Case')]")
+    private WebElement linkToCurrentCaseKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Link to Existing Case')]")
+    private WebElement linkToExistingCaseKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Link to New Case')]")
+    private WebElement linkToNewCaseKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
+    private WebElement closeAsNonSuspiciousKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Close as  Suspicious')]")
+    private WebElement closeAsSuspiciousKeyActionButton;
+
+    @FindBy(xpath = "//label[contains(text(),'Get next alert')]")
+    private WebElement getNextAlertCheckbox;
+
+    @FindBy(xpath = "//label[contains(text(),'Stay on this alert')]")
+    private WebElement stayOnThisAlertCheckbox;
+
+    @FindBy(xpath = "//label[contains(text(),'Go to case details')]")
+    private WebElement goToCaseDetailsCheckbox;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
+    private WebElement reasonDropdown;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
+    private WebElement searchCaseId;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameField;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
+    private WebElement firstAvailableToSelectCase;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -588,7 +646,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             for (int row = 0; row < 5; row++) {
                 String path = "//tr[contains(@id,'EIM_AlertTasksrow" + row + "')]"
                         + "/td[contains(@class,'AlertTasks_Description')]"
-                        + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
+                        + "/a[contains(text(),'" + scenarioDataContainer.getValue("taskDescription") + "')]";
                 found = utils.isElementPresent(By.xpath(path));
                 if (found) {
                     return found;
@@ -1363,5 +1421,186 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         messageBodyField.clear();
         messageBodyField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("messageBody", uniqueText);
+    }
+
+    public boolean isDataEnteredDuringEditionPresent(String fieldName) {
+        boolean result = false;
+        switch (fieldName.toLowerCase()) {
+            case "description":
+                String alertDescription = scenarioDataContainer.getValue("alertDescription");
+                String descriptionPath = "//textarea[contains(@name,'ALERT_TEXT')][contains(text(),'"
+                        + alertDescription + "')]";
+                result = utils.isElementPresent(By.xpath(descriptionPath));
+                break;
+            case "due date":
+                String dueDate = scenarioDataContainer.getValue("alertDueDate");
+                String dueDatePath = "//input[contains(@name,'DUE_DATE')][contains(@value,'" + dueDate + "')]";
+                result = utils.isElementPresent(By.xpath(dueDatePath));
+                break;
+            default:
+                System.out.println("Error. None of the values matched the switch loop.");
+                break;
+        }
+        return result;
+    }
+
+    public void editAlertField(String fieldName) {
+        switch (fieldName.toLowerCase()) {
+            case "description":
+                String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+                descriptionField.clear();
+                descriptionField.sendKeys(uniqueText);
+                scenarioDataContainer.putValue("alertDescription", uniqueText);
+                break;
+            case "due date":
+                String dueDate = getRandomDate();
+                dueDateField.clear();
+                dueDateField.sendKeys(dueDate);
+                scenarioDataContainer.putValue("alertDueDate", dueDate);
+                break;
+            default:
+                break;
+        }
+    }
+
+    private String getRandomDate() {
+        String randomNumDay = String.valueOf(ThreadLocalRandom.current().nextInt(1, 9));
+        String randomNumMonth = String.valueOf(ThreadLocalRandom.current().nextInt(1, 9));
+        String randomNumYear = String.valueOf(ThreadLocalRandom.current().nextInt(2000, 2021));
+        if (randomNumDay.length() == 1) {
+            randomNumDay = "0" + randomNumDay;
+        }
+        if (randomNumMonth.length() == 1) {
+            randomNumMonth = "0" + randomNumMonth;
+        }
+        String randomDate = randomNumDay + "/" + randomNumMonth + "/" + randomNumYear;
+        return randomDate;
+    }
+
+    public void makeSureThatAlertDetailsAreDisplayed() {
+        if (!utils.isElementPresent(alertDetailHeader) || utils.isElementPresent(alertScoreTabSelected)) {
+            waits.waitForElementToBeClickableAndClick(alertManagementTab);
+        }
+    }
+
+    public boolean isCorrectAssignmentPresent(String user) {
+        String assignmentPath = "//span[contains(@class,'AssignedTo')]//input[contains(@value,'" + user + "')]";
+        return utils.isElementPresent(By.xpath(assignmentPath));
+    }
+
+    public void selectKeyAction(String action) {
+        switch (action) {
+            case "Assign":
+                keyAction(assignKeyActionButton);
+                break;
+            case "Reopen":
+                keyAction(reopenKeyActionButton);
+                break;
+            case "Unlink":
+                keyAction(unlinkKeyActionButton);
+                break;
+            case "Link to Current Case":
+                keyAction(linkToCurrentCaseKeyActionButton);
+                break;
+            case "Link to Existing Case":
+                keyAction(linkToExistingCaseKeyActionButton);
+                break;
+            case "Link to New Case":
+                keyAction(linkToNewCaseKeyActionButton);
+                break;
+            case "Close as Suspicious":
+                keyAction(closeAsSuspiciousKeyActionButton);
+                break;
+            case "Close as Non Suspicious":
+                keyAction(closeAsNonSuspiciousKeyActionButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+    public void selectReason(String reason) {
+        waits.waitForElementToBeClickableAndClick(reasonDropdown);
+        String reasonOptionPath = "//select[contains(@name,'REASON_CODE')]/option[contains(text(),'" + reason + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
+    }
+
+    public void chooseActionOnSave(String actionOnSave) {
+        switch (actionOnSave.toLowerCase()) {
+            case "get next alert":
+                waits.waitForElementToBeClickableAndClick(getNextAlertCheckbox);
+                break;
+            case "stay on this alert":
+                waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
+                break;
+            case "go to case details":
+                waits.waitForElementToBeClickableAndClick(goToCaseDetailsCheckbox);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+    public boolean isCaseWithRememberedNamePresent() {
+        Thread currentThread = Thread.currentThread();
+        String caseName = scenarioDataContainer.getValue("caseName" + currentThread.getId());
+        if (caseName.length() > 25) {
+            caseName = caseName.substring(0,25);
+        }
+        String caseNamePath = "//input[contains(@name,'CASE_NAME')][contains(@value,'" + caseName + "')]";
+        return utils.isElementPresent(By.xpath(caseNamePath));
+    }
+
+    public void fillSearchCaseIdField(String id) {
+        searchCaseId.clear();
+        searchCaseId.sendKeys(id);
+    }
+
+    public void selectFirstNotLockedCase() {
+        boolean found = false;
+        while (!found) {
+            for (int i = 1; i < 21; i++) {
+                String firstNotLockedRecordPath = "//table[contains(@id,'SearchCase')]/tbody/tr[" + i + "]"
+                        + "/td[contains(@class,'ROW_LOCK')][not(.//img)]";
+                String firstNotLockedCaseNamePath = "//table[contains(@id,'SearchCase')]/tbody/tr[" + i
+                        + "]/td[contains(@class,'SELECT_CASE')]/a";
+                waits.waitForElementToBeClickable(firstAvailableToSelectCase);
+                if (!utils.isElementPresent(By.xpath(firstNotLockedRecordPath)) && i == 20) {
+                    waits.waitForElementToBeClickableAndClick(nextResultPage);
+                } else if (utils.isElementPresent(By.xpath(firstNotLockedRecordPath))
+                        && utils.isElementPresent(By.xpath(firstNotLockedCaseNamePath))) {
+                    getCaseName(i);
+                    waits.waitForElementToBeClickableAndClick(By.xpath(firstNotLockedCaseNamePath));
+                    found = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    private String getCaseName(int i) {
+        String caseName = driver.findElement(By.xpath("//table/tbody/tr["
+                + i + "]/td[contains(@class,'CASE')]/a")).getText();
+        if (caseName.substring(0, 7).equals("Select:")) {
+            caseName = caseName.substring(7);
+        }
+        Thread currentThread = Thread.currentThread();
+        scenarioDataContainer.putValue("caseName" + currentThread.getId(), caseName);
+        return caseName;
+    }
+
+    public void fillCaseNameField() {
+        waits.waitForElementVisibility(caseNameField);
+        caseNameField.clear();
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        caseNameField.sendKeys(uniqueText);
+        Thread currentThread = Thread.currentThread();
+        scenarioDataContainer.putValue("caseName" + currentThread.getId(), uniqueText);
+    }
+
+    public void clickContinue() {
+        continueButton.click();
     }
 }
