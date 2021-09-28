@@ -1119,6 +1119,7 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.clickLinkAssociatedPartyToNewCaseButton();
         associatedPartyDetailsPage.fillRequiredToCreateNewCaseFields();
         associatedPartyDetailsPage.clickContinue();
+        associatedPartyDetailsPage.fillDueDateField();
         associatedPartyDetailsPage.clickSave();
     }
 
