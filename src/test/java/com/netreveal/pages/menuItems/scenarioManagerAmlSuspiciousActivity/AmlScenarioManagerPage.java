@@ -5,9 +5,15 @@ import com.netreveal.support.ScenarioDataContainer;
 import org.apache.commons.lang.WordUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.remote.CapabilityType;
+import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
+import java.util.Hashtable;
+import java.util.Map;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.configurationName;
 
@@ -347,6 +353,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     public void downloadSelectedConfigurationJenkins() {
         createDownloadFilesFolderIfItDoesNotExist();
+        setDefaultDownloadingLocation();
         waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
         File file = new File(System.getProperty("user.dir") + File.separator + "target"
                 + File.separator + "download-files");
@@ -357,7 +364,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public void createDownloadFilesFolderIfItDoesNotExist() {
-        if ( true ) {
+        if (true) {
             File file = new File(System.getProperty("user.dir") + File.separator + "target"
                     + File.separator + "download-files");
             boolean bool = file.mkdir();
@@ -366,4 +373,25 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
             }
         }
     }
+
+    public void setDefaultDownloadingLocation() {
+        String downloadFilepath = System.getProperty("user.dir") + File.separator + "target"
+                + File.separator + "download-files";
+        Map<String, Object> preferences = new Hashtable<String, Object>();
+        preferences.put("profile.default_content_settings.popups", 0);
+        preferences.put("download.prompt_for_download", "false");
+        preferences.put("download.default_directory", downloadFilepath);
+
+        // disable flash and the PDF viewer
+        preferences.put("plugins.plugins_disabled", new String[]{
+                "Adobe Flash Player", "Chrome PDF Viewer"});
+
+        ChromeOptions options = new ChromeOptions();
+        options.setExperimentalOption("prefs", preferences);
+
+        DesiredCapabilities capabilities = DesiredCapabilities.chrome();
+        capabilities.setCapability(CapabilityType.ACCEPT_SSL_CERTS, true);
+        capabilities.setCapability(ChromeOptions.CAPABILITY, options);
+    }
+
 }
