@@ -294,6 +294,16 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         waitForProcessingToFinish();
     }
 
+    public void uploadPreviouslyDownloadedConfigurationJenkins() throws Exception {
+        waits.waitForElementInvisibility(alertMessage.findElement(By.xpath(".//a")));
+        uploadConfigurationButton.click();
+        String configurationPath = new File("C:/Program Files (x86)/Google/Chrome/Application/used_version/"
+                + getDownloadedConfigurationArchiveName()).toString();
+        uploadFileDropZone.sendKeys(configurationPath);
+        waits.waitForElementToBeClickableAndClick(uploadButton);
+        waitForProcessingToFinish();
+    }
+
     public boolean isSavedConfigurationNamePresentInConfigurationsTable() throws Exception {
         waitForProcessingToFinish();
         return utils.isElementPresent(configurationTableBody.findElement(By.xpath(".//tr//td//a[text()='"
