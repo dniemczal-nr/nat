@@ -113,11 +113,13 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public String getAlertMessage() {
+        System.out.println("RRR 001");
         waits.waitForElementVisibility(alertMessage);
         return alertMessage.getText();
     }
 
     public void openTab(String tab) {
+        System.out.println("RRR 002");
         String xPath = "//a[@title='" + tab + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(xPath));
     }
@@ -295,12 +297,16 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public void uploadPreviouslyDownloadedConfigurationJenkins() throws Exception {
+        System.out.println("RRR 003");
         waits.waitForElementInvisibility(alertMessage.findElement(By.xpath(".//a")));
         uploadConfigurationButton.click();
         String configurationPath = new File(System.getProperty("user.dir") + File.separator + "target"
-                + File.separator + "downloadFiles/" + getDownloadedConfigurationArchiveName()).toString();
+                + File.separator + "download-files/" + getDownloadedConfigurationArchiveName()).toString();
+        System.out.println("RRR przed sendKeys");
         uploadFileDropZone.sendKeys(configurationPath);
+        System.out.println("RRR po sendKeys");
         waits.waitForElementToBeClickableAndClick(uploadButton);
+        System.out.println("RRR po uploadButton");
         waitForProcessingToFinish();
     }
 
@@ -340,20 +346,20 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public void downloadSelectedConfigurationJenkins() {
-        createDownloadedFilesFolderIfItDoesNotExist();
+        createDownloadFilesFolderIfItDoesNotExist();
         waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
         File file = new File(System.getProperty("user.dir") + File.separator + "target"
-                + File.separator + "downloadFiles");
+                + File.separator + "download-files");
         String absolutePath = file.getAbsolutePath();
         System.out.println("RRR path: " + absolutePath);
         downloadConfigurationButton.sendKeys(absolutePath);
         System.out.println("RRR downloadConfigurationButton clicked.");
     }
 
-    public void createDownloadedFilesFolderIfItDoesNotExist() {
+    public void createDownloadFilesFolderIfItDoesNotExist() {
         if ( true ) {
             File file = new File(System.getProperty("user.dir") + File.separator + "target"
-                    + File.separator + "downloadFiles");
+                    + File.separator + "download-files");
             boolean bool = file.mkdir();
             if (bool) {
                 System.out.println("RRR folder stworzony");
