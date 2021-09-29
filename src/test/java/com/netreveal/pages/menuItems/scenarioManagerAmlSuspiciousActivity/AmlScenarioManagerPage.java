@@ -340,10 +340,23 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public void downloadSelectedConfigurationJenkins() {
+        createDownloadedFilesFolderIfItDoesNotExist();
         waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
         File file = new File(System.getProperty("user.dir") + File.separator + "target"
                 + File.separator + "downloadFiles");
         String absolutePath = file.getAbsolutePath();
+        System.out.println("RRR path: " + absolutePath);
         downloadConfigurationButton.sendKeys(absolutePath);
+    }
+
+    public void createDownloadedFilesFolderIfItDoesNotExist() {
+        if ( true ) {
+            File file = new File(System.getProperty("user.dir") + File.separator + "target"
+                    + File.separator + "downloadFiles");
+            boolean bool = file.mkdir();
+            if (bool) {
+                System.out.println("RRR folder stworzony");
+            }
+        }
     }
 }
