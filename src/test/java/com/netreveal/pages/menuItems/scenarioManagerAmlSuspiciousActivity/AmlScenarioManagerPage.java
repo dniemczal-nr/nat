@@ -297,8 +297,8 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     public void uploadPreviouslyDownloadedConfigurationJenkins() throws Exception {
         waits.waitForElementInvisibility(alertMessage.findElement(By.xpath(".//a")));
         uploadConfigurationButton.click();
-        String configurationPath = new File("./var/lib/jenkins/"
-                + getDownloadedConfigurationArchiveName()).toString();
+        String configurationPath = new File(System.getProperty("user.dir") + File.separator + "target"
+                + File.separator + "downloadFiles/" + getDownloadedConfigurationArchiveName()).toString();
         uploadFileDropZone.sendKeys(configurationPath);
         waits.waitForElementToBeClickableAndClick(uploadButton);
         waitForProcessingToFinish();
