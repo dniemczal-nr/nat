@@ -3518,7 +3518,8 @@ public class StepDefs {
     @When("^I download selected configuration on AML Scenario Manager screen$")
     public void iDownloadSelectedConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        amlScenarioManagerPage.downloadSelectedConfiguration();
+        //amlScenarioManagerPage.downloadSelectedConfiguration();
+        amlScenarioManagerPage.downloadSelectedConfigurationJenkins();
     }
 
     @Then("^I assert that currently displayed view equals \"(.*)\" on All Alerts screen$")

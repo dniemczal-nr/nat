@@ -338,4 +338,11 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     public void downloadSelectedConfiguration() {
         waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
     }
+    public void downloadSelectedConfigurationJenkins() {
+        waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
+        File file = new File(System.getProperty("user.dir") + File.separator + "target"
+                + File.separator + "downloadFiles");
+        String absolutePath = file.getAbsolutePath();
+        downloadConfigurationButton.sendKeys(absolutePath);
+    }
 }
