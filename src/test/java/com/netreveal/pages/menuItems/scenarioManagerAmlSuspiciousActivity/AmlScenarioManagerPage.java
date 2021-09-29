@@ -347,6 +347,7 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         String absolutePath = file.getAbsolutePath();
         System.out.println("RRR path: " + absolutePath);
         downloadConfigurationButton.sendKeys(absolutePath);
+        System.out.println("RRR downloadConfigurationButton clicked.");
     }
 
     public void createDownloadedFilesFolderIfItDoesNotExist() {
