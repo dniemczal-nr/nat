@@ -5,14 +5,9 @@ import com.netreveal.support.ScenarioDataContainer;
 import org.apache.commons.lang.WordUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.remote.CapabilityType;
-import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
-import java.util.Hashtable;
-import java.util.Map;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.configurationName;
 
