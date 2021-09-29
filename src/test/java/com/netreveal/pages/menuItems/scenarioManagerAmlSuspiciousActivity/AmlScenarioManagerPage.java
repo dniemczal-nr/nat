@@ -352,7 +352,6 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     public void downloadSelectedConfigurationJenkins() {
         createDownloadFilesFolderIfItDoesNotExist();
-        setDefaultDownloadingLocation();
         waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
         File file = new File(System.getProperty("user.dir") + File.separator + "target"
                 + File.separator + "download-files");
@@ -363,34 +362,11 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public void createDownloadFilesFolderIfItDoesNotExist() {
-        if (true) {
-            File file = new File(System.getProperty("user.dir") + File.separator + "target"
-                    + File.separator + "download-files");
-            boolean bool = file.mkdir();
-            if (bool) {
-                System.out.println("RRR folder stworzony");
-            }
+        File file = new File(System.getProperty("user.dir") + File.separator + "target"
+                + File.separator + "download-files");
+        boolean bool = file.mkdir();
+        if (bool) {
+            System.out.println("RRR folder stworzony");
         }
     }
-
-    public void setDefaultDownloadingLocation() {
-        String downloadFilepath = System.getProperty("user.dir") + File.separator + "target"
-                + File.separator + "download-files";
-        Map<String, Object> preferences = new Hashtable<String, Object>();
-        preferences.put("profile.default_content_settings.popups", 0);
-        preferences.put("download.prompt_for_download", "false");
-        preferences.put("download.default_directory", downloadFilepath);
-
-        // disable flash and the PDF viewer
-        preferences.put("plugins.plugins_disabled", new String[]{
-                "Adobe Flash Player", "Chrome PDF Viewer"});
-
-        ChromeOptions options = new ChromeOptions();
-        options.setExperimentalOption("prefs", preferences);
-
-        DesiredCapabilities capabilities = DesiredCapabilities.chrome();
-        capabilities.setCapability(CapabilityType.ACCEPT_SSL_CERTS, true);
-        capabilities.setCapability(ChromeOptions.CAPABILITY, options);
-    }
-
 }

@@ -3444,8 +3444,8 @@ public class StepDefs {
     @When("^I upload previously downloaded configuration on AML Scenario Manager screen$")
     public void iUploadPreviouslyDownloadedConfigurationOnAmlScenarioManagerScreen() throws Exception {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        //amlScenarioManagerPage.uploadPreviouslyDownloadedConfiguration();
-        amlScenarioManagerPage.uploadPreviouslyDownloadedConfigurationJenkins();
+        amlScenarioManagerPage.uploadPreviouslyDownloadedConfiguration();
+        //amlScenarioManagerPage.uploadPreviouslyDownloadedConfigurationJenkins();
     }
 
     @Then("^I assert that the configuration was uploaded successfully and I save its new name on AML Scenario "
