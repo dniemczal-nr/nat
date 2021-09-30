@@ -9,7 +9,6 @@ public class Constants {
     public static final String gridUrlKey = "gridURL";
 
     public static final String sDefaultAppHostname = "10.222.21.139";
-    public static final String sDefaultRtAppHostname = "10.222.21.59";
     public static final String sDefaultAppPort = "9090";
     public static final String appsLoginURL = "/netreveal/login.do";
 
@@ -17,6 +16,8 @@ public class Constants {
     public static final String sDBConnectionString = "DBConnectionString";
     public static final String sDBUsername = "DBUsername";
     public static final String sDBPassword = "DBPassword";
+
+    public static final String sRTHostname = "RTHostname";
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";

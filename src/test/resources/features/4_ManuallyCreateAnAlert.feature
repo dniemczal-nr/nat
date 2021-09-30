@@ -19,7 +19,6 @@ Feature: 4 Manually create an alert
   @AML
   @AMLSuspActivity
   @EBE000320-1036
-  @Sanity
   @Sanity4-1
   Scenario: 4-1 Manually create an AML - Suspicious Activity alert
     When I log into NetReveal as "AML Investigator"

@@ -1318,7 +1318,7 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-#    @Sanity
+    @Sanity
     @Sanity20-27
     Examples:
       | User Role                    | Status Before | Status After | Org Unit           | Outcome        | Check Reason        | Match Type | 4-eyes |

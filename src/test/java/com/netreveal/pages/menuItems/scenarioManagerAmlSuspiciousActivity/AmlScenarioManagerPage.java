@@ -93,9 +93,13 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         waits.waitForElementToBeClickableAndClick(setToProductionButton);
     }
 
-    public String getScenarioAppliesToDataLabels() {
+    public String getScenarioAppliesToDataLabels(String dataLabelCondition) {
         waits.waitForElementVisibility(scenarioAppliesToDataLabels);
-        return scenarioAppliesToDataLabels.getText().trim();
+        if (dataLabelCondition.startsWith("Cash AND") || dataLabelCondition.startsWith("Corporate AND")) {
+            return scenarioAppliesToDataLabels.getText().trim();
+        } else {
+            return scenarioAppliesToDataLabels.getAttribute("innerText").trim();
+        }
     }
 
     public String getHoveredForTheDataLabel() {
@@ -109,11 +113,13 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public String getAlertMessage() {
+        System.out.println("RRR 001");
         waits.waitForElementVisibility(alertMessage);
         return alertMessage.getText();
     }
 
     public void openTab(String tab) {
+        System.out.println("RRR 002");
         String xPath = "//a[@title='" + tab + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(xPath));
     }
@@ -290,6 +296,20 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         waitForProcessingToFinish();
     }
 
+    public void uploadPreviouslyDownloadedConfigurationJenkins() throws Exception {
+        System.out.println("RRR 003");
+        waits.waitForElementInvisibility(alertMessage.findElement(By.xpath(".//a")));
+        uploadConfigurationButton.click();
+        String configurationPath = new File(System.getProperty("user.dir") + File.separator + "target"
+                + File.separator + "download-files/" + getDownloadedConfigurationArchiveName()).toString();
+        System.out.println("RRR przed sendKeys");
+        uploadFileDropZone.sendKeys(configurationPath);
+        System.out.println("RRR po sendKeys");
+        waits.waitForElementToBeClickableAndClick(uploadButton);
+        System.out.println("RRR po uploadButton");
+        waitForProcessingToFinish();
+    }
+
     public boolean isSavedConfigurationNamePresentInConfigurationsTable() throws Exception {
         waitForProcessingToFinish();
         return utils.isElementPresent(configurationTableBody.findElement(By.xpath(".//tr//td//a[text()='"
@@ -323,5 +343,25 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     public void downloadSelectedConfiguration() {
         waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
+    }
+
+    public void downloadSelectedConfigurationJenkins() {
+        createDownloadFilesFolderIfItDoesNotExist();
+        waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
+        File file = new File(System.getProperty("user.dir") + File.separator + "target"
+                + File.separator + "download-files");
+        String absolutePath = file.getAbsolutePath();
+        System.out.println("RRR path: " + absolutePath);
+        downloadConfigurationButton.sendKeys(absolutePath);
+        System.out.println("RRR downloadConfigurationButton clicked.");
+    }
+
+    public void createDownloadFilesFolderIfItDoesNotExist() {
+        File file = new File(System.getProperty("user.dir") + File.separator + "target"
+                + File.separator + "download-files");
+        boolean bool = file.mkdir();
+        if (bool) {
+            System.out.println("RRR folder stworzony");
+        }
     }
 }

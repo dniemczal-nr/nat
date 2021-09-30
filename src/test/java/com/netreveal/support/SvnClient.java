@@ -65,7 +65,8 @@ public class SvnClient {
         DAVRepositoryFactory.setup();
         String content = "";
         try {
-            SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
+            SVNRepository repository = SVNRepositoryFactory
+                    .create(SVNURL.parseURIEncoded(getSvnMessageDirectory(directory)));
             ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username,
                     password.toCharArray());
             repository.setAuthenticationManager(authManager);

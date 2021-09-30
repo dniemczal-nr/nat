@@ -1608,7 +1608,8 @@ public class StepDefs {
     @Then("^I assert that I can see \"(.*)\" in scenario applies to data labels on AML Sa Scenario Manager screen$")
     public void iAssertThatICanSeeInScenarioAppliesToDataLabelsOnAmlSaScenarioManagerScreen(String dataLabelCondition) {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        assertThat(amlScenarioManagerPage.getScenarioAppliesToDataLabels()).isEqualTo(dataLabelCondition);
+        assertThat(amlScenarioManagerPage.getScenarioAppliesToDataLabels(dataLabelCondition))
+                .isEqualTo(dataLabelCondition);
     }
 
     @When("^I open production configuration on AML Scenario Manager screen$")
@@ -3444,6 +3445,7 @@ public class StepDefs {
     public void iUploadPreviouslyDownloadedConfigurationOnAmlScenarioManagerScreen() throws Exception {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.uploadPreviouslyDownloadedConfiguration();
+        //amlScenarioManagerPage.uploadPreviouslyDownloadedConfigurationJenkins();
     }
 
     @Then("^I assert that the configuration was uploaded successfully and I save its new name on AML Scenario "
@@ -3516,7 +3518,8 @@ public class StepDefs {
     @When("^I download selected configuration on AML Scenario Manager screen$")
     public void iDownloadSelectedConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        amlScenarioManagerPage.downloadSelectedConfiguration();
+        //amlScenarioManagerPage.downloadSelectedConfiguration();
+        amlScenarioManagerPage.downloadSelectedConfigurationJenkins();
     }
 
     @Then("^I assert that currently displayed view equals \"(.*)\" on All Alerts screen$")
