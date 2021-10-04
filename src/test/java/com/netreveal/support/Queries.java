@@ -669,6 +669,7 @@ public class Queries {
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String content = "";
+            //RRR "35_" dp usuniecia
             String selectStr = "SELECT * FROM ALERTING_TRANSACTION \n"
                     + "WHERE TXN_ID = '35_" + txnId + "'\n"
                     + "AND TYPE like '%SWIFT-MX%" + queue + "%'\n"
