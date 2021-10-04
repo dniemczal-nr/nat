@@ -670,7 +670,7 @@ public class Queries {
             Statement stmt = connection.createStatement();
             String content = "";
             String selectStr = "SELECT * FROM ALERTING_TRANSACTION \n"
-                    + "WHERE TXN_ID = '" + txnId + "'\n"
+                    + "WHERE TXN_ID = '35_" + txnId + "'\n"
                     + "AND TYPE like '%SWIFT-MX%" + queue + "%'\n"
                     + "order by ALERT_DATE DESC\n"
                     + "FETCH FIRST 1 ROWS ONLY";
