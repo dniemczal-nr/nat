@@ -37,6 +37,7 @@ public class AlertStepDefs {
         createAlertStepOnePage.clickNextPageButton();
         createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
         createAlertStepTwoPage.fillScore(score);
+        createAlertStepTwoPage.fillDueDate();
         createAlertStepTwoPage.clickNextPageButton();
     }
 
