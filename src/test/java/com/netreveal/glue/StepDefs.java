@@ -3411,6 +3411,12 @@ public class StepDefs {
         alertDetailsWlmSwiftPage.openFirstMatchExclusionPopup();
     }
 
+    @When("^I close the match exclusion popup on SWIFT alert details screen$")
+    public void iCloseMatchExclusionPopupOnSwiftAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.closeMatchExclusionPopup();
+    }
+
     @Then("^I assert that following data is displayed in popup on SWIFT alert details screen$")
     public void iAssertThatFollowingDataIsDisplayedInPopupOnSwiftAlertDetailsScreen(DataTable dataTable) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();

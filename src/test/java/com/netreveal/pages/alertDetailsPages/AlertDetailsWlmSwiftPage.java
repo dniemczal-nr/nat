@@ -111,6 +111,12 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     @FindBy(xpath = "//table[contains(@id, 'AuditLog') and ('listTable')]/tbody")
     private WebElement auditLogTableBody;
 
+    @FindBy(xpath = "//span[contains(@class, 'close')]")
+    private WebElement closeMatchExclusionPopupButton;
+
+    @FindBy(xpath = "//a[contains(@title, 'Maximise')]")
+    private WebElement maximiseButton;
+
     public static AlertDetailsWlmSwiftPage initAlertDetailsWlmSwiftPage() {
         return new AlertDetailsWlmSwiftPage().get();
     }
@@ -360,6 +366,9 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
     }
 
     public void openFirstMatchExclusionPopup() {
+        if (utils.isElementPresent(maximiseButton)) {
+            maximiseButton.click();
+        }
         waits.waitForElementVisibility(By.className("popupImg"));
         allMatchesTable.findElements(By.className("popupImg")).get(0).click();
         waits.waitForElementVisibility(screenPopupContainer);
@@ -463,5 +472,11 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
 
     public List<String> getListOfOutcomeDropdownOptions() {
         return utils.getDropdownOptionsAsStrings(outcomeDropdown);
+    }
+
+    public void closeMatchExclusionPopup() {
+        if (utils.isElementPresent(closeMatchExclusionPopupButton)) {
+            closeMatchExclusionPopupButton.click();
+        }
     }
 }
