@@ -119,6 +119,10 @@ public class Config {
         return directory.replace("XX", getCurrentIterationNumber());
     }
 
+    public static boolean getIsCurrentIterationDelta() {
+        return isCurrentIterationDelta;
+    }
+
     public static String getSvnSmbdTestdataDirectory() {
         return getProperty(sSvnSmbdTestdataDirectory, false);
     }
