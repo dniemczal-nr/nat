@@ -4,9 +4,13 @@ import java.sql.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+import static com.util.Config.getCurrentIterationNumber;
+import static com.util.Config.getIsCurrentIterationDelta;
 import static org.awaitility.Awaitility.await;
 
 public class Queries {
+
+    private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     private String swiftBasicQuery = "from "
             + "check_definition cd, "
@@ -669,18 +673,21 @@ public class Queries {
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String content = "";
-            String selectStr = "SELECT * FROM ALERTING_TRANSACTION \n"
-                    + "WHERE TXN_ID = '" + txnId + "'\n"
-                    + "AND TYPE like '%SWIFT-MX%" + queue + "%'\n"
-                    + "order by ALERT_DATE DESC\n"
+            if (getIsCurrentIterationDelta()) {
+                txnId = messagePrefix + txnId;
+            }
+            String selectStr = "SELECT * FROM alerted_transaction_data_wlm atdw \n"
+                    + "JOIN ALERTING_TRANSACTION at \n"
+                    + "ON at.id=atdw.at_id \n"
+                    + "WHERE txn_id='" + txnId + "'\n"
+                    + "AND TYPE LIKE '%SWIFT-MX%'\n"
+                    + "ORDER BY ALERT_DATE DESC\n"
                     + "FETCH FIRST 1 ROWS ONLY";
             ResultSet resultSet = stmt.executeQuery(selectStr);
             if (resultSet.next()) {
-                if (resultSet.getObject("CONTENT_LARGESTRING_ID") != null) {
-                    content = getContentFromLargeString(resultSet.getInt("CONTENT_LARGESTRING_ID"));
-                } else {
-                    content = resultSet.getString("CONTENT");
-                }
+                content = resultSet.getString("AT_CONTENT");
+                content = content.substring(1, content.length() - 1).replace('\u001D', ' ')
+                        .replace('\u001E', '=').replace("<cm>", "");
             }
             return content;
         }
