@@ -1185,6 +1185,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void deleteFirstAttachedDocumentUsingTrashIcon() {
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public boolean isRememberedDocumentPresent() {
