@@ -14,9 +14,9 @@ Feature: Permissions - 001 - Alert - Create Alert
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I fill description: "An alert description" and score: "1"
-    Then I see successfully created or assigned Manual Alert with alert ID, status: "Confirmed" and description on Manual Alert Details screen
+    Then I see successfully created or assigned Manual Alert with alert ID, status: "<status>" and description on Manual Alert Details screen
     Examples:
-      | user  |
-      | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+      | user                 | status              |
+      | admin                | Confirmed           |
+      | test-cddinvestigator | Under Investigation |
+      | test-cddsupervisor   | Under Investigation |

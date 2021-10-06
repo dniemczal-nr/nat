@@ -9,8 +9,11 @@ public class CreateAlertStepTwoPage extends CommonNetRevealPage<CreateAlertStepT
         return new CreateAlertStepTwoPage().get();
     }
 
-    @FindBy(xpath = "//input[contains(@id,'Score')]")
+    @FindBy(xpath = "//input[contains(@name,'ALERT_SCORE')]")
     private WebElement score;
+
+    @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
+    private WebElement dueDate;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement save;
@@ -22,5 +25,9 @@ public class CreateAlertStepTwoPage extends CommonNetRevealPage<CreateAlertStepT
 
     public void clickNextPageButton() {
         waits.waitForElementToBeClickableAndClick(save);
+    }
+
+    public void fillDueDate() {
+        dueDate.sendKeys(utils.getSampleDueDate());
     }
 }
