@@ -669,9 +669,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickCreateNewAssociatedPartyArrow() {
         waits.waitForElementToBeClickableAndClick(createNewAssociatedPartyArrow);
-
-
-
     }
 
     public void choosePersonalOptionOfNewAssociatedParty() {
