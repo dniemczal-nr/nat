@@ -91,11 +91,36 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
+    @FindBy(xpath = "//select[contains(@name,'CUSTOMER_TYPE_CODE')]")
+    private WebElement customerTypeSelect;
+
+    @FindBy(xpath = "//a[contains(@id,'CustAttributes')]")
+    private WebElement supplementaryAttributesLabel;
+
+    @FindBy(xpath = "//select[contains(@name,'CUSTOMER_CATEGORY_CODE')]")
+    private WebElement customerCategorySelect;
+
     public void findCustomerById(String customerId) {
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
         searchButton.click();
+    }
+
+    public void findCustomerByIdAndType(String customerId, String customerType, String customerCategoryType) {
+        waits.waitForElementVisibility(customerIdField);
+        expandSupplementaryAttributesLabel();
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        utils.selectElementByVisibleText(customerTypeSelect, customerType);
+        utils.selectElementByVisibleText(customerCategorySelect, customerCategoryType);
+        searchButton.click();
+    }
+
+    private void expandSupplementaryAttributesLabel() {
+        if (!customerCategorySelect.isDisplayed()) {
+            supplementaryAttributesLabel.click();
+        }
     }
 
     public void accessFirstAvailableCustomer() {
