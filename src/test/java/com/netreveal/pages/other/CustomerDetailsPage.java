@@ -170,8 +170,11 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//input[contains(@id,'Score')]")
+    @FindBy(xpath = "//input[contains(@name,'SCORE')]")
     private WebElement scoreField;
+
+    @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
+    private WebElement dueDate;
 
     @FindBy(xpath = "//span[contains(@id,'AddCase')]/img")
     private WebElement linkCustomerToNewCaseButton;
@@ -538,6 +541,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        dueDate.sendKeys(utils.getSampleDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
