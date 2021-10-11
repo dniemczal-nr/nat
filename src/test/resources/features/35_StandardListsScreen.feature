@@ -73,7 +73,7 @@ Feature: Standard lists screen
       | Alert Source           | Real Time              |
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
-      | Message ID             | EBE000320-1694#HIT     |
+      | Message ID no prefix   | EBE000320-1694#HIT     |
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
@@ -83,9 +83,17 @@ Feature: Standard lists screen
     When I rebuild "country" index on Standard Lists screen
     Then I assert that I see that last build time for "country" index correspond with today's date on Standard Lists screen
     And I am on Main Menu
+    And I log out
+    Given I open NetReveal RT Environment
+    When I log into NetReveal as "admin"
+    When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I send this "StandardListsTestMessage[2].txt" through NetReveal SVN directory "http://proddev-svn/svn/norkom/APPSRoot/Projects/Services/Nordea_Upgr/ConfigRepository/branches/testData/7.1.XX/Messages/MessagesForAutoTests"
     Then The message gets successfully processed
+    When I am on Main Menu
+    And I log out
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:

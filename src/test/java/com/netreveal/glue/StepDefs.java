@@ -59,6 +59,7 @@ import java.sql.SQLException;
 import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -1565,8 +1566,8 @@ public class StepDefs {
     public void iAssertThatISeeThatLastBuildTimeForIndexCorrespondWithTodaysDateOnStandardListsScreen(
             String indexName) {
         standardListsPage = StandardListsPage.initStandardListsPage();
-        LocalDateTime now = LocalDateTime.now().minusHours(1);
-        await().atMost(5, TimeUnit.MINUTES)
+        LocalDateTime now = LocalDateTime.now().minusHours(1).truncatedTo(ChronoUnit.DAYS);
+        await().atMost(2, TimeUnit.MINUTES)
                 .pollDelay(1, TimeUnit.SECONDS)
                 .pollInterval(20, TimeUnit.SECONDS)
                 .until(() -> standardListsPage.getLastBuildTimeOfIndex(indexName).isAfter(now));
@@ -3524,8 +3525,8 @@ public class StepDefs {
     @When("^I download selected configuration on AML Scenario Manager screen$")
     public void iDownloadSelectedConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
-        //amlScenarioManagerPage.downloadSelectedConfiguration();
-        amlScenarioManagerPage.downloadSelectedConfigurationJenkins();
+        amlScenarioManagerPage.downloadSelectedConfiguration();
+        //amlScenarioManagerPage.downloadSelectedConfigurationJenkins();
     }
 
     @Then("^I assert that currently displayed view equals \"(.*)\" on All Alerts screen$")
