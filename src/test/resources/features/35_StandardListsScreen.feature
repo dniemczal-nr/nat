@@ -49,6 +49,7 @@ Feature: Standard lists screen
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I click on link with text: "EU Country list"
+    And I delete every row with country name equal to "AutoTestCountry" on Standard Lists screen
     And I click add row icon on Standard Lists screen
     And I add row with following data on Standard Lists screen:
       | field        | value           |
