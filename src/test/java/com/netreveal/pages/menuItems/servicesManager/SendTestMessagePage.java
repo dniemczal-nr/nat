@@ -12,10 +12,6 @@ import org.tmatesoft.svn.core.internal.io.dav.DAVRepositoryFactory;
 import org.tmatesoft.svn.core.io.SVNRepository;
 import org.tmatesoft.svn.core.io.SVNRepositoryFactory;
 import org.tmatesoft.svn.core.wc.SVNWCUtil;
-
-import java.awt.*;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.StringSelection;
 import java.io.*;
 import java.util.Collection;
 import java.util.HashMap;
@@ -187,10 +183,10 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
     }
 
     public void sendRealTimeMessage(String message) {
-        Toolkit toolkit = Toolkit.getDefaultToolkit();
-        Clipboard clipboard = toolkit.getSystemClipboard();
-        StringSelection copiedString = new StringSelection(message);
-        clipboard.setContents(copiedString, null);
+        //Toolkit toolkit = Toolkit.getDefaultToolkit();
+        //Clipboard clipboard = toolkit.getSystemClipboard();
+        //StringSelection copiedString = new StringSelection(message);
+        //clipboard.setContents(copiedString, null);
         jmsTemplateNameField.clear();
         jmsTemplateNameField.sendKeys("mqIsp2FacpPaymentScreeningFiReqBean");
         messageTextField.sendKeys(message);
