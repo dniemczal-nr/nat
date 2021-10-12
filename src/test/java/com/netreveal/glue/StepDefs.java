@@ -6437,4 +6437,10 @@ public class StepDefs {
         addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
         assertThat(addPaymentToCplPage.isRequestCreatedSuccessfully()).isTrue();
     }
+
+    @When("^I delete every row with country name equal to \"([^\"]*)\" on Standard Lists screen$")
+    public void iDeleteEveryRowWithCountryNameEqualToOnStandardListsScreen(String phrase) throws Throwable {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.deleteEveryRowWithCountryNameEqualToPhrase(phrase);
+    }
 }
