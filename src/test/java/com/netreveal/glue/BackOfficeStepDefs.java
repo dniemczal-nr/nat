@@ -884,8 +884,6 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickLinkCustomerToNewCaseButton();
         customerDetailsPage.fillRequiredToCreateNewCaseFields();
-        customerDetailsPage.clickContinue();
-        customerDetailsPage.clickSave();
     }
 
     @When("^I link Customer To new Case on Customers Page \\(Mass Action\\)$")
@@ -893,8 +891,6 @@ public class BackOfficeStepDefs {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.clickLinkCustomerToNewCaseIcon();
         customersPage.fillRequiredToCreateNewCaseFields();
-        customersPage.clickContinue();
-        customersPage.clickSave();
     }
 
     @When("^I link Customer to new Case on Customer Details Page$")
@@ -1146,8 +1142,6 @@ public class BackOfficeStepDefs {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.clickLinkAssociatedPartyToNewCaseIcon();
         associatedPartiesPage.fillRequiredToCreateNewCaseFields();
-        associatedPartiesPage.clickContinue();
-        associatedPartiesPage.clickSave();
     }
 
     @When("^I link Associated Party to new Case on Associated Party Details Page$")
@@ -1155,8 +1149,6 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to new case");
         associatedPartyDetailsPage.fillRequiredToCreateNewCaseFields();
-        associatedPartyDetailsPage.clickContinue();
-        associatedPartyDetailsPage.clickSave();
     }
 
     @When("^I link Associated Party to current Case on Associated Parties Page \\(Mass Action\\)$")

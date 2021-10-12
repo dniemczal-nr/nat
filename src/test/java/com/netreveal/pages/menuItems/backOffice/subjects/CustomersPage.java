@@ -241,6 +241,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        clickContinue();
+        dueDate.sendKeys(utils.getSampleDueDate());
+        clickSave();
     }
 
     public void clickSave() {
