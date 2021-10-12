@@ -22,7 +22,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerSourceRefId")
+    @FindBy(xpath = "//input[contains(@name,'CUSTOMER_SOURCE_REF_ID')]")
     private WebElement customerIdField;
 
     @FindBy(id = "EIM_SubjectDetAlertsHeadAlertstab")

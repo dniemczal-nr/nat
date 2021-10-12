@@ -694,9 +694,9 @@ public class StepDefs {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> element : data) {
             await()
-                    .atMost(10, TimeUnit.MINUTES)
+                    .atMost(1, TimeUnit.MINUTES)
                     .pollDelay(100, TimeUnit.MILLISECONDS)
-                    .pollInterval(1, TimeUnit.MINUTES)
+                    .pollInterval(1, TimeUnit.SECONDS)
                     .until(() -> new Queries()
                             .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
                                     element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == 1);
