@@ -511,7 +511,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         clickContinue();
         dueDate.sendKeys(utils.getSampleDueDate());
         clickSave();
-
     }
 
     public void clickContinue() {
