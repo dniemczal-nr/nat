@@ -42,11 +42,19 @@ public class AddPaymentToCplPage extends CommonNetRevealPage<AddPaymentToCplPage
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.linkText(button)));
     }
 
+    public void addRequestMessageFromSvnFile(String filename) {
+        waits.waitForElementToBeClickableAndClick(messageBox);
+        SvnClient svnClient = new SvnClient();
+        String message = svnClient.getMessageFromFileFromSvn(filename, getSvnMessageDirectory());
+        messageBox.sendKeys(message);
+        waits.waitForElementToBeClickableAndClick(processButton);
+    }
+
     /**
      * RRR
      * TEMP
      */
-    public void addRequestMessageFromSvnFile(String filename) {
+    public void addRequestMessageFromSvnFileTemp(String filename) {
         //RRR chwilo na sztywno wklepany msg
         waits.waitForElementToBeClickableAndClick(messageBox);
         SvnClient svnClient = new SvnClient();
