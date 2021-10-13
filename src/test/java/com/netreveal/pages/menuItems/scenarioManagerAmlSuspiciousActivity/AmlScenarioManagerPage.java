@@ -296,20 +296,6 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
         waitForProcessingToFinish();
     }
 
-    public void uploadPreviouslyDownloadedConfigurationJenkins() throws Exception {
-        System.out.println("RRR 003");
-        waits.waitForElementInvisibility(alertMessage.findElement(By.xpath(".//a")));
-        uploadConfigurationButton.click();
-        String configurationPath = new File(System.getProperty("user.dir") + File.separator + "target"
-                + File.separator + "download-files/" + getDownloadedConfigurationArchiveName()).toString();
-        System.out.println("RRR przed sendKeys");
-        uploadFileDropZone.sendKeys(configurationPath);
-        System.out.println("RRR po sendKeys");
-        waits.waitForElementToBeClickableAndClick(uploadButton);
-        System.out.println("RRR po uploadButton");
-        waitForProcessingToFinish();
-    }
-
     public boolean isSavedConfigurationNamePresentInConfigurationsTable() throws Exception {
         waitForProcessingToFinish();
         return utils.isElementPresent(configurationTableBody.findElement(By.xpath(".//tr//td//a[text()='"
@@ -343,25 +329,5 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
 
     public void downloadSelectedConfiguration() {
         waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
-    }
-
-    public void downloadSelectedConfigurationJenkins() {
-        createDownloadFilesFolderIfItDoesNotExist();
-        waits.waitForElementToBeClickableAndClick(downloadConfigurationButton);
-        File file = new File(System.getProperty("user.dir") + File.separator + "target"
-                + File.separator + "download-files");
-        String absolutePath = file.getAbsolutePath();
-        System.out.println("RRR path: " + absolutePath);
-        downloadConfigurationButton.sendKeys(absolutePath);
-        System.out.println("RRR downloadConfigurationButton clicked.");
-    }
-
-    public void createDownloadFilesFolderIfItDoesNotExist() {
-        File file = new File(System.getProperty("user.dir") + File.separator + "target"
-                + File.separator + "download-files");
-        boolean bool = file.mkdir();
-        if (bool) {
-            System.out.println("RRR folder stworzony");
-        }
     }
 }

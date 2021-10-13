@@ -3452,7 +3452,6 @@ public class StepDefs {
     public void iUploadPreviouslyDownloadedConfigurationOnAmlScenarioManagerScreen() throws Exception {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.uploadPreviouslyDownloadedConfiguration();
-        //amlScenarioManagerPage.uploadPreviouslyDownloadedConfigurationJenkins();
     }
 
     @Then("^I assert that the configuration was uploaded successfully and I save its new name on AML Scenario "
@@ -3526,7 +3525,6 @@ public class StepDefs {
     public void iDownloadSelectedConfigurationOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.downloadSelectedConfiguration();
-        //amlScenarioManagerPage.downloadSelectedConfigurationJenkins();
     }
 
     @Then("^I assert that currently displayed view equals \"(.*)\" on All Alerts screen$")
