@@ -52,6 +52,13 @@ public class Queries {
             + "and lwdsc.list_index_id = li.id "
             + "and lc.check_definition_id = cd.id ";
 
+    public static String getElementWithAttentionToPrefix(String entityId) {
+        if (getIsCurrentIterationDelta()) {
+            entityId = messagePrefix + entityId;
+        }
+        return entityId;
+    }
+
     public List<String> getSwiftRealTimeAlertIndexNameFromDb(String transactionReference) throws SQLException {
         List<String> dbIndexNameResultList = new ArrayList<>();
         try (Connection connection = DatabaseConnection.getConnection()) {
@@ -256,9 +263,7 @@ public class Queries {
     public int getNumberOfDesiredSmbdDetections(String checkName, String viewId, String checkTimePeriod,
                                                 String valid) throws SQLException {
         int resultCount = 0;
-        if (getIsCurrentIterationDelta()) {
-            viewId = messagePrefix + viewId;
-        }
+        viewId = getElementWithAttentionToPrefix(viewId);
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String strSelect = "with SMBD_detection1 "
@@ -293,7 +298,7 @@ public class Queries {
 
     private int getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(String customerId) throws SQLException {
         int dbCustomersCount = 0;
-        //customerId = utils.getElementWithAttentionToPrefix(customerId).toString();
+        customerId = getElementWithAttentionToPrefix(customerId);
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String strSelect = "select count(*) from customers "
@@ -319,9 +324,7 @@ public class Queries {
 
     private int getNumberOfAccountsWithSourceUniqueIdFromCustomersTable(String accountId) throws SQLException {
         int dbAccountsCount = 0;
-        if (getIsCurrentIterationDelta()) {
-            accountId = messagePrefix + accountId;
-        }
+        accountId = getElementWithAttentionToPrefix(accountId);
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String strSelect = "select count(*) from accounts "
@@ -360,9 +363,7 @@ public class Queries {
     }
 
     private int getNumberOfAlertsOfCustomer(String customerId, Map<String, String> parameters) throws SQLException {
-        if (getIsCurrentIterationDelta()) {
-            customerId = messagePrefix + customerId;
-        }
+        customerId = getElementWithAttentionToPrefix(customerId);
         String strSelect = "SELECT COUNT(*) FROM ALERT_HEADER ah \n"
                 + "join alert_reasons ar on ar.ALERT_KEY = ah.ALERT_KEY \n"
                 + "WHERE ah.customer_id = ? \n"
@@ -683,9 +684,7 @@ public class Queries {
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String content = "";
-            if (getIsCurrentIterationDelta()) {
-                txnId = messagePrefix + txnId;
-            }
+            txnId = getElementWithAttentionToPrefix(txnId);
             String selectStr = "SELECT * FROM alerted_transaction_data_wlm atdw \n"
                     + "JOIN ALERTING_TRANSACTION at \n"
                     + "ON at.id=atdw.at_id \n"
