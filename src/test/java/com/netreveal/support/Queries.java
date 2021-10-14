@@ -256,6 +256,9 @@ public class Queries {
     public int getNumberOfDesiredSmbdDetections(String checkName, String viewId, String checkTimePeriod,
                                                 String valid) throws SQLException {
         int resultCount = 0;
+        if (getIsCurrentIterationDelta()) {
+            viewId = messagePrefix + viewId;
+        }
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String strSelect = "with SMBD_detection1 "
@@ -290,6 +293,7 @@ public class Queries {
 
     private int getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(String customerId) throws SQLException {
         int dbCustomersCount = 0;
+        //customerId = utils.getElementWithAttentionToPrefix(customerId).toString();
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String strSelect = "select count(*) from customers "
@@ -315,6 +319,9 @@ public class Queries {
 
     private int getNumberOfAccountsWithSourceUniqueIdFromCustomersTable(String accountId) throws SQLException {
         int dbAccountsCount = 0;
+        if (getIsCurrentIterationDelta()) {
+            accountId = messagePrefix + accountId;
+        }
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String strSelect = "select count(*) from accounts "
@@ -353,6 +360,9 @@ public class Queries {
     }
 
     private int getNumberOfAlertsOfCustomer(String customerId, Map<String, String> parameters) throws SQLException {
+        if (getIsCurrentIterationDelta()) {
+            customerId = messagePrefix + customerId;
+        }
         String strSelect = "SELECT COUNT(*) FROM ALERT_HEADER ah \n"
                 + "join alert_reasons ar on ar.ALERT_KEY = ah.ALERT_KEY \n"
                 + "WHERE ah.customer_id = ? \n"

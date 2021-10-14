@@ -10,6 +10,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
+import static com.util.Config.getCurrentIterationNumber;
+import static com.util.Config.getIsCurrentIterationDelta;
+
 public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @FindBy(xpath = "//input[contains(@id,\"Account\")]")
@@ -168,6 +171,8 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//div[contains(@id,'Invest_Comment')]//span[contains(@id,'Save')]")
     private WebElement saveButtonInInvestCommentSection;
 
+    private static final String messagePrefix = getCurrentIterationNumber() + "_";
+
     public static AlertDetailsAmlPage initAlertDetailsAmlPage() {
         return new AlertDetailsAmlPage().get();
     }
@@ -184,7 +189,15 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         return firstMatchingAccountId.getText();
     }
 
+    public Object getElementWithAttentionToPrefix(String entityId) {
+        if (getIsCurrentIterationDelta()) {
+            entityId = messagePrefix + entityId;
+        }
+        return entityId;
+    }
+
     public void alertScoreTabInsertFilterCriteria(String timePeriod, String scenarioName, String accountId) {
+        accountId = getElementWithAttentionToPrefix(accountId).toString();
         waits.waitForElementVisibility(timePeriodFilter);
         timePeriodFilter.clear();
         timePeriodFilter.sendKeys(timePeriod);

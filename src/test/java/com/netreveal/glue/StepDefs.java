@@ -755,7 +755,8 @@ public class StepDefs {
                     element.get("Scenario Name"), element.get("Account ID"));
             assertThat(alertDetailsAmlPage.getFirstMatchingTimePeriod()).isEqualTo(element.get("Time Period"));
             assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).isEqualTo(element.get("Scenario Name"));
-            assertThat(alertDetailsAmlPage.getFirstMatchingAccountId()).isEqualTo(element.get("Account ID"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingAccountId())
+                    .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Account ID")));
         }
     }
 
@@ -772,7 +773,7 @@ public class StepDefs {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> element : data) {
             assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
-                    .isEqualTo(element.get("Transaction ID"));
+                    .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Transaction ID")));
             assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
                     .isEqualTo(element.get("Linked As"));
             assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
@@ -793,7 +794,7 @@ public class StepDefs {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         for (Map<String, String> element : data) {
             assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
-                    .isEqualTo(element.get("Transaction ID"));
+                    .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Transaction ID")));
             assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
                     .isEqualTo(element.get("Linked As"));
             assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())

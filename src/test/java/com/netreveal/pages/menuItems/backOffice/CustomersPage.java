@@ -8,6 +8,9 @@ import org.openqa.selenium.support.FindBy;
 import java.util.List;
 import java.util.Map;
 
+import static com.util.Config.getCurrentIterationNumber;
+import static com.util.Config.getIsCurrentIterationDelta;
+
 public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerName_7")
@@ -46,6 +49,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tr[contains(@id, 'Header')]")
     private WebElement disclosuresTableHead;
 
+    private static final String messagePrefix = getCurrentIterationNumber() + "_";
+
     public static CustomersPage initCustomersPage() {
         return new CustomersPage().get();
     }
@@ -60,6 +65,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void findCustomerById(String customerId) {
+        if (getIsCurrentIterationDelta()) {
+            customerId = messagePrefix + customerId;
+        }
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
