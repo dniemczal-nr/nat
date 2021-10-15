@@ -718,8 +718,12 @@ public class Queries {
         }
     }
 
-    public static List<Map<String, String>> getChecksWithIndexesByTxnId(String txnId) throws SQLException {
+    public static List<Map<String, String>> getChecksWithIndexesByTxnId(String txnId, String prefixSensitive)
+            throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection()) {
+            if (prefixSensitive.equals("ON")) {
+                txnId = getElementWithAttentionToPrefix(txnId);
+            }
             Statement stmt = connection.createStatement();
             String selectStr = "SELECT DISTINCT cd.CHECK_NAME, cr.NAME as INDEX_NAME FROM \n"
                     + "             check_definition cd, \n"
@@ -742,7 +746,7 @@ public class Queries {
                     + "             and lwdsc.list_index_id = li.id \n"
                     + "             and lc.check_definition_id = cd.id\n"
                     + "             and at.ID = (      SELECT ID FROM ALERTING_TRANSACTION \n"
-                    + "                                WHERE TXN_ID like '%" + txnId + "'\n"
+                    + "                                WHERE TXN_ID like '" + txnId + "'\n"
                     + "                                ORDER BY ALERT_DATE DESC \n"
                     + "                                FETCH FIRST 1 ROWS ONLY \n"
                     + "             )";

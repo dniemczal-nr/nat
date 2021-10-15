@@ -105,7 +105,7 @@ Feature: Standard lists screen
       | Alert Source           | Real Time              |
       | Created Between (From) | 01/01/2018             |
       | Active/Inactive        | Active                 |
-      | Message ID             | EBE000320-1694#NOHIT   |
+      | Message ID no prefix   | EBE000320-1694#NOHIT   |
     Then I assert that I can't see any alerts in Matching Alerts section on All Alerts screen
     And I am on Main Menu
     And I log out

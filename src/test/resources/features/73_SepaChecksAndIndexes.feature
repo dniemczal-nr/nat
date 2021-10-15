@@ -18,7 +18,7 @@ Feature: 73 SEPA Checks and Indexes
     @Indexes
     @api
   Scenario Outline: Verify that SEPA message hit <Check> and <Index>
-    Then I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index
+    Then I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index with prefix set "ON"
 
     @EBE000320-1796
     @EBE000320-1277
@@ -873,7 +873,6 @@ Feature: 73 SEPA Checks and Indexes
       | 122-CrdtrAddrssLn-tss_l_sanc_ind_alias_fwl#p4             | Creditor Address Line against Local Sanctions Individual Name                     | tss_l_sanc_ind_alias_fwl     |
       | 175-CrdtrNm-tss_l_sanc_ind_maiden#p4                      | Creditor Name against Local Sanctions Individual Name                             | tss_l_sanc_ind_maiden        |
       | 231-RemitCrdtrRf-tss_l_sanc_ship_alias#p4                 | Remittance Creditor Reference against Local Sanctions Ship Name                   | tss_l_sanc_ship_alias        |
-#      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Return Reason Additional Information against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi         |
       | 17-RemitCrdtrRfrnc-tss_l_sanc_aircraft_alt#p4             | Remittance Creditor Reference against Local Sanctions Aircraft Name               | tss_l_sanc_aircraft_alt      |
       | 343-RtrnRsnAddInf-tss_g_sanc_aircraft_name#p4             | Return Reason Additional Information against Global Sanctions Aircraft Name       | tss_g_sanc_aircraft_name     |
       | 344-CrdtrAddrLn-tss_g_sanc_ent_alt#p4                     | Creditor Address Line against Global Sanctions Entity Name                        | tss_g_sanc_ent_alt           |
@@ -1469,7 +1468,7 @@ Feature: 73 SEPA Checks and Indexes
     Given I have file "<Message>" available in SVN
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
     Then SEPA message with id "<Message Id>" was sent and have created an alert within "240" seconds
-    And I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index
+    And I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index with prefix set "OFF"
 
 #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
     @EBE000320-2525
@@ -1512,7 +1511,7 @@ Feature: 73 SEPA Checks and Indexes
     Given I have file "<Message>" available in SVN
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
     Then SEPA message with id "<Message Id>" was sent and have created an alert within "240" seconds
-    And I assert that SEPA message "<Message Id>" did not hit "<Check>" check on "<Index>" index
+    And I assert that SEPA message "<Message Id>" did not hit "<Check>" check on "<Index>" index with prefix set "OFF"
 
     #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
     @EBE000320-2525

@@ -113,13 +113,11 @@ public class AmlScenarioManagerPage extends CommonNetRevealPage<AmlScenarioManag
     }
 
     public String getAlertMessage() {
-        System.out.println("RRR 001");
         waits.waitForElementVisibility(alertMessage);
         return alertMessage.getText();
     }
 
     public void openTab(String tab) {
-        System.out.println("RRR 002");
         String xPath = "//a[@title='" + tab + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(xPath));
     }

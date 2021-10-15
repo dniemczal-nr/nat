@@ -3703,12 +3703,14 @@ public class StepDefs {
         assertThat(Queries.hasTheBatchTransactionGeneratedAnAlert(txnId)).isTrue();
     }
 
-    @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index$")
-    public void iAssertThatSepaMessageHitCheckOnIndex(String txnId, String check, String index) throws SQLException {
+    @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index with prefix set \"(.*)\"$")
+    public void iAssertThatSepaMessageHitCheckOnIndexWithPrefixSet(String txnId, String check, String index,
+                                                                   String prefixSensitive)
+            throws SQLException {
         Map<String, String> expectedRow = new HashMap<>();
         expectedRow.put("CHECK_NAME", check);
         expectedRow.put("INDEX_NAME", index);
-        assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).contains(expectedRow);
+        assertThat(Queries.getChecksWithIndexesByTxnId(txnId, prefixSensitive)).contains(expectedRow);
     }
 
     @Then("^I assert that batch SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index$")
@@ -5172,13 +5174,14 @@ public class StepDefs {
         sa.assertAll();
     }
 
-    @Then("^I assert that SEPA message \"(.*)\" did not hit \"(.*)\" check on \"(.*)\" index$")
-    public void iAssertThatSepaMessageDidNotHitCheckOnIndex(String txnId, String check, String index)
+    @Then("^I assert that SEPA message \"(.*)\" did not hit \"(.*)\" check on \"(.*)\" index with prefix set \"(.*)\"$")
+    public void iAssertThatSepaMessageDidNotHitCheckOnIndexWithPrefixSet(String txnId, String check, String index,
+                                                                         String prefixSensitive)
             throws SQLException {
         Map<String, String> expectedRow = new HashMap<>();
         expectedRow.put("CHECK_NAME", check);
         expectedRow.put("INDEX_NAME", index);
-        assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).doesNotContain(expectedRow);
+        assertThat(Queries.getChecksWithIndexesByTxnId(txnId, prefixSensitive)).doesNotContain(expectedRow);
     }
 
     @When("^I select \"(.*)\" from Data Source dropdown on Single Lookup screen$")
