@@ -183,10 +183,6 @@ public class SendTestMessagePage extends CommonNetRevealPage<SendTestMessagePage
     }
 
     public void sendRealTimeMessage(String message) {
-        //Toolkit toolkit = Toolkit.getDefaultToolkit();
-        //Clipboard clipboard = toolkit.getSystemClipboard();
-        //StringSelection copiedString = new StringSelection(message);
-        //clipboard.setContents(copiedString, null);
         jmsTemplateNameField.clear();
         jmsTemplateNameField.sendKeys("mqIsp2FacpPaymentScreeningFiReqBean");
         messageTextField.sendKeys(message);

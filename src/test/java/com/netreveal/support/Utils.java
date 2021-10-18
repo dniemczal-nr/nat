@@ -44,15 +44,14 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
 
-import static com.util.Config.*;
+import static com.util.Config.getNordeaQaPassword;
+import static com.util.Config.getNordeaQaUsername;
 import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
 
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
     private Waits waits = new Waits();
-
-    private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     public static String prepareListToSqlInStatement(List<String> list) {
         return String.format("('%s')", String.join("','", list));
@@ -772,12 +771,5 @@ public class Utils extends BasePage<Utils> {
                 .stream()
                 .map(row -> row.get(column))
                 .collect(Collectors.toList());
-    }
-
-    public Object getElementWithAttentionToPrefix(String entityId) {
-        if (getIsCurrentIterationDelta()) {
-            entityId = messagePrefix + entityId;
-        }
-        return entityId;
     }
 }

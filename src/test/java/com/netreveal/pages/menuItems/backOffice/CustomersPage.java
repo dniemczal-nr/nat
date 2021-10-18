@@ -65,9 +65,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void findCustomerById(String customerId) {
-        if (getIsCurrentIterationDelta()) {
-            customerId = messagePrefix + customerId;
-        }
+        customerId = getElementWithAttentionToPrefix(customerId);
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
@@ -115,5 +113,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(disclosuresTableBody);
         List<Map<String, String>> tableAsMaps = utils.getMapsFromTable(disclosuresTableBody, disclosuresTableHead);
         return utils.getCommonRowsFromTwoMapLists(tableAsMaps, expected);
+    }
+
+    public String getElementWithAttentionToPrefix(String entityId) {
+        if (getIsCurrentIterationDelta()) {
+            entityId = messagePrefix + entityId;
+        }
+        return entityId;
     }
 }

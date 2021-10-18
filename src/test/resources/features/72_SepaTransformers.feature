@@ -8,7 +8,7 @@
 
 Feature: 72 SEPA Transformers
 
-#  IMO examples are commented out because they require consultation with Slawa - ticket
+# IMO examples are commented out because they require consultation with Slawa - ticket EBE000320-5118
   @72-1
   @Positive
   @Functional

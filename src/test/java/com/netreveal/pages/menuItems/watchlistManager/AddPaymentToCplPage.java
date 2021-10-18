@@ -50,7 +50,6 @@ public class AddPaymentToCplPage extends CommonNetRevealPage<AddPaymentToCplPage
         waits.waitForElementToBeClickableAndClick(processButton);
     }
 
-
     public void addRequestComment(String comment) {
         waits.waitForElementVisibility(commentBox);
         waits.waitForElementToBeClickableAndClick(commentBox);
