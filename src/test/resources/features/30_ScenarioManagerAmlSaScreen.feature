@@ -340,7 +340,6 @@ Feature: 30 Scenario Manager AML SA Screen
   @Functional
   @Positive
   @EBE000320-1931
-  @Sanity
   @Sanity30-6
   Scenario: 30-6 Verify that logged user with AML Scenario Manager role can download and upload configuration
     When I log into NetReveal as "AML Scenario Manager"

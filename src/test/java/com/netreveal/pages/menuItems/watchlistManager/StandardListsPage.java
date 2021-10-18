@@ -165,4 +165,18 @@ public class StandardListsPage extends CommonNetRevealPage<StandardListsPage> {
         waits.waitForElementVisibility(By.xpath("//a[text() = 'List Filters']"));
         return utils.isElementPresent(rebuildAllIndexesButton);
     }
+
+    public void deleteEveryRowWithCountryNameEqualToPhrase(String phrase) throws InterruptedException {
+        for (int i = 19; i >= 0; i--) {
+            waits.waitForElementVisibility(listDataTableHead);
+            String autoTestCountryPath = "//table[contains(@id,'ListData')]/tbody/tr[contains(@id,'Listrow" + i
+                    + "')]/td[contains(text(),'" + phrase + "')]";
+            if (utils.isElementPresent(By.xpath(autoTestCountryPath))) {
+                String deletePath = "//table[contains(@id,'ListData')]/tbody/tr[contains(@id,'Listrow" + i
+                        + "')]//img[contains(@alt,'Delete Row')]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(deletePath));
+                waits.waitForElementToBeClickableAndClick(confirmDeleteButton);
+            }
+        }
+    }
 }

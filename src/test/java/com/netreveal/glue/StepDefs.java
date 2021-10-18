@@ -59,6 +59,7 @@ import java.sql.SQLException;
 import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -693,9 +694,9 @@ public class StepDefs {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> element : data) {
             await()
-                    .atMost(10, TimeUnit.MINUTES)
+                    .atMost(1, TimeUnit.MINUTES)
                     .pollDelay(100, TimeUnit.MILLISECONDS)
-                    .pollInterval(1, TimeUnit.MINUTES)
+                    .pollInterval(1, TimeUnit.SECONDS)
                     .until(() -> new Queries()
                             .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"), element.get("VIEW_ID"),
                                     element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == 1);
@@ -754,7 +755,8 @@ public class StepDefs {
                     element.get("Scenario Name"), element.get("Account ID"));
             assertThat(alertDetailsAmlPage.getFirstMatchingTimePeriod()).isEqualTo(element.get("Time Period"));
             assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).isEqualTo(element.get("Scenario Name"));
-            assertThat(alertDetailsAmlPage.getFirstMatchingAccountId()).isEqualTo(element.get("Account ID"));
+            assertThat(alertDetailsAmlPage.getFirstMatchingAccountId())
+                    .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Account ID")));
         }
     }
 
@@ -771,7 +773,7 @@ public class StepDefs {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> element : data) {
             assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
-                    .isEqualTo(element.get("Transaction ID"));
+                    .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Transaction ID")));
             assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
                     .isEqualTo(element.get("Linked As"));
             assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
@@ -792,7 +794,7 @@ public class StepDefs {
         alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
         for (Map<String, String> element : data) {
             assertThat(alertDetailsAmlPage.getFirstMatchingIdFromContributingTransactions())
-                    .isEqualTo(element.get("Transaction ID"));
+                    .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Transaction ID")));
             assertThat(alertDetailsAmlPage.getFirstMatchingLinkedAsFromContributingTransactions())
                     .isEqualTo(element.get("Linked As"));
             assertThat(alertDetailsAmlPage.getFirstMatchingUnlinkFromContributingTransactions())
@@ -1565,8 +1567,8 @@ public class StepDefs {
     public void iAssertThatISeeThatLastBuildTimeForIndexCorrespondWithTodaysDateOnStandardListsScreen(
             String indexName) {
         standardListsPage = StandardListsPage.initStandardListsPage();
-        LocalDateTime now = LocalDateTime.now().minusHours(1);
-        await().atMost(5, TimeUnit.MINUTES)
+        LocalDateTime now = LocalDateTime.now().minusHours(1).truncatedTo(ChronoUnit.DAYS);
+        await().atMost(2, TimeUnit.MINUTES)
                 .pollDelay(1, TimeUnit.SECONDS)
                 .pollInterval(20, TimeUnit.SECONDS)
                 .until(() -> standardListsPage.getLastBuildTimeOfIndex(indexName).isAfter(now));
@@ -3411,6 +3413,12 @@ public class StepDefs {
         alertDetailsWlmSwiftPage.openFirstMatchExclusionPopup();
     }
 
+    @When("^I close the match exclusion popup on SWIFT alert details screen$")
+    public void iCloseMatchExclusionPopupOnSwiftAlertDetailsScreen() {
+        alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
+        alertDetailsWlmSwiftPage.closeMatchExclusionPopup();
+    }
+
     @Then("^I assert that following data is displayed in popup on SWIFT alert details screen$")
     public void iAssertThatFollowingDataIsDisplayedInPopupOnSwiftAlertDetailsScreen(DataTable dataTable) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
@@ -3695,12 +3703,14 @@ public class StepDefs {
         assertThat(Queries.hasTheBatchTransactionGeneratedAnAlert(txnId)).isTrue();
     }
 
-    @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index$")
-    public void iAssertThatSepaMessageHitCheckOnIndex(String txnId, String check, String index) throws SQLException {
+    @Then("^I assert that SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index with prefix set \"(.*)\"$")
+    public void iAssertThatSepaMessageHitCheckOnIndexWithPrefixSet(String txnId, String check, String index,
+                                                                   String prefixSensitive)
+            throws SQLException {
         Map<String, String> expectedRow = new HashMap<>();
         expectedRow.put("CHECK_NAME", check);
         expectedRow.put("INDEX_NAME", index);
-        assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).contains(expectedRow);
+        assertThat(Queries.getChecksWithIndexesByTxnId(txnId, prefixSensitive)).contains(expectedRow);
     }
 
     @Then("^I assert that batch SEPA message \"(.*)\" hit \"(.*)\" check on \"(.*)\" index$")
@@ -5164,13 +5174,14 @@ public class StepDefs {
         sa.assertAll();
     }
 
-    @Then("^I assert that SEPA message \"(.*)\" did not hit \"(.*)\" check on \"(.*)\" index$")
-    public void iAssertThatSepaMessageDidNotHitCheckOnIndex(String txnId, String check, String index)
+    @Then("^I assert that SEPA message \"(.*)\" did not hit \"(.*)\" check on \"(.*)\" index with prefix set \"(.*)\"$")
+    public void iAssertThatSepaMessageDidNotHitCheckOnIndexWithPrefixSet(String txnId, String check, String index,
+                                                                         String prefixSensitive)
             throws SQLException {
         Map<String, String> expectedRow = new HashMap<>();
         expectedRow.put("CHECK_NAME", check);
         expectedRow.put("INDEX_NAME", index);
-        assertThat(Queries.getChecksWithIndexesByTxnId(txnId)).doesNotContain(expectedRow);
+        assertThat(Queries.getChecksWithIndexesByTxnId(txnId, prefixSensitive)).doesNotContain(expectedRow);
     }
 
     @When("^I select \"(.*)\" from Data Source dropdown on Single Lookup screen$")
@@ -6417,7 +6428,7 @@ public class StepDefs {
         assertThat(Queries.getChecksWithIndexesAndMatchDataByTxnId(txnId)).contains(expectedRow);
     }
 
-    @When("^I select the Datasource \"([^\"]*)\" on Add Payment to CPL screen$")
+    @When("^I select the Datasource \"(.*)\" on Add Payment to CPL screen$")
     public void iSelectTheDatasourceOnAddPaymentToCPLScreen(String datasource) {
         addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
         addPaymentToCplPage.selectDatasource(datasource);
@@ -6427,5 +6438,11 @@ public class StepDefs {
     public void iAssertThatRequestCreatedSuccessfullyOnAddPaymentToCPLScreen() {
         addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
         assertThat(addPaymentToCplPage.isRequestCreatedSuccessfully()).isTrue();
+    }
+
+    @When("^I delete every row with country name equal to \"(.*)\" on Standard Lists screen$")
+    public void iDeleteEveryRowWithCountryNameEqualToOnStandardListsScreen(String phrase) throws Throwable {
+        standardListsPage = StandardListsPage.initStandardListsPage();
+        standardListsPage.deleteEveryRowWithCountryNameEqualToPhrase(phrase);
     }
 }

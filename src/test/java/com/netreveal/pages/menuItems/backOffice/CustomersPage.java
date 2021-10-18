@@ -8,6 +8,9 @@ import org.openqa.selenium.support.FindBy;
 import java.util.List;
 import java.util.Map;
 
+import static com.util.Config.getCurrentIterationNumber;
+import static com.util.Config.getIsCurrentIterationDelta;
+
 public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerName_7")
@@ -22,7 +25,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
 
-    @FindBy(id = "EIM_SearchCustomer__EIM_SearchCustomerSourceRefId")
+    @FindBy(xpath = "//input[contains(@name,'CUSTOMER_SOURCE_REF_ID')]")
     private WebElement customerIdField;
 
     @FindBy(id = "EIM_SubjectDetAlertsHeadAlertstab")
@@ -46,6 +49,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tr[contains(@id, 'Header')]")
     private WebElement disclosuresTableHead;
 
+    private static final String messagePrefix = getCurrentIterationNumber() + "_";
+
     public static CustomersPage initCustomersPage() {
         return new CustomersPage().get();
     }
@@ -60,6 +65,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public void findCustomerById(String customerId) {
+        customerId = getElementWithAttentionToPrefix(customerId);
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
@@ -107,5 +113,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(disclosuresTableBody);
         List<Map<String, String>> tableAsMaps = utils.getMapsFromTable(disclosuresTableBody, disclosuresTableHead);
         return utils.getCommonRowsFromTwoMapLists(tableAsMaps, expected);
+    }
+
+    public String getElementWithAttentionToPrefix(String entityId) {
+        if (getIsCurrentIterationDelta()) {
+            entityId = messagePrefix + entityId;
+        }
+        return entityId;
     }
 }

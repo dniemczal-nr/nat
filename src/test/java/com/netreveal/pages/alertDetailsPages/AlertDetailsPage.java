@@ -13,6 +13,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
+import static com.util.Config.getCurrentIterationNumber;
+import static com.util.Config.getIsCurrentIterationDelta;
 
 public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends CommonNetRevealPage<T> {
 
@@ -63,6 +65,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             + "//div[contains(concat(' ',normalize-space(@class),' '),' collapsibleButtons ')]/a)[1]";
     @FindBy(xpath = sFirstActionString)
     private WebElement firstAction;
+
+    private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     /**
      *
@@ -323,5 +327,12 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public boolean isNotePresent(String note) {
         String path = "//td[contains(@class,'AlertNote')]/textarea[contains(text(),'" + note + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public Object getElementWithAttentionToPrefix(String entityId) {
+        if (getIsCurrentIterationDelta()) {
+            entityId = messagePrefix + entityId;
+        }
+        return entityId;
     }
 }

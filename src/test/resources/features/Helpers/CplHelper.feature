@@ -61,7 +61,8 @@ Feature: CPL Entry Creation
       | cplRequestsTestMessage01.xml | CplRequestorsComment_79-2 | SWIFT_MX   |
 
     @AddRequestToCpl_EBE000320-2525
-    @SanityCreateCplRequest
+    @Sanity
+    @SanityAddRequestToCpl
     Examples:
       | Request message                    | Comment                               | Datasource |
       | cplChecksRange25_10000_request.xml | cplChecksRange25_10000_requestComment | SWIFT_MX   |

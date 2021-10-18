@@ -4,9 +4,13 @@ import java.sql.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+import static com.util.Config.getCurrentIterationNumber;
+import static com.util.Config.getIsCurrentIterationDelta;
 import static org.awaitility.Awaitility.await;
 
 public class Queries {
+
+    private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     private String swiftBasicQuery = "from "
             + "check_definition cd, "
@@ -47,6 +51,13 @@ public class Queries {
             + "and lc.id = lwdsc.list_check_id "
             + "and lwdsc.list_index_id = li.id "
             + "and lc.check_definition_id = cd.id ";
+
+    public static String getElementWithAttentionToPrefix(String entityId) {
+        if (getIsCurrentIterationDelta()) {
+            entityId = messagePrefix + entityId;
+        }
+        return entityId;
+    }
 
     public List<String> getSwiftRealTimeAlertIndexNameFromDb(String transactionReference) throws SQLException {
         List<String> dbIndexNameResultList = new ArrayList<>();
@@ -252,6 +263,7 @@ public class Queries {
     public int getNumberOfDesiredSmbdDetections(String checkName, String viewId, String checkTimePeriod,
                                                 String valid) throws SQLException {
         int resultCount = 0;
+        viewId = getElementWithAttentionToPrefix(viewId);
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String strSelect = "with SMBD_detection1 "
@@ -278,14 +290,15 @@ public class Queries {
 
     public void waitForCustomerWithSourceUniqueIdFromCustomersTable(String customerId) {
         await()
-                .atMost(1, TimeUnit.HOURS)
+                .atMost(1, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
-                .pollInterval(5, TimeUnit.MINUTES)
+                .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(customerId) > 0);
     }
 
     private int getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(String customerId) throws SQLException {
         int dbCustomersCount = 0;
+        customerId = getElementWithAttentionToPrefix(customerId);
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String strSelect = "select count(*) from customers "
@@ -311,6 +324,7 @@ public class Queries {
 
     private int getNumberOfAccountsWithSourceUniqueIdFromCustomersTable(String accountId) throws SQLException {
         int dbAccountsCount = 0;
+        accountId = getElementWithAttentionToPrefix(accountId);
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String strSelect = "select count(*) from accounts "
@@ -342,13 +356,14 @@ public class Queries {
     }
 
     public void waitForAlertGenerationForCustomer(String customerId, Map<String, String> parameters) {
-        await().atMost(1, TimeUnit.HOURS)
+        await().atMost(1, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
-                .pollInterval(2, TimeUnit.MINUTES)
+                .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> getNumberOfAlertsOfCustomer(customerId, parameters) > 0);
     }
 
     private int getNumberOfAlertsOfCustomer(String customerId, Map<String, String> parameters) throws SQLException {
+        customerId = getElementWithAttentionToPrefix(customerId);
         String strSelect = "SELECT COUNT(*) FROM ALERT_HEADER ah \n"
                 + "join alert_reasons ar on ar.ALERT_KEY = ah.ALERT_KEY \n"
                 + "WHERE ah.customer_id = ? \n"
@@ -669,18 +684,19 @@ public class Queries {
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String content = "";
-            String selectStr = "SELECT * FROM ALERTING_TRANSACTION \n"
-                    + "WHERE TXN_ID = '" + txnId + "'\n"
-                    + "AND TYPE like '%SWIFT-MX%" + queue + "%'\n"
-                    + "order by ALERT_DATE DESC\n"
+            txnId = getElementWithAttentionToPrefix(txnId);
+            String selectStr = "SELECT * FROM alerted_transaction_data_wlm atdw \n"
+                    + "JOIN ALERTING_TRANSACTION at \n"
+                    + "ON at.id=atdw.at_id \n"
+                    + "WHERE txn_id='" + txnId + "'\n"
+                    + "AND TYPE LIKE '%SWIFT-MX%'\n"
+                    + "ORDER BY ALERT_DATE DESC\n"
                     + "FETCH FIRST 1 ROWS ONLY";
             ResultSet resultSet = stmt.executeQuery(selectStr);
             if (resultSet.next()) {
-                if (resultSet.getObject("CONTENT_LARGESTRING_ID") != null) {
-                    content = getContentFromLargeString(resultSet.getInt("CONTENT_LARGESTRING_ID"));
-                } else {
-                    content = resultSet.getString("CONTENT");
-                }
+                content = resultSet.getString("AT_CONTENT");
+                content = content.substring(1, content.length() - 1).replace('\u001D', ' ')
+                        .replace('\u001E', '=').replace("<cm>", "");
             }
             return content;
         }
@@ -702,8 +718,12 @@ public class Queries {
         }
     }
 
-    public static List<Map<String, String>> getChecksWithIndexesByTxnId(String txnId) throws SQLException {
+    public static List<Map<String, String>> getChecksWithIndexesByTxnId(String txnId, String prefixSensitive)
+            throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection()) {
+            if (prefixSensitive.equals("ON")) {
+                txnId = getElementWithAttentionToPrefix(txnId);
+            }
             Statement stmt = connection.createStatement();
             String selectStr = "SELECT DISTINCT cd.CHECK_NAME, cr.NAME as INDEX_NAME FROM \n"
                     + "             check_definition cd, \n"
@@ -726,7 +746,7 @@ public class Queries {
                     + "             and lwdsc.list_index_id = li.id \n"
                     + "             and lc.check_definition_id = cd.id\n"
                     + "             and at.ID = (      SELECT ID FROM ALERTING_TRANSACTION \n"
-                    + "                                WHERE TXN_ID like '%" + txnId + "'\n"
+                    + "                                WHERE TXN_ID like '" + txnId + "'\n"
                     + "                                ORDER BY ALERT_DATE DESC \n"
                     + "                                FETCH FIRST 1 ROWS ONLY \n"
                     + "             )";

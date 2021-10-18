@@ -1347,7 +1347,7 @@ Feature: 7 Open each item from menu
     @P3
     @Negative
     @Functional
-  Scenario Outline: 7-6 Make sure taht user "<User Role>" cannot open the menu item "<Page>"
+  Scenario Outline: 7-6 Make sure that user "<User Role>" cannot open the menu item "<Page>"
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     Then I assert that I cannot open menu item: "<Page>"
