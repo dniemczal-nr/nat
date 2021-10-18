@@ -6428,7 +6428,7 @@ public class StepDefs {
         assertThat(Queries.getChecksWithIndexesAndMatchDataByTxnId(txnId)).contains(expectedRow);
     }
 
-    @When("^I select the Datasource \"([^\"]*)\" on Add Payment to CPL screen$")
+    @When("^I select the Datasource \"(.*)\" on Add Payment to CPL screen$")
     public void iSelectTheDatasourceOnAddPaymentToCPLScreen(String datasource) {
         addPaymentToCplPage = AddPaymentToCplPage.initAddPaymentToCplPage();
         addPaymentToCplPage.selectDatasource(datasource);
@@ -6440,7 +6440,7 @@ public class StepDefs {
         assertThat(addPaymentToCplPage.isRequestCreatedSuccessfully()).isTrue();
     }
 
-    @When("^I delete every row with country name equal to \"([^\"]*)\" on Standard Lists screen$")
+    @When("^I delete every row with country name equal to \"(.*)\" on Standard Lists screen$")
     public void iDeleteEveryRowWithCountryNameEqualToOnStandardListsScreen(String phrase) throws Throwable {
         standardListsPage = StandardListsPage.initStandardListsPage();
         standardListsPage.deleteEveryRowWithCountryNameEqualToPhrase(phrase);
