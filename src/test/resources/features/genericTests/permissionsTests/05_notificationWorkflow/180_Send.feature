@@ -20,9 +20,9 @@ Feature:  Permissions - 180 - Notifications - Send
     Then I assert that Notification is sent on Inbox Notification Page
 
     Examples:
-      | user                 | actionUser  |
-      | admin                | System User |
-      | test-wlminvestigator | System User |
-      | test-wlmsupervisor   | System User |
-      | test-cddinvestigator | System User |
-      | test-cddsupervisor   | System User |
+      | user                 | actionUser           |
+      | admin                | System User          |
+      | test-wlminvestigator | test wlminvestigator |
+      | test-wlmsupervisor   | test wlmsupervisor   |
+      | test-cddinvestigator | test cddinvestigator |
+      | test-cddsupervisor   | test cddsuperviosr   |
