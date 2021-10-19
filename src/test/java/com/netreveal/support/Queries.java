@@ -750,7 +750,6 @@ public class Queries {
                     + "                                ORDER BY ALERT_DATE DESC \n"
                     + "                                FETCH FIRST 1 ROWS ONLY \n"
                     + "             )";
-            System.out.println("RRR selectStr: " + selectStr);
             ResultSet resultSet = stmt.executeQuery(selectStr);
             return resultSetToMaps(resultSet);
         }

@@ -20,11 +20,6 @@ Feature: 73 SEPA Checks and Indexes
   Scenario Outline: Verify that SEPA message hit <Check> and <Index>
     Then I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index with prefix set "ON"
 
-    @RRR1
-    Examples:
-      | Message Id                                     | Check                                                                      | Index                |
-      | 414-RtrnRsnOrigAddrssLn-tss_g_sanc_ent_name#p4 | Return Reason Originator Address Line against Global Sanctions Entity Name | tss_g_sanc_ent_name  |
-
     @EBE000320-1796
     @EBE000320-1277
     @EBE000320-2246Regression
