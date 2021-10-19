@@ -21,9 +21,9 @@ Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
     Then I assert that selected Associated Party is linked to Customer on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

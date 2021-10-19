@@ -17,7 +17,7 @@ Feature: Permissions - 012 - Alert - Send Notification
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Content" tab on Alert Details Page
     And I navigate to "Commentary" Tab in Content Tab on Alert Details Page
-    And I send Notification to "<user>" on Alert Details Page
+    And I send Notification to "<sendNotifyUser>" on Alert Details Page
     Then I assert that Notification is present on Alert Details Page
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -38,8 +38,8 @@ Feature: Permissions - 012 - Alert - Send Notification
     Then I assert that Notification is sent on Sent Items Notification Page
 
     Examples:
-      | user                 | massActionUser |
-      | admin                | System User    |
-      | test-cddinvestigator | System User    |
-      | test-cddsupervisor   | System User    |
+      | user                 | sendNotifyUser       | massActionUser |
+      | admin                | admin                | System User    |
+      | test-cddinvestigator | test cddinvestigator | System User    |
+      | test-cddsupervisor   | test cddsupervisor   | System User    |
 

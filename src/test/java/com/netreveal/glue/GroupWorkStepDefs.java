@@ -114,6 +114,15 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
+    @When("^I search for all Cases in Type/Sub-Type \"(.*)\" on All Cases Page$")
+    public void iSearchForAllCasesInTypeSubTypeOnAllCasesPage(String typeSubtype) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillCaseName("%e%");
+        allCasesPage.openSupplementaryAttributesSection();
+        allCasesPage.selectTypeSubtype(typeSubtype);
+        allCasesPage.clickSearch();
+    }
+
     @When("^I am clicking on Assign To Me text to assign Case on All Cases Page")
     public void iAmClickingOnAssignToMeTextToAssignCaseOnAllCasesPage() {
         allCasesPage.assignToMeCase();
