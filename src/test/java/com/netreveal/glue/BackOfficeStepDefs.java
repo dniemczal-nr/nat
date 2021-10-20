@@ -1120,9 +1120,6 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickLinkAssociatedPartyToNewCaseButton();
         associatedPartyDetailsPage.fillRequiredToCreateNewCaseFields();
-        associatedPartyDetailsPage.clickContinue();
-        associatedPartyDetailsPage.fillDueDateField();
-        associatedPartyDetailsPage.clickSave();
     }
 
     @Then("^I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page$")
