@@ -1628,6 +1628,7 @@ Feature: 15 Main Menu Negative
       | AML Supervisor Role        | Back Office->Subjects->Counterparties |
       | AML Quality Assurance Role | Back Office->Subjects->Counterparties |
       | AML Read-Only Role         | Back Office->Subjects->Counterparties |
+      | AML Read-Only Role         | My Work->My Alerts->Create Alert      |
       | Group CRO Role             | Back Office->Subjects->Counterparties |
 
   @EBE000320-3488
@@ -1698,6 +1699,8 @@ Feature: 15 Main Menu Negative
   @EBE000320-3409
     Examples:
       | User                                   | Menu Item                        |
+      | AML Supervisor                         | My Work->My Alerts->Create Alert |
+      | AML Supervisor                         | My Work->My Cases->Create Case   |
       | AML Supervisor Nordea Bank CN group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank CN group    | My Work->My Cases->Create Case   |
       | AML Supervisor Nordea Bank DE group    | My Work->My Alerts->Create Alert |
