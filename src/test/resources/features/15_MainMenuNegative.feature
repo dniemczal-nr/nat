@@ -1699,8 +1699,7 @@ Feature: 15 Main Menu Negative
   @EBE000320-3409
     Examples:
       | User                                   | Menu Item                        |
-      | AML Supervisor                         | My Work->My Alerts->Create Alert |
-      | AML Supervisor                         | My Work->My Cases->Create Case   |
+      | AML Supervisor Role                    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank CN group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank CN group    | My Work->My Cases->Create Case   |
       | AML Supervisor Nordea Bank DE group    | My Work->My Alerts->Create Alert |
