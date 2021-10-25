@@ -1247,8 +1247,8 @@ Feature: 15 Main Menu Negative
 
   @EBE000320-3411
     Examples:
-      | User Role              | Menu Item                             |
-      | MLRO Nordea Bank Group | Back Office->Subjects->Counterparties |
+      | User Role                        | Menu Item                             |
+      | AML Supervisor Nordea Bank Group | Back Office->Subjects->Counterparties |
 
   @EBE000320-3404
     Examples:
