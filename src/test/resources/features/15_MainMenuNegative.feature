@@ -1,355 +1,18 @@
 #mvn clean verify -Dtags="@15" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @15
-@WLM
-@Permissions
-@WLM
-@Screens
-@BasePlat
-@MainMenu
 
 Feature: 15 Main Menu Negative
 
   Background:
     Given I open NetReveal Environment
 
-  @15-1
-  @Visibility
-  @Negative
-  @CreateAlertScreen
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-1 Verify that logged user cannot see Create Alert screen
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "My Work->My Alerts->Create Alert"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-      | WLM Real-Time L1 Supervisor                   |
-
-  @15-2
-  @Visibility
-  @Negative
-  @PerformanceProcedures
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-2 Verify that logged user cannot see Performance procedures menu item
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "Performance procedures"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-3
-  @Visibility
-  @Negative
-  @AllEFiles
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-3 Verify that logged user can't see All E-Files menu item
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "Group Work->All E-Files"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-4
-  @Visibility
-  @Negative
-  @EventsScreen
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-4 Verify that logged user can't see Events screen
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "Back Office->Events"
-    And I log out
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-5
-  @Visibility
-  @Negative
-  @CardsScreen
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-5 Verify that logged user can't see Cards screen
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "Back Office->Cards"
-    And I log out
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-6
-  @Visibility
-  @Negative
-  @AllMinorGroupsScreen
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-6 Verify that logged user can't see All Minor Groups screen
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "Group Work->All Minor Groups"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-7
-  @Visibility
-  @Negative
-  @MyMinorGroupsScreen
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-7 Verify that logged user can't see My Minor Groups screen
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "My Work->My Minor Groups"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-8
-  @Visibility
-  @Negative
-  @CommandAndControl
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-8 Verify that logged user can't see Command And Control menu item
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "Command And Control"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-9
-  @Negative
-  @DisclosuresHomeScreen
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-9 Verify that logged user can't see Disclosures: Home screen
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "Group Work->Disclosures: Home"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-10
-  @Visibility
-  @Negative
-  @AllDisclosuresScreen
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-10 Verify that logged user can't see All Disclosures screen
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "Group Work->All Disclosures"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-11
-  @Visibility
-  @Negative
-  @MyDisclosures
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-11 Verify that logged user can't see My Disclosures menu item
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "My Work->My Disclosures"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-12
-  @Visibility
-  @Negative
-  @AllCasesScreen
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-12 Verify that logged user can't see All Cases screen
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "Group Work->All Cases"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-13
-  @Visibility
-  @Negative
-  @MyCasesScreen
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-13 Verify that logged user can't see My Cases in menu
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "My Work->My Cases"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-14
-  @Visibility
-  @Negative
-  @QueuingAndRouting
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-14 Verify that logged user can't see Queuing and Routing menu item
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "Administration->Queuing and Routing"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @15-15
-  @Visibility
-  @Negative
-  @Dashboards
-  @TssLevel1
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @EBE000320-625
-  Scenario Outline: 15-15 Verify that logged user can't see Dashboards menu item
-    When I log into NetReveal as "<User Role>"
-    And I am on Main Menu
-    Then I assert that I cannot open menu item: "Dashboards"
-    And I log out
-
-    Examples:
-      | User Role                                     |
-      | WLM Real-Time L1 Investigator (4-eyes ON)     |
-      | WLM Real-Time L1 Investigator (4-eyes OFF)    |
-      | WLM Real-Time L1 Investigator 4-eyes Required |
-
-  @ignore
   @15-16
-  @P2
-  @AML
-  @Visibility
-  @Screens
   @Permissions
+  @MainMenu
+  @BasePlat
   @Negative
-  @Functional
+  @Visibility
   Scenario Outline: 15-16 Verify that logged user with <User Role> role can't see <Menu Item> menu item
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -363,1185 +26,1131 @@ Feature: 15 Main Menu Negative
   @KeyActionsSection
     Examples:
       | User Role                              | Menu Item              |
-      | System Administration                  | Group Work->All Alerts |
-      | System Administration                  | Group Work->All Cases  |
-      | System Administration                  | My Work->My Alerts     |
-      | System Administration                  | My Work->My Cases      |
+      | System Administration Role                  | Group Work->All Alerts |
+      | System Administration Role                  | Group Work->All Cases  |
+      | System Administration Role                 | My Work->My Alerts     |
+      | System Administration Role                  | My Work->My Cases      |
 
-      | User Administration                    | Group Work->All Alerts |
-      | User Administration                    | Group Work->All Cases  |
-      | User Administration                    | My Work->My Alerts     |
-      | User Administration                    | My Work->My Cases      |
+      | User Administration Role                   | Group Work->All Alerts |
+      | User Administration Role                    | Group Work->All Cases  |
+      | User Administration Role                    | My Work->My Alerts     |
+      | User Administration Role                    | My Work->My Cases      |
 
-      | Administration Role                    | Group Work->All Alerts |
-      | Administration Role                    | Group Work->All Cases  |
-      | Administration Role                    | My Work->My Alerts     |
-      | Administration Role                    | My Work->My Cases      |
+      | Enterprise Investigation Administrator Role| Group Work->All Alerts |
+      | Enterprise Investigation Administrator Role| Group Work->All Cases  |
+      | Enterprise Investigation Administrator Role| My Work->My Alerts     |
+      | Enterprise Investigation Administrator Role| My Work->My Cases      |
 
-      | Enterprise Investigation Administrator | Group Work->All Alerts |
-      | Enterprise Investigation Administrator | Group Work->All Cases  |
-      | Enterprise Investigation Administrator | My Work->My Alerts     |
-      | Enterprise Investigation Administrator | My Work->My Cases      |
+      | Nordea Local Administrator Role            | Group Work->All Alerts |
+      | Nordea Local Administrator Role             | Group Work->All Cases  |
+      | Nordea Local Administrator Role             | My Work->My Alerts     |
+      | Nordea Local Administrator Role             | My Work->My Cases      |
 
-      | Nordea Local Administrator             | Group Work->All Alerts |
-      | Nordea Local Administrator             | Group Work->All Cases  |
-      | Nordea Local Administrator             | My Work->My Alerts     |
-      | Nordea Local Administrator             | My Work->My Cases      |
+      | Command and Control Report Builder Role    | Group Work->All Alerts |
+      | Command and Control Report Builder Role    | Group Work->All Cases  |
+      | Command and Control Report Builder Role    | My Work->My Alerts     |
+      | Command and Control Report Builder Role    | My Work->My Cases      |
 
-      | Command and Control Report Builder     | Group Work->All Alerts |
-      | Command and Control Report Builder     | Group Work->All Cases  |
-      | Command and Control Report Builder     | My Work->My Alerts     |
-      | Command and Control Report Builder     | My Work->My Cases      |
+      | Command and Control Administrator Role     | Group Work->All Alerts |
+      | Command and Control Administrator Role     | Group Work->All Cases  |
+      | Command and Control Administrator Role     | My Work->My Alerts     |
+      | Command and Control Administrator Role     | My Work->My Cases      |
 
-      | Command and Control Administrator      | Group Work->All Alerts |
-      | Command and Control Administrator      | Group Work->All Cases  |
-      | Command and Control Administrator      | My Work->My Alerts     |
-      | Command and Control Administrator      | My Work->My Cases      |
+      | Scenario Manager Lists - Denmark Role      | Group Work->All Alerts |
+      | Scenario Manager Lists - Denmark Role      | Group Work->All Cases  |
+      | Scenario Manager Lists - Denmark Role      | My Work->My Alerts     |
+      | Scenario Manager Lists - Denmark Role      | My Work->My Cases      |
 
-      | Scenario Manager Lists - Denmark       | Group Work->All Alerts |
-      | Scenario Manager Lists - Denmark       | Group Work->All Cases  |
-      | Scenario Manager Lists - Denmark       | My Work->My Alerts     |
-      | Scenario Manager Lists - Denmark       | My Work->My Cases      |
-
-      | AML Scenario Manager                   | Group Work->All Alerts |
-      | AML Scenario Manager                   | Group Work->All Cases  |
-      | AML Scenario Manager                   | My Work->My Alerts     |
-      | AML Scenario Manager                   | My Work->My Cases      |
+      | AML Scenario Manager Role                  | Group Work->All Alerts |
+      | AML Scenario Manager Role                  | Group Work->All Cases  |
+      | AML Scenario Manager Role                  | My Work->My Alerts     |
+      | AML Scenario Manager Role                  | My Work->My Cases      |
 
   @SEPAL1Investigator
   @EBE000320-1630
     Examples:
       | User Role           | Menu Item                                  |
-      | TSS L1 Investigator | My Work->My Alerts->Create Alert           |
-      | TSS L1 Investigator | My Work->Get Next Alert                    |
-      | TSS L1 Investigator | My Work->My Minor Groups                   |
-      | TSS L1 Investigator | My Work->My Tasks                          |
-      | TSS L1 Investigator | My Work->My Delegated Tasks                |
-      | TSS L1 Investigator | My Work->My Notifications                  |
-      | TSS L1 Investigator | My Work->My Disclosures                    |
-      | TSS L1 Investigator | Group Work->Alerting Subjects              |
-      | TSS L1 Investigator | Group Work->All Minor Groups               |
-      | TSS L1 Investigator | Group Work->All Disclosures                |
-      | TSS L1 Investigator | Back Office                                |
-      | TSS L1 Investigator | Dashboards                                 |
-      | TSS L1 Investigator | Administration                             |
-      | TSS L1 Investigator | Application Builder                        |
-      | TSS L1 Investigator | Workflow Configurator                      |
-      | TSS L1 Investigator | Watchlist Manager                          |
-      | TSS L1 Investigator | Scenario Manager                           |
-      | TSS L1 Investigator | Scenario Manager - AML Suspicious Activity |
-      | TSS L1 Investigator | Scenario Manager - CDD                     |
-      | TSS L1 Investigator | Scenario Manager - Correspondent Banking   |
-      | TSS L1 Investigator | Services Manager                           |
-      | TSS L1 Investigator | Command And Control                        |
-      | TSS L1 Investigator | Optimization                               |
-      | TSS L1 Investigator | Performance procedures                     |
+      | L1 Investigator Role | My Work->My Alerts->Create Alert           |
+      | L1 Investigator Role | My Work->Get Next Alert                    |
+      | L1 Investigator Role | My Work->My Minor Groups                   |
+      | L1 Investigator Role | My Work->My Tasks                          |
+      | L1 Investigator Role | My Work->My Delegated Tasks                |
+      | L1 Investigator Role | My Work->My Notifications                  |
+      | L1 Investigator Role | My Work->My Disclosures                    |
+      | L1 Investigator Role | Group Work->Alerting Subjects              |
+      | L1 Investigator Role | Group Work->All Minor Groups               |
+      | L1 Investigator Role | Group Work->All Disclosures                |
+      | L1 Investigator Role | Back Office                                |
+      | L1 Investigator Role | Dashboards                                 |
+      | L1 Investigator Role | Administration                             |
+      | L1 Investigator Role | Application Builder                        |
+      | L1 Investigator Role | Workflow Configurator                      |
+      | L1 Investigator Role | Watchlist Manager                          |
+      | L1 Investigator Role | Scenario Manager                           |
+      | L1 Investigator Role | Scenario Manager - AML Suspicious Activity |
+      | L1 Investigator Role | Scenario Manager - CDD                     |
+      | L1 Investigator Role | Scenario Manager - Correspondent Banking   |
+      | L1 Investigator Role | Services Manager                           |
+      | L1 Investigator Role | Command And Control                        |
+      | L1 Investigator Role | Optimization                               |
+      | L1 Investigator Role | Performance procedures                     |
 
   @SEPAL1Investigator
   @EBE000320-1652
     Examples:
       | User Role                    | Menu Item                                  |
-      | TSS L1 Investigator DK group | My Work->My Alerts->Create Alert           |
-      | TSS L1 Investigator DK group | My Work->Get Next Alert                    |
-      | TSS L1 Investigator DK group | My Work->My Minor Groups                   |
-      | TSS L1 Investigator DK group | My Work->My Tasks                          |
-      | TSS L1 Investigator DK group | My Work->My Delegated Tasks                |
-      | TSS L1 Investigator DK group | My Work->My Notifications                  |
-      | TSS L1 Investigator DK group | My Work->My Disclosures                    |
-      | TSS L1 Investigator DK group | Group Work->Alerting Subjects              |
-      | TSS L1 Investigator DK group | Group Work->All Minor Groups               |
-      | TSS L1 Investigator DK group | Group Work->All Disclosures                |
-      | TSS L1 Investigator DK group | Back Office                                |
-      | TSS L1 Investigator DK group | Dashboards                                 |
-      | TSS L1 Investigator DK group | Administration                             |
-      | TSS L1 Investigator DK group | Application Builder                        |
-      | TSS L1 Investigator DK group | Workflow Configurator                      |
-      | TSS L1 Investigator DK group | Watchlist Manager                          |
-      | TSS L1 Investigator DK group | Scenario Manager                           |
-      | TSS L1 Investigator DK group | Scenario Manager - AML Suspicious Activity |
-      | TSS L1 Investigator DK group | Scenario Manager - CDD                     |
-      | TSS L1 Investigator DK group | Scenario Manager - Correspondent Banking   |
-      | TSS L1 Investigator DK group | Services Manager                           |
-      | TSS L1 Investigator DK group | Command And Control                        |
-      | TSS L1 Investigator DK group | Optimization                               |
-      | TSS L1 Investigator DK group | Performance procedures                     |
+      | L1 TSS Investigator DK group | My Work->My Alerts->Create Alert           |
+      | L1 TSS Investigator DK group | My Work->Get Next Alert                    |
+      | L1 TSS Investigator DK group | My Work->My Minor Groups                   |
+      | L1 TSS Investigator DK group | My Work->My Tasks                          |
+      | L1 TSS Investigator DK group | My Work->My Delegated Tasks                |
+      | L1 TSS Investigator DK group | My Work->My Notifications                  |
+      | L1 TSS Investigator DK group | My Work->My Disclosures                    |
+      | L1 TSS Investigator DK group | Group Work->Alerting Subjects              |
+      | L1 TSS Investigator DK group | Group Work->All Minor Groups               |
+      | L1 TSS Investigator DK group | Group Work->All Disclosures                |
+      | L1 TSS Investigator DK group | Back Office                                |
+      | L1 TSS Investigator DK group | Dashboards                                 |
+      | L1 TSS Investigator DK group | Administration                             |
+      | L1 TSS Investigator DK group | Application Builder                        |
+      | L1 TSS Investigator DK group | Workflow Configurator                      |
+      | L1 TSS Investigator DK group | Watchlist Manager                          |
+      | L1 TSS Investigator DK group | Scenario Manager                           |
+      | L1 TSS Investigator DK group | Scenario Manager - AML Suspicious Activity |
+      | L1 TSS Investigator DK group | Scenario Manager - CDD                     |
+      | L1 TSS Investigator DK group | Scenario Manager - Correspondent Banking   |
+      | L1 TSS Investigator DK group | Services Manager                           |
+      | L1 TSS Investigator DK group | Command And Control                        |
+      | L1 TSS Investigator DK group | Optimization                               |
+      | L1 TSS Investigator DK group | Performance procedures                     |
 
   @SEPAL1Trainee
   @EBE000320-1630
     Examples:
       | User Role      | Menu Item                                  |
-      | TSS L1 Trainee | My Work->My Alerts->Create Alert           |
-      | TSS L1 Trainee | My Work->Get Next Alert                    |
-      | TSS L1 Trainee | My Work->My Minor Groups                   |
-      | TSS L1 Trainee | My Work->My Tasks                          |
-      | TSS L1 Trainee | My Work->My Delegated Tasks                |
-      | TSS L1 Trainee | My Work->My Notifications                  |
-      | TSS L1 Trainee | My Work->My Disclosures                    |
-      | TSS L1 Trainee | Group Work->Alerting Subjects              |
-      | TSS L1 Trainee | Group Work->All Minor Groups               |
-      | TSS L1 Trainee | Group Work->All Disclosures                |
-      | TSS L1 Trainee | Back Office                                |
-      | TSS L1 Trainee | Dashboards                                 |
-      | TSS L1 Trainee | Administration                             |
-      | TSS L1 Trainee | Application Builder                        |
-      | TSS L1 Trainee | Workflow Configurator                      |
-      | TSS L1 Trainee | Watchlist Manager                          |
-      | TSS L1 Trainee | Scenario Manager                           |
-      | TSS L1 Trainee | Scenario Manager - AML Suspicious Activity |
-      | TSS L1 Trainee | Scenario Manager - CDD                     |
-      | TSS L1 Trainee | Scenario Manager - Correspondent Banking   |
-      | TSS L1 Trainee | Services Manager                           |
-      | TSS L1 Trainee | Command And Control                        |
-      | TSS L1 Trainee | Optimization                               |
-      | TSS L1 Trainee | Performance procedures                     |
+      | L1 Trainee Role | My Work->My Alerts->Create Alert           |
+      | L1 Trainee Role | My Work->Get Next Alert                    |
+      | L1 Trainee Role | My Work->My Minor Groups                   |
+      | L1 Trainee Role | My Work->My Tasks                          |
+      | L1 Trainee Role | My Work->My Delegated Tasks                |
+      | L1 Trainee Role | My Work->My Notifications                  |
+      | L1 Trainee Role | My Work->My Disclosures                    |
+      | L1 Trainee Role | Group Work->Alerting Subjects              |
+      | L1 Trainee Role | Group Work->All Minor Groups               |
+      | L1 Trainee Role | Group Work->All Disclosures                |
+      | L1 Trainee Role | Back Office                                |
+      | L1 Trainee Role | Dashboards                                 |
+      | L1 Trainee Role | Administration                             |
+      | L1 Trainee Role | Application Builder                        |
+      | L1 Trainee Role | Workflow Configurator                      |
+      | L1 Trainee Role | Watchlist Manager                          |
+      | L1 Trainee Role | Scenario Manager                           |
+      | L1 Trainee Role | Scenario Manager - AML Suspicious Activity |
+      | L1 Trainee Role | Scenario Manager - CDD                     |
+      | L1 Trainee Role | Scenario Manager - Correspondent Banking   |
+      | L1 Trainee Role | Services Manager                           |
+      | L1 Trainee Role | Command And Control                        |
+      | L1 Trainee Role | Optimization                               |
+      | L1 Trainee Role | Performance procedures                     |
 
   @SEPAL1Trainee
   @EBE000320-1652
     Examples:
       | User Role               | Menu Item                                  |
-      | TSS L1 Trainee DK group | My Work->My Alerts->Create Alert           |
-      | TSS L1 Trainee DK group | My Work->Get Next Alert                    |
-      | TSS L1 Trainee DK group | My Work->My Minor Groups                   |
-      | TSS L1 Trainee DK group | My Work->My Tasks                          |
-      | TSS L1 Trainee DK group | My Work->My Delegated Tasks                |
-      | TSS L1 Trainee DK group | My Work->My Notifications                  |
-      | TSS L1 Trainee DK group | My Work->My Disclosures                    |
-      | TSS L1 Trainee DK group | Group Work->Alerting Subjects              |
-      | TSS L1 Trainee DK group | Group Work->All Minor Groups               |
-      | TSS L1 Trainee DK group | Group Work->All Disclosures                |
-      | TSS L1 Trainee DK group | Back Office                                |
-      | TSS L1 Trainee DK group | Dashboards                                 |
-      | TSS L1 Trainee DK group | Administration                             |
-      | TSS L1 Trainee DK group | Application Builder                        |
-      | TSS L1 Trainee DK group | Workflow Configurator                      |
-      | TSS L1 Trainee DK group | Watchlist Manager                          |
-      | TSS L1 Trainee DK group | Scenario Manager                           |
-      | TSS L1 Trainee DK group | Scenario Manager - AML Suspicious Activity |
-      | TSS L1 Trainee DK group | Scenario Manager - CDD                     |
-      | TSS L1 Trainee DK group | Scenario Manager - Correspondent Banking   |
-      | TSS L1 Trainee DK group | Services Manager                           |
-      | TSS L1 Trainee DK group | Command And Control                        |
-      | TSS L1 Trainee DK group | Optimization                               |
+      | L1 TSS Trainee DK group | My Work->My Alerts->Create Alert           |
+      | L1 TSS Trainee DK group | My Work->Get Next Alert                    |
+      | L1 TSS Trainee DK group | My Work->My Minor Groups                   |
+      | L1 TSS Trainee DK group | My Work->My Tasks                          |
+      | L1 TSS Trainee DK group | My Work->My Delegated Tasks                |
+      | L1 TSS Trainee DK group | My Work->My Notifications                  |
+      | L1 TSS Trainee DK group | My Work->My Disclosures                    |
+      | L1 TSS Trainee DK group | Group Work->Alerting Subjects              |
+      | L1 TSS Trainee DK group | Group Work->All Minor Groups               |
+      | L1 TSS Trainee DK group | Group Work->All Disclosures                |
+      | L1 TSS Trainee DK group | Back Office                                |
+      | L1 TSS Trainee DK group | Dashboards                                 |
+      | L1 TSS Trainee DK group | Administration                             |
+      | L1 TSS Trainee DK group | Application Builder                        |
+      | L1 TSS Trainee DK group | Workflow Configurator                      |
+      | L1 TSS Trainee DK group | Watchlist Manager                          |
+      | L1 TSS Trainee DK group | Scenario Manager                           |
+      | L1 TSS Trainee DK group | Scenario Manager - AML Suspicious Activity |
+      | L1 TSS Trainee DK group | Scenario Manager - CDD                     |
+      | L1 TSS Trainee DK group | Scenario Manager - Correspondent Banking   |
+      | L1 TSS Trainee DK group | Services Manager                           |
+      | L1 TSS Trainee DK group | Command And Control                        |
+      | L1 TSS Trainee DK group | Optimization                               |
 
   @SEPAL1Supervisor
   @EBE000320-1630
     Examples:
       | User Role         | Menu Item                                                  |
-      | TSS L1 Supervisor | Back Office                                                |
-      | TSS L1 Supervisor | Application Builder                                        |
-      | TSS L1 Supervisor | Workflow Configurator                                      |
-      | TSS L1 Supervisor | Watchlist Manager                                          |
-      | TSS L1 Supervisor | Scenario Manager                                           |
-      | TSS L1 Supervisor | Scenario Manager - AML Suspicious Activity                 |
-      | TSS L1 Supervisor | Scenario Manager - CDD                                     |
-      | TSS L1 Supervisor | Scenario Manager - Correspondent Banking                   |
-      | TSS L1 Supervisor | Services Manager                                           |
-      | TSS L1 Supervisor | Optimization                                               |
-      | TSS L1 Supervisor | Performance procedures                                     |
-      | TSS L1 Supervisor | My Work->My Alerts                                         |
-      | TSS L1 Supervisor | My Work->Get Next Alert                                    |
-      | TSS L1 Supervisor | My Work->Get Next TF Alert                                 |
-      | TSS L1 Supervisor | My Work->My Cases                                          |
-      | TSS L1 Supervisor | My Work->My Minor Groups                                   |
-      | TSS L1 Supervisor | My Work->My Tasks                                          |
-      | TSS L1 Supervisor | My Work->My Delegated Tasks                                |
-      | TSS L1 Supervisor | My Work->My Notifications                                  |
-      | TSS L1 Supervisor | My Work->My Disclosures                                    |
-      | TSS L1 Supervisor | Group Work->Alerting Subjects                              |
-      | TSS L1 Supervisor | Group Work->All Minor Groups                               |
-      | TSS L1 Supervisor | Group Work->All Disclosures                                |
-      | TSS L1 Supervisor | Group Work->All Cases                                      |
-      | TSS L1 Supervisor | Dashboards->Customer Risk Dashboard                        |
-      | TSS L1 Supervisor | Dashboards->Alerts Dashboard                               |
-      | TSS L1 Supervisor | Dashboards->Sanction & PEP MIS Alerts                      |
-      | TSS L1 Supervisor | Administration->Queuing and Routing->Manage Workflow Rules |
-      | TSS L1 Supervisor | Administration->Queuing and Routing->Manage Expressions    |
-      | TSS L1 Supervisor | Administration->Queuing and Routing->Import Configuration  |
-      | TSS L1 Supervisor | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L1 Supervisor | Administration->Auditing->Audit Configuration              |
-      | TSS L1 Supervisor | Administration->Auditing->User Summary                     |
-      | TSS L1 Supervisor | Administration->Auditing->Permission Analysis              |
-      | TSS L1 Supervisor | Administration->Auditing->Role Analysis                    |
-      | TSS L1 Supervisor | Administration->Operations->System Metrics                 |
-      | TSS L1 Supervisor | Administration->Operations->Server States                  |
-      | TSS L1 Supervisor | Administration->Operations->User Activity Traces           |
-      | TSS L1 Supervisor | Administration->Operations->Tracing Parameters             |
-      | TSS L1 Supervisor | Administration->Operations->Database Release History       |
-      | TSS L1 Supervisor | Administration->Operations->Login Notices                  |
-      | TSS L1 Supervisor | Administration->Authentication                             |
-      | TSS L1 Supervisor | Administration->User Monitoring                            |
-      | TSS L1 Supervisor | Administration->Authorisation                              |
-      | TSS L1 Supervisor | Administration->Security                                   |
-      | TSS L1 Supervisor | Administration->Session Management                         |
-      | TSS L1 Supervisor | Administration->Scheduler                                  |
-      | TSS L1 Supervisor | Administration->Connectivity                               |
-      | TSS L1 Supervisor | Administration->Maintenance                                |
-      | TSS L1 Supervisor | Administration->System                                     |
-      | TSS L1 Supervisor | Administration->Config Management                          |
-      | TSS L1 Supervisor | Administration->Batch Process Monitor                      |
+      | L1 Supervisor Role | Back Office                                                |
+      | L1 Supervisor Role | Application Builder                                        |
+      | L1 Supervisor Role | Workflow Configurator                                      |
+      | L1 Supervisor Role | Watchlist Manager                                          |
+      | L1 Supervisor Role | Scenario Manager                                           |
+      | L1 Supervisor Role | Scenario Manager - AML Suspicious Activity                 |
+      | L1 Supervisor Role | Scenario Manager - CDD                                     |
+      | L1 Supervisor Role | Scenario Manager - Correspondent Banking                   |
+      | L1 Supervisor Role | Services Manager                                           |
+      | L1 Supervisor Role | Optimization                                               |
+      | L1 Supervisor Role | Performance procedures                                     |
+      | L1 Supervisor Role | My Work->My Alerts                                         |
+      | L1 Supervisor Role | My Work->Get Next Alert                                    |
+      | L1 Supervisor Role | My Work->Get Next TF Alert                                 |
+      | L1 Supervisor Role | My Work->My Cases                                          |
+      | L1 Supervisor Role | My Work->My Minor Groups                                   |
+      | L1 Supervisor Role | My Work->My Tasks                                          |
+      | L1 Supervisor Role | My Work->My Delegated Tasks                                |
+      | L1 Supervisor Role | My Work->My Notifications                                  |
+      | L1 Supervisor Role | My Work->My Disclosures                                    |
+      | L1 Supervisor Role | Group Work->Alerting Subjects                              |
+      | L1 Supervisor Role | Group Work->All Minor Groups                               |
+      | L1 Supervisor Role | Group Work->All Disclosures                                |
+      | L1 Supervisor Role | Group Work->All Cases                                      |
+      | L1 Supervisor Role | Dashboards->Customer Risk Dashboard                        |
+      | L1 Supervisor Role | Dashboards->Alerts Dashboard                               |
+      | L1 Supervisor Role | Dashboards->Sanction & PEP MIS Alerts                      |
+      | L1 Supervisor Role | Administration->Queuing and Routing->Manage Workflow Rules |
+      | L1 Supervisor Role | Administration->Queuing and Routing->Manage Expressions    |
+      | L1 Supervisor Role | Administration->Queuing and Routing->Import Configuration  |
+      | L1 Supervisor Role | Administration->Queuing and Routing->Export Configuration  |
+      | L1 Supervisor Role | Administration->Auditing->Audit Configuration              |
+      | L1 Supervisor Role | Administration->Auditing->User Summary                     |
+      | L1 Supervisor Role | Administration->Auditing->Permission Analysis              |
+      | L1 Supervisor Role | Administration->Auditing->Role Analysis                    |
+      | L1 Supervisor Role | Administration->Operations->System Metrics                 |
+      | L1 Supervisor Role | Administration->Operations->Server States                  |
+      | L1 Supervisor Role | Administration->Operations->User Activity Traces           |
+      | L1 Supervisor Role | Administration->Operations->Tracing Parameters             |
+      | L1 Supervisor Role | Administration->Operations->Database Release History       |
+      | L1 Supervisor Role | Administration->Operations->Login Notices                  |
+      | L1 Supervisor Role | Administration->Authentication                             |
+      | L1 Supervisor Role | Administration->User Monitoring                            |
+      | L1 Supervisor Role | Administration->Authorisation                              |
+      | L1 Supervisor Role | Administration->Security                                   |
+      | L1 Supervisor Role | Administration->Session Management                         |
+      | L1 Supervisor Role | Administration->Scheduler                                  |
+      | L1 Supervisor Role | Administration->Connectivity                               |
+      | L1 Supervisor Role | Administration->Maintenance                                |
+      | L1 Supervisor Role | Administration->System                                     |
+      | L1 Supervisor Role | Administration->Config Management                          |
+      | L1 Supervisor Role | Administration->Batch Process Monitor                      |
 
   @SEPAL1Supervisor
   @EBE000320-1652
   @EBE000320-2287Regression
     Examples:
       | User Role                  | Menu Item                                                  |
-      | TSS L1 Supervisor DK group | Back Office                                                |
-      | TSS L1 Supervisor DK group | Application Builder                                        |
-      | TSS L1 Supervisor DK group | Workflow Configurator                                      |
-      | TSS L1 Supervisor DK group | Watchlist Manager                                          |
-      | TSS L1 Supervisor DK group | Scenario Manager                                           |
-      | TSS L1 Supervisor DK group | Scenario Manager - AML Suspicious Activity                 |
-      | TSS L1 Supervisor DK group | Scenario Manager - CDD                                     |
-      | TSS L1 Supervisor DK group | Scenario Manager - Correspondent Banking                   |
-      | TSS L1 Supervisor DK group | Services Manager                                           |
-      | TSS L1 Supervisor DK group | Optimization                                               |
-      | TSS L1 Supervisor DK group | Performance procedures                                     |
-      | TSS L1 Supervisor DK group | My Work->My Alerts                                         |
-      | TSS L1 Supervisor DK group | My Work->Get Next Alert                                    |
-      | TSS L1 Supervisor DK group | My Work->Get Next TF Alert                                 |
-      | TSS L1 Supervisor DK group | My Work->My Cases                                          |
-      | TSS L1 Supervisor DK group | My Work->My Minor Groups                                   |
-      | TSS L1 Supervisor DK group | My Work->My Tasks                                          |
-      | TSS L1 Supervisor DK group | My Work->My Delegated Tasks                                |
-      | TSS L1 Supervisor DK group | My Work->My Notifications                                  |
-      | TSS L1 Supervisor DK group | My Work->My Disclosures                                    |
-      | TSS L1 Supervisor DK group | Group Work->Alerting Subjects                              |
-      | TSS L1 Supervisor DK group | Group Work->All Minor Groups                               |
-      | TSS L1 Supervisor DK group | Group Work->All Disclosures                                |
-      | TSS L1 Supervisor DK group | Group Work->All Cases                                      |
-      | TSS L1 Supervisor DK group | Dashboards->Customer Risk Dashboard                        |
-      | TSS L1 Supervisor DK group | Dashboards->Alerts Dashboard                               |
-      | TSS L1 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                      |
-      | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
-      | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
-      | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
-      | TSS L1 Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L1 Supervisor DK group | Administration->Auditing->Audit Configuration              |
-      | TSS L1 Supervisor DK group | Administration->Auditing->User Summary                     |
-      | TSS L1 Supervisor DK group | Administration->Auditing->Permission Analysis              |
-      | TSS L1 Supervisor DK group | Administration->Auditing->Role Analysis                    |
-      | TSS L1 Supervisor DK group | Administration->Operations->System Metrics                 |
-      | TSS L1 Supervisor DK group | Administration->Operations->Server States                  |
-      | TSS L1 Supervisor DK group | Administration->Operations->User Activity Traces           |
-      | TSS L1 Supervisor DK group | Administration->Operations->Tracing Parameters             |
-      | TSS L1 Supervisor DK group | Administration->Operations->Database Release History       |
-      | TSS L1 Supervisor DK group | Administration->Operations->Login Notices                  |
-      | TSS L1 Supervisor DK group | Administration->Authentication                             |
-      | TSS L1 Supervisor DK group | Administration->User Monitoring                            |
-      | TSS L1 Supervisor DK group | Administration->Authorisation                              |
-      | TSS L1 Supervisor DK group | Administration->Security                                   |
-      | TSS L1 Supervisor DK group | Administration->Session Management                         |
-      | TSS L1 Supervisor DK group | Administration->Scheduler                                  |
-      | TSS L1 Supervisor DK group | Administration->Connectivity                               |
-      | TSS L1 Supervisor DK group | Administration->Maintenance                                |
-      | TSS L1 Supervisor DK group | Administration->System                                     |
-      | TSS L1 Supervisor DK group | Administration->Config Management                          |
-      | TSS L1 Supervisor DK group | Administration->Batch Process Monitor                      |
+      | L1 TSS Supervisor DK group | Back Office                                                |
+      | L1 TSS Supervisor DK group | Application Builder                                        |
+      | L1 TSS Supervisor DK group | Workflow Configurator                                      |
+      | L1 TSS Supervisor DK group | Watchlist Manager                                          |
+      | L1 TSS Supervisor DK group | Scenario Manager                                           |
+      | L1 TSS Supervisor DK group | Scenario Manager - AML Suspicious Activity                 |
+      | L1 TSS Supervisor DK group | Scenario Manager - CDD                                     |
+      | L1 TSS Supervisor DK group | Scenario Manager - Correspondent Banking                   |
+      | L1 TSS Supervisor DK group | Services Manager                                           |
+      | L1 TSS Supervisor DK group | Optimization                                               |
+      | L1 TSS Supervisor DK group | Performance procedures                                     |
+      | L1 TSS Supervisor DK group | My Work->My Alerts                                         |
+      | L1 TSS Supervisor DK group | My Work->Get Next Alert                                    |
+      | L1 TSS Supervisor DK group | My Work->Get Next TF Alert                                 |
+      | L1 TSS Supervisor DK group | My Work->My Cases                                          |
+      | L1 TSS Supervisor DK group | My Work->My Minor Groups                                   |
+      | L1 TSS Supervisor DK group | My Work->My Tasks                                          |
+      | L1 TSS Supervisor DK group | My Work->My Delegated Tasks                                |
+      | L1 TSS Supervisor DK group | My Work->My Notifications                                  |
+      | L1 TSS Supervisor DK group | My Work->My Disclosures                                    |
+      | L1 TSS Supervisor DK group | Group Work->Alerting Subjects                              |
+      | L1 TSS Supervisor DK group | Group Work->All Minor Groups                               |
+      | L1 TSS Supervisor DK group | Group Work->All Disclosures                                |
+      | L1 TSS Supervisor DK group | Group Work->All Cases                                      |
+      | L1 TSS Supervisor DK group | Dashboards->Customer Risk Dashboard                        |
+      | L1 TSS Supervisor DK group | Dashboards->Alerts Dashboard                               |
+      | L1 TSS Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                      |
+      | L1 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
+      | L1 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
+      | L1 TSS Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
+      | L1 TSS Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
+      | L1 TSS Supervisor DK group | Administration->Auditing->Audit Configuration              |
+      | L1 TSS Supervisor DK group | Administration->Auditing->User Summary                     |
+      | L1 TSS Supervisor DK group | Administration->Auditing->Permission Analysis              |
+      | L1 TSS Supervisor DK group | Administration->Auditing->Role Analysis                    |
+      | L1 TSS Supervisor DK group | Administration->Operations->System Metrics                 |
+      | L1 TSS Supervisor DK group | Administration->Operations->Server States                  |
+      | L1 TSS Supervisor DK group | Administration->Operations->User Activity Traces           |
+      | L1 TSS Supervisor DK group | Administration->Operations->Tracing Parameters             |
+      | L1 TSS Supervisor DK group | Administration->Operations->Database Release History       |
+      | L1 TSS Supervisor DK group | Administration->Operations->Login Notices                  |
+      | L1 TSS Supervisor DK group | Administration->Authentication                             |
+      | L1 TSS Supervisor DK group | Administration->User Monitoring                            |
+      | L1 TSS Supervisor DK group | Administration->Authorisation                              |
+      | L1 TSS Supervisor DK group | Administration->Security                                   |
+      | L1 TSS Supervisor DK group | Administration->Session Management                         |
+      | L1 TSS Supervisor DK group | Administration->Scheduler                                  |
+      | L1 TSS Supervisor DK group | Administration->Connectivity                               |
+      | L1 TSS Supervisor DK group | Administration->Maintenance                                |
+      | L1 TSS Supervisor DK group | Administration->System                                     |
+      | L1 TSS Supervisor DK group | Administration->Config Management                          |
+      | L1 TSS Supervisor DK group | Administration->Batch Process Monitor                      |
 
   @SEPAL2Investigator
   @EBE000320-1630
     Examples:
       | User Role           | Menu Item                                  |
-      | TSS L2 Investigator | Dashboards                                 |
-      | TSS L2 Investigator | Administration                             |
-      | TSS L2 Investigator | Application Builder                        |
-      | TSS L2 Investigator | Workflow Configurator                      |
-      | TSS L2 Investigator | Watchlist Manager                          |
-      | TSS L2 Investigator | Scenario Manager                           |
-      | TSS L2 Investigator | Scenario Manager - AML Suspicious Activity |
-      | TSS L2 Investigator | Scenario Manager - CDD                     |
-      | TSS L2 Investigator | Scenario Manager - Correspondent Banking   |
-      | TSS L2 Investigator | Services Manager                           |
-      | TSS L2 Investigator | Command And Control                        |
-      | TSS L2 Investigator | Optimization                               |
-      | TSS L2 Investigator | Performance procedures                     |
-      | TSS L2 Investigator | My Work->My Alerts->Create Alert           |
-      | TSS L2 Investigator | My Work->Get Next Alert                    |
-      | TSS L2 Investigator | My Work->My Minor Groups                   |
-      | TSS L2 Investigator | My Work->My Delegated Tasks                |
-      | TSS L2 Investigator | My Work->My Disclosures                    |
-      | TSS L2 Investigator | Group Work->Alerting Subjects              |
-      | TSS L2 Investigator | Group Work->All Minor Groups               |
-      | TSS L2 Investigator | Group Work->All Disclosures                |
-      | TSS L2 Investigator | Back Office->Subjects->Counterparties      |
-      | TSS L2 Investigator | Back Office->Accounts                      |
-      | TSS L2 Investigator | Back Office->Transactions                  |
-      | TSS L2 Investigator | Back Office->Cards                         |
-      | TSS L2 Investigator | Back Office->Events                        |
-      | TSS L2 Investigator | Back Office->Web Events                    |
-      | TSS L2 Investigator | Back Office->Applications                  |
+      | L2 Investigator Role | Dashboards                                 |
+      | L2 Investigator Role | Administration                             |
+      | L2 Investigator Role | Application Builder                        |
+      | L2 Investigator Role | Workflow Configurator                      |
+      | L2 Investigator Role | Watchlist Manager                          |
+      | L2 Investigator Role | Scenario Manager                           |
+      | L2 Investigator Role | Scenario Manager - AML Suspicious Activity |
+      | L2 Investigator Role | Scenario Manager - CDD                     |
+      | L2 Investigator Role | Scenario Manager - Correspondent Banking   |
+      | L2 Investigator Role | Services Manager                           |
+      | L2 Investigator Role | Command And Control                        |
+      | L2 Investigator Role | Optimization                               |
+      | L2 Investigator Role | Performance procedures                     |
+      | L2 Investigator Role | My Work->My Alerts->Create Alert           |
+      | L2 Investigator Role | My Work->Get Next Alert                    |
+      | L2 Investigator Role | My Work->My Minor Groups                   |
+      | L2 Investigator Role | My Work->My Delegated Tasks                |
+      | L2 Investigator Role | My Work->My Disclosures                    |
+      | L2 Investigator Role | Group Work->Alerting Subjects              |
+      | L2 Investigator Role | Group Work->All Minor Groups               |
+      | L2 Investigator Role | Group Work->All Disclosures                |
+      | L2 Investigator Role | Back Office->Subjects->Counterparties      |
+      | L2 Investigator Role | Back Office->Accounts                      |
+      | L2 Investigator Role | Back Office->Transactions                  |
+      | L2 Investigator Role | Back Office->Cards                         |
+      | L2 Investigator Role | Back Office->Events                        |
+      | L2 Investigator Role | Back Office->Web Events                    |
+      | L2 Investigator Role | Back Office->Applications                  |
 
   @SEPAL2Investigator
   @EBE000320-1652
     Examples:
       | User Role                    | Menu Item                                  |
-      | TSS L2 Investigator DK group | Dashboards                                 |
-      | TSS L2 Investigator DK group | Administration                             |
-      | TSS L2 Investigator DK group | Application Builder                        |
-      | TSS L2 Investigator DK group | Workflow Configurator                      |
-      | TSS L2 Investigator DK group | Watchlist Manager                          |
-      | TSS L2 Investigator DK group | Scenario Manager                           |
-      | TSS L2 Investigator DK group | Scenario Manager - AML Suspicious Activity |
-      | TSS L2 Investigator DK group | Scenario Manager - CDD                     |
-      | TSS L2 Investigator DK group | Scenario Manager - Correspondent Banking   |
-      | TSS L2 Investigator DK group | Services Manager                           |
-      | TSS L2 Investigator DK group | Command And Control                        |
-      | TSS L2 Investigator DK group | Optimization                               |
-      | TSS L2 Investigator DK group | Performance procedures                     |
-      | TSS L2 Investigator DK group | My Work->My Alerts->Create Alert           |
-      | TSS L2 Investigator DK group | My Work->Get Next Alert                    |
-      | TSS L2 Investigator DK group | My Work->My Minor Groups                   |
-      | TSS L2 Investigator DK group | My Work->My Delegated Tasks                |
-      | TSS L2 Investigator DK group | My Work->My Disclosures                    |
-      | TSS L2 Investigator DK group | Group Work->Alerting Subjects              |
-      | TSS L2 Investigator DK group | Group Work->All Minor Groups               |
-      | TSS L2 Investigator DK group | Group Work->All Disclosures                |
-      | TSS L2 Investigator DK group | Back Office->Subjects->Counterparties      |
-      | TSS L2 Investigator DK group | Back Office->Accounts                      |
-      | TSS L2 Investigator DK group | Back Office->Transactions                  |
-      | TSS L2 Investigator DK group | Back Office->Cards                         |
-      | TSS L2 Investigator DK group | Back Office->Events                        |
-      | TSS L2 Investigator DK group | Back Office->Web Events                    |
-      | TSS L2 Investigator DK group | Back Office->Applications                  |
+      | L2 TSS Investigator DK group | Dashboards                                 |
+      | L2 TSS Investigator DK group | Administration                             |
+      | L2 TSS Investigator DK group | Application Builder                        |
+      | L2 TSS Investigator DK group | Workflow Configurator                      |
+      | L2 TSS Investigator DK group | Watchlist Manager                          |
+      | L2 TSS Investigator DK group | Scenario Manager                           |
+      | L2 TSS Investigator DK group | Scenario Manager - AML Suspicious Activity |
+      | L2 TSS Investigator DK group | Scenario Manager - CDD                     |
+      | L2 TSS Investigator DK group | Scenario Manager - Correspondent Banking   |
+      | L2 TSS Investigator DK group | Services Manager                           |
+      | L2 TSS Investigator DK group | Command And Control                        |
+      | L2 TSS Investigator DK group | Optimization                               |
+      | L2 TSS Investigator DK group | Performance procedures                     |
+      | L2 TSS Investigator DK group | My Work->My Alerts->Create Alert           |
+      | L2 TSS Investigator DK group | My Work->Get Next Alert                    |
+      | L2 TSS Investigator DK group | My Work->My Minor Groups                   |
+      | L2 TSS Investigator DK group | My Work->My Delegated Tasks                |
+      | L2 TSS Investigator DK group | My Work->My Disclosures                    |
+      | L2 TSS Investigator DK group | Group Work->Alerting Subjects              |
+      | L2 TSS Investigator DK group | Group Work->All Minor Groups               |
+      | L2 TSS Investigator DK group | Group Work->All Disclosures                |
+      | L2 TSS Investigator DK group | Back Office->Subjects->Counterparties      |
+      | L2 TSS Investigator DK group | Back Office->Accounts                      |
+      | L2 TSS Investigator DK group | Back Office->Transactions                  |
+      | L2 TSS Investigator DK group | Back Office->Cards                         |
+      | L2 TSS Investigator DK group | Back Office->Events                        |
+      | L2 TSS Investigator DK group | Back Office->Web Events                    |
+      | L2 TSS Investigator DK group | Back Office->Applications                  |
 
   @SEPAL2Trainee
   @EBE000320-1630
     Examples:
       | User Role      | Menu Item                                  |
-      | TSS L2 Trainee | Dashboards                                 |
-      | TSS L2 Trainee | Administration                             |
-      | TSS L2 Trainee | Application Builder                        |
-      | TSS L2 Trainee | Workflow Configurator                      |
-      | TSS L2 Trainee | Watchlist Manager                          |
-      | TSS L2 Trainee | Scenario Manager                           |
-      | TSS L2 Trainee | Scenario Manager - AML Suspicious Activity |
-      | TSS L2 Trainee | Scenario Manager - CDD                     |
-      | TSS L2 Trainee | Scenario Manager - Correspondent Banking   |
-      | TSS L2 Trainee | Services Manager                           |
-      | TSS L2 Trainee | Command And Control                        |
-      | TSS L2 Trainee | Optimization                               |
-      | TSS L2 Trainee | Performance procedures                     |
-      | TSS L2 Trainee | My Work->My Alerts->Create Alert           |
-      | TSS L2 Trainee | My Work->Get Next Alert                    |
-      | TSS L2 Trainee | My Work->My Minor Groups                   |
-      | TSS L2 Trainee | My Work->My Delegated Tasks                |
-      | TSS L2 Trainee | My Work->My Disclosures                    |
-      | TSS L2 Trainee | Group Work->Alerting Subjects              |
-      | TSS L2 Trainee | Group Work->All Minor Groups               |
-      | TSS L2 Trainee | Group Work->All Disclosures                |
-      | TSS L2 Trainee | Back Office->Subjects->Counterparties      |
-      | TSS L2 Trainee | Back Office->Accounts                      |
-      | TSS L2 Trainee | Back Office->Transactions                  |
-      | TSS L2 Trainee | Back Office->Cards                         |
-      | TSS L2 Trainee | Back Office->Events                        |
-      | TSS L2 Trainee | Back Office->Web Events                    |
-      | TSS L2 Trainee | Back Office->Applications                  |
+      | L2 Trainee Role | Dashboards                                 |
+      | L2 Trainee Role | Administration                             |
+      | L2 Trainee Role | Application Builder                        |
+      | L2 Trainee Role | Workflow Configurator                      |
+      | L2 Trainee Role | Watchlist Manager                          |
+      | L2 Trainee Role | Scenario Manager                           |
+      | L2 Trainee Role | Scenario Manager - AML Suspicious Activity |
+      | L2 Trainee Role | Scenario Manager - CDD                     |
+      | L2 Trainee Role | Scenario Manager - Correspondent Banking   |
+      | L2 Trainee Role | Services Manager                           |
+      | L2 Trainee Role | Command And Control                        |
+      | L2 Trainee Role | Optimization                               |
+      | L2 Trainee Role | Performance procedures                     |
+      | L2 Trainee Role | My Work->My Alerts->Create Alert           |
+      | L2 Trainee Role | My Work->Get Next Alert                    |
+      | L2 Trainee Role | My Work->My Minor Groups                   |
+      | L2 Trainee Role | My Work->My Delegated Tasks                |
+      | L2 Trainee Role | My Work->My Disclosures                    |
+      | L2 Trainee Role | Group Work->Alerting Subjects              |
+      | L2 Trainee Role | Group Work->All Minor Groups               |
+      | L2 Trainee Role | Group Work->All Disclosures                |
+      | L2 Trainee Role | Back Office->Subjects->Counterparties      |
+      | L2 Trainee Role | Back Office->Accounts                      |
+      | L2 Trainee Role | Back Office->Transactions                  |
+      | L2 Trainee Role | Back Office->Cards                         |
+      | L2 Trainee Role | Back Office->Events                        |
+      | L2 Trainee Role | Back Office->Web Events                    |
+      | L2 Trainee Role | Back Office->Applications                  |
 
   @SEPAL2Trainee
   @EBE000320-1652
     Examples:
       | User Role               | Menu Item                                  |
-      | TSS L2 Trainee DK group | Dashboards                                 |
-      | TSS L2 Trainee DK group | Administration                             |
-      | TSS L2 Trainee DK group | Application Builder                        |
-      | TSS L2 Trainee DK group | Workflow Configurator                      |
-      | TSS L2 Trainee DK group | Watchlist Manager                          |
-      | TSS L2 Trainee DK group | Scenario Manager                           |
-      | TSS L2 Trainee DK group | Scenario Manager - AML Suspicious Activity |
-      | TSS L2 Trainee DK group | Scenario Manager - CDD                     |
-      | TSS L2 Trainee DK group | Scenario Manager - Correspondent Banking   |
-      | TSS L2 Trainee DK group | Services Manager                           |
-      | TSS L2 Trainee DK group | Command And Control                        |
-      | TSS L2 Trainee DK group | Optimization                               |
-      | TSS L2 Trainee DK group | Performance procedures                     |
-      | TSS L2 Trainee DK group | My Work->My Alerts->Create Alert           |
-      | TSS L2 Trainee DK group | My Work->Get Next Alert                    |
-      | TSS L2 Trainee DK group | My Work->My Minor Groups                   |
-      | TSS L2 Trainee DK group | My Work->My Delegated Tasks                |
-      | TSS L2 Trainee DK group | My Work->My Disclosures                    |
-      | TSS L2 Trainee DK group | Group Work->Alerting Subjects              |
-      | TSS L2 Trainee DK group | Group Work->All Minor Groups               |
-      | TSS L2 Trainee DK group | Group Work->All Disclosures                |
-      | TSS L2 Trainee DK group | Back Office->Subjects->Counterparties      |
-      | TSS L2 Trainee DK group | Back Office->Accounts                      |
-      | TSS L2 Trainee DK group | Back Office->Transactions                  |
-      | TSS L2 Trainee DK group | Back Office->Cards                         |
-      | TSS L2 Trainee DK group | Back Office->Events                        |
-      | TSS L2 Trainee DK group | Back Office->Web Events                    |
-      | TSS L2 Trainee DK group | Back Office->Applications                  |
+      | L2 TSS Trainee DK group | Dashboards                                 |
+      | L2 TSS Trainee DK group | Administration                             |
+      | L2 TSS Trainee DK group | Application Builder                        |
+      | L2 TSS Trainee DK group | Workflow Configurator                      |
+      | L2 TSS Trainee DK group | Watchlist Manager                          |
+      | L2 TSS Trainee DK group | Scenario Manager                           |
+      | L2 TSS Trainee DK group | Scenario Manager - AML Suspicious Activity |
+      | L2 TSS Trainee DK group | Scenario Manager - CDD                     |
+      | L2 TSS Trainee DK group | Scenario Manager - Correspondent Banking   |
+      | L2 TSS Trainee DK group | Services Manager                           |
+      | L2 TSS Trainee DK group | Command And Control                        |
+      | L2 TSS Trainee DK group | Optimization                               |
+      | L2 TSS Trainee DK group | Performance procedures                     |
+      | L2 TSS Trainee DK group | My Work->My Alerts->Create Alert           |
+      | L2 TSS Trainee DK group | My Work->Get Next Alert                    |
+      | L2 TSS Trainee DK group | My Work->My Minor Groups                   |
+      | L2 TSS Trainee DK group | My Work->My Delegated Tasks                |
+      | L2 TSS Trainee DK group | My Work->My Disclosures                    |
+      | L2 TSS Trainee DK group | Group Work->Alerting Subjects              |
+      | L2 TSS Trainee DK group | Group Work->All Minor Groups               |
+      | L2 TSS Trainee DK group | Group Work->All Disclosures                |
+      | L2 TSS Trainee DK group | Back Office->Subjects->Counterparties      |
+      | L2 TSS Trainee DK group | Back Office->Accounts                      |
+      | L2 TSS Trainee DK group | Back Office->Transactions                  |
+      | L2 TSS Trainee DK group | Back Office->Cards                         |
+      | L2 TSS Trainee DK group | Back Office->Events                        |
+      | L2 TSS Trainee DK group | Back Office->Web Events                    |
+      | L2 TSS Trainee DK group | Back Office->Applications                  |
 
   @SEPAL2Supervisor
   @EBE000320-1630
     Examples:
       | User Role         | Menu Item                                                  |
-      | TSS L2 Supervisor | Back Office                                                |
-      | TSS L2 Supervisor | Application Builder                                        |
-      | TSS L2 Supervisor | Workflow Configurator                                      |
-      | TSS L2 Supervisor | Watchlist Manager                                          |
-      | TSS L2 Supervisor | Scenario Manager                                           |
-      | TSS L2 Supervisor | Scenario Manager - AML Suspicious Activity                 |
-      | TSS L2 Supervisor | Scenario Manager - CDD                                     |
-      | TSS L2 Supervisor | Scenario Manager - Correspondent Banking                   |
-      | TSS L2 Supervisor | Services Manager                                           |
-      | TSS L2 Supervisor | Optimization                                               |
-      | TSS L2 Supervisor | Performance procedures                                     |
-      | TSS L2 Supervisor | My Work->My Alerts                                         |
-      | TSS L2 Supervisor | My Work->Get Next Alert                                    |
-      | TSS L2 Supervisor | My Work->Get Next TF Alert                                 |
-      | TSS L2 Supervisor | My Work->My Cases                                          |
-      | TSS L2 Supervisor | My Work->My Minor Groups                                   |
-      | TSS L2 Supervisor | My Work->My Disclosures                                    |
-      | TSS L2 Supervisor | Group Work->Alerting Subjects                              |
-      | TSS L2 Supervisor | Group Work->All Minor Groups                               |
-      | TSS L2 Supervisor | Group Work->All Disclosures                                |
-      | TSS L2 Supervisor | Group Work->All Cases                                      |
-      | TSS L2 Supervisor | Dashboards->Customer Risk Dashboard                        |
-      | TSS L2 Supervisor | Dashboards->Alerts Dashboard                               |
-      | TSS L2 Supervisor | Dashboards->Sanction & PEP MIS Alerts                      |
-      | TSS L2 Supervisor | Administration->Queuing and Routing->Manage Workflow Rules |
-      | TSS L2 Supervisor | Administration->Queuing and Routing->Manage Expressions    |
-      | TSS L2 Supervisor | Administration->Queuing and Routing->Import Configuration  |
-      | TSS L2 Supervisor | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L2 Supervisor | Administration->Auditing->Audit Configuration              |
-      | TSS L2 Supervisor | Administration->Auditing->User Summary                     |
-      | TSS L2 Supervisor | Administration->Auditing->Permission Analysis              |
-      | TSS L2 Supervisor | Administration->Auditing->Role Analysis                    |
-      | TSS L2 Supervisor | Administration->Operations->System Metrics                 |
-      | TSS L2 Supervisor | Administration->Operations->Server States                  |
-      | TSS L2 Supervisor | Administration->Operations->User Activity Traces           |
-      | TSS L2 Supervisor | Administration->Operations->Tracing Parameters             |
-      | TSS L2 Supervisor | Administration->Operations->Database Release History       |
-      | TSS L2 Supervisor | Administration->Operations->Login Notices                  |
-      | TSS L2 Supervisor | Administration->Authentication                             |
-      | TSS L2 Supervisor | Administration->User Monitoring                            |
-      | TSS L2 Supervisor | Administration->Authorisation                              |
-      | TSS L2 Supervisor | Administration->Security                                   |
-      | TSS L2 Supervisor | Administration->Session Management                         |
-      | TSS L2 Supervisor | Administration->Scheduler                                  |
-      | TSS L2 Supervisor | Administration->Connectivity                               |
-      | TSS L2 Supervisor | Administration->Maintenance                                |
-      | TSS L2 Supervisor | Administration->System                                     |
-      | TSS L2 Supervisor | Administration->Config Management                          |
-      | TSS L2 Supervisor | Administration->Batch Process Monitor                      |
+      | L2 Supervisor Role | Back Office                                                |
+      | L2 Supervisor Role | Application Builder                                        |
+      | L2 Supervisor Role | Workflow Configurator                                      |
+      | L2 Supervisor Role | Watchlist Manager                                          |
+      | L2 Supervisor Role | Scenario Manager                                           |
+      | L2 Supervisor Role | Scenario Manager - AML Suspicious Activity                 |
+      | L2 Supervisor Role | Scenario Manager - CDD                                     |
+      | L2 Supervisor Role | Scenario Manager - Correspondent Banking                   |
+      | L2 Supervisor Role | Services Manager                                           |
+      | L2 Supervisor Role | Optimization                                               |
+      | L2 Supervisor Role | Performance procedures                                     |
+      | L2 Supervisor Role | My Work->My Alerts                                         |
+      | L2 Supervisor Role | My Work->Get Next Alert                                    |
+      | L2 Supervisor Role | My Work->Get Next TF Alert                                 |
+      | L2 Supervisor Role | My Work->My Cases                                          |
+      | L2 Supervisor Role | My Work->My Minor Groups                                   |
+      | L2 Supervisor Role | My Work->My Disclosures                                    |
+      | L2 Supervisor Role | Group Work->Alerting Subjects                              |
+      | L2 Supervisor Role | Group Work->All Minor Groups                               |
+      | L2 Supervisor Role | Group Work->All Disclosures                                |
+      | L2 Supervisor Role | Group Work->All Cases                                      |
+      | L2 Supervisor Role | Dashboards->Customer Risk Dashboard                        |
+      | L2 Supervisor Role | Dashboards->Alerts Dashboard                               |
+      | L2 Supervisor Role | Dashboards->Sanction & PEP MIS Alerts                      |
+      | L2 Supervisor Role | Administration->Queuing and Routing->Manage Workflow Rules |
+      | L2 Supervisor Role | Administration->Queuing and Routing->Manage Expressions    |
+      | L2 Supervisor Role | Administration->Queuing and Routing->Import Configuration  |
+      | L2 Supervisor Role | Administration->Queuing and Routing->Export Configuration  |
+      | L2 Supervisor Role | Administration->Auditing->Audit Configuration              |
+      | L2 Supervisor Role | Administration->Auditing->User Summary                     |
+      | L2 Supervisor Role | Administration->Auditing->Permission Analysis              |
+      | L2 Supervisor Role | Administration->Auditing->Role Analysis                    |
+      | L2 Supervisor Role | Administration->Operations->System Metrics                 |
+      | L2 Supervisor Role | Administration->Operations->Server States                  |
+      | L2 Supervisor Role | Administration->Operations->User Activity Traces           |
+      | L2 Supervisor Role | Administration->Operations->Tracing Parameters             |
+      | L2 Supervisor Role | Administration->Operations->Database Release History       |
+      | L2 Supervisor Role | Administration->Operations->Login Notices                  |
+      | L2 Supervisor Role | Administration->Authentication                             |
+      | L2 Supervisor Role | Administration->User Monitoring                            |
+      | L2 Supervisor Role | Administration->Authorisation                              |
+      | L2 Supervisor Role | Administration->Security                                   |
+      | L2 Supervisor Role | Administration->Session Management                         |
+      | L2 Supervisor Role | Administration->Scheduler                                  |
+      | L2 Supervisor Role | Administration->Connectivity                               |
+      | L2 Supervisor Role | Administration->Maintenance                                |
+      | L2 Supervisor Role | Administration->System                                     |
+      | L2 Supervisor Role | Administration->Config Management                          |
+      | L2 Supervisor Role | Administration->Batch Process Monitor                      |
 
   @SEPAL2Supervisor
   @EBE000320-1652
   @EBE000320-2287Regression
     Examples:
       | User Role                  | Menu Item                                                  |
-      | TSS L2 Supervisor DK group | Back Office                                                |
-      | TSS L2 Supervisor DK group | Application Builder                                        |
-      | TSS L2 Supervisor DK group | Workflow Configurator                                      |
-      | TSS L2 Supervisor DK group | Watchlist Manager                                          |
-      | TSS L2 Supervisor DK group | Scenario Manager                                           |
-      | TSS L2 Supervisor DK group | Scenario Manager - AML Suspicious Activity                 |
-      | TSS L2 Supervisor DK group | Scenario Manager - CDD                                     |
-      | TSS L2 Supervisor DK group | Scenario Manager - Correspondent Banking                   |
-      | TSS L2 Supervisor DK group | Services Manager                                           |
-      | TSS L2 Supervisor DK group | Optimization                                               |
-      | TSS L2 Supervisor DK group | Performance procedures                                     |
-      | TSS L2 Supervisor DK group | My Work->My Alerts                                         |
-      | TSS L2 Supervisor DK group | My Work->Get Next Alert                                    |
-      | TSS L2 Supervisor DK group | My Work->Get Next TF Alert                                 |
-      | TSS L2 Supervisor DK group | My Work->My Cases                                          |
-      | TSS L2 Supervisor DK group | My Work->My Minor Groups                                   |
-      | TSS L2 Supervisor DK group | My Work->My Disclosures                                    |
-      | TSS L2 Supervisor DK group | Group Work->Alerting Subjects                              |
-      | TSS L2 Supervisor DK group | Group Work->All Minor Groups                               |
-      | TSS L2 Supervisor DK group | Group Work->All Disclosures                                |
-      | TSS L2 Supervisor DK group | Group Work->All Cases                                      |
-      | TSS L2 Supervisor DK group | Dashboards->Customer Risk Dashboard                        |
-      | TSS L2 Supervisor DK group | Dashboards->Alerts Dashboard                               |
-      | TSS L2 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                      |
-      | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
-      | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
-      | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
-      | TSS L2 Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L2 Supervisor DK group | Administration->Auditing->Audit Configuration              |
-      | TSS L2 Supervisor DK group | Administration->Auditing->User Summary                     |
-      | TSS L2 Supervisor DK group | Administration->Auditing->Permission Analysis              |
-      | TSS L2 Supervisor DK group | Administration->Auditing->Role Analysis                    |
-      | TSS L2 Supervisor DK group | Administration->Operations->System Metrics                 |
-      | TSS L2 Supervisor DK group | Administration->Operations->Server States                  |
-      | TSS L2 Supervisor DK group | Administration->Operations->User Activity Traces           |
-      | TSS L2 Supervisor DK group | Administration->Operations->Tracing Parameters             |
-      | TSS L2 Supervisor DK group | Administration->Operations->Database Release History       |
-      | TSS L2 Supervisor DK group | Administration->Operations->Login Notices                  |
-      | TSS L2 Supervisor DK group | Administration->Authentication                             |
-      | TSS L2 Supervisor DK group | Administration->User Monitoring                            |
-      | TSS L2 Supervisor DK group | Administration->Authorisation                              |
-      | TSS L2 Supervisor DK group | Administration->Security                                   |
-      | TSS L2 Supervisor DK group | Administration->Session Management                         |
-      | TSS L2 Supervisor DK group | Administration->Scheduler                                  |
-      | TSS L2 Supervisor DK group | Administration->Connectivity                               |
-      | TSS L2 Supervisor DK group | Administration->Maintenance                                |
-      | TSS L2 Supervisor DK group | Administration->System                                     |
-      | TSS L2 Supervisor DK group | Administration->Config Management                          |
-      | TSS L2 Supervisor DK group | Administration->Batch Process Monitor                      |
+      | L2 TSS Supervisor DK group | Back Office                                                |
+      | L2 TSS Supervisor DK group | Application Builder                                        |
+      | L2 TSS Supervisor DK group | Workflow Configurator                                      |
+      | L2 TSS Supervisor DK group | Watchlist Manager                                          |
+      | L2 TSS Supervisor DK group | Scenario Manager                                           |
+      | L2 TSS Supervisor DK group | Scenario Manager - AML Suspicious Activity                 |
+      | L2 TSS Supervisor DK group | Scenario Manager - CDD                                     |
+      | L2 TSS Supervisor DK group | Scenario Manager - Correspondent Banking                   |
+      | L2 TSS Supervisor DK group | Services Manager                                           |
+      | L2 TSS Supervisor DK group | Optimization                                               |
+      | L2 TSS Supervisor DK group | Performance procedures                                     |
+      | L2 TSS Supervisor DK group | My Work->My Alerts                                         |
+      | L2 TSS Supervisor DK group | My Work->Get Next Alert                                    |
+      | L2 TSS Supervisor DK group | My Work->Get Next TF Alert                                 |
+      | L2 TSS Supervisor DK group | My Work->My Cases                                          |
+      | L2 TSS Supervisor DK group | My Work->My Minor Groups                                   |
+      | L2 TSS Supervisor DK group | My Work->My Disclosures                                    |
+      | L2 TSS Supervisor DK group | Group Work->Alerting Subjects                              |
+      | L2 TSS Supervisor DK group | Group Work->All Minor Groups                               |
+      | L2 TSS Supervisor DK group | Group Work->All Disclosures                                |
+      | L2 TSS Supervisor DK group | Group Work->All Cases                                      |
+      | L2 TSS Supervisor DK group | Dashboards->Customer Risk Dashboard                        |
+      | L2 TSS Supervisor DK group | Dashboards->Alerts Dashboard                               |
+      | L2 TSS Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                      |
+      | L2 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
+      | L2 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
+      | L2 TSS Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
+      | L2 TSS Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
+      | L2 TSS Supervisor DK group | Administration->Auditing->Audit Configuration              |
+      | L2 TSS Supervisor DK group | Administration->Auditing->User Summary                     |
+      | L2 TSS Supervisor DK group | Administration->Auditing->Permission Analysis              |
+      | L2 TSS Supervisor DK group | Administration->Auditing->Role Analysis                    |
+      | L2 TSS Supervisor DK group | Administration->Operations->System Metrics                 |
+      | L2 TSS Supervisor DK group | Administration->Operations->Server States                  |
+      | L2 TSS Supervisor DK group | Administration->Operations->User Activity Traces           |
+      | L2 TSS Supervisor DK group | Administration->Operations->Tracing Parameters             |
+      | L2 TSS Supervisor DK group | Administration->Operations->Database Release History       |
+      | L2 TSS Supervisor DK group | Administration->Operations->Login Notices                  |
+      | L2 TSS Supervisor DK group | Administration->Authentication                             |
+      | L2 TSS Supervisor DK group | Administration->User Monitoring                            |
+      | L2 TSS Supervisor DK group | Administration->Authorisation                              |
+      | L2 TSS Supervisor DK group | Administration->Security                                   |
+      | L2 TSS Supervisor DK group | Administration->Session Management                         |
+      | L2 TSS Supervisor DK group | Administration->Scheduler                                  |
+      | L2 TSS Supervisor DK group | Administration->Connectivity                               |
+      | L2 TSS Supervisor DK group | Administration->Maintenance                                |
+      | L2 TSS Supervisor DK group | Administration->System                                     |
+      | L2 TSS Supervisor DK group | Administration->Config Management                          |
+      | L2 TSS Supervisor DK group | Administration->Batch Process Monitor                      |
 
   @SEPAL3SanctionInvestigator
   @EBE000320-1630
     Examples:
       | User Role                    | Menu Item                                  |
-      | TSS L3 Sanction Investigator | Dashboards                                 |
-      | TSS L3 Sanction Investigator | Administration                             |
-      | TSS L3 Sanction Investigator | Application Builder                        |
-      | TSS L3 Sanction Investigator | Workflow Configurator                      |
-      | TSS L3 Sanction Investigator | Watchlist Manager                          |
-      | TSS L3 Sanction Investigator | Scenario Manager                           |
-      | TSS L3 Sanction Investigator | Scenario Manager - AML Suspicious Activity |
-      | TSS L3 Sanction Investigator | Scenario Manager - CDD                     |
-      | TSS L3 Sanction Investigator | Scenario Manager - Correspondent Banking   |
-      | TSS L3 Sanction Investigator | Services Manager                           |
-      | TSS L3 Sanction Investigator | Command And Control                        |
-      | TSS L3 Sanction Investigator | Optimization                               |
-      | TSS L3 Sanction Investigator | Performance procedures                     |
-      | TSS L3 Sanction Investigator | My Work->My Alerts->Create Alert           |
-      | TSS L3 Sanction Investigator | My Work->Get Next Alert                    |
-      | TSS L3 Sanction Investigator | My Work->My Minor Groups                   |
-      | TSS L3 Sanction Investigator | My Work->My Delegated Tasks                |
-      | TSS L3 Sanction Investigator | My Work->My Disclosures                    |
-      | TSS L3 Sanction Investigator | Group Work->Alerting Subjects              |
-      | TSS L3 Sanction Investigator | Group Work->All Minor Groups               |
-      | TSS L3 Sanction Investigator | Group Work->All Disclosures                |
-      | TSS L3 Sanction Investigator | Back Office->Subjects->Counterparties      |
-      | TSS L3 Sanction Investigator | Back Office->Accounts                      |
-      | TSS L3 Sanction Investigator | Back Office->Transactions                  |
-      | TSS L3 Sanction Investigator | Back Office->Cards                         |
-      | TSS L3 Sanction Investigator | Back Office->Events                        |
-      | TSS L3 Sanction Investigator | Back Office->Web Events                    |
-      | TSS L3 Sanction Investigator | Back Office->Applications                  |
-      | TSS L3 Sanction Investigator | My Work->Get Next TF Alert                 |
+      | L3 Sanction Investigator Role | Dashboards                                 |
+      | L3 Sanction Investigator Role | Administration                             |
+      | L3 Sanction Investigator Role | Application Builder                        |
+      | L3 Sanction Investigator Role | Workflow Configurator                      |
+      | L3 Sanction Investigator Role | Watchlist Manager                          |
+      | L3 Sanction Investigator Role | Scenario Manager                           |
+      | L3 Sanction Investigator Role | Scenario Manager - AML Suspicious Activity |
+      | L3 Sanction Investigator Role | Scenario Manager - CDD                     |
+      | L3 Sanction Investigator Role | Scenario Manager - Correspondent Banking   |
+      | L3 Sanction Investigator Role | Services Manager                           |
+      | L3 Sanction Investigator Role | Command And Control                        |
+      | L3 Sanction Investigator Role | Optimization                               |
+      | L3 Sanction Investigator Role | Performance procedures                     |
+      | L3 Sanction Investigator Role | My Work->My Alerts->Create Alert           |
+      | L3 Sanction Investigator Role | My Work->Get Next Alert                    |
+      | L3 Sanction Investigator Role | My Work->My Minor Groups                   |
+      | L3 Sanction Investigator Role | My Work->My Delegated Tasks                |
+      | L3 Sanction Investigator Role | My Work->My Disclosures                    |
+      | L3 Sanction Investigator Role | Group Work->Alerting Subjects              |
+      | L3 Sanction Investigator Role | Group Work->All Minor Groups               |
+      | L3 Sanction Investigator Role | Group Work->All Disclosures                |
+      | L3 Sanction Investigator Role | Back Office->Subjects->Counterparties      |
+      | L3 Sanction Investigator Role | Back Office->Accounts                      |
+      | L3 Sanction Investigator Role | Back Office->Transactions                  |
+      | L3 Sanction Investigator Role | Back Office->Cards                         |
+      | L3 Sanction Investigator Role | Back Office->Events                        |
+      | L3 Sanction Investigator Role | Back Office->Web Events                    |
+      | L3 Sanction Investigator Role | Back Office->Applications                  |
+      | L3 Sanction Investigator Role | My Work->Get Next TF Alert                 |
 
   @SEPAL3SanctionInvestigator
   @EBE000320-1652
     Examples:
       | User Role                                     | Menu Item                                  |
-      | Sanctions Response Unit Investigator DK group | Dashboards                                 |
-      | Sanctions Response Unit Investigator DK group | Administration                             |
-      | Sanctions Response Unit Investigator DK group | Application Builder                        |
-      | Sanctions Response Unit Investigator DK group | Workflow Configurator                      |
-      | Sanctions Response Unit Investigator DK group | Watchlist Manager                          |
-      | Sanctions Response Unit Investigator DK group | Scenario Manager                           |
-      | Sanctions Response Unit Investigator DK group | Scenario Manager - AML Suspicious Activity |
-      | Sanctions Response Unit Investigator DK group | Scenario Manager - CDD                     |
-      | Sanctions Response Unit Investigator DK group | Scenario Manager - Correspondent Banking   |
-      | Sanctions Response Unit Investigator DK group | Services Manager                           |
-      | Sanctions Response Unit Investigator DK group | Command And Control                        |
-      | Sanctions Response Unit Investigator DK group | Optimization                               |
-      | Sanctions Response Unit Investigator DK group | Performance procedures                     |
-      | Sanctions Response Unit Investigator DK group | My Work->My Alerts->Create Alert           |
-      | Sanctions Response Unit Investigator DK group | My Work->Get Next Alert                    |
-      | Sanctions Response Unit Investigator DK group | My Work->My Minor Groups                   |
-      | Sanctions Response Unit Investigator DK group | My Work->My Delegated Tasks                |
-      | Sanctions Response Unit Investigator DK group | My Work->My Disclosures                    |
-      | Sanctions Response Unit Investigator DK group | Group Work->Alerting Subjects              |
-      | Sanctions Response Unit Investigator DK group | Group Work->All Minor Groups               |
-      | Sanctions Response Unit Investigator DK group | Group Work->All Disclosures                |
-      | Sanctions Response Unit Investigator DK group | Back Office->Subjects->Counterparties      |
-      | Sanctions Response Unit Investigator DK group | Back Office->Accounts                      |
-      | Sanctions Response Unit Investigator DK group | Back Office->Transactions                  |
-      | Sanctions Response Unit Investigator DK group | Back Office->Cards                         |
-      | Sanctions Response Unit Investigator DK group | Back Office->Events                        |
-      | Sanctions Response Unit Investigator DK group | Back Office->Web Events                    |
-      | Sanctions Response Unit Investigator DK group | Back Office->Applications                  |
-      | Sanctions Response Unit Investigator DK group | My Work->Get Next TF Alert                 |
+      | L3 TSS Sanction Investigator DK group | Dashboards                                 |
+      | L3 TSS Sanction Investigator DK group | Administration                             |
+      | L3 TSS Sanction Investigator DK group | Application Builder                        |
+      | L3 TSS Sanction Investigator DK group | Workflow Configurator                      |
+      | L3 TSS Sanction Investigator DK group | Watchlist Manager                          |
+      | L3 TSS Sanction Investigator DK group | Scenario Manager                           |
+      | L3 TSS Sanction Investigator DK group | Scenario Manager - AML Suspicious Activity |
+      | L3 TSS Sanction Investigator DK group | Scenario Manager - CDD                     |
+      | L3 TSS Sanction Investigator DK group | Scenario Manager - Correspondent Banking   |
+      | L3 TSS Sanction Investigator DK group | Services Manager                           |
+      | L3 TSS Sanction Investigator DK group | Command And Control                        |
+      | L3 TSS Sanction Investigator DK group | Optimization                               |
+      | L3 TSS Sanction Investigator DK group | Performance procedures                     |
+      | L3 TSS Sanction Investigator DK group | My Work->My Alerts->Create Alert           |
+      | L3 TSS Sanction Investigator DK group | My Work->Get Next Alert                    |
+      | L3 TSS Sanction Investigator DK group | My Work->My Minor Groups                   |
+      | L3 TSS Sanction Investigator DK group | My Work->My Delegated Tasks                |
+      | L3 TSS Sanction Investigator DK group | My Work->My Disclosures                    |
+      | L3 TSS Sanction Investigator DK group | Group Work->Alerting Subjects              |
+      | L3 TSS Sanction Investigator DK group | Group Work->All Minor Groups               |
+      | L3 TSS Sanction Investigator DK group | Group Work->All Disclosures                |
+      | L3 TSS Sanction Investigator DK group | Back Office->Subjects->Counterparties      |
+      | L3 TSS Sanction Investigator DK group | Back Office->Accounts                      |
+      | L3 TSS Sanction Investigator DK group | Back Office->Transactions                  |
+      | L3 TSS Sanction Investigator DK group | Back Office->Cards                         |
+      | L3 TSS Sanction Investigator DK group | Back Office->Events                        |
+      | L3 TSS Sanction Investigator DK group | Back Office->Web Events                    |
+      | L3 TSS Sanction Investigator DK group | Back Office->Applications                  |
+      | L3 TSS Sanction Investigator DK group | My Work->Get Next TF Alert                 |
 
   @SEPAL3FraudInvestigator
   @EBE000320-1630
     Examples:
       | User Role                 | Menu Item                                  |
-      | TSS L3 Fraud Investigator | Dashboards                                 |
-      | TSS L3 Fraud Investigator | Administration                             |
-      | TSS L3 Fraud Investigator | Application Builder                        |
-      | TSS L3 Fraud Investigator | Workflow Configurator                      |
-      | TSS L3 Fraud Investigator | Watchlist Manager                          |
-      | TSS L3 Fraud Investigator | Scenario Manager                           |
-      | TSS L3 Fraud Investigator | Scenario Manager - AML Suspicious Activity |
-      | TSS L3 Fraud Investigator | Scenario Manager - CDD                     |
-      | TSS L3 Fraud Investigator | Scenario Manager - Correspondent Banking   |
-      | TSS L3 Fraud Investigator | Services Manager                           |
-      | TSS L3 Fraud Investigator | Command And Control                        |
-      | TSS L3 Fraud Investigator | Optimization                               |
-      | TSS L3 Fraud Investigator | Performance procedures                     |
-      | TSS L3 Fraud Investigator | My Work->My Alerts->Create Alert           |
-      | TSS L3 Fraud Investigator | My Work->Get Next Alert                    |
-      | TSS L3 Fraud Investigator | My Work->My Minor Groups                   |
-      | TSS L3 Fraud Investigator | My Work->My Delegated Tasks                |
-      | TSS L3 Fraud Investigator | My Work->My Disclosures                    |
-      | TSS L3 Fraud Investigator | Group Work->Alerting Subjects              |
-      | TSS L3 Fraud Investigator | Group Work->All Minor Groups               |
-      | TSS L3 Fraud Investigator | Group Work->All Disclosures                |
-      | TSS L3 Fraud Investigator | Back Office->Subjects->Counterparties      |
-      | TSS L3 Fraud Investigator | Back Office->Accounts                      |
-      | TSS L3 Fraud Investigator | Back Office->Transactions                  |
-      | TSS L3 Fraud Investigator | Back Office->Cards                         |
-      | TSS L3 Fraud Investigator | Back Office->Events                        |
-      | TSS L3 Fraud Investigator | Back Office->Web Events                    |
-      | TSS L3 Fraud Investigator | Back Office->Applications                  |
-      | TSS L3 Fraud Investigator | My Work->Get Next TF Alert                 |
+      | L3 Fraud Investigator Role | Dashboards                                 |
+      | L3 Fraud Investigator Role | Administration                             |
+      | L3 Fraud Investigator Role | Application Builder                        |
+      | L3 Fraud Investigator Role | Workflow Configurator                      |
+      | L3 Fraud Investigator Role | Workflow Configurator                      |
+      | L3 Fraud Investigator Role | Watchlist Manager                          |
+      | L3 Fraud Investigator Role | Scenario Manager                           |
+      | L3 Fraud Investigator Role | Scenario Manager - AML Suspicious Activity |
+      | L3 Fraud Investigator Role | Scenario Manager - CDD                     |
+      | L3 Fraud Investigator Role | Scenario Manager - Correspondent Banking   |
+      | L3 Fraud Investigator Role | Services Manager                           |
+      | L3 Fraud Investigator Role | Command And Control                        |
+      | L3 Fraud Investigator Role | Optimization                               |
+      | L3 Fraud Investigator Role | Performance procedures                     |
+      | L3 Fraud Investigator Role | My Work->My Alerts->Create Alert           |
+      | L3 Fraud Investigator Role | My Work->Get Next Alert                    |
+      | L3 Fraud Investigator Role | My Work->My Minor Groups                   |
+      | L3 Fraud Investigator Role | My Work->My Delegated Tasks                |
+      | L3 Fraud Investigator Role | My Work->My Disclosures                    |
+      | L3 Fraud Investigator Role | Group Work->Alerting Subjects              |
+      | L3 Fraud Investigator Role | Group Work->All Minor Groups               |
+      | L3 Fraud Investigator Role | Group Work->All Disclosures                |
+      | L3 Fraud Investigator Role | Back Office->Subjects->Counterparties      |
+      | L3 Fraud Investigator Role | Back Office->Accounts                      |
+      | L3 Fraud Investigator Role | Back Office->Transactions                  |
+      | L3 Fraud Investigator Role | Back Office->Cards                         |
+      | L3 Fraud Investigator Role | Back Office->Events                        |
+      | L3 Fraud Investigator Role | Back Office->Web Events                    |
+      | L3 Fraud Investigator Role | Back Office->Applications                  |
+      | L3 Fraud Investigator Role | My Work->Get Next TF Alert                 |
 
   @SEPAL3FraudInvestigator
   @EBE000320-1652
     Examples:
       | User Role                                 | Menu Item                                  |
-      | Fraud Response Unit Investigator DK group | Dashboards                                 |
-      | Fraud Response Unit Investigator DK group | Administration                             |
-      | Fraud Response Unit Investigator DK group | Application Builder                        |
-      | Fraud Response Unit Investigator DK group | Workflow Configurator                      |
-      | Fraud Response Unit Investigator DK group | Watchlist Manager                          |
-      | Fraud Response Unit Investigator DK group | Scenario Manager                           |
-      | Fraud Response Unit Investigator DK group | Scenario Manager - AML Suspicious Activity |
-      | Fraud Response Unit Investigator DK group | Scenario Manager - CDD                     |
-      | Fraud Response Unit Investigator DK group | Scenario Manager - Correspondent Banking   |
-      | Fraud Response Unit Investigator DK group | Services Manager                           |
-      | Fraud Response Unit Investigator DK group | Command And Control                        |
-      | Fraud Response Unit Investigator DK group | Optimization                               |
-      | Fraud Response Unit Investigator DK group | Performance procedures                     |
-      | Fraud Response Unit Investigator DK group | My Work->My Alerts->Create Alert           |
-      | Fraud Response Unit Investigator DK group | My Work->Get Next Alert                    |
-      | Fraud Response Unit Investigator DK group | My Work->My Minor Groups                   |
-      | Fraud Response Unit Investigator DK group | My Work->My Delegated Tasks                |
-      | Fraud Response Unit Investigator DK group | My Work->My Disclosures                    |
-      | Fraud Response Unit Investigator DK group | Group Work->Alerting Subjects              |
-      | Fraud Response Unit Investigator DK group | Group Work->All Minor Groups               |
-      | Fraud Response Unit Investigator DK group | Group Work->All Disclosures                |
-      | Fraud Response Unit Investigator DK group | Back Office->Subjects->Counterparties      |
-      | Fraud Response Unit Investigator DK group | Back Office->Accounts                      |
-      | Fraud Response Unit Investigator DK group | Back Office->Transactions                  |
-      | Fraud Response Unit Investigator DK group | Back Office->Cards                         |
-      | Fraud Response Unit Investigator DK group | Back Office->Events                        |
-      | Fraud Response Unit Investigator DK group | Back Office->Web Events                    |
-      | Fraud Response Unit Investigator DK group | Back Office->Applications                  |
-      | Fraud Response Unit Investigator DK group | My Work->Get Next TF Alert                 |
+      | L3 TSS Fraud Investigator DK group | Dashboards                                 |
+      | L3 TSS Fraud Investigator DK group | Administration                             |
+      | L3 TSS Fraud Investigator DK group | Application Builder                        |
+      | L3 TSS Fraud Investigator DK group | Workflow Configurator                      |
+      | L3 TSS Fraud Investigator DK group | Watchlist Manager                          |
+      | L3 TSS Fraud Investigator DK group | Scenario Manager                           |
+      | L3 TSS Fraud Investigator DK group | Scenario Manager - AML Suspicious Activity |
+      | L3 TSS Fraud Investigator DK group | Scenario Manager - CDD                     |
+      | L3 TSS Fraud Investigator DK group | Scenario Manager - Correspondent Banking   |
+      | L3 TSS Fraud Investigator DK group | Services Manager                           |
+      | L3 TSS Fraud Investigator DK group | Command And Control                        |
+      | L3 TSS Fraud Investigator DK group | Optimization                               |
+      | L3 TSS Fraud Investigator DK group | Performance procedures                     |
+      | L3 TSS Fraud Investigator DK group | My Work->My Alerts->Create Alert           |
+      | L3 TSS Fraud Investigator DK group | My Work->Get Next Alert                    |
+      | L3 TSS Fraud Investigator DK group | My Work->My Minor Groups                   |
+      | L3 TSS Fraud Investigator DK group | My Work->My Delegated Tasks                |
+      | L3 TSS Fraud Investigator DK group | My Work->My Disclosures                    |
+      | L3 TSS Fraud Investigator DK group | Group Work->Alerting Subjects              |
+      | L3 TSS Fraud Investigator DK group | Group Work->All Minor Groups               |
+      | L3 TSS Fraud Investigator DK group | Group Work->All Disclosures                |
+      | L3 TSS Fraud Investigator DK group | Back Office->Subjects->Counterparties      |
+      | L3 TSS Fraud Investigator DK group | Back Office->Accounts                      |
+      | L3 TSS Fraud Investigator DK group | Back Office->Transactions                  |
+      | L3 TSS Fraud Investigator DK group | Back Office->Cards                         |
+      | L3 TSS Fraud Investigator DK group | Back Office->Events                        |
+      | L3 TSS Fraud Investigator DK group | Back Office->Web Events                    |
+      | L3 TSS Fraud Investigator DK group | Back Office->Applications                  |
+      | L3 TSS Fraud Investigator DK group | My Work->Get Next TF Alert                 |
 
   @SEPAL3SanctionTrainee
   @EBE000320-1630
     Examples:
       | User Role               | Menu Item                                  |
-      | TSS L3 Sanction Trainee | Dashboards                                 |
-      | TSS L3 Sanction Trainee | Administration                             |
-      | TSS L3 Sanction Trainee | Application Builder                        |
-      | TSS L3 Sanction Trainee | Workflow Configurator                      |
-      | TSS L3 Sanction Trainee | Watchlist Manager                          |
-      | TSS L3 Sanction Trainee | Scenario Manager                           |
-      | TSS L3 Sanction Trainee | Scenario Manager - AML Suspicious Activity |
-      | TSS L3 Sanction Trainee | Scenario Manager - CDD                     |
-      | TSS L3 Sanction Trainee | Scenario Manager - Correspondent Banking   |
-      | TSS L3 Sanction Trainee | Services Manager                           |
-      | TSS L3 Sanction Trainee | Command And Control                        |
-      | TSS L3 Sanction Trainee | Optimization                               |
-      | TSS L3 Sanction Trainee | Performance procedures                     |
-      | TSS L3 Sanction Trainee | My Work->My Alerts->Create Alert           |
-      | TSS L3 Sanction Trainee | My Work->Get Next Alert                    |
-      | TSS L3 Sanction Trainee | My Work->My Minor Groups                   |
-      | TSS L3 Sanction Trainee | My Work->My Delegated Tasks                |
-      | TSS L3 Sanction Trainee | My Work->My Disclosures                    |
-      | TSS L3 Sanction Trainee | Group Work->Alerting Subjects              |
-      | TSS L3 Sanction Trainee | Group Work->All Minor Groups               |
-      | TSS L3 Sanction Trainee | Group Work->All Disclosures                |
-      | TSS L3 Sanction Trainee | Back Office->Subjects->Counterparties      |
-      | TSS L3 Sanction Trainee | Back Office->Accounts                      |
-      | TSS L3 Sanction Trainee | Back Office->Transactions                  |
-      | TSS L3 Sanction Trainee | Back Office->Cards                         |
-      | TSS L3 Sanction Trainee | Back Office->Events                        |
-      | TSS L3 Sanction Trainee | Back Office->Web Events                    |
-      | TSS L3 Sanction Trainee | Back Office->Applications                  |
-      | TSS L3 Sanction Trainee | My Work->Get Next TF Alert                 |
+      | L3 Sanction Trainee Role | Dashboards                                 |
+      | L3 Sanction Trainee Role | Administration                             |
+      | L3 Sanction Trainee Role | Application Builder                        |
+      | L3 Sanction Trainee Role | Workflow Configurator                      |
+      | L3 Sanction Trainee Role | Watchlist Manager                          |
+      | L3 Sanction Trainee Role | Scenario Manager                           |
+      | L3 Sanction Trainee Role | Scenario Manager - AML Suspicious Activity |
+      | L3 Sanction Trainee Role | Scenario Manager - CDD                     |
+      | L3 Sanction Trainee Role | Scenario Manager - Correspondent Banking   |
+      | L3 Sanction Trainee Role | Services Manager                           |
+      | L3 Sanction Trainee Role | Command And Control                        |
+      | L3 Sanction Trainee Role | Optimization                               |
+      | L3 Sanction Trainee Role | Performance procedures                     |
+      | L3 Sanction Trainee Role | My Work->My Alerts->Create Alert           |
+      | L3 Sanction Trainee Role | My Work->Get Next Alert                    |
+      | L3 Sanction Trainee Role | My Work->My Minor Groups                   |
+      | L3 Sanction Trainee Role | My Work->My Delegated Tasks                |
+      | L3 Sanction Trainee Role | My Work->My Disclosures                    |
+      | L3 Sanction Trainee Role | Group Work->Alerting Subjects              |
+      | L3 Sanction Trainee Role | Group Work->All Minor Groups               |
+      | L3 Sanction Trainee Role | Group Work->All Disclosures                |
+      | L3 Sanction Trainee Role | Back Office->Subjects->Counterparties      |
+      | L3 Sanction Trainee Role | Back Office->Accounts                      |
+      | L3 Sanction Trainee Role | Back Office->Transactions                  |
+      | L3 Sanction Trainee Role | Back Office->Cards                         |
+      | L3 Sanction Trainee Role | Back Office->Events                        |
+      | L3 Sanction Trainee Role | Back Office->Web Events                    |
+      | L3 Sanction Trainee Role | Back Office->Applications                  |
+      | L3 Sanction Trainee Role | My Work->Get Next TF Alert                 |
 
   @SEPAL3SanctionTrainee
   @EBE000320-1652
     Examples:
       | User Role                        | Menu Item                                  |
-      | TSS L3 Sanction Trainee DK group | Dashboards                                 |
-      | TSS L3 Sanction Trainee DK group | Administration                             |
-      | TSS L3 Sanction Trainee DK group | Application Builder                        |
-      | TSS L3 Sanction Trainee DK group | Workflow Configurator                      |
-      | TSS L3 Sanction Trainee DK group | Watchlist Manager                          |
-      | TSS L3 Sanction Trainee DK group | Scenario Manager                           |
-      | TSS L3 Sanction Trainee DK group | Scenario Manager - AML Suspicious Activity |
-      | TSS L3 Sanction Trainee DK group | Scenario Manager - CDD                     |
-      | TSS L3 Sanction Trainee DK group | Scenario Manager - Correspondent Banking   |
-      | TSS L3 Sanction Trainee DK group | Services Manager                           |
-      | TSS L3 Sanction Trainee DK group | Command And Control                        |
-      | TSS L3 Sanction Trainee DK group | Optimization                               |
-      | TSS L3 Sanction Trainee DK group | Performance procedures                     |
-      | TSS L3 Sanction Trainee DK group | My Work->My Alerts->Create Alert           |
-      | TSS L3 Sanction Trainee DK group | My Work->Get Next Alert                    |
-      | TSS L3 Sanction Trainee DK group | My Work->My Minor Groups                   |
-      | TSS L3 Sanction Trainee DK group | My Work->My Delegated Tasks                |
-      | TSS L3 Sanction Trainee DK group | My Work->My Disclosures                    |
-      | TSS L3 Sanction Trainee DK group | Group Work->Alerting Subjects              |
-      | TSS L3 Sanction Trainee DK group | Group Work->All Minor Groups               |
-      | TSS L3 Sanction Trainee DK group | Group Work->All Disclosures                |
-      | TSS L3 Sanction Trainee DK group | Back Office->Subjects->Counterparties      |
-      | TSS L3 Sanction Trainee DK group | Back Office->Accounts                      |
-      | TSS L3 Sanction Trainee DK group | Back Office->Transactions                  |
-      | TSS L3 Sanction Trainee DK group | Back Office->Cards                         |
-      | TSS L3 Sanction Trainee DK group | Back Office->Events                        |
-      | TSS L3 Sanction Trainee DK group | Back Office->Web Events                    |
-      | TSS L3 Sanction Trainee DK group | Back Office->Applications                  |
-      | TSS L3 Sanction Trainee DK group | My Work->Get Next TF Alert                 |
+      | L3 TSS Sanction Trainee DK group | Dashboards                                 |
+      | L3 TSS Sanction Trainee DK group | Administration                             |
+      | L3 TSS Sanction Trainee DK group | Application Builder                        |
+      | L3 TSS Sanction Trainee DK group | Workflow Configurator                      |
+      | L3 TSS Sanction Trainee DK group | Watchlist Manager                          |
+      | L3 TSS Sanction Trainee DK group | Scenario Manager                           |
+      | L3 TSS Sanction Trainee DK group | Scenario Manager - AML Suspicious Activity |
+      | L3 TSS Sanction Trainee DK group | Scenario Manager - CDD                     |
+      | L3 TSS Sanction Trainee DK group | Scenario Manager - Correspondent Banking   |
+      | L3 TSS Sanction Trainee DK group | Services Manager                           |
+      | L3 TSS Sanction Trainee DK group | Command And Control                        |
+      | L3 TSS Sanction Trainee DK group | Optimization                               |
+      | L3 TSS Sanction Trainee DK group | Performance procedures                     |
+      | L3 TSS Sanction Trainee DK group | My Work->My Alerts->Create Alert           |
+      | L3 TSS Sanction Trainee DK group | My Work->Get Next Alert                    |
+      | L3 TSS Sanction Trainee DK group | My Work->My Minor Groups                   |
+      | L3 TSS Sanction Trainee DK group | My Work->My Delegated Tasks                |
+      | L3 TSS Sanction Trainee DK group | My Work->My Disclosures                    |
+      | L3 TSS Sanction Trainee DK group | Group Work->Alerting Subjects              |
+      | L3 TSS Sanction Trainee DK group | Group Work->All Minor Groups               |
+      | L3 TSS Sanction Trainee DK group | Group Work->All Disclosures                |
+      | L3 TSS Sanction Trainee DK group | Back Office->Subjects->Counterparties      |
+      | L3 TSS Sanction Trainee DK group | Back Office->Accounts                      |
+      | L3 TSS Sanction Trainee DK group | Back Office->Transactions                  |
+      | L3 TSS Sanction Trainee DK group | Back Office->Cards                         |
+      | L3 TSS Sanction Trainee DK group | Back Office->Events                        |
+      | L3 TSS Sanction Trainee DK group | Back Office->Web Events                    |
+      | L3 TSS Sanction Trainee DK group | Back Office->Applications                  |
+      | L3 TSS Sanction Trainee DK group | My Work->Get Next TF Alert                 |
 
   @SEPAL3FraudTrainee
   @EBE000320-1630
     Examples:
       | User Role            | Menu Item                                  |
-      | TSS L3 Fraud Trainee | Dashboards                                 |
-      | TSS L3 Fraud Trainee | Administration                             |
-      | TSS L3 Fraud Trainee | Application Builder                        |
-      | TSS L3 Fraud Trainee | Workflow Configurator                      |
-      | TSS L3 Fraud Trainee | Watchlist Manager                          |
-      | TSS L3 Fraud Trainee | Scenario Manager                           |
-      | TSS L3 Fraud Trainee | Scenario Manager - AML Suspicious Activity |
-      | TSS L3 Fraud Trainee | Scenario Manager - CDD                     |
-      | TSS L3 Fraud Trainee | Scenario Manager - Correspondent Banking   |
-      | TSS L3 Fraud Trainee | Services Manager                           |
-      | TSS L3 Fraud Trainee | Command And Control                        |
-      | TSS L3 Fraud Trainee | Optimization                               |
-      | TSS L3 Fraud Trainee | Performance procedures                     |
-      | TSS L3 Fraud Trainee | My Work->My Alerts->Create Alert           |
-      | TSS L3 Fraud Trainee | My Work->Get Next Alert                    |
-      | TSS L3 Fraud Trainee | My Work->My Minor Groups                   |
-      | TSS L3 Fraud Trainee | My Work->My Delegated Tasks                |
-      | TSS L3 Fraud Trainee | My Work->My Disclosures                    |
-      | TSS L3 Fraud Trainee | Group Work->Alerting Subjects              |
-      | TSS L3 Fraud Trainee | Group Work->All Minor Groups               |
-      | TSS L3 Fraud Trainee | Group Work->All Disclosures                |
-      | TSS L3 Fraud Trainee | Back Office->Subjects->Counterparties      |
-      | TSS L3 Fraud Trainee | Back Office->Accounts                      |
-      | TSS L3 Fraud Trainee | Back Office->Transactions                  |
-      | TSS L3 Fraud Trainee | Back Office->Cards                         |
-      | TSS L3 Fraud Trainee | Back Office->Events                        |
-      | TSS L3 Fraud Trainee | Back Office->Web Events                    |
-      | TSS L3 Fraud Trainee | Back Office->Applications                  |
-      | TSS L3 Fraud Trainee | My Work->Get Next TF Alert                 |
+      | L3 Fraud Trainee Role | Dashboards                                 |
+      | L3 Fraud Trainee Role | Administration                             |
+      | L3 Fraud Trainee Role | Application Builder                        |
+      | L3 Fraud Trainee Role | Workflow Configurator                      |
+      | L3 Fraud Trainee Role | Watchlist Manager                          |
+      | L3 Fraud Trainee Role | Scenario Manager                           |
+      | L3 Fraud Trainee Role | Scenario Manager - AML Suspicious Activity |
+      | L3 Fraud Trainee Role | Scenario Manager - CDD                     |
+      | L3 Fraud Trainee Role | Scenario Manager - Correspondent Banking   |
+      | L3 Fraud Trainee Role | Services Manager                           |
+      | L3 Fraud Trainee Role | Command And Control                        |
+      | L3 Fraud Trainee Role | Optimization                               |
+      | L3 Fraud Trainee Role | Performance procedures                     |
+      | L3 Fraud Trainee Role | My Work->My Alerts->Create Alert           |
+      | L3 Fraud Trainee Role | My Work->Get Next Alert                    |
+      | L3 Fraud Trainee Role | My Work->My Minor Groups                   |
+      | L3 Fraud Trainee Role | My Work->My Delegated Tasks                |
+      | L3 Fraud Trainee Role | My Work->My Disclosures                    |
+      | L3 Fraud Trainee Role | Group Work->Alerting Subjects              |
+      | L3 Fraud Trainee Role | Group Work->All Minor Groups               |
+      | L3 Fraud Trainee Role | Group Work->All Disclosures                |
+      | L3 Fraud Trainee Role | Back Office->Subjects->Counterparties      |
+      | L3 Fraud Trainee Role | Back Office->Accounts                      |
+      | L3 Fraud Trainee Role | Back Office->Transactions                  |
+      | L3 Fraud Trainee Role | Back Office->Cards                         |
+      | L3 Fraud Trainee Role | Back Office->Events                        |
+      | L3 Fraud Trainee Role | Back Office->Web Events                    |
+      | L3 Fraud Trainee Role | Back Office->Applications                  |
+      | L3 Fraud Trainee Role | My Work->Get Next TF Alert                 |
 
   @SEPAL3FraudTrainee
   @EBE000320-1652
     Examples:
       | User Role                     | Menu Item                                  |
-      | TSS L3 Fraud Trainee DK group | Dashboards                                 |
-      | TSS L3 Fraud Trainee DK group | Administration                             |
-      | TSS L3 Fraud Trainee DK group | Application Builder                        |
-      | TSS L3 Fraud Trainee DK group | Workflow Configurator                      |
-      | TSS L3 Fraud Trainee DK group | Watchlist Manager                          |
-      | TSS L3 Fraud Trainee DK group | Scenario Manager                           |
-      | TSS L3 Fraud Trainee DK group | Scenario Manager - AML Suspicious Activity |
-      | TSS L3 Fraud Trainee DK group | Scenario Manager - CDD                     |
-      | TSS L3 Fraud Trainee DK group | Scenario Manager - Correspondent Banking   |
-      | TSS L3 Fraud Trainee DK group | Services Manager                           |
-      | TSS L3 Fraud Trainee DK group | Command And Control                        |
-      | TSS L3 Fraud Trainee DK group | Optimization                               |
-      | TSS L3 Fraud Trainee DK group | Performance procedures                     |
-      | TSS L3 Fraud Trainee DK group | My Work->My Alerts->Create Alert           |
-      | TSS L3 Fraud Trainee DK group | My Work->Get Next Alert                    |
-      | TSS L3 Fraud Trainee DK group | My Work->My Minor Groups                   |
-      | TSS L3 Fraud Trainee DK group | My Work->My Delegated Tasks                |
-      | TSS L3 Fraud Trainee DK group | My Work->My Disclosures                    |
-      | TSS L3 Fraud Trainee DK group | Group Work->Alerting Subjects              |
-      | TSS L3 Fraud Trainee DK group | Group Work->All Minor Groups               |
-      | TSS L3 Fraud Trainee DK group | Group Work->All Disclosures                |
-      | TSS L3 Fraud Trainee DK group | Back Office->Subjects->Counterparties      |
-      | TSS L3 Fraud Trainee DK group | Back Office->Accounts                      |
-      | TSS L3 Fraud Trainee DK group | Back Office->Transactions                  |
-      | TSS L3 Fraud Trainee DK group | Back Office->Cards                         |
-      | TSS L3 Fraud Trainee DK group | Back Office->Events                        |
-      | TSS L3 Fraud Trainee DK group | Back Office->Web Events                    |
-      | TSS L3 Fraud Trainee DK group | Back Office->Applications                  |
-      | TSS L3 Fraud Trainee DK group | My Work->Get Next TF Alert                 |
+      | L3 TSS Fraud Trainee DK group | Dashboards                                 |
+      | L3 TSS Fraud Trainee DK group | Administration                             |
+      | L3 TSS Fraud Trainee DK group | Application Builder                        |
+      | L3 TSS Fraud Trainee DK group | Workflow Configurator                      |
+      | L3 TSS Fraud Trainee DK group | Watchlist Manager                          |
+      | L3 TSS Fraud Trainee DK group | Scenario Manager                           |
+      | L3 TSS Fraud Trainee DK group | Scenario Manager - AML Suspicious Activity |
+      | L3 TSS Fraud Trainee DK group | Scenario Manager - CDD                     |
+      | L3 TSS Fraud Trainee DK group | Scenario Manager - Correspondent Banking   |
+      | L3 TSS Fraud Trainee DK group | Services Manager                           |
+      | L3 TSS Fraud Trainee DK group | Command And Control                        |
+      | L3 TSS Fraud Trainee DK group | Optimization                               |
+      | L3 TSS Fraud Trainee DK group | Performance procedures                     |
+      | L3 TSS Fraud Trainee DK group | My Work->My Alerts->Create Alert           |
+      | L3 TSS Fraud Trainee DK group | My Work->Get Next Alert                    |
+      | L3 TSS Fraud Trainee DK group | My Work->My Minor Groups                   |
+      | L3 TSS Fraud Trainee DK group | My Work->My Delegated Tasks                |
+      | L3 TSS Fraud Trainee DK group | My Work->My Disclosures                    |
+      | L3 TSS Fraud Trainee DK group | Group Work->Alerting Subjects              |
+      | L3 TSS Fraud Trainee DK group | Group Work->All Minor Groups               |
+      | L3 TSS Fraud Trainee DK group | Group Work->All Disclosures                |
+      | L3 TSS Fraud Trainee DK group | Back Office->Subjects->Counterparties      |
+      | L3 TSS Fraud Trainee DK group | Back Office->Accounts                      |
+      | L3 TSS Fraud Trainee DK group | Back Office->Transactions                  |
+      | L3 TSS Fraud Trainee DK group | Back Office->Cards                         |
+      | L3 TSS Fraud Trainee DK group | Back Office->Events                        |
+      | L3 TSS Fraud Trainee DK group | Back Office->Web Events                    |
+      | L3 TSS Fraud Trainee DK group | Back Office->Applications                  |
+      | L3 TSS Fraud Trainee DK group | My Work->Get Next TF Alert                 |
 
   @SEPAL3Supervisor
   @EBE000320-1630
     Examples:
       | User Role         | Menu Item                                                  |
-      | TSS L3 Supervisor | Back Office                                                |
-      | TSS L3 Supervisor | Application Builder                                        |
-      | TSS L3 Supervisor | Workflow Configurator                                      |
-      | TSS L3 Supervisor | Watchlist Manager                                          |
-      | TSS L3 Supervisor | Scenario Manager                                           |
-      | TSS L3 Supervisor | Scenario Manager - AML Suspicious Activity                 |
-      | TSS L3 Supervisor | Scenario Manager - CDD                                     |
-      | TSS L3 Supervisor | Scenario Manager - Correspondent Banking                   |
-      | TSS L3 Supervisor | Services Manager                                           |
-      | TSS L3 Supervisor | Optimization                                               |
-      | TSS L3 Supervisor | Performance procedures                                     |
-      | TSS L3 Supervisor | My Work->My Alerts                                         |
-      | TSS L3 Supervisor | My Work->Get Next Alert                                    |
-      | TSS L3 Supervisor | My Work->Get Next TF Alert                                 |
-      | TSS L3 Supervisor | My Work->My Cases                                          |
-      | TSS L3 Supervisor | My Work->My Minor Groups                                   |
-      | TSS L3 Supervisor | My Work->My Disclosures                                    |
-      | TSS L3 Supervisor | Group Work->Alerting Subjects                              |
-      | TSS L3 Supervisor | Group Work->All Minor Groups                               |
-      | TSS L3 Supervisor | Group Work->All Disclosures                                |
-      | TSS L3 Supervisor | Group Work->All Cases                                      |
-      | TSS L3 Supervisor | Dashboards->Customer Risk Dashboard                        |
-      | TSS L3 Supervisor | Dashboards->Alerts Dashboard                               |
-      | TSS L3 Supervisor | Dashboards->Sanction & PEP MIS Alerts                      |
-      | TSS L3 Supervisor | Administration->Queuing and Routing->Manage Workflow Rules |
-      | TSS L3 Supervisor | Administration->Queuing and Routing->Manage Expressions    |
-      | TSS L3 Supervisor | Administration->Queuing and Routing->Import Configuration  |
-      | TSS L3 Supervisor | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L3 Supervisor | Administration->Auditing->Audit Configuration              |
-      | TSS L3 Supervisor | Administration->Auditing->User Summary                     |
-      | TSS L3 Supervisor | Administration->Auditing->Permission Analysis              |
-      | TSS L3 Supervisor | Administration->Auditing->Role Analysis                    |
-      | TSS L3 Supervisor | Administration->Operations->System Metrics                 |
-      | TSS L3 Supervisor | Administration->Operations->Server States                  |
-      | TSS L3 Supervisor | Administration->Operations->User Activity Traces           |
-      | TSS L3 Supervisor | Administration->Operations->Tracing Parameters             |
-      | TSS L3 Supervisor | Administration->Operations->Database Release History       |
-      | TSS L3 Supervisor | Administration->Operations->Login Notices                  |
-      | TSS L3 Supervisor | Administration->Authentication                             |
-      | TSS L3 Supervisor | Administration->User Monitoring                            |
-      | TSS L3 Supervisor | Administration->Authorisation                              |
-      | TSS L3 Supervisor | Administration->Security                                   |
-      | TSS L3 Supervisor | Administration->Session Management                         |
-      | TSS L3 Supervisor | Administration->Scheduler                                  |
-      | TSS L3 Supervisor | Administration->Connectivity                               |
-      | TSS L3 Supervisor | Administration->Maintenance                                |
-      | TSS L3 Supervisor | Administration->System                                     |
-      | TSS L3 Supervisor | Administration->Config Management                          |
-      | TSS L3 Supervisor | Administration->Batch Process Monitor                      |
+      | L3 Supervisor Role | Back Office                                                |
+      | L3 Supervisor Role | Application Builder                                        |
+      | L3 Supervisor Role | Workflow Configurator                                      |
+      | L3 Supervisor Role | Watchlist Manager                                          |
+      | L3 Supervisor Role | Scenario Manager                                           |
+      | L3 Supervisor Role | Scenario Manager - AML Suspicious Activity                 |
+      | L3 Supervisor Role | Scenario Manager - CDD                                     |
+      | L3 Supervisor Role | Scenario Manager - Correspondent Banking                   |
+      | L3 Supervisor Role | Services Manager                                           |
+      | L3 Supervisor Role | Optimization                                               |
+      | L3 Supervisor Role | Performance procedures                                     |
+      | L3 Supervisor Role | My Work->My Alerts                                         |
+      | L3 Supervisor Role | My Work->Get Next Alert                                    |
+      | L3 Supervisor Role | My Work->Get Next TF Alert                                 |
+      | L3 Supervisor Role | My Work->My Cases                                          |
+      | L3 Supervisor Role | My Work->My Minor Groups                                   |
+      | L3 Supervisor Role | My Work->My Disclosures                                    |
+      | L3 Supervisor Role | Group Work->Alerting Subjects                              |
+      | L3 Supervisor Role | Group Work->All Minor Groups                               |
+      | L3 Supervisor Role | Group Work->All Disclosures                                |
+      | L3 Supervisor Role | Group Work->All Cases                                      |
+      | L3 Supervisor Role | Dashboards->Customer Risk Dashboard                        |
+      | L3 Supervisor Role | Dashboards->Alerts Dashboard                               |
+      | L3 Supervisor Role | Dashboards->Sanction & PEP MIS Alerts                      |
+      | L3 Supervisor Role | Administration->Queuing and Routing->Manage Workflow Rules |
+      | L3 Supervisor Role | Administration->Queuing and Routing->Manage Expressions    |
+      | L3 Supervisor Role | Administration->Queuing and Routing->Import Configuration  |
+      | L3 Supervisor Role | Administration->Queuing and Routing->Export Configuration  |
+      | L3 Supervisor Role | Administration->Auditing->Audit Configuration              |
+      | L3 Supervisor Role | Administration->Auditing->User Summary                     |
+      | L3 Supervisor Role | Administration->Auditing->Permission Analysis              |
+      | L3 Supervisor Role | Administration->Auditing->Role Analysis                    |
+      | L3 Supervisor Role | Administration->Operations->System Metrics                 |
+      | L3 Supervisor Role | Administration->Operations->Server States                  |
+      | L3 Supervisor Role | Administration->Operations->User Activity Traces           |
+      | L3 Supervisor Role | Administration->Operations->Tracing Parameters             |
+      | L3 Supervisor Role | Administration->Operations->Database Release History       |
+      | L3 Supervisor Role | Administration->Operations->Login Notices                  |
+      | L3 Supervisor Role | Administration->Authentication                             |
+      | L3 Supervisor Role | Administration->User Monitoring                            |
+      | L3 Supervisor Role | Administration->Authorisation                              |
+      | L3 Supervisor Role | Administration->Security                                   |
+      | L3 Supervisor Role | Administration->Session Management                         |
+      | L3 Supervisor Role | Administration->Scheduler                                  |
+      | L3 Supervisor Role | Administration->Connectivity                               |
+      | L3 Supervisor Role | Administration->Maintenance                                |
+      | L3 Supervisor Role | Administration->System                                     |
+      | L3 Supervisor Role | Administration->Config Management                          |
+      | L3 Supervisor Role | Administration->Batch Process Monitor                      |
 
   @SEPAL3Supervisor
   @EBE000320-1652
   @EBE000320-2287Regression
     Examples:
       | User Role                  | Menu Item                                                  |
-      | TSS L3 Supervisor DK group | Back Office                                                |
-      | TSS L3 Supervisor DK group | Application Builder                                        |
-      | TSS L3 Supervisor DK group | Workflow Configurator                                      |
-      | TSS L3 Supervisor DK group | Watchlist Manager                                          |
-      | TSS L3 Supervisor DK group | Scenario Manager                                           |
-      | TSS L3 Supervisor DK group | Scenario Manager - AML Suspicious Activity                 |
-      | TSS L3 Supervisor DK group | Scenario Manager - CDD                                     |
-      | TSS L3 Supervisor DK group | Scenario Manager - Correspondent Banking                   |
-      | TSS L3 Supervisor DK group | Services Manager                                           |
-      | TSS L3 Supervisor DK group | Optimization                                               |
-      | TSS L3 Supervisor DK group | Performance procedures                                     |
-      | TSS L3 Supervisor DK group | My Work->My Alerts                                         |
-      | TSS L3 Supervisor DK group | My Work->Get Next Alert                                    |
-      | TSS L3 Supervisor DK group | My Work->Get Next TF Alert                                 |
-      | TSS L3 Supervisor DK group | My Work->My Cases                                          |
-      | TSS L3 Supervisor DK group | My Work->My Minor Groups                                   |
-      | TSS L3 Supervisor DK group | My Work->My Disclosures                                    |
-      | TSS L3 Supervisor DK group | Group Work->Alerting Subjects                              |
-      | TSS L3 Supervisor DK group | Group Work->All Minor Groups                               |
-      | TSS L3 Supervisor DK group | Group Work->All Disclosures                                |
-      | TSS L3 Supervisor DK group | Group Work->All Cases                                      |
-      | TSS L3 Supervisor DK group | Dashboards->Customer Risk Dashboard                        |
-      | TSS L3 Supervisor DK group | Dashboards->Alerts Dashboard                               |
-      | TSS L3 Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                      |
-      | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
-      | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
-      | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
-      | TSS L3 Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
-      | TSS L3 Supervisor DK group | Administration->Auditing->Audit Configuration              |
-      | TSS L3 Supervisor DK group | Administration->Auditing->User Summary                     |
-      | TSS L3 Supervisor DK group | Administration->Auditing->Permission Analysis              |
-      | TSS L3 Supervisor DK group | Administration->Auditing->Role Analysis                    |
-      | TSS L3 Supervisor DK group | Administration->Operations->System Metrics                 |
-      | TSS L3 Supervisor DK group | Administration->Operations->Server States                  |
-      | TSS L3 Supervisor DK group | Administration->Operations->User Activity Traces           |
-      | TSS L3 Supervisor DK group | Administration->Operations->Tracing Parameters             |
-      | TSS L3 Supervisor DK group | Administration->Operations->Database Release History       |
-      | TSS L3 Supervisor DK group | Administration->Operations->Login Notices                  |
-      | TSS L3 Supervisor DK group | Administration->Authentication                             |
-      | TSS L3 Supervisor DK group | Administration->User Monitoring                            |
-      | TSS L3 Supervisor DK group | Administration->Authorisation                              |
-      | TSS L3 Supervisor DK group | Administration->Security                                   |
-      | TSS L3 Supervisor DK group | Administration->Session Management                         |
-      | TSS L3 Supervisor DK group | Administration->Scheduler                                  |
-      | TSS L3 Supervisor DK group | Administration->Connectivity                               |
-      | TSS L3 Supervisor DK group | Administration->Maintenance                                |
-      | TSS L3 Supervisor DK group | Administration->System                                     |
-      | TSS L3 Supervisor DK group | Administration->Config Management                          |
-      | TSS L3 Supervisor DK group | Administration->Batch Process Monitor                      |
+      | L3 TSS Supervisor DK group | Back Office                                                |
+      | L3 TSS Supervisor DK group | Application Builder                                        |
+      | L3 TSS Supervisor DK group | Workflow Configurator                                      |
+      | L3 TSS Supervisor DK group | Watchlist Manager                                          |
+      | L3 TSS Supervisor DK group | Scenario Manager                                           |
+      | L3 TSS Supervisor DK group | Scenario Manager - AML Suspicious Activity                 |
+      | L3 TSS Supervisor DK group | Scenario Manager - CDD                                     |
+      | L3 TSS Supervisor DK group | Scenario Manager - Correspondent Banking                   |
+      | L3 TSS Supervisor DK group | Services Manager                                           |
+      | L3 TSS Supervisor DK group | Optimization                                               |
+      | L3 TSS Supervisor DK group | Performance procedures                                     |
+      | L3 TSS Supervisor DK group | My Work->My Alerts                                         |
+      | L3 TSS Supervisor DK group | My Work->Get Next Alert                                    |
+      | L3 TSS Supervisor DK group | My Work->My Cases                                          |
+      | L3 TSS Supervisor DK group | My Work->My Minor Groups                                   |
+      | L3 TSS Supervisor DK group | My Work->My Disclosures                                    |
+      | L3 TSS Supervisor DK group | Group Work->Alerting Subjects                              |
+      | L3 TSS Supervisor DK group | Group Work->All Minor Groups                               |
+      | L3 TSS Supervisor DK group | Group Work->All Disclosures                                |
+      | L3 TSS Supervisor DK group | Group Work->All Cases                                      |
+      | L3 TSS Supervisor DK group | Dashboards->Customer Risk Dashboard                        |
+      | L3 TSS Supervisor DK group | Dashboards->Alerts Dashboard                               |
+      | L3 TSS Supervisor DK group | Dashboards->Sanction & PEP MIS Alerts                      |
+      | L3 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Workflow Rules |
+      | L3 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Expressions    |
+      | L3 TSS Supervisor DK group | Administration->Queuing and Routing->Import Configuration  |
+      | L3 TSS Supervisor DK group | Administration->Queuing and Routing->Export Configuration  |
+      | L3 TSS Supervisor DK group | Administration->Auditing->Audit Configuration              |
+      | L3 TSS Supervisor DK group | Administration->Auditing->User Summary                     |
+      | L3 TSS Supervisor DK group | Administration->Auditing->Permission Analysis              |
+      | L3 TSS Supervisor DK group | Administration->Auditing->Role Analysis                    |
+      | L3 TSS Supervisor DK group | Administration->Operations->System Metrics                 |
+      | L3 TSS Supervisor DK group | Administration->Operations->Server States                  |
+      | L3 TSS Supervisor DK group | Administration->Operations->User Activity Traces           |
+      | L3 TSS Supervisor DK group | Administration->Operations->Tracing Parameters             |
+      | L3 TSS Supervisor DK group | Administration->Operations->Database Release History       |
+      | L3 TSS Supervisor DK group | Administration->Operations->Login Notices                  |
+      | L3 TSS Supervisor DK group | Administration->Authentication                             |
+      | L3 TSS Supervisor DK group | Administration->User Monitoring                            |
+      | L3 TSS Supervisor DK group | Administration->Authorisation                              |
+      | L3 TSS Supervisor DK group | Administration->Security                                   |
+      | L3 TSS Supervisor DK group | Administration->Session Management                         |
+      | L3 TSS Supervisor DK group | Administration->Scheduler                                  |
+      | L3 TSS Supervisor DK group | Administration->Connectivity                               |
+      | L3 TSS Supervisor DK group | Administration->Maintenance                                |
+      | L3 TSS Supervisor DK group | Administration->System                                     |
+      | L3 TSS Supervisor DK group | Administration->Config Management                          |
+      | L3 TSS Supervisor DK group | Administration->Batch Process Monitor                      |
 
   @WLMManualScreening
   @EBE000320-2389Regression
   @EBE000320-1630
     Examples:
       | User Role            | Menu Item                                  |
-      | WLM Manual Screening | My Work                                    |
-      | WLM Manual Screening | Group Work                                 |
-      | WLM Manual Screening | Back Office                                |
-      | WLM Manual Screening | Dashboards                                 |
-      | WLM Manual Screening | Administration                             |
-      | WLM Manual Screening | Application Builder                        |
-      | WLM Manual Screening | Workflow Configurator                      |
-      | WLM Manual Screening | Scenario Manager                           |
-      | WLM Manual Screening | Scenario Manager - AML Suspicious Activity |
-      | WLM Manual Screening | Scenario Manager - CDD                     |
-      | WLM Manual Screening | Scenario Manager - Correspondent Banking   |
-      | WLM Manual Screening | Services Manager                           |
-      | WLM Manual Screening | Command And Control                        |
-      | WLM Manual Screening | Optimization                               |
-      | WLM Manual Screening | Performance procedures                     |
-      | WLM Manual Screening | Watchlist Manager->Lists                   |
-      | WLM Manual Screening | Watchlist Manager->Administration          |
-      | WLM Manual Screening | Watchlist Manager->Business Areas          |
-      | WLM Manual Screening | Watchlist Manager->Processing              |
-      | WLM Manual Screening | Watchlist Manager->Match Exclusion         |
-      | WLM Manual Screening | Watchlist Manager->Email Admin Table       |
+      | WLM Manual Screening Role| My Work                                    |
+      | WLM Manual Screening Role| Group Work                                 |
+      | WLM Manual Screening Role| Back Office                                |
+      | WLM Manual Screening Role| Dashboards                                 |
+      | WLM Manual Screening Role| Administration                             |
+      | WLM Manual Screening Role| Application Builder                        |
+      | WLM Manual Screening Role| Workflow Configurator                      |
+      | WLM Manual Screening Role| Scenario Manager                           |
+      | WLM Manual Screening Role| Scenario Manager - AML Suspicious Activity |
+      | WLM Manual Screening Role| Scenario Manager - CDD                     |
+      | WLM Manual Screening Role| Scenario Manager - Correspondent Banking   |
+      | WLM Manual Screening Role| Services Manager                           |
+      | WLM Manual Screening Role| Command And Control                        |
+      | WLM Manual Screening Role| Optimization                               |
+      | WLM Manual Screening Role| Performance procedures                     |
+      | WLM Manual Screening Role| Watchlist Manager->Lists                   |
+      | WLM Manual Screening Role| Watchlist Manager->Administration          |
+      | WLM Manual Screening Role| Watchlist Manager->Business Areas          |
+      | WLM Manual Screening Role| Watchlist Manager->Processing              |
+      | WLM Manual Screening Role| Watchlist Manager->Match Exclusion         |
+      | WLM Manual Screening Role| Watchlist Manager->Email Admin Table       |
 
   @WatchlistAdministrator
   @EBE000320-2389Regression
   @EBE000320-1630
     Examples:
       | User Role               | Menu Item                                                               |
-      | Watchlist Administrator | My Work                                                                 |
-      | Watchlist Administrator | Group Work                                                              |
-      | Watchlist Administrator | Back Office                                                             |
-      | Watchlist Administrator | Dashboards                                                              |
-      | Watchlist Administrator | Administration                                                          |
-      | Watchlist Administrator | Application Builder                                                     |
-      | Watchlist Administrator | Workflow Configurator                                                   |
-      | Watchlist Administrator | Scenario Manager                                                        |
-      | Watchlist Administrator | Scenario Manager - AML Suspicious Activity                              |
-      | Watchlist Administrator | Scenario Manager - CDD                                                  |
-      | Watchlist Administrator | Scenario Manager - Correspondent Banking                                |
-      | Watchlist Administrator | Services Manager                                                        |
-      | Watchlist Administrator | Command And Control                                                     |
-      | Watchlist Administrator | Optimization                                                            |
-      | Watchlist Administrator | Performance procedures                                                  |
-      | Watchlist Administrator | Watchlist Manager->Business Areas                                       |
-      | Watchlist Administrator | Watchlist Manager->Ad hoc Lookup                                        |
-      | Watchlist Administrator | Watchlist Manager->Match Exclusion                                      |
-      | Watchlist Administrator | Watchlist Manager->Email Admin Table                                    |
-      | Watchlist Administrator | Watchlist Manager->Lists->Worldcheck                                    |
-      | Watchlist Administrator | Watchlist Manager->Lists->Accuity                                       |
-      | Watchlist Administrator | Watchlist Manager->Administration->Data Source Manager                  |
-      | Watchlist Administrator | Watchlist Manager->Administration->Data Source Checks                   |
-      | Watchlist Administrator | Watchlist Manager->Administration->Data Labels                          |
-      | Watchlist Administrator | Watchlist Manager->Administration->Export WLM config                    |
-      | Watchlist Administrator | Watchlist Manager->Administration->Import WLM config                    |
-      | Watchlist Administrator | Watchlist Manager->Administration->Check Reason Manager                 |
-      | Watchlist Administrator | Watchlist Manager->Administration->Text Normalization Rule Sets         |
-      | Watchlist Administrator | Watchlist Manager->Administration->Text Normalization Data Source Rules |
-      | Watchlist Administrator | Watchlist Manager->Administration->Text Normalization Watch List Rules  |
-      | Watchlist Administrator | Watchlist Manager->Administration->Text Normalization Test              |
-      | Watchlist Administrator | Watchlist Manager->Administration->WLM Metrcis                          |
-      | Watchlist Administrator | Watchlist Manager->Administration->WLM Indexes Metrcis                  |
-      | Watchlist Administrator | Watchlist Manager->Administration->ReCalculate BO Screening Flag        |
-      | Watchlist Administrator | Watchlist Manager->Processing->Batch Processing                         |
-      | Watchlist Administrator | Watchlist Manager->Processing->Business Area Processing                 |
+      | Watchlist Administrator Role | My Work                                                                 |
+      | Watchlist Administrator Role | Group Work                                                              |
+      | Watchlist Administrator Role | Back Office                                                             |
+      | Watchlist Administrator Role | Dashboards                                                              |
+      | Watchlist Administrator Role | Administration                                                          |
+      | Watchlist Administrator Role | Application Builder                                                     |
+      | Watchlist Administrator Role | Workflow Configurator                                                   |
+      | Watchlist Administrator Role | Scenario Manager                                                        |
+      | Watchlist Administrator Role | Scenario Manager - AML Suspicious Activity                              |
+      | Watchlist Administrator Role | Scenario Manager - CDD                                                  |
+      | Watchlist Administrator Role | Scenario Manager - Correspondent Banking                                |
+      | Watchlist Administrator Role | Services Manager                                                        |
+      | Watchlist Administrator Role | Command And Control                                                     |
+      | Watchlist Administrator Role | Optimization                                                            |
+      | Watchlist Administrator Role | Performance procedures                                                  |
+      | Watchlist Administrator Role | Watchlist Manager->Business Areas                                       |
+      | Watchlist Administrator Role | Watchlist Manager->Ad hoc Lookup                                        |
+      | Watchlist Administrator Role | Watchlist Manager->Match Exclusion                                      |
+      | Watchlist Administrator Role | Watchlist Manager->Email Admin Table                                    |
+      | Watchlist Administrator Role | Watchlist Manager->Lists->Worldcheck                                    |
+      | Watchlist Administrator Role | Watchlist Manager->Lists->Accuity                                       |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->Data Source Manager                  |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->Data Source Checks                   |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->Data Labels                          |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->Export WLM config                    |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->Import WLM config                    |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->Check Reason Manager                 |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->Text Normalization Rule Sets         |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->Text Normalization Data Source Rules |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->Text Normalization Watch List Rules  |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->Text Normalization Test              |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->WLM Metrcis                          |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->WLM Indexes Metrcis                  |
+      | Watchlist Administrator Role | Watchlist Manager->Administration->ReCalculate BO Screening Flag        |
+      | Watchlist Administrator Role | Watchlist Manager->Processing->Batch Processing                         |
+      | Watchlist Administrator Role | Watchlist Manager->Processing->Business Area Processing                 |
 
   @MatchExclusionAdministrator
   @EBE000320-1630
   @EBE000320-2389Regression
     Examples:
       | User Role                     | Menu Item                                                        |
-      | Match Exclusion Administrator | My Work                                                          |
-      | Match Exclusion Administrator | Group Work                                                       |
-      | Match Exclusion Administrator | Back Office                                                      |
-      | Match Exclusion Administrator | Dashboards                                                       |
-      | Match Exclusion Administrator | Administration                                                   |
-      | Match Exclusion Administrator | Application Builder                                              |
-      | Match Exclusion Administrator | Workflow Configurator                                            |
-      | Match Exclusion Administrator | Scenario Manager                                                 |
-      | Match Exclusion Administrator | Scenario Manager - AML Suspicious Activity                       |
-      | Match Exclusion Administrator | Scenario Manager - CDD                                           |
-      | Match Exclusion Administrator | Scenario Manager - Correspondent Banking                         |
-      | Match Exclusion Administrator | Services Manager                                                 |
-      | Match Exclusion Administrator | Command And Control                                              |
-      | Match Exclusion Administrator | Optimization                                                     |
-      | Match Exclusion Administrator | Performance procedures                                           |
-      | Match Exclusion Administrator | Watchlist Manager->Business Areas                                |
-      | Match Exclusion Administrator | Watchlist Manager->Email Admin Table                             |
-      | Match Exclusion Administrator | Watchlist Manager->Lists                                         |
-      | Match Exclusion Administrator | Watchlist Manager->Ad hoc Lookup                                 |
-      | Match Exclusion Administrator | Watchlist Manager->Administration->ReCalculate BO Screening Flag |
-      | Match Exclusion Administrator | Watchlist Manager->Administration->Data Source Manager           |
-      | Match Exclusion Administrator | Watchlist Manager->Administration->Data Source Checks            |
-      | Match Exclusion Administrator | Watchlist Manager->Administration->Data Labels                   |
-      | Match Exclusion Administrator | Watchlist Manager->Administration->Export WLM config             |
-      | Match Exclusion Administrator | Watchlist Manager->Administration->Import WLM config             |
-      | Match Exclusion Administrator | Watchlist Manager->Administration->Check Reason Manager          |
-      | Match Exclusion Administrator | Watchlist Manager->Administration->WLM Metrcis                   |
-      | Match Exclusion Administrator | Watchlist Manager->Administration->WLM Indexes Metrcis           |
-      | Match Exclusion Administrator | Watchlist Manager->Processing->Batch Processing                  |
-      | Match Exclusion Administrator | Watchlist Manager->Processing->Business Area Processing          |
-      | Match Exclusion Administrator | Watchlist Manager->Match Exclusion->Ad Hoc Lookup                |
+      | Match Exclusion Administrator Role | My Work                                                          |
+      | Match Exclusion Administrator Role | Group Work                                                       |
+      | Match Exclusion Administrator Role | Back Office                                                      |
+      | Match Exclusion Administrator Role | Dashboards                                                       |
+      | Match Exclusion Administrator Role | Administration                                                   |
+      | Match Exclusion Administrator Role | Application Builder                                              |
+      | Match Exclusion Administrator Role | Workflow Configurator                                            |
+      | Match Exclusion Administrator Role | Scenario Manager                                                 |
+      | Match Exclusion Administrator Role | Scenario Manager - AML Suspicious Activity                       |
+      | Match Exclusion Administrator Role | Scenario Manager - CDD                                           |
+      | Match Exclusion Administrator Role | Scenario Manager - Correspondent Banking                         |
+      | Match Exclusion Administrator Role | Services Manager                                                 |
+      | Match Exclusion Administrator Role | Command And Control                                              |
+      | Match Exclusion Administrator Role | Optimization                                                     |
+      | Match Exclusion Administrator Role | Performance procedures                                           |
+      | Match Exclusion Administrator Role | Watchlist Manager->Business Areas                                |
+      | Match Exclusion Administrator Role | Watchlist Manager->Email Admin Table                             |
+      | Match Exclusion Administrator Role | Watchlist Manager->Lists                                         |
+      | Match Exclusion Administrator Role | Watchlist Manager->Ad hoc Lookup                                 |
+      | Match Exclusion Administrator Role | Watchlist Manager->Administration->ReCalculate BO Screening Flag |
+      | Match Exclusion Administrator Role | Watchlist Manager->Administration->Data Source Manager           |
+      | Match Exclusion Administrator Role | Watchlist Manager->Administration->Data Source Checks            |
+      | Match Exclusion Administrator Role | Watchlist Manager->Administration->Data Labels                   |
+      | Match Exclusion Administrator Role | Watchlist Manager->Administration->Export WLM config             |
+      | Match Exclusion Administrator Role | Watchlist Manager->Administration->Import WLM config             |
+      | Match Exclusion Administrator Role | Watchlist Manager->Administration->Check Reason Manager          |
+      | Match Exclusion Administrator Role | Watchlist Manager->Administration->WLM Metrcis                   |
+      | Match Exclusion Administrator Role | Watchlist Manager->Administration->WLM Indexes Metrcis           |
+      | Match Exclusion Administrator Role | Watchlist Manager->Processing->Batch Processing                  |
+      | Match Exclusion Administrator Role | Watchlist Manager->Processing->Business Area Processing          |
+      | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Ad Hoc Lookup                |
 
   @WLMScreeningAdministrator
   @EBE000320-1630
   @EBE000320-2389Regression
     Examples:
       | User Role                   | Menu Item                                                               |
-      | WLM Screening Administrator | My Work                                                                 |
-      | WLM Screening Administrator | Group Work                                                              |
-      | WLM Screening Administrator | Back Office                                                             |
-      | WLM Screening Administrator | Dashboards                                                              |
-      | WLM Screening Administrator | Administration                                                          |
-      | WLM Screening Administrator | Application Builder                                                     |
-      | WLM Screening Administrator | Workflow Configurator                                                   |
-      | WLM Screening Administrator | Scenario Manager                                                        |
-      | WLM Screening Administrator | Scenario Manager - AML Suspicious Activity                              |
-      | WLM Screening Administrator | Scenario Manager - CDD                                                  |
-      | WLM Screening Administrator | Scenario Manager - Correspondent Banking                                |
-      | WLM Screening Administrator | Services Manager                                                        |
-      | WLM Screening Administrator | Command And Control                                                     |
-      | WLM Screening Administrator | Optimization                                                            |
-      | WLM Screening Administrator | Performance procedures                                                  |
-      | WLM Screening Administrator | Watchlist Manager->Lists                                                |
-      | WLM Screening Administrator | Watchlist Manager->Administration->ReCalculate BO Screening Flag        |
-      | WLM Screening Administrator | Watchlist Manager->Administration->Text Normalization Rule Sets         |
-      | WLM Screening Administrator | Watchlist Manager->Administration->Text Normalization Data Source Rules |
-      | WLM Screening Administrator | Watchlist Manager->Administration->Text Normalization Watch List Rules  |
-      | WLM Screening Administrator | Watchlist Manager->Administration->Text Normalization Test              |
-      | WLM Screening Administrator | Watchlist Manager->Match Exclusion                                      |
-      | WLM Screening Administrator | Watchlist Manager->Email Admin Table                                    |
+      | WLM Screening Administrator Role | My Work                                                                 |
+      | WLM Screening Administrator Role | Group Work                                                              |
+      | WLM Screening Administrator Role | Back Office                                                             |
+      | WLM Screening Administrator Role | Dashboards                                                              |
+      | WLM Screening Administrator Role | Administration                                                          |
+      | WLM Screening Administrator Role | Application Builder                                                     |
+      | WLM Screening Administrator Role | Workflow Configurator                                                   |
+      | WLM Screening Administrator Role | Scenario Manager                                                        |
+      | WLM Screening Administrator Role | Scenario Manager - AML Suspicious Activity                              |
+      | WLM Screening Administrator Role | Scenario Manager - CDD                                                  |
+      | WLM Screening Administrator Role | Scenario Manager - Correspondent Banking                                |
+      | WLM Screening Administrator Role | Services Manager                                                        |
+      | WLM Screening Administrator Role | Command And Control                                                     |
+      | WLM Screening Administrator Role | Optimization                                                            |
+      | WLM Screening Administrator Role | Performance procedures                                                  |
+      | WLM Screening Administrator Role | Watchlist Manager->Lists                                                |
+      | WLM Screening Administrator Role | Watchlist Manager->Administration->ReCalculate BO Screening Flag        |
+      | WLM Screening Administrator Role | Watchlist Manager->Administration->Text Normalization Rule Sets         |
+      | WLM Screening Administrator Role | Watchlist Manager->Administration->Text Normalization Data Source Rules |
+      | WLM Screening Administrator Role | Watchlist Manager->Administration->Text Normalization Watch List Rules  |
+      | WLM Screening Administrator Role | Watchlist Manager->Administration->Text Normalization Test              |
+      | WLM Screening Administrator Role | Watchlist Manager->Match Exclusion                                      |
+      | WLM Screening Administrator Role | Watchlist Manager->Email Admin Table                                    |
 
   @WLMAlertInvestigationAdministrator
   @EBE000320-1630
   @EBE000320-2389Regression
     Examples:
       | User Role                             | Menu Item                                                |
-      | WLM Alert Investigation Administrator | My Work                                                  |
-      | WLM Alert Investigation Administrator | Group Work                                               |
-      | WLM Alert Investigation Administrator | Back Office                                              |
-      | WLM Alert Investigation Administrator | Dashboards                                               |
-      | WLM Alert Investigation Administrator | Workflow Configurator                                    |
-      | WLM Alert Investigation Administrator | Scenario Manager                                         |
-      | WLM Alert Investigation Administrator | Scenario Manager - AML Suspicious Activity               |
-      | WLM Alert Investigation Administrator | Scenario Manager - CDD                                   |
-      | WLM Alert Investigation Administrator | Scenario Manager - Correspondent Banking                 |
-      | WLM Alert Investigation Administrator | Services Manager                                         |
-      | WLM Alert Investigation Administrator | Command And Control                                      |
-      | WLM Alert Investigation Administrator | Optimization                                             |
-      | WLM Alert Investigation Administrator | Performance procedures                                   |
-      | WLM Alert Investigation Administrator | Watchlist Manager->Lists                                 |
-      | WLM Alert Investigation Administrator | Watchlist Manager->Administration                        |
-      | WLM Alert Investigation Administrator | Watchlist Manager->Business Areas                        |
-      | WLM Alert Investigation Administrator | Watchlist Manager->Processing                            |
-      | WLM Alert Investigation Administrator | Watchlist Manager->Match Exclusion                       |
-      | WLM Alert Investigation Administrator | Administration->Authentication                           |
-      | WLM Alert Investigation Administrator | Administration->User Monitoring                          |
-      | WLM Alert Investigation Administrator | Administration->Authorisation                            |
-      | WLM Alert Investigation Administrator | Administration->Auditing                                 |
-      | WLM Alert Investigation Administrator | Administration->Security                                 |
-      | WLM Alert Investigation Administrator | Administration->Session Management                       |
-      | WLM Alert Investigation Administrator | Administration->Session Management                       |
-      | WLM Alert Investigation Administrator | Administration->Operations                               |
-      | WLM Alert Investigation Administrator | Application Builder->View All Applications               |
-      | WLM Alert Investigation Administrator | Application Builder->Release Management Application      |
-      | WLM Alert Investigation Administrator | Application Builder->New Application                     |
-      | WLM Alert Investigation Administrator | Application Builder->Wizards                             |
-      | WLM Alert Investigation Administrator | Application Builder->Import Application                  |
-      | WLM Alert Investigation Administrator | Application Builder->Reload Applications                 |
-      | WLM Alert Investigation Administrator | Application Builder->Search                              |
-      | WLM Alert Investigation Administrator | Application Builder->Set up                              |
-      | WLM Alert Investigation Administrator | Application Builder->Dashboard Manager                   |
-      | WLM Alert Investigation Administrator | Application Builder->SQL Test Results                    |
-      | WLM Alert Investigation Administrator | Application Builder->FTS Entity Configuration            |
-      | WLM Alert Investigation Administrator | Application Builder->Procedures                          |
-      | WLM Alert Investigation Administrator | Application Builder->Application Triggers                |
-      | WLM Alert Investigation Administrator | Application Builder->Conflicts                           |
-      | WLM Alert Investigation Administrator | Application Builder->Dependency Graph (for Oracle only)  |
-      | WLM Alert Investigation Administrator | Application Builder->DB Objects Search (for Oracle only) |
+      | WLM Alert Investigation Administrator Role | My Work                                                  |
+      | WLM Alert Investigation Administrator Role | Group Work                                               |
+      | WLM Alert Investigation Administrator Role | Back Office                                              |
+      | WLM Alert Investigation Administrator Role | Dashboards                                               |
+      | WLM Alert Investigation Administrator Role | Workflow Configurator                                    |
+      | WLM Alert Investigation Administrator Role | Scenario Manager                                         |
+      | WLM Alert Investigation Administrator Role | Scenario Manager - AML Suspicious Activity               |
+      | WLM Alert Investigation Administrator Role | Scenario Manager - CDD                                   |
+      | WLM Alert Investigation Administrator Role | Scenario Manager - Correspondent Banking                 |
+      | WLM Alert Investigation Administrator Role | Services Manager                                         |
+      | WLM Alert Investigation Administrator Role | Command And Control                                      |
+      | WLM Alert Investigation Administrator Role | Optimization                                             |
+      | WLM Alert Investigation Administrator Role | Performance procedures                                   |
+      | WLM Alert Investigation Administrator Role | Watchlist Manager->Lists                                 |
+      | WLM Alert Investigation Administrator Role | Watchlist Manager->Administration                        |
+      | WLM Alert Investigation Administrator Role | Watchlist Manager->Business Areas                        |
+      | WLM Alert Investigation Administrator Role | Watchlist Manager->Processing                            |
+      | WLM Alert Investigation Administrator Role | Watchlist Manager->Match Exclusion                       |
+      | WLM Alert Investigation Administrator Role | Administration->Authentication                           |
+      | WLM Alert Investigation Administrator Role | Administration->User Monitoring                          |
+      | WLM Alert Investigation Administrator Role | Administration->Authorisation                            |
+      | WLM Alert Investigation Administrator Role | Administration->Auditing                                 |
+      | WLM Alert Investigation Administrator Role | Administration->Security                                 |
+      | WLM Alert Investigation Administrator Role | Administration->Session Management                       |
+      | WLM Alert Investigation Administrator Role | Administration->Session Management                       |
+      | WLM Alert Investigation Administrator Role | Administration->Operations                               |
+      | WLM Alert Investigation Administrator Role | Application Builder->View All Applications               |
+      | WLM Alert Investigation Administrator Role | Application Builder->Release Management Application      |
+      | WLM Alert Investigation Administrator Role | Application Builder->New Application                     |
+      | WLM Alert Investigation Administrator Role | Application Builder->Wizards                             |
+      | WLM Alert Investigation Administrator Role | Application Builder->Import Application                  |
+      | WLM Alert Investigation Administrator Role | Application Builder->Reload Applications                 |
+      | WLM Alert Investigation Administrator Role | Application Builder->Search                              |
+      | WLM Alert Investigation Administrator Role | Application Builder->Set up                              |
+      | WLM Alert Investigation Administrator Role | Application Builder->Dashboard Manager                   |
+      | WLM Alert Investigation Administrator Role | Application Builder->SQL Test Results                    |
+      | WLM Alert Investigation Administrator Role | Application Builder->FTS Entity Configuration            |
+      | WLM Alert Investigation Administrator Role | Application Builder->Procedures                          |
+      | WLM Alert Investigation Administrator Role | Application Builder->Application Triggers                |
+      | WLM Alert Investigation Administrator Role | Application Builder->Conflicts                           |
+      | WLM Alert Investigation Administrator Role | Application Builder->Dependency Graph (for Oracle only)  |
+      | WLM Alert Investigation Administrator Role | Application Builder->DB Objects Search (for Oracle only) |
 
   @EBE000320-1652
   @SEPAInternationalUnitsInvestigatorCN
     Examples:
       | User Role                                 | Menu Item                                            |
-      | International Units Investigator CN group | Workflow Configurator                                |
-      | International Units Investigator CN group | Watchlist Manager                                    |
-      | International Units Investigator CN group | Scenario Manager                                     |
-      | International Units Investigator CN group | Scenario Manager - AML Suspicious Activity           |
-      | International Units Investigator CN group | Scenario Manager - CDD                               |
-      | International Units Investigator CN group | Scenario Manager - Correspondent Banking             |
-      | International Units Investigator CN group | Services Manager                                     |
-      | International Units Investigator CN group | Optimization                                         |
-      | International Units Investigator CN group | Performance procedures                               |
-      | International Units Investigator CN group | My Work->My Alerts->Create Alert                     |
-      | International Units Investigator CN group | My Work->Get Next TF Alert                           |
-      | International Units Investigator CN group | My Work->My Minor Groups                             |
-      | International Units Investigator CN group | Group Work->Alerting Subjects                        |
-      | International Units Investigator CN group | Group Work->All Minor Groups                         |
-      | International Units Investigator CN group | Back Office->Accounts                                |
-      | International Units Investigator CN group | Back Office->Transactions                            |
-      | International Units Investigator CN group | Back Office->Cards                                   |
-      | International Units Investigator CN group | Back Office->Events                                  |
-      | International Units Investigator CN group | Dashboards->Customer Risk Dashboard                  |
-      | International Units Investigator CN group | Dashboards->Alert Dashboard                          |
-      | International Units Investigator CN group | Dashboards->Sanction & PEP MIS Alerts                |
-      | International Units Investigator CN group | Administration->Queuing and Routing                  |
-      | International Units Investigator CN group | Administration->Auditing->Audit Log Search           |
-      | International Units Investigator CN group | Administration->Auditing->Audit Configuration        |
-      | International Units Investigator CN group | Administration->Auditing->User Summary               |
-      | International Units Investigator CN group | Administration->Auditing->Permission Analysis        |
-      | International Units Investigator CN group | Administration->Auditing->Role Analysis              |
-      | International Units Investigator CN group | Administration->Operations->System Metrics           |
-      | International Units Investigator CN group | Administration->Operations->Server States            |
-      | International Units Investigator CN group | Administration->Operations->User Activity Traces     |
-      | International Units Investigator CN group | Administration->Operations->Tracing Parameters       |
-      | International Units Investigator CN group | Administration->Operations->Database Release History |
-      | International Units Investigator CN group | Administration->Operations->Login Notices            |
-      | International Units Investigator CN group | Administration->Authentication                       |
-      | International Units Investigator CN group | Administration->User Monitoring                      |
-      | International Units Investigator CN group | Administration->Authorisation                        |
-      | International Units Investigator CN group | Administration->Security                             |
-      | International Units Investigator CN group | Administration->Session Management                   |
-      | International Units Investigator CN group | Administration->Scheduler                            |
-      | International Units Investigator CN group | Administration->Connectivity                         |
-      | International Units Investigator CN group | Administration->Maintenance                          |
-      | International Units Investigator CN group | Administration->System                               |
-      | International Units Investigator CN group | Administration->Config Management                    |
-      | International Units Investigator CN group | Administration->Batch Process Monitor                |
+      | L3 TSS International Units Investigator CN group | Workflow Configurator                                |
+      | L3 TSS International Units Investigator CN group | Watchlist Manager                                    |
+      | L3 TSS International Units Investigator CN group | Scenario Manager                                     |
+      | L3 TSS International Units Investigator CN group | Scenario Manager - AML Suspicious Activity           |
+      | L3 TSS International Units Investigator CN group | Scenario Manager - CDD                               |
+      | L3 TSS International Units Investigator CN group | Scenario Manager - Correspondent Banking             |
+      | L3 TSS International Units Investigator CN group | Services Manager                                     |
+      | L3 TSS International Units Investigator CN group | Optimization                                         |
+      | L3 TSS International Units Investigator CN group | Performance procedures                               |
+      | L3 TSS International Units Investigator CN group | My Work->My Alerts->Create Alert                     |
+      | L3 TSS International Units Investigator CN group | My Work->Get Next Alert                              |
+      | L3 TSS International Units Investigator CN group | My Work->Get Next TF Alert                           |
+      | L3 TSS International Units Investigator CN group | My Work->My Minor Groups                             |
+      | L3 TSS International Units Investigator CN group | Group Work->Alerting Subjects                        |
+      | L3 TSS International Units Investigator CN group | Group Work->All Minor Groups                         |
+      | L3 TSS International Units Investigator CN group | Back Office->Accounts                                |
+      | L3 TSS International Units Investigator CN group | Back Office->Transactions                            |
+      | L3 TSS International Units Investigator CN group | Back Office->Cards                                   |
+      | L3 TSS International Units Investigator CN group | Back Office->Events                                  |
+      | L3 TSS International Units Investigator CN group | Dashboards->Customer Risk Dashboard                  |
+      | L3 TSS International Units Investigator CN group | Dashboards->Alert Dashboard                          |
+      | L3 TSS International Units Investigator CN group | Dashboards->Sanction & PEP MIS Alerts                |
+      | L3 TSS International Units Investigator CN group | Administration->Queuing and Routing                  |
+      | L3 TSS International Units Investigator CN group | Administration->Auditing->Audit Configuration        |
+      | L3 TSS International Units Investigator CN group | Administration->Auditing->User Summary               |
+      | L3 TSS International Units Investigator CN group | Administration->Auditing->Permission Analysis        |
+      | L3 TSS International Units Investigator CN group | Administration->Auditing->Role Analysis              |
+      | L3 TSS International Units Investigator CN group | Administration->Operations->System Metrics           |
+      | L3 TSS International Units Investigator CN group | Administration->Operations->Server States            |
+      | L3 TSS International Units Investigator CN group | Administration->Operations->User Activity Traces     |
+      | L3 TSS International Units Investigator CN group | Administration->Operations->Tracing Parameters       |
+      | L3 TSS International Units Investigator CN group | Administration->Operations->Database Release History |
+      | L3 TSS International Units Investigator CN group | Administration->Operations->Login Notices            |
+      | L3 TSS International Units Investigator CN group | Administration->Authentication                       |
+      | L3 TSS International Units Investigator CN group | Administration->User Monitoring                      |
+      | L3 TSS International Units Investigator CN group | Administration->Authorisation                        |
+      | L3 TSS International Units Investigator CN group | Administration->Security                             |
+      | L3 TSS International Units Investigator CN group | Administration->Session Management                   |
+      | L3 TSS International Units Investigator CN group | Administration->Scheduler                            |
+      | L3 TSS International Units Investigator CN group | Administration->Connectivity                         |
+      | L3 TSS International Units Investigator CN group | Administration->Maintenance                          |
+      | L3 TSS International Units Investigator CN group | Administration->System                               |
+      | L3 TSS International Units Investigator CN group | Administration->Config Management                    |
+      | L3 TSS International Units Investigator CN group | Administration->Batch Process Monitor                |
 
-  @EBE000320-1652
-  @SEPAInternationalUnitsInvestigatorGB
-    Examples:
-      | User Role                                 | Menu Item                                            |
-      | International Units Investigator GB group | Workflow Configurator                                |
-      | International Units Investigator GB group | Watchlist Manager                                    |
-      | International Units Investigator GB group | Scenario Manager                                     |
-      | International Units Investigator GB group | Scenario Manager - AML Suspicious Activity           |
-      | International Units Investigator GB group | Scenario Manager - CDD                               |
-      | International Units Investigator GB group | Scenario Manager - Correspondent Banking             |
-      | International Units Investigator GB group | Services Manager                                     |
-      | International Units Investigator GB group | Optimization                                         |
-      | International Units Investigator GB group | Performance procedures                               |
-      | International Units Investigator GB group | My Work->My Alerts->Create Alert                     |
-      | International Units Investigator GB group | My Work->Get Next TF Alert                           |
-      | International Units Investigator GB group | My Work->My Minor Groups                             |
-      | International Units Investigator GB group | Group Work->Alerting Subjects                        |
-      | International Units Investigator GB group | Group Work->All Minor Groups                         |
-      | International Units Investigator GB group | Back Office->Accounts                                |
-      | International Units Investigator GB group | Back Office->Transactions                            |
-      | International Units Investigator GB group | Back Office->Cards                                   |
-      | International Units Investigator GB group | Back Office->Events                                  |
-      | International Units Investigator GB group | Dashboards->Customer Risk Dashboard                  |
-      | International Units Investigator GB group | Dashboards->Alert Dashboard                          |
-      | International Units Investigator GB group | Dashboards->Sanction & PEP MIS Alerts                |
-      | International Units Investigator GB group | Administration->Queuing and Routing                  |
-      | International Units Investigator GB group | Administration->Auditing->Audit Log Search           |
-      | International Units Investigator GB group | Administration->Auditing->Audit Configuration        |
-      | International Units Investigator GB group | Administration->Auditing->User Summary               |
-      | International Units Investigator GB group | Administration->Auditing->Permission Analysis        |
-      | International Units Investigator GB group | Administration->Auditing->Role Analysis              |
-      | International Units Investigator GB group | Administration->Operations->System Metrics           |
-      | International Units Investigator GB group | Administration->Operations->Server States            |
-      | International Units Investigator GB group | Administration->Operations->User Activity Traces     |
-      | International Units Investigator GB group | Administration->Operations->Tracing Parameters       |
-      | International Units Investigator GB group | Administration->Operations->Database Release History |
-      | International Units Investigator GB group | Administration->Operations->Login Notices            |
-      | International Units Investigator GB group | Administration->Authentication                       |
-      | International Units Investigator GB group | Administration->User Monitoring                      |
-      | International Units Investigator GB group | Administration->Authorisation                        |
-      | International Units Investigator GB group | Administration->Security                             |
-      | International Units Investigator GB group | Administration->Session Management                   |
-      | International Units Investigator GB group | Administration->Scheduler                            |
-      | International Units Investigator GB group | Administration->Connectivity                         |
-      | International Units Investigator GB group | Administration->Maintenance                          |
-      | International Units Investigator GB group | Administration->System                               |
-      | International Units Investigator GB group | Administration->Config Management                    |
-      | International Units Investigator GB group | Administration->Batch Process Monitor                |
-
-  @EBE000320-2287
+    @EBE000320-2287
   @EBE000320-2287UC4
   @WLMReportingGB
     Examples:
@@ -1549,7 +1158,6 @@ Feature: 15 Main Menu Negative
       | WLM Reporting GB group | My Work                                    |
       | WLM Reporting GB group | Group Work                                 |
       | WLM Reporting GB group | Back Office                                |
-      | WLM Reporting GB group | Dashboards                                 |
       | WLM Reporting GB group | Administration                             |
       | WLM Reporting GB group | Application Builder                        |
       | WLM Reporting GB group | Workflow Configurator                      |
@@ -1575,7 +1183,6 @@ Feature: 15 Main Menu Negative
       | WLM Reporting Administration Nordea Group | My Work                                    |
       | WLM Reporting Administration Nordea Group | Group Work                                 |
       | WLM Reporting Administration Nordea Group | Back Office                                |
-      | WLM Reporting Administration Nordea Group | Dashboards                                 |
       | WLM Reporting Administration Nordea Group | Administration                             |
       | WLM Reporting Administration Nordea Group | Application Builder                        |
       | WLM Reporting Administration Nordea Group | Workflow Configurator                      |
@@ -1596,7 +1203,6 @@ Feature: 15 Main Menu Negative
       | WLM Reporting Administration Nordic Group | My Work                                    |
       | WLM Reporting Administration Nordic Group | Group Work                                 |
       | WLM Reporting Administration Nordic Group | Back Office                                |
-      | WLM Reporting Administration Nordic Group | Dashboards                                 |
       | WLM Reporting Administration Nordic Group | Administration                             |
       | WLM Reporting Administration Nordic Group | Application Builder                        |
       | WLM Reporting Administration Nordic Group | Workflow Configurator                      |
@@ -1613,23 +1219,21 @@ Feature: 15 Main Menu Negative
   @CPL
     Examples:
       | User Role         | Menu Item                             |
-      | CPL Administrator | Watchlist Manager->Add Payment to CPL |
+      | CPL Administrator Role | Watchlist Manager->Add Payment to CPL |
 
   @EBE000320-2826
   @WlmUserAdministration
     Examples:
       | User Role                  | Menu Item                                    |
-      | qa_wlm_user_administration | Administration->Authentication->LDAP Servers |
+      | WLM User Administration Role | Administration->Authentication->LDAP Servers |
 
   @EBE000320-3537
     Examples:
       | User Role                  | Menu Item                             |
       | AML Investigator Role      | Back Office->Subjects->Counterparties |
       | AML Supervisor Role        | Back Office->Subjects->Counterparties |
-      | AML Quality Assurance Role | Back Office->Subjects->Counterparties |
       | AML Read-Only Role         | Back Office->Subjects->Counterparties |
       | AML Read-Only Role         | My Work->My Alerts->Create Alert      |
-      | Group CRO Role             | Back Office->Subjects->Counterparties |
 
   @EBE000320-3488
     Examples:
@@ -1639,7 +1243,7 @@ Feature: 15 Main Menu Negative
   @EBE000320-3478
     Examples:
       | User Role             | Menu Item                             |
-      | AML Supervisors Group | Back Office->Subjects->Counterparties |
+      | MLRO Group | Back Office->Subjects->Counterparties |
 
   @EBE000320-3411
     Examples:
@@ -1677,15 +1281,15 @@ Feature: 15 Main Menu Negative
   @EBE000320-3430
     Examples:
       | User Role                      | Menu Item  |
-      | FACP Application Support group | Group Work |
+      | FACP Applications Support Group | Group Work |
 
   @15-17
-  @ignore
-  @Functional
-  @Negative
-  @Screens
   @Permissions
+  @AML
+  @BasePlat
+  @Negative
   @Visibility
+
   Scenario Outline: 15-17 Verify that the "<User>" user can see the "<Menu Item>" menu item, but does not have permission to open it
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -1695,32 +1299,105 @@ Feature: 15 Main Menu Negative
     And I am on Main Menu
     And I log out
 
-  @P3
   @EBE000320-3409
+    @Groups
+    @AmlSupervisorRole
     Examples:
       | User                                   | Menu Item                        |
       | AML Supervisor Role                    | My Work->My Alerts->Create Alert |
+
+    @EBE000320-3409
+    @Groups
+    @AmlSupervisorNordeaBankCnGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | AML Supervisor Nordea Bank CN group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank CN group    | My Work->My Cases->Create Case   |
+
+    @EBE000320-3409
+    @Groups
+    @AmlSupervisorNordeaBankDeGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | AML Supervisor Nordea Bank DE group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank DE group    | My Work->My Cases->Create Case   |
+
+    @EBE000320-3409
+    @Groups
+    @AmlSupervisorNordeaBankDkGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | AML Supervisor Nordea Bank DK group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank DK group    | My Work->My Cases->Create Case   |
+
+    @EBE000320-3409
+    @Groups
+    @AmlSupervisorNordeaBankFciiaGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | AML Supervisor Nordea Bank FCIIA group | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank FCIIA group | My Work->My Cases->Create Case   |
+
+    @EBE000320-3409
+    @Groups
+    @AmlSupervisorNordeaBankFiGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | AML Supervisor Nordea Bank FI group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank FI group    | My Work->My Cases->Create Case   |
+
+    @EBE000320-3409
+    @Groups
+    @AmlSupervisorNordeaBankGbGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | AML Supervisor Nordea Bank GB group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank GB group    | My Work->My Cases->Create Case   |
+
+    @EBE000320-3409
+    @Groups
+    @AmlSupervisorNordeaBankLuGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | AML Supervisor Nordea Bank LU group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank LU group    | My Work->My Cases->Create Case   |
+
+    @EBE000320-3409
+    @Groups
+    @AmlSupervisorNordeaBankNoGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | AML Supervisor Nordea Bank NO group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank NO group    | My Work->My Cases->Create Case   |
+
+    @EBE000320-3409
+    @Groups
+    @AmlSupervisorNordeaBankPlGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | AML Supervisor Nordea Bank PL group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank PL group    | My Work->My Cases->Create Case   |
+
+    @EBE000320-3409
+    @Groups
+    @AmlSupervisorNordeaBankSeGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | AML Supervisor Nordea Bank SE group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank SE group    | My Work->My Cases->Create Case   |
+
+    @EBE000320-3409
+    @Groups
+    @AmlSupervisorNordeaBankSgGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | AML Supervisor Nordea Bank SG group    | My Work->My Alerts->Create Alert |
       | AML Supervisor Nordea Bank SG group    | My Work->My Cases->Create Case   |
+
+    @EBE000320-3409
+    @Groups
+    @MLROGroup
+    Examples:
+      | User                                   | Menu Item                        |
       | MLRO group                             | My Work->My Alerts->Create Alert |
       | MLRO group                             | My Work->My Cases->Create Case   |
