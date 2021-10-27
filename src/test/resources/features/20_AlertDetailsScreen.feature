@@ -1337,6 +1337,12 @@ Feature: 20 Alert Details Screen
       | ID | User Role                    | Status Before | Status After | Org Unit            | Outcome        | Check Reason           |
 #      | 07 | TSS L1 Investigator DK group | L1 New        | L2 Pending   | Nordea Bank Denmark | Escalate to L2 | tss_g_sanc_ind_name_fl |
 
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                    | Status Before       | Status After | Org Unit           | Outcome        | Check Reason        | Match Type | 4-eyes |
+      | TSS L1 Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L1 Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+
   @ignore
     @20-28
     @P2
@@ -1404,6 +1410,14 @@ Feature: 20 Alert Details Screen
       | User Role                    | Status Before | Status After | Org Unit           | Outcome        | Check Reason         |
 #      | TSS L2 Investigator NO group | L2 Pending    | L3 Pending   | Nordea Bank Norway | Escalate to L3 | tss_g_sanc_ship_name |
 
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                    | Status Before           | Org Unit           | Status After | Outcome        | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Pending              | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Review Requested     | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Information Received | Nordea Bank Norway | L3 Pending   | Escalate to L3 | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+
   @ignore
     @20-29
     @P2
@@ -1461,6 +1475,18 @@ Feature: 20 Alert Details Screen
     Examples:
       | User Role               | Status Before | Status After        | Org Unit            | Outcome  | Check Reason           |
       | TSS L1 Trainee DK Group | L1 New        | L1 Review Requested | Nordea Bank Denmark | Escalate | tss_g_sanc_ind_name_fl |
+
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                       | Status Before | Status After        | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L1 Investigator NO group RR | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L1 Trainee NO group RR      | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+
+    @temp_SEPA_EBE000320-5239_ON
+    Examples:
+      | User Role                       | Status Before | Status After        | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L1 Investigator NO group RR | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L1 Trainee NO group RR      | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
   @ignore
     @20-30
@@ -1527,6 +1553,26 @@ Feature: 20 Alert Details Screen
     Examples:
       | User Role                  | Status Before | Status After        | Org Unit           | Outcome | Check Reason         |
       | TSS L2 Trainee NO group RR | L2 Pending    | L2 Review Requested | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
+
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                       | Status Before           | Status After        | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group RR | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group RR | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group RR | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group RR      | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group RR      | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group RR      | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+
+    @temp_SEPA_EBE000320-5239_ON
+    Examples:
+      | User Role                       | Status Before           | Status After        | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group RR | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group RR | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Investigator NO group RR | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group RR      | L2 Pending              | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group RR      | L2 Awaiting Information | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | TSS L2 Trainee NO group RR      | L2 Information Received | L2 Review Requested | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
   @ignore
     @20-31
@@ -1614,6 +1660,26 @@ Feature: 20 Alert Details Screen
       | User Role                                 | Status Before | Status After        | Org Unit           | Outcome | Check Reason           |
       | international units investigator gb group | L3 Pending    | L3 Review Requested | Nordea Bank London | Pass    | tss_g_sanc_ind_name_fl |
 
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                                | Status Before           | Status After        | Org Unit           | Outcome                          | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group RR | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group RR | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group RR | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group RR | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group RR    | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group RR      | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Pending              | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Awaiting Information | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Advice Received      | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group RR         | L3 Information Received | L3 Review Requested | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+
   @ignore
     @20-32
     @P2
@@ -1673,6 +1739,12 @@ Feature: 20 Alert Details Screen
     Examples:
       | User Role                    | Status Before | Status After | Org Unit            | Outcome                     | Check Reason           |
 #      | TSS L1 Investigator DK group | L1 New        | L1 Released  | Nordea Bank Denmark | NSI - Vessel not Individual | tss_g_sanc_ind_name_fl |
+
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                    | Status Before       | Status After | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L1 Investigator NO group | L1 New              | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L1 Investigator NO group | L1 Review Requested | L1 Released  | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
   @ignore
     @20-33
@@ -1735,6 +1807,14 @@ Feature: 20 Alert Details Screen
     Examples:
       | User Role                    | Status Before | Status After | Org Unit           | Outcome | Check Reason         |
 #      | TSS L2 Investigator NO group | L2 Pending    | L2 Released  | Nordea Bank Norway | Pass    | tss_g_sanc_ship_name |
+
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                    | Status Before           | Status After | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Pending              | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Information Received | L2 Released  | Nordea Bank Norway | Pass - Permissible Sectoral | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
   @ignore
     @20-34
@@ -1805,6 +1885,20 @@ Feature: 20 Alert Details Screen
       | User Role                                 | Status Before | Status After | Org Unit             | Outcome | Check Reason        |
 #      | international units investigator cn group | L3 Pending    | L3 Released  | Nordea Bank Shanghai | Pass    | tss_g_sanc_ent_bic6 |
 
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                             | Status Before           | Status After | Org Unit           | Outcome                          | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Released  | Nordea Bank Norway | Sanctions: Pass - False Positive | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Released  | Nordea Bank Norway | Fraud: Pass - False Positive     | tss_g_fraud_iban    | Fraud      | Off    |
+
   @ignore
     @20-35
     @P2
@@ -1872,6 +1966,17 @@ Feature: 20 Alert Details Screen
     Examples:
       | User Role               | Status Before | Status After            | Org Unit           | Outcome             | Check Reason         |
 #      | TSS L2 Trainee NO group | L2 Pending    | L2 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ship_name |
+
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                    | Status Before           | Status After            | Outcome             | Org Unit           | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Investigator NO group | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Information Received | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+
 
   @ignore
     @20-36
@@ -1966,6 +2071,27 @@ Feature: 20 Alert Details Screen
       | User Role                             | Status Before | Status After            | Org Unit            | Outcome             | Check Reason           |
 #      | TSS L3 Sanction Investigator DK group | L3 Pending    | L3 Awaiting Information | Nordea Bank Denmark | Request Information | tss_g_sanc_ind_name_fl |
 
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                             | Status Before           | Status After            | Org Unit           | Outcome             | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+
+      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
+
   @ignore
     @20-37
     @P2
@@ -2019,6 +2145,12 @@ Feature: 20 Alert Details Screen
     Examples:
       | User Role               | Status Before           | Status After            | Check Reason         | Org Unit           |
       | TSS L2 Trainee NO group | L2 Awaiting Information | L2 Information Received | tss_g_sanc_ship_name | Nordea Bank Norway |
+
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                    | Status Before           | Status After            | Org Unit           | Check Reason        | Match Type | 4-eyes |
+      | TSS L2 Investigator NO group | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L2 Trainee NO group      | L2 Awaiting Information | L2 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
   @ignore
     @20-38
@@ -2085,6 +2217,16 @@ Feature: 20 Alert Details Screen
     Examples:
       | User Role                                 | Status Before           | Status After            | Check Reason           | Org Unit           |
       | international units investigator gb group | L3 Awaiting Information | L3 Information Received | tss_g_sanc_ind_name_fl | Nordea Bank London |
+
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                             | Status Before           | Status After            | Org Unit           | Check Reason        | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Information Received | Nordea Bank Norway | tss_g_fraud_iban    | Fraud      | Off    |
 
   @ignore
     @20-39
@@ -2184,6 +2326,32 @@ Feature: 20 Alert Details Screen
       | User Role                                 | Status Before | Status After       | Outcome        | Check Reason        | Org Unit             |
 #      | international units investigator cn group | L3 Pending    | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Shanghai |
 
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                             | Status Before           | Status After       | Outcome        | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+
+      | TSS L3 Sanction Trainee NO group      | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Pending              | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Information | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Advice Received      | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+
   @ignore
     @20-40
     @P2
@@ -2248,6 +2416,16 @@ Feature: 20 Alert Details Screen
     Examples:
       | User Role                                 | Status Before      | Status After       | Check Reason           | Org Unit           |
       | international units investigator gb group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ind_name_fl | Nordea Bank London |
+
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                             | Status Before      | Status After       | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Sanction Trainee NO group      | L3 Awaiting Advice | L3 Advice Received | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Trainee NO group         | L3 Awaiting Advice | L3 Advice Received | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
 
   @ignore
     @20-41
@@ -2318,6 +2496,20 @@ Feature: 20 Alert Details Screen
       | User Role                                 | Status Before | Status After | Outcome | Check Reason     | Org Unit             |
 #      | international units investigator cn group | L3 Pending    | L3 Cancelled | Cancel  | tss_g_fraud_iban | Nordea Bank Shanghai |
 
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                             | Status Before           | Status After | Outcome                            | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Cancelled | Sanctions: Cancel - Company Policy | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Pending              | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Review Requested     | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Awaiting Information | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Advice Received      | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group    | L3 Information Received | L3 Cancelled | Fraud: Cancel - Fraud Concern      | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
+
   @ignore
     @20-42
     @P2
@@ -2381,6 +2573,15 @@ Feature: 20 Alert Details Screen
       | User Role                                 | Status Before | Status After | Outcome           | Check Reason           | Org Unit           |
 #      | international units investigator gb group | L3 Pending    | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ind_name_fl | Nordea Bank London |
 
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                             | Status Before           | Status After | Outcome           | Check Reason        | Org Unit           | Match Type | 4-eyes |
+      | TSS L3 Sanction Investigator NO group | L3 Pending              | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Review Requested     | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Awaiting Information | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Advice Received      | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+      | TSS L3 Sanction Investigator NO group | L3 Information Received | L3 Frozen    | Sanctions: Freeze | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
+
   @ignore
     @20-43
     @P2
@@ -2443,6 +2644,15 @@ Feature: 20 Alert Details Screen
     Examples:
       | User Role                                 | Status Before | Status After | Outcome      | Org Unit             | Check Reason     |
 #      | international units investigator cn group | L3 Pending    | L3 Seized    | Fraud: Seize | Nordea Bank Shanghai | tss_g_fraud_iban |
+
+    @temp_SEPA_EBE000320-5239
+    Examples:
+      | User Role                          | Status Before           | Status After | Org Unit           | Outcome      | Check Reason     | Match Type | 4-eyes |
+      | TSS L3 Fraud Investigator NO group | L3 Pending              | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Review Requested     | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Awaiting Information | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Advice Received      | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
+      | TSS L3 Fraud Investigator NO group | L3 Information Received | L3 Seized    | Nordea Bank Norway | Fraud: Seize | tss_g_fraud_iban | Fraud      | Off    |
 
   @ignore
     @20-44

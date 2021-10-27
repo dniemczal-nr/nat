@@ -120,7 +120,7 @@ public class Config {
     }
 
     public static boolean getIsCurrentIterationDelta() {
-        return isCurrentIterationDelta;
+        return Boolean.parseBoolean(getProperty(sIsCurrentIterationDelta, false));
     }
 
     public static String getSvnSmbdTestdataDirectory() {
