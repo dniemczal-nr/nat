@@ -946,7 +946,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
                 + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
                 + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
-                + fieldName + "' and text()='" + value + "']";
+                + fieldName + "' and text()='" + value + "'] | .//div[@class='"
+                + fieldName + "']//span[text()='" + value + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
@@ -2029,5 +2030,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iScrollToElementWithId(String elementId) {
         WebElement element = driver.findElement(By.id(elementId));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
+    }
+
+    @When("I click table header with text: \"([^\"]*)\"$")
+    public void iClickTableHeaderWithText(String tableHeaderClass) {
+        By elementXpath = By.xpath("(//th[contains(@class, '"
+                + tableHeaderClass.toLowerCase() + "')]/span)[1]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("I click first link on table with class: \"([^\"]*)\"$")
+    public void iClicklinkTableHeaderWithText(String tableDivClass) {
+        By elementXpath = By.xpath("(//div[contains(@class, '"
+                + tableDivClass + "')]//table//a)[1]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 }
