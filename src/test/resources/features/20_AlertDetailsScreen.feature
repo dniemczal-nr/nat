@@ -1946,11 +1946,6 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-    @RRR2
-    Examples:
-      | User Role                    | Status Before           | Status After            | Outcome             | Org Unit           | Check Reason        | Match Type | 4-eyes |
-      | TSS L2 Trainee NO group      | L2 Review Requested     | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-
     Examples:
       | User Role                    | Status Before           | Status After            | Outcome             | Org Unit           | Check Reason        | Match Type | 4-eyes |
       | TSS L2 Investigator NO group | L2 Pending              | L2 Awaiting Information | Request Information | Nordea Bank Norway | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
@@ -2032,12 +2027,6 @@ Feature: 20 Alert Details Screen
       | Request Transaction Information | <Status Before> | <Status After> | Transaction Information Required |
     And I am on Main Menu
     And I log out
-
-    @RRR3
-    Examples:
-      | User Role                             | Status Before           | Status After            | Org Unit           | Outcome             | Check Reason        | Match Type | 4-eyes |
-      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Information | Nordea Bank Norway | Request Information | tss_g_fraud_iban    | Fraud      | Off    |
 
     Examples:
       | User Role                             | Status Before           | Status After            | Org Unit           | Outcome             | Check Reason        | Match Type | 4-eyes |
@@ -2285,14 +2274,6 @@ Feature: 20 Alert Details Screen
       | Request Advice | <Status Before> | <Status After> | Advice Required |
     And I am on Main Menu
     And I log out
-
-    @RRR
-    Examples:
-      | User Role                             | Status Before           | Status After       | Outcome        | Check Reason        | Org Unit           | Match Type | 4-eyes |
-#      | TSS L3 Sanction Trainee NO group      | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_sanc_ent_bic6 | Nordea Bank Norway | Sanctions  | Off    |
-      | TSS L3 Fraud Trainee NO group         | L3 Review Requested     | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
-#      | TSS L3 Fraud Trainee NO group         | L3 Information Received | L3 Awaiting Advice | Request Advice | tss_g_fraud_iban    | Nordea Bank Norway | Fraud      | Off    |
-
 
     Examples:
       | User Role                             | Status Before           | Status After       | Outcome        | Check Reason        | Org Unit           | Match Type | 4-eyes |
