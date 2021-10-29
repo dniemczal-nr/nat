@@ -20,10 +20,10 @@ Feature: Project Specific - 032 - CDD Config Verification ActiveWLMAlert Risk - 
     And I click button with label: "Detection"
     And I click on link with text: "Active WLM Alert"
     Then I see value: "All" in field: "CodeMirror-code"
-    And I click button with label: "Info and Weight"
+    When I click button with label: "Info and Weight"
     And I click on link with text: "Customer"
     Then I see value: "There is an active WLM alert associated with the customer" in field: "CodeMirror-code"
-    Then I see value: "(ActiveWLMAlertRisk contains a row where (CODE " in field: "CodeMirror-code"
+    And I see value: "(ActiveWLMAlertRisk contains a row where (CODE " in field: "CodeMirror-code"
 
     Examples:
       | user  |

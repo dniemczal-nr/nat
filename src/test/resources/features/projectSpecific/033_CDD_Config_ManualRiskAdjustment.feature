@@ -20,10 +20,10 @@ Feature: Project Specific - 033 - CDD Config Verification Manual Risk Adjustment
     And I click button with label: "Detection"
     And I click on link with text: "Manual Risk Adjustment"
     Then I see value: "All" in field: "CodeMirror-code"
-    And I click button with label: "Info and Weight"
+    When I click button with label: "Info and Weight"
     And I click on link with text: "Customer"
     Then I see value: ".ExternalRiskFactors" in field: "CodeMirror-code"
-    Then I see value: ".ExternalRiskScoreContribution" in field: "CodeMirror-code"
+    And I see value: ".ExternalRiskScoreContribution" in field: "CodeMirror-code"
 
     Examples:
       | user  |
