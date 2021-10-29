@@ -518,6 +518,9 @@ public class LoginHelper {
             case "facp applications support group":
                 loginPage.loginToNetReveal(Config.getUserDataFacpApplicationSupportGroupUsername());
                 break;
+            case "wlm user administration role":
+                loginPage.loginToNetReveal(Config.getUserDataWlmUserAdministrationRoleUsername());
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
                 break;
