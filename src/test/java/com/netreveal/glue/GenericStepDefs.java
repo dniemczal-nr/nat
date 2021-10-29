@@ -948,7 +948,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
                 + fieldName + "' and text()='" + value + "'] | .//div[@class='"
                 + fieldName + "']//span[text()='" + value + "'] | .//div[@class='"
-                + fieldName + "']//span[contains(text(),'" + value + "')]";
+                + fieldName + "']//span[contains(text(),'" + value + "')] | .//div[@class='"
+                + fieldName + "' and text()='" + value + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
