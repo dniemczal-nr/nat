@@ -188,6 +188,7 @@ public class Constants {
             "userDataAmlReadOnlyNordeaBankGroupUsername";
     public static final String sUserDataAmlEmployeeGroupUsername = "userDataAmlEmployeeGroupUsername";
     public static final String sUserDataMlroGroupUsername = "userDataMlroGroupUsername";
+    public static final String sUserDataWlmUserAdministrationRoleUsername = "userDataWlmUserAdministrationRoleUsername";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";

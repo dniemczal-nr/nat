@@ -567,6 +567,10 @@ public class Config {
         return getProperty(sUserDataMlroGroupUsername, false);
     }
 
+    public static String getUserDataWlmUserAdministrationRoleUsername() {
+        return getProperty(sUserDataWlmUserAdministrationRoleUsername, false);
+    }
+
     public static String getNordeaDevHostname() {
         return getProperty(sNordeaDevHostname, true);
     }
