@@ -10,7 +10,6 @@ Feature: 15 Main Menu Negative
   @15-16
   @Permissions
   @MainMenu
-  @BasePlat
   @Negative
   @Visibility
   Scenario Outline: 15-16 Verify that logged user with <User Role> role can't see <Menu Item> menu item
@@ -310,12 +309,12 @@ Feature: 15 Main Menu Negative
       | L1 Supervisor Role | Administration->Batch Process Monitor                      |
 
   @EBE000320-1652
+  @EBE000320-2287
   @WLM
   @SEPA
   @BasePlat
   @Groups
   @L1TssSupervisorDkGroup
-  @temp_EBE000320-2287Regression
     Examples:
       | User Role                  | Menu Item                                                  |
       | L1 TSS Supervisor DK group | Back Office                                                |
@@ -578,12 +577,12 @@ Feature: 15 Main Menu Negative
       | L2 Supervisor Role | Administration->Batch Process Monitor                      |
 
   @EBE000320-1652
+  @EBE000320-2287
   @WLM
   @SEPA
   @BasePlat
   @Groups
   @L2TssSupervisorDkGroup
-  @temp_EBE000320-2287Regression
     Examples:
       | User Role                  | Menu Item                                                  |
       | L2 TSS Supervisor DK group | Back Office                                                |
@@ -723,7 +722,6 @@ Feature: 15 Main Menu Negative
       | L3 Fraud Investigator Role | Dashboards                                 |
       | L3 Fraud Investigator Role | Administration                             |
       | L3 Fraud Investigator Role | Application Builder                        |
-      | L3 Fraud Investigator Role | Workflow Configurator                      |
       | L3 Fraud Investigator Role | Workflow Configurator                      |
       | L3 Fraud Investigator Role | Watchlist Manager                          |
       | L3 Fraud Investigator Role | Scenario Manager                           |
@@ -1000,12 +998,12 @@ Feature: 15 Main Menu Negative
       | L3 Supervisor Role | Administration->Batch Process Monitor                      |
 
   @EBE000320-1652
+  @EBE000320-2287
   @WLM
   @SEPA
   @BasePlat
   @Groups
   @L3TssSupervisorDkGroup
-  @temp_EBE000320-2287Regression
     Examples:
       | User Role                  | Menu Item                                                  |
       | L3 TSS Supervisor DK group | Back Office                                                |
@@ -1021,6 +1019,7 @@ Feature: 15 Main Menu Negative
       | L3 TSS Supervisor DK group | Performance procedures                                     |
       | L3 TSS Supervisor DK group | My Work->My Alerts                                         |
       | L3 TSS Supervisor DK group | My Work->Get Next Alert                                    |
+      | L3 TSS Supervisor DK group | My Work->Get Next TF Alert                                 |
       | L3 TSS Supervisor DK group | My Work->My Cases                                          |
       | L3 TSS Supervisor DK group | My Work->My Minor Groups                                   |
       | L3 TSS Supervisor DK group | My Work->My Disclosures                                    |
@@ -1241,7 +1240,6 @@ Feature: 15 Main Menu Negative
       | WLM Alert Investigation Administrator Role | Administration->Auditing                                 |
       | WLM Alert Investigation Administrator Role | Administration->Security                                 |
       | WLM Alert Investigation Administrator Role | Administration->Session Management                       |
-      | WLM Alert Investigation Administrator Role | Administration->Session Management                       |
       | WLM Alert Investigation Administrator Role | Administration->Operations                               |
       | WLM Alert Investigation Administrator Role | Application Builder->View All Applications               |
       | WLM Alert Investigation Administrator Role | Application Builder->Release Management Application      |
@@ -1312,8 +1310,6 @@ Feature: 15 Main Menu Negative
       | L3 TSS International Units Investigator CN group | Administration->System                               |
       | L3 TSS International Units Investigator CN group | Administration->Config Management                    |
       | L3 TSS International Units Investigator CN group | Administration->Batch Process Monitor                |
-
-  @WLMReportingGB
 
   @EBE000320-2287
   @WLM
@@ -1428,6 +1424,7 @@ Feature: 15 Main Menu Negative
       | AML Supervisor Role | Back Office->Subjects->Counterparties |
 
   @EBE000320-3537
+  @EBE000320-3737
   @AML
   @BasePlat
   @Roles
@@ -1446,16 +1443,9 @@ Feature: 15 Main Menu Negative
       | User Role                          | Menu Item                             |
       | AML Investigator Nordea Bank Group | Back Office->Subjects->Counterparties |
 
-  @EBE000320-3478
+  @EBE000320-3411
   @AML
   @BasePlat
-  @Groups
-  @MLROGroup
-    Examples:
-      | User Role  | Menu Item                             |
-      | MLRO Group | Back Office->Subjects->Counterparties |
-
-  @EBE000320-3411
   @Groups
   @AmlSupervisorNordeaBankGroup
     Examples:
@@ -1573,14 +1563,16 @@ Feature: 15 Main Menu Negative
       | AML Supervisor Nordea Bank SG group | My Work->Get Next TF Alert |
 
   @EBE000320-3404
+  @EBE000320-3478
   @AML
   @BasePlat
   @Groups
   @MLROGroup
     Examples:
-      | User Role  | Menu Item                  |
-      | MLRO group | My Work->Get Next Alert    |
-      | MLRO group | My Work->Get Next TF Alert |
+      | User Role  | Menu Item                             |
+      | MLRO group | My Work->Get Next Alert               |
+      | MLRO group | My Work->Get Next TF Alert            |
+      | MLRO Group | Back Office->Subjects->Counterparties |
 
   @EBE000320-3430
   @EIM
@@ -1591,121 +1583,123 @@ Feature: 15 Main Menu Negative
       | User Role                       | Menu Item  |
       | FACP Applications Support Group | Group Work |
 
-#  @15-17
-#  @Permissions
-#  @AML
-#  @BasePlat
-#  @Negative
-#  @Visibility
-#
-#  Scenario Outline: 15-17 Verify that the "<User>" user can see the "<Menu Item>" menu item, but does not have permission to open it
-#    When I log into NetReveal as "<User>"
-#    And I am on Main Menu
-#    And I open menu item: "<Menu Item>"
-#    Then I assert that I see following error or warning message on Common NetReveal screen:
-#      | CFG-10040 - Your privileges do not allow you to process information on this screen. |
-#    And I am on Main Menu
-#    And I log out
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorRole
-#    Examples:
-#      | User                | Menu Item                        |
-#      | AML Supervisor Role | My Work->My Alerts->Create Alert |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorNordeaBankCnGroup
-#    Examples:
-#      | User                                | Menu Item                        |
-#      | AML Supervisor Nordea Bank CN group | My Work->My Alerts->Create Alert |
-#      | AML Supervisor Nordea Bank CN group | My Work->My Cases->Create Case   |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorNordeaBankDeGroup
-#    Examples:
-#      | User                                | Menu Item                        |
-#      | AML Supervisor Nordea Bank DE group | My Work->My Alerts->Create Alert |
-#      | AML Supervisor Nordea Bank DE group | My Work->My Cases->Create Case   |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorNordeaBankDkGroup
-#    Examples:
-#      | User                                | Menu Item                        |
-#      | AML Supervisor Nordea Bank DK group | My Work->My Alerts->Create Alert |
-#      | AML Supervisor Nordea Bank DK group | My Work->My Cases->Create Case   |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorNordeaBankFciiaGroup
-#    Examples:
-#      | User                                   | Menu Item                        |
-#      | AML Supervisor Nordea Bank FCIIA group | My Work->My Alerts->Create Alert |
-#      | AML Supervisor Nordea Bank FCIIA group | My Work->My Cases->Create Case   |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorNordeaBankFiGroup
-#    Examples:
-#      | User                                | Menu Item                        |
-#      | AML Supervisor Nordea Bank FI group | My Work->My Alerts->Create Alert |
-#      | AML Supervisor Nordea Bank FI group | My Work->My Cases->Create Case   |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorNordeaBankGbGroup
-#    Examples:
-#      | User                                | Menu Item                        |
-#      | AML Supervisor Nordea Bank GB group | My Work->My Alerts->Create Alert |
-#      | AML Supervisor Nordea Bank GB group | My Work->My Cases->Create Case   |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorNordeaBankLuGroup
-#    Examples:
-#      | User                                | Menu Item                        |
-#      | AML Supervisor Nordea Bank LU group | My Work->My Alerts->Create Alert |
-#      | AML Supervisor Nordea Bank LU group | My Work->My Cases->Create Case   |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorNordeaBankNoGroup
-#    Examples:
-#      | User                                | Menu Item                        |
-#      | AML Supervisor Nordea Bank NO group | My Work->My Alerts->Create Alert |
-#      | AML Supervisor Nordea Bank NO group | My Work->My Cases->Create Case   |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorNordeaBankPlGroup
-#    Examples:
-#      | User                                | Menu Item                        |
-#      | AML Supervisor Nordea Bank PL group | My Work->My Alerts->Create Alert |
-#      | AML Supervisor Nordea Bank PL group | My Work->My Cases->Create Case   |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorNordeaBankSeGroup
-#    Examples:
-#      | User                                | Menu Item                        |
-#      | AML Supervisor Nordea Bank SE group | My Work->My Alerts->Create Alert |
-#      | AML Supervisor Nordea Bank SE group | My Work->My Cases->Create Case   |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @AmlSupervisorNordeaBankSgGroup
-#    Examples:
-#      | User                                | Menu Item                        |
-#      | AML Supervisor Nordea Bank SG group | My Work->My Alerts->Create Alert |
-#      | AML Supervisor Nordea Bank SG group | My Work->My Cases->Create Case   |
-#
-#  @EBE000320-3409
-#  @Groups
-#  @MLROGroup
-#    Examples:
-#      | User       | Menu Item                        |
-#      | MLRO group | My Work->My Alerts->Create Alert |
-#      | MLRO group | My Work->My Cases->Create Case   |
+  @15-17
+  @Permissions
+  @MainMenu
+  @AML
+  @BasePlat
+  @Negative
+  @Visibility
+
+  Scenario Outline: 15-17 Verify that the "<User>" user can see the "<Menu Item>" menu item, but does not have permission to open it
+    When I log into NetReveal as "<User>"
+    And I am on Main Menu
+    And I open menu item: "<Menu Item>"
+    Then I assert that I see following error or warning message on Common NetReveal screen:
+      | CFG-10040 - Your privileges do not allow you to process information on this screen. |
+    And I am on Main Menu
+    And I log out
+
+  @EBE000320-1036
+  @EBE000320-1923
+  @Groups
+  @AmlSupervisorRole
+    Examples:
+      | User                | Menu Item                        |
+      | AML Supervisor Role | My Work->My Alerts->Create Alert |
+
+  @EBE000320-3409
+  @Groups
+  @AmlSupervisorNordeaBankCnGroup
+    Examples:
+      | User                                | Menu Item                        |
+      | AML Supervisor Nordea Bank CN group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank CN group | My Work->My Cases->Create Case   |
+
+  @EBE000320-3409
+  @Groups
+  @AmlSupervisorNordeaBankDeGroup
+    Examples:
+      | User                                | Menu Item                        |
+      | AML Supervisor Nordea Bank DE group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank DE group | My Work->My Cases->Create Case   |
+
+  @EBE000320-3409
+  @Groups
+  @AmlSupervisorNordeaBankDkGroup
+    Examples:
+      | User                                | Menu Item                        |
+      | AML Supervisor Nordea Bank DK group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank DK group | My Work->My Cases->Create Case   |
+
+  @EBE000320-3409
+  @Groups
+  @AmlSupervisorNordeaBankFciiaGroup
+    Examples:
+      | User                                   | Menu Item                        |
+      | AML Supervisor Nordea Bank FCIIA group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank FCIIA group | My Work->My Cases->Create Case   |
+
+  @EBE000320-3409
+  @Groups
+  @AmlSupervisorNordeaBankFiGroup
+    Examples:
+      | User                                | Menu Item                        |
+      | AML Supervisor Nordea Bank FI group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank FI group | My Work->My Cases->Create Case   |
+
+  @EBE000320-3409
+  @Groups
+  @AmlSupervisorNordeaBankGbGroup
+    Examples:
+      | User                                | Menu Item                        |
+      | AML Supervisor Nordea Bank GB group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank GB group | My Work->My Cases->Create Case   |
+
+  @EBE000320-3409
+  @Groups
+  @AmlSupervisorNordeaBankLuGroup
+    Examples:
+      | User                                | Menu Item                        |
+      | AML Supervisor Nordea Bank LU group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank LU group | My Work->My Cases->Create Case   |
+
+  @EBE000320-3409
+  @Groups
+  @AmlSupervisorNordeaBankNoGroup
+    Examples:
+      | User                                | Menu Item                        |
+      | AML Supervisor Nordea Bank NO group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank NO group | My Work->My Cases->Create Case   |
+
+  @EBE000320-3409
+  @Groups
+  @AmlSupervisorNordeaBankPlGroup
+    Examples:
+      | User                                | Menu Item                        |
+      | AML Supervisor Nordea Bank PL group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank PL group | My Work->My Cases->Create Case   |
+
+  @EBE000320-3409
+  @Groups
+  @AmlSupervisorNordeaBankSeGroup
+    Examples:
+      | User                                | Menu Item                        |
+      | AML Supervisor Nordea Bank SE group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank SE group | My Work->My Cases->Create Case   |
+
+  @EBE000320-3409
+  @Groups
+  @AmlSupervisorNordeaBankSgGroup
+    Examples:
+      | User                                | Menu Item                        |
+      | AML Supervisor Nordea Bank SG group | My Work->My Alerts->Create Alert |
+      | AML Supervisor Nordea Bank SG group | My Work->My Cases->Create Case   |
+
+  @EBE000320-3409
+  @Groups
+  @MLROGroup
+    Examples:
+      | User       | Menu Item                        |
+      | MLRO group | My Work->My Alerts->Create Alert |
+      | MLRO group | My Work->My Cases->Create Case   |
