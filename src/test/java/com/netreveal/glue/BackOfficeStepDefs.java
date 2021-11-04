@@ -1268,7 +1268,7 @@ public class BackOfficeStepDefs {
     @Then("^I assert that remembered document is deleted on Associated Party Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        assertThat(associatedPartyDetailsPage.isRememberedDocumentPresent()).isFalse();
+        assertThat(associatedPartyDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
     }
 
     @When("^I link another Customer to Associated Party on Associated Party Details Page$")

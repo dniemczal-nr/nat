@@ -330,6 +330,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//input[contains(@name, 'DUE_DATE')]")
     private WebElement dueDateField;
 
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    private WebElement workflowActionCompletedLabel;
+
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
         return new AssociatedPartyDetailsPage().get();
     }
@@ -628,6 +631,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String path = "//td[contains(@class,'docName')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("documentName") + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isWorkflowActionCompletedLabelPresent() {
+        return utils.isElementPresent(workflowActionCompletedLabel);
     }
 
     public void attachDocumentIfThereIsNoAttachmentAdded() {
