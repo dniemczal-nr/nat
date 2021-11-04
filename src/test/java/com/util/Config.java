@@ -99,7 +99,7 @@ public class Config {
     }
 
     public static String getCurrentIterationNumber() {
-        return sCurrentIterationNumber;
+        return getProperty(sCurrentIterationNumber, false);
     }
 
     public static String getSvnUsername() {
