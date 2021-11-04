@@ -97,6 +97,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//select[contains(@name,'CUSTOMER_TYPE_CODE')]")
     private WebElement customerTypeSelect;
 
+    @FindBy(xpath = "//select[contains(@name,'PARTNER_TYPE')]")
+    private WebElement partnerTypeSelect;
+
+    @FindBy(xpath = "//select[contains(@name,'ORGUNIT_ID')]")
+    private WebElement organizationUnitSelect;
+
     @FindBy(xpath = "//a[contains(@id,'CustAttributes')]")
     private WebElement supplementaryAttributesLabel;
 
@@ -117,6 +123,27 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         customerIdField.sendKeys(customerId);
         utils.selectElementByVisibleText(customerTypeSelect, customerType);
         utils.selectElementByVisibleText(customerCategorySelect, customerCategoryType);
+        searchButton.click();
+    }
+
+    public void findCustomerByIdAndTypeAndUnit(String customerId, String customerType, String partnerType,
+                                               String organizationUnit) {
+        waits.waitForElementVisibility(customerIdField);
+        expandSupplementaryAttributesLabel();
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        utils.selectElementByVisibleText(customerTypeSelect, customerType);
+        utils.selectElementByVisibleText(partnerTypeSelect, partnerType);
+        utils.selectElementByVisibleText(organizationUnitSelect, organizationUnit);
+        searchButton.click();
+    }
+
+    public void findCustomerByPartnerType(String customerId, String partnerType) {
+        waits.waitForElementVisibility(customerIdField);
+        expandSupplementaryAttributesLabel();
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        utils.selectElementByVisibleText(partnerTypeSelect, partnerType);
         searchButton.click();
     }
 
