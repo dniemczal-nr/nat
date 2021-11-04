@@ -304,6 +304,7 @@ public class Queries {
             String strSelect = "select count(*) from customers "
                     + "where CUSTOMER_SOURCE_UNIQUE_ID = '"
                     + customerId + "'";
+            System.out.println("RRR strSelect:" + strSelect);
             ResultSet rset = stmt.executeQuery(strSelect);
             while (rset.next()) {
                 dbCustomersCount = rset.getInt("COUNT(*)");
