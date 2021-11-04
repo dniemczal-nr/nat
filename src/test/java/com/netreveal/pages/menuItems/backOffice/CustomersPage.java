@@ -66,6 +66,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void findCustomerById(String customerId) {
         customerId = getElementWithAttentionToPrefix(customerId);
+        System.out.println("RRR customerId: " + customerId);
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
