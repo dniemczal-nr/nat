@@ -189,6 +189,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@id, 'paginate')]//span//a[text()='1']")
     private WebElement matchingAlertsFirstPage;
 
+    @FindBy(xpath = "//div[contains(text(),'Actions cannot be performed')]")
+    private WebElement actionsCannotBePerformedWarring;
+
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
@@ -453,11 +456,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void openUnlockedAlertFromAllAlertsScreen() {
         utils.waitForTableProcessingToFinish();
         boolean found = false;
+        int i = 0;
         while (!found) {
-            findUnlockedAlert();
+            findUnlockedAlert(i);
             waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
-            if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
+            if (utils.isElementPresent(By.xpath("//div[@class='warning']"))
+                    || utils.isElementPresent(actionsCannotBePerformedWarring)) {
                 clickBackButton();
+                i++;
             } else {
                 found = true;
             }
@@ -474,6 +480,26 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(alertsTable);
         List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
         for (int i = 0; i < tableRows.size(); i++) {
+            if (isAlertUnlocked(tableRows.get(i))) {
+                tableRows.get(i).findElement(By.xpath(".//td[3]/a")).click();
+                break;
+            }
+            if (i == tableRows.size() - 1) {
+                nextPage.click();
+                utils.waitForTableProcessingToFinish();
+                tableRows = alertsTable.findElements(By.xpath(".//tr"));
+                i = 0;
+            }
+        }
+    }
+
+    private void findUnlockedAlert(int startPosition) {
+        if (startPosition >= 20) {
+            startPosition -= 20;
+        }
+        waits.waitForElementVisibility(alertsTable);
+        List<WebElement> tableRows = alertsTable.findElements(By.xpath(".//tr"));
+        for (int i = startPosition; i < tableRows.size(); i++) {
             if (isAlertUnlocked(tableRows.get(i))) {
                 tableRows.get(i).findElement(By.xpath(".//td[3]/a")).click();
                 break;
