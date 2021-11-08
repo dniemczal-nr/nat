@@ -58,7 +58,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'ArrestDetailsCopy')]")
     private WebElement copyButton;
 
-    @FindBy(xpath = "//img[contains(@alt,'Create New Associated Party')]")
+    @FindBy(xpath = "//a[contains(@id,'AddNew')][contains(@title, 'Create New Associated Party')]/span")
     private WebElement createNewAssociatedPartyArrow;
 
     @FindBy(xpath = "//span[contains(@id,'AddNew')][contains(text(),'Personal')]")
