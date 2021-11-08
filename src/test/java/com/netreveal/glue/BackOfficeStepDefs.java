@@ -41,6 +41,14 @@ public class BackOfficeStepDefs {
         customersPage.findCustomerByIdAndType("%C%", customerType, customerCategory);
     }
 
+    @When("^I am searching for all customers with ctype \"(.*)\" and ptype \"(.*)\" and category \"(.*)\"$")
+    public void iAmSearchingForAllCustomersWithCTypeAndPTypeAndCategory(String customerType, String partnerType,
+                                                                        String customerCategory) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.findCustomerByIdAndPartnerTypeAndCategory("%C%", customerType, partnerType,
+                customerCategory);
+    }
+
     @When("^I am searching for all customers with type \"(.*)\" and type \"(.*)\" and unit \"(.*)\"$")
     public void iAmSearchingForAllCustomersWithTypeAndTypeAndUnit(String customerType, String partnerType,
                                                                   String organizationUnit) {
