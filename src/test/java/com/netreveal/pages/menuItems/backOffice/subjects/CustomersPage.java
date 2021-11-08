@@ -126,6 +126,18 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         searchButton.click();
     }
 
+    public void findCustomerByIdAndPartnerTypeAndCategory(String customerId, String customerType, String partnerType,
+                                                          String customerCategoryType) {
+        waits.waitForElementVisibility(customerIdField);
+        expandSupplementaryAttributesLabel();
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        utils.selectElementByVisibleText(customerTypeSelect, customerType);
+        utils.selectElementByVisibleText(partnerTypeSelect, partnerType);
+        utils.selectElementByVisibleText(customerCategorySelect, customerCategoryType);
+        searchButton.click();
+    }
+
     public void findCustomerByIdAndTypeAndUnit(String customerId, String customerType, String partnerType,
                                                String organizationUnit) {
         waits.waitForElementVisibility(customerIdField);
