@@ -32,5 +32,5 @@ Feature: Permissions - 028 - Alert - Link Card(s) To Current Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

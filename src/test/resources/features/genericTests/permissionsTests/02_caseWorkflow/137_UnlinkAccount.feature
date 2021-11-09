@@ -24,5 +24,5 @@ Feature: Permissions - 137 - Case - Unlink an Account
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

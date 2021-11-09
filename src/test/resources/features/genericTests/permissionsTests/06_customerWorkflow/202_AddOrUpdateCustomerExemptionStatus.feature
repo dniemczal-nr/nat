@@ -22,7 +22,7 @@ Feature: Permissions - 202 - Customer - Add or Update Customer Exemption Status
     Examples:
       | user  |
       | admin |
-#      | test-wlminvestigator | not in the scope yet
-#      | test-wlmsupervisor |
-#      | test-cddinvestigator |
-#      | test-cddsupervisor |
+##      | test-wlminvestigator | not in the scope yet
+##      | test-wlmsupervisor |
+##      | test-cddinvestigator |
+##      | test-cddsupervisor |

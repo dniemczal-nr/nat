@@ -29,5 +29,5 @@ Feature: Permissions - 050 - Alert - Link Associated Party(s) To New Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

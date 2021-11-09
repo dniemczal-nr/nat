@@ -35,5 +35,5 @@ Feature: Permissions - 023 - Alert - Link Account(s) To Current Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

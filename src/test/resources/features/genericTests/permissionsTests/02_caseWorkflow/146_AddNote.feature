@@ -22,7 +22,7 @@ Feature: Permissions - 146 - Case - Add Note
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-wlminvestigator |
+#      | test-wlmsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

@@ -30,5 +30,5 @@ Feature:  Permissions - 115 - Case - Link An Employee to New Case
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

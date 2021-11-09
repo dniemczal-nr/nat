@@ -27,5 +27,5 @@ Feature: Permissions - 131 - Case - Link Associated Party To New Case
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

@@ -22,7 +22,7 @@ Feature: Permissions - 214 - Associated Party - Update Associated Party
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-wlminvestigator |
+#      | test-wlmsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

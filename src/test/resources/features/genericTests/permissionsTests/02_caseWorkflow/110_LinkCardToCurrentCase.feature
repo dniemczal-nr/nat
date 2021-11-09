@@ -27,7 +27,7 @@ Feature:  Permissions - 110 - Case - Link Card to Current Case
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-wlminvestigator |
+#      | test-wlmsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

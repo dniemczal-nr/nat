@@ -36,5 +36,5 @@ Feature: Permissions - 033 - Alert - Link Transaction To Current Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

@@ -28,5 +28,5 @@ Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

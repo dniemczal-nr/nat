@@ -26,5 +26,5 @@ Feature:  Permissions - 113 - Case - Link An Employee
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

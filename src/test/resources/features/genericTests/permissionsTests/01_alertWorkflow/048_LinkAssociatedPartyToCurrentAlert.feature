@@ -35,5 +35,5 @@ Feature: Permissions - 048 - Alert - Link Associated Party To Current Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

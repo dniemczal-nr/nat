@@ -25,5 +25,5 @@ Feature: Permissions - 003 - Alert - Link Task
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

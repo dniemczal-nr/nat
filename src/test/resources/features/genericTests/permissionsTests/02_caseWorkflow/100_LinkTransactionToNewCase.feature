@@ -27,5 +27,5 @@ Feature: Permissions - 100 - Case - Link A Transaction To New Case
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

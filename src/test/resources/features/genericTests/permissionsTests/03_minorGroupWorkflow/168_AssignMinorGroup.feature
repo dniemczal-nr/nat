@@ -22,7 +22,7 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     Examples:
       | user                 | actionUser  |
       | admin                | System User |
-      | test-wlminvestigator | System User |
-      | test-wlmsupervisor   | System User |
-      | test-cddinvestigator | System User |
-      | test-cddsupervisor   | System User |
+#      | test-wlminvestigator | System User |
+#      | test-wlmsupervisor   | System User |
+#      | test-cddinvestigator | System User |
+#      | test-cddsupervisor   | System User |

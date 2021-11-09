@@ -29,5 +29,5 @@ Feature:  Permissions - 107 - Case - Link Card(s) to New Case
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

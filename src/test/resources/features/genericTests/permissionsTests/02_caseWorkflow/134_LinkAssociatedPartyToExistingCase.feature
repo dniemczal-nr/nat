@@ -30,7 +30,7 @@ Feature: Permissions - 134 - Case - Link Associated Party(s) To Existing Case
     Examples:
       | user                    |
       | admin                   |
-      | test-wlminvestigator    |
-      | test-wlmsupervisor      |
-      | test-cddinvestigator    |
-      | test-cddsupervisor      |
+#      | test-wlminvestigator    |
+#      | test-wlmsupervisor      |
+#      | test-cddinvestigator    |
+#      | test-cddsupervisor      |

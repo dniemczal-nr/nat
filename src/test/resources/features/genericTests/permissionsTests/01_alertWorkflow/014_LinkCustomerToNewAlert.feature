@@ -28,5 +28,5 @@ Feature: Permissions - 014 - Alert - Link Customer To New Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

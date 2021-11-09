@@ -36,7 +36,7 @@ Feature:  Permissions - 178 - Tasks - Update
     Examples:
       | user                 | actionUser           |
       | admin                | System User          |
-      | test-wlminvestigator | test wlminvestigator |
-      | test-wlmsupervisor   | test wlmsupervisor   |
-      | test-cddinvestigator | test cddinvestigator |
-      | test-cddsupervisor   | test cddsuperviosr   |
+#      | test-wlminvestigator | test wlminvestigator |
+#      | test-wlmsupervisor   | test wlmsupervisor   |
+#      | test-cddinvestigator | test cddinvestigator |
+#      | test-cddsupervisor   | test cddsuperviosr   |

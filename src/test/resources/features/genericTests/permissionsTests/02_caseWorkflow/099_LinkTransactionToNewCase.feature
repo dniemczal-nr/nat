@@ -27,5 +27,5 @@ Feature: Permissions - 099 - Case - Link Transaction(s) To New Case
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

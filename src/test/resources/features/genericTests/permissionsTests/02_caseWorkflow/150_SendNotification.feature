@@ -22,7 +22,7 @@ Feature: Permissions - 150 - Case - Send Notification
     Examples:
       | user                    | massActionUser |
       | admin                   | System User    |
-      | test-wlminvestigator    | System User    |
-      | test-wlmsupervisor      | System User    |
-      | test-cddinvestigator    | System User    |
-      | test-cddsupervisor      | System User    |
+#      | test-wlminvestigator    | System User    |
+#      | test-wlmsupervisor      | System User    |
+#      | test-cddinvestigator    | System User    |
+#      | test-cddsupervisor      | System User    |

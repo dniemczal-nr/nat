@@ -24,9 +24,9 @@ Feature:  Permissions - 073 - Case - Link to a New Minor Group
     Examples:
       | user                 | type                      |
       | admin                |                           |
-      | test-wlminvestigator |                           |
-      | test-wlmsupervisor   |                           |
-      | test-cddinvestigator |                           |
-      | test-cddsupervisor   |                           |
-      | test-cddwlmuser      | CDD - Customer Acceptance |
+#      | test-wlminvestigator |                           |
+#      | test-wlmsupervisor   |                           |
+#      | test-cddinvestigator |                           |
+#      | test-cddsupervisor   |                           |
+#      | test-cddwlmuser      | CDD - Customer Acceptance |
       

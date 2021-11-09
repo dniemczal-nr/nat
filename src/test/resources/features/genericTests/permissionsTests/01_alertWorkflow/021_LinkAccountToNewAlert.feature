@@ -27,5 +27,5 @@ Feature: Permissions - 021 - Alert - Link Account To New Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

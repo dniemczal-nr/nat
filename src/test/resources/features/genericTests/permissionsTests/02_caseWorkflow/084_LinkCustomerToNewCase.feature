@@ -27,5 +27,5 @@ Feature: Permissions - 084 - Case - Link Customer To New Case
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

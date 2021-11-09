@@ -32,5 +32,5 @@ Feature: Permissions - 047 - Alert - Link Associated Party To New Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

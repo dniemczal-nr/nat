@@ -25,5 +25,5 @@ Feature: Permissions - 053 - Alert - Unlink Transaction from Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

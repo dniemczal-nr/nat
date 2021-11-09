@@ -25,5 +25,5 @@ Feature: Permissions - 052 - Alert - Unlink Account from Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

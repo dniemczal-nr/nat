@@ -27,5 +27,5 @@ Feature: Permissions - 025 - Alert - Link Card(s) To New Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

@@ -24,5 +24,5 @@ Feature: Permissions - 059 - Alert - Change relationship type of Account to Aler
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

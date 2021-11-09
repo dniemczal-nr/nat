@@ -28,5 +28,5 @@ Feature: Permissions - 098 - Case - Link Transaction To New Case
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |

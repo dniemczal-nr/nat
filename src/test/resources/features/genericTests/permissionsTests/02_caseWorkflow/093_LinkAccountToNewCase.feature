@@ -27,5 +27,5 @@ Feature: Permissions - 093 - Case - Link An Account To New Case
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+#      | test-cddinvestigator |
+#      | test-cddsupervisor |
