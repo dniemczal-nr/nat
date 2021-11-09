@@ -741,8 +741,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                         return utils.isElementPresent(By.xpath(path));
                     }
                     if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
-                        nextPageButton.click();
                         try {
+                            nextPageButton.click();
                             Thread.sleep(2000);
                         } catch (InterruptedException e) {
                             e.printStackTrace();
