@@ -585,4 +585,40 @@ public class CaseStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.attachDocumentIfThereIsNoDocumentsAdded();
     }
+
+    @When("I search remembered Alert ID using subsearcher on Case Details Page")
+    public void iSearchRememberedAlertIdUsingSubsearcherOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.searchRememberedAlertIdUsingSubsearcher();
+    }
+
+    @When("I select remembered Alert on Case Details Page")
+    public void iSelectRememberedAlertOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectRememberedAlert();
+    }
+
+    @When("I search remembered Associated Party Name using subsearcher on Case Details Page")
+    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
+    }
+
+    @Then("I assert that Alert with remembered id is present on Case Details Page")
+    public void iAssertThatAlertWithRememberedIdIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedAlertIdPresent()).isTrue();
+    }
+
+    @When("I link Alert to current Case in Current Alerts tab on Case Details Page")
+    public void iLinkAlertToCurrentCaseInCurrentAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAlertToCaseButton();
+        caseDetailsPage.fillSearchAlertIdField("%A%");
+        caseDetailsPage.clickSearch();
+        caseDetailsPage.selectFirstNotLockedAlert();
+        caseDetailsPage.selectReason("Doubt Present");
+        caseDetailsPage.fillCommentField();
+        caseDetailsPage.clickSave();
+    }
 }

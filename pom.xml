@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>3.0.0-ALPHA</version>
+    <version>3.0.0-BETA</version>
     <name>NetReveal BEAST</name>
     <description>NetReveal BEAST</description>
 
