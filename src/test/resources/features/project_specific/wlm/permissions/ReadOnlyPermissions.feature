@@ -13,6 +13,7 @@ Feature: [BASE][P1] Read Only Permissions WLM
     Then I am on login page
     And I log into application by login: "testuser_wlmbatchreadonly" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
     And I click button with label: "Search"

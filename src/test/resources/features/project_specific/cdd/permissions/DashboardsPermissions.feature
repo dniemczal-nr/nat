@@ -45,7 +45,7 @@ Feature: [BASE][P1] Dashboard Permissions CDD and ODD
     When I log into application by login: "aml_dashboard" and password: "Password1"
     And I select menu option: "Dashboards->Alerts Dashboard" to call screen
     And I click section with label: "Alert Attributes"
-    And I select value: "AML" from tokenized list with name: "EIM__AlertsDashboardTypeSubType_tokenised_dropdown_EIM_AlertsDashboardSearch_select_tokenised_chosen"
+    And I select value: "AML - Manual" from tokenized list with name: "EIM__AlertsDashboardTypeSubType_tokenised_dropdown_EIM_AlertsDashboardSearch_select_tokenised_chosen"
     And I logout from application
     Then I am on login page
 
@@ -109,20 +109,22 @@ Feature: [BASE][P1] Dashboard Permissions CDD and ODD
     And I logout from application
     Then I am on login page
 
+#    Known error for now
   @DNBPLATMIG-1344
   @DNBPLATMIG-2825
   Scenario:  DNB WLM Batch Dashboard - Sanction & PEP MIS Alerts
     When I log into application by login: "wlm_batch_dashboards" and password: "Password1"
     And I select menu option: "Dashboards->WLM - Sanction & PEP MIS Alerts" to call screen
-    And I select value: "WLM Norway" from tokenized list with name: "WLM_PEPOrganizationUnit_tokenised_dropdown_WLM_Search_PEP_ReportMIS_select_tokenised_div"
-    And I select value: "CUST_NO" from tokenized list with name: "WLM_PEPDataSource_tokenised_dropdown_WLM_Search_PEP_ReportMIS_select_tokenised_div"
+    And I select value: "Norway PB" from tokenized list with name: "WLM_PEPOrganizationUnit_tokenised_dropdown_WLM_Search_PEP_ReportMIS_select_tokenised_chosen"
+    And I select value: "CUST_NO" from tokenized list with name: "WLM_PEPDataSource_tokenised_dropdown_WLM_Search_PEP_ReportMIS_select_tokenised_chosen"
     And I click button with label: "Submit"
     And I select menu option: "Dashboards->WLM - Sanction & PEP Alerts Dashboard" to call screen
     And I click button with label: "Clear"
     And I click button with label: "Search"
     And I see warning containing message: "You must specify CREATE DATE FROM or CREATE DATE TO in this screen."
-    And I select current date to
+    And I enter value: "23/06/2040" to text field: "WW_CREATION_TIMESTAMP_TO"
     And I select value: "Unassigned" from dropdown list with name: "ASSIGNMENT_STATUS"
+    And I open section with text: "Alert Attributes" if it is not opened
     And I select value: "Real Time" from multi-choice dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Active" from dropdown list with name: "WW_STATUS_ACTIVE_FLAG"
     And I select values: "WLM Singapore" from multi-choice list with name: "WW_ORGUNIT_ID"

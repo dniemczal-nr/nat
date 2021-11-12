@@ -211,6 +211,57 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     }
 
     /**
+     * I create case and Submit to Altinn
+     *
+     * @param type e.g. type ="AML"
+     * @throws Throwable exception
+     */
+    @And("^I create case with type: \"([^\"]*)\" and Submit to Altinn$")
+    public void iCreateCaseAndSubmitToAltinn(String type) throws Throwable {
+        iCreateNewAMLCase("test", type, "Norway Eiendom ");
+        iLinkToNewCustomerIdAsMainOnCase("760105000");
+        iCreateAltinnReport("Annet");
+        genericStep.iHoveOverSectionWithTitle("collapsibleButtonsOuter");
+        genericStep.iClickButtonWithLabel("Submit to Altinn");
+        genericStep.iClickButtonWithLabel("Submit");
+        genericStep.iSeeCaseStatus("Pending Approval Altinn");
+        iWaitRefreshAndCheckStatus("Altinn Accepted");
+        genericStep.iWaitForProcessingEnd();
+
+    }
+
+    /**
+     * I create case and run key action Create Altinn Report
+     *
+     * @param type e.g. type ="AML"
+     * @throws Throwable exception
+     */
+    @And("^I create case with type: \"([^\"]*)\" and run Create ALtinn Report$")
+    public void iCreateCaseAndCreateAltinnReport(String type) throws Throwable {
+        iCreateNewAMLCase("test", type, "Norway Eiendom ");
+        iLinkToNewCustomerIdAsMainOnCase("760105000");
+        iCreateAltinnReport("Annet");
+        genericStep.iWaitForProcessingEnd();
+
+    }
+
+    /**
+     * I Submit to Altinn
+     *
+     * @throws Throwable exception
+     */
+    @And("^I Submit to Altinn$")
+    public void iSubmitToAltinn() throws Throwable {
+        genericStep.iHoveOverSectionWithTitle("collapsibleButtonsOuter");
+        genericStep.iClickButtonWithLabel("Submit to Altinn");
+        genericStep.iClickButtonWithLabel("Submit");
+        genericStep.iSeeCaseStatus("Pending Approval Altinn");
+        iWaitRefreshAndCheckStatus("Altinn Accepted");
+        genericStep.iWaitForProcessingEnd();
+
+    }
+
+    /**
      * I link to New Case
      *
      * @param orgUnit e.g. org_unit="Test Case
@@ -345,6 +396,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
         genericStep.iSelectValueFromDropdownListWithName(organizationUnit, "ORGANIZATION_UNIT");
         genericStep.iEnterValueToTextField("BA86763", "DNB_REPORTING_EMPLOYEE");
+        genericStep.iEnterValueToTextField("Internal", "DNB_REPORTING_EXTERNAL_INST");
         genericStep.iClickButtonWithLabel("Save");
         //        genericStep.iWaitHereForSeconds("1");
         //        genericStep.iSelectValueFromDropdownListWithName("Low", "CASE_RISK");
@@ -398,12 +450,47 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iClickButtonWithLabel("Continue");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iEnterValueToTextField(score, "ALERT_SCORE");
+        iSelectCurrentDueDate();
         genericStep.iClickButtonWithLabel("Save");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iStoreValueInField("ALERT_IDENTIFIER");
         genericStep.iWaitForProcessingEnd();
     }
 
+    /**
+     * Reassign of an alert
+     *
+     * @param username e.g. username="Test 1"
+     * @throws Throwable exception
+     */
+    @And("^I reassign alert with username: \"([^\"]*)\"$")
+    public void iReassignAlert(String username) throws Throwable {
+        iClickKeyActionButtonWithLabel("Reassign");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        genericStep.iEnterValueToTextField(username, "USER_NAME");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_AlertUserNameResults", "Matching Users");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSeeValueInFieldWithLabel(username, "ASSIGNED_TO");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * Reassign of a case
+     *
+     * @param username e.g. username="Test 1"
+     * @throws Throwable exception
+     */
+    @And("^I reassign case with username: \"([^\"]*)\"$")
+    public void iReassignCase(String username) throws Throwable {
+        iClickKeyActionButtonWithLabel("Assign");
+        genericStep.iEnterValueToTextField(username, "USER_NAME");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_UserNameResults", "Matching Users");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        genericStep.iSeeValueInFieldWithLabel(username, "ASSIGNED_TO");
+        genericStep.iWaitForProcessingEnd();
+    }
 
     /**
      * I Link Case to New Customer as Main Subject on Case
@@ -588,6 +675,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickIconButtonWithHint("Link Customer To Alert");
         genericStep.iEnterValueToTextField(customerId, "csr.CUSTOMER_SOURCE_REF_ID");
+        genericStep.iWaitHereForSeconds("1");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
@@ -750,14 +838,28 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
             throws Throwable {
         genericStep.iSelectMenuOptionToCallPage("Group Work->All Alerts");
         genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
         iSelectCurrentDateTo();
         genericStep.iEnterValueToTextField(assignedTo, "allAlerts.ASSIGNED_TO");
-        genericStep.iClickSectionWithLabel("Supplementary Attributes");
         genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
         genericStep.iSelectValueFromDropdownListWithName("Active", "ACTIVE_FLAG");
         genericStep.iSelectValueFromDropdownListWithName(status, "STATUS_RESOURCE_KEY");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", "Matching Alerts");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * It clicks AML Batch Alert Key Action Button in Alerts.
+     *
+     * @param label e.g. label="Assign"
+     * @throws Throwable exception
+     */
+
+    @And("^I click AML Key Action button with label: \"([^\"]*)\"$")
+    public void iClickKeyActionAMLButtonWithLabel(String label) throws Throwable {
+        genericStep.iHoveOverElementWithTitle("ssign");
+        genericStep.iClickButtonWithLabel(label);
         genericStep.iWaitForProcessingEnd();
     }
 

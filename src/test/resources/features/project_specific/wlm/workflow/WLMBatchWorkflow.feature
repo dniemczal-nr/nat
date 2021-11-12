@@ -20,10 +20,10 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     When I run test for following jira stories: "DNBPLATMIG-1620"
     When I enter value: "New" to filter field: "Status"
     And I clear step specific jiras
-    And I enter value: "CHARLES TAYLOR" to filter field: "Customer Name"
+    And I enter value: "%A%" to filter field: "Customer Name"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.NEW.ACTIONS"
-    And I click Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Assign To Me"
     And I see alert status: "Under Investigation"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
     And I click WLM Key Action button with label: "Assign"
@@ -33,7 +33,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click button with label: "Save"
     And I see alert status: "Under Investigation"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.NOT_ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
-    And I click Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Assign To Me"
     And I see alert status: "Under Investigation"
     And I click WLM Key Action button with label: "Request For Information"
     And I click button with label: "Save"
@@ -49,9 +49,18 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click button with label: "Exclude"
     And I click button with label: "Disprove"
     And I click button with label: "Save"
+    When I run test for following jira stories: "DNBPLATMIG-2998"
+    And I click on tab with label: "Alert Management"
+    And I do not see any value in field: "CLOSED_ON" in section name: "Alert Management"
+    And I click WLM Key Action button with label: "Disprove"
+    And I click button with label: "Save"
     And I see alert status: "Disproved"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.DISPROVED.ACTIONS"
+    And I select value: "DATE_TIME" from "SELECT_CURRENT_DATE" where "1=1"
+    And I see value: "[DATE_TIME]" in field: "CLOSED_ON"
     And I click WLM Key Action button with label: "Reopen"
+    And I click button with label: "Save"
+    And I do not see any value in field: "CLOSED_ON" in section name: "Alert Management"
     And I click button with label: "Save"
     And I see alert status: "Under Investigation"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
@@ -119,8 +128,22 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
   Scenario: WLM Payments messages when performing Assign to me and verifying the final status
     Then I am on login page
     When I log into application by login: "admin" and password: "password"
+    And I run test for following jira stories: "DNBPLATMIG-2976"
+    Then I click on tab with label: "WLM Payments"
+    When I enter value: "New" to filter field: "Status"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Payments"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Payments"
+    And I see alert status: "New"
+    And I click icon button with hint: "[Alt+B] Back"
+    When I enter value: "New" to filter field: "Status"
+    And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     Then I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
+    And I click button with label: "Clear"
+    And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
+    And I click button with label: "Search"
+    And I see value: "New" in field: " STATUS_NAME" in row: "1" in section name: "Matching WLM Alerts"
+    And I clear step specific jiras
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
@@ -142,6 +165,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     When I log into application by login: "wlm_no_batch" and password: "Password1"
     Then I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
+    And I click button with label: "Clear"
     And I see following values in dropdown field
       | VALUE                        | DROPDOWN FIELD NAME |
       | WLM - Filtering Transactions | DOMAIN_ID           |
@@ -159,12 +183,15 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I select View with name: "Watch List Manager"
     And I click button with label: "Clear"
     And I select current date to
-    When I select value: "ALERT_IDENTIFIER" from "SELECT_FIRST_ALERT_IDENTIFIER_ALERT_HEADER" where "SOURCE_SYSTEM='WLM BATCH' AND WW_DOMAIN_CODE='WLM_PEP'"
-    Then I enter text: "[ALERT_IDENTIFIER]" in column named: "Alert Identifier" in section name: "Search for WLM Alerts"
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    #    When I select value: "ALERT_IDENTIFIER" from "SELECT_FIRST_ALERT_IDENTIFIER_ALERT_HEADER" where "SOURCE_SYSTEM='WLM BATCH' AND WW_DOMAIN_CODE='WLM_PEP'"
+    #    Then I enter text: "[ALERT_IDENTIFIER]" in column named: "Alert Identifier" in section name: "Matching WLM Alerts"
     And I click button with label: "Search"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "Matching WLM Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.NEW.ACTIONS"
-    And I click Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Assign To Me"
     And I see alert status: "Under Investigation"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
     And I click WLM Key Action button with label: "Assign"
@@ -174,14 +201,17 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click button with label: "Save"
     And I see alert status: "Under Investigation"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.NOT_ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
-    And I click Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Assign To Me"
     And I see alert status: "Under Investigation"
     And I click WLM Key Action button with label: "Request For Information"
     And I click button with label: "Save"
     And I see alert status: "Awaiting Information"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.ASSIGNED_AWAITING_INFORMATION.ACTIONS"
-    And I run test for following jira stories: "DNBPLATMIG-1916"
+    And I run test for following jira stories: "DNBPLATMIG-1916,DNBPLATMIG-2998"
+    And I click on tab with label: "Alert Management"
+    And I do not see any value in field: "CLOSED_ON" in section name: "Alert Management"
     And I click WLM Key Action button with label: "Disprove"
+    And I click button with label: "Save"
     And I clear step specific jiras
     Then I see warning containing message: "Could not execute Disprove workflow action. All hits shoud be excluded as Not PEP/Not Self PEP/Not Sanctioned/More Information needed list."
     And I select value: "Not PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
@@ -192,7 +222,11 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click button with label: "Save"
     And I see alert status: "Disproved"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.DISPROVED.ACTIONS"
+    And I select value: "DATE_TIME" from "SELECT_CURRENT_DATE" where "1=1"
+    And I see value: "[DATE_TIME]" in field: "CLOSED_ON"
     And I click WLM Key Action button with label: "Reopen"
+    And I click button with label: "Save"
+    And I do not see any value in field: "CLOSED_ON" in section name: "Alert Management"
     And I click button with label: "Save"
     And I see alert status: "Under Investigation"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
@@ -226,7 +260,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I see alert status: "New"
     When I run test for following jira stories: "DNBPLATMIG-1759"
     And I click WLM Key Action button with label: "Assign"
-    And I enter value: "test 1" to text field: "USER_NAME"
+    And I enter value: "%test 1%" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
@@ -265,11 +299,11 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Block Requested" from dropdown list with name: "STATUS_RESOURCE_KEY"
+    And I select value: "Active" from dropdown list with name: "allWlmAlerts.ACTIVE_FLAG"
+    And I select value: "Block Requested" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
-    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "Matching Alerts"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "Matching WLM Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     And I select value: "Request Transaction Information" from dropdown list with name: "workflowActionId"
     And I click button with label: "Perform"
     And I see success containing message: "CFG-20009 - Workflow action completed."
@@ -277,7 +311,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     And I see alert status: "Pending"
     And I logout from application
     Then I am on login page
@@ -300,9 +334,10 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click element by id: "DNB_WLM_buttonSection_14_context_alertEIM_Toolbar_Item_GoToAlertDetails_1110"
     And I see alert status: "Under Investigation"
     When I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Watch List Manager"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     And I see alert status: "Under Investigation"
     And I logout from application
     Then I am on login page
@@ -326,7 +361,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I clear step specific jiras
     When I run test for following jira stories: "DNBPLATMIG-1759"
     And I click WLM Key Action button with label: "Assign"
-    And I enter value: "test 1" to text field: "USER_NAME"
+    And I enter value: "%test 1%" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
@@ -340,7 +375,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I see alert status: "Under Investigation"
     And I see value: "aml analyst" in field: "ASSIGNED_TO_NAME"
     And I click WLM Key Action button with label: "Assign"
-    And I enter value: "test 1" to text field: "USER_NAME"
+    And I enter value: "%test 1%" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
@@ -368,7 +403,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
     And I click WLM Key Action button with label: "Assign To Me"
     And I see alert status: "Under Investigation"
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I click button with label: "Save"
     And I enter value: "test 1234" to text field: "CASE_NARRATIVE"
     When I run test for following jira stories: "DNBPLATMIG-1850"
@@ -384,11 +419,12 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I see alert status: "Linked"
     And I click WLM Key Action button with label: "Unlink"
     And I click button with label: "Save"
-    And I click WLM Key Action button with label: "Link to Existing Case"
-    And I click button with label: "Save"
+    And I click WLM Key Action button with label: "Link To Existing Case"
+#    And I click button with label: "Save"
     And I select value: "WLM" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
+    And I click button with label: "Save"
     And I see part of value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section: "Current Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
     And I see alert status: "Linked"
@@ -437,6 +473,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I select value: "Close" from dropdown list with name: "ACTION_CODE"
     And I click button with label: "Save" in popup section
     When I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     And I run test for following jira stories: "DNBPLATMIG-1814"
@@ -445,7 +482,9 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I see alert status: "Closed"
     And I run test for following jira stories: "DNBPLATMIG-2733"
     When I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I enter value: "%0%" to text field: "ALERT_IDENTIFIER"
+    And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "Contact Person" from dropdown list with name: "CUSTOMER_CATEGORY_CODE"
     And I click button with label: "Search"
     And I see value: "Contact Person" in field: " CUSTOMER_CATEGORY" in row: "1" in section: "Matching Customers"
@@ -458,6 +497,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click button with label: "Search"
     And I see value: "Third Party" in field: " CUSTOMER_CATEGORY" in row: "1" in section: "Matching Customers"
     And I select View with name: "Generic"
+    And I click button with label: "Clear"
     And I enter value: "%0%" to text field: "ALERT_IDENTIFIER"
     And I select value: "Contact Person" from dropdown list with name: "CUSTOMER_CATEGORY_CODE"
     And I click button with label: "Search"
@@ -479,9 +519,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
     And I click WLM Key Action button with label: "Assign To Me"
     And I see case status: "Under Investigation"
-    And I click WLM Key Action button with label: "Link to New Case"
-    And I enter value: "Test1234" to text field: "COMMENT"
-    And I click button with label: "Save"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
     And I enter value: "BA86762" to text field: "DNB_REPORTING_EMPLOYEE"
     And I enter value: "Internal" to text field: "DNB_REPORTING_EXTERNAL_INST"
@@ -489,7 +527,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I see case status: "Under Investigation"
     And I click WLM Key Action button with label: "Assign"
     And I click button with label: "Cancel"
-    And I see value: "Aml Investigator" in field: "ASSIGNED_TO"
+    And I see value: "aml controller" in field: "ASSIGNED_TO"
     And I click WLM Key Action button with label: "Create Altinn Report"
     And I select value: "Annet" from dropdown list with name: "MT2_REASON_ID"
     And I click button with label: "Save"
@@ -500,17 +538,55 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I logout from application
     Then I am on login page
 
+  @DNBPLATMIG-2819
+  Scenario: Test for blank option available under Case reason dropdown
+    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "Under Investigation" from dropdown list with name: "STATUS_RESOURCE_KEY"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+    And I click WLM Key Action button with label: "Link To Existing Case"
+    And I enter value: "%0%" to text field: "CASE_IDENTIFIER"
+    And I select value: "CDD" from dropdown list with name: "DOMAIN_ID"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
+    And I see screen ID: "DNB_WLM__SelectReasonCommentFlags"
+    And I click button with label: "Save"
+    And I see success containing message: "Workflow action completed."
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Under Investigation" from dropdown list with name: "STATUS_ID"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
+    And I see screen ID: "DNB_WLM__SelectReasonCommentFlags"
+    And I click button with label: "Save"
+    And I see success containing message: "Workflow action completed."
+
+
   @DNBPLATMIG-1651
   Scenario: Altinn Attach big file
     # First Search
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Watch List Manager"
     And I select current date to
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     # AML Employee
-    And I click WLM Key Action button with label: "Link to New Case"
-    And I enter value: "Test1234" to text field: "COMMENT"
+    And I click WLM Key Action button with label: "Link To New Case"
+    And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
     And I select value: "AML - Employee" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
     And I select Content tab in Assemble and View Case Information menu and go to: "Attached Files"
@@ -530,7 +606,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
      #  AML - External
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I select value: "AML - External" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
@@ -551,7 +627,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
      # AML - External Employee
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I select value: "AML - External Employee" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
@@ -572,7 +648,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
      # AML - Manual
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
@@ -593,7 +669,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
      # AML - Suspicious Activity
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
@@ -614,7 +690,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
      # CDD - Customer Acceptance
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
@@ -635,7 +711,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
      # CDD - Employee
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I select value: "CDD - Employee" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
@@ -656,7 +732,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
      # CDD - ODD
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I select value: "CDD - ODD" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
@@ -677,7 +753,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
      # ODD - Employee
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I select value: "ODD - Employee" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
@@ -698,7 +774,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
      # WLM - Employee
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I select value: "WLM - Employee" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
@@ -719,7 +795,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
      # WLM - Filtering Transactions
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I select value: "WLM - Filtering Transactions" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
@@ -740,7 +816,7 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click Key Action button with label: "Unlink"
     And I click button with label: "Save"
      # WLM - Sanctions & PEP
-    And I click WLM Key Action button with label: "Link to New Case"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "COMMENT"
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
@@ -765,12 +841,16 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
-    And I select value: "WLM" from dropdown list with name: "DOMAIN_ID"
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "Under Investigation" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Link to Existing Case"
-    And I click button with label: "Save"
+#    And I click button with label: "Save"
+    And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
@@ -778,3 +858,106 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I see section with name: "Case Details"
     And I logout from application
     Then I am on login page
+
+  @DNBPLATMIG-2167
+  Scenario: Check comments in Audit Logs for WLM Batch alert
+    Then I am on login page
+    When I log into application by login: "admin" and password: "password"
+    Then I click on tab with label: "WLM Batch Alerts"
+    When I enter value: "New" to filter field: "Status"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+    And I click on tab with label: "Audit Logs"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I see value: "Assign To Me" in field: "cell_WLM_actionDescription_New_47" in row: "1" in section name: "Audit Logs"
+    And I click WLM Key Action button with label: "Assign"
+    And I enter value: "%test 1%" to text field: "USER_NAME"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
+    And I click button with label: "Save"
+    And I see value: "Assign" in field: "cell_WLM_actionDescription_New_47" in row: "1" in section name: "Audit Logs"
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-2387
+  Scenario: Check Excluding only one Match in alert with matches with different UID
+    Then I am on login page
+    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+    Then I click on tab with label: "WLM Alerts CDD/ODD"
+    # WCR211018000000004203, WCR211018000000004204, WCR211018000000004205, WCR211018000000004206
+    When I enter value: "WCR211018000000004204" to filter field: "Alert Identifier"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Alerts CDD/ODD"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I see value: "3969" in field: "cell_DNB_WLM_UID_1" in row: "1" in section name: "Sanction Matches (8)"
+    And I select value: "Confirmed Sanctioned list" from dropdown list with name: "EXCLUSION_LIST_ID"
+    And I select value: "Complete sanction" from dropdown list with name: "CATEGORY"
+    And I enter value: "Test1234" to text field: "COMMENT"
+    And I click button with label: "Exclude"
+    And I see value: "Test1234" in field: "cell_DNB_WLM_ExcludeList_comment_RealTime_1" in row: "1" in section name: "Sanction Matches (8)"
+    And I see value: "Test1234" in field: "cell_DNB_WLM_ExcludeList_comment_RealTime_1" in row: "2" in section name: "Sanction Matches (8)"
+    And I see value: "Test1234" in field: "cell_DNB_WLM_ExcludeList_comment_RealTime_1" in row: "3" in section name: "Sanction Matches (8)"
+    And I see value: "Test1234" in field: "cell_DNB_WLM_ExcludeList_comment_RealTime_1" in row: "4" in section name: "Sanction Matches (8)"
+    And I do not see any value in row: "5" in field with header: "Comment" in section name: "Sanction Matches (8)"
+    And I do not see any value in row: "6" in field with header: "Comment" in section name: "Sanction Matches (8)"
+    And I do not see any value in row: "7" in field with header: "Comment" in section name: "Sanction Matches (8)"
+    And I do not see any value in row: "8" in field with header: "Comment" in section name: "Sanction Matches (8)"
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-2998
+  Scenario: Missing Closed on date for WLM alerts
+    Then I am on login page
+    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
+    And I click on tab with label: "WLM Batch Alerts"
+    And I enter value: "New" to filter field: "Status"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Batch Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+    And I click on tab with label: "Alert Management"
+    And I see field with label: "Closed On" in section: "Alert Management"
+    And I do not see any value in field: "CLOSED_ON" in section name: "Alert Management"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Close"
+    And I click button with label: "Save"
+    And I see alert status: "Closed"
+    And I select value: "DATE_TIME" from "SELECT_CURRENT_DATE" where "1=1"
+    And I see value: "[DATE_TIME]" in field: "CLOSED_ON"
+    And I click WLM Key Action button with label: "Reopen"
+    And I click button with label: "Save"
+    And I see alert status: "Under Investigation"
+    And I do not see any value in field: "CLOSED_ON" in section name: "Alert Management"
+    And I logout from application
+
+  @DNBPLATMIG-3065
+  Scenario: Create Case: Narrative field should be pre-populated with comment from investigator (WLM)
+    Then I am on login page
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
+    And I select values: "Norway PB" from multi-choice list with name: "Norway PB"
+    And I click button with label: "Search"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "Matching Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click Key Action button with label: "Assign"
+    And I enter value: "Aml Investigator" to text field: "USER_NAME"
+    And I click button with label: "Search"
+    And I click on link in row: "4" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
+    And I enter value: "Assign to dnb_norwegian_aml_investigator" to text field: "COMMENT"
+    And I click button with label: "Save"
+    And I click on tab with label: "Audit Logs"
+    And I see value: "Assigned to Aml Investigator. Comment: Assign to dnb_norwegian_aml_investigator" in field: "cell_WLM_comment_New_v47" in row: "1" in section: "Audit Logs"
+    And I logout from application
+    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
+    And I click WLM Key Action button with label: "Link To New Case"
+    Then I see value: "Assigned to Aml Investigator. Comment: Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
+    And I enter value: "BA86763" to text field: "DNB_REPORTING_EMPLOYEE"
+    And I click button with label: "Save"
+    Then I see value: "Assigned to Aml Investigator. Comment: Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
+    And I click icon button with hint: "Create New Case"
+    Then I do not see any value in field: "CASE_NARRATIVE" in section name: "Create Case"
+    Then I logout from application

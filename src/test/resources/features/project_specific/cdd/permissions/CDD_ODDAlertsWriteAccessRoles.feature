@@ -14,7 +14,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I select current date to
-    And I click section with label: "Supplementary Attributes"
+    And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
@@ -72,7 +72,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
     And I select current date to
-    And I click section with label: "Supplementary Attributes"
+    And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "CDD - ODD" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
@@ -132,7 +132,10 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
   @DNBPLATMIG-2168
   Scenario: CDD Alerts Write Access
     When I log into application by login: "cdd_dnb" and password: "Password1"
-    And I go to any active alert assigned to: "CDD DNB" with type: "CDD - Customer Acceptance" and status: "Under Investigation"
+    And I enter value: "New" to filter field: "Status"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    And I click Key Action button with label: "Assign To Me"
+#    And I go to any active alert assigned to: "CDD DNB" with type: "CDD - Customer Acceptance" and status: "Under Investigation"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.ALERT_UNDER_INVESTIGATION.ACTIONS"
     And I logout from application
     Then I am on login page
@@ -141,8 +144,11 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
   @DNBPLATMIG-2168
   Scenario: ODD Alerts Write Access
     When I log into application by login: "test_user_oddalerts" and password: "Password1"
-    And I go to any active alert assigned to: "Test UserODDAlerts" with type: "CDD - ODD" and status: "Under Investigation"
-    Then I see workflow actions specified by configuration parameter: "WORKFLOW.ODD.ALERT.STATUS.ALERT_UNDER_INVESTIGATION.ACTIONS"
+    And I enter value: "New" to filter field: "Status"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
+    And I click Key Action button with label: "Assign To Me"
+#    And I go to any active alert assigned to: "Test UserODDAlerts" with type: "CDD - ODD" and status: "Under Investigation"
+    Then I see workflow actions specified by configuration parameter: "WORKFLOW.ODD.ALERT.STATUS.ASSIGNED_USER_ALERT_UNDER_INVESTIGATION.ACTIONS"
     And I logout from application
     Then I am on login page
 
@@ -150,7 +156,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
   Scenario: DNB CDD Write Access should not see Cases
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
 ######    Preparing Test Data
-    And I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell"
+    And I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click on tab with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER" in section name: "Alert Management"
@@ -207,6 +213,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     Then I do not see any element with id: "EIM_ViewMinorGroupOptionPanelEIM_MinorGroupCases2_spanicon" in section: "Assemble and View Minor Group Information"
 #  Alert
     When I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I select current date to
     And I click button with label: "Search"
@@ -220,7 +227,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I do not see any element with id: "EIM_AlertEntitiesRelatedCasestab"
 #    Customer
     When I select menu option: "Back Office->Subjects->Customers" to call screen
-    And I enter value: "02096044844_TEST_01" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I enter value: "%0%" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     Then I see following values in table
       | VALUE             | FIELD NAME   | ROW NUMBER | SECTION NAME       |
@@ -283,7 +290,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
 ######    Preparing Test Data
     And I click on tab with label: "ODD Alerts"
     And I enter value: "New" to filter field: "DNB_AML_HMPG_ODDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I click on tab with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER" in section name: "Alert Management"
 #    Other Associated Parties
@@ -339,6 +346,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     Then I do not see any element with id: "EIM_ViewMinorGroupOptionPanelEIM_MinorGroupCases2_spanicon" in section: "Assemble and View Minor Group Information"
 #  Alert
     When I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I select current date to
     And I click button with label: "Search"
@@ -352,7 +360,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I do not see any element with id: "EIM_AlertEntitiesRelatedCasestab"
 #    Customer
     When I select menu option: "Back Office->Subjects->Customers" to call screen
-    And I enter value: "02096044844_TEST_01" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I enter value: "%0%" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     Then I see following values in table
       | VALUE             | FIELD NAME   | ROW NUMBER | SECTION NAME       |

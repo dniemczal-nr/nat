@@ -52,9 +52,9 @@ Feature: [BASE][P1] New user creation
   Scenario: Failed login to a user who is disabled
     When I can not log into application by login: "test_disabled_user" and password: "Password1"
 
-  @DNBPLATMIG-34
-  Scenario: Failed login to a user who is deleted
-    When I can not log into application by login: "test_deleted_user" and password: "Password1"
+#  @DNBPLATMIG-34
+#  Scenario: Failed login to a user who is deleted
+#    When I can not log into application by login: "test_deleted_user" and password: "Password1"
 
   @DNBPLATMIG-34
   Scenario: Login to a user with 'Force Change Password' flag

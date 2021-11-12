@@ -113,6 +113,7 @@ Feature: [BASE][P1] ODD Case Read Only
     And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    And I hove over icon element with id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon"
     And I click button with label: "Add Note"
     And I click element by id: "EIM_CaseSummaryAddNotesEIM_PopupAddNoteCancelButton2_spanicon"
     And I click icon button with hint: "Export to CSV"
@@ -126,7 +127,7 @@ Feature: [BASE][P1] ODD Case Read Only
   Scenario: Unlinking permission denied
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
 ######    Preparing Test Data
-    And I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
+    And I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click on tab with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER" in section name: "Alert Management"
@@ -187,6 +188,9 @@ Feature: [BASE][P1] ODD Case Read Only
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
     And I see warning containing message: "Your privileges do not allow you to view this screen"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    And I run test for following jira stories: "DNBPLATMIG-2845"
+    And I do not see icon button with hint: "Create Customer"
+    And I clear step specific jiras
     And Icon Button with title: "Unlink Customer from Case" is disabled
     And I click on tab with label: "Employees"
     And I see value: "Permission denied" in row: "1" in column with text: "Unlink" in section name: "Employees"

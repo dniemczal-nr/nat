@@ -13,7 +13,7 @@ Feature: [BASE][P1] WLM Batch Investigator
     Then I see menu option: "Home Page"
     Then I see menu option: "Change Password"
     Then I see menu option: "Logout"
-    #    Then I see menu option: "My Work->Home"
+    Then I see menu option: "My Work->Home"
     Then I see menu option: "My Work->My Alerts->My Active Alerts"
     Then I see menu option: "My Work->My Tasks->Daily View"
     Then I see menu option: "My Work->My Tasks->Weekly View"
@@ -25,7 +25,6 @@ Feature: [BASE][P1] WLM Batch Investigator
     Then I see menu option: "Group Work->WLM Historical Alerts"
     Then I see menu option: "Group Work->All Cases"
     Then I see menu option: "Group Work->All Minor Groups"
-    Then I see menu option: "Group Work->Transaction Worklist"
     Then I see menu option: "Back Office->Subjects->Customers"
     Then I see menu option: "Back Office->Subjects->Associated Parties"
     Then I see menu option: "Back Office->Subjects->Counterparties"
@@ -78,10 +77,11 @@ Feature: [BASE][P1] WLM Batch Investigator
   Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Check domain
     When I log into application by login: "wlm_batch_invest" and password: "Password1"
     Then I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
     When I run test for following jira stories: "DNBPLATMIG-2603"
-    And I select value: "WLM - Sanction & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I logout from application
     Then I am on login page
 
@@ -89,15 +89,17 @@ Feature: [BASE][P1] WLM Batch Investigator
   Scenario:  WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases Key actions
     When I log into application by login: "wlm_batch_invest" and password: "Password1"
     Then I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Under Investigation" from dropdown list with name: "Status"
+    And I select value: "Under Investigation" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.CASE_RO.STATUS.UNDER_INVESTIGATION.ACTIONS"
-    And I see menu option: "Group Works->All Cases"
+    And I select menu option: "Group Works->All Cases" to call screen
     And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
@@ -109,11 +111,14 @@ Feature: [BASE][P1] WLM Batch Investigator
   Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases sections
     When I log into application by login: "wlm_batch_invest" and password: "Password1"
     Then I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I select Entities tab in Assemble and View Case Information menu and go to: "Related Alerts"
+    And I select Entities tab in Assemble and View Alert Information menu and go to: "Related Alerts"
     And I click on select check box in row: "1" in section name: "Related Alerts"
     Then I click icon button with hint: "Add note"
     And I enter value: "Note" to text field: "COMMENT_TEXT" in popup section
@@ -129,7 +134,7 @@ Feature: [BASE][P1] WLM Batch Investigator
     Then I click icon button with hint: "Send Email"
     And I click button with label: "Cancel"
     And I click on select check box in row: "1" in section name: "Related Alerts"
-    Then I click icon button with hint: "Create new task and associate with selected alert(s)"
+    Then I click icon button with hint: "Create new task and associated with selected alert(s)"
     And I enter value: "test" to text field: "DESCRIPTION"
     And I enter value: "03/08/2028 12:00:00 AM" to text field: "DUEDATE"
     And I click button with label: "Save"

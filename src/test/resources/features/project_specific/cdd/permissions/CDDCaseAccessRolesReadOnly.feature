@@ -99,7 +99,7 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
-    And I select current date and time range
+    And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     And I do not see any key actions
@@ -112,9 +112,10 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
-    And I select current date and time range
+    And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    And I hove over icon element with id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon"
     And I click button with label: "Add Note"
     And I click element by id: "EIM_CaseSummaryAddNotesEIM_PopupAddNoteCancelButton2_spanicon"
     And I click icon button with hint: "Export to CSV"
@@ -128,7 +129,7 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
   Scenario: Unlinking permission denied
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
 ######    Preparing Test Data
-    And I enter value: "New" to filter field: "DNB_AML_HMPG_CDDAlerts_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
+    And I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click on tab with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER" in section name: "Alert Management"
@@ -158,7 +159,7 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
 #    And I click on link in row: "1" in field " SOURCE_TXN_NUM" in section name: "List View"
 #    Link to new Case
     And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link to New Case"
+    And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I click button with label: "Save"
@@ -173,14 +174,14 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     And I click Key Action button with label: "Assign To Me"
 #    And I select Entities tab in Assemble and View Alert Information menu and go to: "Accounts"
 #    And I click icon button with hint: "Link an account to the Alert"
-    And I click Key Action button with label: "Link to New Case"
+    And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     ## Test
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
-    And I select current date and time range
+    And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     And I do not see icon button with hint: "Send notification"
@@ -211,6 +212,7 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
+  @DNBPLATMIG-1859
   Scenario: Risc Score Analysis
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I select menu option: "Back Office->Subjects->Customers" to call screen
@@ -219,6 +221,13 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Matching Customers"
     And I click on tab with label: "CDD Risk"
-    And I click button with label: "SWITCH_VIEW_TO"
+    And I click button with text: "Score Contributions"
+    And I see section with name: "Historic CDD Scores"
+    And I see section with name: "Historic Score Contributions"
+    And I click button with text: "CDD Risk History"
+    And I click button with text: "Risk Score Analysis"
+    And I click button with text: "Score Contributions"
+    And I see section with name: "Historic CDD Scores"
+    And I see section with name: "Historic Score Contributions"
     And I logout from application
     Then I am on login page

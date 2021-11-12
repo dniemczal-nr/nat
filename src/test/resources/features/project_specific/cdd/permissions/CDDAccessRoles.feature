@@ -12,7 +12,7 @@ Feature: [BASE][P1] CDD Access Roles
   @DNBPLATMIG-2011
   Scenario:  CDD Case Write Access
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
-    #    Then I see menu option: "My Work->Home"
+    Then I see menu option: "My Work->Home"
     Then I see menu option: "My Work->My Cases->My Active Cases"
     Then I see menu option: "My Work->My Cases->Create AML Case"
     Then I see menu option: "My Work->My Tasks->Daily View"
@@ -71,8 +71,8 @@ Feature: [BASE][P1] CDD Access Roles
     And I click button with label: "Cancel"
     And I click Key Action button with label: "Link to a New Minor Group"
     And I click button with label: "Cancel"
-    And I click Key Action button with label: "Request Info"
-    And I click button with label: "Cancel"
+#    And I click Key Action button with label: "Request For Information"
+#    And I click button with label: "Cancel"
     And I logout from application
     Then I am on login page
 
@@ -85,6 +85,7 @@ Feature: [BASE][P1] CDD Access Roles
     And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    And I hove over icon element with id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon"
     And I click button with label: "Add Note"
     And I click element by id: "EIM_CaseSummaryAddNotesEIM_PopupAddNoteCancelButton2_spanicon"
     And I click icon button with hint: "Export to CSV"
@@ -102,13 +103,18 @@ Feature: [BASE][P1] CDD Access Roles
     And I click on select check box in row: "1" in section name: "Matching Cases"
     And I click button with label: "Assign"
     And I click button with label: "Cancel"
+    When I run test for following jira stories: "DNBPLATMIG-2404"
+    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    And I select value: "Norway PB" from dropdown list with name: "ORGANIZATION_UNIT"
+    Then I click button with label: "Update Case Details"
+    And I clear step specific jiras
     And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
   Scenario: Create Case
-    When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
+    When I log into application by login: "admin" and password: "password"
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
@@ -116,9 +122,6 @@ Feature: [BASE][P1] CDD Access Roles
     And I click element by id: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_spanicon"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed"
-    And I hove over icon element with id: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_dd_icon"
-    And I click element by id: "EIM_buttonSection_1CDD_CreateCaseOneClickEIM_Toolbar_Item_1684_button30_spanicon"
     And I see success containing message: "Workflow action completed"
     And I logout from application
     Then I am on login page
@@ -133,17 +136,14 @@ Feature: [BASE][P1] CDD Access Roles
     And I select current date to
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Cases"
-    When I run test for following jira stories: "DNBPLATMIG-2404"
-    And I select value: "Chile PB" from dropdown list with name: "ORGANIZATION_UNIT" in popup section
-    Then I click button with label: "Update Case Details"
-    And I clear step specific jiras
     And I click icon button with hint: "Send notification"
     And I enter value: "Aml Investigator" to text field: "USER_NAME"
-    And I select value: "Prg-NR_Norway_PB_ODD_Case-DNB" from dropdown list with name: "GROUP_ID"
+    And I select value: "Prg-NR_Norway_PB_ODD-DNB" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AssignUserNameResults" in section name: "Matching Users"
+    And I click on link in row: "1" in field "cell_EIM_SelectEIMUserResults_userName_1" in section name: "Matching Users"
     And I enter value: "test" to text field: "NOTIFICATION"
     And I click button with label: "Send"
+    And I click on select check box in row: "1" in section name: "Matching Cases"
     And I click icon button with hint: "Send Email"
     And I enter value: "test@baesystems.com" to text field: "USER_EMAIL"
     And I enter value: "test" to text field: "MESSAGE_BODY"
@@ -186,12 +186,12 @@ Feature: [BASE][P1] CDD Access Roles
     When I log into application by login: "admin" and password: "password"
     Then I select menu option: "Back Office->Subjects->Customers" to call screen
     And I click button with label: "Clear"
-    And I enter value: "Jens%" to text field: "CUSTOMER_NAME"
+    And I enter value: "%a%" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
+    And I store value in field: "CUSTOMER_SOURCE_REF_ID" in row: "1" in section name: "Matching Customers"
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Matching Customers"
     And I click on tab with label: "CDD Risk"
     And I store value in field: "PERFORMED_BY"
-    And I store value in field: "CUSTOMER_SOURCE_REF_ID" in row: "1" in section name: "Matching Customers"
     And I see value: "[PERFORMED_BY]" in column: "cell_CDD_PerformedBy" in row: "1" in section name: "Customer CDD Risk History"
     And I see value: "[PERFORMED_BY]" in column: "cell_CDD_PerformedBy_1" in row: "1" in section name: "Customer CDD Risk History"
     And I click on tab with label: "Alerts"

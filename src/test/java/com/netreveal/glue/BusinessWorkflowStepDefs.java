@@ -157,6 +157,23 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         genericStep.iWaitHereForSeconds("2");
     }
 
+    /**
+     * It clicks value e.g. AML - Suspicious Activity in toolbar button with hint: "Create New Case"
+     * <p>HTML snippet to inspect: {@code <a title="Select View" class="menuClickPoint"
+     * id="EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon">
+     * <img src="/netreveal/imgs/empty.gif" "="" border="0" alt="Select View">
+     * </a>}</p>
+     *
+     * @param title e.g. title="Create New Case" or title="[CASE_ID]"
+     * @param value e.g. value="AML - Suspicious Activity" or title="[CASE_ID]"
+     * @throws Throwable exception
+     */
+    @And("^I hove toolbar button with name: \"([^\"]*)\" and select value: \"([^\"]*)\"$")
+    public void iHoveOverToolbarButtonAndClickselectedValue(String title, String value) throws Throwable {
+        genericStep.iHoveOverToolbarButton(title);
+        genericStep.iClickElementWithLabel(value);
+    }
+
     private void iRunGenericActionBlock(String reason, boolean backToDetails) throws Throwable {
         if (genericStep.utils.getVariable("DATA_SOURCE_NAME") == null
                 || genericStep.utils.getVariable("ALERT_IDENTIFIER") == null) {
@@ -271,9 +288,9 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         genericStep.iEnterValueToTextField(assignTo, "USER_NAME");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "DNB_WLM_AlertUserNameResults", "Matching Users");
-        if (backToDetails) {
-            genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
-        }
+        //        if (backToDetails) {
+        //            genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
+        //        }
     }
 
     /**
@@ -516,9 +533,9 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
             default:
                 throw new Exception("Unknown action.");
         }
-        genericStep.iClickOnTabWithLabel("Alert Details");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iSeeValueInFieldWithLabel(statusOut, "STATUS_RESOURCE_KEY");
+        //        genericStep.iClickOnTabWithLabel("Alert Details");
+        //        genericStep.iWaitHereForSeconds("1");
+        //        genericStep.iSeeValueInFieldWithLabel(statusOut, "STATUS_RESOURCE_KEY");
     }
 
     private void iRunGenericActionUnlink(boolean backToDetails) throws Throwable {
@@ -577,7 +594,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         genericStep.iWaitHereForSeconds("1");
         genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iSelectValueFromDropdownListWithName("DNB_AML_HomePage", "HOME_PAGE_ID");
+        genericStep.iSelectValueFromDropdownListWithName("DNB_GenericHomePage", "HOME_PAGE_ID");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iStoreValueInField("LOGIN");
         genericStep.iClickOnLinkWithText("Save");
@@ -595,8 +612,51 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         //        genericStep.iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
         //        genericStep.iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
         //        genericStep.iClickOnTabWithLabel("Grant");
+    }
 
-
+    /**
+     * I create new user with many groups
+     *
+     * @param login     e.g. login="Request Block"
+     * @param firstName e.g. firstName="New"
+     * @param lastName  e.g. lastName="Blocked"
+     * @param password  e.g. password="Transaction Information Required"
+     * @param groups     e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
+     * @throws Throwable exception
+     */
+    @And("^I create user with login: \"([^\"]*)\", firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", password: \""
+            + "([^\"]*)\", groups: \"([^\"]*)\"$")
+    public void iCreateNewUserWithManyGroups(String login, String firstName, String lastName, String password,
+                                             String groups) throws Throwable {
+        genericStep.iSelectMenuOptionToCallPage("Administration->Authentication->Create User");
+        genericStep.iEnterValueToTextField(login, "LOGIN");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(password, "PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(password, "CONFIRM_PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(firstName, "FIRST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName("DNB_GenericHomePage", "HOME_PAGE_ID");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iStoreValueInField("LOGIN");
+        genericStep.iClickOnLinkWithText("Save");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickElementWithLabel("Groups");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValuesFromListWithName(groups, "LIST_FROM");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonToMoveFromLeftToRigth();
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        //        genericStep.iClickOnTabWithLabel("Roles");
+        //        genericStep.iClickIconButtonWithHint("Add New Role");
+        //        genericStep.iSelectValueFromDropdownListWithName("DNB WLM Approver","ROLE_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+        //        genericStep.iClickOnTabWithLabel("Grant");
     }
 
     /**
@@ -624,7 +684,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         genericStep.iWaitHereForSeconds("1");
         genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iSelectValueFromDropdownListWithName("DNB_AML_HomePage", "HOME_PAGE_ID");
+        genericStep.iSelectValueFromDropdownListWithName("DNB_GenericHomePage", "HOME_PAGE_ID");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickOnLinkWithText("Save");
         genericStep.iWaitHereForSeconds("1");

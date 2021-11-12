@@ -15,3 +15,15 @@ Feature: [CDD][P2] Investigator HomePage
     And I enter value: "Altinn Accepted" to filter field: "Status"
     And I do not see any value in column name: "Status" in section: "Case List"
     Then I logout from application
+
+  @DNBPLATMIG-2605
+  Scenario: Home page - WLM Alerts CDD/ODD tab - missing data
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "WLM Alerts CDD/ODD"
+    And I see following columns in section
+      | COLUMN NAME   | SECTION NAME       |
+      | Customer ID   | WLM Alerts CDD/ODD |
+      | Customer Name | WLM Alerts CDD/ODD |
+      | Alert Date    | WLM Alerts CDD/ODD |
+      | Input Data    | WLM Alerts CDD/ODD |
+    Then I logout from application

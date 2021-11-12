@@ -148,6 +148,116 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         utils.putVariable(value, searchedValue);
     }
 
+    /**
+     * It executes database query based on the queryName parameter and saves result (single column value)
+     * to the replacement container.
+     * Additional conditions can be added by passing parameters in curly brackets separated by commas.
+     * NOTE: Number of additional parameters must match additional parameters configured in query properties file.
+     * <p>
+     * For examples step:
+     * Then I select value: "ALERT_KEY" from "SELECT_ALERT_HEADER" where "{WSR181122000000001034},{Y}"
+     * will execute query called SELECT_ALERT_HEADER and put result into replacement container to variable ALERT_KEY
+     * <p>
+     * Queries definitions are stored in the queries.properties file.
+     *
+     * @param value     e.g. value="ALERT_KEY"
+     * @param queryName e.g. queryName="SELECT_ALERT_HEADER"
+     * @param stepCondition e.g. condition="{WSR181122000000001034},{Y}"
+     *
+     * @throws Throwable exception
+     * @throws SQLException exception
+     * @throws IOException  exception
+     */
+    @Given("^I select value: \"([^\"]*)\" from \"([^\"]*)\" having \"([^\"]*)\"$")
+    public void iSelectValueFromHaving(String value, String queryName, String stepCondition) throws Throwable,
+            SQLException, IOException {
+        //Create Statement Object
+        String stmCondition = "";
+        if (!stepCondition.isEmpty()) {
+            stmCondition = " HAVING \n" + stepCondition;
+        }
+
+        PreparedStatement stm = DatabaseConnection.connection
+                .prepareStatement(Queries.getQuery(queryName) + stmCondition);
+
+        // Execute the SQL Query. Store results in ResultSet
+        ResultSet rs = stm.executeQuery();
+        // Check if query returns any data
+        assertThat(rs.next()).isTrue();
+
+        // Search for index of the requested column
+        int columnNo;
+        boolean columnFound = false;
+        ResultSetMetaData rsmd = rs.getMetaData();
+        // SQL Indexing starting with 1 (not 0).
+        for (columnNo = 1; columnNo <= rsmd.getColumnCount(); columnNo++) {
+            if (rsmd.getColumnName(columnNo).equals(value)) {
+                columnFound = true;
+                break;
+            }
+        }
+        assertThat(columnFound).isTrue();
+
+        String searchedValue = rs.getString(columnNo);
+        utils.putVariable(value, searchedValue);
+    }
+
+    /**
+     * It executes database query based on the queryName parameter and saves result
+     * (single column value) to the replacement container.
+     * Additional conditions can be added by passing parameters in curly brackets separated by commas.
+     * PLEASE NOTE: Number of additional parameters must
+     * match additional parameters configured in query properties file.
+     * <p>
+     * For examples step:
+     * Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
+     * will execute query called SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS and put result into replacement container
+     * to variable CUSTOMER_ID
+     * <p>
+     * Queries definitions are stored in the queries.properties file.
+     *
+     * @param value     e.g. value="CUSTOMER_ID"
+     * @param queryName e.g. queryName="SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS"
+     * @param stepCondition e.g. condition="COUNT(account_id) > 1"
+     *
+     * @throws Throwable exception
+     * @throws SQLException exception
+     * @throws IOException  exception
+     */
+    @Given("^I select value: \"([^\"]*)\" from \"([^\"]*)\" having condition \"([^\"]*)\"$")
+    public void iSelectValueFromHavingCondition(String value, String queryName, String stepCondition) throws Throwable,
+            SQLException, IOException {
+        //Create Statement Object
+        String stmCondition = "";
+        if (!stepCondition.isEmpty()) {
+            stmCondition = " HAVING \n" + stepCondition;
+        }
+
+        PreparedStatement stm =
+                DatabaseConnection.connection.prepareStatement(Queries.getQuery(queryName) + stmCondition);
+
+        // Execute the SQL Query. Store results in ResultSet
+        ResultSet rs = stm.executeQuery();
+        // Check if query returns any data
+        assertThat(rs.next()).isTrue();
+
+        // Search for index of the requested column
+        int columnNo;
+        boolean columnFound = false;
+        ResultSetMetaData rsmd = rs.getMetaData();
+        // SQL Indexing starting with 1 (not 0).
+        for (columnNo = 1; columnNo <= rsmd.getColumnCount(); columnNo++) {
+            if (rsmd.getColumnName(columnNo).equals(value)) {
+                columnFound = true;
+                break;
+            }
+        }
+        assertThat(columnFound).isTrue();
+
+        String searchedValue = rs.getString(columnNo);
+        utils.putVariable(value, searchedValue);
+    }
+
     @Given("^I select all values from \"([^\"]*)\" where \"([^\"]*)\"$")
     public void iSelectAllValuesFromWhere(String queryName, String condition) throws Throwable {
         //Create Statement Object

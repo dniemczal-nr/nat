@@ -11,15 +11,17 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
   @DNBPLATMIG-981
   Scenario:  Activities section - invisible to non-Norwegian status
     And I log into application by login: "admin" and password: "password"
-    And I create new AML Case with narrativeCase: "Test for Activities tab", type: "AML", organizationUnit: "Norway Eiendom"
-    And I link Case to New Customer as Main Subject with customerId: "10801050000"
+    And I create new AML Case with narrativeCase: "Test for Activities tab", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
+    And I link Case to New Customer as Main Subject with customerId: "[CUSTOMER_ID]"
     When I run test for following jira stories: "DNBPLATMIG-1041"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
     And I click icon button with hint: "Link an account to the Case"
-    And I enter value: "REFACCTEST38720090105" to text field: "ACCOUNT_SOURCE_REF_ID"
+    And I enter value: "* " to text field: "ACCOUNT_SOURCE_REF_ID"
     And I click button with label: "Search"
     When I run test for following jira stories: "DNBPLATMIG-1070,DNBPLATMIG-1101"
-    And I click on link in row: "1" in field "ACCOUNT_SOURCE_REF_ID" in section name: "Matching Accounts"
+    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I click button with label: "Save" in section name: "Matching Accounts"
     And I click icon button with hint: "Account Role", in row: "1" in field " ACCOUNT_ROLE" in section name: "Accounts"
     And I select value: "Prokura" from dropdown list with name: "ACCOUNT_ROLE"
     And I click element by id: "Save"
@@ -114,29 +116,36 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
   @DNBPLATMIG-1070
   Scenario:  Activities section - There is possibility to choose change Account Role of a account that we add to a case
     And I log into application by login: "admin" and password: "password"
-    And I create new AML Case with narrativeCase: "Test for Activities tab2", type: "AML", organizationUnit: "Norway Eiendom"
+    And I create new AML Case with narrativeCase: "Test for Activities tab2", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
+    And I link Case to New Customer as Main Subject with customerId: "[CUSTOMER_ID]"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
     And I click icon button with hint: "Link an account to the Case"
-    And I enter value: "REFACCTEST56320090105" to text field: "ACCOUNT_SOURCE_REF_ID"
+    And I enter value: "* " to text field: "ACCOUNT_SOURCE_REF_ID"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "ACCOUNT_SOURCE_REF_ID" in section name: "Matching Accounts"
-    And I see value: "144010500 - AMERIRESOURCE TECHNOLOGIES INC-Z2X" in field: " PERSON_ORG_NAME"
+    And I store value in field: "ACCOUNT_SOURCE_REF_ID" in row: "1" in section name: "Matching Accounts"
+    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I click button with label: "Save" in section name: "Matching Accounts"
     And I click icon button with hint: "Account Role", in row: "1" in field " ACCOUNT_ROLE" in section name: "Accounts"
     And I select value: "Fullmakt" from dropdown list with name: "ACCOUNT_ROLE"
     And I click element by id: "Save_spanicon"
     And I see value: "Fullmakt" in field: " ACCOUNT_ROLE"
-    And I link Case to New Customer as Main Subject with customerId: "10801050000"
+    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 0"
+    And I link Case to New Customer as Main Subject with customerId: "[CUSTOMER_ID]"
+    And I store value in field: " CUSTOMER_NAME" in row: "2" in section name: "Customers"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
     And I click icon button with hint: "Person/Org Number", in row: "1" in field " PERSON_ORG_NAME" in section name: "Accounts"
-    And I select value: "10801050000 - ABD ABD AL HAFIZ" from dropdown list with name: "PERSON_ORG_NAME"
+    And I select part of value: "[ CUSTOMER_NAME]" from dropdown list with name: "PERSON_ORG_NAME"
     And I click element by id: "Save_spanicon"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I create Altinn Report with caseReasons: "Annet"
-    And I click Key Action button with label: "Submit to Altinn"
+    And I run test for following jira stories: "DNBPLATMIG-2952"
+    And I create Altinn Report with caseReasons: "Blanding av person-/firmatransaksjoner"
+    And I click AML Key Action button with label: "Submit to Altinn"
     And I click button with label: "Submit"
     When I run test for following jira stories: "DNBPLATMIG-1638"
     And I go to Altinn Form
-    And I see value: "REFACCTEST56320090105" in Altinn Form
+    And I see value: "[ACCOUNT_SOURCE_REF_ID]" in Altinn Form
     And I see value: "Fullmakt" in Altinn Form
+    And I see value: "Blanding av person-/firmatransaksjoner" in Altinn Form
+    And I clear step specific jiras
     And I logout from application
     Then I am on login page

@@ -22,7 +22,7 @@ Feature: [CDD][P1] Processing - Replacement Container
     And I go to Home Page
     And I click on tab with label: "ODD Alerts"
     And I enter value: "New" to filter field: "Status"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Link To New Case"
     And I do not see any value in field: "ALTERNATE_CASE_ID" in section name: "Create Case"

@@ -26,7 +26,7 @@ Feature: [WLM][P2] Verification of filtering on the transaction screen
     And I enter value: "<RECEIVER_BIC>" to text field: "AT_TXN_RECEIVER_BIC"
     And I enter value: "<CURRENCY>" to text field: "AT_TXN_CURRENCY"
     And I enter value: "<MESSAGE_TYPE>" to text field: "AT_MESSAGE_TYPE"
-    And I click button with label: "Search"
+    #    And I click button with label: "Search"
     # check if the search return any row in the list
     And I see at least: "<MIN_ROW_COUNT>" rows in section name: "Selected Transactions"
     # assign alert to me

@@ -11,8 +11,8 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
   @DNBPLATMIG-2154
   Scenario:  Alert Comment - Alert comment copied to Case (Link to New Case)
     When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "Automated Test", type: "AML", organizationUnit: "Norway Eiendom", score: "99"
-    And I click button with label: "Assign"
+    And I create new Alert with alertDescription: "Automated Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+    And I click button with label: "Reassign"
     And I select value: "Other" from dropdown list with name: "REASON_CODE"
     And I enter value: "Test assign" to text field: "COMMENT"
     And I click button with label: "Save"
@@ -26,7 +26,7 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     And I click button with label: "Search"
     And I see value: "Test assign" in field: "cell_EIM_AuditComment" in row: "1" in section id: "EIM_AlertAuditLogResults"
     And I see value: "Other" in field: "cell_EIM_AuditReason" in row: "1" in section id: "EIM_AlertAuditLogResults"
-    And I click button with label: "Assign"
+    And I click button with label: "Reassign"
     And I select value: "Alert Ready For Treatment" from dropdown list with name: "REASON_CODE"
     And I enter value: "Test for treatment" to text field: "COMMENT"
     And I click button with label: "Save"
@@ -90,7 +90,7 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
   Scenario:  Alert Comment - Alert comment copied to Case (toolbar button)
     And I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "Automated Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I click button with label: "Assign"
+    And I click button with label: "Reassign"
     And I select value: "Re-assign in absence" from dropdown list with name: "REASON_CODE"
     And I enter value: "Re-assign in absence test" to text field: "COMMENT"
     And I click button with label: "Save"
@@ -103,7 +103,7 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     And I click button with label: "Search"
     And I see value: "Re-assign in absence test" in field: "cell_EIM_AuditComment" in row: "1" in section id: "EIM_AlertAuditLogResults"
     And I see value: "Re-assign in absence" in field: "cell_EIM_AuditReason" in row: "1" in section id: "EIM_AlertAuditLogResults"
-    And I click button with label: "Assign"
+    And I click button with label: "Reassign"
     And I select value: "Other" from dropdown list with name: "REASON_CODE"
     And I enter value: "other test" to text field: "COMMENT"
     And I click button with label: "Save"
@@ -127,8 +127,8 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
   @DNBPLATMIG-622
   Scenario:  Alert Comment - Alert comment copied to Case (one click)
     When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "Automated Test", type: "AML", organizationUnit: "Norway Eiendom", score: "99"
-    And I click button with label: "Assign"
+    And I create new Alert with alertDescription: "Automated Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+    And I click button with label: "Reassign"
     And I select value: "Other" from dropdown list with name: "REASON_CODE"
     And I enter value: "other test" to text field: "COMMENT"
     And I click button with label: "Save"
@@ -141,7 +141,7 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     And I click button with label: "Search"
     And I see value: "other test" in field: "cell_EIM_AuditComment" in row: "1" in section id: "EIM_AlertAuditLogResults"
     And I see value: "Other" in field: "cell_EIM_AuditReason" in row: "1" in section id: "EIM_AlertAuditLogResults"
-    And I click button with label: "Assign"
+    And I click button with label: "Reassign"
     And I select value: "Re-assign in absence" from dropdown list with name: "REASON_CODE"
     And I enter value: "Re-assign in absence test" to text field: "COMMENT"
     And I click button with label: "Save"

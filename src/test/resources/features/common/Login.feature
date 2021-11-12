@@ -10,6 +10,7 @@ Feature: [BASE][P1] Login verification
     Given I open environment
 
   @DNBPLATMIG-34
+  @DNBPLATMIG-test
   Scenario: A test for NetReveal Login
     When I am on login page
     When I log into application by login: "admin" and password: "password"

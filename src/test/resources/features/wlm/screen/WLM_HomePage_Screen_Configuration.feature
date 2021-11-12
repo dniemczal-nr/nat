@@ -188,18 +188,18 @@ Feature: [WLM][P3] Home page configuration
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-355
-  Scenario:  Alerts highlighting based on the cutoff time. Time crossed.
-    When I log into application by login: "homepage_highlighting" and password: "Password1"
-    And I search for alert on home page related message: "AT#T#2019#FOT_DS_DNBPLATMIG355_GREENALERT_01"
-    And I see no warning background in row: "1" for field: "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-355
-  Scenario:  Alerts highlighting based on the cutoff time. Time crossed.
-    When I log into application by login: "homepage_highlighting" and password: "Password1"
-    Then I search for alert on home page related message: "AT#T#2019#FOT_DS_DNBPLATMIG355_REDALERT_01"
-    And I see warning background in row: "1" for field: "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I logout from application
-    Then I am on login page
+#  @DNBPLATMIG-355
+#  Scenario:  Alerts highlighting based on the cutoff time. Time crossed.
+#    When I log into application by login: "homepage_highlighting" and password: "Password1"
+#    And I search for alert on home page related message: "AT#T#2019#FOT_DS_DNBPLATMIG355_GREENALERT_01"
+#    And I see no warning background in row: "1" for field: "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+#    And I logout from application
+#    Then I am on login page
+#
+#  @DNBPLATMIG-355
+#  Scenario:  Alerts highlighting based on the cutoff time. Time crossed.
+#    When I log into application by login: "homepage_highlighting" and password: "Password1"
+#    Then I search for alert on home page related message: "AT#T#2019#FOT_DS_DNBPLATMIG355_REDALERT_01"
+#    And I see warning background in row: "1" for field: "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+#    And I logout from application
+#    Then I am on login page

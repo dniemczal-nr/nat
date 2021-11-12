@@ -27,6 +27,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
     When I log into application by login: "wlm_batch_workflow" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
+    And I click button with label: "Clear"
     And I see section with name: "Search for WLM Alerts"
     And I see section with name: "Matching WLM Alerts"
     And I see following values in dropdown field
@@ -38,6 +39,6 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
     And I click button with label: "Clear"
     And I select current date to
     And I click button with label: "Search"
-    And I see any value in field: "ALERT_IDENTIFIER" in row: "1" in section: "Matching WLM Alerts"
+    And I see any value in field: "ALERT_IDENTIFIER" in row: "1" in section: "outerSectionWLM_AlertsSearchResults"
     And I logout from application
     Then I am on login page

@@ -58,7 +58,7 @@ Feature: [BASE][P1] ODD Access Roles
   @DNBPLATMIG-2011
   Scenario:  Key Actions for Cases
     When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
-    Then I create new Case from Home Page by toolbar button with caseNarrative: "Test", type: "CDD - ODD", organizationUnit: "Chile LC"
+    Then I create new Case from Home Page by toolbar button with caseNarrative: "Test", type: "CDD - ODD", organizationUnit: "Norway Eiendom"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NON_NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
     And I logout from application
     Then I am on login page
@@ -72,7 +72,8 @@ Feature: [BASE][P1] ODD Access Roles
     And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
-    And I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_AddNoteNav8_spanicon"
+    And I hove over icon element with id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon"
+    And I click icon button with hint: "Add Note"
     And I click element by id: "EIM_CaseSummaryAddNotesEIM_PopupAddNoteCancelButton2_spanicon"
     And I click icon button with hint: "Export to CSV"
     And I logout from application
@@ -93,24 +94,28 @@ Feature: [BASE][P1] ODD Access Roles
     And I click on link in row: "1" in field "cell_EIM_AssignUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
     And I see success containing message: "Workflow action completed"
-    And I see value: "ODD Case_Alert" in field: "ASSIGNED_TO " in row: "1" in section name: "Matching Cases"
+    And I see value: "ODD Case_Alert" in field: " ASSIGNED_TO" in row: "1" in section name: "Matching Cases"
     And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-2368
   @DNBPLATMIG-2011
   Scenario: Create Case
-    When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
+    When I log into application by login: "admin" and password: "password"
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
+    And I run test for following jira stories: "DNBPLATMIG-3000"
+    And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
+    And I see value: "CDD - Customer Acceptance" in text field: "pairRight fieldspan_AML__TypeSubType_RO_v32 "
+    And I clear step specific jiras
     And I see success containing message: "Workflow action completed"
     And I click element by id: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_spanicon"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I see success containing message: "Workflow action completed"
     And I hove over icon element with id: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_dd_icon"
-    And I click element by id: "EIM_buttonSection_1CDD_CreateCaseOneClickEIM_Toolbar_Item_1684_button30_spanicon"
+    And I click element by id: "EIM_buttonSection_1AML_M_CreateCaseOneClickEIM_Toolbar_Item_1684_button15_spanicon"
     And I see success containing message: "Workflow action completed"
     And I logout from application
     Then I am on login page
@@ -130,7 +135,7 @@ Feature: [BASE][P1] ODD Access Roles
     And I click icon button with hint: "Send notification"
     And I enter value: "ODD Case_Alert" to text field: "USER_NAME"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AssignUserNameResults" in section name: "Matching Users"
+    And I click on link in row: "1" in field "cell_EIM_SelectEIMUserResults_userName_1" in section name: "Matching Users"
     And I enter value: "test" to text field: "NOTIFICATION"
     And I click button with label: "Send"
     And I see success containing message: "Workflow action completed"
@@ -156,7 +161,7 @@ Feature: [BASE][P1] ODD Access Roles
   Scenario: Risc Score Analysis
     When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
     Then I select menu option: "Back Office->Search Customer Score" to call screen
-    And I enter value: "02096044844_TEST_01" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I enter value: "%0%" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field " CUSTOMER_SOURCE_REF_ID" in section name: "Result"
     And I click on link with text: "Risk Score Analysis"

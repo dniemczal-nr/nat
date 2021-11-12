@@ -19,8 +19,8 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I wait here for: "3" seconds
     And I see value: "Triage" in field: "STATUS_RESOURCE_KEY"
     When I run test for following jira stories: "DNBPLATMIG-406"
-    And I click Key Action button with label: "Request for Information"
-    And I select value: "Further Information Received from BU" from dropdown list with name: "REASON_CODE"
+    And I click AML Key Action button with label: "Request for Information"
+    And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I see value: "Awaiting Information" in field: "STATUS_RESOURCE_KEY"
@@ -32,7 +32,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I click button with label: "Save"
     And I see value: "Triage" in field: "STATUS_RESOURCE_KEY"
     When I run test for following jira stories: "DNBPLATMIG-478,DNBPLATMIG-407,DNBPLATMIG-405,DNBPLATMIG-409"
-    And I click Key Action button with label: "Close"
+    And I click AML Key Action button with label: "Close"
     And I see following values in dropdown field
       | VALUE                                                          | DROPDOWN FIELD NAME |
       | Customer behavior appears normal.                              | REASON_CODE         |
@@ -59,16 +59,16 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I enter value: "Test reopen" to text field: "COMMENT"
     And I click button with label: "Save"
     When I run test for following jira stories: "DNBPLATMIG-737,DNBPLATMIG-738"
-    And I click Key Action button with label: "Link To New Case"
+    And I click AML Key Action button with label: "Link To New Case"
     And I enter value: "Test Case" to text field: "CASE_NARRATIVE"
     When I run test for following jira stories: "DNBPLATMIG-738,DNBPLATMIG-801"
     And I see value: "Norway Eiendom" in dropdown list with name: "ORGANIZATION_UNIT"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I click button with label: "Save"
     When I run test for following jira stories: "DNBPLATMIG-760"
-    And I create new Alert with alertDescription: "testAMLAlerts1", type: "AML", organizationUnit: "Norway Eiendom", score: "99"
-    And I create new Alert with alertDescription: "testAMLAlerts2", type: "AML", organizationUnit: "Norway Eiendom", score: "99"
-    And I create new Alert with alertDescription: "testAMLAlerts3", type: "AML", organizationUnit: "Norway Eiendom", score: "99"
+    And I create new Alert with alertDescription: "testAMLAlerts1", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+    And I create new Alert with alertDescription: "testAMLAlerts2", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+    And I create new Alert with alertDescription: "testAMLAlerts3", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerId: "10801050000"
     And I click element with label: "Alert Details"
     And I store value in field: "ALERT_IDENTIFIER"
@@ -77,7 +77,8 @@ Feature: [AML][P2] Processing - Changes on Alert
     When I run test for following jira stories: "DNBPLATMIG-548,DNBPLATMIG-717,DNBPLATMIG-577,DNBPLATMIG-791,DNBPLATMIG-834,DNBPLATMIG-878"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
-    And I click section with label: "Supplementary Attributes"
+    And I click button with label: "Clear"
+    And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     When I run test for following jira stories: "DNBPLATMIG-548,DNBPLATMIG-717,DNBPLATMIG-577,DNBPLATMIG-791,DNBPLATMIG-834,DNBPLATMIG-878,DNBPLATMIG-938"
     And I see following values in dropdown field
@@ -142,9 +143,10 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     When I run test for following jira stories: "DNBPLATMIG- 878,DNBPLATMIG-787,DNBPLATMIG-778"
     And I store value in field: "ALERT_IDENTIFIER"
+    And I click on tab with label: "Alert Management"
     And I see value: "admin lastname" in field: "ASSIGNED_TO"
     And I click Key Action button with label: "Request for Information"
-    And I select value: "Further Information Received from BU" from dropdown list with name: "REASON_CODE"
+    And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I see value: "Awaiting Information" in field: "STATUS_RESOURCE_KEY"
@@ -171,7 +173,7 @@ Feature: [AML][P2] Processing - Changes on Alert
 #    And I click on link with text: "00020806017000013842621"
 #    And I see page with title: "EIM: Transaction:"
 #    And I click icon button with hint: "[Alt+B] Back"
-#    And I click Key Action button with label: "Link to New Case"
+#    And I click Key Action button with label: "Link To New Case"
 #    And I enter value: "tester" to text field: "CASE_NARRATIVE"
 #    And I click button with label: "Save"
 #    And I see value: "WLM Denmark" in dropdown list with name: "ORGANIZATION_UNIT"
@@ -184,8 +186,9 @@ Feature: [AML][P2] Processing - Changes on Alert
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
+    And I click button with label: "Clear"
     And I enter value: "01/01/2000" to text field: "CREATION_TIMESTAMP_FROM"
-    And I click section with label: "Supplementary Attributes"
+    And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "BEDRIFT UTLAND" from dropdown list with name: "CUSTOMER_SEGMENT_2"
     And I click element with label: "Search"
     And I see following columns in section
@@ -197,11 +200,11 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I enter value: "SME" to text field: "CUSTOMER_SEGMENT"
     And I click element with label: "Search"
     When I run test for following jira stories: "DNBPLATMIG-929"
-    And I create new Alert with alertDescription: "Test", type: "AML", organizationUnit: "Norway Eiendom", score: "99"
+    And I create new Alert with alertDescription: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "HABIB AL-LOUBIRI HABIB"
     And I link Case to Alert
-    And I see value: "AL-LOUBIRI HABIB, HABIB" in field: "CASE_NAME"
-    And I create new Alert with alertDescription: "Test1", type: "AML", organizationUnit: "Norway Eiendom", score: "99"
+    And I see value: "HABIB AL-LOUBIRI HABIB" in field: "CASE_NAME"
+    And I create new Alert with alertDescription: "Test1", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "AMOS MIDZI BERNARD"
     And I click on link with text: "Alert Details"
     And I click Key Action button with label: "Link To New Case"
@@ -221,7 +224,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
-    And I click section with label: "Supplementary Attributes"
+    And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "SM" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"

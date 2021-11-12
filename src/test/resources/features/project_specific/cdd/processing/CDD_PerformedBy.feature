@@ -17,6 +17,9 @@ Feature: [CDD][P2] Processing - Performed By
     And I see value: "View" in row: "1" in field with header: "RT XML Report" in section name: "Customer CDD Risk History"
     And I clear step specific jiras
     And I click button with label: "Rescore"
+    When I run test for following jira stories: "DNBPLATMIG-2962"
+    And I see element with label: "Warning: A new score will be calculated one minute after you click the submit button."
+    And I clear step specific jiras
     And I enter value: "New Rescore" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section
     And I wait and refresh after rescore

@@ -17,6 +17,8 @@ Feature: [CDD][P2] CDD-ODD - Main Alert Screen
     And I click popup with hint: "CDD Risk", in row: "1" in field "CDD_RISK_POPUP" in section name: "CDD Alerts"
     And I click button with label: "Close" in popup section
     Then I clear step specific jiras
+    And I enter value: "New" to filter field: "Status"
+    And I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
     And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "CDD Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     When I run test for following jira stories: "DNBPLATMIG-1660"
@@ -28,7 +30,7 @@ Feature: [CDD][P2] CDD-ODD - Main Alert Screen
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I store value in field: "CUSTOMER_SOURCE_REF_ID" in row: "1" in section name: "Customers"
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Customers"
-    And I create new Case from Customer by toolbar button with caseNarrative: "Test", type: "AML", organizationUnit: "Norway Eiendom"
+    And I create new Case from Customer by toolbar button with caseNarrative: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I create Altinn Report with caseReasons: "Annet"
     And I go to Home Page
     ## ---- CDD PART ----

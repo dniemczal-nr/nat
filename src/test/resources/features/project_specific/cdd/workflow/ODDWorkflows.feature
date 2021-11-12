@@ -17,7 +17,7 @@ Feature: [BASE][P1] ODD Workflow
     And I see alert status: "New"
     When I run test for following jira stories: "DNBPLATMIG-1826"
     And I click Key Action button with label: "Assign"
-    And I enter value: "test 1" to text field: "USER_NAME"
+    And I enter value: "%test 1%" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
@@ -29,7 +29,7 @@ Feature: [BASE][P1] ODD Workflow
     And I see alert status: "Under Investigation"
     And I see value: "aml analyst" in field: "ASSIGNED_TO"
     And I click Key Action button with label: "Assign"
-    And I enter value: "test 1" to text field: "USER_NAME"
+    And I enter value: "%test 1%" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
@@ -95,7 +95,7 @@ Feature: [BASE][P1] ODD Workflow
     Then I am on login page
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     Then I click on tab with label: "ODD SAR flagged"
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_StatusName_filterCell_0"
+    When I enter value: "New" to filter field: "Status"
     When I enter value: "Cust_Name" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_CustomerName_filterCell_0"
     When I enter value: "Alert_Identifier" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_AlertIdentifier_filterCell_0"
     When I enter value: "Cust_Id" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_CustomerId_filterCell_0"
@@ -110,9 +110,9 @@ Feature: [BASE][P1] ODD Workflow
     When I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I click Key Action button with label: "Assign To Me"
-    And I see case status: "Under Investigation"
-    And I run test for following jira stories: "DNBPLATMIG-2583"
-    And I click Key Action button with label: "Link to New Case"
+    And I see alert status: "Under Investigation"
+    And I run test for following jira stories: "DNBPLATMIG-2583,DNBPLATMIG-2876"
+    And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
     And I enter value: "BA86762" to text field: "DNB_REPORTING_EMPLOYEE"
     And I enter value: "Internal" to text field: "DNB_REPORTING_EXTERNAL_INST"
@@ -135,8 +135,7 @@ Feature: [BASE][P1] ODD Workflow
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "ODD Alerts"
     When I enter value: "New" to filter field: "Status"
-    And I store value in field: "ALERT_IDENTIFIER" in row: "2" in section name: "CDD Alerts"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Close"
     And I see value: "Customer Accepted" in dropdown list with name: "REASON_CODE"
@@ -159,5 +158,21 @@ Feature: [BASE][P1] ODD Workflow
     And I enter value: "01/09/2033" to text field: "DUE_DATE"
     And I click button with label: "Save"
     And I do not see button with label: "Assign To Me"
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-2324
+  Scenario: Customer is implicated automatically on case created on ODD alert
+    Then I am on login page
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "ODD Alerts"
+    When I enter value: "Under Investigation" to filter field: "Status"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
+    And I click Key Action button with label: "Assign To Me"
+    And I click Key Action button with label: "Link To New Case"
+    And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
+    And I click button with label: "Save"
+    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section name: "Customers"
     And I logout from application
     Then I am on login page

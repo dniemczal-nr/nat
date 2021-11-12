@@ -40,11 +40,10 @@ Feature: [BASE][P1] ODD Workflow
     And I see alert status: "Under Investigation"
     And I click on tab with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER"
-    And I see value: "admin lastname" in field: "ASSIGNED_TO"
+    And I see value: "aml analyst" in field: "ASSIGNED_TO"
     And I clear step specific jiras
     And I see alert status: "Under Investigation"
-    And I click Key Action button with label: "Link to New Case"
-    And I click button with label: "Save"
+    And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"

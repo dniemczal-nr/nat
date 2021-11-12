@@ -38,7 +38,7 @@ Feature: [AML][P2] Processing - In Create Altinn Report, there is possible to se
     And I link Case to New Customer as Main Subject with customerName: "%A%"
 #    Create Altinn Report
     And I click element with label: "Case Details"
-    And I click Key Action button with label: "Create Altinn Report"
+    And I click AML Key Action button with label: "Create Altinn Report"
     When I run test for following jira stories: "DNBPLATMIG-783,DNBPLATMIG-576"
     And I see value: "Norway Eiendom" in field: "ORGUNIT_NAME"
     And I see value: "Nei" in field: "MT2_TERR_FIN"
@@ -83,6 +83,6 @@ Feature: [AML][P2] Processing - In Create Altinn Report, there is possible to se
     And I see value: "Arbeidslivskriminalitet, Konkurskriminalitet" in field: "IREASON_STRAFF"
     And I see value: "E - pengeforetak" in field: "IREASON_PRODUKT"
     And I see value: "CEO/BEC Fraud, Dokumentfalsk, Sosialmanipulering" in field: "IREASON_MODUS"
-    And I see value: "Kontaktet annet finansforetak, Sendt anbefaling FO, Rapportert på annet forhold enn indika" in field: "IREASON_TILTAK"
+    And I see value: "Kontaktet annet finansforetak, Rapportert på annet forhold enn indika, Sendt anbefaling FO" in field: "IREASON_TILTAK"
     And I logout from application
     Then I am on login page

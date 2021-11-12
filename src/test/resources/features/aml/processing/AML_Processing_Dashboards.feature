@@ -10,8 +10,8 @@ Feature: [AML][P2] Processing - Dashboard
   @DNBPLATMIG-493
   @DNBPLATMIG-866
   Scenario:  Dashboards - New functionality on Cases Dashboard
-    When I log into application by login: "testerek12" and password: "Password1"
-    And I create new AML Case with narrativeCase: "test for dashboards AML", type: "AML", organizationUnit: "Norway Eiendom"
+    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
+#    And I create new AML Case with narrativeCase: "test for dashboards AML", type: "AML", organizationUnit: "Norway Eiendom"
     And I create new AML Case with narrativeCase: "test for dashboard AML - Manual", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I click button with label: "Clear"
@@ -24,9 +24,9 @@ Feature: [AML][P2] Processing - Dashboard
     And I select current date from
     And I select current date to
     When I run test for following jira stories: "DNBPLATMIG-770,DNBPLATMIG-768"
-    And I select value: "AML" from tokenized list with name: "DNB_EIM__CasesDashboardDomain_tokenised_dropdown_DNB_EIM_CasesDashboardSearch"
+    And I select value: "AML - Manual" from tokenized list with name: "DNB_EIM__CasesDashboardDomain_tokenised_dropdown_DNB_EIM_CasesDashboardSearch"
     And I click button with label: "Search"
-    And I see value: "AML" in field: "dc-table-column _3" in row: "2" in form name: "DNB_EIM__CasesDashboardForm"
+    And I see value: "AML_MANUAL" in field: "dc-table-column _3" in row: "2" in form name: "DNB_EIM__CasesDashboardForm"
     And I click button with label: "Clear"
     When I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-770,DNBPLATMIG-768"
     And I select current date from

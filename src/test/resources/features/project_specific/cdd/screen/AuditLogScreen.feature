@@ -18,7 +18,7 @@ Feature: [CDD][P1] Test Cases for Audit Log screen
     And I see any element with id: "DNB_CDD_Search_DeleteAlertRules_AuditLog__ACTION"
     And I see any element with id: "DNB_CDD_Search_DeleteAlertRules_AuditLog__DNB_CDD_DeleteAlertRules_AuditLog_PerformedBetween__FROM"
     And I see any element with id: "DNB_CDD_Search_DeleteAlertRules_AuditLog__DNB_CDD_DeleteAlertRules_AuditLog_PerformedBetween__TO"
-    And I select current date to
+    And I enter value: "23/06/2040" to text field: "ACTION_DATE_TO"
     And I click button with label: "Submit"
     And I see any element with id: "DNB_CDD_Result_DeleteAlertRules_AuditLog_sort0"
     And I see any element with id: "DNB_CDD_Result_DeleteAlertRules_AuditLog_sort1"

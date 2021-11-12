@@ -38,6 +38,7 @@ Feature: [BASE][P1] CDD Workflow
     And I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I see that active workflow item has following status: "New"
+    And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Request For Information"
     And I click button with label: "Save"
     And I see that active workflow item has following status: "Awaiting Information"
@@ -46,7 +47,7 @@ Feature: [BASE][P1] CDD Workflow
     And I click button with label: "Save"
     And I see alert status: "Under Investigation"
     When I run test for following jira stories: "DNBPLATMIG-2021,DNBPLATMIG-1706"
-    And I click Key Action button with label: "Recommend to Reject"
+    And I click Key Action button with label: "Recommend To Reject"
     And I click button with label: "Save"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.RECOMMEND_TO_REJECT_NOT_ASSIGNED_TO.ACTIONS"
     When I run test for following jira stories: "DNBPLATMIG-1762"
@@ -93,7 +94,7 @@ Feature: [BASE][P1] CDD Workflow
     And I see following values in table
       | VALUE             | FIELD NAME          | ROW NUMBER | SECTION NAME    |
       | Closed - Rejected | STATUS_RESOURCE_KEY | 1          | Matching Alerts |
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     And I see alert status: "Closed"
     And I click Key Action button with label: "Reopen"
     And I enter value: "Test" to text field: "COMMENT"
