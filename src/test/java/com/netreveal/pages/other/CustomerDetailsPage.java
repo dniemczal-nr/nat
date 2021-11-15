@@ -435,6 +435,22 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("assoPartyName").substring(0, 15) + "')]";
         waits.waitForElementVisibility(endOfAssoPartyTable);
+        boolean isNextPagePresent = utils.isElementPresent(
+                driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+        while (isNextPagePresent) {
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+            driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+
+            isNextPagePresent = utils.isElementPresent(
+                    driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 
