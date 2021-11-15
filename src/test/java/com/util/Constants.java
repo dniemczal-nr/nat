@@ -189,6 +189,17 @@ public class Constants {
     public static final String sUserDataAmlEmployeeGroupUsername = "userDataAmlEmployeeGroupUsername";
     public static final String sUserDataMlroGroupUsername = "userDataMlroGroupUsername";
     public static final String sUserDataWlmUserAdministrationRoleUsername = "userDataWlmUserAdministrationRoleUsername";
+    public static final String sUserDataL1TssInvestigatorGbGroupUsername = "userDataL1TssInvestigatorGbGroupUsername";
+    public static final String sUserDataL2TssInvestigatorGbGroupUsername = "userDataL2TssInvestigatorGbGroupUsername";
+    public static final String sUserDataL1TssTraineeGbGroupUsername = "userDataL1TssTraineeGbGroupUsername";
+    public static final String sUserDataL2TssTraineeGbGroupUsername = "userDataL2TssTraineeGbGroupUsername";
+    public static final String sUserDataL3TssSanctionInvestigatorGbGroupUsername =
+            "userDataL3TssSanctionInvestigatorGbGroupUsername";
+    public static final String sUserDataL3TssFraudInvestigatorGbGroupUsername =
+            "userDataL3TssFraudInvestigatorGbGroupUsername";
+    public static final String sUserDataL3TssSanctionTraineeGbGroupUsername =
+            "userDataL3TssSanctionTraineeGbGroupUsername";
+    public static final String sUserDataL3TssFraudTraineeGbGroupUsername = "userDataL3TssFraudTraineeGbGroupUsername";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";
