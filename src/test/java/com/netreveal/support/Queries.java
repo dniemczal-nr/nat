@@ -266,6 +266,7 @@ public class Queries {
         viewId = getElementWithAttentionToPrefix(viewId);
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
+            System.out.println("RRR viewId: " + viewId);
             String strSelect = "with SMBD_detection1 "
                     + "as (select * from SMBD_detection order by DETECTION_TIMESTAMP desc) "
                     + "select count(*) "
@@ -280,6 +281,7 @@ public class Queries {
                     + "and VALID = '"
                     + valid + "'"
                     + "and rownum = 1";
+            System.out.println("RRR query: " + strSelect);
             ResultSet rset = stmt.executeQuery(strSelect);
             while (rset.next()) {
                 resultCount = rset.getInt("COUNT(*)");
