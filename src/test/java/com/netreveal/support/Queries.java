@@ -53,6 +53,7 @@ public class Queries {
             + "and lc.check_definition_id = cd.id ";
 
     public static String getElementWithAttentionToPrefix(String entityId) {
+        System.out.println("RRR is delta: " + getIsCurrentIterationDelta());
         if (getIsCurrentIterationDelta()) {
             entityId = messagePrefix + entityId;
         }
