@@ -210,6 +210,6 @@ public class Constants {
     public static final String sQueuePort = "QueuePort";
 
     public static final String sIsCurrentIterationDelta = "isCurrentIterationDelta";
-    //public static final String sCurrentIterationNumber = "currentIterationNumber";
-    public static final String currentIterationNumber = "35";
+    public static final String sCurrentIterationNumber = "currentIterationNumber";
+    //public static final String currentIterationNumber = "35";
 }
