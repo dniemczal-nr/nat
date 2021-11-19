@@ -119,7 +119,7 @@ public class Config {
         return directory.replace("XX", getCurrentIterationNumber());
     }
 
-    public static boolean getIsCurrentIterationDelta() {
+    public static final boolean getIsCurrentIterationDelta() {
         return Boolean.parseBoolean(getProperty(sIsCurrentIterationDelta, false));
     }
 
