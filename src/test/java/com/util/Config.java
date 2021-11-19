@@ -18,6 +18,8 @@ public class Config {
     private static final String headlessMode = System.getProperty(headlessKey);
     private static final Boolean isCurrentIterationDelta = Boolean.parseBoolean(System.getProperty(
             isCurrentIterationDeltaKey, sIsCurrentIterationDelta));
+    private static final String currentIterationNumber = System.getProperty(currentIterationNumberKey,
+            sCurrentIterationNumber);
 
     private static ResourceBundle bundle;
 
@@ -94,6 +96,10 @@ public class Config {
         return isCurrentIterationDelta;
     }
 
+    public static String getCurrentIterationNumber() {
+        return currentIterationNumber;
+    }
+
     public static String getAppPort() {
         String port;
         if (properties.equals(sDefaultPropertyFilePath)) {
@@ -102,10 +108,6 @@ public class Config {
             port = getProperty(appPortKey, false);
         }
         return port;
-    }
-
-    public static String getCurrentIterationNumber() {
-        return getProperty(sCurrentIterationNumber, false);
     }
 
     public static String getSvnUsername() {
@@ -124,10 +126,6 @@ public class Config {
     public static String getSvnMessageDirectory(String directory) {
         return directory.replace("XX", getCurrentIterationNumber());
     }
-
-    //public static final boolean getIsCurrentIterationDelta() {
-    //    return Boolean.parseBoolean(getProperty(sIsCurrentIterationDelta, false));
-    //}
 
     public static String getSvnSmbdTestdataDirectory() {
         return getProperty(sSvnSmbdTestdataDirectory, false);
