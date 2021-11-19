@@ -16,6 +16,8 @@ public class Config {
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
     private static final String gridUrl = System.getProperty(gridUrlKey);
     private static final String headlessMode = System.getProperty(headlessKey);
+    private static final Boolean isCurrentIterationDelta = Boolean.parseBoolean(System.getProperty(
+            isCurrentIterationDeltaKey, sIsCurrentIterationDelta));
 
     private static ResourceBundle bundle;
 
@@ -88,6 +90,10 @@ public class Config {
         return appHostName;
     }
 
+    public static boolean getIsCurrentIterationDelta() {
+        return isCurrentIterationDelta;
+    }
+
     public static String getAppPort() {
         String port;
         if (properties.equals(sDefaultPropertyFilePath)) {
@@ -119,9 +125,9 @@ public class Config {
         return directory.replace("XX", getCurrentIterationNumber());
     }
 
-    public static final boolean getIsCurrentIterationDelta() {
-        return Boolean.parseBoolean(getProperty(sIsCurrentIterationDelta, false));
-    }
+    //public static final boolean getIsCurrentIterationDelta() {
+    //    return Boolean.parseBoolean(getProperty(sIsCurrentIterationDelta, false));
+    //}
 
     public static String getSvnSmbdTestdataDirectory() {
         return getProperty(sSvnSmbdTestdataDirectory, false);
