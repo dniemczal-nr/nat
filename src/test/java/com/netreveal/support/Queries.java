@@ -56,6 +56,7 @@ public class Queries {
         System.out.println("RRR is delta: " + getIsCurrentIterationDelta());
         if (getIsCurrentIterationDelta()) {
             entityId = messagePrefix + entityId;
+            System.out.println("RRR prefix: " + messagePrefix);
         }
         return entityId;
     }
@@ -754,7 +755,12 @@ public class Queries {
                     + "                                ORDER BY ALERT_DATE DESC \n"
                     + "                                FETCH FIRST 1 ROWS ONLY \n"
                     + "             )";
+            System.out.println("RRR selectStr: " + selectStr);
+            stmt = connection.createStatement(java.sql.ResultSet.TYPE_FORWARD_ONLY,
+                    java.sql.ResultSet.CONCUR_READ_ONLY);
+            stmt.setFetchSize(1);
             ResultSet resultSet = stmt.executeQuery(selectStr);
+            System.out.println("RRR resultSet" + resultSet);
             return resultSetToMaps(resultSet);
         }
     }
@@ -787,6 +793,7 @@ public class Queries {
                     + "(select ID from alerting_transaction at where at.content like \n"
                     + "'%transaction_identification = " + transactionIdentification + "%')\n";
             ResultSet resultSet = stmt.executeQuery(selectStr);
+            System.out.println("RRR resultSet: " + resultSet);
             return resultSetToMaps(resultSet);
         }
     }
