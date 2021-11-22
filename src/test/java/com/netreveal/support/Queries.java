@@ -53,11 +53,8 @@ public class Queries {
             + "and lc.check_definition_id = cd.id ";
 
     public static String getElementWithAttentionToPrefix(String entityId) {
-        System.out.println("RRR is delta: " + getIsCurrentIterationDelta());
-        System.out.println("RRR prefix1: " + getCurrentIterationNumber());
         if (getIsCurrentIterationDelta()) {
             entityId = messagePrefix + entityId;
-            System.out.println("RRR prefix: " + messagePrefix);
         }
         return entityId;
     }
@@ -269,7 +266,6 @@ public class Queries {
         viewId = getElementWithAttentionToPrefix(viewId);
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
-            System.out.println("RRR viewId: " + viewId);
             String strSelect = "with SMBD_detection1 "
                     + "as (select * from SMBD_detection order by DETECTION_TIMESTAMP desc) "
                     + "select count(*) "
@@ -284,7 +280,6 @@ public class Queries {
                     + "and VALID = '"
                     + valid + "'"
                     + "and rownum = 1";
-            System.out.println("RRR query: " + strSelect);
             ResultSet rset = stmt.executeQuery(strSelect);
             while (rset.next()) {
                 resultCount = rset.getInt("COUNT(*)");
@@ -309,7 +304,6 @@ public class Queries {
             String strSelect = "select count(*) from customers "
                     + "where CUSTOMER_SOURCE_UNIQUE_ID = '"
                     + customerId + "'";
-            System.out.println("RRR strSelect:" + strSelect);
             ResultSet rset = stmt.executeQuery(strSelect);
             while (rset.next()) {
                 dbCustomersCount = rset.getInt("COUNT(*)");
@@ -756,12 +750,10 @@ public class Queries {
                     + "                                ORDER BY ALERT_DATE DESC \n"
                     + "                                FETCH FIRST 1 ROWS ONLY \n"
                     + "             )";
-            System.out.println("RRR selectStr: " + selectStr);
             stmt = connection.createStatement(java.sql.ResultSet.TYPE_FORWARD_ONLY,
                     java.sql.ResultSet.CONCUR_READ_ONLY);
             stmt.setFetchSize(1);
             ResultSet resultSet = stmt.executeQuery(selectStr);
-            System.out.println("RRR resultSet" + resultSet);
             return resultSetToMaps(resultSet);
         }
     }
@@ -794,7 +786,6 @@ public class Queries {
                     + "(select ID from alerting_transaction at where at.content like \n"
                     + "'%transaction_identification = " + transactionIdentification + "%')\n";
             ResultSet resultSet = stmt.executeQuery(selectStr);
-            System.out.println("RRR resultSet: " + resultSet);
             return resultSetToMaps(resultSet);
         }
     }
