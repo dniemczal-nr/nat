@@ -54,6 +54,7 @@ public class Queries {
 
     public static String getElementWithAttentionToPrefix(String entityId) {
         System.out.println("RRR is delta: " + getIsCurrentIterationDelta());
+        System.out.println("RRR prefix1: " + getCurrentIterationNumber());
         if (getIsCurrentIterationDelta()) {
             entityId = messagePrefix + entityId;
             System.out.println("RRR prefix: " + messagePrefix);
