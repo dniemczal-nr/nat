@@ -750,9 +750,6 @@ public class Queries {
                     + "                                ORDER BY ALERT_DATE DESC \n"
                     + "                                FETCH FIRST 1 ROWS ONLY \n"
                     + "             )";
-            stmt = connection.createStatement(java.sql.ResultSet.TYPE_FORWARD_ONLY,
-                    java.sql.ResultSet.CONCUR_READ_ONLY);
-            stmt.setFetchSize(1);
             ResultSet resultSet = stmt.executeQuery(selectStr);
             return resultSetToMaps(resultSet);
         }
