@@ -18,7 +18,7 @@ Feature: Project Specific - 025 - CDD Config Verification CustomerType Risk - Ve
     And I click table header with text: "Status"
     And I click first link on table with class: "cs-flex-item-stretch"
     And I click button with label: "Detection"
-    And I click on link with text: "Customer Type Risk"
+    And I click button with label: "Customer Type Risk"
     Then I see value: "All" in field: "CodeMirror-code"
     And I click button with label: "Info and Weight"
     And I click on link with text: "Customer"
