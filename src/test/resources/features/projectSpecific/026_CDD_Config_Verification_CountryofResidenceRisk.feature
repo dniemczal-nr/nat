@@ -18,7 +18,7 @@ Feature: Project Specific - 026 - CDD Config Verification Country of Residence R
     And I click table header with text: "Status"
     And I click first link on table with class: "cs-flex-item-stretch"
     And I click button with label: "Detection"
-    And I click on link with text: "Country of Residence Risk"
+    And I click button with label: "Country of Residence Risk"
     Then I see value: "Personal" in field: "CodeMirror-code"
     And I click button with label: "Info and Weight"
     And I click on link with text: "Geography"

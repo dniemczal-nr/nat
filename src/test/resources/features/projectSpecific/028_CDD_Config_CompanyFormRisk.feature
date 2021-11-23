@@ -18,7 +18,7 @@ Feature: Project Specific - 028 - CDD Config Verification Company Form Risk - Ve
     And I click table header with text: "Status"
     And I click first link on table with class: "cs-flex-item-stretch"
     And I click button with label: "Detection"
-    And I click on link with text: "Company Form Risk"
+    And I click button with label: "Company Form Risk"
     Then I see value: "Corporate" in field: "CodeMirror-code"
     And I click button with label: "Info and Weight"
     And I click on link with text: "Customer"
