@@ -18,7 +18,7 @@ Feature: Project Specific - 027 - CDD Config Verification Nationality Risk - Ver
     And I click table header with text: "Status"
     And I click first link on table with class: "cs-flex-item-stretch"
     And I click button with label: "Detection"
-    And I click on link with text: "Nationality Risk"
+    And I click button with label: "Nationality Risk"
     Then I see value: "Personal" in field: "CodeMirror-code"
     And I click button with label: "Info and Weight"
     And I click on link with text: "Geography"
