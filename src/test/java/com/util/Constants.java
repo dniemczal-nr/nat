@@ -7,10 +7,14 @@ public class Constants {
     public static final String appPortKey = "application.port";
     public static final String headlessKey = "headless";
     public static final String gridUrlKey = "gridURL";
+    public static final String isCurrentIterationDeltaKey = "isCurrentIterationDelta";
+    public static final String currentIterationNumberKey = "currentIterationNumber";
 
     public static final String sDefaultAppHostname = "10.222.21.23";
     public static final String sDefaultAppPort = "9090";
     public static final String appsLoginURL = "/netreveal/login.do";
+    public static final String sIsCurrentIterationDelta = "true";
+    public static final String sCurrentIterationNumber = "36";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
     public static final String sDBConnectionString = "DBConnectionString";
@@ -189,6 +193,17 @@ public class Constants {
     public static final String sUserDataAmlEmployeeGroupUsername = "userDataAmlEmployeeGroupUsername";
     public static final String sUserDataMlroGroupUsername = "userDataMlroGroupUsername";
     public static final String sUserDataWlmUserAdministrationRoleUsername = "userDataWlmUserAdministrationRoleUsername";
+    public static final String sUserDataL1TssInvestigatorGbGroupUsername = "userDataL1TssInvestigatorGbGroupUsername";
+    public static final String sUserDataL2TssInvestigatorGbGroupUsername = "userDataL2TssInvestigatorGbGroupUsername";
+    public static final String sUserDataL1TssTraineeGbGroupUsername = "userDataL1TssTraineeGbGroupUsername";
+    public static final String sUserDataL2TssTraineeGbGroupUsername = "userDataL2TssTraineeGbGroupUsername";
+    public static final String sUserDataL3TssSanctionInvestigatorGbGroupUsername =
+            "userDataL3TssSanctionInvestigatorGbGroupUsername";
+    public static final String sUserDataL3TssFraudInvestigatorGbGroupUsername =
+            "userDataL3TssFraudInvestigatorGbGroupUsername";
+    public static final String sUserDataL3TssSanctionTraineeGbGroupUsername =
+            "userDataL3TssSanctionTraineeGbGroupUsername";
+    public static final String sUserDataL3TssFraudTraineeGbGroupUsername = "userDataL3TssFraudTraineeGbGroupUsername";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";
@@ -197,7 +212,4 @@ public class Constants {
     public static final String sMqChannel = "MqChannel";
     public static final String sQueueManager = "QueueManager";
     public static final String sQueuePort = "QueuePort";
-
-    public static final String currentIterationNumber = "35";
-    public static final String sIsCurrentIterationDelta = "isCurrentIterationDelta";
 }

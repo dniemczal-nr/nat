@@ -521,6 +521,30 @@ public class LoginHelper {
             case "wlm user administration role":
                 loginPage.loginToNetReveal(Config.getUserDataWlmUserAdministrationRoleUsername());
                 break;
+            case "l1 tss investigator gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL1TssInvestigatorGbGroupUsername());
+                break;
+            case "l2 tss investigator gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL2TssInvestigatorGbGroupUsername());
+                break;
+            case "l1 tss trainee gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL1TssTraineeGbGroupUsername());
+                break;
+            case "l2 tss trainee gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL2TssTraineeGbGroupUsername());
+                break;
+            case "l3 tss sanction investigator gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionInvestigatorGbGroupUsername());
+                break;
+            case "l3 tss fraud investigator gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudInvestigatorGbGroupUsername());
+                break;
+            case "l3 tss sanction trainee gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionTraineeGbGroupUsername());
+                break;
+            case "l3 tss fraud trainee gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudTraineeGbGroupUsername());
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
                 break;

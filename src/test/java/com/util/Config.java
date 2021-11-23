@@ -16,6 +16,10 @@ public class Config {
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
     private static final String gridUrl = System.getProperty(gridUrlKey);
     private static final String headlessMode = System.getProperty(headlessKey);
+    private static final Boolean isCurrentIterationDelta = Boolean.parseBoolean(System.getProperty(
+            isCurrentIterationDeltaKey, sIsCurrentIterationDelta));
+    private static final String currentIterationNumber = System.getProperty(currentIterationNumberKey,
+            sCurrentIterationNumber);
 
     private static ResourceBundle bundle;
 
@@ -88,6 +92,14 @@ public class Config {
         return appHostName;
     }
 
+    public static boolean getIsCurrentIterationDelta() {
+        return isCurrentIterationDelta;
+    }
+
+    public static String getCurrentIterationNumber() {
+        return currentIterationNumber;
+    }
+
     public static String getAppPort() {
         String port;
         if (properties.equals(sDefaultPropertyFilePath)) {
@@ -96,10 +108,6 @@ public class Config {
             port = getProperty(appPortKey, false);
         }
         return port;
-    }
-
-    public static String getCurrentIterationNumber() {
-        return currentIterationNumber;
     }
 
     public static String getSvnUsername() {
@@ -117,10 +125,6 @@ public class Config {
 
     public static String getSvnMessageDirectory(String directory) {
         return directory.replace("XX", getCurrentIterationNumber());
-    }
-
-    public static boolean getIsCurrentIterationDelta() {
-        return Boolean.parseBoolean(getProperty(sIsCurrentIterationDelta, false));
     }
 
     public static String getSvnSmbdTestdataDirectory() {
@@ -569,6 +573,38 @@ public class Config {
 
     public static String getUserDataWlmUserAdministrationRoleUsername() {
         return getProperty(sUserDataWlmUserAdministrationRoleUsername, false);
+    }
+
+    public static String getUserDataL1TssInvestigatorGbGroupUsername() {
+        return getProperty(sUserDataL1TssInvestigatorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL2TssInvestigatorGbGroupUsername() {
+        return getProperty(sUserDataL2TssInvestigatorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL1TssTraineeGbGroupUsername() {
+        return getProperty(sUserDataL1TssTraineeGbGroupUsername, false);
+    }
+
+    public static String getUserDataL2TssTraineeGbGroupUsername() {
+        return getProperty(sUserDataL2TssTraineeGbGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssSanctionInvestigatorGbGroupUsername() {
+        return getProperty(sUserDataL3TssSanctionInvestigatorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssFraudInvestigatorGbGroupUsername() {
+        return getProperty(sUserDataL3TssFraudInvestigatorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssSanctionTraineeGbGroupUsername() {
+        return getProperty(sUserDataL3TssSanctionTraineeGbGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssFraudTraineeGbGroupUsername() {
+        return getProperty(sUserDataL3TssFraudTraineeGbGroupUsername, false);
     }
 
     public static String getNordeaDevHostname() {
