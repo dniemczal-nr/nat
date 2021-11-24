@@ -18,7 +18,7 @@ Feature: Project Specific - 031 - CDD Config Verification Sanctioned Risk - Veri
     And I click table header with text: "Status"
     And I click first link on table with class: "cs-flex-item-stretch"
     And I click button with label: "Detection"
-    And I click on link with text: "Sanctioned Risk"
+    And I click button with label: "Sanctioned Risk"
     Then I see value: "All" in field: "CodeMirror-code"
     And I click button with label: "Info and Weight"
     And I click on link with text: "Customer"

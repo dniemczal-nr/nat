@@ -18,7 +18,7 @@ Feature: Project Specific - 029 - CDD Config Verification PEP Risk - Verify scen
     And I click table header with text: "Status"
     And I click first link on table with class: "cs-flex-item-stretch"
     And I click button with label: "Detection"
-    And I click on link with text: "PEP Risk"
+    And I click button with label: "PEP Risk"
     Then I see value: "Personal" in field: "CodeMirror-code"
     And I click button with label: "Info and Weight"
     And I click on link with text: "Customer"
