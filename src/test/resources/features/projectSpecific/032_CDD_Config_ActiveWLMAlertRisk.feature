@@ -18,7 +18,7 @@ Feature: Project Specific - 032 - CDD Config Verification ActiveWLMAlert Risk - 
     And I click table header with text: "Status"
     And I click first link on table with class: "cs-flex-item-stretch"
     And I click button with label: "Detection"
-    And I click on link with text: "Active WLM Alert"
+    And I click button with label: "Active WLM Alert"
     Then I see value: "All" in field: "CodeMirror-code"
     When I click button with label: "Info and Weight"
     And I click on link with text: "Customer"
