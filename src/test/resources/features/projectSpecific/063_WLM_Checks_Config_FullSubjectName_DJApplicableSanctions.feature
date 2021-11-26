@@ -6,7 +6,7 @@
 @BHFSGEP-1402
 @screenshot
 
-Feature: Project Specific - 062 - QA WLM - WLM_Checks_Config Full Subject Name against DJ Applicable Sanctions - Verify Full Subject Name against DJ Applicable Sanctions check is configured correctly in the system
+Feature: Project Specific - 063 - QA WLM - WLM_Checks_Config Full Subject Name against DJ Applicable Sanctions - Verify Full Subject Name against DJ Applicable Sanctions check is configured correctly in the system
 
   Background:
     Given I open NetReveal Environment

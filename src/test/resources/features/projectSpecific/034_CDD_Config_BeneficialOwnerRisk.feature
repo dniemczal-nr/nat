@@ -18,7 +18,7 @@ Feature: Project Specific - 034 - CDD Config Verification Beneficial Owner Risk 
     And I click table header with text: "Status"
     And I click first link on table with class: "cs-flex-item-stretch"
     And I click button with label: "Detection"
-    And I click on link with text: "Beneficial Owner Risk"
+    And I click button with label: "Beneficial Owner Risk"
     Then I see value: "InScopeForBoRisk" in field: "CodeMirror-code"
     When I click button with label: "Info and Weight"
     And I click on link with text: "RelatedParties"

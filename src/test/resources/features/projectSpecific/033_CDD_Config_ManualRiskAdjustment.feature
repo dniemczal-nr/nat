@@ -18,7 +18,7 @@ Feature: Project Specific - 033 - CDD Config Verification Manual Risk Adjustment
     And I click table header with text: "Status"
     And I click first link on table with class: "cs-flex-item-stretch"
     And I click button with label: "Detection"
-    And I click on link with text: "Manual Risk Adjustment"
+    And I click button with label: "Manual Risk Adjustment"
     Then I see value: "All" in field: "CodeMirror-code"
     When I click button with label: "Info and Weight"
     And I click on link with text: "Customer"
