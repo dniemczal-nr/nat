@@ -802,6 +802,26 @@ public class Queries {
     }
 
     public static boolean hasTheTransactionGeneratedAnAlert(String txnId) throws SQLException {
+        txnId = getElementWithAttentionToPrefix(txnId);
+        String strSelect = "SELECT Count(*) FROM ALERT_HEADER ah \n"
+                + "JOIN ALERTING_TRANSACTION at on at.TXN_ID = ah.AT_TXN_IDENTIFIER \n"
+                + "WHERE ah.AT_TXN_IDENTIFIER = '" + txnId + "'\n";
+        System.out.println("RRR strSelect: " + strSelect);
+        int alerts = 0;
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            PreparedStatement stmt = connection.prepareStatement(strSelect);
+            ResultSet resultSet = stmt.executeQuery();
+            while (resultSet.next()) {
+                alerts = resultSet.getInt("COUNT(*)");
+            }
+        }
+        return alerts > 0;
+    }
+
+    public static boolean hasTheTransactionGeneratedAnAlert(String txnId, String prefixSensitive) throws SQLException {
+        if (prefixSensitive.equals("ON")) {
+            txnId = getElementWithAttentionToPrefix(txnId);
+        }
         String strSelect = "SELECT Count(*) FROM ALERT_HEADER ah \n"
                 + "JOIN ALERTING_TRANSACTION at on at.TXN_ID = ah.AT_TXN_IDENTIFIER \n"
                 + "WHERE ah.AT_TXN_IDENTIFIER = '" + txnId + "'\n";

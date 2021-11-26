@@ -3698,6 +3698,16 @@ public class StepDefs {
                 .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId));
     }
 
+    @Given("^SEPA message with id \"(.*)\" was sent and have created an alert within \"(.*)\" seconds with prefix set "
+            + "\"(.*)\"$")
+    public void sepaMessageWithIdWasSentAndHaveCreatedAnAlertWithinSecondsWithPrefixSet(String txnId, int timeout,
+                                                                           String prefixSensitive) {
+        await().atMost(timeout, TimeUnit.SECONDS)
+                .pollDelay(100, TimeUnit.MILLISECONDS)
+                .pollInterval(1, TimeUnit.SECONDS)
+                .until(() -> Queries.hasTheTransactionGeneratedAnAlert(txnId, prefixSensitive));
+    }
+
     @Given("^Batch SEPA message with id \"(.*)\" have created an alert$")
     public void batchSepaMessageWithIdHaveCreatedAnAlert(String txnId) throws SQLException {
         assertThat(Queries.hasTheBatchTransactionGeneratedAnAlert(txnId)).isTrue();
