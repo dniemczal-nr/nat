@@ -1583,6 +1583,13 @@ Feature: 15 Main Menu Negative
       | User Role                       | Menu Item  |
       | FACP Applications Support Group | Group Work |
 
+    @EBE000320-3537
+    @Sanity
+    @Sanity7-6
+    Examples:
+      | User Role                    | Menu Item                                    |
+      | wlm user administrator group | Administration->Authentication->LDAP Servers |
+
   @15-17
   @Permissions
   @MainMenu
@@ -1703,3 +1710,38 @@ Feature: 15 Main Menu Negative
       | User       | Menu Item                        |
       | MLRO group | My Work->My Alerts->Create Alert |
       | MLRO group | My Work->My Cases->Create Case   |
+
+
+  @15-18
+    @P3
+    @Negative
+    @Functional
+  Scenario Outline: 15-18 Open <Page> item from menu and verify that <Tab> tab is not visible
+    When I log into NetReveal as "<User Role>"
+    And I am on Main Menu
+    And I open menu item: "<Page>"
+    Then I assert that the page does not contain "<Tab>" tab
+    And I am on Main Menu
+    And I log out
+
+    @EBE000320-3537
+    Examples:
+      | User Role             | Page                  | Tab                       |
+      | AML Investigator Role | Back Office->Subjects | Search for Counterparties |
+      | AML Supervisor Role   | Back Office->Subjects | Search for Counterparties |
+      | AML Read-Only Role    | Back Office->Subjects | Search for Counterparties |
+
+    @EBE000320-3488
+    Examples:
+      | User Role                          | Page                  | Tab                       |
+      | AML Investigator Nordea Bank Group | Back Office->Subjects | Search for Counterparties |
+
+    @EBE000320-3478
+    Examples:
+      | User Role             | Page                  | Tab                       |
+      | AML Supervisors Group | Back Office->Subjects | Search for Counterparties |
+
+    @EBE000320-3411
+    Examples:
+      | User Role              | Page                  | Tab                       |
+      | MLRO Nordea Bank Group | Back Office->Subjects | Search for Counterparties |
