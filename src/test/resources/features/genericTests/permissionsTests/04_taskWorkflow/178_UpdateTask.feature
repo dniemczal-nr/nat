@@ -39,4 +39,4 @@ Feature:  Permissions - 178 - Tasks - Update
       | test-wlminvestigator | test wlminvestigator |
       | test-wlmsupervisor   | test wlmsupervisor   |
       | test-cddinvestigator | test cddinvestigator |
-      | test-cddsupervisor   | test cddsuperviosr   |
+      | test-cddsupervisor   | test cddsupervisor   |
