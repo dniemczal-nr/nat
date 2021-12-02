@@ -21,12 +21,12 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
         String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+                driver.findElement(By.xpath("//a[contains(@title, 'Go To Next Page')]")));
         while (isNextPagePresent) {
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
             }
-            driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
+            driver.findElement(By.xpath("//a[contains(@title, 'Go To Next Page')]")).click();
             try {
                 Thread.sleep(3000);
             } catch (InterruptedException e) {
@@ -34,7 +34,7 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
             }
 
             isNextPagePresent = utils.isElementPresent(
-                    driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+                    driver.findElement(By.xpath("//a[contains(@title, 'Go To Next Page')]")));
         }
         return utils.isElementPresent(By.xpath(path));
     }
