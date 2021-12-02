@@ -997,7 +997,7 @@ Feature: 7 Open each item from menu
       | AML Supervisor Role   | Back Office->Subjects->Associated Parties | Search for Associated Parties |
       | AML Supervisor Role   | Back Office->Subjects->Counterparties     | Search for Counterparties     |
 
-      | AML Read-Only Role    | My Work->My Disclosures->Previous         | My Pending Disclosures        |
+      | AML Read-Only Role    | My Work->My Disclosures->Previous         | My Previous Disclosures       |
       | AML Read-Only Role    | My Work->My Disclosures->Pending          | My Pending Disclosure         |
       | AML Read-Only Role    | Back Office->Subjects->Customers          | Search for Customers          |
       | AML Read-Only Role    | Back Office->Subjects->Associated Parties | Search for Associated Parties |
