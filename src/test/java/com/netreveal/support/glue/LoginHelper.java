@@ -545,6 +545,9 @@ public class LoginHelper {
             case "l3 tss fraud trainee gb group":
                 loginPage.loginToNetReveal(Config.getUserDataL3TssFraudTraineeGbGroupUsername());
                 break;
+            case "cpl requestor role":
+                loginPage.loginToNetReveal(Config.getUserDataCplRequestorRoleUsername());
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
                 break;

@@ -607,6 +607,10 @@ public class Config {
         return getProperty(sUserDataL3TssFraudTraineeGbGroupUsername, false);
     }
 
+    public static String getUserDataCplRequestorRoleUsername() {
+        return getProperty(sUserDataCplRequestorRoleUsername, false);
+    }
+
     public static String getNordeaDevHostname() {
         return getProperty(sNordeaDevHostname, true);
     }
