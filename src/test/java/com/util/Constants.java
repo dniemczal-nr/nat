@@ -193,6 +193,7 @@ public class Constants {
     public static final String sUserDataAmlEmployeeGroupUsername = "userDataAmlEmployeeGroupUsername";
     public static final String sUserDataMlroGroupUsername = "userDataMlroGroupUsername";
     public static final String sUserDataWlmUserAdministrationRoleUsername = "userDataWlmUserAdministrationRoleUsername";
+    public static final String sUserDataCplRequestorRoleUsername = "userDataCplRequestorRoleUsername";
     public static final String sUserDataL1TssInvestigatorGbGroupUsername = "userDataL1TssInvestigatorGbGroupUsername";
     public static final String sUserDataL2TssInvestigatorGbGroupUsername = "userDataL2TssInvestigatorGbGroupUsername";
     public static final String sUserDataL1TssTraineeGbGroupUsername = "userDataL1TssTraineeGbGroupUsername";
