@@ -243,7 +243,7 @@ Feature: 7 Open each item from menu
     Examples:
       | User                                        | Page                                                               | Title                                    |
       | System Administration Role                  | Change Password                                                    | Change Password                          |
-      | System Administration Role                  | Administration->Authentication->LDAP Servers                       | LDAP Servers List                        |
+      | System Administration Role                  | Administration->Authentication->LDAP Servers                       | LDAP Server List                         |
       | System Administration Role                  | Administration->Config Management->Menu Editor                     | Menu Editor                              |
       | System Administration Role                  | Administration->Config Management->Import Configuration            | Configuration                            |
       | System Administration Role                  | Administration->Config Management->Export Configuration            | Base Platform Configuration Export       |
@@ -257,7 +257,7 @@ Feature: 7 Open each item from menu
       | User Administration Role                    | Administration->Authentication->Create User                        | Create User                              |
       | User Administration Role                    | Administration->Authentication->Groups                             | Groups                                   |
       | User Administration Role                    | Administration->Authentication->Create Group                       | Create Group                             |
-      | User Administration Role                    | Administration->Authentication->LDAP Servers                       | LDAP Servers List                        |
+      | User Administration Role                    | Administration->Authentication->LDAP Servers                       | LDAP Server  List                        |
 
       | User Administration Role                    | Administration->User Monitoring->User Trace Results                | User Trace Results                       |
       | User Administration Role                    | Administration->Authorisation->Roles                               | Roles                                    |
@@ -291,7 +291,7 @@ Feature: 7 Open each item from menu
       | Command and Control Administrator Role      | Command And Control->Export Configuration                          | Command And Control                      |
       | Command and Control Administrator Role      | Command And Control->Import Configuration                          | Import Configuration                     |
       | Command and Control Administrator Role      | Command And Control->MetricJobs                                    | Metric Populator Jobs                    |
-      | Command and Control Administrator Role      | Command And Control->Reload Configuration                          |                                          |
+#      | Command and Control Administrator Role      | Command And Control->Reload Configuration                          |                                          |
       | Command and Control Administrator Role      | Command And Control->Report Builder                                | Report Builder                           |
 
       | AML Scenario Manager Role                   | Change Password                                                    | Change Password                          |
@@ -791,7 +791,7 @@ Feature: 7 Open each item from menu
       | L3 TSS Supervisor DK group | Command And Control->Configuration           | Command And Control                           |
       | L3 TSS Supervisor DK group | Command And Control->Export Configuration    | Command And Control                           |
       | L3 TSS Supervisor DK group | Command And Control->Import Configuration    | Import Configuration                          |
-      | L3 TSS Supervisor DK group | Command And Control->Reload Configuration    |                                               |
+#      | L3 TSS Supervisor DK group | Command And Control->Reload Configuration    |                                               |
       | L3 TSS Supervisor DK group | Command And Control->Report Builder          | Report Builder                                |
       | L3 TSS Supervisor DK group | Command And Control->Metric Jobs             | Metric Populator Jobs                         |
       | L3 TSS Supervisor DK group | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
@@ -897,7 +897,7 @@ Feature: 7 Open each item from menu
       | L3 TSS International Units Investigator CN group | Command And Control->Configuration           | Command And Control                           |
       | L3 TSS International Units Investigator CN group | Command And Control->Export Configuration    | Command And Control                           |
       | L3 TSS International Units Investigator CN group | Command And Control->Import Configuration    | Import Configuration                          |
-      | L3 TSS International Units Investigator CN group | Command And Control->Reload Configuration    |                                               |
+#      | L3 TSS International Units Investigator CN group | Command And Control->Reload Configuration    |                                               |
       | L3 TSS International Units Investigator CN group | Command And Control->Report Builder          | Report Builder                                |
       | L3 TSS International Units Investigator CN group | Command And Control->Metric Jobs             | Metric Populator Jobs                         |
       | L3 TSS International Units Investigator CN group | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
@@ -971,17 +971,14 @@ Feature: 7 Open each item from menu
       | AML Supervisor Role   | My Work->My Disclosures->Previous         | My Previous Disclosures       |
       | AML Supervisor Role   | Back Office->Subjects->Customers          | Search for Customers          |
       | AML Supervisor Role   | Back Office->Subjects->Associated Parties | Search for Associated Parties |
-      | AML Supervisor Role   | Back Office->Subjects->Counterparties     | Search for Counterparties     |
 
       | AML Read-Only Role    | My Work->My Disclosures->Previous         | My Previous Disclosures       |
       | AML Read-Only Role    | My Work->My Disclosures->Pending          | My Pending Disclosure         |
       | AML Read-Only Role    | Back Office->Subjects->Customers          | Search for Customers          |
       | AML Read-Only Role    | Back Office->Subjects->Associated Parties | Search for Associated Parties |
-      | AML Read-Only Role    | Back Office->Subjects->Counterparties     | Search for Counterparties     |
 
       | AML Investigator Role | Back Office->Subjects->Customers          | Search for Customers          |
       | AML Investigator Role | Back Office->Subjects->Associated Parties | Search for Associated Parties |
-      | AML Investigator Role | Back Office->Subjects->Counterparties     | Search for Counterparties     |
 
     @EBE000320-3537
     Examples:
