@@ -244,20 +244,20 @@ Feature: 7 Open each item from menu
       | User                                        | Page                                                               | Title                                    |
       | System Administration Role                  | Change Password                                                    | Change Password                          |
       | System Administration Role                  | Administration->Authentication->LDAP Servers                       | LDAP Server List                         |
-      | System Administration Role                  | Administration->Config Management->Menu Editor                     | Menu Editor                              |
-      | System Administration Role                  | Administration->Config Management->Import Configuration            | Configuration                            |
-      | System Administration Role                  | Administration->Config Management->Export Configuration            | Base Platform Configuration Export       |
+      | System Administration Role                  | Administration->Scheduler->Job Schedules                           | Job Schedules                            |
       | System Administration Role                  | Administration->System->Installed Modules                          | Installed Modules                        |
       | System Administration Role                  | Administration->System->System Parameters                          | System Parameters                        |
       | System Administration Role                  | Administration->System->Licencing                                  | Licencing                                |
-      | System Administration Role                  | Administration->Scheduler->Job Schedules                           | Job Schedules                            |
+      | System Administration Role                  | Administration->Config Management->Menu Editor                     | Menu Editor                              |
+      | System Administration Role                  | Administration->Config Management->Import Configuration            | Configuration                            |
+      | System Administration Role                  | Administration->Config Management->Export Configuration            | Base Platform Configuration Export       |
 
       | User Administration Role                    | Change Password                                                    | Change Password                          |
       | User Administration Role                    | Administration->Authentication->Users                              | Users                                    |
       | User Administration Role                    | Administration->Authentication->Create User                        | Create User                              |
       | User Administration Role                    | Administration->Authentication->Groups                             | Groups                                   |
       | User Administration Role                    | Administration->Authentication->Create Group                       | Create Group                             |
-      | User Administration Role                    | Administration->Authentication->LDAP Servers                       | LDAP Server  List                        |
+      | User Administration Role                    | Administration->Authentication->LDAP Servers                       | LDAP Server List                         |
 
       | User Administration Role                    | Administration->User Monitoring->User Trace Results                | User Trace Results                       |
       | User Administration Role                    | Administration->Authorisation->Roles                               | Roles                                    |
@@ -290,9 +290,9 @@ Feature: 7 Open each item from menu
       | Command and Control Administrator Role      | Command And Control->Configuration                                 | Command And Control                      |
       | Command and Control Administrator Role      | Command And Control->Export Configuration                          | Command And Control                      |
       | Command and Control Administrator Role      | Command And Control->Import Configuration                          | Import Configuration                     |
-      | Command and Control Administrator Role      | Command And Control->MetricJobs                                    | Metric Populator Jobs                    |
 #      | Command and Control Administrator Role      | Command And Control->Reload Configuration                          |                                          |
       | Command and Control Administrator Role      | Command And Control->Report Builder                                | Report Builder                           |
+      | Command and Control Administrator Role      | Command And Control->MetricJobs                                    | Metric Populator Jobs                    |
 
       | AML Scenario Manager Role                   | Change Password                                                    | Change Password                          |
       | AML Scenario Manager Role                   | Scenario Manager->Scenario Manager                                 | Configurations                           |
@@ -324,6 +324,9 @@ Feature: 7 Open each item from menu
       | AML Investigator Role                       | My Work->My Tasks->Daily View                                      | EIM: My Tasks                            |
       | AML Investigator Role                       | My Work->My Tasks->Weekly View                                     | EIM: My Tasks                            |
       | AML Investigator Role                       | My Work->My Tasks->Overdue                                         | EIM: My Tasks                            |
+      | AML Investigator Role                       | My Work->My Notifications->Inbox                                   | EIM: Notifications                       |
+      | AML Investigator Role                       | My Work->My Notifications->Sent Items                              | EIM: Notifications                       |
+      | AML Investigator Role                       | My Work->My Notifications->Deleted Items                           | EIM: Notifications                       |
       | AML Investigator Role                       | Group Work->All Alerts                                             | EIM: Search Alerts                       |
       | AML Investigator Role                       | Group Work->All Cases                                              | EIM: Search All Cases                    |
       | AML Investigator Role                       | Group Work->All Minor Groups                                       | EIM: Search Minor Groups                 |
@@ -331,9 +334,6 @@ Feature: 7 Open each item from menu
       | AML Investigator Role                       | Group Work->All Historical AML Alerts                              | Search for Historical AML Alerts         |
       | AML Investigator Role                       | Back Office->Accounts                                              | EIM: Search Accounts                     |
       | AML Investigator Role                       | Back Office->Transactions                                          | EIM: Search Transactions                 |
-      | AML Investigator Role                       | My Work->My Notifications->Inbox                                   | EIM: Notifications                       |
-      | AML Investigator Role                       | My Work->My Notifications->Sent Items                              | EIM: Notifications                       |
-      | AML Investigator Role                       | My Work->My Notifications->Deleted Items                           | EIM: Notifications                       |
 
       | AML Supervisor Role                         | Change Password                                                    | Change Password                          |
       | AML Supervisor Role                         | My Work->My Alerts->My Active Alerts                               | EIM: My Alerts                           |
@@ -343,6 +343,12 @@ Feature: 7 Open each item from menu
       | AML Supervisor Role                         | My Work->My Tasks->Daily View                                      | EIM: My Tasks                            |
       | AML Supervisor Role                         | My Work->My Tasks->Weekly View                                     | EIM: My Tasks                            |
       | AML Supervisor Role                         | My Work->My Tasks->Overdue                                         | EIM: My Tasks                            |
+      | AML Supervisor Role                         | My Work->My Delegated Tasks->Daily View                            | EIM: My Delegated Tasks                  |
+      | AML Supervisor Role                         | My Work->My Delegated Tasks->Weekly View                           | EIM: My Delegated Tasks                  |
+      | AML Supervisor Role                         | My Work->My Delegated Tasks->Overdue                               | EIM: My Delegated Tasks                  |
+      | AML Supervisor Role                         | My Work->My Notifications->Inbox                                   | EIM: Notifications                       |
+      | AML Supervisor Role                         | My Work->My Notifications->Sent Items                              | EIM: Notifications                       |
+      | AML Supervisor Role                         | My Work->My Notifications->Deleted Items                           | EIM: Notifications                       |
       | AML Supervisor Role                         | Group Work->All Alerts                                             | EIM: Search Alerts                       |
       | AML Supervisor Role                         | Group Work->All Cases                                              | EIM: Search All Cases                    |
       | AML Supervisor Role                         | Group Work->All Minor Groups                                       | EIM: Search Minor Groups                 |
@@ -350,12 +356,6 @@ Feature: 7 Open each item from menu
       | AML Supervisor Role                         | Group Work->All Historical AML Alerts                              | Search for Historical AML Alerts         |
       | AML Supervisor Role                         | Back Office->Accounts                                              | EIM: Search Accounts                     |
       | AML Supervisor Role                         | Back Office->Transactions                                          | EIM: Search Transactions                 |
-      | AML Supervisor Role                         | My Work->My Delegated Tasks->Daily View                            | EIM: My Delegated Tasks                  |
-      | AML Supervisor Role                         | My Work->My Delegated Tasks->Weekly View                           | EIM: My Delegated Tasks                  |
-      | AML Supervisor Role                         | My Work->My Delegated Tasks->Overdue                               | EIM: My Delegated Tasks                  |
-      | AML Supervisor Role                         | My Work->My Notifications->Inbox                                   | EIM: Notifications                       |
-      | AML Supervisor Role                         | My Work->My Notifications->Sent Items                              | EIM: Notifications                       |
-      | AML Supervisor Role                         | My Work->My Notifications->Deleted Items                           | EIM: Notifications                       |
 
       | AML Read-Only Role                          | Change Password                                                    | Change Password                          |
       | AML Read-Only Role                          | My Work->My Alerts->My Active Alerts                               | EIM: My Alerts                           |
@@ -364,6 +364,12 @@ Feature: 7 Open each item from menu
       | AML Read-Only Role                          | My Work->My Tasks->Daily View                                      | EIM: My Tasks                            |
       | AML Read-Only Role                          | My Work->My Tasks->Weekly View                                     | EIM: My Tasks                            |
       | AML Read-Only Role                          | My Work->My Tasks->Overdue                                         | EIM: My Tasks                            |
+      | AML Read-Only Role                          | My Work->My Delegated Tasks->Daily View                            | EIM: My Delegated Tasks                  |
+      | AML Read-Only Role                          | My Work->My Delegated Tasks->Weekly View                           | EIM: My Delegated Tasks                  |
+      | AML Read-Only Role                          | My Work->My Delegated Tasks->Overdue                               | EIM: My Delegated Tasks                  |
+      | AML Read-Only Role                          | My Work->My Notifications->Inbox                                   | EIM: Notifications                       |
+      | AML Read-Only Role                          | My Work->My Notifications->Sent Items                              | EIM: Notifications                       |
+      | AML Read-Only Role                          | My Work->My Notifications->Deleted Items                           | EIM: Notifications                       |
       | AML Read-Only Role                          | Group Work->All Alerts                                             | EIM: Search Alerts                       |
       | AML Read-Only Role                          | Group Work->All Cases                                              | EIM: Search All Cases                    |
       | AML Read-Only Role                          | Group Work->All Minor Groups                                       | EIM: Search Minor Groups                 |
@@ -371,16 +377,6 @@ Feature: 7 Open each item from menu
       | AML Read-Only Role                          | Group Work->All Historical AML Alerts                              | Search for Historical AML Alerts         |
       | AML Read-Only Role                          | Back Office->Accounts                                              | EIM: Search Accounts                     |
       | AML Read-Only Role                          | Back Office->Transactions                                          | EIM: Search Transactions                 |
-      | AML Read-Only Role                          | My Work->My Delegated Tasks->Daily View                            | EIM: My Delegated Tasks                  |
-      | AML Read-Only Role                          | My Work->My Delegated Tasks->Weekly View                           | EIM: My Delegated Tasks                  |
-      | AML Read-Only Role                          | My Work->My Delegated Tasks->Overdue                               | EIM: My Delegated Tasks                  |
-      | AML Read-Only Role                          | My Work->My Notifications->Inbox                                   | EIM: Notifications                       |
-      | AML Read-Only Role                          | My Work->My Notifications->Sent Items                              | EIM: Notifications                       |
-      | AML Read-Only Role                          | My Work->My Notifications->Deleted Items                           | EIM: Notifications                       |
-
-      | AML Scenario Manager Role                   | Change Password                                                    | Change Password                          |
-      | AML Scenario Manager Role                   | Scenario Manager - AML Suspicious Activity->Scenario Manager       | Configurations                           |
-      | AML Scenario Manager Role                   | Scenario Manager->System Log                                       | System Log                               |
 
     @EBE000320-1630
     @SEPAL1Investigator
