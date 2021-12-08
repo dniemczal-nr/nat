@@ -292,7 +292,7 @@ Feature: 7 Open each item from menu
       | Command and Control Administrator Role      | Command And Control->Import Configuration                          | Import Configuration                     |
 #      | Command and Control Administrator Role      | Command And Control->Reload Configuration                          |                                          |
       | Command and Control Administrator Role      | Command And Control->Report Builder                                | Report Builder                           |
-      | Command and Control Administrator Role      | Command And Control->MetricJobs                                    | Metric Populator Jobs                    |
+      | Command and Control Administrator Role      | Command And Control->Metric Jobs                                   | Metric Populator Jobs                    |
 
       | AML Scenario Manager Role                   | Change Password                                                    | Change Password                          |
       | AML Scenario Manager Role                   | Scenario Manager->Scenario Manager                                 | Configurations                           |
@@ -425,45 +425,45 @@ Feature: 7 Open each item from menu
     @EBE000320-1630
     @SEPAL1Supervisor
     Examples:
-      | User               | Page                                                       | Title                                         |
-      | L1 Supervisor Role | Change Password                                            | Change Password                               |
-      | L1 Supervisor Role | Group Work->All Alerts                                     | EIM: Search Alerts                            |
-      | L1 Supervisor Role | Group Work->Transaction Worklist                           | EIM: Transaction Worklist                     |
-      | L1 Supervisor Role | Group Work->All Screening Batches                          | EIM: All Screening Batches                    |
-      | L1 Supervisor Role | Dashboards->Transaction Filtering MIS                      | EIM: MIS Report: Transaction Filtering        |
-      | L1 Supervisor Role | Dashboards->Transaction Filtering MIS Alerts               | EIM: MIS Alerts Report: Transaction Filtering |
-      | L1 Supervisor Role | Command And Control->Configuration                         | Command And Control                           |
-      | L1 Supervisor Role | Command And Control->Export Configuration                  | Command And Control                           |
-      | L1 Supervisor Role | Command And Control->Import Configuration                  | Import Configuration                          |
-      | L1 Supervisor Role | Command And Control->Report Builder                        | Report Builder                                |
-      | L1 Supervisor Role | Command And Control->Metric Jobs                           | Metric Populator Jobs                         |
-      | L1 Supervisor Role | Administration->Queuing and Routing->Manage Queues         | Manage Queues                                 |
-      | L1 Supervisor Role | Administration->Queuing and Routing->Manage Subscribers    | Manage Subscribers                            |
-      | L1 Supervisor Role | Administration->Queueing and Routing->Reload Configuration |                                               |
-      | L1 Supervisor Role | Administration->Auditing->Audit Log Search                 | Audit Log Search                              |
-      | L1 Supervisor Role | Administration->Operations->Lock Manager                   | Lock Manager                                  |
+      | User               | Page                                                      | Title                                         |
+      | L1 Supervisor Role | Change Password                                           | Change Password                               |
+      | L1 Supervisor Role | Group Work->All Alerts                                    | EIM: Search Alerts                            |
+      | L1 Supervisor Role | Group Work->Transaction Worklist                          | EIM: Transaction Worklist                     |
+      | L1 Supervisor Role | Group Work->All Screening Batches                         | EIM: All Screening Batches                    |
+      | L1 Supervisor Role | Dashboards->Transaction Filtering MIS                     | EIM: MIS Report: Transaction Filtering        |
+      | L1 Supervisor Role | Dashboards->Transaction Filtering MIS Alerts              | EIM: MIS Alerts Report: Transaction Filtering |
+      | L1 Supervisor Role | Command And Control->Configuration                        | Command And Control                           |
+      | L1 Supervisor Role | Command And Control->Export Configuration                 | Command And Control                           |
+      | L1 Supervisor Role | Command And Control->Import Configuration                 | Import Configuration                          |
+      | L1 Supervisor Role | Command And Control->Report Builder                       | Report Builder                                |
+      | L1 Supervisor Role | Command And Control->Metric Jobs                          | Metric Populator Jobs                         |
+      | L1 Supervisor Role | Administration->Queuing and Routing->Manage Queues        | Manage Queues                                 |
+      | L1 Supervisor Role | Administration->Queuing and Routing->Manage Subscribers   | Manage Subscribers                            |
+      | L1 Supervisor Role | Administration->Queuing and Routing->Reload Configuration |                                               |
+      | L1 Supervisor Role | Administration->Auditing->Audit Log Search                | Audit Log Search                              |
+      | L1 Supervisor Role | Administration->Operations->Lock Manager                  | Lock Manager                                  |
 
     @EBE000320-1652
     @SEPAL1Supervisor
     @RRR
     Examples:
-      | User                       | Page                                                       | Title                                         |
-      | L1 TSS Supervisor DK group | Change Password                                            | Change Password                               |
-      | L1 TSS Supervisor DK group | Group Work->All Alerts                                     | EIM: Search Alerts                            |
-      | L1 TSS Supervisor DK group | Group Work->Transaction Worklist                           | EIM: Transaction Worklist                     |
-      | L1 TSS Supervisor DK group | Group Work->All Screening Batches                          | EIM: All Screening Batches                    |
-      | L1 TSS Supervisor DK group | Dashboards->Transaction Filtering MIS                      | EIM: MIS Report: Transaction Filtering        |
-      | L1 TSS Supervisor DK group | Dashboards->Transaction Filtering MIS Alerts               | EIM: MIS Alerts Report: Transaction Filtering |
-      | L1 TSS Supervisor DK group | Command And Control->Configuration                         | Command And Control                           |
-      | L1 TSS Supervisor DK group | Command And Control->Export Configuration                  | Command And Control                           |
-      | L1 TSS Supervisor DK group | Command And Control->Import Configuration                  | Import Configuration                          |
-      | L1 TSS Supervisor DK group | Command And Control->Report Builder                        | Report Builder                                |
-      | L1 TSS Supervisor DK group | Command And Control->Metric Jobs                           | Metric Populator Jobs                         |
-      | L1 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Queues         | Manage Queues                                 |
-      | L1 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Subscribers    | Manage Subscribers                            |
-      | L1 TSS Supervisor DK group | Administration->Queueing and Routing->Reload Configuration |                                               |
-      | L1 TSS Supervisor DK group | Administration->Auditing->Audit Log Search                 | Audit Log Search                              |
-      | L1 TSS Supervisor DK group | Administration->Operations->Lock Manager                   | Lock Manager                                  |
+      | User                       | Page                                                      | Title                                         |
+      | L1 TSS Supervisor DK group | Change Password                                           | Change Password                               |
+      | L1 TSS Supervisor DK group | Group Work->All Alerts                                    | EIM: Search Alerts                            |
+      | L1 TSS Supervisor DK group | Group Work->Transaction Worklist                          | EIM: Transaction Worklist                     |
+      | L1 TSS Supervisor DK group | Group Work->All Screening Batches                         | EIM: All Screening Batches                    |
+      | L1 TSS Supervisor DK group | Dashboards->Transaction Filtering MIS                     | EIM: MIS Report: Transaction Filtering        |
+      | L1 TSS Supervisor DK group | Dashboards->Transaction Filtering MIS Alerts              | EIM: MIS Alerts Report: Transaction Filtering |
+      | L1 TSS Supervisor DK group | Command And Control->Configuration                        | Command And Control                           |
+      | L1 TSS Supervisor DK group | Command And Control->Export Configuration                 | Command And Control                           |
+      | L1 TSS Supervisor DK group | Command And Control->Import Configuration                 | Import Configuration                          |
+      | L1 TSS Supervisor DK group | Command And Control->Report Builder                       | Report Builder                                |
+      | L1 TSS Supervisor DK group | Command And Control->Metric Jobs                          | Metric Populator Jobs                         |
+      | L1 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Queues        | Manage Queues                                 |
+      | L1 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Subscribers   | Manage Subscribers                            |
+      | L1 TSS Supervisor DK group | Administration->Queuing and Routing->Reload Configuration |                                               |
+      | L1 TSS Supervisor DK group | Administration->Auditing->Audit Log Search                | Audit Log Search                              |
+      | L1 TSS Supervisor DK group | Administration->Operations->Lock Manager                  | Lock Manager                                  |
 
     @EBE000320-1630
     @SEPAL2Investigator
@@ -573,32 +573,32 @@ Feature: 7 Open each item from menu
     @EBE000320-1652
     @SEPAL2Supervisor
     Examples:
-      | User                       | Page                                                       | Title                                         |
-      | L2 TSS Supervisor DK group | Change Password                                            | Change Password                               |
-      | L2 TSS Supervisor DK group | Group Work->All Alerts                                     | EIM: Search Alerts                            |
-      | L2 TSS Supervisor DK group | Group Work->Transaction Worklist                           | EIM: Transaction Worklist                     |
-      | L2 TSS Supervisor DK group | Group Work->All Screening Batches                          | EIM: All Screening Batches                    |
-      | L2 TSS Supervisor DK group | Dashboards->Transaction Filtering MIS                      | EIM: MIS Report: Transaction Filtering        |
-      | L2 TSS Supervisor DK group | Dashboards->Transaction Filtering MIS Alerts               | EIM: MIS Alerts Report: Transaction Filtering |
-      | L2 TSS Supervisor DK group | Command And Control->Configuration                         | Command And Control                           |
-      | L2 TSS Supervisor DK group | Command And Control->Export Configuration                  | Command And Control                           |
-      | L2 TSS Supervisor DK group | Command And Control->Import Configuration                  | Import Configuration                          |
-      | L2 TSS Supervisor DK group | Command And Control->Report Builder                        | Report Builder                                |
-      | L2 TSS Supervisor DK group | Command And Control->Metric Jobs                           | Metric Populator Jobs                         |
-      | L2 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Queues         | Manage Queues                                 |
-      | L2 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Subscribers    | Manage Subscribers                            |
-      | L2 TSS Supervisor DK group | Administration->Queueing and Routing->Reload Configuration |                                               |
-      | L2 TSS Supervisor DK group | Administration->Auditing->Audit Log Search                 | Audit Log Search                              |
-      | L2 TSS Supervisor DK group | Administration->Operations->Lock Manager                   | Lock Manager                                  |
-      | L2 TSS Supervisor DK group | My Work->My Tasks->Daily View                              | EIM: My Tasks                                 |
-      | L2 TSS Supervisor DK group | My Work->My Tasks->Weekly View                             | EIM: My Tasks                                 |
-      | L2 TSS Supervisor DK group | My Work->My Tasks->Overdue                                 | EIM: My Tasks                                 |
-      | L2 TSS Supervisor DK group | My Work->My Notifications->Inbox                           | EIM: Notifications                            |
-      | L2 TSS Supervisor DK group | My Work->My Notifications->Sent Items                      | EIM: Notifications                            |
-      | L2 TSS Supervisor DK group | My Work->My Notifications->Deleted Items                   | EIM: Notifications                            |
-      | L2 TSS Supervisor DK group | My Work->My Delegated Tasks->Daily View                    | EIM: My Delegated Tasks                       |
-      | L2 TSS Supervisor DK group | My Work->My Delegated Tasks->Weekly View                   | EIM: My Delegated Tasks                       |
-      | L2 TSS Supervisor DK group | My Work->My Delegated Tasks->Overdue                       | EIM: My Delegated Tasks                       |
+      | User                       | Page                                                      | Title                                         |
+      | L2 TSS Supervisor DK group | Change Password                                           | Change Password                               |
+      | L2 TSS Supervisor DK group | Group Work->All Alerts                                    | EIM: Search Alerts                            |
+      | L2 TSS Supervisor DK group | Group Work->Transaction Worklist                          | EIM: Transaction Worklist                     |
+      | L2 TSS Supervisor DK group | Group Work->All Screening Batches                         | EIM: All Screening Batches                    |
+      | L2 TSS Supervisor DK group | Dashboards->Transaction Filtering MIS                     | EIM: MIS Report: Transaction Filtering        |
+      | L2 TSS Supervisor DK group | Dashboards->Transaction Filtering MIS Alerts              | EIM: MIS Alerts Report: Transaction Filtering |
+      | L2 TSS Supervisor DK group | Command And Control->Configuration                        | Command And Control                           |
+      | L2 TSS Supervisor DK group | Command And Control->Export Configuration                 | Command And Control                           |
+      | L2 TSS Supervisor DK group | Command And Control->Import Configuration                 | Import Configuration                          |
+      | L2 TSS Supervisor DK group | Command And Control->Report Builder                       | Report Builder                                |
+      | L2 TSS Supervisor DK group | Command And Control->Metric Jobs                          | Metric Populator Jobs                         |
+      | L2 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Queues        | Manage Queues                                 |
+      | L2 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Subscribers   | Manage Subscribers                            |
+      | L2 TSS Supervisor DK group | Administration->Queuing and Routing->Reload Configuration |                                               |
+      | L2 TSS Supervisor DK group | Administration->Auditing->Audit Log Search                | Audit Log Search                              |
+      | L2 TSS Supervisor DK group | Administration->Operations->Lock Manager                  | Lock Manager                                  |
+      | L2 TSS Supervisor DK group | My Work->My Tasks->Daily View                             | EIM: My Tasks                                 |
+      | L2 TSS Supervisor DK group | My Work->My Tasks->Weekly View                            | EIM: My Tasks                                 |
+      | L2 TSS Supervisor DK group | My Work->My Tasks->Overdue                                | EIM: My Tasks                                 |
+      | L2 TSS Supervisor DK group | My Work->My Notifications->Inbox                          | EIM: Notifications                            |
+      | L2 TSS Supervisor DK group | My Work->My Notifications->Sent Items                     | EIM: Notifications                            |
+      | L2 TSS Supervisor DK group | My Work->My Notifications->Deleted Items                  | EIM: Notifications                            |
+      | L2 TSS Supervisor DK group | My Work->My Delegated Tasks->Daily View                   | EIM: My Delegated Tasks                       |
+      | L2 TSS Supervisor DK group | My Work->My Delegated Tasks->Weekly View                  | EIM: My Delegated Tasks                       |
+      | L2 TSS Supervisor DK group | My Work->My Delegated Tasks->Overdue                      | EIM: My Delegated Tasks                       |
 
     @EBE000320-1630
     @SEPAL3SanctionInvestigator
@@ -860,14 +860,14 @@ Feature: 7 Open each item from menu
     @EBE000320-1630
     @WLMAlertInvestigationAdministrator
     Examples:
-      | User                                       | Page                                                       | Title                     |
-      | WLM Alert Investigation Administrator Role | Change Password                                            | Change Password           |
-      | WLM Alert Investigation Administrator Role | Watchlist Manager->Email Admin Table                       | Email Request Admin Table |
-      | WLM Alert Investigation Administrator Role | Administration->Queuing and Routing->Manage Queues         | Manage Queues             |
-      | WLM Alert Investigation Administrator Role | Administration->Queuing and Routing->Manage Subscribers    | Manage Subscribers        |
-      | WLM Alert Investigation Administrator Role | Administration->Queueing and Routing->Reload Configuration |                           |
-      | WLM Alert Investigation Administrator Role | Administration->Queuing and Routing->Manage Expressions    | Manage Expressions        |
-      | WLM Alert Investigation Administrator Role | Application Builder->Application Parameters                | Application Parameters    |
+      | User                                       | Page                                                      | Title                     |
+      | WLM Alert Investigation Administrator Role | Change Password                                           | Change Password           |
+      | WLM Alert Investigation Administrator Role | Watchlist Manager->Email Admin Table                      | Email Request Admin Table |
+      | WLM Alert Investigation Administrator Role | Administration->Queuing and Routing->Manage Queues        | Manage Queues             |
+      | WLM Alert Investigation Administrator Role | Administration->Queuing and Routing->Manage Subscribers   | Manage Subscribers        |
+      | WLM Alert Investigation Administrator Role | Administration->Queuing and Routing->Reload Configuration |                           |
+      | WLM Alert Investigation Administrator Role | Administration->Queuing and Routing->Manage Expressions   | Manage Expressions        |
+      | WLM Alert Investigation Administrator Role | Application Builder->Application Parameters               | Application Parameters    |
 
     @EBE000320-1652
     @SEPAInternationalUnitsInvestigatorCN
