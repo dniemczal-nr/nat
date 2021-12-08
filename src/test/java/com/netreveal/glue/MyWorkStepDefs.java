@@ -570,4 +570,10 @@ public class MyWorkStepDefs {
         delegatedOverduePage = DelegatedOverduePage.initMyDelegatedTasksOverduePage();
         assertThat(delegatedOverduePage.isCorrectDelegationPresent(delegation)).isTrue();
     }
+
+    @When("I click create case button on My Cases page")
+    public void iClickCreateCaseButtonOnMyCasesPage() {
+        myCasesPage = MyCasesPage.initMyCasesPage();
+        myCasesPage.clickCreateNewCaseButton();
+    }
 }

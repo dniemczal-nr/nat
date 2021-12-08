@@ -19,6 +19,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement domainType;
 
+    @FindBy(xpath = "//select[contains(@id,'ORGANIZATION_UNIT')]")
+    private WebElement orgUnit;
+
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
@@ -32,6 +35,8 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         description.sendKeys(createCase.getDescription());
         waits.waitForElementVisibility(domainType);
         utils.selectElementByVisibleText(domainType, createCase.getDomainType());
+        waits.waitForElementVisibility(orgUnit);
+        utils.selectElementByVisibleText(orgUnit, createCase.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }

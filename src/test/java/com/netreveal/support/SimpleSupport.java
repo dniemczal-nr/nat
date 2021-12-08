@@ -171,6 +171,21 @@ public class SimpleSupport {
         }
     }
 
+    private CaseDetails caseDetails;
+
+    public CaseDetails getCaseDetails() {
+        return caseDetails;
+    }
+
+    public void setEditCaseDetailsList(List<Map<String, String>> list) {
+        caseDetails = new CaseDetails();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            caseDetails.setValues(field, value);
+        }
+    }
+
     private LoginHelper loginHelper;
 
     @Step
