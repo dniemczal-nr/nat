@@ -208,16 +208,16 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataMlroUsername());
                 break;
             case "l3 sanction investigator + cpl requestor":
-                loginPage.loginToNetReveal("QA_l3_s_i_cpl_requestor");
+                loginPage.loginToNetReveal("qa_l3_s_i_cpl_requestor");
                 break;
             case "l3 fraud investigator + cpl requestor":
-                loginPage.loginToNetReveal("QA_l3_f_i_cpl_requestor");
+                loginPage.loginToNetReveal("qa_l3_f_i_cpl_requestor");
                 break;
             case "cpl requestor":
-                loginPage.loginToNetReveal("QA_cpl_requestor_2");
+                loginPage.loginToNetReveal("qa_cpl_requestor_2");
                 break;
             case "cpl administrator":
-                loginPage.loginToNetReveal("QA_cpl_administrator_2");
+                loginPage.loginToNetReveal("qa_cpl_administrator_2");
                 break;
             case "tss l3 supervisor no group":
                 loginPage.loginToNetReveal("qa_tasks_l3_supervisor_3_no");
