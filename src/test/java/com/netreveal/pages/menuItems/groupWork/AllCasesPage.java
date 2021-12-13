@@ -418,4 +418,17 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         dateFrom.clear();
         dateFrom.sendKeys(date);
     }
+
+    public void iOpenSectionWithTextIfItIsNotOpened(String text) {
+        String expanded = "//a[contains(@class,'expanded')]/following-sibling::span[contains(text(),'" + text + "')]";
+        System.out.println(expanded);
+        boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
+        System.out.println(isSectionOpened);
+        if (isSectionOpened) {
+            String collapsed = "//a[contains(@class,'collapsed') and "
+                    + "following-sibling::span[contains(text(),'" + text + "')]]";
+            System.out.println(collapsed);
+            driver.findElement(By.xpath(collapsed)).click();
+        }
+    }
 }

@@ -110,7 +110,7 @@ public class GroupWorkStepDefs {
     public void iAmSearchingForAllCasesInStatusOnAllCasesPage(String status) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.fillDateFromField("01/05/2009");
-        allCasesPage.openSupplementaryAttributesSection();
+        allCasesPage.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
         allCasesPage.selectStatus(status);
         allCasesPage.clickSearch();
     }
@@ -1313,6 +1313,12 @@ public class GroupWorkStepDefs {
     public void iAssertThatAlertStatusIsOnAlertDetailsPage(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @Then("^I assert that Alert status is exactly \"(.*)\" on Alert Details Page$")
+    public void iAssertThatAlertStatusIsExactlyOnAlertDetailsPage(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isExactStatusPresent(status)).isTrue();
     }
 
     @When("^I get Alert ID from main content on Alert Details Page$")

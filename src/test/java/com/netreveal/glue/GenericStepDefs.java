@@ -674,7 +674,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         assertThat(row.findElement(By.xpath(String.format(
-                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
+                        utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
                 .getAttribute("style")).contains("rgb(255, 117, 130)");
     }
 
@@ -689,7 +689,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         // rgb(176, 255, 176) - green background
         assertThat(row.findElement(By.xpath(String.format(
-                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
+                        utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
                 .getAttribute("style")).contains("rgb(176, 255, 176)");
     }
 
@@ -2030,4 +2030,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement element = driver.findElement(By.id(elementId));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
     }
+
+    @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
+    public void iOpenSectionWithTextIfItIsNotOpened(String text) {
+        String expanded = "//a[contains(@class,'expanded')]/following-sibling::span[contains(text(),'" + text + "')]";
+        boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
+        if (isSectionOpened) {
+            String collapsed = "//a[contains(@class,'collapsed')]/"
+                    + "following-sibling::span[contains(text(),'" + text + "')]";
+            driver.findElement(By.xpath(collapsed)).click();
+        }
+    }
+
 }
+
