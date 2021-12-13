@@ -258,7 +258,6 @@ Feature: 7 Open each item from menu
       | User Administration Role                    | Administration->Authentication->Groups                             | Groups                                   |
       | User Administration Role                    | Administration->Authentication->Create Group                       | Create Group                             |
       | User Administration Role                    | Administration->Authentication->LDAP Servers                       | LDAP Server List                         |
-
       | User Administration Role                    | Administration->User Monitoring->User Trace Results                | User Trace Results                       |
       | User Administration Role                    | Administration->Authorisation->Roles                               | Roles                                    |
       | User Administration Role                    | Administration->Authorisation->Permission Editor                   | Permission Editor                        |
@@ -334,6 +333,8 @@ Feature: 7 Open each item from menu
       | AML Investigator Role                       | Group Work->All Historical AML Alerts                              | Search for Historical AML Alerts         |
       | AML Investigator Role                       | Back Office->Accounts                                              | EIM: Search Accounts                     |
       | AML Investigator Role                       | Back Office->Transactions                                          | EIM: Search Transactions                 |
+      | AML Investigator Role                       | Back Office->Sub jects->Customers                                  | EIM: Search Subjects                     |
+      | AML Investigator Role                       | Back Office->Subjects->Associated Parties                          | EIM: Search Subjects                     |
 
       | AML Supervisor Role                         | Change Password                                                    | Change Password                          |
       | AML Supervisor Role                         | My Work->My Alerts->My Active Alerts                               | EIM: My Alerts                           |
@@ -435,6 +436,7 @@ Feature: 7 Open each item from menu
       | L1 Supervisor Role | Command And Control->Configuration                        | Command And Control                           |
       | L1 Supervisor Role | Command And Control->Export Configuration                 | Command And Control                           |
       | L1 Supervisor Role | Command And Control->Import Configuration                 | Import Configuration                          |
+#      | L1 Supervisor Role | Command And Control->Reload Configuration                 |                                               |
       | L1 Supervisor Role | Command And Control->Report Builder                       | Report Builder                                |
       | L1 Supervisor Role | Command And Control->Metric Jobs                          | Metric Populator Jobs                         |
       | L1 Supervisor Role | Administration->Queuing and Routing->Manage Queues        | Manage Queues                                 |
@@ -457,6 +459,7 @@ Feature: 7 Open each item from menu
       | L1 TSS Supervisor DK group | Command And Control->Configuration                        | Command And Control                           |
       | L1 TSS Supervisor DK group | Command And Control->Export Configuration                 | Command And Control                           |
       | L1 TSS Supervisor DK group | Command And Control->Import Configuration                 | Import Configuration                          |
+#      | L1 TSS Supervisor DK group | Command And Control-> Reload Configuration                |                                               |
       | L1 TSS Supervisor DK group | Command And Control->Report Builder                       | Report Builder                                |
       | L1 TSS Supervisor DK group | Command And Control->Metric Jobs                          | Metric Populator Jobs                         |
       | L1 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Queues        | Manage Queues                                 |
@@ -554,6 +557,7 @@ Feature: 7 Open each item from menu
       | L2 Supervisor Role | Command And Control->Configuration                      | Command And Control                           |
       | L2 Supervisor Role | Command And Control->Export Configuration               | Command And Control                           |
       | L2 Supervisor Role | Command And Control->Import Configuration               | Import Configuration                          |
+#      | L2 Supervisor Role | Command And Control->Reload Configuration               |                                               |
       | L2 Supervisor Role | Command And Control->Report Builder                     | Report Builder                                |
       | L2 Supervisor Role | Command And Control->Metric Jobs                        | Metric Populator Jobs                         |
       | L2 Supervisor Role | Administration->Queuing and Routing->Manage Queues      | Manage Queues                                 |
@@ -583,6 +587,7 @@ Feature: 7 Open each item from menu
       | L2 TSS Supervisor DK group | Command And Control->Configuration                        | Command And Control                           |
       | L2 TSS Supervisor DK group | Command And Control->Export Configuration                 | Command And Control                           |
       | L2 TSS Supervisor DK group | Command And Control->Import Configuration                 | Import Configuration                          |
+#      | L2 TSS Supervisor DK group | Command And Control->Reload Configuration                 |                                               |
       | L2 TSS Supervisor DK group | Command And Control->Report Builder                       | Report Builder                                |
       | L2 TSS Supervisor DK group | Command And Control->Metric Jobs                          | Metric Populator Jobs                         |
       | L2 TSS Supervisor DK group | Administration->Queuing and Routing->Manage Queues        | Manage Queues                                 |
@@ -606,6 +611,7 @@ Feature: 7 Open each item from menu
       | User                          | Page                                      | Title                      |
       | L3 Sanction Investigator Role | Change Password                           | Change Password            |
       | L3 Sanction Investigator Role | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | L3 Sanction Investigator Role | My Work->Get Next TF Alert                |                            |
       | L3 Sanction Investigator Role | Group Work->All Alerts                    | EIM: Search Alerts         |
       | L3 Sanction Investigator Role | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | L3 Sanction Investigator Role | Group Work->All Screening Batches         | EIM: All Screening Batches |
@@ -663,6 +669,7 @@ Feature: 7 Open each item from menu
       | User                       | Page                                      | Title                      |
       | L3 Fraud Investigator Role | Change Password                           | Change Password            |
       | L3 Fraud Investigator Role | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | L3 Fraud Investigator Role | My Work->Get Next TF Alert                |                            |
       | L3 Fraud Investigator Role | Group Work->All Alerts                    | EIM: Search Alerts         |
       | L3 Fraud Investigator Role | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | L3 Fraud Investigator Role | Group Work->All Screening Batches         | EIM: All Screening Batches |
@@ -681,6 +688,7 @@ Feature: 7 Open each item from menu
       | User                     | Page                                      | Title                      |
       | L3 Sanction Trainee Role | Change Password                           | Change Password            |
       | L3 Sanction Trainee Role | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | L3 Sanction Trainee Role | My Work->Get Next TF Alert                |                            |
       | L3 Sanction Trainee Role | Group Work->All Alerts                    | EIM: Search Alerts         |
       | L3 Sanction Trainee Role | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | L3 Sanction Trainee Role | Group Work->All Screening Batches         | EIM: All Screening Batches |
@@ -717,6 +725,7 @@ Feature: 7 Open each item from menu
       | User                  | Page                                      | Title                      |
       | L3 Fraud Trainee Role | Change Password                           | Change Password            |
       | L3 Fraud Trainee Role | My Work->My Alerts->My Active Alerts      | EIM: My Alerts             |
+      | L3 Fraud Trainee Role | My Work->Get Next TF Alert                |                            |
       | L3 Fraud Trainee Role | Group Work->All Alerts                    | EIM: Search Alerts         |
       | L3 Fraud Trainee Role | Group Work->Transaction Worklist          | EIM: Transaction Worklist  |
       | L3 Fraud Trainee Role | Group Work->All Screening Batches         | EIM: All Screening Batches |
@@ -760,6 +769,7 @@ Feature: 7 Open each item from menu
       | L3 Supervisor Role | Command And Control->Configuration           | Command And Control                           |
       | L3 Supervisor Role | Command And Control->Export Configuration    | Command And Control                           |
       | L3 Supervisor Role | Command And Control->Import Configuration    | Import Configuration                          |
+#      | L3 Supervisor Role | Command And Control->Reload Configuration    |                                               |
       | L3 Supervisor Role | Command And Control->Report Builder          | Report Builder                                |
       | L3 Supervisor Role | Command And Control->Metric Jobs             | Metric Populator Jobs                         |
       | L3 Supervisor Role | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
@@ -833,6 +843,7 @@ Feature: 7 Open each item from menu
       | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Match Exclusion Rules                | Match Exclusion Rules                |
       | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Recorded Match Exclusions            | Recorded Match Exclusions            |
       | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Match Exclusion Groups               | Match Exclusion Groups               |
+      | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Reload Match Exclusion Config        | Reload Match Exclusion Configuration |
       | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration | Export Match Exclusion Configuration |
       | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | Import Match Exclusion Configuration |
       | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | Match Exclusion Rule Checker         |
@@ -884,6 +895,9 @@ Feature: 7 Open each item from menu
       | L3 TSS International Units Investigator CN group | My Work->My Notifications->Inbox             | EIM: Notifications                            |
       | L3 TSS International Units Investigator CN group | My Work->My Notifications->Sent Items        | EIM: Notifications                            |
       | L3 TSS International Units Investigator CN group | My Work->My Notifications->Deleted Items     | EIM: Notifications                            |
+      | L3 TSS International Units Investigator CN group | My Work->My Delegated Tasks->Daily View      | EIM: My Delegated Tasks                       |
+      | L3 TSS International Units Investigator CN group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
+      | L3 TSS International Units Investigator CN group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
       | L3 TSS International Units Investigator CN group | Watchlist Manager->Add Payment to CPL        | Request Adding to CPL                         |
       | L3 TSS International Units Investigator CN group | Watchlist Manager->CPL Requests              | CPL Requests                                  |
       | L3 TSS International Units Investigator CN group | Back Office->Subjects->Customers             | EIM: Search Subjects                          |
@@ -898,9 +912,6 @@ Feature: 7 Open each item from menu
       | L3 TSS International Units Investigator CN group | Command And Control->Metric Jobs             | Metric Populator Jobs                         |
       | L3 TSS International Units Investigator CN group | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
       | L3 TSS International Units Investigator CN group | Administration->Operations->Lock Manager     | Lock Manager                                  |
-      | L3 TSS International Units Investigator CN group | My Work->My Delegated Tasks->Daily View      | EIM: My Delegated Tasks                       |
-      | L3 TSS International Units Investigator CN group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
-      | L3 TSS International Units Investigator CN group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
     @EBE000320-2288
     @CplRequestor
