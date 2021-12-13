@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@002_EditCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@02_EditCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
 @AmlSaCases
-@002_EditCase
+@02_EditCase
 
-Feature: Permissions - 002 - Case - Edit Case
+Feature: Permissions - 02 - Case - Edit Case
 
   Background:
     Given I open NetReveal Environment

@@ -109,6 +109,7 @@ public class GroupWorkStepDefs {
     @Then("^I am searching for all Cases in status \"(.*)\" on All Cases Page$")
     public void iAmSearchingForAllCasesInStatusOnAllCasesPage(String status) {
         allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillDateFromField("01/05/2009");
         allCasesPage.openSupplementaryAttributesSection();
         allCasesPage.selectStatus(status);
         allCasesPage.clickSearch();

@@ -39,6 +39,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::td[@class=' ROW_LOCK']/img)]/a)[1]")
     private WebElement firstAvailableCase;
 
+    @FindBy(xpath = "//input[contains(@id,'CreatedDate__FROM')]")
+    private WebElement dateFrom;
+
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[2]")
     private WebElement secondAvailableCase;
 
@@ -409,5 +412,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public boolean isLabelPresent(String label) {
         String path = "//div[contains(@class,'success')][contains(text(),'" + label + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void fillDateFromField(String date) {
+        dateFrom.clear();
+        dateFrom.sendKeys(date);
     }
 }

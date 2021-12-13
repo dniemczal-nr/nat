@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@001_CreateCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@01_CreateCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
 @AmlSaCases
-@001_CreateCase
+@01_CreateCase
 
-Feature: Permissions - 001 - Case - Create Case
+Feature: Permissions - 01 - Case - Create Case
 
   Background:
     Given I open NetReveal Environment
