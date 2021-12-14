@@ -317,4 +317,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public void selectFirstCase() {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
     }
+
+    public void getSecondCaseName() {
+        waits.waitForElementVisibility(caseNameField);
+        String caseName = caseNameField.getText();
+        String selectedCaseName = caseName.substring(25);
+        scenarioDataContainer.putValue("caseNameDetails", selectedCaseName);
+    }
 }

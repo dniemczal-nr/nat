@@ -942,6 +942,7 @@ public class BackOfficeStepDefs {
         customersPage.findCaseById("%C%");
         customersPage.getFirstCaseName();
         customersPage.selectFirstCase();
+        customersPage.getSecondCaseName();
     }
 
     @When("^I link Account To new Case in Summary tab on Account Details Page$")
