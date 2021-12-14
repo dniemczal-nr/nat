@@ -13,6 +13,7 @@ Feature: Permissions - 02 - Case - Edit Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am searching for all Cases in status "Under Investigation" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I edit case details with following data and update:
       | field                  | value                       |

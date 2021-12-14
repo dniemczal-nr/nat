@@ -1,5 +1,6 @@
 package com.netreveal.pages.other;
 
+import com.netreveal.glue.GenericStepDefs;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.CaseDetails;
 import org.openqa.selenium.By;
@@ -1600,6 +1601,21 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickAuditButton() {
         waits.waitForElementToBeClickableAndClick(auditButton);
+    }
+
+    public void iWaitRefreshAndCheckStatus(String statusName) throws Throwable {
+        String currentStatus;
+        String xpath = ".//h3/a[@id='EIM_CaseKeyActiontab']";
+        GenericStepDefs genericStep = new GenericStepDefs(utils);
+        for (int i = 0; i <= 10; i++) {
+            genericStep.iWaitHereForSeconds("10");
+            genericStep.iClickIconButtonWithHint("[Alt+R] Refresh");
+            WebElement element = driver.findElement(By.xpath(xpath));
+            currentStatus = element.getText().substring(0, element.getText().indexOf(":"));
+            if (currentStatus.equals(statusName)) {
+                break;
+            }
+        }
     }
 
 }

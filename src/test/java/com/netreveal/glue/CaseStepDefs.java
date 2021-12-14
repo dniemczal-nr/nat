@@ -659,7 +659,6 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.checkCaseDetailsFields(simpleSupport.getCaseDetails())).isTrue();
     }
 
-
     @When("I click on Audit button on Case Details Page")
     public void iClickOnAuditButtonOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -683,4 +682,9 @@ public class CaseStepDefs {
                 hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
 
+    @When("^I wait, refresh and check status with name: \"([^\"]*)\"$")
+    public void iWaitRefreshAndCheckStatus(String statusName) throws Throwable {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.iWaitRefreshAndCheckStatus(statusName);
+    }
 }

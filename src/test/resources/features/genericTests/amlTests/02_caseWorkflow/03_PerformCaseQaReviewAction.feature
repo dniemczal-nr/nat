@@ -12,14 +12,18 @@ Feature: Permissions - 03 - Case - Perform case Qa Review action
   Scenario Outline: Checking if user with permissions can perform Qa Review action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Cases"
-    And I am searching for all Cases in status "Under Investigation" on All Cases Page
-    And I select the first not locked Case on All Cases Page
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create case with following data and save:
+      | field             | value                     |
+      | Name              | Beast Case QA Test        |
+      | Description       | Beast Case QA Test        |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Group                     |
     And I click key action type: "Close" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
-    And I do something to make it Qa Review status
+    And I wait, refresh and check status with name: "Case QA"
     Then I assert that Case status is "Case QA" on Case Details Page
-    
+
     Examples:
       | user  |
       | admin |
