@@ -2040,6 +2040,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickTableHeaderWithText(String tableHeaderClass) {
         By elementXpath = By.xpath("(//th[contains(@class, '"
                 + tableHeaderClass.toLowerCase() + "')]/span)[1]");
+        waits.waitForElementVisibility(elementXpath);
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
