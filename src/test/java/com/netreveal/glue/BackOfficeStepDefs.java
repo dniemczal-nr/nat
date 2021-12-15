@@ -894,6 +894,12 @@ public class BackOfficeStepDefs {
         assertThat(customerDetailsPage.isRememberedCaseNamePresent()).isTrue();
     }
 
+    @Then("^I assert that Case Details with remembered Name is present on Customer Details Page$")
+    public void iAssertThatCaseDetailsWithRememberedNameIsPresentOnCustomerDetailsPage() throws InterruptedException {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isRememberedCaseNameDetailsPresent()).isTrue();
+    }
+
     @When("^I select remembered Case on Customer Details Page$")
     public void iSelectRememberedCaseOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();

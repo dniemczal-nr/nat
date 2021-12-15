@@ -320,8 +320,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void getSecondCaseName() {
         waits.waitForElementVisibility(caseNameField);
-        String caseName = caseNameField.getText();
-        String selectedCaseName = caseName.substring(25);
-        scenarioDataContainer.putValue("caseNameDetails", selectedCaseName);
+        String caseName = caseNameField.getAttribute("value");
+        scenarioDataContainer.putValue("caseNameDetails", caseName);
     }
 }

@@ -1202,6 +1202,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(firstDeleteTrashIcon);
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
         waits.waitForProcessingToFinish(processingTable);
+        if (utils.isElementPresent(firstDeleteTrashIcon)) {
+            waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
+            waits.waitForProcessingToFinish(processingTable);
+        }
     }
 
     public boolean isRememberedDocumentPresent() {
