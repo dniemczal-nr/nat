@@ -1,10 +1,6 @@
 #mvn clean verify -Dtags="@7" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @7
-@BasePlat
-@MainMenu
-@Permissions
-@NetReveal
 
 Feature: 7 Open each item from menu
 
@@ -12,12 +8,14 @@ Feature: 7 Open each item from menu
     Given I open NetReveal Environment
 
   @7-1
-    @OpenJDK
-    @Positive
-    @Functional
-    @P1
-    @Sanity
-    @Sanity7-1
+  @Sanity
+  @Sanity7-1
+  @Permissions
+  @MainMenu
+  @BasePlat
+  @Positive
+  @Visibility
+
   Scenario Outline: 7-1 Open <Page> item from menu and verify that its title is displayed correctly
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -225,12 +223,13 @@ Feature: 7 Open each item from menu
       | Optimization->AML Optimization->Profile Store Manager                     | Profile Store Manager                             |
       | Optimization->AML Optimization->Scenario Manager                          | Configurations                                    |
 
-  @ignore
-    @7-2
-    @OpenJDK
-    @Positive
-    @Functional
-    @P1
+  @7-2
+  @Permissions
+  @MainMenu
+  @EIM
+  @BasePlat
+  @Positive
+  @Visibility
   Scenario Outline: 7-2 Verify that user with <User> can open <Page> item from menu and verify that it is displayed correctly
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -239,148 +238,238 @@ Feature: 7 Open each item from menu
     And I am on Main Menu
     And I log out
 
-    @EBE000320-1036
+  @EBE000320-1036
+  @Roles
+  @SystemAdministrationRole
     Examples:
-      | User                                        | Page                                                               | Title                                    |
-      | System Administration Role                  | Change Password                                                    | Change Password                          |
-      | System Administration Role                  | Administration->Authentication->LDAP Servers                       | LDAP Server List                         |
-      | System Administration Role                  | Administration->Scheduler->Job Schedules                           | Job Schedules                            |
-      | System Administration Role                  | Administration->System->Installed Modules                          | Installed Modules                        |
-      | System Administration Role                  | Administration->System->System Parameters                          | System Parameters                        |
-      | System Administration Role                  | Administration->System->Licencing                                  | Licencing                                |
-      | System Administration Role                  | Administration->Config Management->Menu Editor                     | Menu Editor                              |
-      | System Administration Role                  | Administration->Config Management->Import Configuration            | Configuration                            |
-      | System Administration Role                  | Administration->Config Management->Export Configuration            | Base Platform Configuration Export       |
+      | User                       | Page                                                    | Title                              |
+      | System Administration Role | Change Password                                         | Change Password                    |
+      | System Administration Role | Administration->Authentication->LDAP Servers            | LDAP Server List                   |
+      | System Administration Role | Administration->Scheduler->Job Schedules                | Job Schedules                      |
+      | System Administration Role | Administration->System->Installed Modules               | Installed Modules                  |
+      | System Administration Role | Administration->System->System Parameters               | System Parameters                  |
+      | System Administration Role | Administration->System->Licencing                       | Licencing                          |
+      | System Administration Role | Administration->Config Management->Menu Editor          | Menu Editor                        |
+      | System Administration Role | Administration->Config Management->Import Configuration | Configuration                      |
+      | System Administration Role | Administration->Config Management->Export Configuration | Base Platform Configuration Export |
 
-      | User Administration Role                    | Change Password                                                    | Change Password                          |
-      | User Administration Role                    | Administration->Authentication->Users                              | Users                                    |
-      | User Administration Role                    | Administration->Authentication->Create User                        | Create User                              |
-      | User Administration Role                    | Administration->Authentication->Groups                             | Groups                                   |
-      | User Administration Role                    | Administration->Authentication->Create Group                       | Create Group                             |
-      | User Administration Role                    | Administration->Authentication->LDAP Servers                       | LDAP Server List                         |
-      | User Administration Role                    | Administration->User Monitoring->User Trace Results                | User Trace Results                       |
-      | User Administration Role                    | Administration->Authorisation->Roles                               | Roles                                    |
-      | User Administration Role                    | Administration->Authorisation->Permission Editor                   | Permission Editor                        |
-      | User Administration Role                    | Administration->Authorisation->Domains                             | Domains                                  |
-      | User Administration Role                    | Administration->Authorisation->Organizational Units                | Organizational Units                     |
-      | User Administration Role                    | Administration->Auditing->Audit Log Search                         | Audit Log Search                         |
-      | User Administration Role                    | Administration->Auditing->Audit Configuration                      | Audit Configuration                      |
-      | User Administration Role                    | Administration->Auditing->User Summary                             | User Summary                             |
-      | User Administration Role                    | Administration->Auditing->Permission Analysis                      | Permission Analysis                      |
-      | User Administration Role                    | Administration->Auditing->Role Analysis                            | Role Analysis                            |
-      | User Administration Role                    | Administration->Security->Security Classifications                 | Security Classification                  |
-      | User Administration Role                    | Administration->Security->Authentication Control                   | Authentication Control                   |
-      | User Administration Role                    | Administration->Session Management->Active Sessions                | Active Sessions                          |
-      | User Administration Role                    | Administration->Session Management->Session Parameters             | Session Parameters                       |
-      | User Administration Role                    | Administration->Operations->Lock Manager                           | Lock Manager                             |
-      | User Administration Role                    | Administration->Operations->User Activity Traces                   | User Activity Traces                     |
-      | User Administration Role                    | Administration->Operations->Tracing Parameters                     | Tracing Parameters                       |
-      | User Administration Role                    | Administration->Operations->Login Notices                          | Login Notices                            |
+  @EBE000320-1036
+  @Roles
+  @UserAdministrationRole
+    Examples:
+      | User                     | Page                                                   | Title                   |
+      | User Administration Role | Change Password                                        | Change Password         |
+      | User Administration Role | Administration->Authentication->Users                  | Users                   |
+      | User Administration Role | Administration->Authentication->Create User            | Create User             |
+      | User Administration Role | Administration->Authentication->Groups                 | Groups                  |
+      | User Administration Role | Administration->Authentication->Create Group           | Create Group            |
+      | User Administration Role | Administration->Authentication->LDAP Servers           | LDAP Server List        |
+      | User Administration Role | Administration->User Monitoring->User Trace Results    | User Trace Results      |
+      | User Administration Role | Administration->Authorisation->Roles                   | Roles                   |
+      | User Administration Role | Administration->Authorisation->Permission Editor       | Permission Editor       |
+      | User Administration Role | Administration->Authorisation->Domains                 | Domains                 |
+      | User Administration Role | Administration->Authorisation->Organizational Units    | Organizational Units    |
+      | User Administration Role | Administration->Auditing->Audit Log Search             | Audit Log Search        |
+      | User Administration Role | Administration->Auditing->Audit Configuration          | Audit Configuration     |
+      | User Administration Role | Administration->Auditing->User Summary                 | User Summary            |
+      | User Administration Role | Administration->Auditing->Permission Analysis          | Permission Analysis     |
+      | User Administration Role | Administration->Auditing->Role Analysis                | Role Analysis           |
+      | User Administration Role | Administration->Security->Security Classifications     | Security Classification |
+      | User Administration Role | Administration->Security->Authentication Control       | Authentication Control  |
+      | User Administration Role | Administration->Session Management->Active Sessions    | Active Sessions         |
+      | User Administration Role | Administration->Session Management->Session Parameters | Session Parameters      |
+      | User Administration Role | Administration->Operations->Lock Manager               | Lock Manager            |
+      | User Administration Role | Administration->Operations->User Activity Traces       | User Activity Traces    |
+      | User Administration Role | Administration->Operations->Tracing Parameters         | Tracing Parameters      |
+      | User Administration Role | Administration->Operations->Login Notices              | Login Notices           |
 
-      | Enterprise Investigation Administrator Role | Change Password                                                    | Change Password                          |
-      | Enterprise Investigation Administrator Role | Administration->Session Management->Active Sessions                | Active Sessions                          |
-      | Enterprise Investigation Administrator Role | Administration->Session Management->Session Parameters             | Session Parameters                       |
-      | Enterprise Investigation Administrator Role | Administration->Operations->Lock Manager                           | Lock Manager                             |
+  @EBE000320-1036
+  @Roles
+  @EnterpriseInvestigationAdministratorRole
+    Examples:
+      | User                                        | Page                                                   | Title              |
+      | Enterprise Investigation Administrator Role | Change Password                                        | Change Password    |
+      | Enterprise Investigation Administrator Role | Administration->Session Management->Active Sessions    | Active Sessions    |
+      | Enterprise Investigation Administrator Role | Administration->Session Management->Session Parameters | Session Parameters |
+      | Enterprise Investigation Administrator Role | Administration->Operations->Lock Manager               | Lock Manager       |
 
-      | Command and Control Report Builder Role     | Change Password                                                    | Change Password                          |
-      | Command and Control Report Builder Role     | Command And Control->Report Builder                                | Report Builder                           |
+  @EBE000320-1036
+  @Roles
+  @CommandAndControlReportBuilderRole
+    Examples:
+      | User                                    | Page                                | Title           |
+      | Command and Control Report Builder Role | Change Password                     | Change Password |
+      | Command and Control Report Builder Role | Command And Control->Report Builder | Report Builder  |
 
-      | Command and Control Administrator Role      | Change Password                                                    | Change Password                          |
-      | Command and Control Administrator Role      | Command And Control->Configuration                                 | Command And Control                      |
-      | Command and Control Administrator Role      | Command And Control->Export Configuration                          | Command And Control                      |
-      | Command and Control Administrator Role      | Command And Control->Import Configuration                          | Import Configuration                     |
+  @EBE000320-1036
+  @Roles
+  @CommandAndControlReportBuilderRole
+    Examples:
+      | User                                   | Page                                      | Title                 |
+      | Command and Control Administrator Role | Change Password                           | Change Password       |
+      | Command and Control Administrator Role | Command And Control->Configuration        | Command And Control   |
+      | Command and Control Administrator Role | Command And Control->Export Configuration | Command And Control   |
+      | Command and Control Administrator Role | Command And Control->Import Configuration | Import Configuration  |
 #      | Command and Control Administrator Role      | Command And Control->Reload Configuration                          |                                          |
-      | Command and Control Administrator Role      | Command And Control->Report Builder                                | Report Builder                           |
-      | Command and Control Administrator Role      | Command And Control->Metric Jobs                                   | Metric Populator Jobs                    |
+      | Command and Control Administrator Role | Command And Control->Report Builder       | Report Builder        |
+      | Command and Control Administrator Role | Command And Control->Metric Jobs          | Metric Populator Jobs |
 
-      | AML Scenario Manager Role                   | Change Password                                                    | Change Password                          |
-      | AML Scenario Manager Role                   | Scenario Manager->Scenario Manager                                 | Configurations                           |
-      | AML Scenario Manager Role                   | Scenario Manager->Scenario Manager Lists                           | Top Level Configurations                 |
-      | AML Scenario Manager Role                   | Scenario Manager->System Log                                       | System Log                               |
-      | AML Scenario Manager Role                   | Scenario Manager - AML Suspicious Activity->Scenario Manager       | Configurations                           |
-      | AML Scenario Manager Role                   | Scenario Manager - AML Suspicious Activity->Shared List Management | AML - Suspicious Activity Configurations |
-      | AML Scenario Manager Role                   | Scenario Manager - AML Suspicious Activity->Refresh                | Refresh AML Configuration                |
+  @EBE000320-1036
+  @Roles
+  @AmlScenarioManagerRole
+    Examples:
+      | User                      | Page                                                               | Title                                    |
+      | AML Scenario Manager Role | Change Password                                                    | Change Password                          |
+      | AML Scenario Manager Role | Scenario Manager->Scenario Manager                                 | Configurations                           |
+      | AML Scenario Manager Role | Scenario Manager->Scenario Manager Lists                           | Top Level Configurations                 |
+      | AML Scenario Manager Role | Scenario Manager->System Log                                       | System Log                               |
+      | AML Scenario Manager Role | Scenario Manager - AML Suspicious Activity->Scenario Manager       | Configurations                           |
+      | AML Scenario Manager Role | Scenario Manager - AML Suspicious Activity->Shared List Management | AML - Suspicious Activity Configurations |
+      | AML Scenario Manager Role | Scenario Manager - AML Suspicious Activity->Refresh                | Refresh AML Configuration                |
 
-      | Scenario Manager Lists - Denmark Role       | Change Password                                                    | Change Password                          |
-      | Scenario Manager Lists - Denmark Role       | Scenario Manager->Scenario Manager                                 | Configurations                           |
-      | Scenario Manager Lists - Denmark Role       | Scenario Manager->Scenario Manager Lists                           | Top Level Configurations                 |
-      | Scenario Manager Lists - Denmark Role       | Scenario Manager->System Log                                       | System Log                               |
+  @EBE000320-1036
+  @Roles
+  @ScenarioManagerListsDenmarkRole
+    Examples:
+      | User                                  | Page                                     | Title                    |
+      | Scenario Manager Lists - Denmark Role | Change Password                          | Change Password          |
+      | Scenario Manager Lists - Denmark Role | Scenario Manager->Scenario Manager       | Configurations           |
+      | Scenario Manager Lists - Denmark Role | Scenario Manager->Scenario Manager Lists | Top Level Configurations |
+      | Scenario Manager Lists - Denmark Role | Scenario Manager->System Log             | System Log               |
 
-      | Nordea Local Administrator Role             | Change Password                                                    | Change Password                          |
-      | Nordea Local Administrator Role             | Watchlist Manager->Lists->Standard Lists                           | Standard List Manager                    |
-      | Nordea Local Administrator Role             | Watchlist Manager->Processing->Batch Processing                    | Batch Processing                         |
-      | Nordea Local Administrator Role             | Watchlist Manager->Processing->Business Area processing            | Business Area Processing                 |
-      | Nordea Local Administrator Role             | Watchlist Manager->Processing->Single Lookup                       | Single Lookup                            |
+  @EBE000320-1036
+  @Roles
+  @NordeaLocalAdministratorRole
+    Examples:
+      | User                            | Page                                                    | Title                    |
+      | Nordea Local Administrator Role | Change Password                                         | Change Password          |
+      | Nordea Local Administrator Role | Watchlist Manager->Lists->Standard Lists                | Standard List Manager    |
+      | Nordea Local Administrator Role | Watchlist Manager->Processing->Batch Processing         | Batch Processing         |
+      | Nordea Local Administrator Role | Watchlist Manager->Processing->Business Area processing | Business Area Processing |
+      | Nordea Local Administrator Role | Watchlist Manager->Processing->Single Lookup            | Single Lookup            |
 
-      | AML Investigator Role                       | Change Password                                                    | Change Password                          |
-      | AML Investigator Role                       | My Work->My Alerts->My Active Alerts                               | EIM: My Alerts                           |
-      | AML Investigator Role                       | My Work->My Alerts->Create Alert                                   | EIM: Create Alert                        |
-      | AML Investigator Role                       | My Work->Get Next Alert                                            |                                          |
-      | AML Investigator Role                       | My Work->My Cases->My Active Cases                                 | EIM: My Cases                            |
-      | AML Investigator Role                       | My Work->My Cases->Create Case                                     | EIM: Create Case                         |
-      | AML Investigator Role                       | My Work->My Minor Groups->My Minor Groups                          | EIM: My Minor Groups                     |
-      | AML Investigator Role                       | My Work->My Minor Groups->Create Minor Group                       | EIM: Create Minor Group                  |
-      | AML Investigator Role                       | My Work->My Tasks->Daily View                                      | EIM: My Tasks                            |
-      | AML Investigator Role                       | My Work->My Tasks->Weekly View                                     | EIM: My Tasks                            |
-      | AML Investigator Role                       | My Work->My Tasks->Overdue                                         | EIM: My Tasks                            |
-      | AML Investigator Role                       | My Work->My Notifications->Inbox                                   | EIM: Notifications                       |
-      | AML Investigator Role                       | My Work->My Notifications->Sent Items                              | EIM: Notifications                       |
-      | AML Investigator Role                       | My Work->My Notifications->Deleted Items                           | EIM: Notifications                       |
-      | AML Investigator Role                       | Group Work->All Alerts                                             | EIM: Search Alerts                       |
-      | AML Investigator Role                       | Group Work->All Cases                                              | EIM: Search All Cases                    |
-      | AML Investigator Role                       | Group Work->All Minor Groups                                       | EIM: Search Minor Groups                 |
-      | AML Investigator Role                       | Group Work->All Disclosures                                        | EIM: Search Disclosures                  |
-      | AML Investigator Role                       | Group Work->All Historical AML Alerts                              | Search for Historical AML Alerts         |
-      | AML Investigator Role                       | Back Office->Accounts                                              | EIM: Search Accounts                     |
-      | AML Investigator Role                       | Back Office->Transactions                                          | EIM: Search Transactions                 |
-      | AML Investigator Role                       | Back Office->Sub jects->Customers                                  | EIM: Search Subjects                     |
-      | AML Investigator Role                       | Back Office->Subjects->Associated Parties                          | EIM: Search Subjects                     |
+  @EBE000320-1036
+  @Roles
+  @AmlInvestigatorRole
+    Examples:
+      | User                  | Page                                         | Title                            |
+      | AML Investigator Role | Change Password                              | Change Password                  |
+      | AML Investigator Role | My Work->My Alerts->My Active Alerts         | EIM: My Alerts                   |
+      | AML Investigator Role | My Work->My Alerts->Create Alert             | EIM: Create Alert                |
+      | AML Investigator Role | My Work->Get Next Alert                      |                                  |
+      | AML Investigator Role | My Work->My Cases->My Active Cases           | EIM: My Cases                    |
+      | AML Investigator Role | My Work->My Cases->Create Case               | EIM: Create Case                 |
+      | AML Investigator Role | My Work->My Minor Groups->My Minor Groups    | EIM: My Minor Groups             |
+      | AML Investigator Role | My Work->My Minor Groups->Create Minor Group | EIM: Create Minor Group          |
+      | AML Investigator Role | My Work->My Tasks->Daily View                | EIM: My Tasks                    |
+      | AML Investigator Role | My Work->My Tasks->Weekly View               | EIM: My Tasks                    |
+      | AML Investigator Role | My Work->My Tasks->Overdue                   | EIM: My Tasks                    |
+      | AML Investigator Role | My Work->My Notifications->Inbox             | EIM: Notifications               |
+      | AML Investigator Role | My Work->My Notifications->Sent Items        | EIM: Notifications               |
+      | AML Investigator Role | My Work->My Notifications->Deleted Items     | EIM: Notifications               |
+      | AML Investigator Role | Group Work->All Alerts                       | EIM: Search Alerts               |
+      | AML Investigator Role | Group Work->All Cases                        | EIM: Search All Cases            |
+      | AML Investigator Role | Group Work->All Minor Groups                 | EIM: Search Minor Groups         |
+      | AML Investigator Role | Group Work->All Disclosures                  | EIM: Search Disclosures          |
+      | AML Investigator Role | Group Work->All Historical AML Alerts        | Search for Historical AML Alerts |
+      | AML Investigator Role | Back Office->Accounts                        | EIM: Search Accounts             |
+      | AML Investigator Role | Back Office->Transactions                    | EIM: Search Transactions         |
+      | AML Investigator Role | Back Office->Subjects->Customers             | EIM: Search Subjects             |
+      | AML Investigator Role | Back Office->Subjects->Associated Parties    | EIM: Search Subjects             |
 
-      | AML Supervisor Role                         | Change Password                                                    | Change Password                          |
-      | AML Supervisor Role                         | My Work->My Alerts->My Active Alerts                               | EIM: My Alerts                           |
-      | AML Supervisor Role                         | My Work->My Cases->My Active Cases                                 | EIM: My Cases                            |
-      | AML Supervisor Role                         | My Work->My Minor Groups->My Minor Groups                          | EIM: My Minor Groups                     |
-      | AML Supervisor Role                         | My Work->My Minor Groups->Create Minor Group                       | EIM: Create Minor Group                  |
-      | AML Supervisor Role                         | My Work->My Tasks->Daily View                                      | EIM: My Tasks                            |
-      | AML Supervisor Role                         | My Work->My Tasks->Weekly View                                     | EIM: My Tasks                            |
-      | AML Supervisor Role                         | My Work->My Tasks->Overdue                                         | EIM: My Tasks                            |
-      | AML Supervisor Role                         | My Work->My Delegated Tasks->Daily View                            | EIM: My Delegated Tasks                  |
-      | AML Supervisor Role                         | My Work->My Delegated Tasks->Weekly View                           | EIM: My Delegated Tasks                  |
-      | AML Supervisor Role                         | My Work->My Delegated Tasks->Overdue                               | EIM: My Delegated Tasks                  |
-      | AML Supervisor Role                         | My Work->My Notifications->Inbox                                   | EIM: Notifications                       |
-      | AML Supervisor Role                         | My Work->My Notifications->Sent Items                              | EIM: Notifications                       |
-      | AML Supervisor Role                         | My Work->My Notifications->Deleted Items                           | EIM: Notifications                       |
-      | AML Supervisor Role                         | Group Work->All Alerts                                             | EIM: Search Alerts                       |
-      | AML Supervisor Role                         | Group Work->All Cases                                              | EIM: Search All Cases                    |
-      | AML Supervisor Role                         | Group Work->All Minor Groups                                       | EIM: Search Minor Groups                 |
-      | AML Supervisor Role                         | Group Work->All Disclosures                                        | EIM: Search Disclosures                  |
-      | AML Supervisor Role                         | Group Work->All Historical AML Alerts                              | Search for Historical AML Alerts         |
-      | AML Supervisor Role                         | Back Office->Accounts                                              | EIM: Search Accounts                     |
-      | AML Supervisor Role                         | Back Office->Transactions                                          | EIM: Search Transactions                 |
+  @EBE000320-1036
+  @Roles
+  @AmlSupervisorRole
+    Examples:
+      | User                | Page                                                | Title                            |
+      | AML Supervisor Role | Change Password                                     | Change Password                  |
+      | AML Supervisor Role | My Work->My Alerts->My Active Alerts                | EIM: My Alerts                   |
+      | AML Supervisor Role | My Work->My Cases->My Active Cases                  | EIM: My Cases                    |
+      | AML Supervisor Role | My Work->My Minor Groups->My Minor Groups           | EIM: My Minor Groups             |
+      | AML Supervisor Role | My Work->My Minor Groups->Create Minor Group        | EIM: Create Minor Group          |
+      | AML Supervisor Role | My Work->My Tasks->Daily View                       | EIM: My Tasks                    |
+      | AML Supervisor Role | My Work->My Tasks->Weekly View                      | EIM: My Tasks                    |
+      | AML Supervisor Role | My Work->My Tasks->Overdue                          | EIM: My Tasks                    |
+      | AML Supervisor Role | My Work->My Delegated Tasks->Daily View             | EIM: My Delegated Tasks          |
+      | AML Supervisor Role | My Work->My Delegated Tasks->Weekly View            | EIM: My Delegated Tasks          |
+      | AML Supervisor Role | My Work->My Delegated Tasks->Overdue                | EIM: My Delegated Tasks          |
+      | AML Supervisor Role | My Work->My Notifications->Inbox                    | EIM: Notifications               |
+      | AML Supervisor Role | My Work->My Notifications->Sent Items               | EIM: Notifications               |
+      | AML Supervisor Role | My Work->My Notifications->Deleted Items            | EIM: Notifications               |
+      | AML Supervisor Role | Group Work->All Alerts                              | EIM: Search Alerts               |
+      | AML Supervisor Role | Group Work->All Cases                               | EIM: Search All Cases            |
+      | AML Supervisor Role | Group Work->All Minor Groups                        | EIM: Search Minor Groups         |
+      | AML Supervisor Role | Group Work->All Disclosures                         | EIM: Search Disclosures          |
+      | AML Supervisor Role | Group Work->All Historical AML Alerts               | Search for Historical AML Alerts |
+      | AML Supervisor Role | Back Office->Accounts                               | EIM: Search Accounts             |
+      | AML Supervisor Role | Back Office->Transactions                           | EIM: Search Transactions         |
+      | AML Supervisor Role | Administration->Session Management->Active Sessions | Active Sessions                  |
+      | AML Supervisor Role | Administration->Operations->Lock Manager            | Lock Manager                     |
 
-      | AML Read-Only Role                          | Change Password                                                    | Change Password                          |
-      | AML Read-Only Role                          | My Work->My Alerts->My Active Alerts                               | EIM: My Alerts                           |
-      | AML Read-Only Role                          | My Work->My Cases->My Active Cases                                 | EIM: My Cases                            |
-      | AML Read-Only Role                          | My Work->My Minor Groups->My Minor Groups                          | EIM: My Minor Groups                     |
-      | AML Read-Only Role                          | My Work->My Tasks->Daily View                                      | EIM: My Tasks                            |
-      | AML Read-Only Role                          | My Work->My Tasks->Weekly View                                     | EIM: My Tasks                            |
-      | AML Read-Only Role                          | My Work->My Tasks->Overdue                                         | EIM: My Tasks                            |
-      | AML Read-Only Role                          | My Work->My Delegated Tasks->Daily View                            | EIM: My Delegated Tasks                  |
-      | AML Read-Only Role                          | My Work->My Delegated Tasks->Weekly View                           | EIM: My Delegated Tasks                  |
-      | AML Read-Only Role                          | My Work->My Delegated Tasks->Overdue                               | EIM: My Delegated Tasks                  |
-      | AML Read-Only Role                          | My Work->My Notifications->Inbox                                   | EIM: Notifications                       |
-      | AML Read-Only Role                          | My Work->My Notifications->Sent Items                              | EIM: Notifications                       |
-      | AML Read-Only Role                          | My Work->My Notifications->Deleted Items                           | EIM: Notifications                       |
-      | AML Read-Only Role                          | Group Work->All Alerts                                             | EIM: Search Alerts                       |
-      | AML Read-Only Role                          | Group Work->All Cases                                              | EIM: Search All Cases                    |
-      | AML Read-Only Role                          | Group Work->All Minor Groups                                       | EIM: Search Minor Groups                 |
-      | AML Read-Only Role                          | Group Work->All Disclosures                                        | EIM: Search Disclosures                  |
-      | AML Read-Only Role                          | Group Work->All Historical AML Alerts                              | Search for Historical AML Alerts         |
-      | AML Read-Only Role                          | Back Office->Accounts                                              | EIM: Search Accounts                     |
-      | AML Read-Only Role                          | Back Office->Transactions                                          | EIM: Search Transactions                 |
+  @EBE000320-1036
+  @Roles
+  @AmlReadOnlyRole
+    Examples:
+      | User               | Page                                      | Title                            |
+      | AML Read-Only Role | Change Password                           | Change Password                  |
+      | AML Read-Only Role | My Work->My Alerts->My Active Alerts      | EIM: My Alerts                   |
+      | AML Read-Only Role | My Work->My Cases->My Active Cases        | EIM: My Cases                    |
+      | AML Read-Only Role | My Work->My Minor Groups->My Minor Groups | EIM: My Minor Groups             |
+      | AML Read-Only Role | My Work->My Tasks->Daily View             | EIM: My Tasks                    |
+      | AML Read-Only Role | My Work->My Tasks->Weekly View            | EIM: My Tasks                    |
+      | AML Read-Only Role | My Work->My Tasks->Overdue                | EIM: My Tasks                    |
+      | AML Read-Only Role | My Work->My Delegated Tasks->Daily View   | EIM: My Delegated Tasks          |
+      | AML Read-Only Role | My Work->My Delegated Tasks->Weekly View  | EIM: My Delegated Tasks          |
+      | AML Read-Only Role | My Work->My Delegated Tasks->Overdue      | EIM: My Delegated Tasks          |
+      | AML Read-Only Role | My Work->My Notifications->Inbox          | EIM: Notifications               |
+      | AML Read-Only Role | My Work->My Notifications->Sent Items     | EIM: Notifications               |
+      | AML Read-Only Role | My Work->My Notifications->Deleted Items  | EIM: Notifications               |
+      | AML Read-Only Role | Group Work->All Alerts                    | EIM: Search Alerts               |
+      | AML Read-Only Role | Group Work->All Cases                     | EIM: Search All Cases            |
+      | AML Read-Only Role | Group Work->All Minor Groups              | EIM: Search Minor Groups         |
+      | AML Read-Only Role | Group Work->All Disclosures               | EIM: Search Disclosures          |
+      | AML Read-Only Role | Group Work->All Historical AML Alerts     | Search for Historical AML Alerts |
+      | AML Read-Only Role | Back Office->Accounts                     | EIM: Search Accounts             |
+      | AML Read-Only Role | Back Office->Transactions                 | EIM: Search Transactions         |
 
-    @EBE000320-1630
-    @SEPAL1Investigator
+  @EBE000320-1907
+  @Roles
+  @AmlReadOnlyRole
+    Examples:
+      | User               | Page                      | Title                    |
+      | AML Read-Only Role | Back Office->Transactions | EIM: Search Transactions |
+
+  @EBE000320-1913
+  @Roles
+  @SystemAdministrationRole
+    Examples:
+      | User                       | Page                                           | Title       |
+      | System Administration Role | Administration->Config Management->Menu Editor | Menu Editor |
+
+  @EBE000320-1910
+  @Roles
+  @UserAdministrationRole
+    Examples:
+      | User                     | Page                                  | Title |
+      | User Administration Role | Administration->Authentication->Users | Users |
+
+  @EBE000320-1911
+  @Roles
+  @UserAdministrationRole
+    Examples:
+      | User                     | Page                                        | Title       |
+      | User Administration Role | Administration->Authentication->Create User | Create User |
+
+  @EBE000320-1911
+  @Roles
+  @UserAdministrationRole
+    Examples:
+      | User                     | Page                                   | Title  |
+      | User Administration Role | Administration->Authentication->Groups | Groups |
+
+  @EBE000320-1630
+  @Roles
+  @L1InvestigatorRole
     Examples:
       | User                 | Page                                 | Title                      |
       | L1 Investigator Role | Change Password                      | Change Password            |
@@ -390,8 +479,9 @@ Feature: 7 Open each item from menu
       | L1 Investigator Role | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | L1 Investigator Role | Group Work->All Screening Batches    | EIM: All Screening Batches |
 
-    @EBE000320-1652
-    @SEPAL1Investigator
+  @EBE000320-1652
+  @Groups
+  @L1TssInvestigatorDkGroup
     Examples:
       | User                         | Page                                 | Title                      |
       | L1 TSS Investigator DK group | Change Password                      | Change Password            |
@@ -401,8 +491,9 @@ Feature: 7 Open each item from menu
       | L1 TSS Investigator DK group | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | L1 TSS Investigator DK group | Group Work->All Screening Batches    | EIM: All Screening Batches |
 
-    @EBE000320-1630
-    @SEPAL1Trainee
+  @EBE000320-1630
+  @Roles
+  @L1TraineeRole
     Examples:
       | User            | Page                                 | Title                      |
       | L1 Trainee Role | Change Password                      | Change Password            |
@@ -412,8 +503,9 @@ Feature: 7 Open each item from menu
       | L1 Trainee Role | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | L1 Trainee Role | Group Work->All Screening Batches    | EIM: All Screening Batches |
 
-    @EBE000320-1652
-    @SEPAL1Trainee
+  @EBE000320-1652
+  @Groups
+  @L1TssTraineeDkGroup
     Examples:
       | User                    | Page                                 | Title                      |
       | L1 TSS Trainee DK group | Change Password                      | Change Password            |
@@ -423,8 +515,9 @@ Feature: 7 Open each item from menu
       | L1 TSS Trainee DK group | Group Work->Transaction Worklist     | EIM: Transaction Worklist  |
       | L1 TSS Trainee DK group | Group Work->All Screening Batches    | EIM: All Screening Batches |
 
-    @EBE000320-1630
-    @SEPAL1Supervisor
+  @EBE000320-1630
+  @Roles
+  @L1SupervisorRole
     Examples:
       | User               | Page                                                      | Title                                         |
       | L1 Supervisor Role | Change Password                                           | Change Password                               |
@@ -445,9 +538,9 @@ Feature: 7 Open each item from menu
       | L1 Supervisor Role | Administration->Auditing->Audit Log Search                | Audit Log Search                              |
       | L1 Supervisor Role | Administration->Operations->Lock Manager                  | Lock Manager                                  |
 
-    @EBE000320-1652
-    @SEPAL1Supervisor
-    @RRR
+  @EBE000320-1652
+  @Groups
+  @L1TssSupervisorDkGroup
     Examples:
       | User                       | Page                                                      | Title                                         |
       | L1 TSS Supervisor DK group | Change Password                                           | Change Password                               |
@@ -468,8 +561,9 @@ Feature: 7 Open each item from menu
       | L1 TSS Supervisor DK group | Administration->Auditing->Audit Log Search                | Audit Log Search                              |
       | L1 TSS Supervisor DK group | Administration->Operations->Lock Manager                  | Lock Manager                                  |
 
-    @EBE000320-1630
-    @SEPAL2Investigator
+  @EBE000320-1630
+  @Roles
+  @L2InvestigatorRole
     Examples:
       | User                 | Page                                      | Title                      |
       | L2 Investigator Role | Change Password                           | Change Password            |
@@ -487,8 +581,9 @@ Feature: 7 Open each item from menu
       | L2 Investigator Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L2 Investigator Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-    @EBE000320-1652
-    @SEPAL2Investigator
+  @EBE000320-1652
+  @Groups
+  @L2TssInvestigatorDkGroup
     Examples:
       | User                         | Page                                      | Title                      |
       | L2 TSS Investigator DK group | Change Password                           | Change Password            |
@@ -506,8 +601,9 @@ Feature: 7 Open each item from menu
       | L2 TSS Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L2 TSS Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-    @EBE000320-1630
-    @SEPAL2Trainee
+  @EBE000320-1630
+  @Roles
+  @L2TraineeRole
     Examples:
       | User            | Page                                      | Title                      |
       | L2 Trainee Role | Change Password                           | Change Password            |
@@ -525,8 +621,9 @@ Feature: 7 Open each item from menu
       | L2 Trainee Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L2 Trainee Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-    @EBE000320-1652
-    @SEPAL2Trainee
+  @EBE000320-1652
+  @Groups
+  @L2TssTraineeDkGroup
     Examples:
       | User                    | Page                                      | Title                      |
       | L2 TSS Trainee DK group | Change Password                           | Change Password            |
@@ -544,38 +641,41 @@ Feature: 7 Open each item from menu
       | L2 TSS Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L2 TSS Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-    @EBE000320-1630
-    @SEPAL2Supervisor
+  @EBE000320-1630
+  @Roles
+  @L2SupervisorRole
     Examples:
-      | User               | Page                                                    | Title                                         |
-      | L2 Supervisor Role | Change Password                                         | Change Password                               |
-      | L2 Supervisor Role | Group Work->All Alerts                                  | EIM: Search Alerts                            |
-      | L2 Supervisor Role | Group Work->Transaction Worklist                        | EIM: Transaction Worklist                     |
-      | L2 Supervisor Role | Group Work->All Screening Batches                       | EIM: All Screening Batches                    |
-      | L2 Supervisor Role | Dashboards->Transaction Filtering MIS                   | EIM: MIS Report: Transaction Filtering        |
-      | L2 Supervisor Role | Dashboards->Transaction Filtering MIS Alerts            | EIM: MIS Alerts Report: Transaction Filtering |
-      | L2 Supervisor Role | Command And Control->Configuration                      | Command And Control                           |
-      | L2 Supervisor Role | Command And Control->Export Configuration               | Command And Control                           |
-      | L2 Supervisor Role | Command And Control->Import Configuration               | Import Configuration                          |
+      | User               | Page                                                      | Title                                         |
+      | L2 Supervisor Role | Change Password                                           | Change Password                               |
+      | L2 Supervisor Role | Group Work->All Alerts                                    | EIM: Search Alerts                            |
+      | L2 Supervisor Role | Group Work->Transaction Worklist                          | EIM: Transaction Worklist                     |
+      | L2 Supervisor Role | Group Work->All Screening Batches                         | EIM: All Screening Batches                    |
+      | L2 Supervisor Role | Dashboards->Transaction Filtering MIS                     | EIM: MIS Report: Transaction Filtering        |
+      | L2 Supervisor Role | Dashboards->Transaction Filtering MIS Alerts              | EIM: MIS Alerts Report: Transaction Filtering |
+      | L2 Supervisor Role | Command And Control->Configuration                        | Command And Control                           |
+      | L2 Supervisor Role | Command And Control->Export Configuration                 | Command And Control                           |
+      | L2 Supervisor Role | Command And Control->Import Configuration                 | Import Configuration                          |
 #      | L2 Supervisor Role | Command And Control->Reload Configuration               |                                               |
-      | L2 Supervisor Role | Command And Control->Report Builder                     | Report Builder                                |
-      | L2 Supervisor Role | Command And Control->Metric Jobs                        | Metric Populator Jobs                         |
-      | L2 Supervisor Role | Administration->Queuing and Routing->Manage Queues      | Manage Queues                                 |
-      | L2 Supervisor Role | Administration->Queuing and Routing->Manage Subscribers | Manage Subscribers                            |
-      | L2 Supervisor Role | Administration->Auditing->Audit Log Search              | Audit Log Search                              |
-      | L2 Supervisor Role | Administration->Operations->Lock Manager                | Lock Manager                                  |
-      | L2 Supervisor Role | My Work->My Tasks->Daily View                           | EIM: My Tasks                                 |
-      | L2 Supervisor Role | My Work->My Tasks->Weekly View                          | EIM: My Tasks                                 |
-      | L2 Supervisor Role | My Work->My Tasks->Overdue                              | EIM: My Tasks                                 |
-      | L2 Supervisor Role | My Work->My Notifications->Inbox                        | EIM: Notifications                            |
-      | L2 Supervisor Role | My Work->My Notifications->Sent Items                   | EIM: Notifications                            |
-      | L2 Supervisor Role | My Work->My Notifications->Deleted Items                | EIM: Notifications                            |
-      | L2 Supervisor Role | My Work->My Delegated Tasks->Daily View                 | EIM: My Delegated Tasks                       |
-      | L2 Supervisor Role | My Work->My Delegated Tasks->Weekly View                | EIM: My Delegated Tasks                       |
-      | L2 Supervisor Role | My Work->My Delegated Tasks->Overdue                    | EIM: My Delegated Tasks                       |
+      | L2 Supervisor Role | Command And Control->Report Builder                       | Report Builder                                |
+      | L2 Supervisor Role | Command And Control->Metric Jobs                          | Metric Populator Jobs                         |
+      | L2 Supervisor Role | Administration->Queuing and Routing->Manage Queues        | Manage Queues                                 |
+      | L2 Supervisor Role | Administration->Queuing and Routing->Manage Subscribers   | Manage Subscribers                            |
+      | L2 Supervisor Role | Administration->Auditing->Audit Log Search                | Audit Log Search                              |
+      | L2 Supervisor Role | Administration->Operations->Lock Manager                  | Lock Manager                                  |
+      | L2 Supervisor Role | Administration->Queuing and Routing->Reload Configuration |                                               |
+      | L2 Supervisor Role | My Work->My Tasks->Daily View                             | EIM: My Tasks                                 |
+      | L2 Supervisor Role | My Work->My Tasks->Weekly View                            | EIM: My Tasks                                 |
+      | L2 Supervisor Role | My Work->My Tasks->Overdue                                | EIM: My Tasks                                 |
+      | L2 Supervisor Role | My Work->My Notifications->Inbox                          | EIM: Notifications                            |
+      | L2 Supervisor Role | My Work->My Notifications->Sent Items                     | EIM: Notifications                            |
+      | L2 Supervisor Role | My Work->My Notifications->Deleted Items                  | EIM: Notifications                            |
+      | L2 Supervisor Role | My Work->My Delegated Tasks->Daily View                   | EIM: My Delegated Tasks                       |
+      | L2 Supervisor Role | My Work->My Delegated Tasks->Weekly View                  | EIM: My Delegated Tasks                       |
+      | L2 Supervisor Role | My Work->My Delegated Tasks->Overdue                      | EIM: My Delegated Tasks                       |
 
-    @EBE000320-1652
-    @SEPAL2Supervisor
+  @EBE000320-1652
+  @Groups
+  @L2TssSupervisorDkGroup
     Examples:
       | User                       | Page                                                      | Title                                         |
       | L2 TSS Supervisor DK group | Change Password                                           | Change Password                               |
@@ -605,8 +705,9 @@ Feature: 7 Open each item from menu
       | L2 TSS Supervisor DK group | My Work->My Delegated Tasks->Weekly View                  | EIM: My Delegated Tasks                       |
       | L2 TSS Supervisor DK group | My Work->My Delegated Tasks->Overdue                      | EIM: My Delegated Tasks                       |
 
-    @EBE000320-1630
-    @SEPAL3SanctionInvestigator
+  @EBE000320-1630
+  @Roles
+  @L3SanctionInvestigatorRole
     Examples:
       | User                          | Page                                      | Title                      |
       | L3 Sanction Investigator Role | Change Password                           | Change Password            |
@@ -624,8 +725,9 @@ Feature: 7 Open each item from menu
       | L3 Sanction Investigator Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 Sanction Investigator Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-    @EBE000320-1652
-    @SEPAL3SanctionInvestigator
+  @EBE000320-1652
+  @Groups
+  @L3TssSanctionInvestigatorDkGroup
     Examples:
       | User                                  | Page                                      | Title                      |
       | L3 TSS Sanction Investigator DK group | Change Password                           | Change Password            |
@@ -645,8 +747,9 @@ Feature: 7 Open each item from menu
       | L3 TSS Sanction Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
 
-    @EBE000320-1652
-    @SEPAL3FraudInvestigator
+  @EBE000320-1652
+  @Groups
+  @L3TssFraudInvestigatorDkGroup
     Examples:
       | User                               | Page                                      | Title                      |
       | L3 TSS Fraud Investigator DK group | Change Password                           | Change Password            |
@@ -663,8 +766,9 @@ Feature: 7 Open each item from menu
       | L3 TSS Fraud Investigator DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 TSS Fraud Investigator DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-    @EBE000320-1630
-    @SEPAL3FraudInvestigator
+  @EBE000320-1630
+  @Roles
+  @L3FraudInvestigatorRole
     Examples:
       | User                       | Page                                      | Title                      |
       | L3 Fraud Investigator Role | Change Password                           | Change Password            |
@@ -682,8 +786,9 @@ Feature: 7 Open each item from menu
       | L3 Fraud Investigator Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 Fraud Investigator Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-    @EBE000320-1630
-    @SEPAL3SanctionTrainee
+  @EBE000320-1630
+  @Roles
+  @L3SanctionTraineeRole
     Examples:
       | User                     | Page                                      | Title                      |
       | L3 Sanction Trainee Role | Change Password                           | Change Password            |
@@ -701,8 +806,9 @@ Feature: 7 Open each item from menu
       | L3 Sanction Trainee Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 Sanction Trainee Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-    @EBE000320-1652
-    @SEPAL3SanctionTrainee
+  @EBE000320-1652
+  @Groups
+  @L3TssSanctionTraineeDkGroup
     Examples:
       | User                             | Page                                      | Title                      |
       | L3 TSS Sanction Trainee DK group | Change Password                           | Change Password            |
@@ -719,8 +825,9 @@ Feature: 7 Open each item from menu
       | L3 TSS Sanction Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 TSS Sanction Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-    @EBE000320-1630
-    @SEPAL3FraudTrainee
+  @EBE000320-1630
+  @Roles
+  @L3FraudTraineeRole
     Examples:
       | User                  | Page                                      | Title                      |
       | L3 Fraud Trainee Role | Change Password                           | Change Password            |
@@ -738,8 +845,9 @@ Feature: 7 Open each item from menu
       | L3 Fraud Trainee Role | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 Fraud Trainee Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-    @EBE000320-1652
-    @SEPAL3FraudTrainee
+  @EBE000320-1652
+  @Groups
+  @L3TssFraudTraineeDkGroup
     Examples:
       | User                          | Page                                      | Title                      |
       | L3 TSS Fraud Trainee DK group | Change Password                           | Change Password            |
@@ -756,8 +864,9 @@ Feature: 7 Open each item from menu
       | L3 TSS Fraud Trainee DK group | Back Office->Subjects->Customers          | EIM: Search Subjects       |
       | L3 TSS Fraud Trainee DK group | Back Office->Subjects->Associated Parties | EIM: Search Subjects       |
 
-    @EBE000320-1630
-    @SEPAL3Supervisor
+  @EBE000320-1630
+  @Roles
+  @L3SupervisorRole
     Examples:
       | User               | Page                                         | Title                                         |
       | L3 Supervisor Role | Change Password                              | Change Password                               |
@@ -784,8 +893,9 @@ Feature: 7 Open each item from menu
       | L3 Supervisor Role | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
       | L3 Supervisor Role | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
-    @EBE000320-1652
-    @SEPAL3Supervisor
+  @EBE000320-1652
+  @Groups
+  @L3TssSupervisorDkGroup
     Examples:
       | User                       | Page                                         | Title                                         |
       | L3 TSS Supervisor DK group | Change Password                              | Change Password                               |
@@ -812,15 +922,17 @@ Feature: 7 Open each item from menu
       | L3 TSS Supervisor DK group | My Work->My Delegated Tasks->Weekly View     | EIM: My Delegated Tasks                       |
       | L3 TSS Supervisor DK group | My Work->My Delegated Tasks->Overdue         | EIM: My Delegated Tasks                       |
 
-    @EBE000320-1630
-    @WLMManualScreening
+  @EBE000320-1630
+  @Roles
+  @WLMManualScreeningRole
     Examples:
       | User                      | Page                             | Title           |
       | WLM Manual Screening Role | Change Password                  | Change Password |
       | WLM Manual Screening Role | Watchlist Manager->Single Lookup | Single Lookup   |
 
-    @EBE000320-1630
-    @WatchlistAdministrator
+  @EBE000320-1630
+  @Roles
+  @WatchlistAdministratorRole
     Examples:
       | User                         | Page                                                    | Title                  |
       | Watchlist Administrator Role | Change Password                                         | Change Password        |
@@ -829,8 +941,9 @@ Feature: 7 Open each item from menu
       | Watchlist Administrator Role | Watchlist Manager->Administration->View Coverage Report | WLM Coverage Report    |
       | Watchlist Administrator Role | Watchlist Manager->Single Lookup                        | Single Lookup          |
 
-    @EBE000320-1630
-    @MatchExclusionAdministrator
+  @EBE000320-1630
+  @Roles
+  @MatchExclusionAdministratorRole
     Examples:
       | User                               | Page                                                                     | Title                                |
       | Match Exclusion Administrator Role | Change Password                                                          | Change Password                      |
@@ -848,8 +961,9 @@ Feature: 7 Open each item from menu
       | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration | Import Match Exclusion Configuration |
       | Match Exclusion Administrator Role | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker         | Match Exclusion Rule Checker         |
 
-    @EBE000320-1630
-    @WLMScreeningAdministrator
+  @EBE000320-1630
+  @Roles
+  @WLMScreeningAdministratorRole
     Examples:
       | User                             | Page                                                     | Title                    |
       | WLM Screening Administrator Role | Change Password                                          | Change Password          |
@@ -868,8 +982,9 @@ Feature: 7 Open each item from menu
       | WLM Screening Administrator Role | Watchlist Manager->Processing->Batch Processing          | Batch Processing         |
       | WLM Screening Administrator Role | Watchlist Manager->Processing->Business Area processing  | Business Area Processing |
 
-    @EBE000320-1630
-    @WLMAlertInvestigationAdministrator
+  @EBE000320-1630
+  @Roles
+  @WLMAlertInvestigationAdministratorRole
     Examples:
       | User                                       | Page                                                      | Title                     |
       | WLM Alert Investigation Administrator Role | Change Password                                           | Change Password           |
@@ -880,8 +995,9 @@ Feature: 7 Open each item from menu
       | WLM Alert Investigation Administrator Role | Administration->Queuing and Routing->Manage Expressions   | Manage Expressions        |
       | WLM Alert Investigation Administrator Role | Application Builder->Application Parameters               | Application Parameters    |
 
-    @EBE000320-1652
-    @SEPAInternationalUnitsInvestigatorCN
+  @EBE000320-1652
+  @Groups
+  @L3TssInternationalUnitsInvestigatorCnGroup
     Examples:
       | User                                             | Page                                         | Title                                         |
       | L3 TSS International Units Investigator CN group | Change Password                              | Change Password                               |
@@ -913,56 +1029,77 @@ Feature: 7 Open each item from menu
       | L3 TSS International Units Investigator CN group | Administration->Auditing->Audit Log Search   | Audit Log Search                              |
       | L3 TSS International Units Investigator CN group | Administration->Operations->Lock Manager     | Lock Manager                                  |
 
-    @EBE000320-2288
-    @CplRequestor
+  @EBE000320-2288
+  @Roles
+  @CpLRequestorRole
     Examples:
       | User               | Page                                  | Title                 |
       | CPL Requestor Role | Watchlist Manager->CPL Requests       | CPL Requests          |
       | CPL Requestor Role | Watchlist Manager->Add Payment to CPL | Request Adding to CPL |
       | CPL Requestor Role | Group Work->All Alerts                | EIM: Search Alerts    |
 
-    @EBE000320-2288
-    @CplAdministrator
+  @EBE000320-2288
+  @Roles
+  @AplAdministratorRole
     Examples:
       | User                   | Page                            | Title        |
       | CPL Administrator Role | Watchlist Manager->CPL Requests | CPL Requests |
 
-    @EBE000320-3537
+  @EBE000320-3537
+  @Roles
+  @AmlInvestigatorRole
     Examples:
-      | User                  | Page                                                | Title                |
-      | AML Investigator Role | Back Office->Subjects->Customers                    | EIM: Search Subjects |
-      | AML Investigator Role | Back Office->Subjects->Associated Parties           | EIM: Search Subjects |
-      | AML Supervisor Role   | Back Office->Subjects->Customers                    | EIM: Search Subjects |
-      | AML Supervisor Role   | Back Office->Subjects->Associated Parties           | EIM: Search Subjects |
-      | AML Supervisor Role   | Administration->Session Management->Active Sessions | Active Sessions      |
-      | AML Supervisor Role   | Administration->Operations->Lock Manager            | Lock Manager         |
-      | AML Read-Only Role    | Back Office->Subjects->Customers                    | EIM: Search Subjects |
-      | AML Read-Only Role    | Back Office->Subjects->Associated Parties           | EIM: Search Subjects |
+      | User                  | Page                                      | Title                |
+      | AML Investigator Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Investigator Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
-    @EBE000320-3488
+  @EBE000320-3537
+  @Roles
+  @AmlSupervisorRole
+    Examples:
+      | User                | Page                                      | Title                |
+      | AML Supervisor Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Supervisor Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+
+  @EBE000320-3537
+  @Roles
+  @AmlReadOnlyRole
+    Examples:
+      | User               | Page                                      | Title                |
+      | AML Read-Only Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Read-Only Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
+
+  @EBE000320-3488
+  @Groups
+  @AmlInvestigatorNordeaBankGroup
     Examples:
       | User                               | Page                                      | Title                |
       | AML Investigator Nordea Bank Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
       | AML Investigator Nordea Bank Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
-    @EBE000320-3478
+  @EBE000320-3478
+  @Groups
+  @MlroGroup
     Examples:
       | User       | Page                                      | Title                |
       | MLRO Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
       | MLRO Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
-    @EBE000320-3411
+  @EBE000320-3411
+  @Groups
+  @AmlSupervisorNordeaBankGroup
     Examples:
       | User                             | Page                                      | Title                |
       | AML Supervisor Nordea Bank Group | Back Office->Subjects->Customers          | EIM: Search Subjects |
       | AML Supervisor Nordea Bank Group | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
-  @ignore
-    @7-4
-    @OpenJDK
-    @Positive
-    @Functional
-    @P2
+  @7-4
+  @Permissions
+  @MainMenu
+  @AML
+  @BasePlat
+  @Positive
+  @TabVisibility
   Scenario Outline: 7-4 Open <Page> item from menu and verify that <Tab> tab is visible
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -971,45 +1108,79 @@ Feature: 7 Open each item from menu
     And I am on Main Menu
     And I log out
 
-    @EBE000320-1036
+  @EBE000320-1036
+  @Roles
+  @AmlSupervisorRole
     Examples:
-      | User Role             | Page                                      | Tab                           |
-      | AML Supervisor Role   | My Work->My Disclosures->Pending          | My Pending Disclosures        |
-      | AML Supervisor Role   | My Work->My Disclosures->Previous         | My Previous Disclosures       |
-      | AML Supervisor Role   | Back Office->Subjects->Customers          | Search for Customers          |
-      | AML Supervisor Role   | Back Office->Subjects->Associated Parties | Search for Associated Parties |
+      | User Role           | Page                                      | Tab                           |
+      | AML Supervisor Role | My Work->My Disclosures->Pending          | My Pending Disclosures        |
+      | AML Supervisor Role | My Work->My Disclosures->Previous         | My Previous Disclosures       |
+      | AML Supervisor Role | Back Office->Subjects->Customers          | Search for Customers          |
+      | AML Supervisor Role | Back Office->Subjects->Associated Parties | Search for Associated Parties |
 
-      | AML Read-Only Role    | My Work->My Disclosures->Previous         | My Previous Disclosures       |
-      | AML Read-Only Role    | My Work->My Disclosures->Pending          | My Pending Disclosure         |
-      | AML Read-Only Role    | Back Office->Subjects->Customers          | Search for Customers          |
-      | AML Read-Only Role    | Back Office->Subjects->Associated Parties | Search for Associated Parties |
+  @EBE000320-3537
+  @Roles
+  @AmlSupervisorRole
+    Examples:
+      | User Role           | Page                  | Tab                           |
+      | AML Supervisor Role | Back Office->Subjects | Search for Customers          |
+      | AML Supervisor Role | Back Office->Subjects | Search for Associated Parties |
 
-      | AML Investigator Role | Back Office->Subjects->Customers          | Search for Customers          |
-      | AML Investigator Role | Back Office->Subjects->Associated Parties | Search for Associated Parties |
+  @EBE000320-1036
+  @Roles
+  @AmlReadOnlyRole
+    Examples:
+      | User Role          | Page                                      | Tab                           |
+      | AML Read-Only Role | My Work->My Disclosures->Previous         | My Previous Disclosures       |
+      | AML Read-Only Role | My Work->My Disclosures->Pending          | My Pending Disclosure         |
+      | AML Read-Only Role | Back Office->Subjects->Customers          | Search for Customers          |
+      | AML Read-Only Role | Back Office->Subjects->Associated Parties | Search for Associated Parties |
+      | AML Read-Only Role | Back Office->Subjects-> Counterparties    | Search for  Counterparties    |
 
-    @EBE000320-3537
+  @EBE000320-3537
+  @Roles
+  @AmlReadOnlyRole
+    Examples:
+      | User Role          | Page                  | Tab                           |
+      | AML Read-Only Role | Back Office->Subjects | Search for Customers          |
+      | AML Read-Only Role | Back Office->Subjects | Search for Associated Parties |
+
+  @EBE000320-3537
+  @Roles
+  @AmlInvestigatorRole
     Examples:
       | User Role             | Page                  | Tab                           |
       | AML Investigator Role | Back Office->Subjects | Search for Customers          |
       | AML Investigator Role | Back Office->Subjects | Search for Associated Parties |
-      | AML Supervisor Role   | Back Office->Subjects | Search for Customers          |
-      | AML Supervisor Role   | Back Office->Subjects | Search for Associated Parties |
-      | AML Read-Only Role    | Back Office->Subjects | Search for Customers          |
-      | AML Read-Only Role    | Back Office->Subjects | Search for Associated Parties |
 
-    @EBE000320-3488
+  @EBE000320-1036
+  @Roles
+  @AmlInvestigatorRole
+    Examples:
+      | User Role             | Page                                       | Tab                           |
+      | AML Investigator Role | Back Office->Subjects->Customers           | Search for Customers          |
+      | AML Investigator Role | Back Office->Subjects-> Associated Parties | Search for Associated Parties |
+      | AML Investigator Role | Back Office->Subjects->Counterparties      | Search for Counterparties     |
+
+  @EBE000320-3488
+  @Groups
+  @AmlInvestigatorNordeaBankGroup
     Examples:
       | User Role                          | Page                  | Tab                           |
       | AML Investigator Nordea Bank Group | Back Office->Subjects | Search for Customers          |
       | AML Investigator Nordea Bank Group | Back Office->Subjects | Search for Associated Parties |
 
-    @EBE000320-3478
+  @EBE000320-3478
+  @Groups
+  @MlroGroup
     Examples:
       | User Role  | Page                  | Tab                           |
       | MLRO Group | Back Office->Subjects | Search for Customers          |
       | MLRO Group | Back Office->Subjects | Search for Associated Parties |
 
-    @EBE000320-3411
+  @EBE000320-3411
+  @Groups
+  @AmlSupervisorNordeaBankGroup
     Examples:
       | User Role                        | Page                  | Tab                           |
       | AML Supervisor Nordea Bank Group | Back Office->Subjects | Search for Customers          |
