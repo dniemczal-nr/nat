@@ -8,6 +8,20 @@ Feature: Permissions - 05 - Case - Close case from Case Qa status
 
   Background:
     Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create case with following data and save:
+      | field             | value                     |
+      | Name              | Beast Case Name           |
+      | Description       | Beast Case Description    |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Group                     |
+    And I click key action type: "Close" on Case Details Page
+    And I enter the comment on Action Comment Section on Case Details Page
+    And I wait, refresh and check status with name: "Case QA"
+    And I am on Main Menu
+    Then I am logging out
 
   Scenario Outline: Checking if user with permissions can perform Close from Case Qa action
     When I log into NetReveal as "<user>"

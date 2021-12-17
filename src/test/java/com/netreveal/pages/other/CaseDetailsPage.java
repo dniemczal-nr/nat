@@ -1,6 +1,5 @@
 package com.netreveal.pages.other;
 
-import com.netreveal.glue.GenericStepDefs;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.CaseDetails;
 import org.openqa.selenium.By;
@@ -21,6 +20,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
+
+    @FindBy(xpath = "//a[contains(@id,'back')]")
+    private WebElement backButton;
+
+    @FindBy(xpath = "//a[contains(@title,'Refresh')]")
+    private WebElement refreshButton;
 
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFoundLabel;
@@ -415,6 +420,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
+
+    @FindBy(xpath = "//h3/a[@id='EIM_CaseKeyActiontab']")
+    private WebElement keyActionText;
 
     @FindBy(xpath = "//input[contains(@title,'Alert Identifier')]")
     private WebElement alertIdFilterCell;
@@ -1603,19 +1611,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
 
-    public void iWaitRefreshAndCheckStatus(String statusName) throws Throwable {
+    public void iWaitRefreshAndCheckStatus(String statusName) throws InterruptedException {
         String currentStatus;
-        String xpath = ".//h3/a[@id='EIM_CaseKeyActiontab']";
-        GenericStepDefs genericStep = new GenericStepDefs(utils);
         for (int i = 0; i <= 10; i++) {
-            genericStep.iWaitHereForSeconds("10");
-            genericStep.iClickIconButtonWithHint("[Alt+R] Refresh");
-            WebElement element = driver.findElement(By.xpath(xpath));
-            currentStatus = element.getText().substring(0, element.getText().indexOf(":"));
+            waits.waitForSeconds("10");
+            refreshButton.click();
+            currentStatus = keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
             if (currentStatus.equals(statusName)) {
                 break;
             }
         }
     }
-
 }

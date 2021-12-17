@@ -8,6 +8,17 @@ Feature: Permissions - 06 - Case - Close case from Under Investigation status
 
   Background:
     Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create case with following data and save:
+      | field             | value                     |
+      | Name              | Beast Case Name           |
+      | Description       | Beast Case Description    |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Group                     |
+    And I am on Main Menu
+    Then I am logging out
 
   Scenario Outline: Checking if user with permissions can perform close case from Under Investigation status action
     When I log into NetReveal as "<user>"
