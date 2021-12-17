@@ -17,7 +17,6 @@ Feature: Permissions - 06 - Case - Close case from Under Investigation status
       | Description       | Beast Case Description    |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
-    And I am on Main Menu
     Then I am logging out
 
   Scenario Outline: Checking if user with permissions can perform close case from Under Investigation status action

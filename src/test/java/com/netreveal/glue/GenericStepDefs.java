@@ -2041,6 +2041,5 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             driver.findElement(By.xpath(collapsed)).click();
         }
     }
-
 }
 

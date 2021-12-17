@@ -20,7 +20,6 @@ Feature: Permissions - 04 - Case - Reopen case from Case Qa status
     And I click key action type: "Close" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     And I wait, refresh and check status with name: "Case QA"
-    And I am on Main Menu
     Then I am logging out
 
   Scenario Outline: Checking if user with permissions can perform Reopen from Case Qa action

@@ -17,7 +17,6 @@ Feature: Permissions - 08 - Case - Reopen case with linked alerts
       | Description       | Beast Case Description    |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
-    And I am on Main Menu
     Then I am logging out
 
   Scenario Outline: Checking if alert linked to case changes status after reopening case
