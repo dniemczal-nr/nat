@@ -227,6 +227,10 @@ Feature: 7 Open each item from menu
   @Permissions
   @MainMenu
   @EIM
+  @AML
+  @WLM
+  @SEPA
+  @SWIFT
   @BasePlat
   @Positive
   @Visibility
@@ -252,6 +256,13 @@ Feature: 7 Open each item from menu
       | System Administration Role | Administration->Config Management->Menu Editor          | Menu Editor                        |
       | System Administration Role | Administration->Config Management->Import Configuration | Configuration                      |
       | System Administration Role | Administration->Config Management->Export Configuration | Base Platform Configuration Export |
+
+    @EBE000320-1913
+    @Roles
+    @SystemAdministrationRole
+    Examples:
+      | User                       | Page                                           | Title       |
+      | System Administration Role | Administration->Config Management->Menu Editor | Menu Editor |
 
   @EBE000320-1036
   @Roles
@@ -282,6 +293,27 @@ Feature: 7 Open each item from menu
       | User Administration Role | Administration->Operations->User Activity Traces       | User Activity Traces    |
       | User Administration Role | Administration->Operations->Tracing Parameters         | Tracing Parameters      |
       | User Administration Role | Administration->Operations->Login Notices              | Login Notices           |
+
+    @EBE000320-1910
+    @Roles
+    @UserAdministrationRole
+    Examples:
+      | User                     | Page                                  | Title |
+      | User Administration Role | Administration->Authentication->Users | Users |
+
+    @EBE000320-1911
+    @Roles
+    @UserAdministrationRole
+    Examples:
+      | User                     | Page                                        | Title       |
+      | User Administration Role | Administration->Authentication->Create User | Create User |
+
+    @EBE000320-1911
+    @Roles
+    @UserAdministrationRole
+    Examples:
+      | User                     | Page                                   | Title  |
+      | User Administration Role | Administration->Authentication->Groups | Groups |
 
   @EBE000320-1036
   @Roles
@@ -346,7 +378,7 @@ Feature: 7 Open each item from menu
       | Nordea Local Administrator Role | Watchlist Manager->Lists->Standard Lists                | Standard List Manager    |
       | Nordea Local Administrator Role | Watchlist Manager->Processing->Batch Processing         | Batch Processing         |
       | Nordea Local Administrator Role | Watchlist Manager->Processing->Business Area processing | Business Area Processing |
-      | Nordea Local Administrator Role | Watchlist Manager->Processing->Single Lookup            | Single Lookup            |
+      | Nordea Local Administrator Role | Watchlist Manager->Single Lookup                        | Single Lookup            |
 
   @EBE000320-1036
   @Roles
@@ -374,8 +406,14 @@ Feature: 7 Open each item from menu
       | AML Investigator Role | Group Work->All Historical AML Alerts        | Search for Historical AML Alerts |
       | AML Investigator Role | Back Office->Accounts                        | EIM: Search Accounts             |
       | AML Investigator Role | Back Office->Transactions                    | EIM: Search Transactions         |
-      | AML Investigator Role | Back Office->Subjects->Customers             | EIM: Search Subjects             |
-      | AML Investigator Role | Back Office->Subjects->Associated Parties    | EIM: Search Subjects             |
+
+    @EBE000320-3537
+    @Roles
+    @AmlInvestigatorRole
+    Examples:
+      | User                  | Page                                      | Title                |
+      | AML Investigator Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Investigator Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
   @EBE000320-1036
   @Roles
@@ -405,6 +443,14 @@ Feature: 7 Open each item from menu
       | AML Supervisor Role | Back Office->Transactions                           | EIM: Search Transactions         |
       | AML Supervisor Role | Administration->Session Management->Active Sessions | Active Sessions                  |
       | AML Supervisor Role | Administration->Operations->Lock Manager            | Lock Manager                     |
+
+    @EBE000320-3537
+    @Roles
+    @AmlSupervisorRole
+    Examples:
+      | User                | Page                                      | Title                |
+      | AML Supervisor Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Supervisor Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
   @EBE000320-1036
   @Roles
@@ -439,33 +485,14 @@ Feature: 7 Open each item from menu
       | User               | Page                      | Title                    |
       | AML Read-Only Role | Back Office->Transactions | EIM: Search Transactions |
 
-  @EBE000320-1913
-  @Roles
-  @SystemAdministrationRole
-    Examples:
-      | User                       | Page                                           | Title       |
-      | System Administration Role | Administration->Config Management->Menu Editor | Menu Editor |
 
-  @EBE000320-1910
-  @Roles
-  @UserAdministrationRole
+    @EBE000320-3537
+    @Roles
+    @AmlReadOnlyRole
     Examples:
-      | User                     | Page                                  | Title |
-      | User Administration Role | Administration->Authentication->Users | Users |
-
-  @EBE000320-1911
-  @Roles
-  @UserAdministrationRole
-    Examples:
-      | User                     | Page                                        | Title       |
-      | User Administration Role | Administration->Authentication->Create User | Create User |
-
-  @EBE000320-1911
-  @Roles
-  @UserAdministrationRole
-    Examples:
-      | User                     | Page                                   | Title  |
-      | User Administration Role | Administration->Authentication->Groups | Groups |
+      | User               | Page                                      | Title                |
+      | AML Read-Only Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
+      | AML Read-Only Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
   @EBE000320-1630
   @Roles
@@ -1040,34 +1067,10 @@ Feature: 7 Open each item from menu
 
   @EBE000320-2288
   @Roles
-  @AplAdministratorRole
+  @CplAdministratorRole
     Examples:
       | User                   | Page                            | Title        |
       | CPL Administrator Role | Watchlist Manager->CPL Requests | CPL Requests |
-
-  @EBE000320-3537
-  @Roles
-  @AmlInvestigatorRole
-    Examples:
-      | User                  | Page                                      | Title                |
-      | AML Investigator Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
-      | AML Investigator Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
-
-  @EBE000320-3537
-  @Roles
-  @AmlSupervisorRole
-    Examples:
-      | User                | Page                                      | Title                |
-      | AML Supervisor Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
-      | AML Supervisor Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
-
-  @EBE000320-3537
-  @Roles
-  @AmlReadOnlyRole
-    Examples:
-      | User               | Page                                      | Title                |
-      | AML Read-Only Role | Back Office->Subjects->Customers          | EIM: Search Subjects |
-      | AML Read-Only Role | Back Office->Subjects->Associated Parties | EIM: Search Subjects |
 
   @EBE000320-3488
   @Groups
