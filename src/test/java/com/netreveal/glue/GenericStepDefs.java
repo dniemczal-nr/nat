@@ -2051,4 +2051,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + tableDivClass + "')]//table//a)[1]");
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
+
+    @When("^I see link with text: \"([^\"]*)\"$")
+    public void iSeeLinkWithText(String linkText) throws Throwable {
+        waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
+        try {
+            try {
+                driver.findElement(By.linkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElement(By.linkText(utils.getOrConvertValue(linkText)));
+            }
+        } catch (Exception e) {
+            try {
+                driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            }
+        }
+        iWaitForProcessingEnd();
+    }
 }
