@@ -118,7 +118,7 @@
     <repositories>
         <repository>
             <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
+            <url>https://engineering/nexus/content/repositories/jitpack.io/</url>
         </repository>
         <repository>
             <id>repository.jboss.org-public</id>
@@ -253,15 +253,15 @@
                 </configuration>
             </plugin>
             <!-- Allure2 -->
-            <plugin>
-                <groupId>io.qameta.allure</groupId>
-                <artifactId>allure-maven</artifactId>
-                <version>2.10.0</version>
-                <configuration>
-                    <!-- Keep version in sync with dependencies -->
-                    <reportVersion>${allure.version}</reportVersion>
-                </configuration>
-            </plugin>
+            <!--            <plugin>-->
+            <!--                <groupId>io.qameta.allure</groupId>-->
+            <!--                <artifactId>allure-maven</artifactId>-->
+            <!--                <version>2.10.0</version>-->
+            <!--                <configuration>-->
+            <!--                    &lt;!&ndash; Keep version in sync with dependencies &ndash;&gt;-->
+            <!--                    <reportVersion>${allure.version}</reportVersion>-->
+            <!--                </configuration>-->
+            <!--            </plugin>-->
 
             <!--Generates html report from json file-->
             <plugin>
