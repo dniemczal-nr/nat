@@ -367,9 +367,6 @@ public class StepDefs {
             assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
         } else if (utils.isElementPresent(commonNetRevealPage.getHeader())) {
             assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
-        //} else if (utils.isElementPresent(mainMenuPage.getCloseMenuButton())) {
-            //mainMenuPage.closeMenu();
-            //assertThat(commonNetRevealPage.getFooter().getText()).contains("NRK-HOM");
         } else {
             assertThat(commonNetRevealPage.getFooter().getText()).contains("NRK-HOM");
         }
