@@ -16,9 +16,7 @@ Feature: Project Specific - 080 - QA WLM - WLM_Detection Checks-Subject Data Sou
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Data Source Checks"
     And I click on link with text: "Subject"
-    Then I see value: "Check Name" in field: "DataTables_sort_wrapper"
-    And I see link with text: "Delta Alternate Name against DJ Applicable Sanctions"
-    And I see link with text: "Delta Subject Name and DOB and CTRY against Factiva PFA for HR PEPS"
+    Then I see link with text: "Delta Alternate Name against DJ Applicable Sanctions"
 
     Examples:
       | user  |
