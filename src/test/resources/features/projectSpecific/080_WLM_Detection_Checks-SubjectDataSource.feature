@@ -16,7 +16,7 @@ Feature: Project Specific - 080 - QA WLM - WLM_Detection Checks-Subject Data Sou
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Data Source Checks"
     And I click on link with text: "Subject"
-    Then I see link with text: "Delta Alternate Name against DJ Applicable Sanctions"
+    Then I see link with text: "Delta Subject Name and DOB and CTRY against DJ App Sanct"
 
     Examples:
       | user  |

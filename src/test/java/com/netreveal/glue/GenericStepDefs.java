@@ -2054,7 +2054,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I see link with text: \"([^\"]*)\"$")
     public void iSeeLinkWithText(String linkText) throws Throwable {
-        waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
         try {
             try {
                 driver.findElement(By.linkText(utils.getOrConvertValue(linkText)));
