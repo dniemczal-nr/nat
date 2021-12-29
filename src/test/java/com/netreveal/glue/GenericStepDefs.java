@@ -951,7 +951,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "']//span[contains(text(),'" + value + "')] | .//div[@class='"
                 + fieldName + "' and text()='" + value + "'] | .//div[@class='"
                 + fieldName + "']//a[contains(text(),'" + value + "')] | .//div[@class='"
-                + fieldName + "']//b[contains(text(),'" + value + "')]";
+                + fieldName + "']//b[contains(text(),'" + value + "')] | .//tbody//tr/td[@class='"
+                + fieldName + "']//a[contains(text(),'" + value + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
@@ -2049,5 +2050,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By elementXpath = By.xpath("(//div[contains(@class, '"
                 + tableDivClass + "')]//table//a)[1]");
         waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("^I see link with text: \"([^\"]*)\"$")
+    public void iSeeLinkWithText(String linkText) throws Throwable {
+        try {
+            try {
+                driver.findElement(By.linkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElement(By.linkText(utils.getOrConvertValue(linkText)));
+            }
+        } catch (Exception e) {
+            try {
+                driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            }
+        }
+        iWaitForProcessingEnd();
     }
 }
