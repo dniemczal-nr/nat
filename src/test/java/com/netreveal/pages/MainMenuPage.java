@@ -16,7 +16,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     @FindBy(id = "cbp.logout")
     private WebElement logout;
 
-    @FindBy(id = "closeApplicationMenu")
+    @FindBy(xpath = "//button[contains(@id,'closeApplicationMenu')]")
     private WebElement closeMenuButton;
 
     @FindBy(css = "#dd-trigger")
