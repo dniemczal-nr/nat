@@ -1,0 +1,1367 @@
+package com.evoCTB.pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
+import org.openqa.selenium.support.FindBy;
+
+import java.io.File;
+
+public class AlertDetailsManualPage extends CommonEvoCTBPage<AlertDetailsManualPage> {
+
+    @FindBy(xpath = "//div[contains(@class,'success')]")
+    private WebElement successLabel;
+
+    @FindBy(xpath = "//a[contains(@id,'AlertKeyActiontab')]")
+    private WebElement alertStatus;
+
+    @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
+    private WebElement alertIdentifier;
+
+    @FindBy(xpath = "//span[contains(@id,'AssingAlert')]")
+    private WebElement firstAction;
+
+    @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
+    private WebElement closeAsNonSuspicious;
+
+    @FindBy(xpath = "//span[contains(@id,'AlertDetailsAssembleViewCaseInformation_Entities')]/img")
+    private WebElement entitiesOverlap;
+
+    @FindBy(xpath = "//a[contains(@id,'AlertCardstab')]")
+    private WebElement cardEntitiesOverlap;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
+    private WebElement commentFields;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkCardToAlert')]")
+    private WebElement linkCardToNewAlertButton;
+
+    @FindBy(xpath = "//input[contains(@name,'CARD_HOLDER_NAME')]")
+    private WebElement searchCardName;
+
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
+    private WebElement manualAlertDetails;
+
+    @FindBy(xpath = "//div[contains(@class,'warning')]")
+    private WebElement warning;
+
+    @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
+    private WebElement firstCheckboxButton;
+
+    private static final String sKeyActionTabIdString = "AML_AlertsDetails_AMLOpenForCust_v45AML_OpenAMLALertsKey"
+            + "Actions100_dd_icon";
+    @FindBy(id = sKeyActionTabIdString)
+    private WebElement keyActionTab;
+
+    @FindBy(xpath = "//a[contains(@id,'AMLOpen')]")
+    private WebElement openAmlAlertsTab;
+
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
+    private WebElement groupNameField;
+
+    @FindBy(xpath = "(//td[contains(@class,'Results')]/a)[1]")
+    private WebElement firstGroupNameButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
+    private WebElement assignIcon;
+
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstAvailableAlert;
+
+    @FindBy(xpath = "//label[contains(text(),'Assigned To:')]")
+    private WebElement assignedToText;
+
+    @FindBy(xpath = "//a[contains(@id,'PeopleAndDates')]/img")
+    private WebElement peopleAndDatesSection;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Description')]")
+    private WebElement descriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'AlertUpdateSave')]")
+    private WebElement updateAlertDetailsButton;
+
+    @FindBy(xpath = "//img[contains(@alt,'Back')]")
+    private WebElement backButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AlertTasks_NewTask')]")
+    private WebElement newTaskButton;
+
+    @FindBy(xpath = "//textarea[contains(@id,'alertTaskDescription')]")
+    private WebElement taskDescriptionField;
+
+    @FindBy(xpath = "//input[contains(@id,'alertTaskDueDate')]")
+    private WebElement taskDueDateTime;
+
+    @FindBy(xpath = "//td[contains(@class,'next')]/a[contains(text(),'Next')]")
+    private WebElement nextResultPage;
+
+    @FindBy(xpath = "//div[contains(@id,'EIM_AlertTasks')]/div[contains(@class,'sectionContent')]")
+    private WebElement taskTableArea;
+
+    @FindBy(xpath = "(//tr[contains(@id,'EIM_AlertTasksrow')])[1]")
+    private WebElement firstTaskResultRow;
+
+    @FindBy(xpath = "//td[contains(@class,'nextLast')]/a[contains(text(),'1')]")
+    private WebElement firstResultPage;
+
+    @FindBy(xpath = "(//td[contains(@class,'AlertTasks_Description')]/a)[1]")
+    private WebElement firstTaskDescription;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkAnotherAlertToTask')]/img")
+    private WebElement linkAnotherAlertToTaskButton;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchAlertsToLinkTask')]")
+    private WebElement searchAlertIdToLink;
+
+    @FindBy(xpath = "(//label[contains(@for,'checkedRow')])[1]")
+    private WebElement firstTaskCheckbox;
+
+    @FindBy(xpath = "//span[contains(@id,'Delete')]/img")
+    private WebElement trashIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'AddNote')]/img")
+    private WebElement addNoteToAlertButton;
+
+    @FindBy(xpath = "//textarea[contains(@name,'COMMENT_TEXT')]")
+    private WebElement commentNoteField;
+
+    @FindBy(xpath = "//span[contains(text(),'Save')]")
+    private WebElement universalSaveButton;
+
+    @FindBy(xpath = "//a[contains(@id,'CreateNewParty')]/span/img")
+    private WebElement createNewAssociatedPartyArrow;
+
+    @FindBy(xpath = "//span[contains(@id,'CreateNewParty')][contains(text(),'Personal')]")
+    private WebElement personalOptionOfNewAssociatedParty;
+
+    @FindBy(xpath = "//span[contains(text(),'New Associated Party')]")
+    private WebElement newAssociatedPartyHeader;
+
+    @FindBy(xpath = "//input[contains(@id,'CreateAssociatedParty_LastName')]")
+    private WebElement associatedPartyLastNameField;
+
+    @FindBy(xpath = "//span[contains(text(),'Submit')]")
+    private WebElement submitButton;
+
+    @FindBy(xpath = "//th[contains(@class,'ASSOCIATED_PARTY_TYPE')]")
+    private WebElement associatedPartyTypeColumn;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_ALERT')]/a)[1]")
+    private WebElement firstAlertToSelect;
+
+    @FindBy(xpath = "//div[contains(text(),'Showing')]")
+    private WebElement endOfAssoPartyTable;
+
+    @FindBy(xpath = "//div[contains(@id,'interactiveListTable')]/a[contains(@class,'previous')]")
+    private WebElement previousButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AlertNotification')]/img")
+    private WebElement sendNotificationIcon;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Notification')]")
+    private WebElement notificationMessageField;
+
+    @FindBy(xpath = "//span[contains(@id,'Send')]")
+    private WebElement sendButton;
+
+    @FindBy(xpath = "(//tr[contains(@id,'AlertContentCommentaryrow')])[1]")
+    private WebElement firstNotificationRow;
+
+    @FindBy(xpath = "//span/img[contains(@alt,'Link Customer To Alert')]")
+    private WebElement linkCustomerToAlertArrow;
+
+    @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefID')]")
+    private WebElement customerIdField;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[1]")
+    private WebElement firstAvailableToSelectCustomer;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkAccToAlert')]/img")
+    private WebElement linkAccountToAlertArrow;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchAccount_AccountName')]")
+    private WebElement accountNameField;
+
+    @FindBy(xpath = "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
+    private WebElement firstAvailableToSelectAccount;
+
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstAlertEntitiesRow;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkCardToAlert')]/img")
+    private WebElement linkCardToAlertArrow;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchCard_CardHolderName')]")
+    private WebElement cardNameField;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CARD')]/a)[1]")
+    private WebElement firstAvailableToSelectCard;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkTransactionToAlert')]/img")
+    private WebElement linkAnotherTransactionToAlertButton;
+
+    @FindBy(xpath = "(//input[contains(@id,'TransactionsSearch')])[1]")
+    private WebElement searchTransactionId;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkTransactionsToCurrentAlert')]")
+    private WebElement linkTransactionToCurrentAlertIcon;
+
+    @FindBy(xpath = "(//td[contains(@class,'SOURCE_TXN_NUM')]/a)[1]")
+    private WebElement firstAvailableTransactionId;
+
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    private WebElement noRecordsFoundLabel;
+
+    @FindBy(xpath = "//div[contains(text(),'no rows found')]")
+    private WebElement noRowsFoundLabel;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkEmployeeToAlert')]/img")
+    private WebElement linkEmployeeButton;
+
+    @FindBy(xpath = "//input[contains(@name,'EMPLOYEE_ID')]")
+    private WebElement searchEmployeeId;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_EMPLOYEE')]/a)[1]")
+    private WebElement firstSearchedEmployee;
+
+    @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
+    private WebElement firstAvailableCheckbox;
+
+    @FindBy(xpath = "(//td[contains(@class,'EMPLOYEE_NAME')]/a)[1]")
+    private WebElement firstAvailableEmployeeName;
+
+    @FindBy(xpath = "//span[contains(@id,'CreateAlert')]/img")
+    private WebElement linkEmployeeToNewAlertIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    private WebElement scoreField;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkEventToAlert')]/img")
+    private WebElement linkEventToCurrentAlertArrow;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchEvents_EventId')]")
+    private WebElement searchEventId;
+
+    @FindBy(xpath = "//span[contains(@id,'NavigateToSearch')]/img")
+    private WebElement linkAssociatedPartyButton;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchAssociatedPartyName')]")
+    private WebElement searchAssociatedPartyName;
+
+    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
+    private WebElement firstAssociatedParty;
+
+    @FindBy(xpath = "(//a[contains(@id,'Unlink')])[1]")
+    private WebElement firstUnlinkButton;
+
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
+    private WebElement firstCustomerName;
+
+    @FindBy(xpath = "(//td[contains(@class,'LINK_TYPE')])[1]")
+    private WebElement firstLinkedType;
+
+    @FindBy(xpath = "(//a[contains(@id,'LinkedAs')]/img[contains(@alt,'Linked As')])[1]")
+    private WebElement firstLinkedTypeCloud;
+
+    @FindBy(xpath = "//select[contains(@name,'LINK_CODE')]")
+    private WebElement linkedTypeDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,'LINK_CODE')]/option[contains(text(),'Evidence')]")
+    private WebElement linkedTypeEvidence;
+
+    @FindBy(xpath = "//select[contains(@name,'LINK_CODE')]/option[contains(text(),'Referential Information')]")
+    private WebElement linkedTypeReferentialInformation;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkedAs_PopupSaveButton')]")
+    private WebElement updateRelationshipType;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkCurrentAlert')]/img")
+    private WebElement linkAssociatedPartyToCurrentAlertIcon;
+
+    @FindBy(xpath = "(//td[contains(@class,'AlertAttachedFile_DocumentName')]/a)[1]")
+    private WebElement firstAttachedDocumentName;
+
+    @FindBy(xpath = "(//tr[contains(@id,'row')])[1]")
+    private WebElement firstAttachedFilesRow;
+
+    @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1]")
+    private WebElement firstDeleteTrashIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'AlertAttachFile')]/img")
+    private WebElement attachFileButton;
+
+    @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
+    private WebElement documentNameField;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertFileURL')]")
+    private WebElement chooseFileButton;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToCurrentCase')]/img")
+    private WebElement linkEmployeeToCurrentCaseIcon;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'AssociatedParties')]")
+    private WebElement otherAssociatePartySection;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Customers')]")
+    private WebElement customersSection;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Account')]")
+    private WebElement accountsSection;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Transaction')]")
+    private WebElement transactionsSection;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Cards')]")
+    private WebElement cardsSection;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Employee')]")
+    private WebElement employeeSection;
+
+    @FindBy(xpath = "//a[contains(@id,'AssembleViewAlertInformation')]/span[contains(@id,'Entities')]")
+    private WebElement entitiesTab;
+
+    @FindBy(xpath = "//a[contains(@id,'tab')][contains(text(),'Transactions')]")
+    private WebElement transactionsTab;
+
+    @FindBy(xpath = "//a[contains(@id,'AssembleViewAlertInformation')]/span[contains(@id,'Subjects')]/img")
+    private WebElement subjectsTab;
+
+    @FindBy(xpath = "//a[contains(@id,'Alert')][contains(text(),'Other Associated Parties')]")
+    private WebElement otherAssociatedPartiesTab;
+
+    @FindBy(xpath = "(//td[contains(@class,'CARD_NUMBER')]/a)[1]")
+    private WebElement firstAvailableCard;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Email')]")
+    private WebElement emailsSection;
+
+    @FindBy(xpath = "//img[contains(@alt,'Send email')]")
+    private WebElement sendEmailIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'USER_EMAIL')]")
+    private WebElement addresseeField;
+
+    @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
+    private WebElement messageBodyField;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Task')]")
+    private WebElement tasksSection;
+
+    private String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
+
+    public static AlertDetailsManualPage initAlertDetailsManualPage() {
+        return new AlertDetailsManualPage().get();
+    }
+
+    public boolean isThereSuccessLabel() {
+        waits.waitForElementVisibility(getHeader());
+        return successLabel.getText().contains(succesLabelCorrect);
+    }
+
+    public boolean isThereStatus(String status) {
+        return alertStatus.getText().contains(status);
+    }
+
+    public void getAlertIdFromMainContent() {
+        waits.waitForElementVisibility(getHeader());
+        String alertId = alertIdentifier.getAttribute("value");
+        scenarioDataContainer.putValue("alertId", alertId);
+    }
+
+    public void comeBackToAllAlertsPage() {
+        waits.waitForElementToBeClickableAndClick(backButton);
+    }
+
+    public void selectAlertAction(String action) {
+        String path = "//span[contains(text(),'" + action + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    private void keyAction(WebElement action) {
+        waits.waitForElementToBeClickable(firstAction);
+        new Actions(driver)
+                .moveToElement(firstAction)
+                .pause(3000)
+                .moveToElement(action)
+                .click(action)
+                .build()
+                .perform();
+    }
+
+    public void getIntoCardsTab() {
+        waits.waitForElementToBeClickableAndClick(entitiesOverlap);
+        waits.waitForElementToBeClickableAndClick(cardEntitiesOverlap);
+    }
+
+    public void fillCommentField() {
+        commentFields.sendKeys("BEAST comment");
+    }
+
+    public void clickLinkACardToTheAlertButton() {
+        waits.waitForElementToBeClickableAndClick(linkCardToNewAlertButton);
+    }
+
+    public void fillSearchCaseNameField(String name) {
+        searchCardName.clear();
+        searchCardName.sendKeys(name);
+    }
+
+    public void clickSearch() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public void selectFirstAvailableCard() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCard);
+    }
+
+    public void chooseCheckbox(String checkbox) {
+        String path = "//label[contains(text(),'" + checkbox + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public boolean isCorrectStatusPresent(String status) {
+        String path = "//a[contains(text(),'" + status + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isCorrectButtonPresent(String action) {
+        String path = "//a/span[contains(text(),'" + action + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void manualAlertDetailsClick() {
+        waits.waitForElementToBeClickableAndClick(manualAlertDetails);
+    }
+
+    public boolean isCorrectWaringPresent() {
+        return utils.isElementPresent(warning);
+    }
+
+    private void selectOverlapFromKeyActionTab(WebElement action) {
+        waits.waitForElementToBeClickable(keyActionTab);
+        new Actions(driver)
+                .moveToElement(driver.findElement(By.id(sKeyActionTabIdString)))
+                .click(action)
+                .build().perform();
+    }
+
+    public void clickOpenAmlAlertsTab() {
+        waits.waitForElementToBeClickableAndClick(openAmlAlertsTab);
+    }
+
+    public boolean isCorrectStatusForCronePresent(String status) {
+        String path = "//a[contains(text(),'" + status + "')]";
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 360000) {
+            driver.navigate().refresh();
+            waits.waitForElementVisibility(getHeader());
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void selectGroupToWhomTheAlertWillBeAssigned(String groupName) {
+        String name = "%" + groupName + "%";
+        groupNameField.clear();
+        groupNameField.sendKeys(name);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(firstGroupNameButton);
+    }
+
+    public void chooseFirstCheckbox() {
+        waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+    }
+
+    public void assignAlertByClickAssignIcon() {
+        waits.waitForElementToBeClickableAndClick(assignIcon);
+    }
+
+    public void selectFirstAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+    }
+
+    public void makeSureThatPeopleAndDatesSectionIsOpen() {
+        waits.waitForElementVisibility(getHeader());
+        if (!utils.isElementPresent(assignedToText)) {
+            waits.waitForElementToBeClickableAndClick(peopleAndDatesSection);
+        }
+    }
+
+    public boolean isAppropriateAssignmentPresent(String assignment) {
+        String user;
+        switch (assignment.toLowerCase()) {
+            case "aml_officer":
+                user = "ISP AML Officer";
+                break;
+            case "aml_analyst":
+                user = "ISP AML Analyst";
+                break;
+            case "admin lastname":
+                user = "admin lastname";
+                break;
+            default:
+                System.out.println("Action not found");
+                user = "error";
+                break;
+        }
+        String path = "//td[@class='sectionDetailRow  row-9 col-1  ']/span[contains(text(),'" + user + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void fillDescriptionField() {
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.clear();
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+        waits.waitForElementToBeClickableAndClick(updateAlertDetailsButton);
+    }
+
+    public boolean isTextEnteredDuringEditionPresent() {
+        String updatedDescriptionFieldPath = "//textarea[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(updatedDescriptionFieldPath));
+    }
+
+    public boolean isUpdateAlertDetailsButtonPresent() {
+        return utils.isElementPresent(updateAlertDetailsButton);
+    }
+
+    public void clickBackButton() {
+        waits.waitForElementToBeClickableAndClick(backButton);
+    }
+
+    public boolean isAppropriateAssignmentPresentInOpenAMLAlertsTab(String assignment) throws InterruptedException {
+        waits.waitForElementVisibility(firstAvailableAlert);
+        String path = "(//td[@class=' ASSIGNED_TO'][contains(text(),'" + assignment + "')])[1]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void navigateToTab(String tabName) {
+        if (tabName.equals("Task") || tabName.equals("Tasks")) {
+            tabName = "Work10";
+        } else if (tabName.equals("Alert Details")) {
+            tabName = "Summary";
+        }
+        String path = "//a[contains(@id,'AssembleViewAlertInformation')]/span[contains(@id,'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickNewTaskButton() {
+        waits.waitForElementVisibility(newTaskButton);
+        waits.waitForElementToBeClickableAndClick(newTaskButton);
+    }
+
+    public void fillRequiredToCreateNewTaskFields() {
+        waits.waitForElementVisibility(taskDescriptionField);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        taskDescriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+        waits.waitForElementVisibility(taskDueDateTime);
+        taskDueDateTime.sendKeys(utils.getSampleDate());
+    }
+
+    public boolean isCorrectTaskPresent() {
+        boolean found = false;
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            return false;
+        }
+        while (!found) {
+            waits.waitForElementVisibility(firstTaskResultRow);
+            for (int row = 0; row < 5; row++) {
+                String path = "//tr[contains(@id,'EIM_AlertTasksrow" + row + "')]"
+                        + "/td[contains(@class,'AlertTasks_Description')]"
+                        + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
+                found = utils.isElementPresent(By.xpath(path));
+                if (found) {
+                    return found;
+                }
+            }
+            if (utils.isElementPresent(nextResultPage)) {
+                nextResultPage.click();
+            } else {
+                return found;
+            }
+        }
+        return found;
+    }
+
+    public void clickFirstTaskDescription() {
+        waits.waitForElementToBeClickableAndClick(firstTaskDescription);
+    }
+
+    public void navigateToSpecifiedTabInTaskTab(String tabName) {
+        String path = "//a[contains(@id,'Task')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickLinkAnotherAlertToTaskButton() {
+        waits.waitForElementToBeClickableAndClick(linkAnotherAlertToTaskButton);
+    }
+
+    public void fillSearchAlertIdField(String id) {
+        searchAlertIdToLink.clear();
+        searchAlertIdToLink.sendKeys(id);
+    }
+
+    public void getTaskDescriptionFromFirstAvailableTask() {
+        waits.waitForElementVisibility(getHeader());
+        String taskDescription = firstTaskDescription.getText();
+        scenarioDataContainer.putValue("taskDescription", taskDescription);
+    }
+
+    public void selectFirstAvailableTask() {
+        waits.waitForElementToBeClickableAndClick(firstTaskCheckbox);
+    }
+
+    public void clickTrashIcon() {
+        waits.waitForElementToBeClickableAndClick(trashIcon);
+    }
+
+    public void navigateToSpecifiedTabInContentTab(String tabName) {
+        String path = "//a[contains(@id,'AlertContent')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickAddNoteToAlertButton() {
+        waits.waitForElementToBeClickableAndClick(addNoteToAlertButton);
+    }
+
+    public void fillRequiredToAddNoteFields() {
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        commentNoteField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public void clickUniversalSaveButton() {
+        waits.waitForElementToBeClickableAndClick(universalSaveButton);
+    }
+
+    public boolean isCorrectNotePresent() {
+        String path = "//td[contains(@class,'AlertNote')]/textarea[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(getHeader());
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void navigateToSpecifiedTabInSubjectsTab(String tabName) {
+        String path = "//a[contains(@id,'Alert')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickCreateNewAssociatedPartyArrow() {
+        waits.waitForElementToBeClickableAndClick(createNewAssociatedPartyArrow);
+    }
+
+    public void choosePersonalOptionOfNewAssociatedParty() {
+        waits.waitForElementToBeClickableAndClick(personalOptionOfNewAssociatedParty);
+    }
+
+    public void fillRequiredToCreateAssociatedPartyField() {
+        waits.waitForElementVisibility(newAssociatedPartyHeader);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        associatedPartyLastNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public void clickSubmit() {
+        waits.waitForElementToBeClickableAndClick(submitButton);
+    }
+
+    public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(endOfAssoPartyTable);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void selectFirstAlertAvailableToSelect() {
+        waits.waitForElementToBeClickableAndClick(firstAlertToSelect);
+    }
+
+    public void getFirstSelectAlertId() {
+        waits.waitForElementVisibility(firstAlertToSelect);
+        String firstAlertId = firstAlertToSelect.getText().substring(7);
+        scenarioDataContainer.putValue("firstAlertId", firstAlertId);
+    }
+
+    public boolean isCorrectTaskLinked() {
+        int i = 2;
+        Boolean found = false;
+        while (!found) {
+            String nextPagePath = "//a[contains(@onclick,'GotoPage')][contains(text(),'" + i + "')]";
+            String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("sampleText") + "')]";
+            waits.waitForElementVisibility(tasksSection);
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                break;
+            } else if (utils.isElementPresent(By.xpath(nextPagePath))) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(nextPagePath));
+                String currentPagePath = "//span[contains(@class,'currentPageNumber')][contains(text(),'" + i + "')]";
+                waits.waitForElementVisibility(By.xpath(currentPagePath));
+            } else {
+                break;
+            }
+            i++;
+        }
+        return found;
+    }
+
+    public void selectFirstAvailableTaskAssignToUser(String user) {
+        switch (user) {
+            case "aml_officer":
+                user = "ISP AML Officer";
+                break;
+            case "aml_analyst":
+                user = "ISP AML Analyst";
+                break;
+            case "admin":
+                user = "admin lastname";
+                break;
+            default:
+                user = "error";
+                break;
+        }
+        boolean found = false;
+        int row = 0;
+        while (!found) {
+            while (row <= 4) {
+                String path = "//tr[contains(@id,'EIM_AlertTasksrow" + row + "')]"
+                        + "/td[contains(@class,'AlertTasks_AssignedTo')][contains(text(),'" + user + "')]";
+                found = utils.isElementPresent(By.xpath(path));
+                if (found) {
+                    String pathCheckbox = "//tr[contains(@id,'EIM_AlertTasksrow" + row + "')]"
+                            + "/td/input[contains(@type,'checkbox')]";
+                    waits.waitForElementVisibility(firstTaskResultRow);
+                    waits.waitForElementToBeClickableAndClick(By.xpath(pathCheckbox));
+                    break;
+                } else {
+                    row++;
+                }
+            }
+            if (!found) {
+                nextResultPage.click();
+                row = 0;
+            }
+        }
+    }
+
+    public boolean isAlertLinked() {
+        waits.waitForElementVisibility(previousButton);
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("firstAlertId") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickSendNotificationIcon() {
+        waits.waitForElementToBeClickableAndClick(sendNotificationIcon);
+    }
+
+    public void selectUserToWhomNotificationWillBeSent(String user) {
+        switch (user) {
+            case "admin":
+                user = "admin";
+                break;
+            case "relationship_manager":
+                user = "ISP Relationship Manager";
+                break;
+            case "aml_governance":
+                user = "Governance Audit";
+                break;
+            case "aml_governance2":
+                user = "Governance2";
+                break;
+            case "group_delegate":
+                user = "delegate2";
+                break;
+            default:
+                break;
+        }
+        waits.waitForElementVisibility(groupNameField);
+        groupNameField.clear();
+        groupNameField.sendKeys("%" + user + "%");
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(firstGroupNameButton);
+    }
+
+    public void fillNotificationMessage() {
+        waits.waitForElementVisibility(notificationMessageField);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        notificationMessageField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public void clickSend() {
+        waits.waitForElementToBeClickableAndClick(sendButton);
+    }
+
+    public boolean isNotificationPresent() {
+        String path = "//td[contains(@class,'AlertCommentaryNote')]/textarea[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(firstNotificationRow);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isRememberedCustomerPresent() {
+        waits.waitForElementVisibility(customersSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("customerName") + "')]";
+            waits.waitForElementVisibility(firstAlertEntitiesRow);
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
+    public void selectRememberedCustomer() {
+        String path = "//td[contains(@class,' CUSTOMER_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("customerName") + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickLinkCustomerToAlertArrow() {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("scroll(250, 0)");
+        waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
+    }
+
+    public void findCustomerById(String customerId) {
+        waits.waitForElementVisibility(customerIdField);
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        searchButton.click();
+    }
+
+    public void selectFirstAvailableCustomer() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+    }
+
+    public void getFirstAvailableCustomerName() {
+        String firstCustomerName = firstAvailableToSelectCustomer.getText();
+        String customerName = firstCustomerName.substring(7);
+        scenarioDataContainer.putValue("customerName", customerName);
+    }
+
+    public void navigateToSpecifiedTabInEntitiesTab(String tabName) {
+        String path = "//a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public boolean isRememberedAccountPresent() {
+        waits.waitForElementVisibility(accountsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("accountId") + "')]";
+            waits.waitForElementVisibility(firstAvailableToSelectAccount);
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
+    public void selectRememberedAccount() {
+        String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("accountId") + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickLinkAccountToAlertArrow() {
+        waits.waitForElementToBeClickableAndClick(linkAccountToAlertArrow);
+    }
+
+    public void findAccountByName(String accountName) {
+        waits.waitForElementVisibility(accountNameField);
+        accountNameField.clear();
+        accountNameField.sendKeys(accountName);
+        searchButton.click();
+    }
+
+    public void getFirstAvailableAccountNumber() {
+        String firstAccountNumber = firstAvailableToSelectAccount.getText();
+        String accountNumber = firstAccountNumber.substring(7);
+        scenarioDataContainer.putValue("accountNumber", accountNumber);
+    }
+
+    public void selectFirstAvailableAccount() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableToSelectAccount);
+    }
+
+    public boolean isRememberedCardPresent() {
+        waits.waitForElementVisibility(cardsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("cardNumber") + "')]";
+            waits.waitForElementVisibility(firstAvailableCard);
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
+    public void selectRememberedCard() {
+        String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("cardNumber") + "')]";
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickLinkCardToAlertArrow() {
+        waits.waitForElementToBeClickableAndClick(linkCardToAlertArrow);
+    }
+
+    public void findCardByName(String cardName) {
+        waits.waitForElementVisibility(cardNameField);
+        cardNameField.clear();
+        cardNameField.sendKeys(cardName);
+        searchButton.click();
+    }
+
+    public void getFirstAvailableCard() {
+        String firstCardNumber = firstAvailableToSelectCard.getText();
+        String cardNumber = firstCardNumber.substring(7);
+        scenarioDataContainer.putValue("cardNumber", cardNumber);
+    }
+
+    public boolean isRememberedTransactionPresent() {
+        waits.waitForElementVisibility(transactionsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("transactionId") + "')]";
+            waits.waitForElementVisibility(firstAlertEntitiesRow);
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
+    public void selectRememberedTransaction() {
+        String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("transactionId") + "')]";
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickLinkAnotherTransactionToAlertButton() {
+        waits.waitForElementToBeClickableAndClick(linkAnotherTransactionToAlertButton);
+    }
+
+    public void fillSearchCardholderNameField(String id) {
+        waits.waitForElementVisibility(noRecordsFoundLabel);
+        searchTransactionId.clear();
+        searchTransactionId.sendKeys(id);
+    }
+
+    public void clickLinkTransactionToCurrentAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkTransactionToCurrentAlertIcon);
+    }
+
+    public void getFirstTransactionId() {
+        scenarioDataContainer.putValue("transactionId", firstAvailableTransactionId.getText());
+    }
+
+    public void clickLinkEmployeeButton() {
+        waits.waitForElementToBeClickableAndClick(linkEmployeeButton);
+    }
+
+    public void fillSearchEmployeeIdField(String id) {
+        waits.waitForElementVisibility(noRecordsFoundLabel);
+        searchEmployeeId.clear();
+        searchEmployeeId.sendKeys(id);
+    }
+
+    public void selectFirstSearchedEmployee() {
+        waits.waitForElementToBeClickableAndClick(firstSearchedEmployee);
+    }
+
+    public void getFirstEmployeeName() {
+        waits.waitForElementVisibility(firstSearchedEmployee);
+        String firstEmployee = firstSearchedEmployee.getText().substring(7);
+        scenarioDataContainer.putValue("employeeName", firstEmployee);
+    }
+
+    public boolean isRememberedEmployeePresent() {
+        waits.waitForElementVisibility(employeeSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'EMPLOYEE_NAME')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("employeeName") + "')]";
+            waits.waitForElementVisibility(firstAvailableEmployeeName);
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
+    public void selectFirstCheckbox() {
+        waits.waitForElementToBeClickable(firstAvailableCheckbox);
+        firstAvailableCheckbox.click();
+    }
+
+    public void getFirstAvailableEmployeeName() {
+        scenarioDataContainer.putValue("employeeName", firstAvailableEmployeeName.getText());
+    }
+
+    public void clickLinkEmployeeToNewAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkEmployeeToNewAlertIcon);
+    }
+
+    public void fillRequiredToCreateNewAlertFields() {
+        waits.waitForElementVisibility(descriptionField);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void selectFirstAvailableEmployee() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableEmployeeName);
+    }
+
+    public void clickLinkEventToCurrentAlertArrow() {
+        waits.waitForElementToBeClickableAndClick(linkEventToCurrentAlertArrow);
+    }
+
+    public void fillSearchEventIdField(String id) {
+        waits.waitForElementVisibility(noRecordsFoundLabel);
+        searchEventId.clear();
+        searchEventId.sendKeys(id);
+    }
+
+    public void clickLinkAssociatedPartyButton() {
+        waits.waitForElementToBeClickableAndClick(linkAssociatedPartyButton);
+    }
+
+    public void fillSearchAssociatedPartyNameField(String id) {
+        waits.waitForElementVisibility(noRecordsFoundLabel);
+        searchAssociatedPartyName.clear();
+        searchAssociatedPartyName.sendKeys(id);
+    }
+
+    public void getFirstAssociatedPartyName() {
+        scenarioDataContainer.putValue("associatedPartyName", firstAssociatedParty.getText());
+    }
+
+    public void selectFirstSearchedAssociatedParty() {
+        waits.waitForElementToBeClickableAndClick(firstAssociatedParty);
+    }
+
+    public boolean isRememberedAssociatedPartyPresent() {
+        waits.waitForElementVisibility(otherAssociatePartySection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+            waits.waitForElementVisibility(firstAssociatedParty);
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
+    public void selectRememberedAssociatedParty() {
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void getFirstAvailableCustomerNameInCustomersTab() {
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        scenarioDataContainer.putValue("customerName", firstCustomerName.getText());
+    }
+
+    public void getFirstAvailableAccountIdInAccountsTab() {
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        scenarioDataContainer.putValue("accountId", firstAvailableToSelectAccount.getText());
+    }
+
+    public void unlinkFirstAvailableRecord() {
+        waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
+    }
+
+    public void getFirstAvailableTransactionNumberInTransactionsTab() {
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        scenarioDataContainer.putValue("transactionId", firstAvailableTransactionId.getText());
+    }
+
+    public void getFirstAvailableCardNumberInCardsTab() {
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        scenarioDataContainer.putValue("cardNumber", firstAvailableCard.getText());
+    }
+
+    public void getFirstAvailableEmployeeNameInEmployeesTab() {
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        scenarioDataContainer.putValue("employeeName", firstAvailableEmployeeName.getText());
+    }
+
+    public void getFirstAvailableAssociatedPartyNameInAssociatedPartiesTab() {
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        scenarioDataContainer.putValue("associatedPartyName", firstAssociatedParty.getText());
+    }
+
+    public boolean isRememberedRelationshipTypePresent() {
+        String path = "//tr[1]/td[contains(@class,'LINK_TYPE')][contains(text(),'"
+                + scenarioDataContainer.getValue("linkedType") + "')]";
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void changeRelationshipType() {
+        waits.waitForElementVisibility(firstLinkedType);
+        String firstLinkedTypeText = firstLinkedType.getText();
+        waits.waitForElementToBeClickableAndClick(firstLinkedTypeCloud);
+        waits.waitForElementToBeClickableAndClick(linkedTypeDropdown);
+        if (firstLinkedTypeText.equals("Referential Information")) {
+            waits.waitForElementToBeClickableAndClick(linkedTypeEvidence);
+            scenarioDataContainer.putValue("linkedType", "Evidence");
+        } else {
+            waits.waitForElementToBeClickableAndClick(linkedTypeReferentialInformation);
+            scenarioDataContainer.putValue("linkedType", "Referential Information");
+        }
+        waits.waitForElementToBeClickableAndClick(updateRelationshipType);
+    }
+
+    public void clickLinkAssociatedPartyToCurrentAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkAssociatedPartyToCurrentAlertIcon);
+    }
+
+    public void makeTheFirstNotMainEntityTheMainOne(String entity) {
+        boolean found = false;
+        int row = 1;
+        while (!found) {
+            while (row <= 5) {
+                waits.waitForElementVisibility(firstAlertEntitiesRow);
+                String path = "//table[contains(@id,'Alert" + entity + "s_interactiveListTable')]/tbody/tr[" + row
+                        + "]/td[14]/a[contains(text(),'Make Main')]";
+                found = utils.isElementPresent(By.xpath(path));
+                if (found) {
+                    String stringRow = String.valueOf(row);
+                    scenarioDataContainer.putValue("row", stringRow);
+                    waits.waitForElementToBeClickableAndClick(By.xpath(path));
+                    break;
+                } else {
+                    row++;
+                }
+            }
+        }
+    }
+
+    public boolean isCustomerHasMakeMainCustomerLabel() {
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        String path = "//table[contains(@id,'AlertCustomers_interactiveListTable')]/tbody/tr["
+                + scenarioDataContainer.getValue("row") + "]/td[14]/a[contains(text(),'Make Main')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isEntityHasMakeMainCustomerLabel(String entity) {
+        waits.waitForElementVisibility(firstAlertEntitiesRow);
+        String path = "//table[contains(@id,'Alert" + entity + "s_interactiveListTable')]/tbody/tr["
+                + scenarioDataContainer.getValue("row") + "]/td[14]/a[contains(text(),'Make Main')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void getFirstAttachedDocumentName() {
+        waits.waitForElementVisibility(firstAttachedFilesRow);
+        scenarioDataContainer.putValue("documentName", firstAttachedDocumentName.getText());
+    }
+
+    public void deleteFirstAttachedDocumentUsingTrashIcon() {
+        waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
+    }
+
+    public boolean isRememberedDocumentPresent() {
+        String path = "//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("documentName") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickAttachFileButton() {
+        waits.waitForElementToBeClickableAndClick(attachFileButton);
+    }
+
+    public void fillRequiredToAttachFileFields() {
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        scenarioDataContainer.putValue("documentName", uniqueText);
+        File file = new File("TestFiles/attachments/BEAST.png");
+        String absolutePath = file.getAbsolutePath();
+        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
+        ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
+        addFile.sendKeys(absolutePath);
+    }
+
+    public void clickLinkEmployeeToCurrentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkEmployeeToCurrentCaseIcon);
+    }
+
+    public void createANewTaskIsThereIsNoTaskAdded() {
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(newTaskButton);
+            waits.waitForElementVisibility(taskDescriptionField);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            taskDescriptionField.sendKeys(uniqueText);
+            waits.waitForElementVisibility(taskDueDateTime);
+            taskDueDateTime.sendKeys(utils.getSampleDate());
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public void attachDocumentIfThereIsNoAttachmentAdded() {
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(attachFileButton);
+            File file = new File("TestFiles/attachments/BEAST.png");
+            String absolutePath = file.getAbsolutePath();
+            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
+            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
+            addFile.sendKeys(absolutePath);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public void linkCustomerIfThereIsNoCustomerLinked(String customerId) {
+        waits.waitForElementVisibility(customersSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript("scroll(250, 0)");
+            waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
+            waits.waitForElementVisibility(customerIdField);
+            customerIdField.clear();
+            customerIdField.sendKeys(customerId);
+            searchButton.click();
+            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+        }
+    }
+
+    public void linkCustomerIfThereIsLessThanTwoCustomerLinked(String customerId) {
+        String secondTableRowPath = "//form/div/table/tbody/tr[2]";
+        if (!utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementVisibility(firstAlertEntitiesRow);
+        }
+        if (!utils.isElementPresent(By.xpath(secondTableRowPath))) {
+            for (int i = 1; i < 3; i++) {
+                waits.waitForElementVisibility(customersSection);
+                waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
+                waits.waitForElementVisibility(customerIdField);
+                customerIdField.clear();
+                customerIdField.sendKeys("%" + customerId + i + "%");
+                searchButton.click();
+                waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+            }
+        }
+    }
+
+    public void linkAccountIfThereIsNoAccountLinked(String accountName) {
+        waits.waitForElementVisibility(accountsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkAccountToAlertArrow);
+            waits.waitForElementVisibility(accountNameField);
+            accountNameField.clear();
+            accountNameField.sendKeys(accountName);
+            searchButton.click();
+            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectAccount);
+        }
+    }
+
+    public void linkTransactionIfThereIsNoTransactionLinked(String id) {
+        waits.waitForElementVisibility(transactionsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkAnotherTransactionToAlertButton);
+            waits.waitForElementVisibility(noRecordsFoundLabel);
+            searchTransactionId.clear();
+            searchTransactionId.sendKeys(id);
+            waits.waitForElementToBeClickableAndClick(searchButton);
+            waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+            waits.waitForElementToBeClickableAndClick(linkTransactionToCurrentAlertIcon);
+            waits.waitForElementToBeClickableAndClick(entitiesTab);
+            waits.waitForElementToBeClickableAndClick(transactionsTab);
+        }
+    }
+
+    public void linkCardIfThereIsNoCardLinked(String cardName) {
+        waits.waitForElementVisibility(cardsSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkCardToAlertArrow);
+            waits.waitForElementVisibility(cardNameField);
+            cardNameField.clear();
+            cardNameField.sendKeys(cardName);
+            searchButton.click();
+            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCard);
+        }
+    }
+
+    public void linkEmployeeIfThereIsNoEmployeeLinked(String id) {
+        waits.waitForElementVisibility(employeeSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkEmployeeButton);
+            waits.waitForElementVisibility(noRecordsFoundLabel);
+            searchEmployeeId.clear();
+            searchEmployeeId.sendKeys(id);
+            waits.waitForElementToBeClickableAndClick(searchButton);
+            waits.waitForElementToBeClickableAndClick(firstSearchedEmployee);
+        }
+    }
+
+    public void linkEmployeeIfThereIsLessThanTwoEmployeeLinked(String employeeId) {
+        String secondTableRowPath = "//form/div/table/tbody/tr[2]";
+        if (!utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementVisibility(firstAlertEntitiesRow);
+        }
+        if (!utils.isElementPresent(By.xpath(secondTableRowPath))) {
+            for (int i = 0; i < 2; i++) {
+                waits.waitForElementVisibility(employeeSection);
+                waits.waitForElementToBeClickableAndClick(linkEmployeeButton);
+                waits.waitForElementVisibility(searchEmployeeId);
+                searchEmployeeId.clear();
+                searchEmployeeId.sendKeys("%" + employeeId + i + "%");
+                searchButton.click();
+                waits.waitForElementToBeClickableAndClick(firstSearchedEmployee);
+            }
+        }
+    }
+
+    public void linkAssociatedPartyIfThereIsNoAssociatedPartyLinked(String id) {
+        waits.waitForElementVisibility(otherAssociatePartySection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(linkAssociatedPartyButton);
+            searchAssociatedPartyName.clear();
+            searchAssociatedPartyName.sendKeys(id);
+            waits.waitForElementToBeClickableAndClick(searchButton);
+            waits.waitForElementToBeClickableAndClick(firstAvailableCheckbox);
+            waits.waitForElementToBeClickableAndClick(linkAssociatedPartyToCurrentAlertIcon);
+            waits.waitForElementToBeClickableAndClick(subjectsTab);
+            waits.waitForElementToBeClickableAndClick(otherAssociatedPartiesTab);
+        }
+    }
+
+    public void clickSendEmailIcon() {
+        waits.waitForElementToBeClickableAndClick(sendEmailIcon);
+    }
+
+    public void fillRequiredToSendEmailFields(String addressee) {
+        waits.waitForElementVisibility(emailsSection);
+        addresseeField.clear();
+        addresseeField.sendKeys(addressee);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        messageBodyField.clear();
+        messageBodyField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("messageBody", uniqueText);
+    }
+}

@@ -1,0 +1,26 @@
+package com.evoCTB.pages.alert;
+
+import com.evoCTB.pages.CommonNetRevealPage;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class CreateAlertStepTwoPage extends CommonNetRevealPage<CreateAlertStepTwoPage> {
+    public static CreateAlertStepTwoPage initCreateAlertStepTwoPage() {
+        return new CreateAlertStepTwoPage().get();
+    }
+
+    @FindBy(xpath = "//input[contains(@id,'Score')]")
+    private WebElement score;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement save;
+
+    public void fillScore(String s) {
+        waits.waitForElementVisibility(score);
+        score.sendKeys(s);
+    }
+
+    public void clickNextPageButton() {
+        waits.waitForElementToBeClickableAndClick(save);
+    }
+}

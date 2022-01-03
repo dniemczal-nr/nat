@@ -1,0 +1,360 @@
+package com.evoCTB.pages.menuItems.myWork.myTasks;
+
+import com.evoCTB.pages.CommonEvoCTBPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class WeeklyViewPage extends CommonEvoCTBPage<WeeklyViewPage> {
+    public static WeeklyViewPage initMyTasksWeeklyViewPage() {
+        return new WeeklyViewPage().get();
+    }
+
+    @FindBy(xpath = "(//span[contains(@id,'TaskCreateNew')])[1]")
+    private WebElement newTaskButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//textarea[contains(@id,'TaskDescription')]")
+    private WebElement descriptionField;
+
+    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTaskMondays_listTable')]/tbody//label)[1]")
+    private WebElement firstMondayTask;
+
+    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTaskTuesday_listTable')]/tbody//label)[1]")
+    private WebElement firstTuesdayTask;
+
+    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTaskWednesday_listTable')]/tbody//label)[1]")
+    private WebElement firstWednesdayTask;
+
+    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTaskThursday_listTable')]/tbody//label)[1]")
+    private WebElement firstThursdayTask;
+
+    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTaskFriday_listTable')]/tbody//label)[1]")
+    private WebElement firstFridayTask;
+
+    @FindBy(xpath = "//a[contains(@id,'Monday')]/span[contains(@id,'delete')]")
+    private WebElement mondayTrash;
+
+    @FindBy(xpath = "//a[contains(@id,'Tuesday')]/span[contains(@id,'delete')]")
+    private WebElement tuesdayTrash;
+
+    @FindBy(xpath = "//a[contains(@id,'Wednesday')]/span[contains(@id,'delete')]")
+    private WebElement wednesdayTrash;
+
+    @FindBy(xpath = "//a[contains(@id,'Thursday')]/span[contains(@id,'delete')]")
+    private WebElement thursdayTrash;
+
+    @FindBy(xpath = "//a[contains(@id,'Friday')]/span[contains(@id,'delete')]")
+    private WebElement fridayTrash;
+
+    @FindBy(xpath = "(//tr[contains(@id,'Monday')]/td[contains(@class,'Link')]/a)[1]")
+    private WebElement firstMondayTaskDescription;
+
+    @FindBy(xpath = "(//tr[contains(@id,'Tuesday')]/td[contains(@class,'Link')]/a)[1]")
+    private WebElement firstTuesdayTaskDescription;
+
+    @FindBy(xpath = "(//tr[contains(@id,'Wednesday')]/td[contains(@class,'Link')]/a)[1]")
+    private WebElement firstWednesdayTaskDescription;
+
+    @FindBy(xpath = "(//tr[contains(@id,'Thursday')]/td[contains(@class,'Link')]/a)[1]")
+    private WebElement firstThursdayTaskDescription;
+
+    @FindBy(xpath = "(//tr[contains(@id,'Friday')]/td[contains(@class,'Link')]/a)[1]")
+    private WebElement firstFridayTaskDescription;
+
+    @FindBy(xpath = "//a[contains(@id,'Monday')]/span[contains(@id,'Done')]")
+    private WebElement mondayMarkAsDoneHyperlink;
+
+    @FindBy(xpath = "//a[contains(@id,'Tuesday')]/span[contains(@id,'Done')]")
+    private WebElement tuesdayMarkAsDoneHyperlink;
+
+    @FindBy(xpath = "//a[contains(@id,'Wednesday')]/span[contains(@id,'Done')]")
+    private WebElement wednesdayMarkAsDoneHyperlink;
+
+    @FindBy(xpath = "//a[contains(@id,'Thursday')]/span[contains(@id,'Done')]")
+    private WebElement thursdayMarkAsDoneHyperlink;
+
+    @FindBy(xpath = "//a[contains(@id,'Friday')]/span[contains(@id,'Done')]")
+    private WebElement fridayMarkAsDoneHyperlink;
+
+    @FindBy(xpath = "//a[contains(@id,'Monday')]/span[contains(@id,'ToDo')]")
+    private WebElement mondayMarkAsToDoHyperlink;
+
+    @FindBy(xpath = "//a[contains(@id,'Tuesday')]/span[contains(@id,'ToDo')]")
+    private WebElement tuesdayMarkAsToDoHyperlink;
+
+    @FindBy(xpath = "//a[contains(@id,'Wednesday')]/span[contains(@id,'ToDo')]")
+    private WebElement wednesdayMarkAsToDoHyperlink;
+
+    @FindBy(xpath = "//a[contains(@id,'Thursday')]/span[contains(@id,'ToDo')]")
+    private WebElement thursdayMarkAsToDoHyperlink;
+
+    @FindBy(xpath = "//a[contains(@id,'Friday')]/span[contains(@id,'ToDo')]")
+    private WebElement fridayMarkAsToDoHyperlink;
+
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    private WebElement workflowActionCompletedLabel;
+
+    @FindBy(xpath = "//textarea[contains(@id,'EditDescription')]")
+    private WebElement editableDescriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'UpdateWeeklyTask')]")
+    private WebElement updateTaskButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Delegate')]")
+    private WebElement delegateToButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
+    private WebElement userNameTextArea;
+
+    @FindBy(xpath = "(//td[contains(@class,'UserNameResults')]/a)[1]")
+    private WebElement userGroupResult;
+
+    @FindBy(xpath = "//div[contains(text(),'no rows found')]")
+    private WebElement noRowsFoundLabel;
+
+    @FindBy(xpath = "//tr[contains(@id,'ListTask')]")
+    private WebElement taskRecord;
+
+    @FindBy(xpath = "//a[contains(@title,'Go To Next Page')]")
+    private WebElement nextResultPage;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'ListTask')]")
+    private WebElement listOfTaskSection;
+
+    public void createNewWeeklyTask() {
+        String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
+        String output = today.substring(0, 1).toUpperCase() + today.substring(1);
+        System.out.println(output);
+        String newTaskButton = "//span[contains(@id,'TaskCreateNew')][contains(@id,'" + output + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(newTaskButton));
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public boolean isNewTaskPresent() throws InterruptedException {
+        String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
+        String output = today.substring(0, 1).toUpperCase() + today.substring(1);
+        System.out.println(output);
+        String todayNextButton = "//form[contains(@onsubmit,'" + output + "')]//span[contains(@class,'chevron-right')]";
+        String path = "//td[contains(@class,'Task')]//a[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        boolean isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
+        System.out.println(path);
+        if (!isNextPagePresent) {
+            return utils.isElementPresent(By.xpath(path));
+        } else {
+            while (isNextPagePresent) {
+                boolean found = utils.isElementPresent(By.xpath(path));
+                if (found) {
+                    return utils.isElementPresent(By.xpath(path));
+                } else if (utils.isElementPresent(By.xpath(todayNextButton))) {
+                    waits.waitForElementToBeClickableAndClick(By.xpath(todayNextButton));
+                    Thread.sleep(2000);
+                }
+                isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
+            }
+        }
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void deleteFirstAvailableTask() {
+        if (utils.isElementPresent(firstMondayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstMondayTask);
+            waits.waitForElementToBeClickableAndClick(mondayTrash);
+        } else if (utils.isElementPresent(firstTuesdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstTuesdayTask);
+            waits.waitForElementToBeClickableAndClick(tuesdayTrash);
+        } else if (utils.isElementPresent(firstWednesdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstWednesdayTask);
+            waits.waitForElementToBeClickableAndClick(wednesdayTrash);
+        } else if (utils.isElementPresent(firstThursdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstThursdayTask);
+            waits.waitForElementToBeClickableAndClick(thursdayTrash);
+        } else if (utils.isElementPresent(firstFridayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstFridayTask);
+            waits.waitForElementToBeClickableAndClick(fridayTrash);
+        } else {
+            System.out.println("Action not found.");
+        }
+    }
+
+    public void getTaskDescriptionFromFirstAvailableTask() {
+        String taskDescription;
+        if (utils.isElementPresent(firstMondayTask)) {
+            taskDescription = firstMondayTaskDescription.getText();
+            scenarioDataContainer.putValue("taskDescription", taskDescription);
+        } else if (utils.isElementPresent(firstTuesdayTask)) {
+            taskDescription = firstTuesdayTaskDescription.getText();
+            scenarioDataContainer.putValue("taskDescription", taskDescription);
+        } else if (utils.isElementPresent(firstWednesdayTask)) {
+            taskDescription = firstWednesdayTaskDescription.getText();
+            scenarioDataContainer.putValue("taskDescription", taskDescription);
+        } else if (utils.isElementPresent(firstThursdayTask)) {
+            taskDescription = firstThursdayTaskDescription.getText();
+            scenarioDataContainer.putValue("taskDescription", taskDescription);
+        } else if (utils.isElementPresent(firstFridayTask)) {
+            taskDescription = firstFridayTaskDescription.getText();
+            scenarioDataContainer.putValue("taskDescription", taskDescription);
+        } else {
+            System.out.println("Action not found.");
+        }
+    }
+
+    public boolean isCorrectTaskPresent() {
+        waits.waitForElementVisibility(getHeader());
+        String path;
+        if (utils.isElementPresent(firstMondayTask)) {
+            path = "//td[@class='cell_EIM_Task_urlLink']/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+        } else if (utils.isElementPresent(firstTuesdayTask)) {
+            path = "//td[@class='cell_EIM_Task_urlLinkTue']/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+        } else if (utils.isElementPresent(firstWednesdayTask)) {
+            path = "//td[@class='cell_EIM_Task_urlLinkWedn']/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+        } else if (utils.isElementPresent(firstThursdayTask)) {
+            path = "//td[@class='cell_EIM_Task_urlLinkThur']/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+        } else {
+            path = "//td[@class='cell_EIM_Task_urlLinkFri']/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+        }
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void markFirstAvailableTaskAsDone() {
+        if (utils.isElementPresent(firstMondayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstMondayTask);
+            waits.waitForElementToBeClickableAndClick(mondayMarkAsDoneHyperlink);
+        } else if (utils.isElementPresent(firstTuesdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstTuesdayTask);
+            waits.waitForElementToBeClickableAndClick(tuesdayMarkAsDoneHyperlink);
+        } else if (utils.isElementPresent(firstWednesdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstWednesdayTask);
+            waits.waitForElementToBeClickableAndClick(wednesdayMarkAsDoneHyperlink);
+        } else if (utils.isElementPresent(firstThursdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstThursdayTask);
+            waits.waitForElementToBeClickableAndClick(thursdayMarkAsDoneHyperlink);
+        } else if (utils.isElementPresent(firstFridayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstFridayTask);
+            waits.waitForElementToBeClickableAndClick(fridayMarkAsDoneHyperlink);
+        } else {
+            System.out.println("Action not found.");
+        }
+    }
+
+    public void accessFirstTaskDetails() {
+        if (utils.isElementPresent(firstMondayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstMondayTaskDescription);
+        } else if (utils.isElementPresent(firstTuesdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstTuesdayTaskDescription);
+        } else if (utils.isElementPresent(firstWednesdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstWednesdayTaskDescription);
+        } else if (utils.isElementPresent(firstThursdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstThursdayTaskDescription);
+        } else if (utils.isElementPresent(firstFridayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstFridayTaskDescription);
+        } else {
+            System.out.println("Action not found.");
+        }
+    }
+
+
+    public void accessRememberedTaskDetails() throws InterruptedException {
+        boolean found = false;
+        while (!found) {
+            waits.waitForElementVisibility(listOfTaskSection);
+            Thread.sleep(2000);
+            String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
+                    + scenarioDataContainer.getValue("sampleText") + "')]";
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                waits.waitForElementToBeClickableAndClick(By.xpath(path));
+            }
+            if (!found && utils.isElementPresent(nextResultPage)) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+            }
+        }
+    }
+
+    public boolean isCorrectStatusPresent(String status) {
+        String path = "//select[contains(@name,'STATUS_ID')]/option[contains(@selected,'selected')]"
+                + "[contains(text(),'" + status + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void markFirstAvailableTaskAsToDo() {
+        if (utils.isElementPresent(firstMondayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstMondayTask);
+            waits.waitForElementToBeClickableAndClick(mondayMarkAsToDoHyperlink);
+        } else if (utils.isElementPresent(firstTuesdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstTuesdayTask);
+            waits.waitForElementToBeClickableAndClick(tuesdayMarkAsToDoHyperlink);
+        } else if (utils.isElementPresent(firstWednesdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstWednesdayTask);
+            waits.waitForElementToBeClickableAndClick(wednesdayMarkAsToDoHyperlink);
+        } else if (utils.isElementPresent(firstThursdayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstThursdayTask);
+            waits.waitForElementToBeClickableAndClick(thursdayMarkAsToDoHyperlink);
+        } else if (utils.isElementPresent(firstFridayTask)) {
+            waits.waitForElementToBeClickableAndClick(firstFridayTask);
+            waits.waitForElementToBeClickableAndClick(fridayMarkAsToDoHyperlink);
+        } else {
+            System.out.println("Action not found.");
+        }
+    }
+
+    public boolean isWorkflowActionCompletedLabelPreent() {
+        return utils.isElementPresent(workflowActionCompletedLabel);
+    }
+
+    public void updateTaskDescription() {
+        waits.waitForElementVisibility(editableDescriptionField);
+        editableDescriptionField.clear();
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        editableDescriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+        waits.waitForElementToBeClickableAndClick(updateTaskButton);
+    }
+
+    public boolean isWorkflowActionCompletedLabelPresent() {
+        return utils.isElementPresent(workflowActionCompletedLabel);
+    }
+
+    public boolean isTaskDescriptionContainsTextEnteredDuringUpdating() {
+        String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void delegateTaskToUser(String user) {
+        waits.waitForElementToBeClickableAndClick(delegateToButton);
+        userNameTextArea.clear();
+        userNameTextArea.sendKeys("%" + user + "%");
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(userGroupResult);
+    }
+
+    public boolean isCorrectDelegationPresent(String user) {
+        String path = "//span[contains(@class,'DelegatedTo')]/span[contains(text(),'" + user + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void createANewWeeklyTaskIfThereIsNoWeeklyTaskAdded() {
+        if (!utils.isElementPresent(taskRecord)) {
+            waits.waitForElementToBeClickableAndClick(newTaskButton);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            descriptionField.sendKeys(uniqueText);
+            scenarioDataContainer.putValue("sampleText", uniqueText);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+}

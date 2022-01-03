@@ -1,0 +1,33 @@
+package com.evoCTB.pages.menuItems.myWork.myCases;
+
+import com.evoCTB.pages.CommonEvoCTBPage;
+import com.evoCTB.support.pages.MyCases;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class MyCasesPage extends CommonEvoCTBPage<MyCasesPage> {
+    public static MyCasesPage initMyCasesPage() {
+        return new MyCasesPage().get();
+    }
+
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "//a[contains(@class,'minMaxButton')]")
+    private WebElement minMaxButton;
+
+    @FindBy(xpath = "//input[contains(@name,'CREATION_TIMESTAMP_FROM')]")
+    private WebElement createdBetweenFrom;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchCaseIncludeName')]")
+    private WebElement caseName;
+
+    public void clickSearch() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    public void fillMyAlertsFields(MyCases myCases) {
+        waits.waitForElementVisibility(createdBetweenFrom);
+        createdBetweenFrom.sendKeys(myCases.getCreateBetweenFrom());
+    }
+}

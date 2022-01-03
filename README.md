@@ -33,7 +33,7 @@ Latest versions of:
                                         `git config --global user.email "firstname.lastname@baesystems.com"`
 2.2. Select location to which you want to clone the repository `cd folder-path`<br/>
 2.3. Clone this project `git clone https://yourfirstname.yourlastname@engineering/bitbucket/scm/testautoai/beast.git`<br/>
-3. Create your own package for your project under `src/test/java/com.netreveal`<br/>
+3. Create your own package for your project under `src/test/java/com.evoCTB`<br/>
 4. Add your package to a new `<package>` tag of the `<configuration>`<br/>
 section of the `cucumber-jvm-parallel-plugin` plugin in the `pom.xml`<br/>
 ```

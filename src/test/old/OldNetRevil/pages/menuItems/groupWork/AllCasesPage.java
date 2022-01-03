@@ -1,0 +1,390 @@
+package com.evoCTB.pages.menuItems.groupWork;
+
+import com.evoCTB.pages.CommonNetRevealPage;
+import com.evoCTB.support.pages.AllCases;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
+
+import java.util.List;
+import java.util.Map;
+
+public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
+    public static AllCasesPage initAllCasesPage() {
+        return new AllCasesPage().get();
+    }
+
+    @FindBy(xpath = "//a[contains(@id,'SearchOtherAttributes')]")
+    private WebElement supplementaryAttributesLabel;
+
+    @FindBy(xpath = "//div[contains(text(), 'locked')]")
+    private WebElement lockedWarning;
+
+    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
+    private WebElement caseStatus;
+
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "//span[contains(@id,'clear')]")
+    private WebElement clearButton;
+
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
+    private WebElement nextResultPage;
+
+    @FindBy(xpath = "//a[contains(text(),'Assign to me')]")
+    private WebElement assignToMe;
+
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::td[@class=' ROW_LOCK']/img)]/a)[1]")
+    private WebElement firstAvailableCase;
+
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[2]")
+    private WebElement secondAvailableCase;
+
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[3]")
+    private WebElement thirdAvailableCase;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
+    private WebElement assignToTextArea;
+
+    @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
+            + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
+    private WebElement firstAvailableCheckbox;
+
+    @FindBy(xpath = "//span[contains(@id,'AddToMinorGroup')]/img")
+    private WebElement linkCaseToNewMinorGroupButton;
+
+    @FindBy(xpath = "//input[contains(@id,'CreateMinorGroupDetails_Name')]")
+    private WebElement minorGroupNameField;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Send')]")
+    private WebElement sendButton;
+
+    @FindBy(xpath = "//th[contains(@class,'CaseEntitiesMG_Name')]")
+    private WebElement minorGroupNameColumn;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToMinorGroup')]/img[contains(@alt,'Link to existing Minor Group')]")
+    private WebElement linkCaseToExistingMinorGroupButton;
+
+    @FindBy(xpath = "(//td[contains(@class,'EIM_Name')]/a)[1]")
+    private WebElement firstAvailableMinorGroupName;
+
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    private WebElement typeSubTypeDropDown;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
+    private WebElement assignedToField;
+
+    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
+    private WebElement caseStatusDropDown;
+
+    @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
+    private WebElement caseOrgUnitDropDown;
+
+    @FindBy(xpath = "//span[contains(@id,'Assign')]/img")
+    private WebElement assignIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'SendEmail')]/img")
+    private WebElement sendEmailIcon;
+
+    @FindBy(xpath = "//input[contains(@id,'userName')]")
+    private WebElement groupNameField;
+
+    @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
+    private WebElement groupNameButton;
+
+    @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
+    private WebElement commentFields;
+
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstCaseRow;
+
+    @FindBy(xpath = "//img[contains(@alt,'Link selected cases to current case')]")
+    private WebElement linkCaseToCurrentCaseButton;
+
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstEntitiesRow;
+
+    @FindBy(xpath = "//span/img[contains(@alt,'Go back to Case')]")
+    private WebElement goBackToCaseButton;
+
+    @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Email')]")
+    private WebElement emailsSection;
+
+    @FindBy(xpath = "//input[contains(@name,'USER_EMAIL')]")
+    private WebElement addresseeField;
+
+    @FindBy(xpath = "//textarea[contains(@name,'MESSAGE_BODY')]")
+    private WebElement messageBodyField;
+
+    @FindBy(xpath = "//a[contains(@id,'back')]")
+    private WebElement backButton;
+
+    public void openSupplementaryAttributesSection() {
+        supplementaryAttributesLabel.click();
+    }
+
+    public void selectStatus(String status) {
+        String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\"" + status + "\")]";
+        waits.waitForElementToBeClickable(By.xpath(path));
+        utils.selectElementByVisibleText(caseStatus, status);
+    }
+
+    public void clickSearch() {
+        waits.waitForElementToBeClickableAndClick(searchButton);
+    }
+
+    private void findElementOnMatchingCaseSection(WebElement element) {
+        if (utils.isElementPresent(element)) {
+            waits.waitForElementToBeClickableAndClick(element);
+        } else {
+            while (utils.isElementPresent(nextResultPage)) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+                if (utils.isElementPresent(element)) {
+                    waits.waitForElementToBeClickableAndClick(element);
+                    break;
+                }
+            }
+        }
+    }
+
+    public void assignToMeCase() {
+        findElementOnMatchingCaseSection(assignToMe);
+    }
+
+    public boolean isAssignToMeButtonPresent() {
+        return utils.isElementPresent(assignToMe);
+    }
+
+    public boolean isAppropriateCaseIdPresent() {
+        String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("caseId") + "')]";
+        long startTime = System.currentTimeMillis();
+        while ((System.currentTimeMillis() - startTime) < 360000) {
+            driver.navigate().refresh();
+            waits.waitForElementVisibility(getHeader());
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void selectFirstAvailableCase() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+    }
+
+    public void clickOnFirstCaseName() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+    }
+
+    public void selectAssignment(String assignment) {
+        waits.waitForElementVisibility(assignToTextArea);
+        assignToTextArea.sendKeys(assignment);
+    }
+
+    public void selectFirstAvailableCaseCheckbox() {
+        waits.waitForElementToBeClickable(firstAvailableCheckbox);
+        firstAvailableCheckbox.click();
+    }
+
+    public void clickLinkCaseToNewMinorGroupButton() {
+        waits.waitForElementToBeClickableAndClick(linkCaseToNewMinorGroupButton);
+    }
+
+    public void fillRequiredToLinkCaseToNewMinorGroupField() {
+        waits.waitForElementVisibility(minorGroupNameField);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        minorGroupNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void navigateToTab(String tabName) {
+        if (tabName.equals("Task") || tabName.equals("Tasks")) {
+            tabName = "Work1";
+        } else if (tabName.equals("Case Details")) {
+            tabName = "Summary";
+        }
+        String path = "//a[contains(@id,'AssembleCaseInformation')]/span[contains(@id,'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void navigateToSpecifiedTabInEntitiesTab(String tabName) {
+        String path = "//a[contains(@id,'Case')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public boolean isNewMinorGroupLinked() {
+        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementVisibility(minorGroupNameColumn);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickLinkCaseToExistingMinorGroupButton() {
+        waits.waitForElementToBeClickableAndClick(linkCaseToExistingMinorGroupButton);
+    }
+
+    public void iGetFirstSearchedMinorGroupName() {
+        String minorGroupName = firstAvailableMinorGroupName.getText().substring(8);
+        scenarioDataContainer.putValue("firstAvailableMinorGroupName", minorGroupName);
+    }
+
+    public void selectFirstAvailableMinorGroup() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupName);
+    }
+
+    public boolean isExistingMinorGroupLinked() {
+        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
+                + scenarioDataContainer.getValue("firstAvailableMinorGroupName") + "')]";
+        waits.waitForElementVisibility(minorGroupNameColumn);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    private void expandSupplementaryAttributesLabel() {
+        if (!typeSubTypeDropDown.isDisplayed()) {
+            supplementaryAttributesLabel.click();
+        }
+    }
+
+    private void selectElementByVisibleText(WebElement elementDropdown, String value) {
+        new Select(elementDropdown).selectByVisibleText(value);
+    }
+
+    public void fillAllCasesFields(AllCases allCases, List<Map<String, String>> mapList) {
+        expandSupplementaryAttributesLabel();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        selectElementByVisibleText(typeSubTypeDropDown, allCases.getTypeSubType());
+                        break;
+                    case "Status":
+                        waits.waitForElementVisibility(caseStatusDropDown);
+                        selectElementByVisibleText(caseStatusDropDown, allCases.getCaseStatus());
+                        break;
+                    case "Organization Unit":
+                        waits.waitForElementVisibility(caseOrgUnitDropDown);
+                        selectElementByVisibleText(caseOrgUnitDropDown, allCases.getCaseOrgUnit());
+                        break;
+                    case "Assigned to":
+                        waits.waitForElementVisibility(assignedToField);
+                        assignedToField.clear();
+                        assignedToField.sendKeys(allCases.getAssignedTo());
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    public void selectFirstNotLockedCase() {
+        boolean found = false;
+        while (!found) {
+            By firstNotLockedCase = By.xpath("(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
+                    + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]");
+            By firstCase = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
+                    + "'CASE_NAME')]/a)[1]");
+            waits.waitForElementToBeClickable(firstCase);
+            while (!utils.isElementPresent(firstNotLockedCase)) {
+                waits.waitForElementToBeClickableAndClick(nextResultPage);
+            }
+            waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
+            if (utils.isElementPresent(lockedWarning)) {
+                backButton.click();
+            } else {
+                found = true;
+            }
+        }
+    }
+
+    public void clickAssignIcon() {
+        waits.waitForElementToBeClickableAndClick(assignIcon);
+    }
+
+    public void selectGroupToWhomCaseWillBeAssigned(String groupName) {
+        String name = "%" + groupName + "%";
+        groupNameField.clear();
+        groupNameField.sendKeys(name);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(groupNameButton);
+    }
+
+    public void fillCommentField() {
+        commentFields.sendKeys("BEAST comment");
+    }
+
+    public boolean isFirstPresentCaseAssignToUser(String user) {
+        if (user.equals("admin")) {
+            user = "admin lastname";
+        }
+        String path = "//table/tbody/tr[1]/td[6][contains(text(),'" + user + "')]";
+        waits.waitForElementVisibility(firstCaseRow);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickLinkCaseToCurrentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCaseToCurrentCaseButton);
+    }
+
+    public void navigateBackToCurrentCase() {
+        waits.waitForElementToBeClickableAndClick(goBackToCaseButton);
+    }
+
+    public void getAvailableCaseName(String rowNumber) {
+        waits.waitForElementVisibility(firstAvailableCase);
+        switch (rowNumber) {
+            case "1":
+                scenarioDataContainer.putValue("caseName", firstAvailableCase.getText());
+                break;
+            case "2":
+                scenarioDataContainer.putValue("caseName", secondAvailableCase.getText());
+                break;
+            case "3":
+                scenarioDataContainer.putValue("caseName", thirdAvailableCase.getText());
+                break;
+            default:
+                System.out.println("out of range");
+        }
+    }
+
+    public void selectCheckbox(String rowNumber) {
+        waits.waitForElementVisibility(firstEntitiesRow);
+        String path = "(//td[contains(@class,'check')]/label)[" + rowNumber + "]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickSendEmailIcon() {
+        waits.waitForElementToBeClickableAndClick(sendEmailIcon);
+    }
+
+    public void fillRequiredToSendEmailFields(String addressee) {
+        waits.waitForElementVisibility(emailsSection);
+        addresseeField.clear();
+        addresseeField.sendKeys(addressee);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        messageBodyField.clear();
+        messageBodyField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("messageBody", uniqueText);
+    }
+
+    public void clickSend() {
+        waits.waitForElementToBeClickableAndClick(sendButton);
+    }
+
+    public boolean isLabelPresent(String label) {
+        String path = "//div[contains(@class,'success')][contains(text(),'" + label + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+}

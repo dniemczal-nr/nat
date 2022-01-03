@@ -14,6 +14,7 @@ public class Config {
 
     private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname);
+    private static final String appHostCTBName = System.getProperty(appHostnameKey, sDefaultCTBAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
     private static ResourceBundle bundle;
 
@@ -57,14 +58,13 @@ public class Config {
     }
 
     public static String getLoginURL() {
-        String loginURL = "http://" + appHostName + ":" + getAppPort() + appsLoginURL;
+        String loginURL = "http://" + appHostCTBName + appsCTBLoginURL;
         System.out.println("Login URL: " + loginURL);
         return loginURL;
     }
 
     public static String getLogoutURL() {
         String logoutURL = "http://" + appHostName + ":" + getAppPort() + appsLogoutURL;
-        System.out.println("Logout URL: " + logoutURL);
         return logoutURL;
     }
 
@@ -119,8 +119,17 @@ public class Config {
         return getProperty(sUserDataAdminUsername, false);
     }
 
+    public static String getUserDataTest01Username() {
+        return getProperty(sUserDataTest01Username, false);
+    }
+
+
     public static String getUserDataAdminPassword() {
         return getProperty(sUserDataAdminPassword, false);
+    }
+
+    public static String getUserDataTest01Password() {
+        return getProperty(sUserDataTest01Password, false);
     }
 
     public static String getUserDataAmlAnalystUsername() {

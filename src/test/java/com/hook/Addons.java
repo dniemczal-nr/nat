@@ -1,6 +1,5 @@
 package com.hook;
 
-import com.netreveal.pages.LoginPage;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
@@ -13,15 +12,13 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 import static com.frameworkium.core.ui.UITestLifecycle.get;
-import static com.util.Config.getLogoutURL;
 
 public class Addons {
-    private LoginPage loginPage;
 
     @After
     public void afterProcess(Scenario scenario) {
         embedScreenshot(scenario);
-        logOutUsingBrowser();
+        //  logOutUsingBrowser();
     }
 
     public void embedScreenshot(Scenario scenario) {
@@ -39,8 +36,8 @@ public class Addons {
     }
 
     public void logOutUsingBrowser() {
-        loginPage = LoginPage.initLoginPage();
-        loginPage = loginPage.get().open(getLogoutURL());
+       //  LoginPage loginPage = LoginPage.initLoginPage();
+      //  loginPage = loginPage.get().open(getLogoutURL());
     }
 
     @After

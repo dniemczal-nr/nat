@@ -5,12 +5,15 @@ public class Constants {
     public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
-    public static final String sQueriesPath = "/com/netreveal/support/queries/";
+    public static final String sQueriesPath = "/com/evoCTB/support/queries/";
 
     public static final String sDefaultAppHostname = "10.101.41.219";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
+
+    public static final String sDefaultCTBAppHostname = "10.214.146.229";
+    public static final String appsCTBLoginURL = "/ctb-dev01/";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
     public static final String sDBConnectionString = "DbConnectionString";
@@ -23,7 +26,9 @@ public class Constants {
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
+    public static final String sUserDataTest01Username = "userDataTest01Username";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
+    public static final String sUserDataTest01Password = "userDataTest01Password";
 
     public static final String sProjectName = "ProjectName";
     public static final String sUserDataAmlAnalystUsername = "userDataAmlAnalystUsername";

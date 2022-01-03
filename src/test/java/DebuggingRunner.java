@@ -11,8 +11,7 @@ import org.testng.annotations.*;
         features = {"src/test/resources/features"},
         monochrome = true,
         tags = "@Sanity",
-        // NB: change these to match your glue packages.
-        glue = {"com.netreveal.glue"}
+        glue = {"com.evoCTB.glue"}
 )
 public class DebuggingRunner extends BaseUITest {
     private TestNGCucumberRunner testNGCucumberRunner;

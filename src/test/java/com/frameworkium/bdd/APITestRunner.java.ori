@@ -20,7 +20,7 @@ import static com.frameworkium.core.ui.UITestLifecycle.get;
                 "io.qameta.allure.cucumber6jvm.AllureCucumber6Jvm"
         },
         // NB: change these to match your glue packages.
-        glue = {"com.netreveal.glue", "com.hook"})
+        glue = {"com.evoCTB.glue", "com.hook"})
 public class APITestRunner extends AbstractTestNGCucumberTests {
     private static final Logger logger = LogManager.getLogger();
     private TestNGCucumberRunner testNGCucumberRunner;

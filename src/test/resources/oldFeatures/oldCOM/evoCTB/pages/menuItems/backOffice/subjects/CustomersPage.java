@@ -1,0 +1,250 @@
+package com.evoCTB.pages.menuItems.backOffice.subjects;
+
+import com.evoCTB.pages.CommonEvoCTBPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class CustomersPage extends CommonEvoCTBPage<CustomersPage> {
+    public static CustomersPage initCustomersPage() {
+        return new CustomersPage().get();
+    }
+
+    @FindBy(xpath = "(//tr[td[contains(@class,'CUSTOMER_CATEGORY')][contains(text(),'Retail')]]"
+            + "/td[contains(@class,'CUSTOMER_NAME')][not(preceding-sibling::td/img[@alt='Row locked'])])[1]/a")
+    private WebElement firstMatchingCustomerName;
+
+    @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')][1]/a")
+    private WebElement firstMatchingAlertIdentifier;
+
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchCustomerSourceRefId')]")
+    private WebElement customerIdField;
+
+    @FindBy(xpath = "//span[contains(@id,'CreateNewAlertLinkCustomer')]/img")
+    private WebElement addAlertIconInOpenAmlAlertsTab;
+
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
+    private WebElement descriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//input[contains(@id,'Score')]")
+    private WebElement scoreField;
+
+    @FindBy(xpath = "//a[contains(@id,'back')]/img")
+    private WebElement goBackButton;
+
+    @FindBy(xpath = "(//td[contains(@class,'check')]/input[contains(@type,'checkbox')])[1]")
+    private WebElement firstIndividualCheckbox;
+
+    @FindBy(xpath = "//a[contains(@id,'AssignAlert')]/img")
+    private WebElement assignArrow;
+
+    @FindBy(xpath = "//span[contains(@id,'AssignToMeAlert')][contains(text(),'Assign to me')]")
+    private WebElement assignToMeOption;
+
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstAvailableAlert;
+
+    @FindBy(xpath = "//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a")
+    private WebElement alertHyperlink;
+
+    @FindBy(xpath = "//table[contains(@id,'CustomerAlerts_AMLOpen')]")
+    private WebElement openAmlAlertTable;
+
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
+    private WebElement firstCustomerName;
+
+    @FindBy(xpath = "(//td[contains(@class,'check')][not(following-sibling::td/img[@alt='Row locked'])]/label)[1]")
+    private WebElement firstCheckboxButton;
+
+    @FindBy(xpath = "//span[contains(@id,'CustomerSearchCreateNewAlert')]/img")
+    private WebElement linkCustomerToNewAlertIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToCurrentAlert')]/img")
+    private WebElement linkCustomerToCurrentAlertIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'CreateCase')]/img")
+    private WebElement linkCustomerToNewCaseIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    private WebElement caseNameField;
+
+    @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
+    private WebElement caseDescriptionField;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img[contains(@alt,'current')]")
+    private WebElement linkCustomerToCurrentCaseIcon;
+
+    @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img[contains(@alt,'existing')]")
+    private WebElement linkCustomerToExistingCaseIcon;
+
+    @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
+    private WebElement caseIdField;
+
+    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
+    private WebElement firstCaseName;
+
+    public void findCustomerById(String customerId) {
+        waits.waitForElementVisibility(customerIdField);
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        searchButton.click();
+    }
+
+    public void accessFirstAvailableCustomer() {
+        waits.waitForElementToBeClickableAndClick(firstMatchingCustomerName);
+    }
+
+    public void assureThatInOpenAMLAlertsTabHasAtLeastOneRecord() {
+        waits.waitForElementVisibility(getHeader());
+        if (!utils.isElementPresent(firstMatchingAlertIdentifier)) {
+            addAlertToOpenAmlAlertsTab();
+        }
+    }
+
+    public void addAlertToOpenAmlAlertsTab() {
+        waits.waitForElementToBeClickableAndClick(addAlertIconInOpenAmlAlertsTab);
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.sendKeys("BEAST comment");
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+        waits.waitForElementToBeClickableAndClick(goBackButton);
+    }
+
+    public void chooseFirstAlertCheckBox() {
+        waits.waitForElementToBeClickableAndClick(firstIndividualCheckbox);
+    }
+
+    public void chooseAssignToMeIcon() {
+        waits.waitForElementToBeClickableAndClick(assignArrow);
+        waits.waitForElementToBeClickableAndClick(assignToMeOption);
+    }
+
+    public boolean isCorrectStatusPresent(String status) {
+        String path = "//a[contains(text(),'" + status + ": Key Actions']";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void selectFirstAvailableAlert() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+    }
+
+    public boolean isAssignIconPresent() {
+        return utils.isElementPresent(assignArrow);
+    }
+
+    public boolean isAlertIdentifierHyperlinkPresent() {
+        waits.waitForElementVisibility(openAmlAlertTable);
+        return utils.isElementPresent(alertHyperlink);
+    }
+
+    public boolean isCorrectStatusPresentInOpenAmlAlertsTab(String status) {
+        waits.waitForElementVisibility(firstAvailableAlert);
+        String path = "(//td[@class=\" STATUS_RESOURCE_KEY\"][contains(text(),'" + status + "')])[1]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isCorrectAssignmentPresentInOpenAmlAlertsTab(String assignment) {
+        String user;
+        switch (assignment.toLowerCase()) {
+            case "aml_officer":
+                user = "ISP AML Officer";
+                break;
+            case "aml_analyst":
+                user = "ISP AML Analyst";
+                break;
+            case "admin":
+                user = "admin lastname";
+                break;
+            default:
+                System.out.println("Action not found");
+                user = "error";
+                break;
+        }
+        waits.waitForElementVisibility(firstAvailableAlert);
+        String path = "(//td[@class=\" ASSIGNED_TO\"][contains(text(),'" + user + "')])[1]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void getFirstCustomerName() {
+        waits.waitForElementVisibility(firstMatchingCustomerName);
+        scenarioDataContainer.putValue("customerName", firstMatchingCustomerName.getText());
+    }
+
+    public void chooseFirstCustomerCheckbox() {
+        waits.waitForElementToBeClickable(firstCheckboxButton);
+        firstCheckboxButton.click();
+    }
+
+    public void clickLinkCustomerToNewAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToNewAlertIcon);
+    }
+
+    public void fillRequiredToCreateNewAlertFields() {
+        waits.waitForElementVisibility(descriptionField);
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        scoreField.sendKeys("5");
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickLinkCustomerToCurrentAlertIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToCurrentAlertIcon);
+    }
+
+    public void clickLinkCustomerToNewCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToNewCaseIcon);
+    }
+
+    public void fillRequiredToCreateNewCaseFields() {
+        waits.waitForElementVisibility(caseNameField);
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+    }
+
+    public void clickSave() {
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickContinue() {
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void clickLinkCustomerToCurrentCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToCurrentCaseIcon);
+    }
+
+    public void clickLinkCustomerToExistingCaseIcon() {
+        waits.waitForElementToBeClickableAndClick(linkCustomerToExistingCaseIcon);
+    }
+
+    public void findCaseById(String caseId) {
+        waits.waitForElementVisibility(caseIdField);
+        caseIdField.clear();
+        caseIdField.sendKeys(caseId);
+        searchButton.click();
+    }
+
+    public void getFirstCaseName() {
+        String caseName = firstCaseName.getText();
+        String selectedCaseName = caseName.substring(7);
+        scenarioDataContainer.putValue("caseName", selectedCaseName);
+    }
+
+    public void selectFirstCase() {
+        waits.waitForElementToBeClickableAndClick(firstCaseName);
+    }
+}

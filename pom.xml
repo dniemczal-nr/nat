@@ -125,6 +125,10 @@
             <name>JBoss.org Maven repository</name>
             <url>https://repository.jboss.org/nexus/content/groups/public</url>
         </repository>
+        <repository>
+            <id>cucumber.io</id>
+            <url>https://engineering/nexus/content/groups/public/io/cucumber/</url>
+        </repository>
     </repositories>
 
     <build>

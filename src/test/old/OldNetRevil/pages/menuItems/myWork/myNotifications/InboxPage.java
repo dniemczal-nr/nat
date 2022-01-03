@@ -1,0 +1,49 @@
+package com.evoCTB.pages.menuItems.myWork.myNotifications;
+
+import com.evoCTB.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class InboxPage extends CommonNetRevealPage<InboxPage> {
+
+    @FindBy(xpath = "(//td[contains(@class,'FirstLineOfNotification')]/a)[1]")
+    private WebElement firstAvailableNotification;
+
+    @FindBy(xpath = "//a[contains(@id,'MarkUnreadCurrentNotification')]")
+    private WebElement markNotificationAsUnreadButton;
+
+    public static InboxPage initInboxPage() {
+        return new InboxPage().get();
+    }
+
+    public boolean isNotificationPresent() {
+        String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void accessFirstAvailableNotification() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableNotification);
+    }
+
+    public void getFirstAvailableNotificationText() {
+        scenarioDataContainer.putValue("firstNotificationText", firstAvailableNotification.getText());
+    }
+
+    public boolean isNotificationReadable() {
+        String path = "//span[contains(@class,'EIM_Notification')][contains(text(),'"
+                + scenarioDataContainer.getValue("firstNotificationText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickMarkNotificationAsUnreadButton() {
+        waits.waitForElementToBeClickableAndClick(markNotificationAsUnreadButton);
+    }
+
+    public boolean isFirstNotificationCorrectStatusPresent(String status) {
+        String path = "//tr[contains(@id,'NotificationsInboxrow0')]/td[contains(@class,'Status')]"
+                + "/span[contains(text(),'" + status + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+}

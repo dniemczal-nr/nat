@@ -1,0 +1,38 @@
+package com.evoCTB.pages.menuItems.myWork.myCases;
+
+import com.evoCTB.pages.CommonNetRevealPage;
+import com.evoCTB.support.pages.CreateCase;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
+    public static CreateCasePage initCreateCasePage() {
+        return new CreateCasePage().get();
+    }
+
+    @FindBy(xpath = "//input[contains(@id,'NameCreateCase')]")
+    private WebElement name;
+
+    @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateCase')]")
+    private WebElement description;
+
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    private WebElement domainType;
+
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
+
+    public void fillCreateCaseFields(CreateCase createCase) {
+        waits.waitForElementVisibility(name);
+        name.sendKeys(createCase.getName());
+        waits.waitForElementVisibility(description);
+        description.sendKeys(createCase.getDescription());
+        waits.waitForElementVisibility(domainType);
+        utils.selectElementByVisibleText(domainType, createCase.getDomainType());
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+}
