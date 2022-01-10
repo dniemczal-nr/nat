@@ -7257,7 +7257,7 @@ Feature: 20 Alert Details Screen
       | L3 Awaiting Advice      | %L3-AA%    |
       | L3 Advice Received      | %L3-AR%    |
 
-  @20-131
+  @20-131 
     @ignore
     @Functional
     @Positive
