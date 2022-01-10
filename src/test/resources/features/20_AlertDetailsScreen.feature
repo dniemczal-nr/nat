@@ -24,7 +24,6 @@ Feature: 20 Alert Details Screen
     @Positive
     @Functional
     @ActionOnSave
-    @RRR
   Scenario Outline: 20-3 Verify that logged user with <User Role> role can Link <Status Before> AML alert to Existing Case and that changes its status to <Status After>
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
