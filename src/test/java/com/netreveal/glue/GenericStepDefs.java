@@ -2069,4 +2069,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         iWaitForProcessingEnd();
     }
+
+    @When("I see toggle header with status: \"([^\"]*)\"$")
+    public void iSeeToggleHeaderWithStatus(String statusHeaderClass) {
+        By elementXpath = By.xpath("//table//label//input[@aria-checked='" + statusHeaderClass + "']");
+        waits.waitForElementVisibility(elementXpath);
+    }
 }
