@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@03_PerformCaseQaReviewAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@03_AmlPerformCaseQaReviewAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
 @AmlSaCases
-@03_PerformCaseQaReviewAction
+@03_AmlPerformCaseQaReviewAction
 
-Feature: Permissions - 03 - Case - Perform case Qa Review action
+Feature: AML - Permissions - 03 - Case - Perform case Qa Review action
 
   Background:
     Given I open NetReveal Environment

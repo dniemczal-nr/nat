@@ -106,11 +106,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @Then("^I am searching for all Cases in status \"(.*)\" on All Cases Page$")
-    public void iAmSearchingForAllCasesInStatusOnAllCasesPage(String status) {
+    @Then("^I am searching for all Cases in status \"(.*)\" and type \"(.*)\" on All Cases Page$")
+    public void iAmSearchingForAllCasesInStatusAndTypeOnAllCasesPage(String status, String type) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.fillDateFromField("01/05/2009");
         allCasesPage.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
+        allCasesPage.selectType(type);
         allCasesPage.selectStatus(status);
         allCasesPage.clickSearch();
     }

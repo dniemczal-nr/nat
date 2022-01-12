@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@02_EditCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@02_AmlEditCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
 @AmlSaCases
-@02_EditCase
+@02_AmlEditCase
 
-Feature: Permissions - 02 - Case - Edit Case
+Feature: AML - Permissions - 02 - Case - Edit Case
 
   Background:
     Given I open NetReveal Environment
@@ -23,18 +23,18 @@ Feature: Permissions - 02 - Case - Edit Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am searching for all Cases in status "Under Investigation" on All Cases Page
+    And I am searching for all Cases in status "Under Investigation" and type "AML - Suspicious Activity" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I edit case details with following data and update:
-      | field                  | value                       |
-      | Name                   | Case Name Update Test       |
-      | Description            | Beast Case Name Update Test |
-      | Organization Unit      | Shared                      |
-      | Category               | Mule Account                |
-      | Sub-Category           | High Velocity Transfers     |
-      | Risk                   | Medium                      |
-      | Alternative Identifier | Alternative Id Update Test  |
-      | Due Date               | 01/01/2030                  |
+      | field                  | value                               |
+      | Name                   | Case Name Update Test               |
+      | Description            | Beast Case Name Update Test         |
+      | Organization Unit      | Shared                              |
+      | Category               | Cheque                              |
+      | Sub-Category           | Large volume of cheque transactions |
+      | Risk                   | Medium                              |
+      | Alternative Identifier | Alternative Id Update Test          |
+      | Due Date               | 01/01/2030                          |
     And I wait for end of the processing
     Then I assert that case details have following data:
       | field                  | value                       |

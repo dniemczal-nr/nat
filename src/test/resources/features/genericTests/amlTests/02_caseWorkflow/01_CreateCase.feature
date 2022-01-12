@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@01_CreateCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@01_AmlCreateCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
 @AmlSaCases
-@01_CreateCase
+@01_AmlCreateCase
 
-Feature: Permissions - 01 - Case - Create Case
+Feature: AML - Permissions - 01 - Case - Create Case
 
   Background:
     Given I open NetReveal Environment
@@ -20,6 +20,7 @@ Feature: Permissions - 01 - Case - Create Case
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
     Then I see successfully created Case on case Details Page
+    And I assert that Case status is "Under Investigation" on Case Details Page
     And I assert that Case Reason value is: "Further Investigation on Case"
 
     Examples:
@@ -38,6 +39,7 @@ Feature: Permissions - 01 - Case - Create Case
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
     Then I see successfully created Case on case Details Page
+    And I assert that Case status is "Under Investigation" on Case Details Page
     And I assert that Case Reason value is: "Further Investigation on Case"
 
     Examples:

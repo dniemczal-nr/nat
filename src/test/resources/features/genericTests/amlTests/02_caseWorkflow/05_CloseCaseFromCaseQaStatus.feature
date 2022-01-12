@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@05_CloseCaseFromCaseQaStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@05_AmlCloseCaseFromCaseQaStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
 @AmlSaCases
-@05_CloseCaseFromCaseQaStatus
+@05_AmlCloseCaseFromCaseQaStatus
 
-Feature: Permissions - 05 - Case - Close case from Case Qa status
+Feature: AML - Permissions - 05 - Case - Close case from Case Qa status
 
   Background:
     Given I open NetReveal Environment
@@ -26,11 +26,15 @@ Feature: Permissions - 05 - Case - Close case from Case Qa status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am searching for all Cases in status "Case QA" on All Cases Page
+    And I am searching for all Cases in status "Case QA" and type "AML - Suspicious Activity" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I click key action type: "Close" on Case Details Page
+    Then I see following values in dropdown field
+      | VALUE                  | DROPDOWN FIELD NAME |
+      | Investigation Complete | REASON_CODE         |
+      | Other                  | REASON_CODE         |
     And I enter the comment on Action Comment Section on Case Details Page
-    Then I assert that Case status is "Under Investigation" on Case Details Page
+    Then I assert that Case status is "Closed" on Case Details Page
     
     Examples:
       | user  |

@@ -136,7 +136,16 @@ public class MyWorkStepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);
         createCasePage = CreateCasePage.initCreateCasePage();
-        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase());
+        createCasePage.fillCreateCaseFieldsAml(simpleSupport.getCreateCase());
+    }
+
+    @Then("^I create WLM case with following data and save:$")
+    public void iCreateWlmCaseWithFollowingDataAndSave(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFieldsWlm(simpleSupport.getCreateCase());
     }
 
     @When("^I am providing and submitting a search criteria on My Cases:$")

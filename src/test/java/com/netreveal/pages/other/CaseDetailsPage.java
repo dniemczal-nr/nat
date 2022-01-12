@@ -467,6 +467,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//img[contains(@alt,'Audit')]")
     private WebElement auditButton;
 
+    @FindBy(xpath = "//span[label[contains(text(),'Priority')]]"
+            + "/following-sibling::span/span[contains(@class,'text-field')]")
+    private WebElement casePriority;
+
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
@@ -1540,6 +1544,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public String getCaseReason() {
         waits.waitForElementVisibility(caseReason);
         return (caseReason.getText());
+    }
+
+    public String getCasePriority() {
+        waits.waitForElementVisibility(casePriority);
+        return (casePriority.getText());
     }
 
     public void fillCaseDetailsFields(CaseDetails caseDetails) {

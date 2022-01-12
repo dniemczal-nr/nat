@@ -1079,7 +1079,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
     public void iSeeValueInDropdownListWithName(String value, String dropdownName) {
-        Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
+        Select select = new Select(driver.findElement(
+                By.xpath(".//select[@name='" + dropdownName + "' and option[contains(text(),'" + value + "')]]")));
         WebElement option = select.getFirstSelectedOption();
         String defaultItem = option.getText();
     }

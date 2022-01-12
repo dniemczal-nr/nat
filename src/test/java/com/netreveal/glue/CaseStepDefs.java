@@ -641,6 +641,18 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.getCaseReason()).contains(caseReasonValue);
     }
 
+    @Then("I assert that WLM Case Reason value is: \"(.*)\"$")
+    public void iAssertThatWlmCaseReasonValueIs(String caseReasonValue) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getCaseReason()).contains(caseReasonValue);
+    }
+
+    @Then("I assert that Case Priority value is: \"(.*)\"$")
+    public void iAssertThatCasePriorityValueIs(String casePriorityValue) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getCasePriority()).contains(casePriorityValue);
+    }
+
     @Then("^I edit case details with following data and update:$")
     public void iEditCaseDetailsWithFollowingDataAndUpdate(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);

@@ -24,6 +24,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
     private WebElement caseStatus;
 
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    private WebElement caseType;
+
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -138,6 +141,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\"" + status + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
         utils.selectElementByVisibleText(caseStatus, status);
+    }
+
+    public void selectType(String type) {
+        String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
+        waits.waitForElementToBeClickable(By.xpath(path));
+        utils.selectElementByVisibleText(caseType, type);
     }
 
     public void clickSearch() {
