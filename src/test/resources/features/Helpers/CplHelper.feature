@@ -34,7 +34,8 @@ Feature: CPL Entry Creation
     When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
-    And I select the Datasource "<Datasource>" on Add Payment to CPL screen
+    #RRR zakomentowane na potzreby IT 32.7, nalezy odkomentować po sanity testach dla IT 32.7
+    #And I select the Datasource "<Datasource>" on Add Payment to CPL screen
     And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
     And I insert "<Comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
