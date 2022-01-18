@@ -119,8 +119,12 @@ public class Config {
     }
 
     public static String getSvnMessageDirectory() {
+        String currentIterationNumber = getCurrentIterationNumber();
+        if (currentIterationNumber.contains("_")) {
+            currentIterationNumber = currentIterationNumber.replace('_','.');
+        }
         return getProperty(sSVNMessageDirectory, false)
-                .replace("XX", getCurrentIterationNumber());
+                .replace("XX", currentIterationNumber);
     }
 
     public static String getSvnMessageDirectory(String directory) {
