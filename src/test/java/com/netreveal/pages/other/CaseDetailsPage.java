@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.pages.CaseDetails;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -8,6 +9,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
 
@@ -18,6 +20,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
+
+    @FindBy(xpath = "//a[contains(@id,'back')]")
+    private WebElement backButton;
+
+    @FindBy(xpath = "//a[contains(@title,'Refresh')]")
+    private WebElement refreshButton;
 
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFoundLabel;
@@ -413,6 +421,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
 
+    @FindBy(xpath = "//h3/a[@id='EIM_CaseKeyActiontab']")
+    private WebElement keyActionText;
+
     @FindBy(xpath = "//input[contains(@title,'Alert Identifier')]")
     private WebElement alertIdFilterCell;
 
@@ -430,6 +441,35 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
     private WebElement reasonDropdown;
+
+    @FindBy(xpath = "//span[label[contains(text(),'Case Reason')]]"
+            + "/following-sibling::span/span[contains(@class,'text-field')]")
+    private WebElement caseReason;
+
+    @FindBy(xpath = "//select[contains(@name,'ORGANIZATION_UNIT')]")
+    private WebElement orgUnitDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,'DOM_REP_REASON_CODE_PARENT')]")
+    private WebElement categoryDropdown;
+
+    @FindBy(xpath = "//span[contains(@class,'SubCategory')]//select[contains(@name,'DOM_REP_REASON_CODE')]")
+    private WebElement subCategoryDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,'CASE_RISK')]")
+    private WebElement riskDropdown;
+
+    @FindBy(xpath = "//input[contains(@name,'ALTERNATE_CASE_ID')]")
+    private WebElement alternativeIdentifier;
+
+    @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
+    private WebElement caseDueDate;
+
+    @FindBy(xpath = "//img[contains(@alt,'Audit')]")
+    private WebElement auditButton;
+
+    @FindBy(xpath = "//span[label[contains(text(),'Priority')]]"
+            + "/following-sibling::span/span[contains(@class,'text-field')]")
+    private WebElement casePriority;
 
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
@@ -1501,4 +1541,94 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
     }
 
+    public String getCaseReason() {
+        waits.waitForElementVisibility(caseReason);
+        return (caseReason.getText());
+    }
+
+    public String getCasePriority() {
+        waits.waitForElementVisibility(casePriority);
+        return (casePriority.getText());
+    }
+
+    public void fillCaseDetailsFields(CaseDetails caseDetails) {
+        waits.waitForElementVisibility(createCaseNameField);
+        createCaseNameField.clear();
+        createCaseNameField.sendKeys(caseDetails.getName());
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.clear();
+        caseDescriptionField.sendKeys(caseDetails.getDescription());
+        waits.waitForElementVisibility(orgUnitDropdown);
+        utils.selectElementByVisibleText(orgUnitDropdown, caseDetails.getOrgUnit());
+        waits.waitForElementVisibility(categoryDropdown);
+        utils.selectElementByVisibleText(categoryDropdown, caseDetails.getCategory());
+        waits.waitForElementVisibility(subCategoryDropdown);
+        utils.selectElementByVisibleText(subCategoryDropdown, caseDetails.getSubCategory());
+        waits.waitForElementVisibility(riskDropdown);
+        utils.selectElementByVisibleText(riskDropdown, caseDetails.getRisk());
+        waits.waitForElementVisibility(caseDueDate);
+        caseDueDate.clear();
+        caseDueDate.sendKeys(caseDetails.getDueDate());
+        waits.waitForElementVisibility(alternativeIdentifier);
+        alternativeIdentifier.clear();
+        alternativeIdentifier.sendKeys(caseDetails.getAlternativeIdentifier());
+        waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
+    }
+
+    public boolean checkCaseDetailsFields(CaseDetails caseDetails) {
+        boolean check = true;
+        waits.waitForElementVisibility(createCaseNameField);
+        if (!(createCaseNameField.getAttribute("value").equals(caseDetails.getName()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(caseDescriptionField);
+        if (!(caseDescriptionField.getText().equals(caseDetails.getDescription()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(orgUnitDropdown);
+        Select orgUnit = new Select(orgUnitDropdown);
+        if (!(orgUnit.getFirstSelectedOption().getText().equals(caseDetails.getOrgUnit()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(categoryDropdown);
+        Select category = new Select(categoryDropdown);
+        if (!(category.getFirstSelectedOption().getText().equals(caseDetails.getCategory()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(subCategoryDropdown);
+        Select subCategory = new Select(subCategoryDropdown);
+        if (!(subCategory.getFirstSelectedOption().getText().equals(caseDetails.getSubCategory()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(riskDropdown);
+        Select risk = new Select(riskDropdown);
+        if (!(risk.getFirstSelectedOption().getText().equals(caseDetails.getRisk()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(caseDueDate);
+        if (!(caseDueDate.getAttribute("value").equals(caseDetails.getDueDate()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(alternativeIdentifier);
+        if (!(alternativeIdentifier.getAttribute("value").equals(caseDetails.getAlternativeIdentifier()))) {
+            check = false;
+        }
+        return check;
+    }
+
+    public void clickAuditButton() {
+        waits.waitForElementToBeClickableAndClick(auditButton);
+    }
+
+    public void iWaitRefreshAndCheckStatus(String statusName) throws InterruptedException {
+        String currentStatus;
+        for (int i = 0; i <= 10; i++) {
+            waits.waitForSeconds("10");
+            refreshButton.click();
+            currentStatus = keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
+            if (currentStatus.equals(statusName)) {
+                break;
+            }
+        }
+    }
 }

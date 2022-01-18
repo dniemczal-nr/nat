@@ -1,13 +1,25 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
+import com.netreveal.support.SimpleSupport;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 import static com.google.common.truth.Truth.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.core.IsCollectionContaining.hasItem;
+import static org.hamcrest.core.IsCollectionContaining.hasItems;
 
 public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
+    private SimpleSupport simpleSupport;
+    private CaseAuditLogPage caseAuditLogPage;
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
@@ -620,5 +632,71 @@ public class CaseStepDefs {
         caseDetailsPage.selectReason("Doubt Present");
         caseDetailsPage.fillCommentField();
         caseDetailsPage.clickSave();
+    }
+
+    @Then("I assert that Case Reason value is: \"(.*)\"$")
+    public void iAssertThatCaseReasonValueIs(String caseReasonValue) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.openCaseManagementSection();
+        assertThat(caseDetailsPage.getCaseReason()).contains(caseReasonValue);
+    }
+
+    @Then("I assert that WLM Case Reason value is: \"(.*)\"$")
+    public void iAssertThatWlmCaseReasonValueIs(String caseReasonValue) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getCaseReason()).contains(caseReasonValue);
+    }
+
+    @Then("I assert that Case Priority value is: \"(.*)\"$")
+    public void iAssertThatCasePriorityValueIs(String casePriorityValue) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getCasePriority()).contains(casePriorityValue);
+    }
+
+    @Then("^I edit case details with following data and update:$")
+    public void iEditCaseDetailsWithFollowingDataAndUpdate(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEditCaseDetailsList(list);
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillCaseDetailsFields(simpleSupport.getCaseDetails());
+    }
+
+    @Then("I assert that case details have following data:")
+    public void iAssertThatCaseDetailsHaveFollowingData(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEditCaseDetailsList(list);
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.checkCaseDetailsFields(simpleSupport.getCaseDetails())).isTrue();
+    }
+
+    @When("I click on Audit button on Case Details Page")
+    public void iClickOnAuditButtonOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAuditButton();
+    }
+
+    @When("I select date from on Case Audit Page")
+    public void iSelectDateFromOnCaseAuditPage() {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        caseAuditLogPage.searchTodayDateFromDateFromField();
+    }
+
+    @Then("^I assert that following keys and values are present in audit log entries on Case Audit Log page:$")
+    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnCaseAuditLogPage(DataTable dataTable) {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        List<Map<String, String>> auditLogEntries = caseAuditLogPage.getAuditLogEntries();
+
+        assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
+                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
+    }
+
+    @When("^I wait, refresh and check status with name: \"([^\"]*)\"$")
+    public void iWaitRefreshAndCheckStatus(String statusName) throws Throwable {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.iWaitRefreshAndCheckStatus(statusName);
     }
 }

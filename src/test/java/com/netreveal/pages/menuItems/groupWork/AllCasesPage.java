@@ -24,6 +24,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
     private WebElement caseStatus;
 
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    private WebElement caseType;
+
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -38,6 +41,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::td[@class=' ROW_LOCK']/img)]/a)[1]")
     private WebElement firstAvailableCase;
+
+    @FindBy(xpath = "//input[contains(@id,'CreatedDate__FROM')]")
+    private WebElement dateFrom;
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[2]")
     private WebElement secondAvailableCase;
@@ -135,6 +141,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\"" + status + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
         utils.selectElementByVisibleText(caseStatus, status);
+    }
+
+    public void selectType(String type) {
+        String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
+        waits.waitForElementToBeClickable(By.xpath(path));
+        utils.selectElementByVisibleText(caseType, type);
     }
 
     public void clickSearch() {
@@ -409,5 +421,20 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public boolean isLabelPresent(String label) {
         String path = "//div[contains(@class,'success')][contains(text(),'" + label + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void fillDateFromField(String date) {
+        dateFrom.clear();
+        dateFrom.sendKeys(date);
+    }
+
+    public void iOpenSectionWithTextIfItIsNotOpened(String text) {
+        String expanded = "//a[contains(@class,'expanded')]/following-sibling::span[contains(text(),'" + text + "')]";
+        boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
+        if (isSectionOpened) {
+            String collapsed = "//a[contains(@class,'collapsed') and "
+                    + "following-sibling::span[contains(text(),'" + text + "')]]";
+            driver.findElement(By.xpath(collapsed)).click();
+        }
     }
 }
