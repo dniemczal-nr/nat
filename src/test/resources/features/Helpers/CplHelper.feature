@@ -67,7 +67,8 @@ Feature: CPL Entry Creation
       | Request message                    | Comment                               | Datasource |
       | cplChecksRange25_10000_request.xml | cplChecksRange25_10000_requestComment | SWIFT_MX   |
       | cplChecksRange05_1000_request.xml  | cplChecksRange05_1000_requestComment  | SWIFT_MX   |
-      | cplChecksRange00_1000_request.xml  | cplChecksRange00_1000_requestComment  | SWIFT_MX   |
+    # RRR zakomentowane dla sanity IT 35_2. Po testach odkomentować TODO
+#      | cplChecksRange00_1000_request.xml  | cplChecksRange00_1000_requestComment  | SWIFT_MX   |
 
     @AddRequestToCpl_EBE000320-3999
     Examples:
