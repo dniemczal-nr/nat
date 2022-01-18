@@ -7,6 +7,59 @@ Feature: 4 Manually create an alert
   Background:
     Given I open NetReveal Environment
 
+  @ignore
+  @4-1
+  @NetReveal
+  @P1
+  @AML
+  @AMLSuspActivity
+  @EBE000320-1036
+  @Sanity4-1
+  Scenario: 4-1 Manually create an AML - Suspicious Activity alert
+    When I log into NetReveal as "AML Investigator Role"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Alert"
+    Then I assert that I see multiple Organization Unit on Create Alert screen:
+      | Nordea Bank Denmark                |
+      | Nordea Bank Denmark - Employee     |
+      | Nordea Bank FCIIA                  |
+      | Nordea Bank FCIIA - Employee       |
+      | Nordea Bank Finland                |
+      | Nordea Bank Finland - Employee     |
+      | Nordea Bank Frankfurt              |
+      | Nordea Bank Frankfurt - Employee   |
+      | Nordea Bank Frankfurt - Wholesale  |
+      | Nordea Bank London                 |
+      | Nordea Bank London - Employee      |
+      | Nordea Bank London - Wholesale     |
+      | Nordea Bank Luxembourg             |
+      | Nordea Bank Luxembourg - Employee  |
+      | Nordea Bank Luxembourg - Wholesale |
+      | Nordea Bank Norway                 |
+      | Nordea Bank Norway - Employee      |
+      | Nordea Bank Poland                 |
+      | Nordea Bank Poland - Employee      |
+      | Nordea Bank Shanghai               |
+      | Nordea Bank Shanghai - Employee    |
+      | Nordea Bank Shanghai - Wholesale   |
+      | Nordea Bank Singapore              |
+      | Nordea Bank Singapore - Employee   |
+      | Nordea Bank Singapore - Wholesale  |
+      | Nordea Bank Sweden                 |
+      | Nordea Bank Sweden - Employee      |
+      | Nordea Group                       |
+      | Shared                             |
+    When I provide and submit following values on Create Alert screen:
+      | field             | value                     |
+      | Description       | [AUTOTEST] Testing        |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Shared                    |
+      | Alert Reason      | Money Laundering          |
+      | Score             | 1                         |
+    Then I assert that I see successfully created Manual Alert with alert ID, status and description
+    And I am on Main Menu
+    And I log out
+
   @4-2
   @Sanity
   @Sanity4-2
@@ -207,6 +260,7 @@ Feature: 4 Manually create an alert
       | Nordea Bank Sweden - Employee      |
       | Nordea Group                       |
       | Shared                             |
+      | XXDEDUP                            |
     When I provide and submit the following values in the first step on the Create Alert screen:
       | field             | value               |
       | Description       | [AUTOTEST] Testing  |
@@ -242,5 +296,6 @@ Feature: 4 Manually create an alert
       | Nordea Bank Sweden - Employee      |
       | Nordea Group                       |
       | Shared                             |
+      | XXDEDUP                            |
     And I am on Main Menu
     And I log out
