@@ -623,6 +623,40 @@ public class Config {
         return getProperty(sUserDataCplRequestorRoleUsername, false);
     }
 
+    //NO
+    public static String getUserDataL1TssInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL1TssInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL2TssInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL2TssInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL1TssTraineeNoGroupUsername() {
+        return getProperty(sUserDataL1TssTraineeNoGroupUsername, false);
+    }
+
+    public static String getUserDataL2TssTraineeNoGroupUsername() {
+        return getProperty(sUserDataL2TssTraineeNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssFraudInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL3TssFraudInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssSanctionInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL3TssSanctionInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssFraudTraineeNoGroupUsername() {
+        return getProperty(sUserDataL3TssFraudTraineeNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssSanctionTraineeNoGroupUsername() {
+        return getProperty(sUserDataL3TssSanctionTraineeNoGroupUsername, false);
+    }
+
+
     public static String getNordeaDevHostname() {
         return getProperty(sNordeaDevHostname, true);
     }
