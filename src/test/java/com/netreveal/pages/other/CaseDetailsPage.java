@@ -97,7 +97,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'MainActionButton')][contains(text(),'Link to Current Case')]")
     private WebElement mainActionButtonLinkToCurrentCase;
 
-    @FindBy(xpath = "//span[contains(@id,'AddNote')]/img[contains(@alt,'New Note')]")
+    @FindBy(xpath = "//span[contains(@id,'AddNote')]/img[contains(@alt,'Add Note')]")
     private WebElement addNoteButton;
 
     @FindBy(xpath = "(//td[contains(@class,'Results')]/a)[1]")
