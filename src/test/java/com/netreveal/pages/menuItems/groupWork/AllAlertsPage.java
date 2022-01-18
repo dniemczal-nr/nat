@@ -48,7 +48,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
     private WebElement assignedToField;
 
-    @FindBy(xpath = "//input[contains(@id,'SearchAlertId')]")
+    @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
 
     @FindBy(xpath = "//span[contains(text(),'+/- Columns')]")
@@ -450,7 +450,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void openFirstNotLockedAlert() {
         By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
                 + "'ALERT_IDENTIFIER')]/a)[1]");
-        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'AlertsSearchResults')]//tbody//tr[not(child::td"
+        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
                 + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
 
         waits.waitForElementToBeClickable(firstAlert);

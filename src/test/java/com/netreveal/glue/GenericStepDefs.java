@@ -946,7 +946,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
                 + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
                 + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
-                + fieldName + "' and text()='" + value + "']";
+                + fieldName + "' and text()='" + value + "'] | .//div[@class='"
+                + fieldName + "']//span[text()='" + value + "'] | .//div[@class='"
+                + fieldName + "']//span[contains(text(),'" + value + "')] | .//div[@class='"
+                + fieldName + "' and text()='" + value + "'] | .//div[@class='"
+                + fieldName + "']//a[contains(text(),'" + value + "')] | .//div[@class='"
+                + fieldName + "']//b[contains(text(),'" + value + "')] | .//tbody//tr/td[@class='"
+                + fieldName + "']//a[contains(text(),'" + value + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
@@ -2042,5 +2048,43 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             driver.findElement(By.xpath(collapsed)).click();
         }
     }
-}
 
+    @When("I click table header with text: \"([^\"]*)\"$")
+    public void iClickTableHeaderWithText(String tableHeaderClass) {
+        By elementXpath = By.xpath("(//th[contains(@class, '"
+                + tableHeaderClass.toLowerCase() + "')]/span)[1]");
+        waits.waitForElementVisibility(elementXpath);
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("I click first link on table with class: \"([^\"]*)\"$")
+    public void iClicklinkTableHeaderWithText(String tableDivClass) {
+        By elementXpath = By.xpath("(//div[contains(@class, '"
+                + tableDivClass + "')]//table//a)[1]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("^I see link with text: \"([^\"]*)\"$")
+    public void iSeeLinkWithText(String linkText) throws Throwable {
+        try {
+            try {
+                driver.findElement(By.linkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElement(By.linkText(utils.getOrConvertValue(linkText)));
+            }
+        } catch (Exception e) {
+            try {
+                driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @When("I see toggle header with status: \"([^\"]*)\"$")
+    public void iSeeToggleHeaderWithStatus(String statusHeaderClass) {
+        By elementXpath = By.xpath("//table//label//input[@aria-checked='" + statusHeaderClass + "']");
+        waits.waitForElementVisibility(elementXpath);
+    }
+}

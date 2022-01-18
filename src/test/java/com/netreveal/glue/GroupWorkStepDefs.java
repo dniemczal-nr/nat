@@ -116,6 +116,15 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
+    @When("^I search for all Cases in Type/Sub-Type \"(.*)\" on All Cases Page$")
+    public void iSearchForAllCasesInTypeSubTypeOnAllCasesPage(String typeSubtype) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillCaseName("%e%");
+        allCasesPage.openSupplementaryAttributesSection();
+        allCasesPage.selectTypeSubtype(typeSubtype);
+        allCasesPage.clickSearch();
+    }
+
     @When("^I am clicking on Assign To Me text to assign Case on All Cases Page")
     public void iAmClickingOnAssignToMeTextToAssignCaseOnAllCasesPage() {
         allCasesPage.assignToMeCase();
@@ -537,7 +546,8 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I assert that Associated Party is created and contains data entered during creation on Alert Details Page$")
-    public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnAlertDetailsPage() {
+    public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnAlertDetailsPage()
+            throws InterruptedException {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isAssociatedPartyContainsDataEnteredDuringCreating()).isTrue();
@@ -1022,6 +1032,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is deleted on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isFalse();
     }
 
