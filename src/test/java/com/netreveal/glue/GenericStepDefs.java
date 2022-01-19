@@ -2075,4 +2075,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By elementXpath = By.xpath("//table//label//input[@aria-checked='" + statusHeaderClass + "']");
         waits.waitForElementVisibility(elementXpath);
     }
+
+    @When("I see time header with text$")
+    public void iSeeTimeHeaderWithText() {
+        String xpath = "(.//table//td[@class='cell_EIMBHFS_NoteCreationDate_1']//span)[1]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        String pageDatetime = driver.findElement(By.xpath(xpath)).getText();
+        String elementXpath = "(//table//td[@class='cell_EIMBHFS_Note_1']//textarea)[1]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        String noteTitletime = driver.findElement(By.xpath(elementXpath)).getText();
+        noteTitletime.contains(pageDatetime);
+    }
 }
