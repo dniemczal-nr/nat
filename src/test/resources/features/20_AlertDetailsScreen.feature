@@ -502,9 +502,8 @@ Feature: 20 Alert Details Screen
 
     @CPL
     @EBE000320-4680
-    #RRR zakomentowane do IT 32, potem dokomentowac
-    #@Sanity
-    #@Sanity20-15
+    @Sanity
+    @Sanity20-15
     Examples:
       | User Role          | Alert Source | Status | Data Source |
       | Cpl Requestor Role | Real Time    |        | SWIFT       |
@@ -1064,7 +1063,6 @@ Feature: 20 Alert Details Screen
     @EBE000320-1823
     @EBE000320-1618
     @EBE000320-2269
-    @RRR
   Scenario Outline: 20-30 Verify that a user with the <User Role> role can perform the Request Review action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu

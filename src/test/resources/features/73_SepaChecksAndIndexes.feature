@@ -1513,14 +1513,8 @@ Feature: 73 SEPA Checks and Indexes
     Then SEPA message with id "<Message Id>" was sent and have created an alert within "240" seconds with prefix set "OFF"
     And I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index with prefix set "OFF"
 
-#   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
-    @EBE000320-5133
-    @EBE000320-5133_cpl
-    Examples:
-      | Message              | Message Id       | Check                        | Index             |
-      | cplChecksRange00.xml | cplChecksRange00 | CPL C Debtor Name and Amount | tss_sanc_mx_cpl_c |
-
-    # RRR usunąc po sanity testach dla IT 35_2
+    # Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
+    # Examples for iteration up to 35 (inclusive)
     @Sanity
     @Sanity73-4
     @EBE000320-2525

@@ -123,8 +123,6 @@ public class Config {
         if (currentIterationNumber.contains("_")) {
             currentIterationNumber = currentIterationNumber.replace('_','.');
         }
-        System.out.println("RRR svn: " + getProperty(sSVNMessageDirectory, false)
-                .replace("XX", currentIterationNumber));
         return getProperty(sSVNMessageDirectory, false)
                 .replace("XX", currentIterationNumber);
     }
