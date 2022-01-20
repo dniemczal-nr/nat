@@ -123,12 +123,18 @@ public class Config {
         if (currentIterationNumber.contains("_")) {
             currentIterationNumber = currentIterationNumber.replace('_','.');
         }
+        System.out.println("RRR svn: " + getProperty(sSVNMessageDirectory, false)
+                .replace("XX", currentIterationNumber));
         return getProperty(sSVNMessageDirectory, false)
                 .replace("XX", currentIterationNumber);
     }
 
     public static String getSvnMessageDirectory(String directory) {
-        return directory.replace("XX", getCurrentIterationNumber());
+        String currentIterationNumber = getCurrentIterationNumber();
+        if (currentIterationNumber.contains("_")) {
+            currentIterationNumber = currentIterationNumber.replace("_", ".");
+        }
+        return directory.replace("XX", currentIterationNumber);
     }
 
     public static String getSvnSmbdTestdataDirectory() {
