@@ -50,7 +50,7 @@ Feature: 20 Alert Details Screen
     @EBE000320-1219
     Examples:
       | User Role             | Status Before | Status After |
-      | AML Investigator Role | L1 New        | Linked       |
+      | AML Investigator Role | New           | Linked       |
       | AML Investigator Role | Triage        | Linked       |
       | AML Investigator Role | Escalated     | Linked       |
 
@@ -231,7 +231,7 @@ Feature: 20 Alert Details Screen
       | Alert Source           | SM         |
     And I open the first not locked alert from the search results list on All Alerts screen
     And I go to EIM: screen by clicking on "Link to New Case" button on Alert Details screen
-    And I add comment in Action Comment Section and click Save button
+    And I add comment: "@20-7" in Action Comment Section and click Save button
     And I create a new case with the following data:
       | field             | value                     |
       | Name              | testCase                  |
@@ -589,37 +589,96 @@ Feature: 20 Alert Details Screen
       | Active/Inactive        | Active          |
       | Alert Source           | MANUAL          |
     And I open the first not locked alert from the search results list on All Alerts screen
-    And I select the "Cash" alert category on the Manual Alert Details screen
+    And I select the "BA UAI" alert category on the Manual Alert Details screen
     Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
-      | Large cash deposit amount(s)    |
-      | Large cash withdrawal amount(s) |
-      | Large volume of cash deposits   |
-      | Multiple cash deposits          |
-      | Multiple cash withdrawals       |
-      | Unusual foreign exchange        |
-    When I select the "Cheque" alert category on the Manual Alert Details screen
+      | Branch                |
+      | Fraud Operations      |
+      | KYC Operations        |
+      | Nordea Markets        |
+      | Nordea Finance / NFE  |
+      | Nordea Life & Pension |
+      | Nordea Mortgage Banks |
+      | Nordea Trade Finance  |
+      | Other                 |
+    And I select the "CASH" alert category on the Manual Alert Details screen
     Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
-      | Large cheque transaction amount(s)      |
-      | Large volume of cheque transactions     |
-      | Multiple cheques from different sources |
-    When I select the "Deposits" alert category on the Manual Alert Details screen
+      | Amount of cash that is deposited does not correspond to the income and lifestyle of the account holder |
+      | Amount of cash that is deposited does not correspond with the nature of the business/industry          |
+      | Amounts deposited in cash are quickly transferred to a third party                                     |
+      | Cash deposits being done in multiple branches and/or ADMs during the same day                          |
+      | Cash withdrawals in or near conflict zones                                                             |
+      | Customer account receives large transfer of funds which is instantly being withdrawn as cash           |
+      | Multiple large ADM deposits                                                                            |
+      | Multiple large ATM withdrawals                                                                         |
+      | Multiple large cash deposits in branch/cash collection                                                 |
+      | Multiple large cash withdrawals in branch                                                              |
+    When I select the "CROSS-BORDER" alert category on the Manual Alert Details screen
     Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
-      | Deposit(s) from high risk country |
-      | Multiple Branches                 |
-      | Unusually high deposit volume     |
-      | Unusually high deposit amount(s)  |
-      | Unusual safe deposit box activity |
-    When I select the "Other" alert category on the Manual Alert Details screen
+      | Account receives unexpected transfers from abroad, followed by regular, smaller cash withdrawals |
+      | Area or state with significant corruption                                                        |
+      | Cross-border transactions to/from high-risk jurisdictions                                        |
+      | Customer receives money from abroad to immediately transfer this to third countries              |
+      | High-level official (PEP/RCA) receives cross-border transactions from private/corporate accounts |
+      | Large cash deposits linked to cross-border transactions                                          |
+      | Large transfers immediately followed by cash withdrawals or cross-border transfers               |
+      | Only account transactions are transfers to or from abroad                                        |
+      | Several transactions with offshore/tax haven                                                     |
+    When I select the "FRAUD" alert category on the Manual Alert Details screen
     Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
-      | Intended Use breach |
-      | Tip off             |
-    When I select the "Suspicious Presentation" alert category on the Manual Alert Details screen
+      | Charity / Medical scam                  |
+      | Credit / Debit card fraud               |
+      | Fake invoice / CEO fraud                |
+      | Identity theft                          |
+      | Investment fraud                        |
+      | Love scam                               |
+      | Phishing scam                           |
+      | Prize and lottery fraud / Nigerian scam |
+      | Technical support scam                  |
+      | Other                                   |
+    When I select the "KYC" alert category on the Manual Alert Details screen
     Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
-      | Branch distant from customer address         |
-      | Customer reluctant to provide information    |
-      | Identification concerns                      |
-      | Incomplete/Inconsistent customer information |
-      | Suspicious behaviour                         |
+      | Account activity deviates from customer information/customer profile   |
+      | Customer with payment disturbance / payment default                    |
+      | Customer is a PEP / Transaction party is a PEP                         |
+      | Customer's occupation or salary is not in line with one's transactions |
+      | Personal account is used for business-related transactions             |
+      | Product and services usage deviates from what customer has stated      |
+      | Unusual turnover on the account                                        |
+    When I select the "LOANS" alert category on the Manual Alert Details screen
+    Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Customer takes out several consumer loans in a short time                                    |
+      | Customer repays several consumer loans in a short time                                       |
+      | Installments on loans are paid from a country to which the customer has no stated connection |
+      | Loan has been withdrawn as cash                                                              |
+      | People that are not related to the customer relationship are repaying the loan               |
+      | Relatively large extra installments compared to the customer's income/wealth                 |
+      | Repayment of a loan shortly after the establishment of the loan relationship                 |
+      | Taking out a loan or extending the loan limit and quickly transferring the money abroad      |
+    When I select the "OTHER" alert category on the Manual Alert Details screen
+    Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Excessive use of Mobile Payments                                                              |
+      | Excessive use of MSB/PSP                                                                      |
+      | Funds are transferred to/from companies in domestic or abroad that provide virtual currencies |
+      | Larger exchanges between foreign currencies                                                   |
+      | Market Abuse                                                                                  |
+      | Other (if no any suitable sub-category)                                                       |
+    When I select the "TERRORISM & SANCTIONS" alert category on the Manual Alert Details screen
+    Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Hit on a terrorist or sanction list                                                                                     |
+      | Non-transparent transfers to risk areas, especially areas exposed to terrorism                                          |
+      | Several payments to travelling agencies/flying companies for purchase of tickets often to companies in conflicted areas |
+    When I select the "TRANSACTIONAL ANOMALIES" alert category on the Manual Alert Details screen
+    Then I assert that the following values are present in the Sub-Category dropdown on the Manual Alert Details screen:
+      | Abnormally many or large payments that are stated to be gambling winnings                               |
+      | Dormant account becomes active                                                                          |
+      | Receive money from many remitters                                                                       |
+      | Returning transaction that matches the sum of recently done transaction ("U-turn" fund transfer)        |
+      | Significant change in income and assets in a short time without a logical explanation                   |
+      | Third party payment                                                                                     |
+      | Transaction does not have clear financial or business rationale                                         |
+      | Transaction pattern indicates that the account is only used as a transit account / flow-through account |
+      | Transfer of funds is conducted by multiple smaller transactions                                         |
+      | Transfer of money to many receivers                                                                     |
     And I am on Main Menu
     And I log out
 
@@ -680,6 +739,7 @@ Feature: 20 Alert Details Screen
       | Nordea Bank Sweden - Employee      |
       | Nordea Group                       |
       | Shared                             |
+      | XXDEDUP                            |
     And I am on Main Menu
     And I log out
 
@@ -722,10 +782,9 @@ Feature: 20 Alert Details Screen
 
     @EBE000320-1036
     Examples:
-      | User Role             | User Name           |
-      | AML Investigator Role | qa_aml_investigator |
-      | AML Supervisor Role   | qa_aml_supervisor   |
-      | AML Read-Only Role    | qa_aml_read_only    |
+      | User Role             | User Name                |
+      | AML Investigator Role | QA AML Investigator Role |
+      | AML Supervisor Role   | QA AML Supervisor Role   |
 
   @ignore
     @20-26
@@ -964,12 +1023,12 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | User Role                       | Status Before | Status After        | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
-      | L1 TSS Investigator NO group RR | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
-      | L1 TSS Trainee NO group RR      | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | User Role                    | Status Before | Status After        | Org Unit           | Outcome                     | Check Reason        | Match Type | 4-eyes |
+      | L1 TSS Investigator NO group | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
+      | L1 TSS Trainee NO group      | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
 
-      | L1 TSS Investigator NO group RR | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
-      | L1 TSS Trainee NO group RR      | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | L1 TSS Investigator NO group | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
+      | L1 TSS Trainee NO group      | L1 New        | L1 Review Requested | Nordea Bank Norway | NSI - Vessel not Individual | tss_g_sanc_ent_bic6 | Sanctions  | On     |
 
     # IMPORTANT: Before running automated test witch tag @EBE000320-5239 this is necessary to create appropriate users in application.
     # Look at point "0. Create users and assign groups to them" in ticket description.
@@ -1005,6 +1064,7 @@ Feature: 20 Alert Details Screen
     @EBE000320-1823
     @EBE000320-1618
     @EBE000320-2269
+    @RRR
   Scenario Outline: 20-30 Verify that a user with the <User Role> role can perform the Request Review action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -7258,7 +7318,7 @@ Feature: 20 Alert Details Screen
       | L3 Awaiting Advice      | %L3-AA%    |
       | L3 Advice Received      | %L3-AR%    |
 
-  @20-131 
+  @20-131
     @ignore
     @Functional
     @Positive
@@ -7292,9 +7352,9 @@ Feature: 20 Alert Details Screen
     And I log out
 
     Examples:
-      | Status                  |
-      | L3 Pending              |
-      | L3 Awaiting Information |
-      | L3 Information Received |
-      | L3 Awaiting Advice      |
-      | L3 Advice Received      |
+      | Status     |
+      | L3 Pending |
+#      | L3 Awaiting Information |
+#      | L3 Information Received |
+#      | L3 Awaiting Advice      |
+#      | L3 Advice Received      |
