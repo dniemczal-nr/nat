@@ -198,7 +198,7 @@ Feature: 29 Match Exclusion
   @ignore
   @CFTMRegression
   @Positive
-  #RRR zakomentowane do IT 32, potem dokomentowac
+  #Sanity tag commented out because this test is not in 32 iteration scope
   #@Sanity
   #@Sanity29-5
   Scenario: 29-5 Verify that it is possible to create an alert containing both excluded and not excluded match

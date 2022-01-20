@@ -42,7 +42,7 @@ Feature: Standard lists screen
   @Modify
   @Functional
   @P2
-  #RRR zakomentowane do IT 32, potem dokomentowac
+  #Sanity tag commented out because this test is not in 32 iteration scope
   #@Sanity
   #@Sanity35-2
   Scenario: Verify possibility of add and delete list row with message

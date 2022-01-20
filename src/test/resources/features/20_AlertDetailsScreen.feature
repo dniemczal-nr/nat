@@ -502,7 +502,7 @@ Feature: 20 Alert Details Screen
 
     @CPL
     @EBE000320-4680
-    #RRR zakomentowane do IT 32, potem dokomentowac
+    #Sanity tag commented out because this test is not in 32 iteration scope
     #@Sanity
     #@Sanity20-15
     Examples:

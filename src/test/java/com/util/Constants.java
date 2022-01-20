@@ -10,11 +10,11 @@ public class Constants {
     public static final String isCurrentIterationDeltaKey = "isCurrentIterationDelta";
     public static final String currentIterationNumberKey = "currentIterationNumber";
 
-    public static final String sDefaultAppHostname = "10.222.21.209";
+    public static final String sDefaultAppHostname = "10.222.21.23";
     public static final String sDefaultAppPort = "9090";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String sIsCurrentIterationDelta = "true";
-    public static final String sCurrentIterationNumber = "36";
+    public static final String sCurrentIterationNumber = "32_7";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
     public static final String sDBConnectionString = "DBConnectionString";
