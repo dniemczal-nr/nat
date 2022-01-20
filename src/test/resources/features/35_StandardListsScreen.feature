@@ -42,8 +42,9 @@ Feature: Standard lists screen
   @Modify
   @Functional
   @P2
-  @Sanity
-  @Sanity35-2
+  #RRR zakomentowane do IT 32, potem dokomentowac
+  #@Sanity
+  #@Sanity35-2
   Scenario: Verify possibility of add and delete list row with message
     When I log into NetReveal as "admin"
     And I am on Main Menu

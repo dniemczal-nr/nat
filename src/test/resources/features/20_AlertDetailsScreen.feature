@@ -502,11 +502,12 @@ Feature: 20 Alert Details Screen
 
     @CPL
     @EBE000320-4680
-    @Sanity
-    @Sanity20-15
+    #RRR zakomentowane do IT 32, potem dokomentowac
+    #@Sanity
+    #@Sanity20-15
     Examples:
-      | User Role           | Alert Source | Status | Data Source |
-      | Cpl Requestor  Role | Real Time    |        | SWIFT       |
+      | User Role          | Alert Source | Status | Data Source |
+      | Cpl Requestor Role | Real Time    |        | SWIFT       |
 
     @CPL
     @EBE000320-4680

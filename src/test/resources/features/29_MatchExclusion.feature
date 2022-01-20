@@ -198,8 +198,9 @@ Feature: 29 Match Exclusion
   @ignore
   @CFTMRegression
   @Positive
-  @Sanity
-  @Sanity29-5
+  #RRR zakomentowane do IT 32, potem dokomentowac
+  #@Sanity
+  #@Sanity29-5
   Scenario: 29-5 Verify that it is possible to create an alert containing both excluded and not excluded match
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
