@@ -30,6 +30,7 @@ public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
         String s = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(timestamp);
         String x = "TEST " +  s;
         System.out.println("RRR x: " + x);
+        groupName.sendKeys("RRR?");
         groupName.sendKeys(x);
         waits.waitForElementVisibility(description);
         //groupName.sendKeys(userGroup.getName() + " " + timestamp);
