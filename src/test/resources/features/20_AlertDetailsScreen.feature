@@ -1064,7 +1064,6 @@ Feature: 20 Alert Details Screen
     @EBE000320-1823
     @EBE000320-1618
     @EBE000320-2269
-    @RRR
   Scenario Outline: 20-30 Verify that a user with the <User Role> role can perform the Request Review action on level 2 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
