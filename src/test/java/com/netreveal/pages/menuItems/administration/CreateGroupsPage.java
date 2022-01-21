@@ -31,7 +31,6 @@ public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
         String x = " TEST " +  s;
         groupName.sendKeys(userGroup.getName());
         groupName.sendKeys(x);
-        //groupName.sendKeys(x);
         waits.waitForElementVisibility(description);
         description.sendKeys(userGroup.getDescription());
         saveButton.click();
