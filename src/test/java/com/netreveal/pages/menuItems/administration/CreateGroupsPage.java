@@ -26,7 +26,7 @@ public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
         waits.waitForElementVisibility(groupName);
         Timestamp timestamp = new Timestamp(System.currentTimeMillis());
         waits.waitForElementVisibility(description);
-        groupName.sendKeys("TEST " + timestamp.toString());
+        groupName.sendKeys("TEST " + userGroup.getName());
         //groupName.sendKeys(userGroup.getName() + " " + timestamp);
         description.sendKeys(userGroup.getDescription());
         saveButton.click();
