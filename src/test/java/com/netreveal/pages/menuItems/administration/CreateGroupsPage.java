@@ -5,6 +5,7 @@ import com.netreveal.support.pages.UserGroup;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.sql.SQLOutput;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 
@@ -29,6 +30,7 @@ public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
         waits.waitForElementVisibility(description);
         String s = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(timestamp);
         String x = "TEST " +  s;
+        System.out.println("RRR x: " + x);
         groupName.sendKeys(x);
         waits.waitForElementVisibility(description);
         //groupName.sendKeys(userGroup.getName() + " " + timestamp);
