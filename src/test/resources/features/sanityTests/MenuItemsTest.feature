@@ -42,7 +42,7 @@ Feature: NetReveal Menu Items test for Admin
       | Group Work->All Minor Groups                                              | Search Minor Groups                                 |
 #      | Group Work->Disclosures: Home                                             | Disclosures Home                           |
 #      | Group Work->All Disclosures                                               | Search Disclosures                         |
-      | Group Work->All E-Files                                                   | Search E-Files                                      |
+#      | Group Work->All E-Files                                                   | Search E-Files                                      |
 #      | Group Work->All E-Files->FinCEN                                           | Search E-Files                             |
 #      | Group Work->All E-Files->FinCEN SAR (2012)                                | Search E-Files                             |
 #      | Group Work->Transaction Worklist                                          | Transaction Worklist                                |
