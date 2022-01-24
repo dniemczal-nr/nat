@@ -500,11 +500,11 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-    @CPL
-    @EBE000320-4680
     #RRR zakomentowane do IT 32, potem dokomentowac
     #@Sanity
     #@Sanity20-15
+    @CPL
+    @EBE000320-4680
     Examples:
       | User Role          | Alert Source | Status | Data Source |
       | Cpl Requestor Role | Real Time    |        | SWIFT       |
