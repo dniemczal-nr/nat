@@ -22,5 +22,5 @@ Feature: Project Specific - 001 - Cdd Info Lists Country Risk - Verify Country i
     Then I compare value: "CountryRisk Data" with: "CountryRisk Data"
 
     Examples:
-      | user  |
-      | admin | 
+      | user                       |
+      | admin                      |

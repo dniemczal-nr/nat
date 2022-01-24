@@ -24,5 +24,5 @@ Feature: Project Specific - 022 - Cdd Info PEP  Risk  - Verify PEPRisk info list
     Then I compare value: "PepRisk Data" with: "PepRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

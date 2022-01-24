@@ -20,5 +20,9 @@ Feature: Permissions - 148 - Case - Email
     Then I assert that remembered email is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

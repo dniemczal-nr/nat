@@ -31,5 +31,5 @@ Feature: Project Specific - 057 - QA WLM - WLM_Checks_Config Verification_Delta 
     And I see value: "listentry_sfp_upload_timestamp" in field: "ab-ruleset-content"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

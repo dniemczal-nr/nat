@@ -26,5 +26,9 @@ Feature: AML - 008 - Alert - Assign an Alert
     Then I assert that Alert is assigned to user "<user>" on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

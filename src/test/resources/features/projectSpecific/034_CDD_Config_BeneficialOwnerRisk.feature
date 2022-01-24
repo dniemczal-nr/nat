@@ -26,5 +26,5 @@ Feature: Project Specific - 034 - CDD Config Verification Beneficial Owner Risk 
     And I see value: ".BeneficialOwnerRisk" in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

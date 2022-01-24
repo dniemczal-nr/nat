@@ -26,5 +26,5 @@ Feature: Project Specific - 086 - CDD Config Verification Incorporation Country 
     And I see value: "(CountryRisk contains a row where (CODE " in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

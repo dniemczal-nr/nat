@@ -23,5 +23,9 @@ Feature: Permissions - 215 - Associated Party - Add Note
 
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

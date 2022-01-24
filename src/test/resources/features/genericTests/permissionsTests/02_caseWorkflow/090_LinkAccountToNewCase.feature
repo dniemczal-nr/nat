@@ -26,5 +26,9 @@ Feature: Permissions - 090 - Case - Link Account To New Case
     Then I assert that Case with remembered Name is present on Account Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

@@ -40,5 +40,9 @@ Feature: Permissions - 081 - Case - Change Case Type/Sub-Type
     Then I assert that Case has remembered Type/Sub-Type on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

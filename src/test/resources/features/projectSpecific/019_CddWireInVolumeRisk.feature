@@ -22,5 +22,5 @@ Feature: Project Specific - 019 - Cdd Wire In Volume Risk - VerifyWire In Volume
     Then I compare value: "WireInVolumeRisk Data" with: "WireInVolumeRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

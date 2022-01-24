@@ -19,5 +19,5 @@ Feature: Project Specific - 080 - QA WLM - WLM_Detection Checks-Subject Data Sou
     Then I see value: "Check Name" in field: "DataTables_sort_wrapper"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

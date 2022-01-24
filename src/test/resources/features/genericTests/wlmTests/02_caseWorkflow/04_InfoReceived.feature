@@ -36,5 +36,9 @@ Feature: WLM - Permissions - 04 - Case - Info Received
     Then I assert that Case status is "Under Investigation" on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

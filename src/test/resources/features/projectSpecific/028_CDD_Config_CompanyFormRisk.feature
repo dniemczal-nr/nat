@@ -26,5 +26,5 @@ Feature: Project Specific - 028 - CDD Config Verification Company Form Risk - Ve
     Then I see value: ".CompanyForm" in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

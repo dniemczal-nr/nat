@@ -26,5 +26,5 @@ Feature: Project Specific - 035 - CDD Config Verification RCA Risk - Verify the 
     And I see value: "(RcaRisk contains a row where (CODE " in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

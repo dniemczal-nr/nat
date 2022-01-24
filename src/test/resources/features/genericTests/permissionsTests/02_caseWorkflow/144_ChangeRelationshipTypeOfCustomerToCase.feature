@@ -22,5 +22,9 @@ Feature: Permissions - 144 - Case - Change relationship type of Customer to Case
     Then I assert that remembered relationship type is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

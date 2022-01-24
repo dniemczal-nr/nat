@@ -30,5 +30,5 @@ Feature: Project Specific - 037 - Cdd Risk Levels Configuration- Verify risk lev
     And I see value: "365" in field: "ab-value ab-read-only ab-number-field"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

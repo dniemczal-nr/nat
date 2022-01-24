@@ -25,5 +25,9 @@ Feature: WLM - Permissions - 05 - Case - Perform case Qa Review action
     Then I assert that Case status is "Case QA" on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

@@ -21,5 +21,9 @@ Feature:  Permissions - 075 - Case - Link to a Existing Minor Group
     Then I assert that Existing Minor Group is linked to Case in Entities Tab on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

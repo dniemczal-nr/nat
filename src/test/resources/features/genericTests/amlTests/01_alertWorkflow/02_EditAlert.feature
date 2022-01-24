@@ -26,5 +26,9 @@ Feature: AML - 002 - Alert - Edit an Alert
     Then I assert that "due date" field contains data entered during edition on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

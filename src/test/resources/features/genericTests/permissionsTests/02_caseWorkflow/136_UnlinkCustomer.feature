@@ -21,5 +21,9 @@ Feature: Permissions - 136 - Case - Unlink a Customer
     Then I assert that remembered Customer is not present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

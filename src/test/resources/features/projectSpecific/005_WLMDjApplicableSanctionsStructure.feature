@@ -19,5 +19,5 @@ Feature: Project Specific - 005 - WLM - Verify DJ Applicable Sanctions Group Str
     Then I compare value: "Dow Jones List Manager Edit Column" with: "Dow Jones List Manager Edit Column"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

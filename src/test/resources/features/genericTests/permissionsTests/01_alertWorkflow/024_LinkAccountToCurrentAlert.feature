@@ -28,5 +28,9 @@ Feature: Permissions - 024 - Alert - Link Account To Current Alert
     Then I assert that Alert with remembered id is present on Account Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

@@ -24,8 +24,12 @@ Feature: AML - Permissions - 01 - Case - Create Case
     And I assert that Case Reason value is: "Further Investigation on Case"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |
 
   Scenario Outline: Checking if user with permissions can create case from create case button
     When I log into NetReveal as "<user>"
@@ -43,5 +47,9 @@ Feature: AML - Permissions - 01 - Case - Create Case
     And I assert that Case Reason value is: "Further Investigation on Case"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

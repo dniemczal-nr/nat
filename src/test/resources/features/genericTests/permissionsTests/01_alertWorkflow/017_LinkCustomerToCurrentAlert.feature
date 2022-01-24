@@ -30,5 +30,9 @@ Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
     Then I assert that Alert with remembered id is present on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

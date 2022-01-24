@@ -21,5 +21,5 @@ Feature: Project Specific - 039 - CDD Scenario Overview (Enable OOTB Risk Factor
     Then I see value: "Scenario Overview" in field: "cs-flex-col col-md-12"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

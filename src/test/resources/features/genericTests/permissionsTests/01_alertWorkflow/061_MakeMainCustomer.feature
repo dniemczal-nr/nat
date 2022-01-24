@@ -28,5 +28,9 @@ Feature: Permissions - 061 - Alert - Make Main Customer
     Then I assert that standard "Customer" became main on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

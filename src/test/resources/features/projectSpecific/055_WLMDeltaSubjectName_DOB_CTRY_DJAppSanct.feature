@@ -30,5 +30,5 @@ Feature: Project Specific - 055 - QA WLM - WLM_Checks_Config Delta Subject Name 
     And I see value: "DJ Applicable Sanctions Group" in field: "ab-ruleset-content"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

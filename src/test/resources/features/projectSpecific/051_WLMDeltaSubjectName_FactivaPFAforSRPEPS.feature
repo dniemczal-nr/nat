@@ -27,5 +27,5 @@ Feature: Project Specific - 051 - QA WLM - WLM_Checks_Config Delta Subject Name 
     And I see value: "Subject Dow Jones PFA Exclusion List" in field: "ab-ruleset-content"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

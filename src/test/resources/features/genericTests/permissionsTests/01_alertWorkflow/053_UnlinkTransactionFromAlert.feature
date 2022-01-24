@@ -23,5 +23,9 @@ Feature: Permissions - 053 - Alert - Unlink Transaction from Alert
     Then I assert that remembered Transaction is not present in Transactions Tab on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

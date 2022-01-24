@@ -34,5 +34,9 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
     Then I assert that Task is delegated to "<actionUser>" on Delegated Task Overdue Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | AML Investigator |
+      | user                       | actionUser       |
+      | admin                      | AML Investigator |
+      | test_analyste_lab          | AML Investigator |
+      | test_auditeur              | AML Investigator |
+      | test_administrateur_metier | AML Investigator |
+      | test_administrateur_it     | AML Investigator |

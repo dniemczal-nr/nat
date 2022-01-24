@@ -23,5 +23,5 @@ Feature: Project Specific - 045 - WLM Verify Subject Dow Jones PFA Exclusion Lis
     And I see value: "WATCHLIST_ENTRY_NAME" in field: "sectionContent"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

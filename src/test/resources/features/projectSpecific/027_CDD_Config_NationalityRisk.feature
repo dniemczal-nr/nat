@@ -26,5 +26,5 @@ Feature: Project Specific - 027 - CDD Config Verification Nationality Risk - Ver
     Then I see value: ".Nationality" in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

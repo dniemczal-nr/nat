@@ -32,5 +32,5 @@ Feature: Project Specific - 062 - QA WLM - WLM_Checks_Config Delta Delta Alterna
     And I see value: "listentry_sfp_upload_timestamp" in field: "ab-ruleset-content"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

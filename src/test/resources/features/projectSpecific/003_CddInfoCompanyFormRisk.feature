@@ -22,5 +22,5 @@ Feature: Project Specific - 003 - Cdd Info Company Form Risk - Verify Company Fo
     Then I compare value: "CompanyFormRisk Data" with: "CompanyFormRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

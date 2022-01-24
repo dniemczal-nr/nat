@@ -24,5 +24,9 @@ Feature: AML - 001 - Alert - Create an Alert
     And I assert that Alert status is "Assigned" on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

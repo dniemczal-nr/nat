@@ -22,5 +22,5 @@ Feature: Project Specific - 017 - Pep Type Risk - Verify Pep Type Risk is config
     Then I compare value: "PEPTypeRisk Data" with: "PEPTypeRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

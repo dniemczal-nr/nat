@@ -25,5 +25,5 @@ Feature: Project Specific - 025 - CDD Config Verification CustomerType Risk - Ve
     Then I see value: " CustomerTypeRisk" in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

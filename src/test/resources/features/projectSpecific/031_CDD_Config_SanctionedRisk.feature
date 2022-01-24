@@ -26,5 +26,5 @@ Feature: Project Specific - 031 - CDD Config Verification Sanctioned Risk - Veri
     Then I see value: "(SanctionedRisk contains a row where (CODE " in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

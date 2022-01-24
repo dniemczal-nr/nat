@@ -20,5 +20,9 @@ Feature: Permissions - 146 - Case - Add Note
     Then I assert that correct note is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

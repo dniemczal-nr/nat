@@ -24,5 +24,5 @@ Feature: Project Specific - 036 - Cdd Info Lists Operational History Risk - Veri
     And I see value: "RANGE_LOW" in field: "shared-list-data-sort-wrapper"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

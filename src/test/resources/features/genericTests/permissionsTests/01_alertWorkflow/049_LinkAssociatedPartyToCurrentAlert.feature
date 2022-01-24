@@ -33,5 +33,9 @@ Feature: Permissions - 049 - Alert - Link Associated Party(s) To Current Alert
     Then I assert that Alert with remembered id is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

@@ -22,5 +22,5 @@ Feature: Project Specific - 002 - Cdd Info Customer Type Risk - Verify Customer 
     Then I compare value: "CustomerTypeRisk Data" with: "CustomerTypeRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

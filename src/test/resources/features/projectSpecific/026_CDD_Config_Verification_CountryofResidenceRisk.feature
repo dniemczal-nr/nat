@@ -26,5 +26,5 @@ Feature: Project Specific - 026 - CDD Config Verification Country of Residence R
     Then I see value: ".CountryOfResidence" in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

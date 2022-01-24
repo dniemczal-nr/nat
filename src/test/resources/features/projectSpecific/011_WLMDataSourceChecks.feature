@@ -18,5 +18,5 @@ Feature: Project Specific - 011 - WLM - Verify Contents On WLM Data Source Check
     Then I assert that the title of the page contains: "Detection Check Manager"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

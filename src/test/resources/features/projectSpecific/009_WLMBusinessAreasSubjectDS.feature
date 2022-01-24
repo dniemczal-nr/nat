@@ -18,5 +18,5 @@ Feature: Project Specific - 009 - WLM - Verify Business Area Procesing Data
     Then I assert that the title of the page contains: "Business Area Processing"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

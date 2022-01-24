@@ -23,5 +23,9 @@ Feature: Permissions - 151 - Case - Link to Another Case
     Then I assert that remembered Case is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

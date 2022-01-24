@@ -26,5 +26,5 @@ Feature: Project Specific - 046 - WLM_Checks_Config Delta Alternate Name against
     And I see value: "Subject Dow Jones PFA Exclusion List" in field: "ab-ruleset-content"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

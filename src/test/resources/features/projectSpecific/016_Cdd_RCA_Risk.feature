@@ -22,5 +22,5 @@ Feature: Project Specific - 016 - Cdd RCA Risk - Verify RCA Risk is configured c
     Then I compare value: "RcaRisk Data" with: "RcaRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

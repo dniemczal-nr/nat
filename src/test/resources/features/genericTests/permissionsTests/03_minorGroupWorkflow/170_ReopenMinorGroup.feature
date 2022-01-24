@@ -19,5 +19,9 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
     Then I assert that Minor Group status is "New"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

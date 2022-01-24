@@ -21,5 +21,9 @@ Feature: Permissions - 198 - Customer - Link To Another Customer
     Then I assert that selected Customer is linked to Customer on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

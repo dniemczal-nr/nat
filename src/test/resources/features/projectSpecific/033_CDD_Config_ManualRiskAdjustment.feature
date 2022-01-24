@@ -26,5 +26,5 @@ Feature: Project Specific - 033 - CDD Config Verification Manual Risk Adjustment
     And I see value: ".ExternalRiskScoreContribution" in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

@@ -22,5 +22,5 @@ Feature: Project Specific - 015 - Cdd Employment Status Risk - Verify Employment
     Then I compare value: "EmploymentStatusRisk Data" with: "EmploymentStatusRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

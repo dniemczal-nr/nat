@@ -19,5 +19,9 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
     Then I assert that Minor Group status is "Closed"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

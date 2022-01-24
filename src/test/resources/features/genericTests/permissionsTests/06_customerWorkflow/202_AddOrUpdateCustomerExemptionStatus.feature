@@ -20,5 +20,9 @@ Feature: Permissions - 202 - Customer - Add or Update Customer Exemption Status
     Then I assert that Customer Exemption status contains text entered during adding or updating on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

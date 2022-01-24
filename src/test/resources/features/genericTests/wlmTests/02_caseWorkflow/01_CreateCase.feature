@@ -24,8 +24,12 @@ Feature: WLM - Permissions - 01 - Case - Create Case
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |
 
   Scenario Outline: Checking if user with permissions can create case from create case button
     When I log into NetReveal as "<user>"
@@ -43,8 +47,12 @@ Feature: WLM - Permissions - 01 - Case - Create Case
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |
 
 #  BELOW HAS NOT BEEN PREVIOUSLY TESTED DUE TO LACK OF WLM ALERT DATA
 #  Scenario Outline: Checking if user with permissions can create case from alert details screen

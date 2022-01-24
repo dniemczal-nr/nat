@@ -25,5 +25,9 @@ Feature: Permissions - 129 - Case - Link Associated Party To New Case
     Then I assert that remembered Associated Party is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

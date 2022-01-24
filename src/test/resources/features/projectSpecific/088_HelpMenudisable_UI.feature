@@ -18,5 +18,5 @@ Feature: Project Specific - 088 - Help Menu disable -In UI - In NR UI, verify th
     And I click on link with text: "About"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

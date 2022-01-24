@@ -26,5 +26,5 @@ Feature: Project Specific - 085 - CDD Config Verification Operational History Ri
     And I see value: "(OperationalHistoryRisk" in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

@@ -20,5 +20,9 @@ Feature: Permissions - 002 - Alert - Add Task
     Then I assert that selected Task is linked on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

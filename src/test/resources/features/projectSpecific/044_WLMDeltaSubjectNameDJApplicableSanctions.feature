@@ -26,5 +26,5 @@ Feature: Project Specific - 044 - WLM Delta Subject Name against DJ Applicable S
     And I see value: "Subject Dow Jones PFA Exclusion List" in field: "ab-ruleset-content"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

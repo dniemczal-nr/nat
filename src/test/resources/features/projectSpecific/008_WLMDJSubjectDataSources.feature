@@ -18,5 +18,5 @@ Feature: Project Specific - 008 - WLM - Verify Subject Data Sources
     Then I assert that the title of the page contains: "DataSource Manager"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

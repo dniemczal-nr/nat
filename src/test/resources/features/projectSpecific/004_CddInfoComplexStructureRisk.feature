@@ -22,5 +22,5 @@ Feature: Project Specific - 004 - Cdd Info Complex Structure Risk - Verify Compl
     Then I compare value: "ComplexStructureRisk Data" with: "ComplexStructureRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

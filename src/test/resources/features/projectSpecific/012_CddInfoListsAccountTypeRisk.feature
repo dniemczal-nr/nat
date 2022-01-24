@@ -22,5 +22,5 @@ Feature: Project Specific - 012 - Cdd Info Lists Account Type Risk - Verify Coun
     Then I compare value: "AccountTypeRisk Data" with: "AccountTypeRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

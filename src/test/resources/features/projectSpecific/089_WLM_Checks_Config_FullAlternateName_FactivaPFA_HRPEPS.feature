@@ -31,5 +31,5 @@ Feature: Project Specific - 089 - QA WLM - WLM_Checks_Config Full Alternate Name
     And I see value: "listentry_sfp_upload_timestamp" in field: "ab-ruleset-content"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

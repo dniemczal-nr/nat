@@ -24,5 +24,5 @@ Feature: Project Specific - 020 - Cdd Info Active WLM Alert Risk  - Verify Activ
     Then I compare value: "No Active WLM Alert" with: "No Active WLM Alert"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

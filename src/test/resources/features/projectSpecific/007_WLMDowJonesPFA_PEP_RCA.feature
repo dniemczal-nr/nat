@@ -21,5 +21,5 @@ Feature: Project Specific - 007 - WLM - Verify DJ PFA PEP RCA Structure And Fiel
     Then I assert that the title of the page contains: "Dow Jones List Manager"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

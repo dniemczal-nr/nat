@@ -20,5 +20,9 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
     Then I assert that Minor Group is assigned to "<actionUser>" on Minor Group Details Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | System User |
+      | user                       | actionUser  |
+      | admin                      | System User |
+      | test_analyste_lab          | System User |
+      | test_auditeur              | System User |
+      | test_administrateur_metier | System User |
+      | test_administrateur_it     | System User |

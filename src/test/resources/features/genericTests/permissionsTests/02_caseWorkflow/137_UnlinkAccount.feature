@@ -22,5 +22,9 @@ Feature: Permissions - 137 - Case - Unlink an Account
     Then I assert that remembered Account is not present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

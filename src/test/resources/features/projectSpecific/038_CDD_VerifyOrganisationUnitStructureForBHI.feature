@@ -20,5 +20,5 @@ Feature: Project Specific - 038 - Verify Organisation Unit Structure For BHI- ve
     And I see value: "BHFS" in field: "ab-value ab-control ab-text-field"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

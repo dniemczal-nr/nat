@@ -33,5 +33,9 @@ Feature: WLM - Permissions - 02 - Case - Request Info
     Then I assert that Case status is "Awaiting Information" on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

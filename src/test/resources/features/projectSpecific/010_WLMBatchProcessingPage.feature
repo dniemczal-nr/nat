@@ -18,5 +18,5 @@ Feature: Project Specific - 010 - WLM - Verify Contents On Batch Processing Page
     Then I assert that the title of the page contains: "Batch Processing"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

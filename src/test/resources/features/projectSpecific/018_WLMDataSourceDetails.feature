@@ -17,5 +17,5 @@ Feature: Project Specific - 018 - WLM - Verify Detection Manager
     Then I assert that the title of the page contains: "Detection Manager"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

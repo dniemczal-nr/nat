@@ -45,5 +45,9 @@ Feature: AML - Permissions - 06 - Case - Close case from Under Investigation sta
     Then I assert that Case status is "Closed" on Case Details Page
     
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

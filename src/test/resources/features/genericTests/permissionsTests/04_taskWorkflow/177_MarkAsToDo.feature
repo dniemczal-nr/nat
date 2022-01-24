@@ -28,5 +28,9 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
     Then I assert that first Overdue Task is marked as "To Do" on Overdue Tasks Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |

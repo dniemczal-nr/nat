@@ -22,5 +22,5 @@ Feature: Project Specific - 014 - Cdd Sanctioned Risk - Verify Sanctioned Risk i
     Then I compare value: "SanctionedRisk Data" with: "SanctionedRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

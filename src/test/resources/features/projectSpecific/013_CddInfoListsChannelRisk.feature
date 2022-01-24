@@ -22,5 +22,5 @@ Feature: Project Specific - 013 - Cdd Info Lists Channel Risk - Verify Channel l
     Then I compare value: "ChannelRisk Data" with: "ChannelRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

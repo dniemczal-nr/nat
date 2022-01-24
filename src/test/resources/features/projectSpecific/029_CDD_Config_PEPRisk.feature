@@ -26,5 +26,5 @@ Feature: Project Specific - 029 - CDD Config Verification PEP Risk - Verify scen
     Then I see value: "(PepRisk contains a row where (CODE " in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

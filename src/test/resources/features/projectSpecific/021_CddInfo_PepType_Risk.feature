@@ -24,5 +24,5 @@ Feature: Project Specific - 021 - Cdd Info PEP Type Risk  - Verify PEP Type Risk
     Then I compare value: "PEPTypeRisk Data" with: "PEPTypeRisk Data"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

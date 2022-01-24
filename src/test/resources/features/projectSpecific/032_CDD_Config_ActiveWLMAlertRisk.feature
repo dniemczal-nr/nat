@@ -26,5 +26,5 @@ Feature: Project Specific - 032 - CDD Config Verification ActiveWLMAlert Risk - 
     And I see value: "(ActiveWLMAlertRisk contains a row where (CODE " in field: "CodeMirror-code"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

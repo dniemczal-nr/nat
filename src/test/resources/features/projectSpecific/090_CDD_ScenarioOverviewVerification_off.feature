@@ -23,5 +23,5 @@ Feature: Project Specific - 090 - CDD Scenario Overview (Disable OOTB Risk Facto
     And I see toggle header with status: "false"
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |

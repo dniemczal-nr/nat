@@ -22,5 +22,9 @@ Feature: Permissions - 008 - Alert - Create Associated Party
     Then I assert that Associated Party is created and contains data entered during creation on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                       |
+      | admin                      |
+      | test_analyste_lab          |
+      | test_auditeur              |
+      | test_administrateur_metier |
+      | test_administrateur_it     |
