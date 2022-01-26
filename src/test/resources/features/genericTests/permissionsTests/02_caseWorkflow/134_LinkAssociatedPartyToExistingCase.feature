@@ -31,6 +31,3 @@ Feature: Permissions - 134 - Case - Link Associated Party(s) To Existing Case
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

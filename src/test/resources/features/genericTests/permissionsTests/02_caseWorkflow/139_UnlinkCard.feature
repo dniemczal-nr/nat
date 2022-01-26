@@ -25,6 +25,3 @@ Feature: Permissions - 139 - Case - Unlink a Card
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

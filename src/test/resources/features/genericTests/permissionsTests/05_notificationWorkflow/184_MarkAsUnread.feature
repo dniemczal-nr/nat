@@ -21,6 +21,3 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

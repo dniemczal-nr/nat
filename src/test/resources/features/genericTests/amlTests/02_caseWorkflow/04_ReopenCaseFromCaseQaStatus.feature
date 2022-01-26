@@ -42,6 +42,3 @@ Feature: AML - Permissions - 04 - Case - Reopen case from Case Qa status
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

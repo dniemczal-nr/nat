@@ -32,6 +32,3 @@ Feature: Permissions - 062 - Alert - Make Main Employee
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

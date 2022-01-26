@@ -32,6 +32,3 @@ Feature: Permissions - 037 - Alert - Link Employee To New Alert
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

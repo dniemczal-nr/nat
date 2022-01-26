@@ -20,6 +20,3 @@ Feature: Permissions - 001 - Alert - Create Alert
       | user                       | status    |
       | admin                      | Confirmed |
       | test_analyste_lab          | Confirmed |
-      | test_auditeur              | Confirmed |
-      | test_administrateur_metier | Confirmed |
-      | test_administrateur_it     | Confirmed |

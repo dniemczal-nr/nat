@@ -32,6 +32,3 @@ Feature: Permissions - 112 - Case - Link Card To Existing Case
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

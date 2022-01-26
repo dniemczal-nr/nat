@@ -32,6 +32,3 @@ Feature: Permissions - 094 - Case - Link Account(s) To Current Case
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

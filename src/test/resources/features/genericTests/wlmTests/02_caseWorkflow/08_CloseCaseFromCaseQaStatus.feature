@@ -40,6 +40,3 @@ Feature: WLM - Permissions - 08 - Case - Close case from Case Qa status
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

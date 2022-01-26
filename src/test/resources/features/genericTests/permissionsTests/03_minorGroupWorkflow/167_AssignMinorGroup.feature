@@ -23,6 +23,3 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
       | user                       | actionUser  |
       | admin                      | System User |
       | test_analyste_lab          | System User |
-      | test_auditeur              | System User |
-      | test_administrateur_metier | System User |
-      | test_administrateur_it     | System User |

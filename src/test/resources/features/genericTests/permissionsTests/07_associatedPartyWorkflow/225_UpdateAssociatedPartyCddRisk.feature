@@ -23,6 +23,3 @@ Feature: Permissions - 225 - Associated Party - Update Associated Party CDD Risk
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

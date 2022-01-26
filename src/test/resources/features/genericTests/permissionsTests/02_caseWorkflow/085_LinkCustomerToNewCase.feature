@@ -28,6 +28,3 @@ Feature: Permissions - 085 - Case - Link Customer(s) To New Case
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

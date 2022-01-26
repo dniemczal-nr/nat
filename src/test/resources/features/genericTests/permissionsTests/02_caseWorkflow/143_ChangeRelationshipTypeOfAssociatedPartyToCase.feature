@@ -25,6 +25,3 @@ Feature: Permissions - 143 - Case - Change relationship type of Associated Party
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

@@ -25,6 +25,3 @@ Feature: Permissions - 058 - Alert - Change relationship type of Transaction to 
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

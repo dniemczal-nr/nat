@@ -28,6 +28,3 @@ Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

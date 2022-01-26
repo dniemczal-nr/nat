@@ -20,6 +20,3 @@ Feature: Permissions - 165 - Minor Groups - Create Minor Group
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

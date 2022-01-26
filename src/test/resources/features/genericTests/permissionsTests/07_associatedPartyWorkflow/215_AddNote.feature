@@ -26,6 +26,3 @@ Feature: Permissions - 215 - Associated Party - Add Note
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

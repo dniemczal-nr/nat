@@ -25,6 +25,3 @@ Feature: Permissions - 144 - Case - Change relationship type of Customer to Case
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

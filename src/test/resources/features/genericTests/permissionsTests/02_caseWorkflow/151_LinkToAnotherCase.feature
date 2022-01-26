@@ -26,6 +26,3 @@ Feature: Permissions - 151 - Case - Link to Another Case
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

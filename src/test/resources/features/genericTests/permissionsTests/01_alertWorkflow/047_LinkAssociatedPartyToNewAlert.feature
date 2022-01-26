@@ -33,6 +33,3 @@ Feature: Permissions - 047 - Alert - Link Associated Party To New Alert
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

@@ -26,6 +26,3 @@ Feature: Permissions - 051 - Alert - Unlink Customer from Alert
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

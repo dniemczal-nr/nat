@@ -23,6 +23,3 @@ Feature: Permissions - 146 - Case - Add Note
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

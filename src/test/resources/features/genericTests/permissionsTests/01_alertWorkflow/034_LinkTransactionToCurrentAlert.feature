@@ -34,6 +34,3 @@ Feature: Permissions - 034 - Alert - Link Transaction(s) To Current Alert
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

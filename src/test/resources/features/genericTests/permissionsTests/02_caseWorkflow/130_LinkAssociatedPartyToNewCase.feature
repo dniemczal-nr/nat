@@ -28,6 +28,3 @@ Feature: Permissions - 130 - Case - Link Associated Party(s) To New Case
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

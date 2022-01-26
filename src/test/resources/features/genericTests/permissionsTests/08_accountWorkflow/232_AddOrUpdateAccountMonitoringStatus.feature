@@ -23,6 +23,3 @@ Feature: Permissions - 232 - Account - Add or Update Account Monitoring Status
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

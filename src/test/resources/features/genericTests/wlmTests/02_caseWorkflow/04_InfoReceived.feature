@@ -39,6 +39,3 @@ Feature: WLM - Permissions - 04 - Case - Info Received
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

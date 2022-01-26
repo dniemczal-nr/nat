@@ -31,6 +31,3 @@ Feature: Permissions - 061 - Alert - Make Main Customer
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

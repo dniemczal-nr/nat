@@ -24,6 +24,3 @@ Feature: Permissions - 005 - Alert - Add Document
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

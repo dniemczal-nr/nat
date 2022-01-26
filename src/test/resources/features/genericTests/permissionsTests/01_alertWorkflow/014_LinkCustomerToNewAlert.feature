@@ -29,6 +29,3 @@ Feature: Permissions - 014 - Alert - Link Customer To New Alert
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

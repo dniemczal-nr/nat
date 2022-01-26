@@ -23,4 +23,3 @@ Feature:  Permissions - 069 - Case - Assign (Mass Action)
       | test_analyste_lab          | System User    |
       | test_auditeur              | System User    |
       | test_administrateur_metier | System User    |
-      | test_administrateur_it     | System User    |

@@ -31,6 +31,3 @@ Feature:  Permissions - 119 - Case - Link An Employee to Existing Case
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

@@ -27,9 +27,6 @@ Feature: AML - Permissions - 01 - Case - Create Case
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |
 
   Scenario Outline: Checking if user with permissions can create case from create case button
     When I log into NetReveal as "<user>"
@@ -50,6 +47,3 @@ Feature: AML - Permissions - 01 - Case - Create Case
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

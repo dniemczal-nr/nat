@@ -37,6 +37,3 @@ Feature:  Permissions - 179 - Tasks - Delegate
       | user                       | actionUser       |
       | admin                      | AML Investigator |
       | test_analyste_lab          | AML Investigator |
-      | test_auditeur              | AML Investigator |
-      | test_administrateur_metier | AML Investigator |
-      | test_administrateur_it     | AML Investigator |

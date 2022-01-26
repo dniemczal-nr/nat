@@ -36,6 +36,3 @@ Feature: Permissions - 023 - Alert - Link Account(s) To Current Alert
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

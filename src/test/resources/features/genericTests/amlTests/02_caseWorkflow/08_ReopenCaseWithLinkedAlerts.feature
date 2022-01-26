@@ -43,6 +43,3 @@ Feature: AML - Permissions - 08 - Case - Reopen case with linked alerts
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

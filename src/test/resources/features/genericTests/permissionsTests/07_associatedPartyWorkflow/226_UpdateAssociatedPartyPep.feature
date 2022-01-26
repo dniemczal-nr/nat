@@ -23,6 +23,3 @@ Feature: Permissions - 226 - Associated Party - Update Associated Party PEP
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

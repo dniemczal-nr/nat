@@ -28,6 +28,3 @@ Feature:  Permissions - 110 - Case - Link Card to Current Case
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

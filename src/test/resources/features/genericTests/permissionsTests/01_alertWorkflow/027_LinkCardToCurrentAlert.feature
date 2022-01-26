@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealGenericPermissions" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @GEN_027_LinkCardToCurrentAlert
 
@@ -33,6 +33,3 @@ Feature: Permissions - 027 - Alert - Link Card To Current Alert
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |

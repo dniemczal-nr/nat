@@ -26,6 +26,3 @@ Feature: Permissions - 211 - Associated Party - Delete Associated Information
       | user                       |
       | admin                      |
       | test_analyste_lab          |
-      | test_auditeur              |
-      | test_administrateur_metier |
-      | test_administrateur_it     |
