@@ -23,6 +23,6 @@ Feature: Permissions - 230 - Associated Party - Update RCA
     Then I assert that remembered RCA factor is present on Associated Party Details Page
 
     Examples:
-      | user                       |      
+      | user                       |
       | admin                      |
       | test_analyste_lab          |
