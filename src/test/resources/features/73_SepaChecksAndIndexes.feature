@@ -1507,6 +1507,8 @@ Feature: 73 SEPA Checks and Indexes
     @Positive
     @Checks
     @Indexes
+    @Sanity
+    @Sanity73-4
   Scenario Outline: 73-4 Verify that range type check <Check> work as described in Detection Manager
     Given I have file "<Message>" available in SVN
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
