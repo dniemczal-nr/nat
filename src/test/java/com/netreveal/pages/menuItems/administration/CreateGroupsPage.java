@@ -27,10 +27,10 @@ public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
         waits.waitForElementVisibility(groupName);
         Timestamp timestamp = new Timestamp(System.currentTimeMillis());
         waits.waitForElementVisibility(description);
-        String s = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(timestamp);
-        String x = " TEST " +  s;
+        String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(timestamp);
+        String uniqueGroupName = " TEST " +  formattedDate;
         groupName.sendKeys(userGroup.getName());
-        groupName.sendKeys(x);
+        groupName.sendKeys(uniqueGroupName);
         waits.waitForElementVisibility(description);
         description.sendKeys(userGroup.getDescription());
         saveButton.click();
