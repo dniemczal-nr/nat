@@ -34,8 +34,7 @@ Feature: CPL Entry Creation
     When I log into NetReveal as "L3 Sanction Investigator + CPL Requestor"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
-    #RRR zakomentowane na potzreby IT 32.7, nalezy odkomentować po sanity testach dla IT 32.7
-    #And I select the Datasource "<Datasource>" on Add Payment to CPL screen
+    And I select the Datasource "<Datasource>" on Add Payment to CPL screen
     And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
     And I insert "<Comment>" into comment box on Add Payment to CPL screen
     And I click on "Submit" button on Add Payment to CPL screen
@@ -67,8 +66,7 @@ Feature: CPL Entry Creation
       | Request message                    | Comment                               | Datasource |
       | cplChecksRange25_10000_request.xml | cplChecksRange25_10000_requestComment | SWIFT_MX   |
       | cplChecksRange05_1000_request.xml  | cplChecksRange05_1000_requestComment  | SWIFT_MX   |
-    # RRR zakomentowane dla sanity IT 35_2. Po testach odkomentować TODO
-#      | cplChecksRange00_1000_request.xml  | cplChecksRange00_1000_requestComment  | SWIFT_MX   |
+      | cplChecksRange00_1000_request.xml  | cplChecksRange00_1000_requestComment  | SWIFT_MX   |
 
     @AddRequestToCpl_EBE000320-3999
     Examples:

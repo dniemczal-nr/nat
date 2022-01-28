@@ -1520,21 +1520,6 @@ Feature: 73 SEPA Checks and Indexes
       | Message              | Message Id       | Check                        | Index             |
       | cplChecksRange00.xml | cplChecksRange00 | CPL C Debtor Name and Amount | tss_sanc_mx_cpl_c |
 
-    # RRR usunąc po sanity testach dla IT 35_2
-    @Sanity
-    @Sanity73-4
-    @EBE000320-2525
-    Examples:
-      | Message                  | Message Id           | Check                                  | Index              |
-      | cplChecksRange25_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
-      | cplChecksRange25_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
-
-      | cplChecksRange05_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
-      | cplChecksRange05_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c  |
-
-      | cplChecksRange05_MAX.xml | cplChecksRange05_MAX | CPL C Debtor Name and Amount range 0.5 | tss_sanc_mx_cpl_c  |
-      | cplChecksRange05_MIN.xml | cplChecksRange05_MIN | CPL C Debtor Name and Amount range 0.5 | tss_sanc_mx_cpl_c  |
-
   @ignore
     @73-5
     @P2

@@ -500,9 +500,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-    #RRR zakomentowane do IT 32, potem dokomentowac
-    #@Sanity
-    #@Sanity20-15
+    @Sanity
+    @Sanity20-15
     @CPL
     @EBE000320-4680
     Examples:
