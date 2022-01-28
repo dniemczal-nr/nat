@@ -1585,7 +1585,7 @@ Feature: 15 Main Menu Negative
 
     @EBE000320-3537
     @Sanity
-    @Sanity7-6
+    @Sanity15-16
     Examples:
       | User Role                    | Menu Item                                    |
       | wlm user administrator group | Administration->Authentication->LDAP Servers |

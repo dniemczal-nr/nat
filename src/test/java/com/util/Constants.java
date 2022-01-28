@@ -214,6 +214,19 @@ public class Constants {
             "userDataL3TssSanctionTraineeGbGroupUsername";
     public static final String sUserDataL3TssFraudTraineeGbGroupUsername = "userDataL3TssFraudTraineeGbGroupUsername";
 
+    //NO
+    public static final String sUserDataL1TssInvestigatorNoGroupUsername = "userDataL1TssInvestigatorNoGroupUsername";
+    public static final String sUserDataL2TssInvestigatorNoGroupUsername = "userDataL2TssInvestigatorNoGroupUsername";
+    public static final String sUserDataL1TssTraineeNoGroupUsername = "userDataL1TssTraineeNoGroupUsername";
+    public static final String sUserDataL2TssTraineeNoGroupUsername = "userDataL2TssTraineeNoGroupUsername";
+    public static final String sUserDataL3TssFraudInvestigatorNoGroupUsername =
+            "userDataL3TssFraudInvestigatorNoGroupUsername";
+    public static final String sUserDataL3TssSanctionInvestigatorNoGroupUsername
+            = "userDataL3TssSanctionInvestigatorNoGroupUsername";
+    public static final String sUserDataL3TssFraudTraineeNoGroupUsername = "userDataL3TssFraudTraineeNoGroupUsername";
+    public static final String sUserDataL3TssSanctionTraineeNoGroupUsername
+            = "userDataL3TssSanctionTraineeNoGroupUsername";
+
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";
     public static final String sMqHostname = "MqHostname";

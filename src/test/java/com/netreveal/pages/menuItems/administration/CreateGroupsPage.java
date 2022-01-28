@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
 
 public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
 
@@ -25,8 +26,11 @@ public class CreateGroupsPage extends CommonNetRevealPage<CreateGroupsPage> {
     public void createGroup(UserGroup userGroup) {
         waits.waitForElementVisibility(groupName);
         Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-        groupName.sendKeys("TEST" + timestamp);
-        groupName.sendKeys(userGroup.getName() + " " + timestamp);
+        waits.waitForElementVisibility(description);
+        String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(timestamp);
+        String uniqueGroupName = " TEST " +  formattedDate;
+        groupName.sendKeys(userGroup.getName());
+        groupName.sendKeys(uniqueGroupName);
         waits.waitForElementVisibility(description);
         description.sendKeys(userGroup.getDescription());
         saveButton.click();
