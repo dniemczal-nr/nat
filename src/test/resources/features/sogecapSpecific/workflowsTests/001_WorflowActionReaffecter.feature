@@ -17,7 +17,7 @@ Feature: Sogecap Specific - 001 - Workflow Action Reaffecter - Verify if workflo
     And I am searching for all alerts in status "En cours d'examen" on All Alerts Page
     And I select key action type: "Réaffecter"
     Then I assert that Alert status is "Réaffecter"
-    
+
     Examples:
       | user              |
       | test_analyste_lab |
