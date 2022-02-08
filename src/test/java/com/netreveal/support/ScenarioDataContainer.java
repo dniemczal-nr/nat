@@ -15,7 +15,7 @@ public class ScenarioDataContainer {
     private ScenarioDataContainer() {
     }
 
-    private HashMap<String, String> container = new HashMap<>();
+    private final HashMap<String, String> container = new HashMap<>();
 
     public void putValue(String key, String value) {
         container.put(key, value);

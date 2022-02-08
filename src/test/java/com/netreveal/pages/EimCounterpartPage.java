@@ -72,8 +72,7 @@ public class EimCounterpartPage extends CommonNetRevealPage<EimCounterpartPage> 
     }
 
     public List<WebElement> getListOfAlertsSearchResults() {
-        String listXpath = SimpleSupport
-                .getXpathForListOfElementInElement(alertsSearchResultsTable.getAttribute("id"));
+        String listXpath = SimpleSupport.getXpathForListOfElementInElement(alertsSearchResultsTable.getAttribute("id"));
         waits.waitForElementInvisibility(alertSearchResultsTableProcessing);
         waits.waitForElementVisibility(By.xpath(listXpath));
         return driver.findElements(By.xpath(listXpath));

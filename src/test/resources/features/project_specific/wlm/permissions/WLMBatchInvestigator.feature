@@ -1,0 +1,220 @@
+@all
+@common
+@P1
+@WLMBatchInvestigator
+Feature: [BASE][P1] WLM Batch Investigator
+
+  Background:
+    Given I open environment
+
+  @DNBPLATMIG-2462
+  Scenario:  Test for user with WLM Batch Read and Write Access + WLM Case Read Only role - Main Menu
+    When I log into application by login: "wlm_batch_invest" and password: "Password1"
+    Then I see menu option: "Home Page"
+    Then I see menu option: "Change Password"
+    Then I see menu option: "Logout"
+    #    Then I see menu option: "My Work->Home"
+    Then I see menu option: "My Work->My Alerts->My Active Alerts"
+    Then I see menu option: "My Work->My Tasks->Daily View"
+    Then I see menu option: "My Work->My Tasks->Weekly View"
+    Then I see menu option: "My Work->My Tasks->Overdue"
+    Then I see menu option: "My Work->My Notifications->Inbox"
+    Then I see menu option: "My Work->My Notifications->Sent Items"
+    Then I see menu option: "My Work->My Notifications->Deleted Items"
+    Then I see menu option: "Group Work->All Alerts"
+    Then I see menu option: "Group Work->WLM Historical Alerts"
+    Then I see menu option: "Group Work->All Cases"
+    Then I see menu option: "Group Work->All Minor Groups"
+    Then I see menu option: "Group Work->Transaction Worklist"
+    Then I see menu option: "Back Office->Subjects->Customers"
+    Then I see menu option: "Back Office->Subjects->Associated Parties"
+    Then I see menu option: "Back Office->Subjects->Counterparties"
+    Then I see menu option: "Back Office->Accounts"
+    Then I see menu option: "Back Office->Transactions"
+    Then I see menu option: "Back Office->Cards"
+    Then I see menu option: "Back Office->Events"
+    Then I see menu option: "Back Office->Risk Evaluated Relationships"
+    Then I see menu option: "Back Office->Risk Non Evaluated Relationships"
+    Then I see menu option: "Help->About"
+    And I logout from application
+    Then I am on login page
+
+#  @DNBPLATMIG-2462 - TO DO !!!
+#  Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Home Page
+#    When I log into application by login: "wlm_batch_invest" and password: "Password1"
+#    Then I can see Home Page with sections: "WLM Batch Alerts", "WLM Alerts CDD/ODD", "New Relationships To Evaluate"
+#    And I click on tab with name: "WLM Batch Alerts"
+#    Then I can see icon buttons like: "Attach new Note to selected alert(s)", "Send notification", "Create new task and associate with selected alert(s)"
+#    And I can see links with name like:"Assign", "Assign To Me", "WLM - Batch Mass Action"
+#    And I select first check box and I click on link "Assign"
+#    And I enter value: "WLMbatch Investigator" to text field with name: "USER_NAME"
+#    And I click button with label: "Search"
+#    And I click on link with user name: WLMbatch Investigator
+#    And I click button with label "Save"
+#    Then I can see message: "Workflow action completed."
+#    And I select second check box and I click on link "Assign To Me"
+#    Then I can see message: "Workflow action completed."
+#    And I select check box with Alert in status "Under Investigation" and I click on link "WLM -Batch Mass Action"
+#    And I select value: "Link to Current Case" from dropdown list with name: "Action"
+#    And I select first reason from dropdown list with name: "Reason"
+#    And I click button with label: "Save"
+#    And I select check box with Alert in status "Under Investigation" and I click on link "WLM -Batch Mass Action"
+#    Then I see warning message: "Could not process the workflow action ... due to lack of permissions."
+#    And I select value: "Link to Existing Case" from dropdown list with name: "Action"
+#    And I select first reason from dropdown list with name: "Reason"
+#    And I click button with label: "Save"
+#    Then I see warning message: "Could not process the workflow action ... due to lack of permissions."
+#    Then I see warning message: "Could not process the workflow action ... due to lack of permissions."
+#    And I select value: "Link to New Case" from dropdown list with name: "Action"
+#    And I select first reason from dropdown list with name: "Reason"
+#    And I click button with label: "Save"
+#    Then I see warning message: "Could not process the workflow action ... due to lack of permissions."
+#    And I can see "Home Page" icon button on the top-left corner of the screen
+#    And I can see links with name: "My Alerts", "My Tasks", "My Notifications"
+#    And I logout from application
+#    Then I am on login page
+
+  @DNBPLATMIG-2462
+  Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Check domain
+    When I log into application by login: "wlm_batch_invest" and password: "Password1"
+    Then I select menu option: "Group Work->All Alerts" to call screen
+    And I click button with label: "Clear"
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    When I run test for following jira stories: "DNBPLATMIG-2603"
+    And I select value: "WLM - Sanction & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-2462
+  Scenario:  WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases Key actions
+    When I log into application by login: "wlm_batch_invest" and password: "Password1"
+    Then I select menu option: "Group Work->All Alerts" to call screen
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "Under Investigation" from dropdown list with name: "Status"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.CASE_RO.STATUS.UNDER_INVESTIGATION.ACTIONS"
+    And I see menu option: "Group Works->All Cases"
+    And I select current date to
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    And I do not see any key actions
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-2462
+  Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases sections
+    When I log into application by login: "wlm_batch_invest" and password: "Password1"
+    Then I select menu option: "Group Work->All Alerts" to call screen
+    And I click button with label: "Clear"
+    And I select current date to
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Related Alerts"
+    And I click on select check box in row: "1" in section name: "Related Alerts"
+    Then I click icon button with hint: "Add note"
+    And I enter value: "Note" to text field: "COMMENT_TEXT" in popup section
+    And I click button with label: "Save" in popup section
+    And I click on select check box in row: "1" in section name: "Related Alerts"
+    Then I click icon button with hint: "Send notification"
+    And I enter value: "WLMbatch Investigator" to text field: "USER_NAME"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "cell_EIM_SelectEIMUserResults_userName_1" in section name: "Matching Users"
+    And I enter value: "WLM Batch Investigator notification" to text field: "NOTIFICATION"
+    And I click button with label: "Send"
+    And I click on select check box in row: "1" in section name: "Related Alerts"
+    Then I click icon button with hint: "Send Email"
+    And I click button with label: "Cancel"
+    And I click on select check box in row: "1" in section name: "Related Alerts"
+    Then I click icon button with hint: "Create new task and associate with selected alert(s)"
+    And I enter value: "test" to text field: "DESCRIPTION"
+    And I enter value: "03/08/2028 12:00:00 AM" to text field: "DUEDATE"
+    And I click button with label: "Save"
+    And I click on select check box in row: "1" in section name: "Related Alerts"
+    Then I click on link with text: "Assign"
+    And I enter value: "WLMbatch Investigator" to text field: "USER_NAME"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
+    And I enter value: "comment" to text field: "COMMENT"
+    And I click button with label: "Save"
+    Then I do not see icon button with hint: "Link alert(s) to a new case"
+    Then I do not see icon button with hint: "Link selected alert(s) to the current case"
+    Then I do not see icon button with hint: "Link alert(s) to an existing case"
+    And I click on link in row: "1" in field " CASE_IDENTIFIER" in section name: "Related Alerts"
+    And I click icon button with hint: "[Alt+B] Back"
+    Then I click on tab with label: "Related Cases"
+    Then I click icon button with hint: "Add note"
+    And I enter value: "Note" to text field: "COMMENT_TEXT" in popup section
+    And I click button with label: "Save" in popup section
+    Then I do not see icon button with hint: "Send notification"
+    Then I do not see icon button with hint: "Send Email"
+    Then I do not see icon button with hint: "Create New Task"
+    Then I do not see icon button with hint: "Link selected cases to current case"
+    Then I do not see icon button with hint: "Create New Minor Group on selected Cases"
+    Then I do not see icon button with hint: "Link to existing Minor Group"
+    Then I do not see icon button with hint: "Assign"
+    And I click on tab with label: "Cards"
+    Then I do not see icon button with hint: "Create a new case on selected card(s)"
+    Then I do not see icon button with hint: "Create a new alert  on selected card(s)"
+    Then I click icon button with hint: "Link a card to the Alert"
+    And I enter value: "* " to text field: "CARD_HOLDER_NAME"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "SELECT_CARD" in section name: "Matching Cards"
+    Then I click icon button with hint: "Unlink Card from Alert", in row: "1" in field " UNLINK_IMG_SRC_IMG" in section name: "Cards"
+    And I click on tab with label: "Transactions"
+    Then I do not see icon button with hint: "Create a new case on selected Transaction(s)"
+    Then I do not see icon button with hint: "Link selected Transaction(s) to the current case"
+    Then I do not see icon button with hint: "Link selected Transaction(s) to an existing case"
+    Then I do not see icon button with hint: "Create a new alert  on selected Transaction(s)"
+    Then I click icon button with hint: "Link another transaction to the Alert"
+    And I enter value: "* " to text field: "SOURCE_TXN_NUM"
+    And I click button with label: "Search"
+    And I click on select check box in row: "1" in section name: "List View"
+    Then I click icon button with hint: "Link transaction(s) to current alert"
+    And I click icon button with hint: "Linked As", in row: "1" in field " LINK_TYPE" in section name: "Transactions"
+    Then I click button with label: "Save" in popup section
+    And I click icon button with hint: "Unlink Transaction From Alert", in row: "1" in field " UNLINK_IMG_SRC_IMG" in section name: "Transactions"
+    And I click on tab with label: "Accounts"
+    Then I do not see icon button with hint: "Create cases on selected account(s)"
+    Then I do not see icon button with hint: "Link selected accouts(s) to the current case"
+    Then I do not see icon button with hint: "Link selected account(s) to an existing case"
+    Then I do not see icon button with hint: "Create new alert on selected account(s)"
+    Then I click icon button with hint: "Link an account to the Alert"
+    And I click button with label: "Cancel"
+    And I click icon button with hint: "Linked As", in row: "1" in field " LINK_TYPE" in section name: "Transactions"
+    Then I click button with label: "Save" in popup section
+    Then I click icon button with hint: "Unlink Account from Alert", in row: "1" in field " UNLINK_IMG_SRC_IMG" in section name: "Accounts"
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-1994
+  @DNBPLATMIG-2730
+  Scenario:  Test for user with WLM Batch Read and Write Access + WLM Case Read Only role - Main Menu
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    Then I see menu option: "Home Page"
+    #    Then I see menu option: "My Work->Home"
+    Then I see menu option: "My Work->My Alerts->My Active Alerts"
+    Then I see menu option: "My Work->My Tasks->Daily View"
+    Then I see menu option: "My Work->My Tasks->Weekly View"
+    Then I see menu option: "My Work->My Tasks->Overdue"
+    Then I see menu option: "My Work->My Notifications->Inbox"
+    Then I see menu option: "My Work->My Notifications->Sent Items"
+    Then I see menu option: "My Work->My Notifications->Deleted Items"
+    Then I see menu option: "Group Work->All Alerts"
+    Then I see menu option: "Group Work->WLM Historical Alerts"
+    Then I see menu option: "Group Work->All Minor Groups"
+    Then I see menu option: "Back Office->Subjects->Customers"
+    Then I see menu option: "Back Office->Subjects->Associated Parties"
+    Then I see menu option: "Back Office->Subjects->Counterparties"
+    Then I see menu option: "Back Office->Accounts"
+    Then I see menu option: "Back Office->Transactions"
+    Then I see menu option: "Back Office->Cards"
+    Then I see menu option: "Back Office->Events"
+    Then I see menu option: "Back Office->Risk Evaluated Relationships"
+    Then I see menu option: "Back Office->Risk Non Evaluated Relationships"
+    Then I see menu option: "Help->About"
+    And I logout from application
+    Then I am on login page

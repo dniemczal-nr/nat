@@ -75,8 +75,8 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
     }
 
     public void accessSpecifiedTask() {
-        String path = "//td[contains(@class,'Task')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'Task')]//span[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 

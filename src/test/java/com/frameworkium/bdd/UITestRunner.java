@@ -1,5 +1,7 @@
 package com.frameworkium.bdd;
 
+import com.frameworkium.core.ui.UITestLifecycle;
+import com.netreveal.listeners.ExtentTestNgFormatter;
 import io.cucumber.testng.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -10,6 +12,7 @@ import java.lang.reflect.Method;
 
 import static com.frameworkium.core.ui.UITestLifecycle.get;
 
+@Listeners({ExtentTestNgFormatter.class})
 @CucumberOptions(
         features = {"src/test/resources/features/"},
         tags = "not @ignore and not @api",
@@ -17,7 +20,8 @@ import static com.frameworkium.core.ui.UITestLifecycle.get;
                 "pretty", // pretty console logging
                 "json:target/json/cucumber-results.json", // json results file
                 "com.frameworkium.bdd.AllureScreenshotListener",
-                "io.qameta.allure.cucumber6jvm.AllureCucumber6Jvm"
+                "io.qameta.allure.cucumber6jvm.AllureCucumber6Jvm",
+                "com.netreveal.report.ReportPlugin"
         },
         // NB: change these to match your glue packages.
         glue = {"com.netreveal.glue", "com.hook"})
@@ -25,6 +29,7 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
     private static final Logger logger = LogManager.getLogger();
 
     private TestNGCucumberRunner testNGCucumberRunner;
+    @SuppressWarnings("FieldMayBeFinal")
     private ThreadLocal<String> scenarioName = new ThreadLocal<>();
 
     @BeforeClass(alwaysRun = true)
@@ -40,7 +45,7 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         String scenarioName = pickleEvent.getName();
         this.scenarioName.set(scenarioName);
         logger.info("START {}", scenarioName);
-        get().beforeTestMethod(scenarioName);
+        UITestLifecycle.get().beforeTestMethod(scenarioName);
     }
 
     @Test(dataProvider = "scenarios")
@@ -56,7 +61,15 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
 
     @AfterMethod(alwaysRun = true)
     public void afterMethod(ITestResult result) {
-        get().getWebDriver().quit();
+        UITestLifecycle uiTestLifecycle = UITestLifecycle.get();
+        try {
+            uiTestLifecycle.afterTestMethod();
+        } catch (Exception ex) {
+            if (uiTestLifecycle != null) {
+                uiTestLifecycle.getWebDriver().close();
+                uiTestLifecycle.getWebDriver().quit();
+            }
+        }
         logResult(result);
     }
 

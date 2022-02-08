@@ -25,11 +25,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public boolean isCreateNewAlertOptionPresent() {
         try {
-            if (linkCreateAlert.isEnabled()) {
-                return true;
-            } else {
-                return false;
-            }
+            return linkCreateAlert.isEnabled();
         } catch (Exception e) {
             return false;
         }

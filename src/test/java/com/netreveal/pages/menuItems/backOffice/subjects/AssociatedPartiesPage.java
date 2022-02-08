@@ -134,8 +134,8 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     }
 
     public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
-        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]"
-                + "/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]" + "/a[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         waits.waitForElementVisibility(endOfResultTable);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -232,8 +232,8 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     }
 
     public boolean isRememberedAssociatedPartyPresent() {
-        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("associatedPartyName") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 }

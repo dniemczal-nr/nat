@@ -410,7 +410,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
 
-    private String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
+    private final String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
     public boolean verifyCaseCreatedSuccessfully() {
         return successLabel.getText().matches(successLabelCorrect);
@@ -456,8 +456,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         int row = 1;
         while (row <= 20) {
             String path = "(//tr/td[contains(text(),'" + status + "')]/preceding-sibling::td[contains(concat('"
-                    + " ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("alertId") + "')])[" + row + "]";
+                    + " ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("alertId") + "')])[" + row + "]";
             waits.waitForElementVisibility(By.xpath(path));
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
@@ -477,8 +477,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isTextEnteredDuringEditionPresent() {
-        String updatedDescriptionFieldPath = "//textarea[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String updatedDescriptionFieldPath = "//textarea[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(updatedDescriptionFieldPath));
     }
 
@@ -495,10 +495,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("cardNumber") + "')]";
         waits.waitForElementVisibility(getHeader());
         waits.waitForElementVisibility(cardsSection);
-        if (utils.isElementPresent(By.xpath(path))) {
-            return true;
-        }
-        return false;
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void clickCurrentAlertButton() {
@@ -593,8 +590,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("cardNumber") + "')]";
+            String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("cardNumber") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -652,8 +649,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToChangeCaseTypeFields() {
         waits.waitForElementToBeClickableAndClick(typeSubTypeDropdown);
-        if (utils.isElementPresent(typeSubTypeDropdownSelectedOptionAmlCb)
-                || utils.isElementPresent(typeSubTypeDropdownSelectedOptionAmlSa)) {
+        if (utils.isElementPresent(typeSubTypeDropdownSelectedOptionAmlCb) || utils
+                .isElementPresent(typeSubTypeDropdownSelectedOptionAmlSa)) {
             waits.waitForElementToBeClickableAndClick(typeSubTypeDropdownOptionToSelectAml);
             scenarioDataContainer.putValue("typeSubType", typeSubTypeDropdownOptionToSelectAml.getText());
         } else {
@@ -684,8 +681,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedTypeSubTypePresent() {
-        String path = "//span[contains(@class,'TypeSubType')][contains(text(),'"
-                + scenarioDataContainer.getValue("typeSubType") + "')]";
+        String path = "//span[contains(@class,'TypeSubType')][contains(text(),'" + scenarioDataContainer
+                .getValue("typeSubType") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -700,9 +697,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementInvisibility(processing);
         }
         Actions action = new Actions(driver);
-        action.moveToElement(subjectsHover)
-                .build()
-                .perform();
+        action.moveToElement(subjectsHover).build().perform();
         String path = "//span[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -710,9 +705,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void clickPlusIconToAddAssociatedParty(String option) {
         String path = "//span[contains(@id,'LinkNewParty')][contains(text(),'" + option + "')]";
         Actions action = new Actions(driver);
-        action.moveToElement(plusIconHover)
-                .build()
-                .perform();
+        action.moveToElement(plusIconHover).build().perform();
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -732,8 +725,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+            String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("associatedPartyName") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -741,9 +734,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickPersonIconToAddAssociatedParty(String option) {
         Actions action = new Actions(driver);
-        action.moveToElement(addAssociatedPartyHover)
-                .build()
-                .perform();
+        action.moveToElement(addAssociatedPartyHover).build().perform();
         waits.waitForElementToBeClickableAndClick(addAssoParty);
     }
 
@@ -779,16 +770,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("customerName") + "')]";
+            String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("customerName") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
     }
 
     public void selectRememberedCustomer() {
-        String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("customerName") + "')]";
+        String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("customerName") + "')]";
         waits.waitForElementVisibility(firstEntitiesRow);
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -807,16 +798,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("accountId") + "')]";
+            String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("accountId") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
     }
 
     public void selectRememberedAccount() {
-        String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("accountId") + "')]";
+        String path = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("accountId") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -847,16 +838,16 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("transactionId") + "')]";
+            String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("transactionId") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
     }
 
     public void selectRememberedTransaction() {
-        String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("transactionId") + "')]";
+        String path = "//td[contains(@class,'SOURCE_TXN_NUM')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("transactionId") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -882,8 +873,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void selectRememberedCard() {
-        String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("cardNumber") + "')]";
+        String path = "//td[contains(@class,'CARD_NUMBER')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("cardNumber") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -913,8 +904,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'EMPLOYEE_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("employeeName") + "')]";
+            String path = "//td[contains(@class,'EMPLOYEE_NAME')]/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("employeeName") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -998,9 +989,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickMainActionButtonWithOption(String option) {
         Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
+        actions.moveToElement(mainActionHover).build().perform();
         String path = "//img[@alt='" + option + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -1016,8 +1005,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void selectRememberedAssociatedParty() {
-        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("associatedPartyName") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1074,9 +1063,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(linkTransactionToCaseArrow);
             Actions actions = new Actions(driver);
-            actions.moveToElement(contentSwitchHover)
-                    .build()
-                    .perform();
+            actions.moveToElement(contentSwitchHover).build().perform();
             waits.waitForElementToBeClickableAndClick(standardTransactionOption);
             waits.waitForElementVisibility(transactionIdField);
             transactionIdField.clear();
@@ -1084,9 +1071,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             searchButton.click();
             waits.waitForElementVisibility(firstEntitiesRow);
             waits.waitForElementToBeClickableAndClick(firstTransactionId);
-            actions.moveToElement(mainActionHover)
-                    .build()
-                    .perform();
+            actions.moveToElement(mainActionHover).build().perform();
             waits.waitForElementToBeClickableAndClick(mainActionButtonLinkToCurrentCase);
             waits.waitForElementToBeClickableAndClick(entitiesTab);
             waits.waitForElementToBeClickableAndClick(transactionsTab);
@@ -1141,8 +1126,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isCorrectNotePresent() {
-        String path = "//td[contains(@class,'Note')]/textarea[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'Note')]/textarea[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstNote);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1167,8 +1152,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 waits.waitForElementVisibility(firstEntitiesRow);
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
                 System.out.println(path);
-                String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'"
-                        + i + "')]";
+                String nextPagePath = "//a[contains(@aria-controls,'interactiveListTable')][contains(text(),'" + i
+                        + "')]";
                 waits.waitForElementVisibility(casesSection);
                 found = utils.isElementPresent(By.xpath(path));
                 if (!found && utils.isElementPresent(By.xpath(nextPagePath))) {
@@ -1215,8 +1200,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedRelationshipTypePresent() {
-        String path = "//tr[1]/td[contains(@class,'LINK_CODE')][contains(text(),'"
-                + scenarioDataContainer.getValue("linkedType") + "')]";
+        String path = "//tr[1]/td[contains(@class,'LINK_CODE')][contains(text(),'" + scenarioDataContainer
+                .getValue("linkedType") + "')]";
         waits.waitForElementVisibility(firstEntitiesRow);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1264,8 +1249,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isNotificationPresent() {
-        String path = "//td[contains(@class,'CommentaryNote')]/textarea[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'CommentaryNote')]/textarea[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstNotificationRow);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -1284,8 +1269,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isTaskPresent() {
-        String path = "//td[contains(@class,'CaseTask_Description')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("taskDescription") + "')]";
+        String path = "//td[contains(@class,'CaseTask_Description')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("taskDescription") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -1322,8 +1307,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
-            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
-                    + caseName + "')]";
+            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + caseName + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -1360,8 +1344,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isEmailPresent() {
         waits.waitForElementVisibility(emailsSection);
-        String path = "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'"
-                + scenarioDataContainer.getValue("messageBody") + "')]";
+        String path = "//textarea[contains(@name,'MESSAGE_BODY')][contains(text(),'" + scenarioDataContainer
+                .getValue("messageBody") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 

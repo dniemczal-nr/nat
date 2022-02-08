@@ -18,8 +18,8 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     }
 
     public boolean isNotificationPresent() {
-        String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -32,8 +32,8 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     }
 
     public boolean isNotificationReadable() {
-        String path = "//span[contains(@class,'EIM_Notification')][contains(text(),'"
-                + scenarioDataContainer.getValue("firstNotificationText") + "')]";
+        String path = "//span[contains(@class,'EIM_Notification')][contains(text(),'" + scenarioDataContainer
+                .getValue("firstNotificationText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 

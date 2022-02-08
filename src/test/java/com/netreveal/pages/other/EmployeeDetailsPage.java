@@ -46,9 +46,7 @@ public class EmployeeDetailsPage extends CommonNetRevealPage<EmployeeDetailsPage
 
     public void clickMainActionButtonWithOption(String option) {
         Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
+        actions.moveToElement(mainActionHover).build().perform();
         String path = "//img[@alt='" + option + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }

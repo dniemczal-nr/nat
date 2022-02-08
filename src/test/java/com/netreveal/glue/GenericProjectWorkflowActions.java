@@ -9,7 +9,7 @@ import java.util.List;
 
 public class GenericProjectWorkflowActions extends BasePage<GenericProjectWorkflowActions> {
 
-    private GenericStepDefs genericStep;
+    private final GenericStepDefs genericStep;
 
     private final String confirm = "Confirm";
 

@@ -115,19 +115,19 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     }
 
     public boolean isRememberedAlertDescriptionPresent() throws InterruptedException {
-        String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
-        boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+        boolean isNextPagePresent = utils
+                .isElementPresent(driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
         while (isNextPagePresent) {
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
             }
             driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
             Thread.sleep(3000);
-            isNextPagePresent = utils.isElementPresent(
-                    driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+            isNextPagePresent = utils
+                    .isElementPresent(driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
         }
         return utils.isElementPresent(By.xpath(path));
     }
@@ -149,36 +149,31 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     public void clickMainActionButtonWithOption(String option) {
         String path = "//img[@alt='" + option + "']";
         Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionButtonHover)
-                .build()
-                .perform();
+        actions.moveToElement(mainActionButtonHover).build().perform();
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     public boolean isRememberedAlertIdPresent() throws InterruptedException {
-        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
-        boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(
-                        By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                + "[not(contains(@class,'disabled'))]")));
+        boolean isNextPagePresent = utils.isElementPresent(driver.findElement(By.xpath(
+                "//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
+                        + "[not(contains(@class,'disabled'))]")));
         while (isNextPagePresent) {
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
             }
-            if (utils.isElementPresent(
-                    driver.findElement(
-                            By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                    + "[not(contains(@class,'disabled'))]")))) {
-                driver.findElement(
-                        By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                + "[not(contains(@class,'disabled'))]")).click();
+            if (utils.isElementPresent(driver.findElement(By.xpath(
+                    "//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
+                            + "[not(contains(@class,'disabled'))]")))) {
+                driver.findElement(By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
+                        + "[not(contains(@class,'disabled'))]")).click();
                 Thread.sleep(4000);
             }
             waits.waitForElementVisibility(firstAlertRow);
-            isNextPagePresent = utils.isElementPresent(driver.findElement(
-                    By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
+            isNextPagePresent = utils.isElementPresent(driver.findElement(By.xpath(
+                    "//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
                             + "[not(contains(@class,'disabled'))]")));
             System.out.println(isNextPagePresent);
         }

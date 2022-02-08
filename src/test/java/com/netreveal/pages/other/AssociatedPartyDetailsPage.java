@@ -357,8 +357,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isCorrectAssociatedInformationAboutArrestDetailsPresent() {
-        String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         waits.waitForElementVisibility(getHeader());
         return utils.isElementPresent(By.xpath(path));
     }
@@ -383,8 +383,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedAssociatedInformationAboutArrestDetailsPresent() {
-        String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
-                + scenarioDataContainer.getValue("valueOfChargedOffenceField") + "')]";
+        String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'" + scenarioDataContainer
+                .getValue("valueOfChargedOffenceField") + "')]";
         waits.waitForElementVisibility(getHeader());
         return utils.isElementPresent(By.xpath(path));
     }
@@ -415,8 +415,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isCorrectAssociatedPartyNamePresent() {
-        String path = "//span[contains(@class,'AssocPartyName')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//span[contains(@class,'AssocPartyName')]//span[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         System.out.println(path);
         waits.waitForElementToBeClickable(associatedPartySummary);
         return utils.isElementPresent(By.xpath(path));
@@ -437,16 +437,14 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isCorrectNotePresent() {
-        String path = "//textarea[contains(@name,'NOTE_CONTENT')][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//textarea[contains(@name,'NOTE_CONTENT')][contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
     public void clickMainActionButtonWithOption(String option) {
         Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
+        actions.moveToElement(mainActionHover).build().perform();
         String path = "//img[@alt='" + option + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -468,15 +466,15 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedAlertDescriptionPresent() {
-        String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
         return utils.isElementPresent(By.xpath(path));
     }
 
     public boolean isRememberedAlertIdPresent() {
-        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("alertId") + "')]";
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
         System.out.println(path);
         return utils.isElementPresent(By.xpath(path));
@@ -613,8 +611,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedDocumentPresent() {
-        String path = "//td[contains(@class,'docName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]";
+        String path = "//td[contains(@class,'docName')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("documentName") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -668,8 +666,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("customerName") + "')]";
+            String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("customerName") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -756,8 +754,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+            String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("associatedPartyName") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
@@ -820,8 +818,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedPepFactorIsPresent() {
-        String path = "(//span[contains(@class,'AssocPartyPEP')])[2]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("pepSelectedOption") + "')]";
+        String path = "(//span[contains(@class,'AssocPartyPEP')])[2]//span[contains(text(),'" + scenarioDataContainer
+                .getValue("pepSelectedOption") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -875,8 +873,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedSanctionedFactorPresent() {
-        String path = "//span[contains(@class,'Sanctioned')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("sanctionedOption") + "')]";
+        String path = "//span[contains(@class,'Sanctioned')]//span[contains(text(),'" + scenarioDataContainer
+                .getValue("sanctionedOption") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -900,8 +898,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedOnOtherWatchListFactorPresent() {
-        String path = "//span[contains(@class,'OnWatchList')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("onOtherWatchListOption") + "')]";
+        String path = "//span[contains(@class,'OnWatchList')]//span[contains(text(),'" + scenarioDataContainer
+                .getValue("onOtherWatchListOption") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -925,8 +923,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isRememberedRcaFactorPresent() {
-        String path = "//span[contains(@class,'RCA')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("rcaOption") + "')]";
+        String path = "//span[contains(@class,'RCA')]//span[contains(text(),'" + scenarioDataContainer
+                .getValue("rcaOption") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 

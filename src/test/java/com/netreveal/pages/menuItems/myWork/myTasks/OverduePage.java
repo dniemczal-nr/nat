@@ -81,8 +81,8 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     }
 
     public boolean isNewTaskPresent() throws InterruptedException {
-        String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'Task')]/a[contains(text(),'" + scenarioDataContainer.getValue("sampleText")
+                + "')]";
 
         boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
         if (!isNextPagePresent) {
@@ -118,8 +118,8 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
 
     public boolean isCorrectTaskPresent() {
         waits.waitForElementVisibility(getHeader());
-        String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("taskDescription") + "')]";
+        String path = "//td[contains(@class,'Task')]/a[contains(text(),'" + scenarioDataContainer
+                .getValue("taskDescription") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -175,8 +175,8 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     }
 
     public boolean isTaskDescriptionContainsTextEnteredDuringUpdating() {
-        String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 

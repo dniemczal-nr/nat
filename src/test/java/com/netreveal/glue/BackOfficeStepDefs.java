@@ -5,12 +5,7 @@ import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
-import com.netreveal.pages.other.AccountDetailsPage;
-import com.netreveal.pages.other.AssociatedPartyDetailsPage;
-import com.netreveal.pages.other.CardDetailsPage;
-import com.netreveal.pages.other.CustomerDetailsPage;
-import com.netreveal.pages.other.EmployeeDetailsPage;
-import com.netreveal.pages.other.TransactionDetailsPage;
+import com.netreveal.pages.other.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 

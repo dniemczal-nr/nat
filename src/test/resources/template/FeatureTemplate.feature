@@ -52,7 +52,7 @@ Feature: NetReveal sanity tests for version 7.6
 
   #At the beginning - you should describe what is scenario scope/definition
   Scenario: A test for NetReveal Login and Logout
-    When I log into NetReveal application by login: "admin" and password: "password"
+    When I log into application by login: "admin" and password: "password"
     And I am on Main Menu
     And I am logging out
     Then I am on the NetReveal LoginPage
@@ -68,7 +68,7 @@ Feature: NetReveal sanity tests for version 7.6
 
 #Scenario outline - when you know that you have the same test scenario but you use different parameters, you may use scenario outline
   Scenario Outline: A test for Net reveal Login and Logout for few users with different level of access
-    When I log into NetReveal application by login: "<user>" and password: "<password>"
+    When I log into application by login: "<user>" and password: "<password>"
     And I am on Main Menu
     And I am logging out
     Then I am on the NetReveal LoginPage

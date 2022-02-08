@@ -1,14 +1,15 @@
 package com.util;
 
+@SuppressWarnings("unused")
 public class Constants {
 
     public static final String propertyFileKey = "prop.file";
-    public static final String appHostnameKey = "application.hostname";
-    public static final String appPortKey = "application.port";
+    public static final String appHostnameKey = "iedc1nkmdevv0624";
+    public static final String appPortKey = "9081";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
-    public static final String sDefaultAppHostname = "10.222.55.171";
-    public static final String sDefaultAppPort = "8080";
+    public static final String sDefaultAppHostname = "iedc1nkmdevv0624";
+    public static final String sDefaultAppPort = "9081";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 
@@ -25,7 +26,7 @@ public class Constants {
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
-    public static final String sProjectName = "ProjectName";
+    public static final String sProjectName = "DNB";
     public static final String sUserDataAmlAnalystUsername = "userDataAmlAnalystUsername";
     public static final String sUserDataAmlOfficerUsername = "userDataAmlOfficerUsername";
     public static final String sUserDataAmlGovernanceUsername = "userDataAmlGovernanceUsername";

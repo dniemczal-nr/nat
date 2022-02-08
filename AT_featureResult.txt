@@ -1,0 +1,4 @@
+file:///D:/Users/maciej.turon/repo/beast/src/test/resources/features/common/Login2.feature:20	Failed	0	1
+file:///D:/Users/maciej.turon/repo/beast/src/test/resources/features/common/Login.feature:20	Failed	0	1
+file:///D:/Users/maciej.turon/repo/beast/src/test/resources/features/common/Login2.feature:13	Passed	1	0
+file:///D:/Users/maciej.turon/repo/beast/src/test/resources/features/common/Login.feature:13	Passed	1	0

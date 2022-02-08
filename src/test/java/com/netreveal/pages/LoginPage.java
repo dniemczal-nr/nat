@@ -18,7 +18,7 @@ public class LoginPage extends BasePage<LoginPage> {
     @FindBy(xpath = "//input[@name = 'password']")
     private WebElement passwordField;
 
-    @FindBy(xpath = "//button[@type = 'submit']")
+    @FindBy(xpath = "//input[@type = 'submit']")
     private WebElement loginButton;
 
     @FindBy(xpath = "//input[@value='Login']")
@@ -40,7 +40,7 @@ public class LoginPage extends BasePage<LoginPage> {
     private WebElement swaSimulationLoginTextISP;
 
     protected Waits waits = new Waits();
-    private Utils utils = new Utils();
+    private final Utils utils = new Utils();
 
     public static LoginPage initLoginPage() {
         return new LoginPage();

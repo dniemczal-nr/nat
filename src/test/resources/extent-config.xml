@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<extentreports>
+    <configuration>
+        <encoding>UTF-8</encoding>
+        <documentTitle>Cucumber Extent Reports - v1.0.0</documentTitle>
+        <reportName>DNB - Automated Tests Report</reportName>
+        <reportHeadline>- v1.0.0</reportHeadline>
+
+        <!--        <scripts>
+                    <![CDATA[
+                $(document).ready(function() {
+                    var omitTags = ['@P1','@P2','@P3','@all'];
+                    var categryList = document.getElementById('category-toggle');
+                    var links = categryList.getElementsByTagName('a');
+                    var noLinks = categryList.getElementsByTagName('a').length-2;
+                    var removed = 0;
+                    for (var i = 0; i < noLinks; i++) {
+                        if (omitTags.indexOf(links[i-removed].textContent) == -1) {
+                            categryList.removeChild(categryList.children[i-removed]);
+                            removed = removed + 1;
+                        }
+                    }
+                    links = categryList.getElementsByTagName('a');
+                    for (var i = 0; i < 3; i++) {
+                        for (var j = 0; j < 3; j++) {
+                            if (links[j].textContent > links[j+1].textContent) {
+                                var a = links[j].textContent;
+                                links[j].textContent=links[j+1].textContent;
+                                links[j+1].textContent=a;
+                            }
+                        }
+                    }
+                });
+              ]]>
+                </scripts>-->
+
+    </configuration>
+</extentreports>

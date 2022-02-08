@@ -222,8 +222,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isNewMinorGroupLinked() {
-        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -242,8 +242,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isExistingMinorGroupLinked() {
-        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("firstAvailableMinorGroupName") + "')]";
+        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'" + scenarioDataContainer
+                .getValue("firstAvailableMinorGroupName") + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -294,8 +294,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         while (!found) {
             By firstNotLockedCase = By.xpath("(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
                     + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]");
-            By firstCase = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
-                    + "'CASE_NAME')]/a)[1]");
+            By firstCase = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' ')," + "'CASE_NAME')]/a)[1]");
             waits.waitForElementToBeClickable(firstCase);
             while (!utils.isElementPresent(firstNotLockedCase)) {
                 waits.waitForElementToBeClickableAndClick(nextResultPage);

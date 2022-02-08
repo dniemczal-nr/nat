@@ -1,0 +1,67 @@
+#macro( stringArray $array ){#foreach( $element in $array )"$element"#if( $foreach.hasNext ), #end#end}#end
+
+import cucumber.api.testng.AbstractTestNGCucumberTests;
+import com.frameworkium.core.ui.tests.BaseUITest;
+import cucumber.api.CucumberOptions;
+import cucumber.api.testng.CucumberFeatureWrapper;
+import cucumber.api.testng.PickleEventWrapper;
+import cucumber.api.testng.TestNGCucumberRunner;
+import org.openqa.selenium.Dimension;
+import org.testng.annotations.*;
+import java.io.File;
+
+@Test
+@CucumberOptions(
+strict = $strict,
+features = {"$featureFile"},
+plugin = {"com.netreveal.report.ReportPlugin"},
+monochrome = ${monochrome},
+glue = #stringArray($glue))
+
+public class $className extends BaseUITest {
+
+    private TestNGCucumberRunner testNGCucumberRunner =
+            new TestNGCucumberRunner(this.getClass());
+
+//    @BeforeClass
+//    public  static void setup() {
+//        ExtentProperties extentProperties = ExtentProperties.INSTANCE;
+//        extentProperties.setExtentXServerUrl("http://localhost:1337");
+//        extentProperties.setProjectName("TestNGProject");
+//        extentProperties.setReportPath("output/myreport.html");
+//    }
+
+    @AfterClass
+    public static void teardown() {
+//        Reporter.loadXMLConfig(new File("src/test/resources/extent-config.xml"));
+//        Reporter.setTestRunnerOutput("Sample test runner output message");
+    }
+
+    // Runs Cucumber feature
+    @Test(groups = {"cucumber"}, dataProvider = "features")
+    public void ${className}_feature(PickleEventWrapper pickleEvent, CucumberFeatureWrapper cucumberFeature) throws Throwable {
+        this.testNGCucumberRunner.runScenario(pickleEvent.getPickleEvent());
+    }
+
+    @DataProvider
+    public Object[][] features() {
+        return this.testNGCucumberRunner.provideScenarios();
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void tearDownClass() {
+        testNGCucumberRunner.finish();
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void afterMethod() {
+        try {
+           tearDownDriver();
+        } catch (Exception ex) {
+            if (getDriver() != null) {
+                getDriver().close();
+                getDriver().quit();
+            }
+        }
+    }
+}

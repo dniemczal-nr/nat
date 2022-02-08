@@ -144,8 +144,8 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         String output = today.substring(0, 1).toUpperCase() + today.substring(1);
         System.out.println(output);
         String todayNextButton = "//form[contains(@onsubmit,'" + output + "')]//span[contains(@class,'chevron-right')]";
-        String path = "//td[contains(@class,'Task')]//a[contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//td[contains(@class,'Task')]//a[contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         boolean isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
         System.out.println(path);
         if (!isNextPagePresent) {
@@ -212,20 +212,20 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         waits.waitForElementVisibility(getHeader());
         String path;
         if (utils.isElementPresent(firstMondayTask)) {
-            path = "//td[@class='cell_EIM_Task_urlLink']/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+            path = "//td[@class='cell_EIM_Task_urlLink']/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("taskDescription") + "')]";
         } else if (utils.isElementPresent(firstTuesdayTask)) {
-            path = "//td[@class='cell_EIM_Task_urlLinkTue']/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+            path = "//td[@class='cell_EIM_Task_urlLinkTue']/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("taskDescription") + "')]";
         } else if (utils.isElementPresent(firstWednesdayTask)) {
-            path = "//td[@class='cell_EIM_Task_urlLinkWedn']/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+            path = "//td[@class='cell_EIM_Task_urlLinkWedn']/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("taskDescription") + "')]";
         } else if (utils.isElementPresent(firstThursdayTask)) {
-            path = "//td[@class='cell_EIM_Task_urlLinkThur']/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+            path = "//td[@class='cell_EIM_Task_urlLinkThur']/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("taskDescription") + "')]";
         } else {
-            path = "//td[@class='cell_EIM_Task_urlLinkFri']/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("taskDescription") + "')]";
+            path = "//td[@class='cell_EIM_Task_urlLinkFri']/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("taskDescription") + "')]";
         }
         return utils.isElementPresent(By.xpath(path));
     }
@@ -273,8 +273,8 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         while (!found) {
             waits.waitForElementVisibility(listOfTaskSection);
             Thread.sleep(2000);
-            String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("sampleText") + "')]";
+            String path = "//td[contains(@class,'Task')]/a[contains(text(),'" + scenarioDataContainer
+                    .getValue("sampleText") + "')]";
             found = utils.isElementPresent(By.xpath(path));
             if (found) {
                 waits.waitForElementToBeClickableAndClick(By.xpath(path));
@@ -330,8 +330,8 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     }
 
     public boolean isTaskDescriptionContainsTextEnteredDuringUpdating() {
-        String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'" + scenarioDataContainer
+                .getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 

@@ -1,7 +1,9 @@
 package com.frameworkium.bdd;
 
 import io.cucumber.plugin.ConcurrentEventListener;
-import io.cucumber.plugin.event.*;
+import io.cucumber.plugin.event.EventPublisher;
+import io.cucumber.plugin.event.Status;
+import io.cucumber.plugin.event.TestStepFinished;
 import io.qameta.allure.Allure;
 import io.qameta.allure.AllureLifecycle;
 import org.openqa.selenium.OutputType;
@@ -23,8 +25,7 @@ public class AllureScreenshotListener implements ConcurrentEventListener {
     private void handleTestStepFinished(final TestStepFinished event) {
         if (event.getResult().getStatus() == Status.FAILED) {
             try {
-                byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
-                        .getScreenshotAs(OutputType.BYTES);
+                byte[] screenshot = ((TakesScreenshot) get().getWebDriver()).getScreenshotAs(OutputType.BYTES);
                 byte[] source = get().getWebDriver().getPageSource().getBytes();
                 allureLifecycle.addAttachment("Screenshot_", "image/png", "png", screenshot);
                 allureLifecycle.addAttachment("PageSource_", "text/html", "html", source);

@@ -11,7 +11,7 @@ import java.util.Properties;
 public class Queries {
 
     protected static final Logger log = LoggerFactory.getLogger(Queries.class);
-    private static Properties props = new Properties();
+    private static final Properties props = new Properties();
 
     public static Properties getQueries() throws SQLException, IOException {
         InputStream is = Queries.class.getClassLoader().getResourceAsStream("queries.properties");

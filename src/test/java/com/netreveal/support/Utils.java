@@ -6,21 +6,19 @@ import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
+import org.apache.commons.configuration.PropertiesConfiguration;
 import org.apache.commons.io.FileUtils;
-import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Path;
-import java.sql.Timestamp;
-import java.time.LocalDate;
-import java.util.*;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -32,26 +30,47 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Path;
+import java.sql.Timestamp;
+import java.time.LocalDate;
+import java.util.*;
 
 import static java.lang.Thread.sleep;
 
+@SuppressWarnings("unused")
 public class Utils extends BasePage<Utils> {
 
-    private Waits waits = new Waits();
-    private Hashtable<String, String> replacementContainer = new Hashtable<>();
-    private Properties locatorProperties = new Properties();
-    private Properties configurationProperties = new Properties();
+    private final Waits waits = new Waits();
+    private final Hashtable<String, String> replacementContainer = new Hashtable<>();
+    private final Properties locatorProperties = new Properties();
+    private final Properties configurationProperties = new Properties();
+    private int failed = 0;
+    private int passed = 0;
+    private static final Integer DEFAULT_TIME_OUT = 15;
 
     public Utils() {
         String appVersion = System.getProperty("appVersion");
         String baseLocatorsFile = "config/generic/locators.properties";
         String projectTestPropertiesFile = "config/generic/projectConfiguration.properties";
+        String projecttestPropertiesFile = "projectConfiguration.properties";
+        String projectLocatorsFile = "projectLocators.properties";
+        @SuppressWarnings("unused") String testPropertiesFile = "configuration.properties";
 
         try {
             InputStream inputStream = getClass().getClassLoader().getResourceAsStream(baseLocatorsFile);
             locatorProperties.load(inputStream);
         } catch (Exception e) {
             logger.error("Base locators file was not found.");
+        }
+
+        try {
+            InputStream inputStream = getClass().getClassLoader().getResourceAsStream(projectLocatorsFile);
+            Properties projectDedicatedProperties = new Properties();
+            projectDedicatedProperties.load(inputStream);
+            locatorProperties.putAll(projectDedicatedProperties);
+        } catch (Exception e) {
+            logger.info("Project locators file was not found.");
         }
 
         if (System.getProperty("appVersion") != null) {
@@ -75,7 +94,50 @@ public class Utils extends BasePage<Utils> {
         } catch (Exception e) {
             logger.info("Project configuration file was not found.");
         }
+
+        if (System.getProperty("appVersion") != null) {
+            Properties appDedicatedProperties = new Properties();
+            String appDedicatedLocatorsFile = String.format("locators_%1$s.properties", appVersion);
+            InputStream dedicatedPropStream = getClass().getClassLoader().getResourceAsStream(appDedicatedLocatorsFile);
+
+            try {
+                appDedicatedProperties.load(dedicatedPropStream);
+                locatorProperties.putAll(appDedicatedProperties);
+            } catch (Exception e) {
+                logger.info(String.format("Locators file for app version = %1$s was not found.", appVersion));
+            }
+        }
+
+        // Read core test properties
+
+        // Read core test properties
+        // Read all project locator properties
+        try {
+            InputStream inputStream = getClass().getClassLoader().getResourceAsStream(projecttestPropertiesFile);
+            Properties projectDedicatedProperties = new Properties();
+            projectDedicatedProperties.load(inputStream);
+            configurationProperties.putAll(projectDedicatedProperties);
+        } catch (Exception e) {
+            logger.info("Project configuration file was not found.");
+        }
     }
+
+    public void increaseFailed() {
+        failed++;
+    }
+
+    public void increasePassed() {
+        passed++;
+    }
+
+    public int getFailed() {
+        return failed;
+    }
+
+    public int getPassed() {
+        return passed;
+    }
+
 
     public String getVariable(String variable) {
         return replacementContainer.get(variable);
@@ -110,29 +172,77 @@ public class Utils extends BasePage<Utils> {
 
     public int getRowNumber(String rowNumber) throws Throwable {
         //ROW_NUMBER is predefined variable to store row number in replacement container
-        if (rowNumber.contains("ROW_NUMBER")) {
+        /* if (rowNumber.contains("ROW_NUMBER")) {
             String temp = getVariable("ROW_NUMBER");
             if (temp != null) {
                 return Integer.parseInt(temp);
             } else {
                 throw new NoSuchFieldException("No variable: ROW_NUMBER in replacement container");
             }
-        } else {
-            return Integer.parseInt(rowNumber);
-        }
+        } else {*/
+        return Integer.parseInt(getOrConvertValue(rowNumber));
+        //}
     }
 
     public String getOrConvertValue(String variable) throws NoSuchFieldException {
-        if (variable.endsWith("->")) {
-            String temp = getVariable(variable.replace("->", ""));
+        //if variable has format ALERT_ID-> it means this is variable from replacement container
+        if (variable.matches("\\[(.*?)]")) {
+            String temp = getVariable(variable.replaceAll("\\[(.*?)]", "$1"));
             if (temp != null) {
                 return temp;
             } else {
-                throw new NoSuchFieldException("No variable: " + variable.replace("->", "")
-                        + " in replacement container");
+                throw new NoSuchFieldException(
+                        "No variable: " + variable.replaceAll("\\[(.*?)]", "$1") + " in replacement container");
             }
         } else {
             return variable;
+        }
+    }
+
+    /**
+     * It waits for the WebElement specified by locator until timeout expires. The timeOut can be set by the TIME_OUT
+     * replacement container variable if exists otherwise defaultTimeOut is used
+     *
+     * @param locator By
+     * @return WebDriverWait
+     */
+    public WebElement waitForElementVisibility(By locator) throws NoSuchElementException {
+        try {
+            String temp = getVariable("TIME_OUT");
+            int timeOut = DEFAULT_TIME_OUT;
+            if (temp != null) {
+                timeOut = Integer.parseInt(temp);
+            }
+            return new WebDriverWait(driver, timeOut).until(ExpectedConditions.presenceOfElementLocated(locator));
+        } catch (Exception e) {
+            if (e instanceof NoSuchElementException) {
+                // not found
+                throw new NoSuchElementException(
+                        "[BEAST can't locate the element: " + locator.toString() + "]/n " + e.getMessage());
+            } else {
+                throw e;
+            }
+        }
+    }
+
+    /**
+     * It waits for the WebElement specified by locator until defined timeout expires
+     *
+     * @param locator By
+     * @param timeOut e.g. timeOut=10 sec
+     * @return WebDriverWait
+     */
+    public WebElement waitForElementVisibility(By locator, Integer timeOut) {
+        try {
+            return new WebDriverWait(driver, timeOut).until(ExpectedConditions.presenceOfElementLocated(locator));
+        } catch (Exception e) {
+            if (e instanceof NoSuchElementException) {
+                // not found
+                throw new NoSuchElementException(
+                        "[BEAST can't locate the element: " + locator.toString() + "]/n " + e.getMessage());
+            } else {
+                throw e;
+            }
         }
     }
 
@@ -144,29 +254,63 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void callScreen(String menuOption) {
-        List<String> menuPath = new ArrayList<String>(Arrays.asList(menuOption.split("->")));
-        String lastElementXpath = "//nav//li[contains(.,\'" + menuPath.get(0) + "\')]";
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         for (int i = 0; i <= menuPath.size() - 1; i++) {
             if (i == 0) {
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
-            } else if (i == menuPath.size() - 1) { // last menu option must be clicked
-                WebElement menuElement = driver.findElement(By.xpath(lastElementXpath));
-                hoverActionForElement(menuElement, lastElementXpath);
-                lastElementXpath += "//a[contains(.,\'" + menuPath.get(i) + "\')]";
-
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
-                WebElement lastMenuElement = driver.findElement(By.xpath(lastElementXpath));
-
-                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", lastMenuElement);
-                waits.waitForElementToBeClickable(lastMenuElement);
-                lastMenuElement.click();
+                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
+                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
+                clickActionForElement(menuElement, menuPath.get(i + 1));
             } else {
-                WebElement menuElement = driver.findElement(By.xpath(lastElementXpath));
-                hoverActionForElement(menuElement, lastElementXpath);
-                lastElementXpath += "//li[contains(.,\'" + menuPath.get(i) + "\')]";
-                waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
+                By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
+                        + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
+                waits.waitForElementToBeClickable(submenuItem);
+                WebElement menuElement = driver.findElement(submenuItem);
+                if (i == menuPath.size() - 1) {  // last menu option must be clicked
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                    waits.waitForElementToBeClickable(menuElement);
+                    menuElement.click();
+                } else {
+                    clickActionForElement(menuElement, menuPath.get(i + 1));
+                }
             }
         }
+    }
+
+    public void logoutFromApplication() {
+        waits.waitForElementToBeClickableAndClick(By.linkText("Logout"));
+    }
+
+    public void goToHomepage() {
+        waits.waitForElementToBeClickableAndClick(By.linkText("Home Page"));
+    }
+
+    /**
+     * When the main menu is opened, it checks if menu option is visible.
+     *
+     * @param menuOption e.g. menuOpiton="Level_0{@code ->}Level_1{@code ->}Level_2" e.g.
+     * menuOpiton="Administration{@code ->}Authentication{@code ->}Users"
+     */
+    public boolean isScreenVisible(String menuOption) {
+        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
+        String menuMainLoc = getLocatorPropValue("XPATH_MENU_MAIN");
+        String menuItemLoc = getLocatorPropValue("XPATH_MENU_ITEM");
+
+        WebElement menuMainElement = waitForElementVisibility(By.xpath(menuMainLoc));
+        String xpath = String.format(menuItemLoc, menuPath.get(0));
+        for (int i = 0; i <= menuPath.size() - 1; i++) {
+            List<WebElement> elements = menuMainElement.findElements(By.xpath(xpath));
+            if (elements.isEmpty()) {
+                return false;
+            }
+            WebElement menuElement = menuMainElement.findElement(By.xpath(xpath));
+            if (i == menuPath.size() - 1) {  // last menu option
+                return true;
+            } else {
+                clickActionForElement(menuElement, menuPath.get(i + 1));
+                xpath += String.format(menuItemLoc, menuPath.get(i + 1));
+            }
+        }
+        return false;
     }
 
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
@@ -184,11 +328,15 @@ public class Utils extends BasePage<Utils> {
     }
 
     public String findMessage(String fileName, String messageToFind, String searchType) throws Throwable {
+
         StringWriter sw = new StringWriter();
         String xpath;
+
         if (searchType.equalsIgnoreCase("number")) {
+            // we search for message number
             xpath = ".//Message[position()=" + getOrConvertValue(messageToFind) + "]";
         } else if (searchType.equalsIgnoreCase("id")) {
+            // we search for message number
             xpath = ".//Message/Id[contains(text(),'" + getOrConvertValue(messageToFind) + "')]/..";
         } else {
             throw new IllegalArgumentException("searchType=[" + searchType + "] is illegal!");
@@ -205,9 +353,12 @@ public class Utils extends BasePage<Utils> {
             throw new NoSuchElementException("Message[" + getOrConvertValue(messageToFind) + "] not found: ");
         }
         if (searchType.equalsIgnoreCase("number")) {
-            String id = ((NodeList) xPath.compile(".//Id").evaluate(node,
-                    XPathConstants.NODESET)).item(0).getTextContent();
-            id = id.replaceAll("(\\r|\\n|\\t)", "").trim();
+            String id = ((NodeList) xPath.compile(".//Id").evaluate(node, XPathConstants.NODESET)).item(0)
+                    .getTextContent();
+            // simple normalization
+            id = id.replaceAll("([\\r\\n\\t])", "").trim();
+            // store message id in RC
+            //putVariable("MESSAGE_ID_" + getOrConvertValue(messageToFind), id);
             putVariable("MESSAGE_ID", id);
         }
         return sw.toString();
@@ -224,15 +375,14 @@ public class Utils extends BasePage<Utils> {
             if (inputStream != null) {
                 prop.load(inputStream);
             } else {
-                throw new FileNotFoundException("property file '"
-                        + propFileName
-                        + "' not found in the path:"
-                        + propFileName);
+                throw new FileNotFoundException(
+                        "property file '" + propFileName + "' not found in the path:" + propFileName);
             }
             result = prop.getProperty(propertyName);
         } catch (Exception e) {
             System.out.println("Exception: " + e);
         } finally {
+            assert inputStream != null;
             inputStream.close();
         }
         return result;
@@ -301,6 +451,27 @@ public class Utils extends BasePage<Utils> {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    /**
+     * It sets the property with name and value into the file in WORKSPACE directory.
+     *
+     * @param propertyName e.g. propertName="P1_TOTAL"
+     * @param propertyValue e.g. propertyValue="6"
+     * @param fileName e.g. fileName="test_results.txt"
+     * @throws Throwable exception
+     */
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    public void putPropertyValue(String propertyName, String propertyValue, String fileName) throws Throwable {
+
+        String propFileName = new File(System.getProperty("workspace") + "/" + fileName).getCanonicalPath();
+        File propertyFile = new File(propFileName);
+        if (!propertyFile.exists()) {
+            propertyFile.createNewFile();
+        }
+        PropertiesConfiguration config = new org.apache.commons.configuration.PropertiesConfiguration(propFileName);
+        config.setProperty(propertyName, propertyValue);
+        config.save();
     }
 
     public void unzip(String source, String destination, String password) {
@@ -377,8 +548,9 @@ public class Utils extends BasePage<Utils> {
     }
 
     public void debuggingHighlightElement(WebElement element) {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].set Attribute(arguments[1], arguments[2])",
-                element, "style", "border: 2px solid yellow; color: yellow; font-weight: bold;");
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].set Attribute(arguments[1], arguments[2])", element, "style",
+                        "border: 2px solid yellow; color: yellow; font-weight: bold;");
     }
 
     public String getTextWithUniqueTimestamp(String text) {
@@ -386,14 +558,12 @@ public class Utils extends BasePage<Utils> {
         if (text.equals("")) {
             return timestamp.toString();
         } else {
-            String result = text + " " + timestamp.toString();
-            return result;
+            return text + " " + timestamp.toString();
         }
     }
 
     public String getSampleDate() {
-        String date = "30/04/2025 00:00:00";
-        return date;
+        return "30/04/2025 00:00:00";
     }
 
 
@@ -416,13 +586,13 @@ public class Utils extends BasePage<Utils> {
             return driver.findElement(By.xpath(getLocatorPropValue("XPATH_POPUPSECTION")));
         }
         try {
-            String xpath = ".//div[@aria-describedby='screenPopupContainer']//span[text()='"
-                    + sectionName + "']/../..//div[@class='sectionContent']/..";
+            String xpath = ".//div[@aria-describedby='screenPopupContainer']//span[text()='" + sectionName
+                    + "']/../..//div[@class='sectionContent']/..";
             waits.waitForElementVisibility(By.xpath(xpath));
             return driver.findElement(By.xpath(xpath));
         } catch (NoSuchElementException ex) {
-            String xpath = ".//div[@aria-describedby='screenPopupContainer']//span[contains(text(),'"
-                    + sectionName + "')]/../..//div[@class='sectionContent']/..";
+            String xpath = ".//div[@aria-describedby='screenPopupContainer']//span[contains(text(),'" + sectionName
+                    + "')]/../..//div[@class='sectionContent']/..";
             waits.waitForElementVisibility(By.xpath(xpath));
             return driver.findElement(By.xpath(xpath));
         }
@@ -430,6 +600,12 @@ public class Utils extends BasePage<Utils> {
 
     public WebElement getSectionById(String sectionId) {
         String xpath = ".//div[@id='" + sectionId + "']/ancestor::div";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        return driver.findElement(By.xpath(xpath));
+    }
+
+    public WebElement getFormName(String formName) {
+        String xpath = ".//form[@name='" + formName + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         return driver.findElement(By.xpath(xpath));
     }
@@ -485,5 +661,13 @@ public class Utils extends BasePage<Utils> {
         }
         Assert.fail(String.format("Configuration parameter with name %1$s was not found", configParameterName));
         return String.format("Configuration parameter with name %1$s was not found", configParameterName);
+    }
+
+    public void openPlusMinusIcon() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//span[text()='+/- Columns']"));
+    }
+
+    public void openLoadView() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//span[text()='Load View']"));
     }
 }
