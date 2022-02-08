@@ -291,7 +291,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public boolean isElementPresent(By by) {
-        return !driver.findElements(by).isEmpty();
+        return (driver.findElements(by).size() != 0);
     }
 
     public boolean isElementPresent(WebElement webElement) {

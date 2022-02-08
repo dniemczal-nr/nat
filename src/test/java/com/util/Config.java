@@ -121,6 +121,10 @@ public class Config {
         return getProperty(sUserDataAdminPassword, false);
     }
 
+    public static String getUserDataDefaultPassword() {
+        return getProperty(sUserDataDefaultPassword, false);
+    }
+
     public static String getUserDataAmlAnalystUsername() {
         return getProperty(sUserDataAmlAnalystUsername, false);
     }

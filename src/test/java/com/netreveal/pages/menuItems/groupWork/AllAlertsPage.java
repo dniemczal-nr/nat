@@ -665,4 +665,34 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         String path = "//div[contains(@class,'success')][contains(text(),'" + label + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
+
+    public void assignFirstNotLockedAlertToMeUsingHyperlink() {
+        boolean found = false;
+        while (!found) {
+            for (int i = 1; i < 21; i++) {
+                String firstNotLockedAlertPath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]"
+                        + "/td[contains(@class,'ROW_LOCK')][not(.//img)]";
+                String firstNotLockedAssignToMePath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]"
+                        + "//a[contains(text(),'Assign to me')]";
+                waits.waitForElementToBeClickable(firstAlert);
+                if (!utils.isElementPresent(By.xpath(firstNotLockedAlertPath)) && i == 20) {
+                    waits.waitForElementToBeClickableAndClick(nextResultPage);
+                } else if (utils.isElementPresent(By.xpath(firstNotLockedAlertPath))
+                        && utils.isElementPresent(By.xpath(firstNotLockedAssignToMePath))) {
+                    getAlertId(i);
+                    waits.waitForElementToBeClickableAndClick(By.xpath(firstNotLockedAssignToMePath));
+                    found = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    private String getAlertId(int i) {
+        Thread currentThread = Thread.currentThread();
+        String alertId = driver.findElement(By.xpath("//table/tbody/tr["
+                + i + "]//td[contains(@class,'ALERT_IDENTIFIER')]/a")).getText();
+        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
+        return alertId;
+    }
 }

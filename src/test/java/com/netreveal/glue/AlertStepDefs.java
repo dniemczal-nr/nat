@@ -150,4 +150,42 @@ public class AlertStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkEmployeeToCurrentCaseIcon();
     }
+
+    @Then("^I assert that description field contains data entered during edition on Alert Details Page$")
+    public void iAssertThatDescriptionFieldContainsDataEnteredDuringEditionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isTextEnteredDuringEditionPresent()).isTrue();
+    }
+
+    @Then("I assert that {string} field contains data entered during edition on Alert Details Page")
+    public void iAssertThatFieldContainsDataEnteredDuringEditionOnAlertDetailsPage(String fieldName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isDataEnteredDuringEditionPresent(fieldName)).isTrue();
+    }
+
+    @When("I edit Alert {string} field on Alert Details Page")
+    public void iEditAlertFieldOnAlertDetailsPage(String fieldName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.editAlertField(fieldName);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I assign first not locked Alert to me \\(using hyperlink) on Alert Details Page")
+    public void iAssignFirstNotLockedAlertToMeUsingHyperlinkOnAlertDetailsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignFirstNotLockedAlertToMeUsingHyperlink();
+    }
+
+    @When("I make sure that information about assignment is visible on Alert Details Page")
+    public void iMakeSureThatInformationAboutAssignmentIsVisibleOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+        alertDetailsManualPage.makeSureThatPeopleAndDatesSectionIsOpen();
+    }
+
+    @Then("I assert that Alert is assigned to user {string} on Alert Details Page")
+    public void iAssertThatAlertIsAssignedToUserOnAlertDetailsPage(String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectAssignmentPresent(user)).isTrue();
+    }
 }
