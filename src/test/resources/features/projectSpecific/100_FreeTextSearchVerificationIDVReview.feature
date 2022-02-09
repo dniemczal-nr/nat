@@ -1,19 +1,17 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_001_CDD_Free Text Search Verifiation_Customers_IDV-Reveiw" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-Project Specific - 100 - Free Text Search Verification - Customers - IDV-Review
-
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCdd
 @PRO_100_FreeTextSearchVerification
 @BHFSGEP-2744
 @screenshot
 
-Feature Project Specific - 100 - Free Text Search Verification - Customers-IDV-Review
+Feature: Project Specific - 100 - Free Text Search Verification - Customers-IDV-Review
 
-  Background
+  Background:
     Given I open NetReveal Environment
 
-  Scenario Outline Free Text Search Verification - Customers
+  Scenario Outline: Free Text Search Verification - Customers
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I click element by id: "search-button"
