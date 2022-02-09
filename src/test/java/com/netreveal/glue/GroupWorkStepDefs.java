@@ -93,6 +93,35 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am searching for all alerts in status \"(.*)\" and type \"(.*)\" on All Alerts Page$")
+    public void iAmSearchingForAllAlertsInStatusAndType(String status, String type) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField("A%");
+        allAlertsPage.openAdditionalAttributesSection();
+        allAlertsPage.selectType(type);
+        allAlertsPage.selectStatus(status);
+        allAlertsPage.clickSearch();
+    }
+
+    @When("^I am searching for all alerts with type \"(.*)\" on All Alerts Page$")
+    public void iAmSearchingForAllAlertsWithType(String type) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.fillSearchAlertIdField("A%");
+        allAlertsPage.openAdditionalAttributesSection();
+        allAlertsPage.selectType(type);
+        allAlertsPage.clickSearch();
+    }
+
+
+    @Then("^I assert that status selection contain status \"(.*)\" on All Alerts Page$")
+    public void iAssertThatStatusSelectionContainStatusOnAllAlerts(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openAdditionalAttributesSection();
+        allAlertsPage.selectStatus(status);
+    }
+
     @When("^I open alert in status \"(.*)\" on All Alerts Page$")
     public void iOpenAlertInStatusOnAllAlertsPage(String status) {
         allAlertsPage.openAlertInStatus(status);

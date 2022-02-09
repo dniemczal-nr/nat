@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@PRO_001_CddInfoListsCountryRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SOG_001_WFReaffecter" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsWorkflow
-@SOG_001_WAReaffecter
+@SOG_001_WFReaffecter
 @screenshot
 
 Feature: Sogecap Specific - 001 - Workflow Action Reaffecter - Verify if workflow action Reaffecter is configured correctly in the system
@@ -15,9 +15,11 @@ Feature: Sogecap Specific - 001 - Workflow Action Reaffecter - Verify if workflo
     And I am on Main Menu
     And I open menu item: "Group Work->All Alert"
     And I am searching for all alerts in status "En cours d'examen" on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     And I select key action type: "Réaffecter"
     Then I assert that Alert status is "Réaffecter"
 
     Examples:
       | user              |
+      | admin             |
       | test_analyste_lab |
