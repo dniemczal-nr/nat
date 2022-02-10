@@ -1369,7 +1369,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
-    @When("I select key action {string} on Alert Details Page")
+    @When("I select key action \"(.*)\" on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectKeyAction(keyAction);
