@@ -15,17 +15,17 @@ Feature: Project Specific - 101 - Free Text Search Verification - Customers - ID
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Administration->Authorisation->Domains"
-    Then I see value: "CDD - IDV" in field: "ab-icon ab-icon-/netreveal/imgs/WorkItems.png"
-    And I open menu item: "Groupwork->All Alerts->Supplementary Attributes"
-    And I click element by id: "EIM_AlertsSearch__EIM__AllAlerts_SupplementaryAttributes"
-    Then I see value: "Type/Sub-Type" in field: "ab-label"
-    When I click element by id: "EIM_AlertsSearch__DOMAIN_ID"
-    And I select value: "CDD - IDV" to combobox field with Id: "EIM_AlertsSearch__DOMAIN_ID"
-    And I click element by id: "search-submit-button"
-    And I select the first available Alert ID on Matching Alerts Page
-    And I click on link with text: "A2201037522"
-    Then I see toggle header with status: "CDDBHFS__IDVAlertDetails_v32tab"
-
+    Then I see link with text: "CDD - IDV"
+    When I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
+    And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
+    And I am searching for all alerts on All Alerts Page
+    Then I see value: "CDD - IDV" in field: " DOMAIN_CODE"
+    When I am on Main Menu
+    And I open menu item: "My Work->My Alerts->Create Alert"
+    And I click element by id: "EIM_ChangeAlertType__DOMAIN_ID"
+    Then I do not see field: "CDD - IDV"
 
     Examples:
       | user  |
