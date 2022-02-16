@@ -14,10 +14,10 @@ Feature: Sogecap Specific - 002 - Workflow Action Alert Statuses - Verify if wor
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alert"
-    Then I assert that status selection contain status "Nouvelle Alerte" on All Alerts Page
-    And I assert that status selection contain status "En cours d'examen" on All Alerts Page
+    Then I assert that status selection contain status "New" on All Alerts Page
+    And I assert that status selection contain status "Under Investigation" on All Alerts Page
     And I assert that status selection contain status "Clôturée lettre procureur" on All Alerts Page
-    And I assert that status selection contain status "Clôturée DS" on All Alerts Page
+    And I assert that status selection contain status "Close DS" on All Alerts Page
     And I assert that status selection contain status "Clôturée mise sous surveillance" on All Alerts Page
     And I assert that status selection contain status "Clôturée sans suite" on All Alerts Page
 

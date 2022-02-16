@@ -14,7 +14,7 @@ Feature: Sogecap Specific - 003 - Workflow Action Disable action of Linking to t
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alert"
-    And I am searching for all alerts with type "AML - Suspicious Activity" on All Alerts Page
+    And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I do not see button with label: "Link to New Case"
     And I do not see button with label: "Link to Current Case"
