@@ -2086,4 +2086,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String noteTitletime = driver.findElement(By.xpath(elementXpath)).getText();
         noteTitletime.contains(pageDatetime);
     }
+
+    @When("I click first link on table with id: \"([^\"]*)\"$")
+    public void iClickfirstlinkTableWithId(String tableId) {
+        By elementXpath = By.xpath("(//table[@id= '"
+                + tableId + "')]//a)[1]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
 }
