@@ -23,8 +23,10 @@ Feature: Project Specific - 102 - QA WLM - WLM_External watch lists_Dow Jones - 
     Then I assert that the title of the page contains: "Dow Jones List Manager Edit Column"
     When I click on link with text: "Column Name"
     And I click element by id: "back"
+    And I scroll to element with id: "sys_wlm_section_ListDataNewtab"
     Then I click first link on table with id: "sys_wlm_section_ListDataNew_listTable"
     And I assert that the title of the page contains: "Dow Jones Manager Watch Person details"
+    And I see link with text: "FPFA Watch Person Details"
 
     Examples:
       | user  |

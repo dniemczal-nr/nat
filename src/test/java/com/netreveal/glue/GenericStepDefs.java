@@ -2090,7 +2090,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("I click first link on table with id: \"([^\"]*)\"$")
     public void iClickfirstlinkTableWithId(String tableId) {
         By elementXpath = By.xpath("(//table[@id= '"
-                + tableId + "')]//a)[1]");
+                + tableId + "']//a)[1]");
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 }
