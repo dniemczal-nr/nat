@@ -18,7 +18,7 @@ Feature: Project Specific - 101 - New domain 'CDD - IDV' for ID&V alerts
     Then I see link with text: "CDD - IDV"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I am searching for all alerts on All Alerts Page
     Then I see value: "CDD - IDV" in field: " DOMAIN_CODE"
