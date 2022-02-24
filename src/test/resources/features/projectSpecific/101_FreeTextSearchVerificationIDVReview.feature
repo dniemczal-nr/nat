@@ -21,7 +21,7 @@ Feature: Project Specific - 101 - New domain 'CDD - IDV' for ID&V alerts
     And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I am searching for all alerts on All Alerts Page
-    Then I see value: "CDD - IDV" in field: " DOMAIN_CODE"
+    Then I see value: "CDD - IDV" in field: "DOMAIN_CODE sorting_1"
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I click element by id: "EIM_ChangeAlertType__DOMAIN_ID"
