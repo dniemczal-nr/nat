@@ -999,7 +999,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
                 + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
                 + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
-                + fieldName + "' and text()='" + value + "']";
+                + fieldName + "' and text()='" + value + "'] | .//div/a[@class='"
+                + fieldName + "']/span[text()='" + value + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         section.findElements(By.xpath(xpath));
     }
@@ -2091,6 +2092,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickfirstlinkTableWithId(String tableId) {
         By elementXpath = By.xpath("(//table[@id= '"
                 + tableId + "']//a)[1]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("^I click on link navigate to Page$")
+    public void iClickOnLinkNavigateToPage() {
+        By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 }
