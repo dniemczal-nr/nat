@@ -2100,4 +2100,31 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
+
+    @When("^I select assign to \"(.*)\" whom the alert will be assigned to from table$")
+    public void iSelectAssignToWhomTheAlertWillBeAssignedToFromTable(String assignName) {
+        boolean found = false;
+        String path = "(//td[contains(concat('',normalize-space(@class),' '),'ASSIGNED_TO sorting_1')]/a)";
+        int rowCount = driver.findElements(By.xpath(path)).size();
+        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
+                + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO sorting_1')]/a)[1]");
+        for (int row = 1; row < rowCount; row++) {
+            String path2 = " " + path + "[" + row + "]";
+
+            WebElement assigntopath = driver.findElement(By.xpath(path2));
+            found = utils.isElementPresent(By.xpath(path));
+            if (found) {
+                waits.waitForElementToBeClickableAndClick(assigntopath);
+                break;
+            }
+            break;
+        }
+    }
+
+    @When("^I see text: \"([^\"]*)\" in : \"([^\"]*)\"$")
+    public void iSeeTextIn(String text, String sectionName) throws Throwable {
+        String xpath = ".//table/tbody//tr"
+                + "/td[@class='" + sectionName + "' and text()='" + text + "']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
 }
