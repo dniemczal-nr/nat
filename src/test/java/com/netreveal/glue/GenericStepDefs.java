@@ -2104,7 +2104,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I select assign to \"(.*)\" whom the alert will be assigned to from table$")
     public void iSelectAssignToWhomTheAlertWillBeAssignedToFromTable(String assignName) {
         boolean found = false;
-        String path = "(//td[contains(concat('',normalize-space(@class),' '),'ASSIGNED_TO sorting_1')]/a)";
+        String path = "(//td[contains(concat('',normalize-space(@class),' '),'ASSIGNED_TO')]/a)";
         int rowCount = driver.findElements(By.xpath(path)).size();
         By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
                 + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO sorting_1')]/a)[1]");
@@ -2112,7 +2112,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             String path2 = " " + path + "[" + row + "]";
 
             WebElement assigntopath = driver.findElement(By.xpath(path2));
-            found = utils.isElementPresent(By.xpath(path));
+            found = utils.isElementPresent(By.xpath(path2));
             if (found) {
                 waits.waitForElementToBeClickableAndClick(assigntopath);
                 break;
@@ -2126,5 +2126,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//table/tbody//tr"
                 + "/td[@class='" + sectionName + "' and text()='" + text + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I click on select check box in row: \"([^\"]*)\" in table id: \"([^\"]*)\"$")
+    public void iClickOnSelectRowCheckBoXInRowInTableId(String rowNumber, String tableId) throws Throwable {
+        String xpath = ".//table[@id='" + tableId + "']/tbody/tr[" + rowNumber + "]";
+        WebElement tablepath = driver.findElement(By.xpath(xpath));
+        waits.waitForElementToBeClickableAndClick(tablepath);
     }
 }
