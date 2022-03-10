@@ -2097,7 +2097,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on link navigate to Page$")
     public void iClickOnLinkNavigateToPage() {
-        By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a");
+        By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a | //table/tbody/tr[2]/td[1]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
@@ -2133,5 +2133,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//table[@id='" + tableId + "']/tbody/tr[" + rowNumber + "]";
         WebElement tablepath = driver.findElement(By.xpath(xpath));
         waits.waitForElementToBeClickableAndClick(tablepath);
+    }
+
+    @When("^I see notification text: \"([^\"]*)\" in : \"([^\"]*)\"$")
+    public void iSeeNotificationTextIn(String text, String sectionName) throws Throwable {
+        String xpath = ".//div[contains(@class,'" + sectionName + "')][contains(text(),'" + text + "')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
     }
 }
