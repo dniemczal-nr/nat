@@ -35,5 +35,6 @@ Feature: Project Specific - 105 - ID&V Workflows: Status change from New to Unde
     And I see text: "Under Investigation" in : " TO_STATUS_RESOURCE_KEY"
 
     Examples:
-      | user               | id | performed by       |
-      | test-cddsupervisor | a% | test cddsupervisor |
+      | user                 | id | performed by         |
+      | test-cddsupervisor   | a% | test cddsupervisor   |
+      | test-cddinvestigator | a% | test cddinvestigator |

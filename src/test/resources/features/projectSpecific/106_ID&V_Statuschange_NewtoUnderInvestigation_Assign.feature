@@ -33,10 +33,20 @@ Feature: Project Specific - 106 - ID&V Workflows: Status change from New to Unde
     And I select value: "Other" from dropdown list with name: "REASON_CODE"
     And I select value: "Reassign in Absence" from dropdown list with name: "REASON_CODE"
     And I click element by id: "Save"
-    And I see notification text: "validation errors" in : "ab-notification error"
-    And I select value: "Alert Ready For Treatment" from dropdown list with name: "REASON_CODE"
+    Then I see notification text: "validation errors" in : "ab-notification error"
+    When I select value: "Alert Ready For Treatment" from dropdown list with name: "REASON_CODE"
     And I enter value: "<search>" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
+    And I click element by id: "Save"
+    Then I see notification text: "Workflow action completed" in : "ab-notification success"
+    Then I see link with text: "Under Investigation: Key Actions"
+    And I click icon button with hint: "Alert Audit Log"
+    Then I see text: "Assign" in : " ACTION_RESOURCE_KEY"
+    And I see text: "<performed by>" in : " PERFORMED_BY"
+    And I see text: "New" in : " FROM_STATUS_RESOURCE_KEY"
+    And I see text: "Under Investigation" in : " TO_STATUS_RESOURCE_KEY"
+    And I see text: "Alert Ready For Treatment" in : " REASON_RESOURCE_KEY"
 
     Examples:
-      | user               | id | performed by       | search             |
-      | test-cddsupervisor | a% | test cddsupervisor | test cddsupervisor |
+      | user                 | id | performed by       | search             |
+      | test-cddsupervisor   | a% | test cddsupervisor | test cddsupervisor |
+      | test-cddinvestigator |    |                    |                    |
