@@ -2124,7 +2124,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I see text: \"([^\"]*)\" in : \"([^\"]*)\"$")
     public void iSeeTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//table/tbody//tr"
-                + "/td[@class='" + sectionName + "' and text()='" + text + "']";
+                + "/td[@class='" + sectionName + "' and text()='" + text + "'] |"
+                + "//table/tbody/tr[1]/td[4]";
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
