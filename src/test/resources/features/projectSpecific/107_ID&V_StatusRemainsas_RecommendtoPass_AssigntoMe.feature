@@ -24,7 +24,7 @@ Feature: Project Specific - 107 - ID&V Workflows: Status Remains as 'Recommend t
     And I do not see button with label: "Assign to Me"
     And I select the first available alert on All Alerts Page
     Then I see link with text: "Recommend to Pass: Key Actions"
-    And I see value: "Assign To Me" in field: "textbutton left" in section name: "New: Key Actions"
+    And I see value: "Assign To Me" in field: "textbutton left" in section name: "Recommend to Pass: Key Actions"
     And I click element by id: "back"
     When I select assign to "Assign to me" whom the alert will be assigned to from table
     Then I see notification text: "Workflow action completed" in : "ab-notification success"

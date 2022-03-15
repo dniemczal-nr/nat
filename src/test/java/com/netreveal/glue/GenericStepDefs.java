@@ -2133,7 +2133,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickOnSelectRowCheckBoXInRowInTableId(String rowNumber, String tableId) throws Throwable {
         String xpath = ".//table[@id='" + tableId + "']/tbody/tr[" + rowNumber + "]";
         WebElement tablepath = driver.findElement(By.xpath(xpath));
-        waits.waitForElementToBeClickableAndClick(tablepath);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
     }
 
     @When("^I see notification text: \"([^\"]*)\" in : \"([^\"]*)\"$")
