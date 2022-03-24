@@ -16,10 +16,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
+import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.*;
 
 public class SvnClient {
@@ -41,6 +40,10 @@ public class SvnClient {
             }
         }
         return message;
+    }
+
+    public void checkIfMessageFromSvnIsNotEmpty(String filename) {
+        assertThat(!(getMessageFromFileFromSvn(filename)).isEmpty()).isTrue();
     }
 
     public String getMessageFromFileFromSvn(String filename) {
@@ -77,6 +80,28 @@ public class SvnClient {
             e.printStackTrace();
         }
         return content;
+    }
+
+    public List<MqMessage> getMessagesFromFileFromSvn(List<String> filenames) {
+        DAVRepositoryFactory.setup();
+        String directory = getSvnMessageDirectory();
+        List<MqMessage> mqMessages = new LinkedList<>();
+        try {
+            SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
+            ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username,
+                    password.toCharArray());
+            repository.setAuthenticationManager(authManager);
+            Map fileProperties = new HashMap();
+            Collection entries = repository.getDir("", -1, null, (Collection) null);
+            for (String name : filenames) {
+                mqMessages.add(new MqMessage(getFileContentFromSvn(entries,
+                        fileProperties, repository, name + ".xml")));
+            }
+        } catch (SVNException | IOException e) {
+            e.printStackTrace();
+        }
+        System.out.println(mqMessages);
+        return mqMessages;
     }
 
     public void createTxtFileAndFillItFromSvn(String filename, Path localPath, String remoteDirectory)

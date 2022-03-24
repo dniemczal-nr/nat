@@ -159,6 +159,14 @@ public class Config {
         return getProperty(sNordeaHostname, true);
     }
 
+    public static String getRtHostname() {
+        return getProperty(sRTHostname, true);
+    }
+
+    public static String getNordeaQaRtNorkomLogDirectory() {
+        return getProperty(sNordeaQaRtNorkomLogDirectory, true);
+    }
+
     public static String getNordeaBatchSwiftMessagesDirectory() {
         return getProperty(sNordeaBatchSwiftMessagesDirectory, true);
     }
@@ -637,6 +645,10 @@ public class Config {
 
     public static String getHeadlessMode() {
         return headlessMode;
+    }
+
+    public static String getMqRtQueueName() {
+        return getProperty(sMqRtQueueName, false);
     }
 
     public static String getMqUsername() {

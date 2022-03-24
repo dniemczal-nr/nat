@@ -692,7 +692,9 @@ public class Queries {
                     + "AND TYPE LIKE '%SWIFT-MX%'\n"
                     + "ORDER BY ALERT_DATE DESC\n"
                     + "FETCH FIRST 1 ROWS ONLY";
+            System.out.println(selectStr);
             ResultSet resultSet = stmt.executeQuery(selectStr);
+            System.out.println(resultSet);
             if (resultSet.next()) {
                 content = resultSet.getString("AT_CONTENT");
                 content = content.substring(1, content.length() - 1).replace('\u001D', ' ')
