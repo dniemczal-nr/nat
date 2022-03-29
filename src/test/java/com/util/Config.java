@@ -120,11 +120,11 @@ public class Config {
 
     public static String getSvnMessageDirectory() {
         return getProperty(sSVNMessageDirectory, false)
-                .replace("XX", getCurrentIterationNumber());
+                .replace("XX", getCurrentIterationNumber().replace("_", "."));
     }
 
     public static String getSvnMessageDirectory(String directory) {
-        return directory.replace("XX", getCurrentIterationNumber());
+        return directory.replace("XX", getCurrentIterationNumber().replace("_", "."));
     }
 
     public static String getSvnSmbdTestdataDirectory() {
