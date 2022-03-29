@@ -23,7 +23,7 @@ Feature: Project Specific - 114 - ID&V Workflows: Status change from Recommend t
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     Then I see link with text: "Recommend to Fail: Key Actions"
-    And I see value: "Close Fail" in field: "textbutton left" in section name: "Recommend to Pass: Key Actions"
+    And I see value: "Close Fail" in field: "textbutton left" in section name: "Recommend to Fail: Key Actions"
     When I click element by id: "BHFSIDV__uCloseFailFromRecommendToFail"
     And I select value: "Fail-customer to resubmit ID&V" from dropdown list with name: "REASON_CODE"
     And I select value: "Fail-customer to resubmit POA" from dropdown list with name: "REASON_CODE"
