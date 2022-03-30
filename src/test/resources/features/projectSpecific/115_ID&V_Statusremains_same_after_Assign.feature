@@ -1,0 +1,39 @@
+#mvn clean verify -Dcucumber.filter.tags="@PRO_115_ID&V_Statusremains_same_after_Assign" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@NetRevealGenericPermissionsCdd
+@PRO_115_ID&V_Statusremains_same_after_Assign
+@BHFSGEP-3239
+@screenshot
+
+Feature: Project Specific - 115 - ID&V Workflows: Status remains same after 'Assign' (Single Action)
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Status remains same after 'Assign'
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I enter value: "<id>" to text field with Id: "EIM_AlertsSearch__EIM_SearchAlertId"
+    And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
+    And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "Under Investigation" from dropdown list with name: "STATUS_ID"
+    And I am searching for all alerts on All Alerts Page
+    And I select the first available alert on All Alerts Page
+    Then I see link with text: "Under Investigation: Key Actions"
+    And I see value: "Assign" in field: "textbutton left" in section name: "Under Investigation: Key Actions"
+    When I click element by id: "BHFSIDV_Assign(UnderInvestigation)"
+    And I enter value: "test cddinvestigator" to text field with Id: "EIM_searchEIMUser__EIM_searchEIMUser_userName"
+    And I click element by id: "Search"
+    And I click on link navigate to Page
+    And I select value: "Alert Ready For Treatment" from dropdown list with name: "REASON_CODE"
+    And I select value: "Other" from dropdown list with name: "REASON_CODE"
+    And I select value: "Reassign in Absence" from dropdown list with name: "REASON_CODE"
+    And I click element by id: "Save"
+    Then I see notification text: "There were validation errors" in : "ab-notification error"
+
+    Examples:
+      | user                 | id | performed by       |
+      | test-cddsupervisor   |    | test cddsupervisor |
