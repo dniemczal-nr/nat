@@ -19,12 +19,12 @@ Feature: Project Specific - 116 - ID&V Workflows: Status remains same after 'Ass
     And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Recommend to Pass" from dropdown list with name: "STATUS_ID"
+    And I select value: "<value>" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
-    And I select the first available alert on All Alerts Page
-    Then I see link with text: "Recommend to Pass: Key Actions"
-    And I see value: "Assign" in field: "textbutton left" in section name: "Recommend to Pass: Key Actions"
-    When I click element by id: "BHFSIDV_Assign(RecommendToPass)"
+    And I select the first not locked alert on All Alerts Page
+    Then I see link with text: "<text>"
+    And I see value: "Assign" in field: "textbutton left" in section name: "<text>"
+    When I click element by id: "<assignid>"
     And I enter value: "test cddinvestigator" to text field with Id: "EIM_searchEIMUser__EIM_searchEIMUser_userName"
     And I click element by id: "Search"
     And I click on link navigate to Page
@@ -40,9 +40,11 @@ Feature: Project Specific - 116 - ID&V Workflows: Status remains same after 'Ass
     When I click icon button with hint: "Alert Audit Log"
     Then I see text: "Assign" in : " ACTION_RESOURCE_KEY"
     And I see text: "<performed by>" in : " PERFORMED_BY"
-    And I see text: "Recommend to Pass" in : " FROM_STATUS_RESOURCE_KEY"
+    And I see text: "<value>" in : " FROM_STATUS_RESOURCE_KEY"
     And I see text: "Alert Ready For Treatment" in : " REASON_RESOURCE_KEY"
 
     Examples:
-      | user                 | id | performed by       |
-      | test-cddsupervisor   |    | test cddsupervisor |
+      | user                 | id | performed by       | value             | text                           | assignid                        |
+      | test-cddsupervisor   |    | test cddsupervisor | Recommend to Pass | Recommend to Pass: Key Actions | BHFSIDV_Assign(RecommendToPass) |
+      | test-cddsupervisor   |    | test cddsupervisor | Recommend to Fail | Recommend to Fail: Key Actions | BHFSIDV_Assign(RecommendToFail) |
+      | test-cddinvestigator |    |                    |                   |                                |                                 |
