@@ -36,5 +36,5 @@ Feature: Project Specific - 105 - ID&V Workflows: Status change from New to Unde
 
     Examples:
       | user                 | id | performed by         |
-      | test-cddsupervisor   | a% | test cddsupervisor   |
-      | test-cddinvestigator | a% | test cddinvestigator |
+      | test-cddsupervisor   | c% | test cddsupervisor   |
+      | test-cddinvestigator | c% | test cddinvestigator |
