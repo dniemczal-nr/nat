@@ -29,4 +29,4 @@ Feature: Project Specific - 098 - Rename Customer ID, Brand fields on P/C Custom
       | admin | Corporate    | Connected Party  | Company Overview     | Subject ID  |
       | admin | Corporate    |                  | Company Overview     | Customer ID |
       | admin | Personal     | Connected Party  | Biographical Summary | Subject ID  |
-      | admin | Personal     |                  | Biographical Summary | Customer ID |
+      | admin | Personal     | Retail           | Biographical Summary | Customer ID |
