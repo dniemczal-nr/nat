@@ -27,6 +27,6 @@ Feature: Project Specific - 098 - Rename Customer ID, Brand fields on P/C Custom
     Examples:
       | user  | customerType | customerCategory | screen               | id          |
       | admin | Corporate    | Connected Party  | Company Overview     | Subject ID  |
-      | admin | Corporate    |                  | Company Overview     | Customer ID |
+      | admin | Corporate    | Retail           | Company Overview     | Customer ID |
       | admin | Personal     | Connected Party  | Biographical Summary | Subject ID  |
       | admin | Personal     | Retail           | Biographical Summary | Customer ID |

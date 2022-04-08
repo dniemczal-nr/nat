@@ -23,7 +23,7 @@ Feature: Project Specific - 056 - QA WLM - WLM_Checks_Config Delta Alternate Nam
     And I see value: "Delta Alternate Name AND Date of Birth AND Country matches against Full on Factiva PFA For High Risk PEP" in field: "sectionDetailRow"
     And I see value: "subject_alternate_name" in field: "ab-ruleset-content"
     Then I see value: "EXTENDED_DJ_Name_High_Risk_PEP_Full" in field: "ab-ruleset-content"
-    And I see value: "Fuzzy Match >= 85%" in field: "ab-ruleset-content"
+    And I see value: "Fuzzy Abbreviation Match >= 90%" in field: "ab-ruleset-content"
     And I see value: "DJ_Country_High_Risk_PEP_Full" in field: "ab-ruleset-content"
     And I see value: "DJ_DOB_High_Risk_PEP_Full" in field: "ab-ruleset-content"
     And I see value: "Subject Dow Jones PFA Exclusion List" in field: "ab-ruleset-content"
