@@ -23,7 +23,7 @@ Feature: Project Specific - 063 - QA WLM - WLM_Checks_Config Full Subject Name a
     And I see value: "Full Subject Name matches against Delta DJ Applicable Sanction list group" in field: "sectionDetailRow"
     And I see value: "delta_record_flag" in field: "ab-ruleset-content"
     Then I see value: "EXTENDED_DJ_App_Sanct_Name_Delta" in field: "ab-ruleset-content"
-    And I see value: "Fuzzy Match >= 70%" in field: "ab-ruleset-content"
+    And I see value: "Fuzzy Abbreviation Match >= 90%" in field: "ab-ruleset-content"
     And I see value: "Subject Dow Jones PFA Exclusion List" in field: "ab-ruleset-content"
     And I see value: "DJ Applicable Sanctions Group" in field: "ab-ruleset-content"
     And I see value: "organization" in field: "ab-ruleset-content"

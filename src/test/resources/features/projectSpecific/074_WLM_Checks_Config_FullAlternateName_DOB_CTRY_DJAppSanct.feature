@@ -23,7 +23,7 @@ Feature: Project Specific - 074 - QA WLM - WLM_Checks_Config Full Alternate Name
     And I see value: "Full Alternate Name AND Date of Birth AND Country matches against Delta DJ Applicable Sanction list Group" in field: "sectionDetailRow"
     And I see value: "delta_record_flag" in field: "ab-ruleset-content"
     Then I see value: "EXTENDED_DJ_App_Sanct_Name_Delta" in field: "ab-ruleset-content"
-    And I see value: "Fuzzy Match >= 70%" in field: "ab-ruleset-content"
+    And I see value: "Fuzzy Abbreviation Match >= 90%" in field: "ab-ruleset-content"
     And I see value: "DJ_App_Sanct_Country_Delta" in field: "ab-ruleset-content"
     And I see value: "DJ_App_Sanct_DOB_Delta" in field: "ab-ruleset-content"
     And I see value: "Subject Dow Jones PFA Exclusion List" in field: "ab-ruleset-content"

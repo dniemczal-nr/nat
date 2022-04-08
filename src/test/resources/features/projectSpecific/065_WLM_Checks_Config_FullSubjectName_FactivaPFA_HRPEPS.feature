@@ -23,7 +23,7 @@ Feature: Project Specific - 065 - QA WLM - WLM_Checks_Config Full Subject Name a
     And I see value: "Full Subject Name matches against Delta on Factiva PFA For High Risk PEP" in field: "sectionDetailRow"
     And I see value: "delta_record_flag" in field: "ab-ruleset-content"
     Then I see value: "EXTENDED_DJ_Name_High_Risk_PEP_Delta" in field: "ab-ruleset-content"
-    And I see value: "Fuzzy Match >= 85%" in field: "ab-ruleset-content"
+    And I see value: "Fuzzy Abbreviation Match >= 90%" in field: "ab-ruleset-content"
     And I see value: "Subject Dow Jones PFA Exclusion List" in field: "ab-ruleset-content"
     And I see value: "fp_wlm_timestamp_str" in field: "ab-ruleset-content"
     And I see value: "organization" in field: "ab-ruleset-content"
