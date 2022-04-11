@@ -20,7 +20,7 @@ Feature: Project Specific - 023 - Subject section on the Customer summary screen
     And I select the first available Customer on Customers Page
     And I click element by id: "EIM_CustAssocSubjectsHeadSubjectstab"
     And I click on link in row: "1" in field "LINKED_CUSTOMER_NAME" in section id: "EIMBHFS_CustomerAssociatedCustomers_interactiveListTable_wrapper"
-    Then I click on link with text: "<screen>"
+    Then I see link with text: "Summary"
 
     Examples:
       | user  | customerType | customerCategory | screen               |
