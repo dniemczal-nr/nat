@@ -6,9 +6,11 @@
 @Checks
 @Indexes
 @WLM
-@SWIFT_Test
 
 Feature: 140 SWIFT Checks and Indexes
+  Background:
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
 
   @140-1
   @Positive
@@ -25,10 +27,7 @@ Feature: 140 SWIFT Checks and Indexes
       | SWIFT_RT_L3-AI_1-SANC_NO_01#1 | 59_na against Global Sanctions Individual Name | tss_g_sanc_ind_name | Francesco Bidognetti           |
       | TEST#SWIFT#1                  | 59_na against Global Sanctions Entity Name     | tss_g_sanc_ent_name | Swiss Management Services Sarl |
 
-  Background:
-    Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
-
+  @SWIFT_Test
   @REFMTMT760#I#1
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMTMT760#I#" with IDs:

@@ -42,6 +42,28 @@ public class SvnClient {
         return message;
     }
 
+    public void checkIfAtMessageFromSvnIsNotEmpty(String filename) {
+        assertThat(!(getMessageFromFileFromSvn(filename)).isEmpty()).isTrue();
+    }
+
+    public String getAtMessageFromFileFromSvn(String filename) {
+        DAVRepositoryFactory.setup();
+        String directory = getSvnAtMessageDirectory();
+        String content = "";
+        try {
+            SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
+            ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username,
+                    password.toCharArray());
+            repository.setAuthenticationManager(authManager);
+            Map fileProperties = new HashMap();
+            Collection entries = repository.getDir("", -1, null, (Collection) null);
+            content = getFileContentFromSvn(entries, fileProperties, repository, filename);
+        } catch (SVNException | IOException e) {
+            e.printStackTrace();
+        }
+        return content;
+    }
+
     public void checkIfMessageFromSvnIsNotEmpty(String filename) {
         assertThat(!(getMessageFromFileFromSvn(filename)).isEmpty()).isTrue();
     }
@@ -85,6 +107,28 @@ public class SvnClient {
     public List<MqMessage> getMessagesFromFileFromSvn(List<String> filenames) {
         DAVRepositoryFactory.setup();
         String directory = getSvnMessageDirectory();
+        List<MqMessage> mqMessages = new LinkedList<>();
+        try {
+            SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));
+            ISVNAuthenticationManager authManager = SVNWCUtil.createDefaultAuthenticationManager(username,
+                    password.toCharArray());
+            repository.setAuthenticationManager(authManager);
+            Map fileProperties = new HashMap();
+            Collection entries = repository.getDir("", -1, null, (Collection) null);
+            for (String name : filenames) {
+                mqMessages.add(new MqMessage(getFileContentFromSvn(entries,
+                        fileProperties, repository, name + ".xml")));
+            }
+        } catch (SVNException | IOException e) {
+            e.printStackTrace();
+        }
+        System.out.println(mqMessages);
+        return mqMessages;
+    }
+
+    public List<MqMessage> getAtMessagesFromFileFromSvn(List<String> filenames) {
+        DAVRepositoryFactory.setup();
+        String directory = getSvnAtMessageDirectory();
         List<MqMessage> mqMessages = new LinkedList<>();
         try {
             SVNRepository repository = SVNRepositoryFactory.create(SVNURL.parseURIEncoded(directory));

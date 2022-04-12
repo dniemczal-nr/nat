@@ -369,9 +369,6 @@ public class StepDefs {
             assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
         } else if (utils.isElementPresent(commonNetRevealPage.getHeader())) {
             assertThat(commonNetRevealPage.getHeader().getText()).contains(title);
-        } else if (utils.isElementPresent(mainMenuPage.getCloseMenuButton())) {
-            mainMenuPage.closeMenu();
-            assertThat(commonNetRevealPage.getFooter().getText()).contains("NRK-HOM");
         } else {
             assertThat(commonNetRevealPage.getFooter().getText()).contains("NRK-HOM");
         }
@@ -6473,7 +6470,7 @@ public class StepDefs {
         SvnClient svnClient = new SvnClient();
         List<String> filenames = dataTable.asList(String.class).stream()
                 .map(id -> {
-                    svnClient.checkIfMessageFromSvnIsNotEmpty(name + id + ".xml");
+                    svnClient.checkIfAtMessageFromSvnIsNotEmpty(name + id + ".xml");
                     return name + id;
                 })
                 .collect(Collectors.toList());
@@ -6486,7 +6483,7 @@ public class StepDefs {
         SvnClient svnClient = new SvnClient();
         List<String> filenames = Arrays.asList(ids.split(",")).stream()
                 .map(id -> {
-                    svnClient.checkIfMessageFromSvnIsNotEmpty(name + id + ".txt");
+                    svnClient.checkIfAtMessageFromSvnIsNotEmpty(name + id + ".txt");
                     return name + id;
                 })
                 .collect(Collectors.toList());
@@ -6498,7 +6495,7 @@ public class StepDefs {
     public void iAmSendingTheRealTimeSwiftMessageToMQServer() throws Throwable {
         Utils utils = new Utils();
         SvnClient svnClient = new SvnClient();
-        List<MqMessage> list = svnClient.getMessagesFromFileFromSvn(norkomlogUtils.getMessagesFilesNames());
+        List<MqMessage> list = svnClient.getAtMessagesFromFileFromSvn(norkomlogUtils.getMessagesFilesNames());
         utils.putMsgsInQueue(getMqRtQueueName(), list);
     }
 

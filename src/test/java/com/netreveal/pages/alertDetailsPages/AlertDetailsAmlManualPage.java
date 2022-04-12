@@ -59,7 +59,7 @@ public class AlertDetailsAmlManualPage extends AlertDetailsPage<AlertDetailsAmlM
     @FindBy(xpath = "//span[contains(@class, 'CaseName')]//b")
     private WebElement caseName;
 
-    @FindBy(xpath = "//select[contains(@id, \"REASON_CODE_PARENT\")]")
+    @FindBy(xpath = "//select[contains(@name,'REASON_CODE_PARENT')]")
     private WebElement alertCategory;
 
     @FindBy(xpath = "//select[contains(@id, \"REASON_CODE\") and not(contains(@id, \"PARENT\"))]")

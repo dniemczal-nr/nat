@@ -118,13 +118,30 @@ public class Config {
         return getProperty(sSVNPassword, false);
     }
 
+    public static String getSvnAtMessageDirectory() {
+        String currentIterationNumber = getCurrentIterationNumber();
+        if (currentIterationNumber.contains("_")) {
+            currentIterationNumber = currentIterationNumber.replace('_','.');
+        }
+        return getProperty(sSVNAtMessageDirectory, false)
+                .replace("XX", currentIterationNumber);
+    }
+
     public static String getSvnMessageDirectory() {
+        String currentIterationNumber = getCurrentIterationNumber();
+        if (currentIterationNumber.contains("_")) {
+            currentIterationNumber = currentIterationNumber.replace('_','.');
+        }
         return getProperty(sSVNMessageDirectory, false)
-                .replace("XX", getCurrentIterationNumber());
+                .replace("XX", currentIterationNumber);
     }
 
     public static String getSvnMessageDirectory(String directory) {
-        return directory.replace("XX", getCurrentIterationNumber());
+        String currentIterationNumber = getCurrentIterationNumber();
+        if (currentIterationNumber.contains("_")) {
+            currentIterationNumber = currentIterationNumber.replace("_", ".");
+        }
+        return directory.replace("XX", currentIterationNumber);
     }
 
     public static String getSvnSmbdTestdataDirectory() {
@@ -207,24 +224,24 @@ public class Config {
         return getProperty(sUserDataAmlQualityAssuranceUsername, false);
     }
 
-    public static String getUserDataAmlSystemAdministrationUsername() {
-        return getProperty(sUserDataAmlSystemAdministrationUsername, false);
+    public static String getUserDataSystemAdministrationRoleUsername() {
+        return getProperty(sUserDataSystemAdministrationRoleUsername, false);
     }
 
-    public static String getUserDataAmlUserAdministrationUsername() {
-        return getProperty(sUserDataAmlUserAdministrationUsername, false);
+    public static String getUserDataUserAdministrationRoleUsername() {
+        return getProperty(sUserDataUserAdministrationRoleUsername, false);
     }
 
     public static String getUserDataAmlAdministrationRoleUsername() {
         return getProperty(sUserDataAmlAdministrationRoleUsername, false);
     }
 
-    public static String getUserDataAmlEnterpriseInvestigationAdministratorUsername() {
-        return getProperty(sUserDataAmlEnterpriseInvestigationAdministratorUsername, false);
+    public static String getUserDataEnterpriseInvestigationAdministratorRoleUsername() {
+        return getProperty(sUserDataEnterpriseInvestigationAdministratorRoleUsername, false);
     }
 
-    public static String getUserDataAmlScenarioManagerUsername() {
-        return getProperty(sUserDataAmlScenarioManagerUsername, false);
+    public static String getUserDataAmlScenarioManagerRoleUsername() {
+        return getProperty(sUserDataAmlScenarioManagerRoleUsername, false);
     }
 
     public static String getUserDataAmlNordeaLocalAdministratorUsername() {
@@ -235,16 +252,16 @@ public class Config {
         return getProperty(sUserDataAmlGroupCroRoleUsername, false);
     }
 
-    public static String getUserDataAmlCommandAndControlReportBuilderUsername() {
-        return getProperty(sUserDataAmlCommandAndControlReportBuilderUsername, false);
+    public static String getUserDataCommandAndControlReportBuilderRoleUsername() {
+        return getProperty(sUserDataCommandAndControlReportBuilderRoleUsername, false);
     }
 
-    public static String getUserDataAmlCommandAndControlAdministratorUsername() {
-        return getProperty(sUserDataAmlCommandAndControlAdministratorUsername, false);
+    public static String getUserDataCommandAndControlAdministratorRoleUsername() {
+        return getProperty(sUserDataCommandAndControlAdministratorRoleUsername, false);
     }
 
-    public static String getUserDataAmlScenarioManagerListsDenmarkUsername() {
-        return getProperty(sUserDataAmlScenarioManagerListsDenmarkUsername, false);
+    public static String getUserDataScenarioManagerListsDenmarkRoleUsername() {
+        return getProperty(sUserDataScenarioManagerListsDenmarkRoleUsername, false);
     }
 
     public static String getUserDataWlmRtL1Investigator4EyesOnUsername() {
@@ -279,112 +296,116 @@ public class Config {
         return getProperty(sUserDataWlmRtL1SupervisorPassword, false);
     }
 
-    public static String getUserDataSepaL1InvestigatorUsername() {
-        return getProperty(sUserDataSepaL1InvestigatorUsername, false);
+    public static String getUserDataL1InvestigatorRoleUsername() {
+        return getProperty(sUserDataL1InvestigatorRoleUsername, false);
     }
 
-    public static String getUserDataSepaL1InvestigatorDkUsername() {
-        return getProperty(sUserDataSepaL1InvestigatorDKUsername, false);
+    public static String getUserDataL1TssInvestigatorDkGroupUsername() {
+        return getProperty(sUserDataL1TssInvestigatorDKGroupUsername, false);
     }
 
-    public static String getUserDataSepaL1SupervisorUsername() {
-        return getProperty(sUserDataSepaL1SupervisorUsername, false);
+    public static String getUserDataL1SupervisorRoleUsername() {
+        return getProperty(sUserDataL1SupervisorRoleUsername, false);
     }
 
-    public static String getUserDataSepaL1SupervisorDkUsername() {
-        return getProperty(sUserDataSepaL1SupervisorDKUsername, false);
+    public static String getUserDataL1TssSupervisorDkGroupUsername() {
+        return getProperty(sUserDataL1TssSupervisorDKGroupUsername, false);
     }
 
-    public static String getUserDataSepaL1TraineeUsername() {
-        return getProperty(sUserDataSepaL1TraineeUsername, false);
+    public static String getUserDataL1TraineeRoleUsername() {
+        return getProperty(sUserDataL1TraineeRoleUsername, false);
     }
 
-    public static String getUserDataSepaL1TraineeDkUsername() {
-        return getProperty(sUserDataSepaL1TraineeDKUsername, false);
+    public static String getUserDataL1TssTraineeDkGroupUsername() {
+        return getProperty(sUserDataL1TssTraineeDKGroupUsername, false);
     }
 
-    public static String getUserDataSepaL2InvestigatorUsername() {
-        return getProperty(sUserDataSepaL2InvestigatorUsername, false);
+    public static String getUserDataL2InvestigatorRoleUsername() {
+        return getProperty(sUserDataL2InvestigatorRoleUsername, false);
     }
 
-    public static String getUserDataSepaL2SupervisorUsername() {
-        return getProperty(sUserDataSepaL2SupervisorUsername, false);
+    public static String getUserDataL2SupervisorRoleUsername() {
+        return getProperty(sUserDataL2SupervisorRoleUsername, false);
     }
 
-    public static String getUserDataSepaL2TraineeUsername() {
-        return getProperty(sUserDataSepaL2TraineeUsername, false);
+    public static String getUserDataL2TraineeRoleUsername() {
+        return getProperty(sUserDataL2TraineeRoleUsername, false);
     }
 
-    public static String getUserDataSepaL2InvestigatorDkUsername() {
-        return getProperty(sUserDataSepaL2InvestigatorDKUsername, false);
+    public static String getUserDataL2TssInvestigatorDkGroupUsername() {
+        return getProperty(sUserDataL2TssInvestigatorDKGroupUsername, false);
     }
 
-    public static String getUserDataSepaL2SupervisorDkUsername() {
-        return getProperty(sUserDataSepaL2SupervisorDKUsername, false);
+    public static String getUserDataL2TssSupervisorDkGroupUsername() {
+        return getProperty(sUserDataL2TssSupervisorDKGroupUsername, false);
     }
 
-    public static String getUserDataSepaL2TraineeDkUsername() {
-        return getProperty(sUserDataSepaL2TraineeDKUsername, false);
+    public static String getUserDataL2TssTraineeDkGroupUsername() {
+        return getProperty(sUserDataL2TssTraineeDKGroupUsername, false);
     }
 
-    public static String getUserDataSepaL3SanctionInvestigatorUsername() {
-        return getProperty(sUserDataSepaL3SanctionInvestigatorUsrn, false);
+    public static String getUserDataL3SanctionInvestigatorRoleUsername() {
+        return getProperty(sUserDataL3SanctionInvestigatorRoleUsername, false);
     }
 
-    public static String getUserDataSepaL3FraudInvestigatorUsername() {
-        return getProperty(sUserDataSepaL3FraudInvestigatorUsername, false);
+    public static String getUserDataL3FraudInvestigatorRoleUsername() {
+        return getProperty(sUserDataL3FraudInvestigatorRoleUsername, false);
     }
 
-    public static String getUserDataSepaL3SupervisorUsername() {
-        return getProperty(sUserDataSepaL3SupervisorUsername, false);
+    public static String getUserDataL3TssFraudInvestigatorDkGroupUsername() {
+        return getProperty(sUserDataL3TssFraudInvestigatorDkGroupUsername, false);
     }
 
-    public static String getUserDataSepaL3SanctionTraineeUsername() {
-        return getProperty(sUserDataSepaL3SanctionTraineeUsername, false);
+    public static String getUserDataL3SupervisorRoleUsername() {
+        return getProperty(sUserDataL3SupervisorRoleUsername, false);
     }
 
-    public static String getUserDataSepaL3FraudTraineeUsername() {
-        return getProperty(sUserDataSepaL3FraudTraineeUsername, false);
+    public static String getUserDataL3SanctionTraineeRoleUsername() {
+        return getProperty(sUserDataL3SanctionTraineeRoleUsername, false);
     }
 
-    public static String getUserDataSepaL3SanctionInvestigatorDkUsername() {
-        return getProperty(sUserDataSepaL3SanctionInvestigatorDkUsername, false);
+    public static String getUserDataL3FraudTraineeRoleUsername() {
+        return getProperty(sUserDataL3FraudTraineeRoleUsername, false);
+    }
+
+    public static String getUserDataL3TssSanctionInvestigatorDkGroupUsername() {
+        return getProperty(sUserDataL3TssSanctionInvestigatorDkGroupUsername, false);
     }
 
     public static String getUserDataSepaL3FraudInvestigatorDkUsername() {
         return getProperty(sUserDataSepaL3FraudInvestigatorDkUsername, false);
     }
 
-    public static String getUserDataSepaL3SupervisorDkUsername() {
-        return getProperty(sUserDataSepaL3SupervisorDkUsername, false);
+    public static String getUserDataL3TssSupervisorDkGroupUsername() {
+        return getProperty(sUserDataL3TssSupervisorDkGroupUsername, false);
     }
 
-    public static String getUserDataSepaL3SanctionTraineeDkUsername() {
-        return getProperty(sUserDataSepaL3SanctionTraineeDkUsername, false);
+    public static String getUserDataL3TssSanctionTraineeDkGroupUsername() {
+        return getProperty(sUserDataL3TssSanctionTraineeDkGroupUsername, false);
     }
 
-    public static String getUserDataSepaL3FraudTraineeDkUsername() {
-        return getProperty(sUserDataSepaL3FraudTraineeDkUsername, false);
+    public static String getUserDataL3TssFraudTraineeDkGroupUsername() {
+        return getProperty(sUserDataL3TssFraudTraineeDkGroupUsername, false);
     }
 
-    public static String getUserDataWatchlistAdministratorUsername() {
-        return getProperty(sUserDataWatchlistAdministratorUsername, false);
+    public static String getUserDataWatchlistAdministratorRoleUsername() {
+        return getProperty(sUserDataWatchlistAdministratorRoleUsername, false);
     }
 
-    public static String getUserDataMatchExclusionAdministratorUsername() {
-        return getProperty(sUserDataMatchExclusionAdministratorUsername, false);
+    public static String getUserDataMatchExclusionAdministratorRoleUsername() {
+        return getProperty(sUserDataMatchExclusionAdministratorRoleUsername, false);
     }
 
-    public static String getUserDataWlmScreeningAdministratorUsername() {
-        return getProperty(sUserDataWlmScreeningAdministratorUsername, false);
+    public static String getUserDataWlmScreeningAdministratorRoleUsername() {
+        return getProperty(sUserDataWlmScreeningAdministratorRoleUsername, false);
     }
 
-    public static String getUserWlmAlertInvestigationAdministratorUsername() {
-        return getProperty(sUserWlmAlertInvestigationAdministratorUsername, false);
+    public static String getUserWlmAlertInvestigationAdministratorRoleUsername() {
+        return getProperty(sUserWlmAlertInvestigationAdministratorRoleUsername, false);
     }
 
-    public static String getUserWlmManualScreeningUsername() {
-        return getProperty(sUserDataWlmManualScreeningUsername, false);
+    public static String getUserWlmManualScreeningRoleUsername() {
+        return getProperty(sUserDataWlmManualScreeningRoleUsername, false);
     }
 
     public static String getUserDataTssL1InvestigatorNoGroupUsername() {
@@ -497,6 +518,14 @@ public class Config {
 
     public static String getUserDataMlroNordeaBankGroupUsername() {
         return getProperty(sUserDataMlroNordeaBankGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssInternationalUnitsInvestigatorCnGroupUsername() {
+        return getProperty(sUserDataL3TssInternationalUnitsInvestigatorCnGroupUsername, false);
+    }
+
+    public static String getUserDataCplAdministratorRoleUsername() {
+        return getProperty(sUserDataCplAdministratorRoleUsername, false);
     }
 
     public static String getUserDataAmlInvestigatorNordeaBankGroupUsername() {
@@ -614,6 +643,44 @@ public class Config {
     public static String getUserDataL3TssFraudTraineeGbGroupUsername() {
         return getProperty(sUserDataL3TssFraudTraineeGbGroupUsername, false);
     }
+
+    public static String getUserDataCplRequestorRoleUsername() {
+        return getProperty(sUserDataCplRequestorRoleUsername, false);
+    }
+
+    //NO
+    public static String getUserDataL1TssInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL1TssInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL2TssInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL2TssInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL1TssTraineeNoGroupUsername() {
+        return getProperty(sUserDataL1TssTraineeNoGroupUsername, false);
+    }
+
+    public static String getUserDataL2TssTraineeNoGroupUsername() {
+        return getProperty(sUserDataL2TssTraineeNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssFraudInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL3TssFraudInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssSanctionInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL3TssSanctionInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssFraudTraineeNoGroupUsername() {
+        return getProperty(sUserDataL3TssFraudTraineeNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssSanctionTraineeNoGroupUsername() {
+        return getProperty(sUserDataL3TssSanctionTraineeNoGroupUsername, false);
+    }
+
 
     public static String getNordeaDevHostname() {
         return getProperty(sNordeaDevHostname, true);
