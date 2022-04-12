@@ -47,6 +47,5 @@ Feature: Project Specific - 106 - ID&V Workflows: Status change from New to Unde
     And I see text: "Alert Ready For Treatment" in : " REASON_RESOURCE_KEY"
 
     Examples:
-      | user                 | id | performed by       | search             |
-      | test-cddsupervisor   | c% | test cddsupervisor | test cddsupervisor |
-      | test-cddinvestigator |    |                    |                    |
+      | user               | id | performed by       | search             |
+      | test-cddsupervisor | c% | test cddsupervisor | test cddsupervisor |

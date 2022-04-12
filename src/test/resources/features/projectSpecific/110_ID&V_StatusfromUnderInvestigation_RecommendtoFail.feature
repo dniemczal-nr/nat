@@ -6,7 +6,7 @@
 @BHFSGEP-3242
 @screenshot
 
-Feature: Project Specific - 109 - ID&V Workflows: Status change from Under Investigation to Recommend to Fail via 'Recommend to Fail' Action
+Feature: Project Specific - 110 - ID&V Workflows: Status change from Under Investigation to Recommend to Fail via 'Recommend to Fail' Action
 
   Background:
     Given I open NetReveal Environment
@@ -42,6 +42,5 @@ Feature: Project Specific - 109 - ID&V Workflows: Status change from Under Inves
     And I see text: "Recommend to Fail" in : " TO_STATUS_RESOURCE_KEY"
 
     Examples:
-      | user                 | id | performed by       |
-      | test-cddsupervisor   |    | test cddsupervisor |
-      | test-cddinvestigator |    |                    |
+      | user               | id | performed by       |
+      | test-cddsupervisor |    | test cddsupervisor |
