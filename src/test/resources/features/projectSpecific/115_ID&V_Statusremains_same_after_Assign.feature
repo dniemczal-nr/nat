@@ -23,26 +23,8 @@ Feature: Project Specific - 115 - ID&V Workflows: Status remains same after 'Ass
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     Then I see link with text: "Under Investigation: Key Actions"
-    And I see value: "Assign" in field: "textbutton left" in section name: "Under Investigation: Key Actions"
-    When I click element by id: "BHFSIDV_Assign(UnderInvestigation)"
-    And I enter value: "test cddinvestigator" to text field with Id: "EIM_searchEIMUser__EIM_searchEIMUser_userName"
-    And I click element by id: "Search"
-    And I click on link navigate to Page
-    And I select value: "Alert Ready For Treatment" from dropdown list with name: "REASON_CODE"
-    And I select value: "Other" from dropdown list with name: "REASON_CODE"
-    And I select value: "Reassign in Absence" from dropdown list with name: "REASON_CODE"
-    And I select value: "Alert Ready For Treatment" from dropdown list with name: "REASON_CODE"
-    And I click element by id: "Save"
-    Then I see notification text: "There were validation errors" in : "ab-notification error"
-    And I enter value: "test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
-    And I click element by id: "Save"
-    Then I see notification text: "Workflow action completed" in : "ab-notification success"
-    When I click icon button with hint: "Alert Audit Log"
-    Then I see text: "Assign" in : " ACTION_RESOURCE_KEY"
-    And I see text: "<performed by>" in : " PERFORMED_BY"
-    And I see text: "Under Investigation" in : " FROM_STATUS_RESOURCE_KEY"
-    And I see text: "Alert Ready For Treatment" in : " REASON_RESOURCE_KEY"
+    And I do not see field: "Assign"
 
     Examples:
-      | user                 | id | performed by       |
-      | test-cddsupervisor   |    | test cddsupervisor |
+      | user                 | id | performed by         |
+      | test-cddinvestigator |    | test-cddinvestigator |

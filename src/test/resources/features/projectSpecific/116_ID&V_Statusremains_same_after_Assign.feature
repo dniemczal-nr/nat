@@ -44,7 +44,7 @@ Feature: Project Specific - 116 - ID&V Workflows: Status remains same after 'Ass
     And I see text: "Alert Ready For Treatment" in : " REASON_RESOURCE_KEY"
 
     Examples:
-      | user                 | id | performed by       | value             | text                           | assignid                        |
-      | test-cddsupervisor   |    | test cddsupervisor | Recommend to Pass | Recommend to Pass: Key Actions | BHFSIDV_Assign(RecommendToPass) |
-      | test-cddsupervisor   |    | test cddsupervisor | Recommend to Fail | Recommend to Fail: Key Actions | BHFSIDV_Assign(RecommendToFail) |
-      | test-cddinvestigator |    |                    |                   |                                |                                 |
+      | user               | id | performed by       | value               | text                             | assignid                           |
+      | test-cddsupervisor |    | test cddsupervisor | Recommend to Pass   | Recommend to Pass: Key Actions   | BHFSIDV_Assign(RecommendToPass)    |
+      | test-cddsupervisor |    | test cddsupervisor | Recommend to Fail   | Recommend to Fail: Key Actions   | BHFSIDV_Assign(RecommendToFail)    |
+      | test-cddsupervisor |    | test cddsupervisor | Under Investigation | Under Investigation: Key Actions | BHFSIDV_Assign(UnderInvestigation) |

@@ -38,6 +38,5 @@ Feature: Project Specific - 113 - ID&V Workflows: Status change from Recommend t
     And I see text: "Under Investigation" in : " TO_STATUS_RESOURCE_KEY"
 
     Examples:
-      | user                 | id | performed by       |
-      | test-cddsupervisor   |    | test cddsupervisor |
-      | test-cddinvestigator |    |                    |
+      | user               | id | performed by       |
+      | test-cddsupervisor |    | test cddsupervisor |
