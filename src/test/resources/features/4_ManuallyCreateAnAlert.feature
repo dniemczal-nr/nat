@@ -24,12 +24,12 @@ Feature: 4 Manually create an alert
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
     When I provide and submit following values on Create Alert screen:
-      | field             | value               |
-      | Description       | [AUTOTEST] Testing  |
-      | Type/Sub-Type     | AML                 |
-      | Organization Unit | Nordea Bank Denmark |
-      | Alert Reason      | Money Laundering    |
-      | Score             | 120                 |
+      | field             | value                     |
+      | Description       | [AUTOTEST] Testing        |
+      | Type/Sub-Type     | AML - Suspicious Activity |
+      | Organization Unit | Nordea Bank Denmark       |
+      | Alert Reason      | Money Laundering          |
+      | Score             | 120                       |
     And I note down opened alertID on Alert Details screen
     And I go to EIM: screen by clicking on "Link to Existing Case" button on Alert Details screen
     And I search for cases with following data on Eim Search Cases screen:
@@ -207,6 +207,7 @@ Feature: 4 Manually create an alert
       | Nordea Bank Sweden - Employee      |
       | Nordea Group                       |
       | Shared                             |
+      | XXDEDUP                            |
     When I provide and submit the following values in the first step on the Create Alert screen:
       | field             | value               |
       | Description       | [AUTOTEST] Testing  |
@@ -242,5 +243,6 @@ Feature: 4 Manually create an alert
       | Nordea Bank Sweden - Employee      |
       | Nordea Group                       |
       | Shared                             |
+      | XXDEDUP                            |
     And I am on Main Menu
     And I log out

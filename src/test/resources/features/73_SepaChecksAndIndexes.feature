@@ -911,7 +911,6 @@ Feature: 73 SEPA Checks and Indexes
       | 343-RtrnRsnAddInf-tss_g_sanc_aircraft_name#p4  | Return Reason Additional Information against Global Sanctions Aircraft Name  | tss_g_sanc_aircraft_name  |
       | 344-CrdtrAddrLn-tss_g_sanc_ent_alt#p4          | Creditor Address Line against Global Sanctions Entity Name                   | tss_g_sanc_ent_alt        |
       | 88-RemitInfUnstrctrd-tss_l_sanc_ent_name#p8    | Remittance Information Unstructured against Local Sanctions Entity Name      | tss_l_sanc_ent_name       |
-      | 324-OrgDbtrAcct-tss_g_fraud_bban#p4            | Creditor Account against Global Fraud BBAN                                   | tss_g_fraud_bban          |
       | 326-CdtrAcct-tss_g_fraud_iban#p8IN             | Creditor Account against Global Fraud IBAN                                   | tss_g_fraud_iban          |
 
     @EBE000320-2544
