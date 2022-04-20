@@ -25,4 +25,4 @@ Feature:  Permissions - 180 - Notifications - Send
       | test-wlminvestigator | test wlminvestigator |
       | test-wlmsupervisor   | test wlmsupervisor   |
       | test-cddinvestigator | test cddinvestigator |
-      | test-cddsupervisor   | test cddsuperviosr   |
+      | test-cddsupervisor   | test cddsupervisor   |
