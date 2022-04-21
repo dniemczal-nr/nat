@@ -54,7 +54,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//tr[1]/td[contains(@class,\"TRANSACTIONS\")]//a")
     private WebElement firstMatchingContributingTransactionsView;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"SOURCE_TXN_NUM\")]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"SOURCE_TXN_NUM\") or contains(@class,\"TXN_ID\")]")
     private WebElement firstMatchingIdFromContributingTransactions;
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,\"LINK_TYPE\")]")

@@ -35,7 +35,7 @@ Feature: 73 SEPA Checks and Indexes
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4      | Charges Information Party BIC against Global Sanctions Entity BIC6         | tss_g_sanc_ent_bic6  |
       | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4            | Creditor Country of Residence against Location ISO                         | tss_sanc_loc_o_iso   |
       | 570-CrdtrAgntBIC-tss_loc_n_iso#p4              | Creditor Agent BIC against Location ISO                                    | tss_sanc_loc_n_iso   |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4             | Creditor BICORBEI against Location ISO                                     | tss_sanc_loc_b_iso   |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4             | Creditor BIC against Location ISO                                          | tss_sanc_loc_b_iso   |
       | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4            | Charges Information Party BIC against Location ISO                         | tss_sanc_loc_c_iso   |
       | 13-RemitInfUnstrctrd-tss_l_fraud_iban#p8       | Remittance Information Unstructured against Local Fraud IBAN               | tss_l_fraud_iban     |
       | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4            | Creditor Account against Local Sanctions Individual IBAN                   | tss_l_sanc_ind_iban  |
@@ -201,34 +201,34 @@ Feature: 73 SEPA Checks and Indexes
 #      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                    | Remittance Creditor Reference against Local Sanctions Ship MMSI                   | tss_l_sanc_ship_mmsi          |
 #      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                    | Return Reason Additional Information against Local Sanctions Ship MMSI            | tss_l_sanc_ship_mmsi          |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Agent BIC against Local Sanctions Entity BIC6                            | tss_l_sanc_ent_bic6           |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor BICORBEI against Local Sanctions Entity BIC6                             | tss_l_sanc_ent_bic6           |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Scheme BICORBEI against Local Sanctions Entity BIC6                      | tss_l_sanc_ent_bic6           |
+      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor BIC against Local Sanctions Entity BIC6                                  | tss_l_sanc_ent_bic6           |
+      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Scheme BIC against Local Sanctions Entity BIC6                           | tss_l_sanc_ent_bic6           |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Debtor Agent BIC against Local Sanctions Entity BIC6                              | tss_l_sanc_ent_bic6           |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Debtor BICORBEI against Local Sanctions Entity BIC6                               | tss_l_sanc_ent_bic6           |
+      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Debtor BIC against Local Sanctions Entity BIC6                                    | tss_l_sanc_ent_bic6           |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Header Instructed Agent BIC against Local Sanctions Entity BIC6                   | tss_l_sanc_ent_bic6           |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Header Instructing Agent BIC against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6           |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Instructed Agent BIC against Local Sanctions Entity BIC6                          | tss_l_sanc_ent_bic6           |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Original Creditor Scheme BICORBEI against Local Sanctions Entity BIC6             | tss_l_sanc_ent_bic6           |
+      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Original Creditor Scheme BIC against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6           |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Original Debtor Agent BIC against Local Sanctions Entity BIC6                     | tss_l_sanc_ent_bic6           |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Additional Information against Local Sanctions Entity BIC6             | tss_l_sanc_ent_bic6           |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Creditor Reference against Local Sanctions Entity BIC6                 | tss_l_sanc_ent_bic6           |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Invoicee BICORBEI against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6           |
+      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Invoicee BIC against Local Sanctions Entity BIC6                       | tss_l_sanc_ent_bic6           |
       | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Return Reason Additional Information against Local Sanctions Entity BIC6          | tss_l_sanc_ent_bic6           |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Return Reason Originator BICORBEI against Local Sanctions Entity BIC6             | tss_l_sanc_ent_bic6           |
+      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Return Reason Originator BIC against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6           |
       | 240-RemitInfUnstrctrd-tss_l_sanc_ship_mmsi#p8              | Remittance Information Unstructured against Local Sanctions Ship MMSI             | tss_l_sanc_ship_mmsi          |
       | 242-RemitInfUnstrctrd-tss_l_sanc_ship_name#p8              | Remittance Information Unstructured against Local Sanctions Ship Name             | tss_l_sanc_ship_name          |
       | 243-CrdtrSchmAddrssLn-tss_loc_b_alias#p4                   | Creditor Scheme Address Line against Location Name                                | tss_sanc_loc_b_alias          |
       | 244-RtrnRsnOrgntrAddrssLn-tss_loc_b_alias#p4               | Return Reason Originator Address Line against Location Name                       | tss_sanc_loc_b_alias          |
       | 246-UltmtDbtrCntctDtlsNm-tss_loc_b_alias#p8                | Ultimate Debtor Contact Details Name against Location Name                        | tss_sanc_loc_b_alias          |
       | 246-UltmtDbtrCntctDtlsNm-tss_loc_b_alias#p8                | Ultimate Debtor Private Issuer against Location Name                              | tss_sanc_loc_b_alias          |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Instructed Agent BIC against Location ISO                                         | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Instructed Agent BIC against Location ISO                                    | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Creditor Scheme Country against Location ISO                             | tss_sanc_loc_b_iso            |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Debtor Agent BIC against Location ISO                                    | tss_sanc_loc_b_iso            |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee BICORBEI against Location ISO                                 | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Debtor Agent BIC against Location ISO                               | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee BIC against Location ISO                                 | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee Country of Residence against Location ISO                     | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicer Organization Issuer against Location ISO                      | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Additional Information against Location Name                        | tss_sanc_loc_b_name           |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator BICORBEI against Location ISO                            | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator BIC against Location ISO                            | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator Country of Residence against Location ISO                | tss_sanc_loc_b_iso            |
       | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Creditor Private Issuer against Location ISO                             | tss_sanc_loc_b_iso            |
       | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Debtor Country against Location ISO                                      | tss_sanc_loc_b_iso            |
@@ -249,13 +249,13 @@ Feature: 73 SEPA Checks and Indexes
       | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Creditor Scheme Country against Location ISO                                      | tss_sanc_loc_c_iso            |
       | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Debtor Country against Location ISO                                               | tss_sanc_loc_c_iso            |
       | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Header Instructed Agent BIC against Location ISO                                  | tss_sanc_loc_c_iso            |
-      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Original Creditor Scheme BICORBEI against Location ISO                            | tss_sanc_loc_c_iso            |
+      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Original Creditor Scheme BIC against Location ISO                                 | tss_sanc_loc_c_iso            |
       | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Original Creditor Scheme Country of Residence against Location ISO                | tss_sanc_loc_c_iso            |
       | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Remittance Additional Information against Location Name                           | tss_sanc_loc_c_name           |
       | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Remittance Invoicee Private Issuer against Location ISO                           | tss_sanc_loc_c_iso            |
       | 433-RtrnRsnOrigAddrssLn-tss_g_sanc_ind_alias_fil#p4        | Return Reason Originator Address Line against Global Sanctions Individual Name    | tss_g_sanc_ind_alias_fil      |
       | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Creditor Organization Issuer against Location ISO                        | tss_sanc_loc_c_iso            |
-      | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Debtor BICORBEI against Location ISO                                     | tss_sanc_loc_c_iso            |
+      | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Debtor BIC against Location ISO                                          | tss_sanc_loc_c_iso            |
       | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Debtor Country of Residence against Location ISO                         | tss_sanc_loc_c_iso            |
       | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Debtor Organization Issuer against Location ISO                          | tss_sanc_loc_c_iso            |
       | 287-RemitInvcPrvtIssr-tss_loc_c_name#p4                    | Remittance Invoicee Private Issuer against Location Name                          | tss_sanc_loc_c_name           |
@@ -272,10 +272,10 @@ Feature: 73 SEPA Checks and Indexes
       | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                      | Remittance Additional Information against Location Name                           | tss_sanc_loc_o_alias          |
       | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                      | Remittance Invoicee Address Line against Location Name                            | tss_sanc_loc_o_alias          |
       | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Private Issuer against Location ISO                                      | tss_sanc_loc_o_iso            |
-      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Scheme BICORBEI against Location ISO                                     | tss_sanc_loc_o_iso            |
+      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Scheme BIC against Location ISO                                          | tss_sanc_loc_o_iso            |
       | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Scheme Country of Residence against Location ISO                         | tss_sanc_loc_o_iso            |
       | 300b-CrdtrCntrRsdnc-tss_loc_o_iso#p4                       | Debtor Agent BIC against Location ISO                                             | tss_sanc_loc_o_iso            |
-      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Debtor BICORBEI against Location ISO                                              | tss_sanc_loc_o_iso            |
+      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Debtor BIC against Location ISO                                                   | tss_sanc_loc_o_iso            |
       | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Debtor Country of Residence against Location ISO                                  | tss_sanc_loc_o_iso            |
       | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Debtor Private Issuer against Location ISO                                        | tss_sanc_loc_o_iso            |
       | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Instructing Agent BIC against Location ISO                                        | tss_sanc_loc_o_iso            |
@@ -347,25 +347,25 @@ Feature: 73 SEPA Checks and Indexes
       | 353-CdtrAcct-tss_g_sanc_ent_bban#p4                        | Original Debtor Account against Global Sanctions Entity BBAN                      | tss_g_sanc_ent_bban           |
       | 353-CdtrAcct-tss_g_sanc_ent_bban#p4                        | Original Settlement Account against Global Sanctions Entity BBAN                  | tss_g_sanc_ent_bban           |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor Agent BIC against Global Sanctions Entity BIC6                           | tss_g_sanc_ent_bic6           |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor BICORBEI against Global Sanctions Entity BIC6                            | tss_g_sanc_ent_bic6           |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor Scheme BICORBEI against Global Sanctions Entity BIC6                     | tss_g_sanc_ent_bic6           |
+      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor BIC against Global Sanctions Entity BIC6                                 | tss_g_sanc_ent_bic6           |
+      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor Scheme BIC against Global Sanctions Entity BIC6                          | tss_g_sanc_ent_bic6           |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Debtor Agent BIC against Global Sanctions Entity BIC6                             | tss_g_sanc_ent_bic6           |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Debtor BICORBEI against Global Sanctions Entity BIC6                              | tss_g_sanc_ent_bic6           |
+      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Debtor BIC against Global Sanctions Entity BIC6                                   | tss_g_sanc_ent_bic6           |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Header Instructed Agent BIC against Global Sanctions Entity BIC6                  | tss_g_sanc_ent_bic6           |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Instructed Agent BIC against Global Sanctions Entity BIC6                         | tss_g_sanc_ent_bic6           |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Original Creditor Scheme BICORBEI against Global Sanctions Entity BIC6            | tss_g_sanc_ent_bic6           |
+      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Original Creditor Scheme BIC against Global Sanctions Entity BIC6                 | tss_g_sanc_ent_bic6           |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Original Debtor Agent BIC against Global Sanctions Entity BIC6                    | tss_g_sanc_ent_bic6           |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Additional Information against Global Sanctions Entity BIC6            | tss_g_sanc_ent_bic6           |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Creditor Reference against Global Sanctions Entity BIC6                | tss_g_sanc_ent_bic6           |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Invoicee BICORBEI against Global Sanctions Entity BIC6                 | tss_g_sanc_ent_bic6           |
+      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Invoicee BIC against Global Sanctions Entity BIC6                      | tss_g_sanc_ent_bic6           |
       | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Return Reason Additional Information against Global Sanctions Entity BIC6         | tss_g_sanc_ent_bic6           |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Return Reason Originator BICORBEI against Global Sanctions Entity BIC6            | tss_g_sanc_ent_bic6           |
+      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Return Reason Originator BIC against Global Sanctions Entity BIC6                 | tss_g_sanc_ent_bic6           |
       | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8               | Remittance Information Unstructured against Global Sanctions Entity BIC6          | tss_g_sanc_ent_bic6           |
-      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8               | Ultimate Creditor BICORBEI against Global Sanctions Entity BIC6                   | tss_g_sanc_ent_bic6           |
-      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8               | Ultimate Debtor BICORBEI against Global Sanctions Entity BIC6                     | tss_g_sanc_ent_bic6           |
+      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8               | Ultimate Creditor BIC against Global Sanctions Entity BIC6                        | tss_g_sanc_ent_bic6           |
+      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8               | Ultimate Debtor BIC against Global Sanctions Entity BIC6                          | tss_g_sanc_ent_bic6           |
       | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8                | Remittance Information Unstructured against Local Sanctions Entity BIC6           | tss_l_sanc_ent_bic6           |
-      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8                | Ultimate Creditor BICORBEI against Local Sanctions Entity BIC6                    | tss_l_sanc_ent_bic6           |
-      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8                | Ultimate Debtor BICORBEI against Local Sanctions Entity BIC6                      | tss_l_sanc_ent_bic6           |
+      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8                | Ultimate Creditor BIC against Local Sanctions Entity BIC6                         | tss_l_sanc_ent_bic6           |
+      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8                | Ultimate Debtor BIC against Local Sanctions Entity BIC6                           | tss_l_sanc_ent_bic6           |
       | 380-CdtrAcct-tss_g_sanc_ent_iban#p4                        | Debtor Account against Global Sanctions Entity IBAN                               | tss_g_sanc_ent_iban           |
       | 380-CdtrAcct-tss_g_sanc_ent_iban#p4                        | Header Settlement Account against Global Sanctions Entity IBAN                    | tss_g_sanc_ent_iban           |
       | 380-CdtrAcct-tss_g_sanc_ent_iban#p4                        | Original Debtor Account against Global Sanctions Entity IBAN                      | tss_g_sanc_ent_iban           |
@@ -551,7 +551,7 @@ Feature: 73 SEPA Checks and Indexes
       | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Header Instructing Agent BIC against Location ISO                                 | tss_sanc_loc_n_iso            |
       | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Creditor Reference Issuer against Location ISO                         | tss_sanc_loc_n_iso            |
       | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Invoicee Country against Location ISO                                  | tss_sanc_loc_n_iso            |
-      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Invoicer BICORBEI against Location ISO                                 | tss_sanc_loc_n_iso            |
+      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Invoicer BIC against Location ISO                                      | tss_sanc_loc_n_iso            |
       | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Invoicer Country of Residence against Location ISO                     | tss_sanc_loc_n_iso            |
       | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Invoicer Private Issuer against Location ISO                           | tss_sanc_loc_n_iso            |
       | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Return Reason Originator Country against Location ISO                             | tss_sanc_loc_n_iso            |
@@ -561,8 +561,8 @@ Feature: 73 SEPA Checks and Indexes
       | 57-DbtrAddrssLn-tss_l_sanc_ent_alt#p4                      | Remittance Additional Information against Local Sanctions Entity Name             | tss_l_sanc_ent_alt            |
       | 57-DbtrAddrssLn-tss_l_sanc_ent_alt#p4                      | Remittance Invoicee Name against Local Sanctions Entity Name                      | tss_l_sanc_ent_alt            |
       | 57-DbtrAddrssLn-tss_l_sanc_ent_alt#p4                      | Remittance Invoicer Private Issuer against Local Sanctions Entity Name            | tss_l_sanc_ent_alt            |
-      | 581-UltmtCrdtrBICORBEI-tss_loc_n_iso#p8                    | Ultimate Creditor BICORBEI against Location ISO                                   | tss_sanc_loc_n_iso            |
-      | 581-UltmtCrdtrBICORBEI-tss_loc_n_iso#p8                    | Ultimate Creditor Country of Residence against Location ISO                       | tss_sanc_loc_n_iso            |
+      | 581-UltmtCrdtrBIC-tss_loc_n_iso#p8                         | Ultimate Creditor BIC against Location ISO                                        | tss_sanc_loc_n_iso            |
+      | 581-UltmtCrdtrBIC-tss_loc_n_iso#p8                         | Ultimate Creditor Country of Residence against Location ISO                       | tss_sanc_loc_n_iso            |
       | 583-CrdtrNm-tss_loc_n_name#p4                              | Creditor Name against Location Name                                               | tss_sanc_loc_n_name           |
       | 583-CrdtrNm-tss_loc_n_name#p4                              | Creditor Organization Issuer against Location Name                                | tss_sanc_loc_n_name           |
       | 583-CrdtrNm-tss_loc_n_name#p4                              | Creditor Town Name against Location Name                                          | tss_sanc_loc_n_name           |
@@ -1061,20 +1061,20 @@ Feature: 73 SEPA Checks and Indexes
 #      | 238-RemitAddInf-tss_l_sanc_ship_mmsi#p4                   | Remittance Creditor Reference against Local Sanctions Ship MMSI                   | tss_l_sanc_ship_mmsi         |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Charges Information Party BIC against Local Sanctions Entity BIC6                 | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Agent BIC against Local Sanctions Entity BIC6                            | tss_l_sanc_ent_bic6           |
-#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor BICORBEI against Local Sanctions Entity BIC6                             | tss_l_sanc_ent_bic6           |
-#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Scheme BICORBEI against Local Sanctions Entity BIC6                      | tss_l_sanc_ent_bic6           |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor BIC against Local Sanctions Entity BIC6                             | tss_l_sanc_ent_bic6           |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Creditor Scheme BIC against Local Sanctions Entity BIC6                      | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Debtor Agent BIC against Local Sanctions Entity BIC6                              | tss_l_sanc_ent_bic6           |
-#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Debtor BICORBEI against Local Sanctions Entity BIC6                               | tss_l_sanc_ent_bic6           |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Debtor BIC against Local Sanctions Entity BIC6                               | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Header Instructed Agent BIC against Local Sanctions Entity BIC6                   | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Header Instructing Agent BIC against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Instructed Agent BIC against Local Sanctions Entity BIC6                          | tss_l_sanc_ent_bic6           |
-#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Original Creditor Scheme BICORBEI against Local Sanctions Entity BIC6             | tss_l_sanc_ent_bic6           |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Original Creditor Scheme BIC against Local Sanctions Entity BIC6             | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Original Debtor Agent BIC against Local Sanctions Entity BIC6                     | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Additional Information against Local Sanctions Entity BIC6             | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Creditor Reference against Local Sanctions Entity BIC6                 | tss_l_sanc_ent_bic6           |
-#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Invoicee BICORBEI against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6           |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Remittance Invoicee BIC against Local Sanctions Entity BIC6                  | tss_l_sanc_ent_bic6           |
 #      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Return Reason Additional Information against Local Sanctions Entity BIC6          | tss_l_sanc_ent_bic6           |
-#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Return Reason Originator BICORBEI against Local Sanctions Entity BIC6             | tss_l_sanc_ent_bic6           |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4                   | Return Reason Originator BIC against Local Sanctions Entity BIC6             | tss_l_sanc_ent_bic6           |
       | 240-RemitInfUnstrctrd-tss_l_sanc_ship_mmsi#p8            | Remittance Information Unstructured against Local Sanctions Ship MMSI             | tss_l_sanc_ship_mmsi         |
 #      | 242-RemitInfUnstrctrd-tss_l_sanc_ship_name#p8             | Remittance Information Unstructured against Local Sanctions Ship Name             | tss_l_sanc_ship_name         |
 #      | 243-CrdtrSchmAddrssLn-tss_loc_b_alias#p4                  | Creditor Scheme Address Line against Location Name                                | tss_loc_b_alias              |
@@ -1084,15 +1084,15 @@ Feature: 73 SEPA Checks and Indexes
 #      | 414-RtrnRsnOrigAddrssLn-tss_g_sanc_ent_name#p4             | Return Reason Originator Private Issuer against Global Sanctions Entity Name      | tss_g_sanc_ent_name           |
 #      | 246-UltmtDbtrCntctDtlsNm-tss_loc_b_alias#p8                | Ultimate Debtor Contact Details Name against Location Name                        | tss_loc_b_alias               |
 #      | 246-UltmtDbtrCntctDtlsNm-tss_loc_b_alias#p8                | Ultimate Debtor Private Issuer against Location Name                              | tss_loc_b_alias               |
-#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Creditor BICORBEI against Location ISO                                            | tss_loc_b_iso                 |
+#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Creditor BIC against Location ISO                                            | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Instructed Agent BIC against Location ISO                                         | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Creditor Scheme Country against Location ISO                             | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Debtor Agent BIC against Location ISO                                    | tss_loc_b_iso                 |
-#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee BICORBEI against Location ISO                                 | tss_loc_b_iso                 |
+#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee BIC against Location ISO                                 | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee Country of Residence against Location ISO                     | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicer Organization Issuer against Location ISO                      | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Additional Information against Location Name                        | tss_loc_b_name                |
-#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator BICORBEI against Location ISO                            | tss_loc_b_iso                 |
+#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator BIC against Location ISO                            | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator Country of Residence against Location ISO                | tss_loc_b_iso                 |
 #      | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Creditor Private Issuer against Location ISO                             | tss_loc_b_iso                 |
 #      | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Debtor Country against Location ISO                                      | tss_loc_b_iso                 |
@@ -1114,13 +1114,13 @@ Feature: 73 SEPA Checks and Indexes
 #      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Creditor Scheme Country against Location ISO                                      | tss_loc_c_iso                 |
 #      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Debtor Country against Location ISO                                               | tss_loc_c_iso                 |
 #      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Header Instructed Agent BIC against Location ISO                                  | tss_loc_c_iso                 |
-#      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Original Creditor Scheme BICORBEI against Location ISO                            | tss_loc_c_iso                 |
+#      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Original Creditor Scheme BIC against Location ISO                            | tss_loc_c_iso                 |
 #      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Original Creditor Scheme Country of Residence against Location ISO                | tss_loc_c_iso                 |
 #      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Remittance Additional Information against Location Name                           | tss_loc_c_name                |
 #      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4                        | Remittance Invoicee Private Issuer against Location ISO                           | tss_loc_c_iso                 |
       | 433-RtrnRsnOrigAddrssLn-tss_g_sanc_ind_alias_fil#p4      | Return Reason Originator Address Line against Global Sanctions Individual Name    | tss_g_sanc_ind_alias_fil     |
 #      | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Creditor Organization Issuer against Location ISO                        | tss_loc_c_iso                 |
-#      | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Debtor BICORBEI against Location ISO                                     | tss_loc_c_iso                 |
+#      | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Debtor BIC against Location ISO                                     | tss_loc_c_iso                 |
 #      | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Debtor Country of Residence against Location ISO                         | tss_loc_c_iso                 |
 #      | 283-UltmtCrdtrOrgIssr-tss_loc_c_iso#p8                     | Ultimate Debtor Organization Issuer against Location ISO                          | tss_loc_c_iso                 |
 #      | 287-RemitInvcPrvtIssr-tss_loc_c_name#p4                   | Remittance Invoicee Private Issuer against Location Name                          | tss_loc_c_name               |
@@ -1138,10 +1138,10 @@ Feature: 73 SEPA Checks and Indexes
 #      | 294-CrdtrSchmTwnNm-tss_loc_o_alias#p4                     | Remittance Invoicee Address Line against Location Name                            | tss_loc_o_alias              |
 #      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Country of Residence against Location ISO                                | tss_loc_o_iso                 |
 #      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Private Issuer against Location ISO                                      | tss_loc_o_iso                 |
-#      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Scheme BICORBEI against Location ISO                                     | tss_loc_o_iso                 |
+#      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Scheme BIC against Location ISO                                     | tss_loc_o_iso                 |
 #      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Creditor Scheme Country of Residence against Location ISO                         | tss_loc_o_iso                 |
 #      | 300b-CrdtrCntrRsdnc-tss_loc_o_iso#p4                       | Debtor Agent BIC against Location ISO                                             | tss_loc_o_iso                 |
-#      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Debtor BICORBEI against Location ISO                                              | tss_loc_o_iso                 |
+#      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Debtor BIC against Location ISO                                              | tss_loc_o_iso                 |
 #      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Debtor Country of Residence against Location ISO                                  | tss_loc_o_iso                 |
 #      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Debtor Private Issuer against Location ISO                                        | tss_loc_o_iso                 |
 #      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4                        | Instructing Agent BIC against Location ISO                                        | tss_loc_o_iso                 |
@@ -1211,25 +1211,25 @@ Feature: 73 SEPA Checks and Indexes
 #      | 353-CdtrAcct-tss_g_sanc_ent_bban#p4                        | Original Settlement Account against Global Sanctions Entity BBAN                  | tss_g_sanc_ent_bban           |
 #      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Charges Information Party BIC against Global Sanctions Entity BIC6                | tss_g_sanc_ent_bic6           |
 #      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor Agent BIC against Global Sanctions Entity BIC6                           | tss_g_sanc_ent_bic6           |
-#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor BICORBEI against Global Sanctions Entity BIC6                            | tss_g_sanc_ent_bic6           |
-#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor Scheme BICORBEI against Global Sanctions Entity BIC6                     | tss_g_sanc_ent_bic6           |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor BIC against Global Sanctions Entity BIC6                            | tss_g_sanc_ent_bic6           |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Creditor Scheme BIC against Global Sanctions Entity BIC6                     | tss_g_sanc_ent_bic6           |
 #      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Debtor Agent BIC against Global Sanctions Entity BIC6                             | tss_g_sanc_ent_bic6           |
-#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Debtor BICORBEI against Global Sanctions Entity BIC6                              | tss_g_sanc_ent_bic6           |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Debtor BIC against Global Sanctions Entity BIC6                              | tss_g_sanc_ent_bic6           |
 #      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Header Instructed Agent BIC against Global Sanctions Entity BIC6                  | tss_g_sanc_ent_bic6           |
 #      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Instructed Agent BIC against Global Sanctions Entity BIC6                         | tss_g_sanc_ent_bic6           |
-#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Original Creditor Scheme BICORBEI against Global Sanctions Entity BIC6            | tss_g_sanc_ent_bic6           |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Original Creditor Scheme BIC against Global Sanctions Entity BIC6            | tss_g_sanc_ent_bic6           |
 #      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Original Debtor Agent BIC against Global Sanctions Entity BIC6                    | tss_g_sanc_ent_bic6           |
 #      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Additional Information against Global Sanctions Entity BIC6            | tss_g_sanc_ent_bic6           |
 #      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Creditor Reference against Global Sanctions Entity BIC6                | tss_g_sanc_ent_bic6           |
-#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Invoicee BICORBEI against Global Sanctions Entity BIC6                 | tss_g_sanc_ent_bic6           |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Remittance Invoicee BIC against Global Sanctions Entity BIC6                 | tss_g_sanc_ent_bic6           |
 #      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Return Reason Additional Information against Global Sanctions Entity BIC6         | tss_g_sanc_ent_bic6           |
-#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Return Reason Originator BICORBEI against Global Sanctions Entity BIC6            | tss_g_sanc_ent_bic6           |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4                  | Return Reason Originator BIC against Global Sanctions Entity BIC6            | tss_g_sanc_ent_bic6           |
       | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8             | Remittance Information Unstructured against Global Sanctions Entity BIC6          | tss_g_sanc_ent_bic6          |
-      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8             | Ultimate Creditor BICORBEI against Global Sanctions Entity BIC6                   | tss_g_sanc_ent_bic6          |
-      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8             | Ultimate Debtor BICORBEI against Global Sanctions Entity BIC6                     | tss_g_sanc_ent_bic6          |
+      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8             | Ultimate Creditor BIC against Global Sanctions Entity BIC6                        | tss_g_sanc_ent_bic6          |
+      | 373-RemitInfUnstrctrd-tss_g_sanc_ent_bic6#p8             | Ultimate Debtor BIC against Global Sanctions Entity BIC6                          | tss_g_sanc_ent_bic6          |
       | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8              | Remittance Information Unstructured against Local Sanctions Entity BIC6           | tss_l_sanc_ent_bic6          |
-      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8              | Ultimate Creditor BICORBEI against Local Sanctions Entity BIC6                    | tss_l_sanc_ent_bic6          |
-      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8              | Ultimate Debtor BICORBEI against Local Sanctions Entity BIC6                      | tss_l_sanc_ent_bic6          |
+      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8              | Ultimate Creditor BIC against Local Sanctions Entity BIC6                         | tss_l_sanc_ent_bic6          |
+      | 37-RemitInfUnstrctrd-tss_l_sanc_ent_bic6#p8              | Ultimate Debtor BIC against Local Sanctions Entity BIC6                           | tss_l_sanc_ent_bic6          |
 #      | 380-CdtrAcct-tss_g_sanc_ent_iban#p4                        | Creditor Account against Global Sanctions Entity IBAN                             | tss_g_sanc_ent_iban           |
 #      | 380-CdtrAcct-tss_g_sanc_ent_iban#p4                        | Debtor Account against Global Sanctions Entity IBAN                               | tss_g_sanc_ent_iban           |
 #      | 380-CdtrAcct-tss_g_sanc_ent_iban#p4                        | Header Settlement Account against Global Sanctions Entity IBAN                    | tss_g_sanc_ent_iban           |
@@ -1419,7 +1419,7 @@ Feature: 73 SEPA Checks and Indexes
 #      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Header Instructing Agent BIC against Location ISO                                 | tss_loc_n_iso                 |
 #      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Creditor Reference Issuer against Location ISO                         | tss_loc_n_iso                 |
 #      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Invoicee Country against Location ISO                                  | tss_loc_n_iso                 |
-#      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Invoicer BICORBEI against Location ISO                                 | tss_loc_n_iso                 |
+#      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Invoicer BIC against Location ISO                                 | tss_loc_n_iso                 |
 #      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Invoicer Country of Residence against Location ISO                     | tss_loc_n_iso                 |
 #      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Remittance Invoicer Private Issuer against Location ISO                           | tss_loc_n_iso                 |
 #      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4                          | Return Reason Originator Country against Location ISO                             | tss_loc_n_iso                 |
@@ -1430,8 +1430,8 @@ Feature: 73 SEPA Checks and Indexes
       | 57-DbtrAddrssLn-tss_l_sanc_ent_alt#p4                    | Remittance Additional Information against Local Sanctions Entity Name             | tss_l_sanc_ent_alt           |
       | 57-DbtrAddrssLn-tss_l_sanc_ent_alt#p4                    | Remittance Invoicee Name against Local Sanctions Entity Name                      | tss_l_sanc_ent_alt           |
       | 57-DbtrAddrssLn-tss_l_sanc_ent_alt#p4                    | Remittance Invoicer Private Issuer against Local Sanctions Entity Name            | tss_l_sanc_ent_alt           |
-#      | 581-UltmtCrdtrBICORBEI-tss_loc_n_iso#p8                    | Ultimate Creditor BICORBEI against Location ISO                                   | tss_loc_n_iso                 |
-#      | 581-UltmtCrdtrBICORBEI-tss_loc_n_iso#p8                    | Ultimate Creditor Country of Residence against Location ISO                       | tss_loc_n_iso                 |
+#      | 581-UltmtCrdtrBIC-tss_loc_n_iso#p8                    | Ultimate Creditor BIC against Location ISO                                   | tss_loc_n_iso                 |
+#      | 581-UltmtCrdtrBIC-tss_loc_n_iso#p8                    | Ultimate Creditor Country of Residence against Location ISO                       | tss_loc_n_iso                 |
 #      | 583-CrdtrNm-tss_loc_n_name#p4                             | Creditor Name against Location Name                                               | tss_loc_n_name               |
 #      | 583-CrdtrNm-tss_loc_n_name#p4                             | Creditor Organization Issuer against Location Name                                | tss_loc_n_name               |
 #      | 583-CrdtrNm-tss_loc_n_name#p4                             | Creditor Town Name against Location Name                                          | tss_loc_n_name               |
