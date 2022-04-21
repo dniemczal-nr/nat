@@ -29,21 +29,21 @@ Feature: 73 SEPA Checks and Indexes
     @Sanity73-1
     Examples:
       | Message Id                                     | Check                                                                      | Index                |
-      | 414-RtrnRsnOrigAddrssLn-tss_g_sanc_ent_name#p4 | Return Reason Originator Address Line against Global Sanctions Entity Name | tss_g_sanc_ent_name  |
-      | 98-RtrnRsnOrigAddrssLn-tss_l_sanc_ent_name#p4  | Return Reason Originator Address Line against Local Sanctions Entity Name  | tss_l_sanc_ent_name  |
-      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4       | Charges Information Party BIC against Local Sanctions Entity BIC6          | tss_l_sanc_ent_bic6  |
-      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4      | Charges Information Party BIC against Global Sanctions Entity BIC6         | tss_g_sanc_ent_bic6  |
-      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4            | Creditor Country of Residence against Location ISO                         | tss_sanc_loc_o_iso   |
-      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4              | Creditor Agent BIC against Location ISO                                    | tss_sanc_loc_n_iso   |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4             | Creditor BICORBEI against Location ISO                                     | tss_sanc_loc_b_iso   |
-      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4            | Charges Information Party BIC against Location ISO                         | tss_sanc_loc_c_iso   |
-      | 13-RemitInfUnstrctrd-tss_l_fraud_iban#p8       | Remittance Information Unstructured against Local Fraud IBAN               | tss_l_fraud_iban     |
-      | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4            | Creditor Account against Local Sanctions Individual IBAN                   | tss_l_sanc_ind_iban  |
-      | 326-CdtrAcct-tss_g_fraud_iban#p8IN             | Creditor Account against Global Fraud IBAN                                 | tss_g_fraud_iban     |
-      | 380-CdtrAcct-tss_g_sanc_ent_iban#p4            | Creditor Account against Global Sanctions Entity IBAN                      | tss_g_sanc_ent_iban  |
-      | 487-CdtrAcct-tss_g_sanc_ind_iban#p4            | Creditor Account against Global Sanctions Individual IBAN                  | tss_g_sanc_ind_iban  |
-      | 48-CrdtrCntctDtlsNm-tss_l_sanc_ent_alias#p4    | Creditor Contact Details Name against Local Sanctions Entity Name          | tss_l_sanc_ent_alias |
-      | 57-DbtrAddrssLn-tss_l_sanc_ent_alt#p4          | Debtor Address Line against Local Sanctions Entity Name                    | tss_l_sanc_ent_alt   |
+#      | 414-RtrnRsnOrigAddrssLn-tss_g_sanc_ent_name#p4 | Return Reason Originator Address Line against Global Sanctions Entity Name | tss_g_sanc_ent_name  |
+#      | 98-RtrnRsnOrigAddrssLn-tss_l_sanc_ent_name#p4  | Return Reason Originator Address Line against Local Sanctions Entity Name  | tss_l_sanc_ent_name  |
+#      | 23-ChrgsInfPrtBIC-tss_l_sanc_ent_bic6#p4       | Charges Information Party BIC against Local Sanctions Entity BIC6          | tss_l_sanc_ent_bic6  |
+#      | 359-ChrgsInfPrtBIC-tss_g_sanc_ent_bic6#p4      | Charges Information Party BIC against Global Sanctions Entity BIC6         | tss_g_sanc_ent_bic6  |
+#      | 300-CrdtrCntrRsdnc-tss_loc_o_iso#p4            | Creditor Country of Residence against Location ISO                         | tss_sanc_loc_o_iso   |
+#      | 570-CrdtrAgntBIC-tss_loc_n_iso#p4              | Creditor Agent BIC against Location ISO                                    | tss_sanc_loc_n_iso   |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4             | Creditor BIC against Location ISO                                          | tss_sanc_loc_b_iso   |
+#      | 274-ChrgsInfPrtBIC-tss_loc_c_iso#p4            | Charges Information Party BIC against Location ISO                         | tss_sanc_loc_c_iso   |
+#      | 13-RemitInfUnstrctrd-tss_l_fraud_iban#p8       | Remittance Information Unstructured against Local Fraud IBAN               | tss_l_fraud_iban     |
+#      | 166-CrdtrAcc-tss_l_sanc_ind_iban#p4            | Creditor Account against Local Sanctions Individual IBAN                   | tss_l_sanc_ind_iban  |
+#      | 326-CdtrAcct-tss_g_fraud_iban#p8IN             | Creditor Account against Global Fraud IBAN                                 | tss_g_fraud_iban     |
+#      | 380-CdtrAcct-tss_g_sanc_ent_iban#p4            | Creditor Account against Global Sanctions Entity IBAN                      | tss_g_sanc_ent_iban  |
+#      | 487-CdtrAcct-tss_g_sanc_ind_iban#p4            | Creditor Account against Global Sanctions Individual IBAN                  | tss_g_sanc_ind_iban  |
+#      | 48-CrdtrCntctDtlsNm-tss_l_sanc_ent_alias#p4    | Creditor Contact Details Name against Local Sanctions Entity Name          | tss_l_sanc_ent_alias |
+#      | 57-DbtrAddrssLn-tss_l_sanc_ent_alt#p4          | Debtor Address Line against Local Sanctions Entity Name                    | tss_l_sanc_ent_alt   |
 
     @EBE000320-1796
     @EBE000320-1277
@@ -221,14 +221,14 @@ Feature: 73 SEPA Checks and Indexes
       | 244-RtrnRsnOrgntrAddrssLn-tss_loc_b_alias#p4               | Return Reason Originator Address Line against Location Name                       | tss_sanc_loc_b_alias          |
       | 246-UltmtDbtrCntctDtlsNm-tss_loc_b_alias#p8                | Ultimate Debtor Contact Details Name against Location Name                        | tss_sanc_loc_b_alias          |
       | 246-UltmtDbtrCntctDtlsNm-tss_loc_b_alias#p8                | Ultimate Debtor Private Issuer against Location Name                              | tss_sanc_loc_b_alias          |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Instructed Agent BICORBEI against Location ISO                                    | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Instructed Agent BIC against Location ISO                                    | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Creditor Scheme Country against Location ISO                             | tss_sanc_loc_b_iso            |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Debtor Agent BICORBEI against Location ISO                               | tss_sanc_loc_b_iso            |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee BICORBEI against Location ISO                                 | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Debtor Agent BIC against Location ISO                               | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee BIC against Location ISO                                 | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee Country of Residence against Location ISO                     | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicer Organization Issuer against Location ISO                      | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Additional Information against Location Name                        | tss_sanc_loc_b_name           |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator BICORBEI against Location ISO                            | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator BIC against Location ISO                            | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator Country of Residence against Location ISO                | tss_sanc_loc_b_iso            |
       | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Creditor Private Issuer against Location ISO                             | tss_sanc_loc_b_iso            |
       | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Debtor Country against Location ISO                                      | tss_sanc_loc_b_iso            |
@@ -1084,15 +1084,15 @@ Feature: 73 SEPA Checks and Indexes
 #      | 414-RtrnRsnOrigAddrssLn-tss_g_sanc_ent_name#p4             | Return Reason Originator Private Issuer against Global Sanctions Entity Name      | tss_g_sanc_ent_name           |
 #      | 246-UltmtDbtrCntctDtlsNm-tss_loc_b_alias#p8                | Ultimate Debtor Contact Details Name against Location Name                        | tss_loc_b_alias               |
 #      | 246-UltmtDbtrCntctDtlsNm-tss_loc_b_alias#p8                | Ultimate Debtor Private Issuer against Location Name                              | tss_loc_b_alias               |
-#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Creditor BICORBEI against Location ISO                                            | tss_loc_b_iso                 |
-#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Instructed Agent BICORBEI against Location ISO                                         | tss_loc_b_iso                 |
+#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Creditor BIC against Location ISO                                            | tss_loc_b_iso                 |
+#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Instructed Agent BIC against Location ISO                                         | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Creditor Scheme Country against Location ISO                             | tss_loc_b_iso                 |
-#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Debtor Agent BICORBEI against Location ISO                                    | tss_loc_b_iso                 |
-#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee BICORBEI against Location ISO                                 | tss_loc_b_iso                 |
+#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Debtor Agent BIC against Location ISO                                    | tss_loc_b_iso                 |
+#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee BIC against Location ISO                                 | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee Country of Residence against Location ISO                     | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicer Organization Issuer against Location ISO                      | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Additional Information against Location Name                        | tss_loc_b_name                |
-#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator BICORBEI against Location ISO                            | tss_loc_b_iso                 |
+#      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator BIC against Location ISO                            | tss_loc_b_iso                 |
 #      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator Country of Residence against Location ISO                | tss_loc_b_iso                 |
 #      | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Creditor Private Issuer against Location ISO                             | tss_loc_b_iso                 |
 #      | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Debtor Country against Location ISO                                      | tss_loc_b_iso                 |
