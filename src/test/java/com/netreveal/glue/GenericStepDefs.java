@@ -2141,4 +2141,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//div[contains(@class,'" + sectionName + "')][contains(text(),'" + text + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
     }
+
+    @When("^I select multiple available checkbox on all Alerts Page$")
+    public void iSelectMultipleAvailableCheckboxOnAllAlertsPage() {
+        String xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
+                + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+        String xpath2 = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
+                + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]";
+        waits.waitForElementVisibility(By.xpath(xpath2));
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath2));
+    }
 }

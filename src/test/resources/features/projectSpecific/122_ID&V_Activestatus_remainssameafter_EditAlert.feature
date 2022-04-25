@@ -1,0 +1,27 @@
+#mvn clean verify -Dcucumber.filter.tags="@PRO_122_ID&V_Activestatus_remainssameafter_EditAlert" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealGenericPermissions
+@NetRevealGenericPermissionsCdd
+@PRO_122_ID&V_Activestatus_remainssameafter_EditAlert
+@BHFSGEP-3185
+@screenshot
+
+Feature: Project Specific - 122 - ID&V Workflows: Active status remains same after 'Edit Alert' action as CDD Supervisor
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Active status remains same after 'Edit Alert' action
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I enter value: "<id>" to text field with Id: "EIM_AlertsSearch__EIM_SearchAlertId"
+    And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
+    And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I am searching for all alerts on All Alerts Page
+    And I select multiple available checkbox on all Alerts Page
+
+    Examples:
+      | user               | id | performed by       | search             |
+      | test-cddsupervisor | c% | test cddsupervisor | test cddsupervisor |
