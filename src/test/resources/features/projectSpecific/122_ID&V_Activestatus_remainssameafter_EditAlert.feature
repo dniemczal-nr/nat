@@ -23,7 +23,6 @@ Feature: Project Specific - 122 - ID&V Workflows: Active status remains same aft
     And I am searching for all alerts on All Alerts Page
     And I select multiple available checkbox on all Alerts Page
     And I select the first available alert on All Alerts Page
-    And I click element by text: "Due Date"
 
     Examples:
       | user               | id | performed by       | search             |
