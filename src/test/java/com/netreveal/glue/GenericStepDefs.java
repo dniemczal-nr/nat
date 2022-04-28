@@ -2161,4 +2161,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
     }
+
+    @When("^I select today date for field: \"([^\"]*)\"$")
+    public void iSelectTodayDateInField(String fieldName) throws Throwable {
+        iWaitForProcessingEnd();
+        iClickButtonWithLabel("Today");
+    }
 }
