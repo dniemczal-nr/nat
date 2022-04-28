@@ -22,7 +22,11 @@ Feature: Project Specific - 122 - ID&V Workflows: Active status remains same aft
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I select multiple available checkbox on all Alerts Page
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I click element by text: "Due Date"
+    And I click element by text: "Save"
+    When I click icon button with hint: "Alert Audit Log"
+    
 
     Examples:
       | user               | id | performed by       | search             |
