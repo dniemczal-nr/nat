@@ -43,6 +43,5 @@ Feature: Project Specific - 114 - ID&V Workflows: Status change from Recommend t
     And I see text: "Fail-customer to resubmit ID&V" in : " TO_STATUS_RESOURCE_KEY"
 
     Examples:
-      | user                 | id | performed by       |
-      | test-cddsupervisor   |    | test cddsupervisor |
-      | test-cddinvestigator |    |                    |
+      | user               | id | performed by       |
+      | test-cddsupervisor |    | test cddsupervisor |

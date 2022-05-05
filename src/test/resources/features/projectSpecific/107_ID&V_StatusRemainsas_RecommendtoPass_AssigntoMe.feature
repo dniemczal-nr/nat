@@ -34,6 +34,5 @@ Feature: Project Specific - 107 - ID&V Workflows: Status Remains as 'Recommend t
     And I see text: "Recommend to Pass" in : " TO_STATUS_RESOURCE_KEY"
 
     Examples:
-      | user                 | id | performed by       |
-      | test-cddsupervisor   |    | test cddsupervisor |
-      | test-cddinvestigator |    |                    |
+      | user               | id | performed by       |
+      | test-cddsupervisor |    | test cddsupervisor |

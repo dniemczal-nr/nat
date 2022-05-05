@@ -39,6 +39,5 @@ Feature: Project Specific - 111 - ID&V Workflows: Status change from Recommend t
 
 
     Examples:
-      | user                 | id | performed by       |
-      | test-cddsupervisor   |    | test cddsupervisor |
-      | test-cddinvestigator |    |                    |
+      | user               | id | performed by       |
+      | test-cddsupervisor |    | test cddsupervisor |
