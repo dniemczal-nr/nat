@@ -12,7 +12,7 @@ Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to 
   Scenario Outline: Checking if user with permissions can change relationship type of customer to associated party
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Back Office->Subjects->Customers"
+    And I open menu item: "Back Office->Customers"
     And I am searching for all customers
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page

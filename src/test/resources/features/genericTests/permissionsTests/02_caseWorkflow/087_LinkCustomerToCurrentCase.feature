@@ -16,7 +16,7 @@ Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
     And I select the first not locked Case on All Cases Page
     And I am getting Case Name on Case Details Page
     And I am on Main Menu
-    And I open menu item: "Back Office->Subjects->Customers"
+    And I open menu item: "Back Office->Customers"
     And I am searching for all customers
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page

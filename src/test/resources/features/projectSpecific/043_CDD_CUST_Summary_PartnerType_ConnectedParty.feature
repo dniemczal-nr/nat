@@ -14,7 +14,7 @@ Feature: Project Specific - 043 - CDD CUST Summary PartnerType with connected pa
   Scenario Outline: CDD CUST Summary PartnerType with connected party
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Back Office->Subjects->Customers"
+    And I open menu item: "Back Office->Customers"
     And I am searching for all customers with ctype "<customerType>" and ptype "<partnerType>" and category "<customerCategory>"
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page

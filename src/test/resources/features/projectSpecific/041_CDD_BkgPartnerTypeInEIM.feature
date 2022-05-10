@@ -14,7 +14,7 @@ Feature: Project Specific - 041 - CDD Verify additional field BkgPartnerType In 
   Scenario Outline: CDD Verify additional field BkgPartnerType In EIM
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Back Office->Subjects->Customers"
+    And I open menu item: "Back Office->Customers"
     And I am searching for all customers with partner type "<partnerType>"
     Then I see value: "<partnerType>" in field: " BKG_PARTNER_TYPE"
 

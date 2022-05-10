@@ -12,7 +12,7 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
   Scenario Outline: Checking if user with permissions can remove customer associated party link
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Back Office->Subjects->Customers"
+    And I open menu item: "Back Office->Customers"
     And I am searching for all customers
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page

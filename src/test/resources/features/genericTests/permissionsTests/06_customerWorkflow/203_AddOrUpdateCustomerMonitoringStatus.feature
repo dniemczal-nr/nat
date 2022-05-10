@@ -12,7 +12,7 @@ Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
   Scenario Outline: Checking if user with permissions can add or update customer monitoring status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Back Office->Subjects->Customers"
+    And I open menu item: "Back Office->Customers"
     And I am searching for all customers
     And I select the first available Customer on Customers Page
     And I navigate to "Monitors" tab on Customer Details Page

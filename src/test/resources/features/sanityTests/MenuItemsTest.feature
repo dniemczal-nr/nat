@@ -21,9 +21,9 @@ Feature: NetReveal Menu Items test for Admin
 #      | My Work->Get Next Alert                                                   |                                                     |
 #      | My Work->Get Next TF Alert                                                |                                                     |
       | My Work->My Cases->My Active Cases                                        | My Cases                                            |
-      | My Work->My Cases->Create Case                                            | Create Case                                         |
-      | My Work->My Minor Groups->My Minor Groups                                 | My Minor Groups                                     |
-      | My Work->My Minor Groups->Create Minor Group                              | Create Minor Group                                  |
+#      | My Work->My Cases->Create Case                                            | Create Case                                         |
+#      | My Work->My Minor Groups->My Minor Groups                                 | My Minor Groups                                     |
+#      | My Work->My Minor Groups->Create Minor Group                              | Create Minor Group                                  |
       | My Work->My Tasks->Daily View                                             | My Tasks                                            |
       | My Work->My Tasks->Weekly View                                            | My Tasks                                            |
       | My Work->My Tasks->Overdue                                                | My Tasks                                            |
@@ -39,7 +39,7 @@ Feature: NetReveal Menu Items test for Admin
       | Group Work->All Alerts                                                    | Search Alerts                                       |
       | Group Work->Alerting Subjects                                             | Alerting Subjects                                   |
       | Group Work->All Cases                                                     | Search All Cases                                    |
-      | Group Work->All Minor Groups                                              | Search Minor Groups                                 |
+#      | Group Work->All Minor Groups                                              | Search Minor Groups                                 |
 #      | Group Work->Disclosures: Home                                             | Disclosures Home                           |
 #      | Group Work->All Disclosures                                               | Search Disclosures                         |
 #      | Group Work->All E-Files                                                   | Search E-Files                                      |
@@ -48,12 +48,14 @@ Feature: NetReveal Menu Items test for Admin
 #      | Group Work->Transaction Worklist                                          | Transaction Worklist                                |
 #      | Group Work->All Screening Batches                                         | All Screening Batches                               |
 
-      | Back Office->Subjects->Customers                                          | Search Subjects                                     |
+      | Back Office->Customers                                                    | Search Subjects                                     |
       | Back Office->Subjects->Associated Parties                                 | Search Subjects                                     |
       | Back Office->Subjects->Counterparties                                     | Search Subjects                                     |
       | Back Office->Accounts                                                     | Search Accounts                                     |
       | Back Office->Transactions                                                 | Search Transactions                                 |
       | Back Office->Policies                                                     | Policy Search                                       |
+      | Back Office->Operations                                                   | Operation Search                                    |
+
 
       | Dashboards->Customer Risk Dashboard                                       | Customer Risk Dashboard                             |
       | Dashboards->Alerts Dashboard                                              | Alerts Dashboard                                    |

@@ -15,7 +15,7 @@ Feature: Permissions - 089 - Case - Link Customer(s) To Existing Case
   Scenario Outline: Checking if user with permissions can link a customer(s) to existing case (mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Back Office->Subjects->Customers"
+    And I open menu item: "Back Office->Customers"
     And I am searching for all customers
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page

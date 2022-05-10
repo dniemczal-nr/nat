@@ -12,7 +12,7 @@ Feature: Permissions - 084 - Case - Link Customer To New Case
   Scenario Outline: Checking if user with permissions can link a customer to new case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Back Office->Subjects->Customers"
+    And I open menu item: "Back Office->Customers"
     And I am searching for all customers
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
