@@ -49,7 +49,7 @@ Feature: NetReveal Menu Items test for Admin
 #      | Group Work->All Screening Batches                                         | All Screening Batches                               |
 
       | Back Office->Customers                                                    | Search Subjects                                     |
-      | Back Office->Subjects->Associated Parties                                 | Search Subjects                                     |
+#      | Back Office->Subjects->Associated Parties                                 | Search Subjects                                     |
       | Back Office->Subjects->Counterparties                                     | Search Subjects                                     |
       | Back Office->Accounts                                                     | Search Accounts                                     |
       | Back Office->Transactions                                                 | Search Transactions                                 |
