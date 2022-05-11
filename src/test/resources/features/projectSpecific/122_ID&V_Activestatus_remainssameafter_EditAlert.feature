@@ -26,11 +26,10 @@ Feature: Project Specific - 122 - ID&V Workflows: Active status remains same aft
     And I click element by text: "Due Date"
     And I select today date for field: "Due Date"
     And I click element by text: "Save"
-    When I click icon button with hint: "Alert Audit Log"
+    And I click icon button with hint: "Alert Audit Log"
     Then I see text: "Save" in : " ACTION_RESOURCE_KEY"
     And I see text: "<performed by>" in : " PERFORMED_BY"
     And I see text: "New" in : " FROM_STATUS_RESOURCE_KEY"
-    
 
     Examples:
       | user               | id | performed by       | search             |

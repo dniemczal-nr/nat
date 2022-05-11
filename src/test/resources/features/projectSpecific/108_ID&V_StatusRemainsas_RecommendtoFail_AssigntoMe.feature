@@ -25,10 +25,10 @@ Feature: Project Specific - 108 - ID&V Workflows: Status Remains as 'Recommend t
     And I select the first available alert on All Alerts Page
     Then I see link with text: "Recommend to Fail: Key Actions"
     And I see value: "Assign To Me" in field: "textbutton left" in section name: "Recommend to Fail: Key Actions"
-    And I click element by id: "back"
-    When I select assign to "Assign to me" whom the alert will be assigned to from table
+    When I click element by id: "back"
+    And I select assign to "Assign to me" whom the alert will be assigned to from table
     Then I see notification text: "Workflow action completed" in : "ab-notification success"
-    And I click icon button with hint: "Alert Audit Log"
+    When I click icon button with hint: "Alert Audit Log"
     Then I see text: "Assign To Me" in : " ACTION_RESOURCE_KEY"
     And I see text: "<performed by>" in : " PERFORMED_BY"
     And I see text: "Recommend to Fail" in : " TO_STATUS_RESOURCE_KEY"

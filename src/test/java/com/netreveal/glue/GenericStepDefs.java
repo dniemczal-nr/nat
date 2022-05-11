@@ -2121,7 +2121,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^I see text: \"([^\"]*)\" in : \"([^\"]*)\"$")
+    @When("^I see text: \"(.*)\" in : \"(.*)\"$")
     public void iSeeTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//table/tbody//tr"
                 + "/td[@class='" + sectionName + "' and text()='" + text + "'] |"
@@ -2129,14 +2129,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
-    @When("^I click on select check box in row: \"([^\"]*)\" in table id: \"([^\"]*)\"$")
+    @When("^I click on select check box in row: \"(.*)\" in table id: \"(.*)\"$")
     public void iClickOnSelectRowCheckBoXInRowInTableId(String rowNumber, String tableId) throws Throwable {
         String xpath = ".//table[@id='" + tableId + "']/tbody/tr[" + rowNumber + "]";
         WebElement tablepath = driver.findElement(By.xpath(xpath));
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
     }
 
-    @When("^I see notification text: \"([^\"]*)\" in : \"([^\"]*)\"$")
+    @When("^I see notification text: \"(.*)\" in : \"(.*)\"$")
     public void iSeeNotificationTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//div[contains(@class,'" + sectionName + "')][contains(text(),'" + text + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -2154,7 +2154,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(By.xpath(xpath2));
     }
 
-    @When("^I click element by text: \"([^\"]*)\"$")
+    @When("^I click element by text: \"(.*)\"$")
     public void iClickElementByText(String elementText) throws Throwable {
         String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -2162,7 +2162,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I select today date for field: \"([^\"]*)\"$")
+    @When("^I select today date for field: \"(.*)\"$")
     public void iSelectTodayDateInField(String fieldName) throws Throwable {
         iWaitForProcessingEnd();
         iClickButtonWithLabel("Today");

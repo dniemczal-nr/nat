@@ -23,8 +23,8 @@ Feature: Project Specific - 103 - ID&V new Customer Category Code - 'IDV-Review'
     Then I see link with text: "Biographical Summary"
     And I see link with text: "ID&V"
     And I see value: "IDV-Review" in field: "sectionContent"
-    And I click element by id: "back"
-    When I select value: "Prospect" from dropdown list with name: "CUSTOMER_CATEGORY_CODE"
+    When I click element by id: "back"
+    And I select value: "Prospect" from dropdown list with name: "CUSTOMER_CATEGORY_CODE"
     And I am searching for all customers
     And I select the first available Customer on Customers Page
     Then I see link with text: "Summary"
