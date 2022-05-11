@@ -16,7 +16,7 @@ Feature: Project Specific - 041 - CDD Verify additional field BkgPartnerType In 
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers with partner type "<partnerType>"
-    Then I see value: "<partnerType>" in field: " BKG_PARTNER_TYPE"
+    Then I see text: "<partnerType>" in : " BKG_PARTNER_TYPE"
 
     Examples:
       | user  | partnerType |

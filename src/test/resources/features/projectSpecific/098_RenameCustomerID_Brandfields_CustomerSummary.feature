@@ -19,14 +19,14 @@ Feature: Project Specific - 098 - Rename Customer ID, Brand fields on P/C Custom
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     And I click on link with text: "<screen>"
-    Then I see value: "Subject ID" in field: "pairLeft captionspan_EIMBHFS_BioSummary_CustRefID_CP"
-    And I see value: "Brand On-boarding Date" in field: "pairLeft captionspan_EIMBHFS_Brand_Onboarding_Date_CCP"
+    Then I see text: "<id>" in : "<screen>"
+    And I see text: "Brand On-boarding Date" in : "Company Profile"
     When I click on link with text: "Subjects"
     Then I see link with text: "Customers and Subjects"
 
     Examples:
-      | user  | customerType | customerCategory | screen               |
-      | admin | Corporate    | Connected Party  | Company Overview     |
-      | admin | Corporate    |                  | Company Overview     |
-      | admin | Personal     | Connected Party  | Biographical Summary |
-      | admin | Personal     |                  | Biographical Summary |
+      | user  | customerType | customerCategory | screen               | id          |
+      | admin | Corporate    | Connected Party  | Company Overview     | Subject ID  |
+      | admin | Corporate    | Retail           | Company Overview     | Customer ID |
+      | admin | Personal     | Connected Party  | Biographical Summary | Subject ID  |
+      | admin | Personal     | Retail           | Biographical Summary | Customer ID |

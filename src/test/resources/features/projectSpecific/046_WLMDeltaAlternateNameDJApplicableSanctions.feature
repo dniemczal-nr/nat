@@ -22,6 +22,7 @@ Feature: Project Specific - 046 - WLM_Checks_Config Delta Alternate Name against
     Then I see value: "Delta Alternate Name against DJ Applicable Sanctions" in field: "sectionDetailRow"
     And I see value: "Delta Alternate Name matches against Full DJ Applicable Sanction list group" in field: "sectionDetailRow"
     Then I see value: "EXTENDED_DJ_App_Sanct_Name_Full" in field: "ab-ruleset-content"
+    And I see value: "Fuzzy Abbreviation Match >= 90%" in field: "ab-ruleset-content"
     And I see value: "DJ Applicable Sanctions Group" in field: "ab-ruleset-content"
     And I see value: "Subject Dow Jones PFA Exclusion List" in field: "ab-ruleset-content"
 

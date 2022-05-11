@@ -23,7 +23,7 @@ Feature: Project Specific - 079 - QA WLM - WLM_Checks_Config Full Subject Name a
     And I see value: "Full Subject Name AND DOB AND Country matches against Delta on Factiva PFA For Standard Risk Relatives or Close Associates" in field: "sectionDetailRow"
     And I see value: "delta_record_flag" in field: "ab-ruleset-content"
     Then I see value: "EXTENDED_DJ_Name_Standard_Risk_RCA_Delta" in field: "ab-ruleset-content"
-    And I see value: "Fuzzy Match >= 85%" in field: "ab-ruleset-content"
+    And I see value: "Fuzzy Abbreviation Match >= 90%" in field: "ab-ruleset-content"
     And I see value: "DJ_Country_Standard_Risk_RCA_Delta" in field: "ab-ruleset-content"
     And I see value: "DJ_DOB_Standard_Risk_RCA_Delta" in field: "ab-ruleset-content"
     And I see value: "Subject Dow Jones PFA Exclusion List" in field: "ab-ruleset-content"

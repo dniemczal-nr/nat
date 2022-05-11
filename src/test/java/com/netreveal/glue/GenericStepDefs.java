@@ -999,7 +999,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
                 + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
                 + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
-                + fieldName + "' and text()='" + value + "']";
+                + fieldName + "' and text()='" + value + "'] | .//div/a[@class='"
+                + fieldName + "']/span[text()='" + value + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         section.findElements(By.xpath(xpath));
     }
@@ -2090,7 +2091,80 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("I click first link on table with id: \"([^\"]*)\"$")
     public void iClickfirstlinkTableWithId(String tableId) {
         By elementXpath = By.xpath("(//table[@id= '"
-                + tableId + "')]//a)[1]");
+                + tableId + "']//a)[1]");
         waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("^I click on link navigate to Page$")
+    public void iClickOnLinkNavigateToPage() {
+        By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a | //table/tbody/tr[2]/td[1]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("^I select assign to \"(.*)\" whom the alert will be assigned to from table$")
+    public void iSelectAssignToWhomTheAlertWillBeAssignedToFromTable(String assignName) {
+        boolean found = false;
+        String path = "(//td[contains(concat('',normalize-space(@class),' '),'ASSIGNED_TO')]/a)";
+        int rowCount = driver.findElements(By.xpath(path)).size();
+        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
+                + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO sorting_1')]/a)[1]");
+        for (int row = 1; row < rowCount; row++) {
+            String path2 = " " + path + "[" + row + "]";
+
+            WebElement assigntopath = driver.findElement(By.xpath(path2));
+            found = utils.isElementPresent(By.xpath(path2));
+            if (found) {
+                waits.waitForElementToBeClickableAndClick(assigntopath);
+                break;
+            }
+            break;
+        }
+    }
+
+    @When("^I see text: \"(.*)\" in : \"(.*)\"$")
+    public void iSeeTextIn(String text, String sectionName) throws Throwable {
+        String xpath = ".//table/tbody//tr"
+                + "/td[@class='" + sectionName + "' and text()='" + text + "'] |"
+                + "//table/tbody/tr[1]/td[4] | //span/label[contains(text(),'" + text + "')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I click on select check box in row: \"(.*)\" in table id: \"(.*)\"$")
+    public void iClickOnSelectRowCheckBoXInRowInTableId(String rowNumber, String tableId) throws Throwable {
+        String xpath = ".//table[@id='" + tableId + "']/tbody/tr[" + rowNumber + "]";
+        WebElement tablepath = driver.findElement(By.xpath(xpath));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
+    }
+
+    @When("^I see notification text: \"(.*)\" in : \"(.*)\"$")
+    public void iSeeNotificationTextIn(String text, String sectionName) throws Throwable {
+        String xpath = ".//div[contains(@class,'" + sectionName + "')][contains(text(),'" + text + "')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I select multiple available checkbox on all Alerts Page$")
+    public void iSelectMultipleAvailableCheckboxOnAllAlertsPage() {
+        String xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
+                + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+        String xpath2 = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
+                + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]";
+        waits.waitForElementVisibility(By.xpath(xpath2));
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath2));
+    }
+
+    @When("^I click element by text: \"(.*)\"$")
+    public void iClickElementByText(String elementText) throws Throwable {
+        String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I select today date for field: \"(.*)\"$")
+    public void iSelectTodayDateInField(String fieldName) throws Throwable {
+        iWaitForProcessingEnd();
+        iClickButtonWithLabel("Today");
     }
 }
