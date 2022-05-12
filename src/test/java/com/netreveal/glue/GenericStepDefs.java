@@ -2167,4 +2167,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
         iClickButtonWithLabel("Today");
     }
+
+    @When("^I select the first available link on customer All Alerts Page$")
+    public void iSelectTheFirstAvailableLinkOnCustomerAllAlertsPage() {
+        String xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+    }
 }
