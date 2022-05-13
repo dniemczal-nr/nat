@@ -23,5 +23,5 @@ Feature: Permissions - 004 - Alert - Remove Task
 
     Examples:
       | user                       |
-      | admin                      |
       | test_analyste_lab          |
+      | admin                      |
