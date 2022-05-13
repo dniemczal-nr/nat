@@ -17,6 +17,6 @@ Feature: Permissions - 001 - Alert - Create Alert
     Then I see successfully created or assigned Manual Alert with alert ID, status: "<status>" and description on Manual Alert Details screen
 
     Examples:
-      | user              | status            |
-      | admin             | En cours d'examen |
-      | test_analyste_lab | En cours d'examen |
+      | user              | status              |
+      | admin             | Under investigation |
+      | test_analyste_lab | Under investigation |
