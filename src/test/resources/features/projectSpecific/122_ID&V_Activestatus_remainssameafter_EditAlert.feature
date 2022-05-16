@@ -19,7 +19,7 @@ Feature: Project Specific - 122 - ID&V Workflows: Active status remains same aft
     And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I select multiple available checkbox on all Alerts Page
     And I select the first not locked alert on All Alerts Page
@@ -32,5 +32,8 @@ Feature: Project Specific - 122 - ID&V Workflows: Active status remains same aft
     And I see text: "New" in : " FROM_STATUS_RESOURCE_KEY"
 
     Examples:
-      | user               | id | performed by       | search             |
-      | test-cddsupervisor | c% | test cddsupervisor | test cddsupervisor |
+      | user               | id | performed by       | status id           |
+      | test-cddsupervisor | c% | test cddsupervisor | New                 |
+      | test-cddsupervisor | c% | test cddsupervisor | Under Investigation |
+      | test-cddsupervisor | c% | test cddsupervisor | Recommend to Pass   |
+      | test-cddsupervisor | c% | test cddsupervisor | Recommend to Fail   |
