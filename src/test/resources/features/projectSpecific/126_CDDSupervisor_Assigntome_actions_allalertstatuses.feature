@@ -24,13 +24,13 @@ Feature: Project Specific - 126 - CDD Supervisor 'Assign to me' actions can be p
     And I see link with text: "Assign to me"
     And I select the first available link on customer All Alerts Page
     And I click on link with text: "Alerts"
-    And I see link with text: "Assign to me"
+    Then I see link with text: "Assign to me"
     And I see value: "Assign to me" in field: " ASSIGNED_TO"
-    And I click on link with text: "Open CDD/KYC Alerts"
+    When I click on link with text: "Open CDD/KYC Alerts"
     And I see value: "Assign to me" in field: " ASSIGNED_TO"
     And I click on link with text: "Summary"
     And I click on link with text: "Alerts"
-    And I see value: "Assign to me" in field: " ASSIGNED_TO"
+    Then I see value: "Assign to me" in field: " ASSIGNED_TO"
 
     Examples:
       | user               | id |
