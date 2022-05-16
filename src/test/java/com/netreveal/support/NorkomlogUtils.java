@@ -46,25 +46,6 @@ public class NorkomlogUtils {
 
     public void getLogFromServer(String saveTo) throws IOException {
         sshClient.downloadFileFromTheServer("norkom.log", saveTo, "/opt/NorkomConfig_QA_CM_version/logs");
-        //        SSHClient ssh = new SSHClient();
-        //        SFTPClient sftp = null;
-        //        try {
-        //            ssh.addHostKeyVerifier(new PromiscuousVerifier());
-        //            ssh.connect(Config.getMqHostName());
-        //            ssh.authPassword("weblogic", "weblogic");
-        //            sftp = ssh.newSFTPClient();
-        //            if (Config.getAppHostName().equals("vml-0224")) {
-        //                String logPath = getQALogPath(sftp);
-        //                sftp.get(logPath, saveTo);
-        //            } else {
-        //                sftp.get(Config.getNorkomLogPath() + "/norkom.log", saveTo);
-        //            }
-        //        } finally {
-        //            if (sftp != null) {
-        //                sftp.close();
-        //            }
-        //            ssh.disconnect();
-        //        }
     }
 
     private String getQALogPath(SFTPClient sftp) throws IOException {

@@ -366,7 +366,6 @@ public class Utils extends BasePage<Utils> {
         JMSProducer producer = context.createProducer();
         for (MqMessage msg : msgs) {
             TextMessage message = context.createTextMessage(msg.getBody());
-            System.out.println(message);
             producer.send(destination, message);
             Thread.sleep(800);
         }

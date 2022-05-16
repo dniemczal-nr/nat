@@ -3,37 +3,24 @@
 @140
 @NetReveal
 @SWIFT
-@Checks
-@Indexes
+@Transformers
 @WLM
 
-Feature: 140 SWIFT Checks and Indexes
+Feature: 140 SWIFT Transformers
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
 
   @140-1
   @Positive
-  @Functional
-  @ignore
-  @P2
-  @Checks
-  @Indexes
-  Scenario Outline: Verify that SWIFT message hit <Check> and <Index> on "<Match Data>" data
-    Then I assert that SWIFT message "<Message Id>" hit "<Check>" check on "<Index>" on "<Match Data>" data
-
-    Examples:
-      | Message Id                    | Check                                          | Index               | Match Data                     |
-      | SWIFT_RT_L3-AI_1-SANC_NO_01#1 | 59_na against Global Sanctions Individual Name | tss_g_sanc_ind_name | Francesco Bidognetti           |
-      | TEST#SWIFT#1                  | 59_na against Global Sanctions Entity Name     | tss_g_sanc_ent_name | Swiss Management Services Sarl |
-
-  @SWIFT_Test
+  @MQ
+  @SWIFT
   @REFMTMT760#I#1
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMTMT760#I#" with IDs:
       | 1 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -67,12 +54,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 1     | Header Block 2 BIC | receiverbic_bic6  | CHASUS\n                                                                          | 0   |
       | 1     | Header Block 2 BIC | receiverbic_iso2  | US\n                                                                              | 0   |
 
+  @140-2
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT#430#O#02
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT#430#O#" with IDs:
       | 02 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -84,12 +75,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 02    | 74             | 74_text_bic6      | [PLEASE, INFORM, AMOUNT, UPDATE, CONFIR, BOIMIR]\n                                                                                                                     | 0   |
       | 02    | 74             | 74_text_iso2      | [SE, RM, NT, TE, IR]\n                                                                                                                                                 | 0   |
 
+  @140-3
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT#708#O#01
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT#708#O#" with IDs:
       | 01 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -100,12 +95,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 01    | 49M            | 49_text_bic6      | BOIMIR\n                                                                           | 0   |
       | 01    | 49M            | 49_text_iso2      | IR\n                                                                               | 0   |
 
+  @140-4
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT#708#O#02
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT#708#O#" with IDs:
       | 02 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -116,12 +115,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 02    | 49M            | 49_text_bic6      | BOIMIR\n                                                                           | 0   |
       | 02    | 49M            | 49_text_iso2      | IR\n                                                                               | 0   |
 
+  @140-5
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT#708#O#03
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT#708#O#" with IDs:
       | 03 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -132,12 +135,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 03    | 49M            | 49_text_bic6      | [BOIMIR, GHJKOI, ASDRFG]\n                             | 0   |
       | 03    | 49M            | 49_text_iso2      | [IR, OI, FG]\n                                         | 0   |
 
+  @140-6
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT#734#I#03
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT#734#I#" with IDs:
       | 03 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -150,12 +157,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 03    | 77B            | 77_text_bic6      | [SHIPME, BOIMIR]\n                                                                                          | 0   |
       | 03    | 77B            | 77_text_iso2      | [ME, IR]\n                                                                                                  | 0   |
 
+  @140-7
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I#72#2
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#I#72#" with IDs:
       | 2 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -167,12 +178,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 2     | 72             | 72_text_bic6      | KHMIIR\n                                                                                   | 0   |
       | 2     | 72             | 72_text_iso2      | IR\n                                                                                       | 0   |
 
+  @140-8
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I#72
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#I#" with IDs:
       | 72 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -184,12 +199,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 72    | 72             | 72_text_bic6      | [KHMIIR, EFICIA, bicwor, COMMIS]\n                                                                                                                                                                  | 0   |
       | 72    | 72             | 72_text_iso2      | [IR, IA, or, IS]\n                                                                                                                                                                                  | 0   |
 
+  @140-9
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I50F
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#" with IDs:
       | I50F |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -203,12 +222,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I50F  | 50F            | 50_na             | NORDIC MANAGEMENT FAELLEDVEJ 4 6100 HADERSLEV\n | 0   |
       | I50F  | 50F            | 50_addr           | FAELLEDVEJ 4\n6100 HADERSLEV,\n                 | 0   |
 
+  @140-10
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I50F2
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#" with IDs:
       | I50F2 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -224,12 +247,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I50F2 | 50F            | 50_nidin          | 7334674\n                                       | 0   |
       | I50F2 | 50F            | 50_info           | TR1141890000035116\n                            | 0   |
 
+  @140-11
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I50F3
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#" with IDs:
       | I50F3 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -246,12 +273,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I50F3 | 50F            | 50_info           | TR1141890000035116\n                                                | 0   |
       | I50F3 | 50F            | 50_passid         | 99999999999999\n                                                    | 0   |
 
+  @140-12
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I250K
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#" with IDs:
       | I250K |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -263,12 +294,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I250K | 50K            | 50_na_l3          | DE-6032500 FRANKFURT\n                           | 0   |
       | I250K | 50K            | 50_iso2           | GB\n                                             | 0   |
 
+  @140-13
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I250K2
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#" with IDs:
       | I250K2 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -278,12 +313,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I250K2 | 50K            | 50_na_l2          | TAUNUSANLAGE 12\n                              | 0   |
       | I250K2 | 50K            | 50_na_l3          | DE-6032500 FRANKFURT\n                         | 0   |
 
+  @140-14
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I253B
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#" with IDs:
       | I253B |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -292,12 +331,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I253B | 53B            | 53_location       | SVERIGE\n                | 0   |
       | I253B | 53B            | 53_iso2           | GB\n                     | 0   |
 
+  @140-15
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I259F
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#" with IDs:
       | I259F |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -310,12 +353,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I259F | 59F            | 59_iso2           | DE\n                                                                      | 0   |
       | I259F | 59F            | 59_addr           | SIEGENER STRASSE 5065963 FRANKFURT AM MAIN DEUTSCHLAND\n                  | 0   |
 
+  @140-16
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I270
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#" with IDs:
       | I270 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -334,12 +381,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I259F | 70             | 70_text_bic6      | KHMIIR\n                                                                  | 0   |
       | I259F | 70             | 70_text_iso2      | IR\n                                                                      | 0   |
 
+  @140-17
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I277B1
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#" with IDs:
       | I277B1 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -352,12 +403,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I277B1 | 77B            | 77_text_bic       | [DOCUMENT, DISPOSAL]\n                                                                                | 0   |
       | I277B1 | 77B            | 77_text           | DOCUMENT OR DOCUMENTS HELD AT YOUR\nDISPOSAL UNTIL WE RECEIVE WAIVER\nAND ACCEPTANCE FROM APPLICANT\n | 0   |
 
+  @140-18
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I277B2
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#" with IDs:
       | I277B2 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -371,12 +426,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I277B2 | 77B            | 77_text_iso2      | FR\n                                           | 0   |
       | I277B2 | 77B            | 77_text           | /BENEFRES\n                                    | 0   |
 
+  @140-19
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT103#I277T
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT103#" with IDs:
       | I277T |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -387,12 +446,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I277T | 77T            | 77_text_bic       | DISHONOU\n                          | 0   |
       | I277T | 77T            | 77_text           | /NARR/REMITTANCE/DISHONOURED ITEM\n | 0   |
 
+  @140-20
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT422#I1751
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT422#" with IDs:
       | I1751 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -403,12 +466,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I1751 | 75             | 75_text_iso2      | [IR, IA, or, IS]\n                                                                                                                                                                                                                                | 0   |
       | I1751 | 75             | 75_text           | /14/LU120010001234567891 PLEASE SEE BELOW COPY OF PAYMENT\n//PLEASE ONLY ADVISE AND/OR CONFIR\n//M THIS KHMIIRXXXXX CREDIT IF BEN\n//EFICIARY AGREES TO PAY ALL YOUR\n//COMMISSIONS/CHARGES AND ANY SUBS\n//EQUENT bicworld COMMISSIONS/CHARGES\n | 0   |
 
+  @140-21
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT422#I1752
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT422#" with IDs:
       | I1752 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -419,12 +486,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I1752 | 75             | 75_text_iso2      | [or, IS, IR]\n                                                                                                                                        | 0   |
       | I1752 | 75             | 75_text           | /16/\n/16/COMMISSIONS/CHARGES AND ANY SUBS\n/16/EQUENT bicworld COMMISSIONS/CHARGES\n/16/M THIS KHMIIRXXXXX CREDIT IF BEN\n/16/LU120010001234567891\n | 0   |
 
+  @140-22
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT456#I177D
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT456#" with IDs:
       | I177D |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -435,12 +506,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I177D | 77D            | 77_text_bic       | DISHONOU\n                                   | 0   |
       | I177D | 77D            | 77_text           | [EXAMPLE TEXT\nFOR TAG , DISHONOURED ITEM]\n | 0   |
 
+  @140-23
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT540#I#1
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT540#I#" with IDs:
       | 1 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -449,12 +524,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 1     | 35B            | 35_iso2           | US\n              | 0   |
       | 1     | 35B            | 35_text_b         | null\n            | 0   |
 
+  @140-24
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT540#I#2
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT540#I#" with IDs:
       | 2 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -463,12 +542,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 2     | 35B            | 35_iso2           | GB\n              | 0   |
       | 2     | 35B            | 35_text_b         | /GB/0123456\n     | 0   |
 
+  @140-25
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT540#I#3
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT540#I#" with IDs:
       | 3 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -477,12 +560,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 3     | 35B            | 35_iso2           | null\n            | 0   |
       | 3     | 35B            | 35_text_b         | /TS/NYSE:F\n      | 0   |
 
+  @140-26
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT540#I#4
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT540#I#" with IDs:
       | 4 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -491,12 +578,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 4     | 35B            | 35_iso2           | null\n                      | 0   |
       | 4     | 35B            | 35_text_b         | /XX/SCHEMEUSED 0123456700\n | 0   |
 
+  @140-27
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT540#I#5
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT540#I#" with IDs:
       | 5 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -505,12 +596,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 5     | 35B            | 35_iso2           | null\n            | 0   |
       | 5     | 35B            | 35_text_b         | /FCIN/12345\n     | 0   |
 
+  @140-28
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT540#I#6#2
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT540#I#6#" with IDs:
       | 2 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -537,12 +632,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 2     | 94B            | 94_text_iso2      | IR\n                       | 0   |
       | 2     | 94B            | 94_text_iso2      | LB\n                       | 0   |
 
+  @140-29
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT540#I#6#3
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT540#I#6#" with IDs:
       | 3 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -565,12 +664,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 3     | 94F            | 94_iso2           | AM\n              | 0   |
       | 3     | 94F            | 94_bic6           | ARMJAM\n          | 0   |
 
+  @140-30
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT540#I#6#4
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT540#I#6#" with IDs:
       | 4 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -593,12 +696,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 4     | 94C            | 94_qualifier      | SAFE\n                     | 0   |
       | 4     | 94C            | 94_iso2           | US\n                       | 0   |
 
+  @140-31
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT540#I#6#5
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT540#I#6#" with IDs:
       | 5 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -609,12 +716,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 5     | 94H            | 94_iso2           | IR\n              | 0   |
       | 5     | 94H            | 94_bic6           | BOIMIR\n          | 0   |
 
+  @140-32
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT540#I#6
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT540#I#6" with IDs:
       | 6 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -631,12 +742,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 6     | 35B            | 35_iso2           | US\n                | 0   |
       | 6     | 35B            | 35_text_b         | /FCIN/\n            | 0   |
 
+  @140-33
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT700#I#1
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT700#I#" with IDs:
       | 1 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -646,12 +761,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 1     | 41A            | 41_iso2           | DK\n              | 0   |
       | 1     | 41A            | 41_bic6           | NDEADK\n          | 0   |
 
+  @140-34
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT708#I#1
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT708#I#" with IDs:
       | 1 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -663,12 +782,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 1     | 45B            | 45_text_bic6      | [DRILLI, ACCESS, MESSAG, VERIIR]\n                                                                                    | 0   |
       | 1     | 45B            | 45_text_iso2      | [LI, SS, AG, IR]\n                                                                                                    | 0   |
 
+  @140-35
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT760#I#1
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT760#I#" with IDs:
       | 1 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -678,12 +801,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 1     | 41F            | 41_iso2           | [DK, FI]\n                   | 0   |
       | 1     | 41F            | 41_bic6           | [NDEADK, SERAFI]\n           | 0   |
 
+  @140-36
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT5403#I370D#opt
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT5403#I370D#" with IDs:
       | opt |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -728,12 +855,16 @@ Feature: 140 SWIFT Checks and Indexes
       | opt   | 70D            | 70_text_iso2      | DE\n                       | 0   |
       | opt   | 70D            | 70_text_iso2      | SF\n                       | 0   |
 
+  @140-37
+  @SWIFT
+  @Positive
+  @MQ
   @REFMT5403#I370D
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMT5403#" with IDs:
       | I370D |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -750,12 +881,16 @@ Feature: 140 SWIFT Checks and Indexes
       | I370D | 70D            | 70_text_bic11     | KHMIIRXXXXX\n                            | 0   |
       | I370D | 70D            | 70_text_bic11     | TRANSFERXXX\n                            | 0   |
 
+  @140-38
+  @SWIFT
+  @Positive
+  @MQ
   @REFMTMT760#I#2
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMTMT760#I#" with IDs:
       | 2 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:
@@ -774,12 +909,16 @@ Feature: 140 SWIFT Checks and Indexes
       | 2     | 72Z            | 72_text_bic6      | BNACES\n                                                            | 0   |
       | 2     | 72Z            | 72_text_iso2      | ES\n                                                                | 0   |
 
+  @140-39
+  @SWIFT
+  @Positive
+  @MQ
   @REFMTMT760#O#1
   Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
     Given I have a real time SWIFT message named "REFMTMT760#O#" with IDs:
       | 1 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from Rt to "temp/SwiftTransformedMessages.log"
+    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
     When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
     Then Messages are parsed into a list
     And Following data is stored in data source fields of message:

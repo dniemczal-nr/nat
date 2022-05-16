@@ -494,7 +494,7 @@ public class StepDefs {
     }
 
 
-    @Given("^I download Norkom.log file from Rt to \"(.*)\"$")
+    @Given("^I download Norkom.log file from RT to \"(.*)\"$")
     public void iDownloadNorkomLogFileFromRtTo(String savePath) throws IOException {
         Utils utils = new Utils();
         Path tempPath = Paths.get(savePath);
