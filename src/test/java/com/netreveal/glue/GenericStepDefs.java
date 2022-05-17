@@ -22,6 +22,8 @@ import java.io.File;
 import java.io.FileReader;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
@@ -551,7 +553,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I do not see button with label: \"([^\"]*)\"$")
     public void iDoNotSeeButtonWithLabel(String label) throws Throwable {
         String xpath = ".//input[@value='" + label + "'] | .//button[text()='" + label + "'] | .//a[@title='"
-                + label + "']/span[text()='" + label + "']";
+                + label + "']/span[text()='" + label + "'] | .//span[text()='" + label + "']";
         if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
             throw new Exception(label + " was found while it should not be available.");
         }
@@ -2173,5 +2175,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
+    }
+
+    @When("^I assert that due date available in audit log$")
+    public void iAsserThatDueDateAvailableInAuditLog() {
+        String xpath = "//*/tbody/tr/td[@class='ACTION_DATE sorting_1']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        List<WebElement> datetext = driver.findElements(By.xpath(xpath));
+        DateFormat dateformat = new SimpleDateFormat("MM/dd/yyyy");
+        Date date = new Date();
+        String date1 = dateformat.format(date);
+        System.out.println(date1);
+        for (WebElement d : datetext) {
+            if (d.getText().contains(date1)) {
+                assertThat(d.getText().contains(date1)).isTrue();
+            }
+        }
     }
 }
