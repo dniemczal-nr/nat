@@ -56,6 +56,18 @@ public class SshClient {
         }
     }
 
+    public void downloadFileFromTheServer(String filename, String localDirectory, String remoteDirectory)
+            throws IOException {
+        SSHClient ssh = connect();
+        try {
+            ssh.newSCPFileTransfer().download(remoteDirectory + "/" + filename,
+                    localDirectory + "/" + filename);
+        } finally {
+            ssh.disconnect();
+            ssh.close();
+        }
+    }
+
     public void waitForFilesToBeProcessed(String filename, String batchDirectory) throws IOException {
         SSHClient ssh = connect();
         try {

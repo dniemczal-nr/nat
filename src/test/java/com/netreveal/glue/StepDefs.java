@@ -49,6 +49,7 @@ import cucumber.api.java.en.When;
 import gherkin.deps.com.google.gson.Gson;
 import org.testng.asserts.SoftAssert;
 
+import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.nio.file.Files;
@@ -177,6 +178,7 @@ public class StepDefs {
     private MyTasksDailyViewPage myTasksDailyViewPage;
     private MyTasksOverduePage myTasksOverduePage;
     private MyTasksWeeklyViewPage myTasksWeeklyViewPage;
+    private NorkomlogUtils norkomlogUtils = new NorkomlogUtils();
     private NotificationDetailsPage notificationDetailsPage;
     private RecordedMatchExclusionsPage recordedMatchExclusionsPage;
     private ReloadMatchExclusionConfigurationPage reloadMatchExclusionConfigurationPage;
@@ -489,6 +491,16 @@ public class StepDefs {
         Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
         utils.deleteOldFiles(path.subpath(0, 1));
         utils.scpDownload(getNordeaQaUiNorkomLogDirectory(), getNordeaQaUiHostname(), path.toString());
+    }
+
+
+    @Given("^I download Norkom.log file from RT to \"(.*)\"$")
+    public void iDownloadNorkomLogFileFromRtTo(String savePath) throws IOException {
+        Utils utils = new Utils();
+        Path tempPath = Paths.get(savePath);
+        Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
+        utils.deleteOldFiles(path.subpath(0, 1));
+        utils.scpDownload(getNordeaQaRtNorkomLogDirectory(), getRtHostname(), path.toString());
     }
 
     @Then("^I assert that there is no \"(.*)\" word in the file \"(.*)\"$")
@@ -6451,5 +6463,64 @@ public class StepDefs {
     public void iDeleteEveryRowWithCountryNameEqualToOnStandardListsScreen(String phrase) throws Throwable {
         standardListsPage = StandardListsPage.initStandardListsPage();
         standardListsPage.deleteEveryRowWithCountryNameEqualToPhrase(phrase);
+    }
+
+    @Given("^I have a real time SWIFT message named \"(.*)\" with IDs:$")
+    public void iHaveARealTimeSWIFTMessageNamedWithIDs(String name, DataTable dataTable) {
+        SvnClient svnClient = new SvnClient();
+        List<String> filenames = dataTable.asList(String.class).stream()
+                .map(id -> {
+                    svnClient.checkIfAtMessageFromSvnIsNotEmpty(name + id + ".xml");
+                    return name + id;
+                })
+                .collect(Collectors.toList());
+        norkomlogUtils.setMessagesFilesNames(filenames);
+        norkomlogUtils.setMessageName(name);
+    }
+
+    @Given("^I have a real time SWIFT message named \"(.*)\" with IDs: \"(.*)\" as string$")
+    public void iHaveARealTimeSWIFTMessageNamedWithIDsAsString(String name, String ids) {
+        SvnClient svnClient = new SvnClient();
+        List<String> filenames = Arrays.asList(ids.split(",")).stream()
+                .map(id -> {
+                    svnClient.checkIfAtMessageFromSvnIsNotEmpty(name + id + ".txt");
+                    return name + id;
+                })
+                .collect(Collectors.toList());
+        norkomlogUtils.setMessagesFilesNames(filenames);
+        norkomlogUtils.setMessageName(name);
+    }
+
+    @Then("^I am sending the real time SWIFT messages to MQ server$")
+    public void iAmSendingTheRealTimeSwiftMessageToMQServer() throws Throwable {
+        Utils utils = new Utils();
+        SvnClient svnClient = new SvnClient();
+        List<MqMessage> list = svnClient.getAtMessagesFromFileFromSvn(norkomlogUtils.getMessagesFilesNames());
+        utils.putMsgsInQueue(getMqRtQueueName(), list);
+    }
+
+    @Given("^Norkomlog file is downloaded and saved as \"(.*)\"$")
+    public void norkomlogFileIsDownloadedAndSavedAs(String filename) throws IOException {
+        norkomlogUtils.getLogFromServer(filename);
+    }
+
+    @When("^Transformed messages are stored in \"(.*)\" file$")
+    public void transformedMessagesAreStoredInFile(String filename) {
+        Path tempPath = Paths.get(filename);
+        Path path = Paths.get(tempPath.getParent() + "/" + LocalDate.now() + "/" + tempPath.getFileName());
+        File logFile = new File(String.valueOf(path));
+        norkomlogUtils.setLogFileName(String.valueOf(path));
+        assertThat(logFile.exists()).isTrue();
+    }
+
+    @Then("^Messages are parsed into a list$")
+    public void messagesAreParsedIntoAList() throws IOException {
+        norkomlogUtils.setTransformedSwiftMessagesFromFile();
+    }
+
+    @Then("^Following data is stored in data source fields of message:$")
+    public void followingDataIsStoredInDataSourceFieldsOfMessage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        assertThat(norkomlogUtils.checkTransformationOfMessage(list)).isTrue();
     }
 }

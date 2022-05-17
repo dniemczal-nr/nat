@@ -118,6 +118,15 @@ public class Config {
         return getProperty(sSVNPassword, false);
     }
 
+    public static String getSvnAtMessageDirectory() {
+        String currentIterationNumber = getCurrentIterationNumber();
+        if (currentIterationNumber.contains("_")) {
+            currentIterationNumber = currentIterationNumber.replace('_','.');
+        }
+        return getProperty(sSVNAtMessageDirectory, false)
+                .replace("XX", currentIterationNumber);
+    }
+
     public static String getSvnMessageDirectory() {
         String currentIterationNumber = getCurrentIterationNumber();
         if (currentIterationNumber.contains("_")) {
@@ -165,6 +174,14 @@ public class Config {
 
     public static String getNordeaHostname() {
         return getProperty(sNordeaHostname, true);
+    }
+
+    public static String getRtHostname() {
+        return getProperty(sRTHostname, true);
+    }
+
+    public static String getNordeaQaRtNorkomLogDirectory() {
+        return getProperty(sNordeaQaRtNorkomLogDirectory, true);
     }
 
     public static String getNordeaBatchSwiftMessagesDirectory() {
@@ -695,6 +712,10 @@ public class Config {
 
     public static String getHeadlessMode() {
         return headlessMode;
+    }
+
+    public static String getMqRtQueueName() {
+        return getProperty(sMqRtQueueName, false);
     }
 
     public static String getMqUsername() {

@@ -22,10 +22,12 @@ public class Constants {
     public static final String sDBPassword = "DBPassword";
 
     public static final String sRTHostname = "RTHostname";
+    public static final String sNordeaQaRtNorkomLogDirectory = "NordeaQaRtNorkomLogDirectory";
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
+    public static final String sSVNAtMessageDirectory = "svnAtMessageDirectory";
     public static final String sSvnSmbdTestdataDirectory = "svnSmbdTestdataDirectory";
     public static final String sSshAuthType = "SshAuthType";
     public static final String sPpkPath = "PpkPath";
@@ -234,4 +236,5 @@ public class Constants {
     public static final String sMqChannel = "MqChannel";
     public static final String sQueueManager = "QueueManager";
     public static final String sQueuePort = "QueuePort";
+    public static final String sMqRtQueueName = "MqRtQueueName";
 }

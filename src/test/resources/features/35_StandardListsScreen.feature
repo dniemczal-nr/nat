@@ -2,6 +2,7 @@
 
 @Lists
 @WLM
+@35
 Feature: Standard lists screen
 
   Background:
