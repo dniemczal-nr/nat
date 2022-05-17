@@ -491,7 +491,7 @@ public class GroupWorkStepDefs {
     @When("^I delete first task using trash icon on Alert Details Page$")
     public void iDeleteFirstTaskUsingTrashIconOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectFirstAvailableTask();
+        alertDetailsManualPage.selectFirstAvailableAndSortTask();
         alertDetailsManualPage.clickTrashIcon();
     }
 

@@ -632,6 +632,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstTaskCheckbox);
     }
 
+    public void selectFirstAvailableAndSortTask() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//th[contains(@class, 'Description')]"));
+        waits.waitForElementToBeClickableAndClick(firstTaskCheckbox);
+    }
+
+
     public void clickTrashIcon() {
         waits.waitForElementToBeClickableAndClick(trashIcon);
     }
