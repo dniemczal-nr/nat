@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_032_CDD_Config_ActiveWLMAlertRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCdd
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCdd
 @PRO_032_CDD_Config_ActiveWLMAlertRisk
 @BHFSGEP-895
 @screenshot

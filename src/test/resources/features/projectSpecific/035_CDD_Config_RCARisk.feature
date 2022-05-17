@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_035_CDD_Config_RCARisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCdd
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCdd
 @PRO_035_CDD_Config_RCARisk
 @BHFSGEP-1258
 @screenshot

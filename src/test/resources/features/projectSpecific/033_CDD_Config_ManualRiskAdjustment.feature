@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_033_CDD_Config_ManualRiskAdjustment" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCdd
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCdd
 @PRO_033_CDD_Config_ManualRiskAdjustment
 @BHFSGEP-897
 @screenshot

@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_023_SubjectSectionontheCustomerSummaryscreen" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCdd
 @PRO_023_SubjectSectionontheCustomerSummaryscreen
 @BHFSGEP-1676

@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_025_CDD_Config_Verification_CustomerTypeRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCdd
 @PRO_025_CDD_Config_Verification_CustomerTypeRisk
 @BHFSGEP-883
