@@ -737,6 +737,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return utils.isElementPresent(By.xpath(path));
             } else {
                 while (isNextPagePresent) {
+                    try {
+                        Thread.sleep(1000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
                     if (utils.isElementPresent(By.xpath(path))) {
                         return utils.isElementPresent(By.xpath(path));
                     }
@@ -1187,6 +1192,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return utils.isElementPresent(By.xpath(path));
             } else {
                 while (isNextPagePresent) {
+                    try {
+                        Thread.sleep(2000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
                     if (utils.isElementPresent(By.xpath(path))) {
                         return utils.isElementPresent(By.xpath(path));
                     }
