@@ -14,9 +14,9 @@ Feature: Sogecap Specific - 004 - Workflow Action Clôturée DS - Verify if acti
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alert"
-    And I am searching for all alerts in status "Under Investigation" on All Alerts Page
+    And I am searching for all alerts in status "Under investigation" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    Then I assert that Alert status is "Under Investigation" on Alert Details Page
+    Then I assert that Alert status is "Under investigation" on Alert Details Page
     When I select key action "Close DS" on Alert Details Page
 
 

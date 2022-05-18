@@ -15,11 +15,10 @@ Feature: Sogecap Specific - 002 - Workflow Action Alert Statuses - Verify if wor
     And I am on Main Menu
     And I open menu item: "Group Work->All Alert"
     Then I assert that status selection contain status "New" on All Alerts Page
-    And I assert that status selection contain status "Under Investigation" on All Alerts Page
-    And I assert that status selection contain status "Closed - Accepted" on All Alerts Page
-    And I assert that status selection contain status "Closed - Rejected" on All Alerts Page
-    And I assert that status selection contain status "Closed Non Suspicious" on All Alerts Page
-    And I assert that status selection contain status "Closed Suspicious" on All Alerts Page
+    And I assert that status selection contain status "Under investigation" on All Alerts Page
+    And I assert that status selection contain status "Closed under surveillance" on All Alerts Page
+    And I assert that status selection contain status "Closed prosecutor letter" on All Alerts Page
+    And I assert that status selection contain status "Closed declared" on All Alerts Page
     And I assert that status selection contain status "Closed" on All Alerts Page
 
 
