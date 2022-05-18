@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_030_LinkTransactionsToNewAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @GEN_030_LinkTransactionsToNewAlert
 
 Feature: Permissions - 030 - Alert - Link Transaction(s) To New Alert

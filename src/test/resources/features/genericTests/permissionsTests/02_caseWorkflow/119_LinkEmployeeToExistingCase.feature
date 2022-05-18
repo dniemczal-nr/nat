@@ -2,8 +2,8 @@
 
 #No employee
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCase
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCase
 @GEN_119_LinkAnEmployeeToExistingCase
 @ignore
 

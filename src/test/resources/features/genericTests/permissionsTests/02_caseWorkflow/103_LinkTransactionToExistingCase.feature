@@ -2,8 +2,8 @@
 
       #Functionality Not working as intednded
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCase
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsCase
 @GEN_103_LinkTransactionToExistingCase
 @ignore
 

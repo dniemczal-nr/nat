@@ -2,7 +2,7 @@
 
 #No employee
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_140_UnlinkEmployee
 @ignore

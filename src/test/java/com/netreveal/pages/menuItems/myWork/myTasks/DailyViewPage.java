@@ -141,7 +141,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     }
 
     public boolean isCorrectTaskStatusPresent(String status) {
-        String path = "//select[contains(@id,'STATUS_ID')]/option[contains(@selected,'selected')]"
+        String path = "//td[contains(@class,'Status')]/span"
                 + "[contains(text(),'" + status + "')]";
         return utils.isElementPresent(By.xpath(path));
     }

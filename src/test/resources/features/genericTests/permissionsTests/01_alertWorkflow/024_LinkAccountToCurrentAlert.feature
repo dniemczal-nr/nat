@@ -2,8 +2,8 @@
 
 #Not working as intended
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsAlert
+#@NetRevealGenericPermissions
+#@NetRevealGenericPermissionsAlert
 @GEN_024_LinkAccountToCurrentAlert
 @ignore
 
