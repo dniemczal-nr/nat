@@ -749,6 +749,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                         try {
                             nextPageButton.click();
                             Thread.sleep(2000);
+                            waits.waitForProcessingToFinish(processingTable);
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }

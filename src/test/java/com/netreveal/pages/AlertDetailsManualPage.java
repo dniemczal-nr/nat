@@ -634,6 +634,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void selectFirstAvailableAndSortTask() {
         waits.waitForElementToBeClickableAndClick(By.xpath("//th[contains(@class, 'Description')]"));
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstTaskCheckbox);
     }
 

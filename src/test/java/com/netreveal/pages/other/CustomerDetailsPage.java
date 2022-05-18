@@ -509,7 +509,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 return true;
             }
             driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")).click();
-            Thread.sleep(5000);
+            Thread.sleep(3000);
+            waits.waitForProcessingToFinish(processingTable);
 
             isNextPagePresent = utils.isElementPresent(
                     driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
