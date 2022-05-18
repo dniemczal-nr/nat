@@ -31,7 +31,7 @@ Feature: Project Specific - 127 - ID&V Workflows: Active status remains same aft
     Then I see text: "Save" in : " ACTION_RESOURCE_KEY"
     And I see text: "<performed by>" in : " PERFORMED_BY"
     And I see text: "New" in : " FROM_STATUS_RESOURCE_KEY"
-    Then I assert that due date available in audit log
+    And I assert that due date available in audit log
 
     Examples:
       | user                 | id | performed by         | status id           |
