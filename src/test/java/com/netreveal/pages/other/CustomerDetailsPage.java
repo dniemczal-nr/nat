@@ -557,6 +557,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
