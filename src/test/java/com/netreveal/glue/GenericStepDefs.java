@@ -2192,4 +2192,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
     }
+
+    @When("^I see links with text: \"([^\"]*)\"$")
+    public void iSeeLinksWithText(String linkText) throws Throwable {
+        try {
+            try {
+                driver.findElements(By.linkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElements(By.linkText(utils.getOrConvertValue(linkText)));
+            }
+        } catch (Exception e) {
+            try {
+                driver.findElements(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElements(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            }
+        }
+        iWaitForProcessingEnd();
+    }
 }
