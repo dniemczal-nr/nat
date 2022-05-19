@@ -32,7 +32,7 @@ public class BackOfficeStepDefs {
     @When("^I am searching for all customers$")
     public void iAmSearchingForAllCustomers() {
         customersPage = CustomersPage.initCustomersPage();
-        customersPage.findCustomerById("C%");
+        customersPage.findCustomerByName("%C%");
     }
 
     @When("^I am searching for all customers with type \"(.*)\" and category \"(.*)\"$")
