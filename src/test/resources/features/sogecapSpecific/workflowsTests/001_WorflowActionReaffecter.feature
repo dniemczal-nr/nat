@@ -16,8 +16,8 @@ Feature: Sogecap Specific - 001 - Workflow Action Reaffecter - Verify if workflo
     And I open menu item: "Group Work->All Alert"
     And I am searching for all alerts in status "Under investigation" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    And I select key action type: "Réaffecter"
-    Then I assert that Alert status is "Réaffecter"
+    And I select key action type: "Assign"
+    Then I assert that Alert status is "Assign"
 
     Examples:
       | user              |
