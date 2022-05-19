@@ -183,6 +183,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefID')]")
     private WebElement customerIdField;
 
+    @FindBy(xpath = "//input[contains(@id,'CustomerName')]")
+    private WebElement customerNameField;
+
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[1]")
     private WebElement firstAvailableToSelectCustomer;
 

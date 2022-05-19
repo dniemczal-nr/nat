@@ -17,9 +17,9 @@ Feature: Permissions - 062 - Alert - Make Main Employee
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field         | value  |
-      | Type/Sub-Type | AML    |
-      | Alert Source  | MANUAL |
+      | field         | value           |
+      | Type/Sub-Type | AML - Insurance |
+      | Alert Source  | MANUAL          |
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
@@ -29,6 +29,6 @@ Feature: Permissions - 062 - Alert - Make Main Employee
     Then I assert that standard "Employee" became main on Alert Details Page
 
     Examples:
-      | user                       |
-      | admin                      |
-      | test_analyste_lab          |
+      | user              |
+      | admin             |
+      | test_analyste_lab |

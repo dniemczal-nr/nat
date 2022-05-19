@@ -1232,7 +1232,7 @@ public class GroupWorkStepDefs {
     @When("^I link Customer if there is less than two Customers linked in Customers Tab on Alert Details Page$")
     public void iLinkCustomerIfThereIsLessThanTwoCustomersLinkedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.linkCustomerIfThereIsLessThanTwoCustomerLinked("C");
+        alertDetailsManualPage.linkCustomerIfThereIsLessThanTwoCustomerLinked("CUST-LIST-");
     }
 
     @When("^I link Account if there is no Account linked in Entities Tab on Alert Details Page$")
