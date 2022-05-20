@@ -31,4 +31,3 @@ Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |
