@@ -796,7 +796,7 @@ public class GroupWorkStepDefs {
     public void iLinkCustomerToCurrentAlertInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkCustomerToAlertArrow();
-        alertDetailsManualPage.findCustomerById("%C%");
+        alertDetailsManualPage.findCustomerByName("%C%");
         alertDetailsManualPage.getFirstAvailableCustomerName();
         alertDetailsManualPage.selectFirstAvailableCustomer();
     }
@@ -1232,7 +1232,7 @@ public class GroupWorkStepDefs {
     @When("^I link Customer if there is less than two Customers linked in Customers Tab on Alert Details Page$")
     public void iLinkCustomerIfThereIsLessThanTwoCustomersLinkedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.linkCustomerIfThereIsLessThanTwoCustomerLinked("CUST-LIST-");
+        alertDetailsManualPage.linkCustomerIfThereIsLessThanTwoCustomerLinked("35");
     }
 
     @When("^I link Account if there is no Account linked in Entities Tab on Alert Details Page$")

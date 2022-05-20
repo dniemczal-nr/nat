@@ -24,4 +24,3 @@ Feature: Permissions - 072 - Case - Remove Document
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

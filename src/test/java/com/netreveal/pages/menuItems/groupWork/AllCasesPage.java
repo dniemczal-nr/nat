@@ -370,6 +370,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         groupNameField.clear();
         groupNameField.sendKeys(name);
         waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(groupNameButton);
     }
 

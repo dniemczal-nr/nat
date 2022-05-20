@@ -23,4 +23,3 @@ Feature:  Permissions - 074 - Case - Link to a New Minor Group
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

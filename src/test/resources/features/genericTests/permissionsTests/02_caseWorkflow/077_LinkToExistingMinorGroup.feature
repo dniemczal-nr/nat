@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_077_LinkCaseToExistingMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @GEN_077_LinkCaseToExistingMinorGroup
 
@@ -22,4 +22,3 @@ Feature:  Permissions - 077 - Case - Link to a Existing Minor Group
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

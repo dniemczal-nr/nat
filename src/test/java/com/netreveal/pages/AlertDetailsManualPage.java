@@ -932,6 +932,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         searchButton.click();
     }
 
+    public void findCustomerByName(String customerName) {
+        waits.waitForElementVisibility(customerNameField);
+        customerIdField.clear();
+        customerIdField.sendKeys(customerName);
+        searchButton.click();
+    }
+
     public void selectFirstAvailableCustomer() {
         waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
     }
@@ -1324,15 +1331,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void linkCustomerIfThereIsNoCustomerLinked(String customerId) {
+    public void linkCustomerIfThereIsNoCustomerLinked(String customerName) {
         waits.waitForElementVisibility(customersSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             JavascriptExecutor js = (JavascriptExecutor) driver;
             js.executeScript("scroll(250, 0)");
             waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
-            waits.waitForElementVisibility(customerIdField);
-            customerIdField.clear();
-            customerIdField.sendKeys(customerId);
+            waits.waitForElementVisibility(customerNameField);
+            customerNameField.clear();
+            customerNameField.sendKeys(customerName);
             searchButton.click();
             waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
         }

@@ -165,7 +165,7 @@ public class CaseStepDefs {
     public void iLinkCustomerToCurrentCaseInCustomersTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickLinkCustomerToCaseArrow();
-        caseDetailsPage.findCustomerById("%C%");
+        caseDetailsPage.findCustomerByName("%C%");
         caseDetailsPage.getFirstAvailableCustomerName();
         caseDetailsPage.selectFirstAvailableCustomer();
     }

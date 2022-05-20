@@ -232,6 +232,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefID')]")
     private WebElement customerIdField;
 
+    @FindBy(xpath = "//input[contains(@id,'CustomerName')]")
+    private WebElement customerNameField;
+
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
     private WebElement caseNameField;
 
@@ -835,6 +838,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
+        searchButton.click();
+    }
+
+    public void findCustomerByName(String customerName) {
+        waits.waitForElementVisibility(customerNameField);
+        customerNameField.clear();
+        customerNameField.sendKeys(customerName);
         searchButton.click();
     }
 

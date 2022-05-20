@@ -30,4 +30,3 @@ Feature: Permissions - 082 - Case - Add Associated Party
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

@@ -22,5 +22,3 @@ Feature: Permissions - 071 - Case - Add Document
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |
-      | test_auditeur              |
