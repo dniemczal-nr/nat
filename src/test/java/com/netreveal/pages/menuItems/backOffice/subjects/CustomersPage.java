@@ -270,6 +270,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
+        System.out.println("Text: " + uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         dueDate.clear();

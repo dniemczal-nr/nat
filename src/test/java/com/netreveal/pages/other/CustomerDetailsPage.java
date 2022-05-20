@@ -500,17 +500,19 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public boolean isRememberedAlertDescriptionPresent() throws InterruptedException {
         waits.waitForElementVisibility(endOfInteractiveTable);
+        String text = scenarioDataContainer.getValue("sampleText");
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+                + text + "')]";
+        System.out.println("Text: " + text);
         boolean isNextPagePresent = utils.isElementPresent(
                 driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
         while (isNextPagePresent) {
+            waits.waitForProcessingToFinish(processingTable);
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
             }
             driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")).click();
             Thread.sleep(3000);
-
             isNextPagePresent = utils.isElementPresent(
                     driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
         }
