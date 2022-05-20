@@ -17,7 +17,7 @@ Feature: Sogecap Specific - 004 - Workflow Action Clôturée DS - Verify if acti
     And I am searching for all alerts in status "Under investigation" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Under investigation" on Alert Details Page
-    When I select key action "Close declared" on Alert Details Page
+    When I select key action type: "Close declared"
 
 
     Examples:

@@ -17,7 +17,7 @@ Feature: Permissions - 198 - Customer - Link To Another Customer
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Customers" tab in Subject tab on Customer Details Page
-    And I link another "Personal" Customer on Customer Details Page
+    And I link another "Personne morale" Customer on Customer Details Page
     Then I assert that selected Customer is linked to Customer on Customer Details Page
 
     Examples:

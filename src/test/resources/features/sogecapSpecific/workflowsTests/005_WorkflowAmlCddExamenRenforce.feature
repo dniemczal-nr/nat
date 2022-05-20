@@ -15,7 +15,7 @@ Feature: Sogecap Specific - 005 - Workflow Action Aml Cdd Reason - Closure of a 
     And I am on Main Menu
     And I open menu item: "Group Work->All Alert"
     And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
-    Then I assert that "Enhanced due diligence" label is present on All Alerts Page
+    Then I see text: "Enhanced due diligence" in section: "section2227"
     When I am searching for all alerts in status "Under investigation" and type "AML" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Under investigation" on Alert Details Page
@@ -24,7 +24,7 @@ Feature: Sogecap Specific - 005 - Workflow Action Aml Cdd Reason - Closure of a 
     When I am on Main Menu
     And I open menu item: "Group Work->All Alert"
     And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
-    Then I assert that "Enhanced due diligence" label is present on All Alerts Page
+    Then I see text: "Enhanced due diligence" in section: "section2227"
     When I am searching for all alerts in status "Under investigation" and type "CDD" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Under investigation" on Alert Details Page

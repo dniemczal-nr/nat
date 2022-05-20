@@ -1134,9 +1134,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             waits.waitForElementVisibility(customersSection);
             waits.waitForElementToBeClickableAndClick(linkCustomerToCaseArrow);
-            waits.waitForElementVisibility(customerIdField);
-            customerIdField.clear();
-            customerIdField.sendKeys("%C%");
+            waits.waitForElementVisibility(customerNameField);
+            customerNameField.clear();
+            customerNameField.sendKeys("%C%");
             searchButton.click();
             waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
         }

@@ -20,6 +20,6 @@ Feature:  Permissions - 180 - Notifications - Send
     Then I assert that Notification is sent on Inbox Notification Page
 
     Examples:
-      | user                       | actionUser  |
-      | admin                      | System User |
-      | test_analyste_lab          | System User |
+      | user              | actionUser   |
+      | admin             | System User  |
+      | test_analyste_lab | Analyste LAB |

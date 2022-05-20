@@ -18,7 +18,7 @@ Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to 
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Customers" tab in Subject tab on Customer Details Page
-    And I link another "Personal" Customer if there is no customer linked on Customer Details Page
+    And I link another "Personne morale" Customer if there is no customer linked on Customer Details Page
     And I change first relationship type in Subject Customers tab on Customer Details Page
     Then I assert that first relationship type of customer to customer is changed on Customer Details Page
 
