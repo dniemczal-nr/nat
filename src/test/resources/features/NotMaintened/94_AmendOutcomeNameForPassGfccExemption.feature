@@ -12,41 +12,14 @@ Feature: Amend outcome name for "Pass - GFCC Exemption"
 
   Background:
     Given I open NetReveal Environment
-
-  @94-helper-1
-  Scenario Outline: Send message from SVN
-    Given I have file "<Message>" available in SVN
-    When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
-
-    Examples:
-      | Message                                                   |
-      | EBE000320-2985#negative#JB#L3AdviceReceived#1_SE.xml      |
-      | EBE000320-2985#negative#JB#L3AwaitingAdvice#1_SE.xml      |
-      | EBE000320-2985#negative#JB#L3AwaitingInformation#1_SE.xml |
-      | EBE000320-2985#negative#JB#L3InformationReceived#1_SE.xml |
-      | EBE000320-2985#negative#JB#L3Pending#1_SE.xml             |
-      | EBE000320-2985#negative#JB#L3ReviewRequested#1_SE.xml     |
-      | EBE000320-2985#outcome#JB#L3AdviceReceived#1_SE.xml       |
-      | EBE000320-2985#outcome#JB#L3AwaitingAdvice#1_SE.xml       |
-      | EBE000320-2985#outcome#JB#L3AwaitingInformation#1_SE.xml  |
-      | EBE000320-2985#outcome#JB#L3InformationReceived#1_SE.xml  |
-      | EBE000320-2985#outcome#JB#L3Pending#1_SE.xml              |
-      | EBE000320-2985#outcome#JB#L3ReviewRequested#1_SE.xml      |
-      | EBE000320-2985#positive#JB#L3AdviceReceived#1_SE.xml      |
-      | EBE000320-2985#positive#JB#L3AwaitingAdvice#1_SE.xml      |
-      | EBE000320-2985#positive#JB#L3AwaitingInformation#1_SE.xml |
-      | EBE000320-2985#positive#JB#L3InformationReceived#1_SE.xml |
-      | EBE000320-2985#positive#JB#L3Pending#1_SE.xml             |
-      | EBE000320-2985#positive#JB#L3ReviewRequested#1_SE.xml     |
-
-  @94-helper-2
-  Scenario: Convert alerts to alerts in different statuses
-    When I change alert statuses with at_txn_identifier value like "%EBE000320-2985%"
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-2985%"
 
   @94-1
     @positive
   Scenario Outline: Verify that "Pass – Sanctions Standards Exception" outcome is available for L3 Sanction units (investigator, trainee) on sanction matches for L3 alerts
-    When I log into NetReveal as "qa_l3_sanction_investigator_se"
+#    When I log into NetReveal as "qa_l3_sanction_investigator_se"
+
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -68,11 +41,11 @@ Feature: Amend outcome name for "Pass - GFCC Exemption"
     Examples:
       | Statuses                |
       | L3 Advice Received      |
-      | L3 Awaiting Advice      |
-      | L3 Awaiting Information |
-      | L3 Information Received |
-      | L3 Pending              |
-      | L3 Review Requested     |
+#      | L3 Awaiting Advice      |
+#      | L3 Awaiting Information |
+#      | L3 Information Received |
+#      | L3 Pending              |
+#      | L3 Review Requested     |
 
   @94-2
     @positive
