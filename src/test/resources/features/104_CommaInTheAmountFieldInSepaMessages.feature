@@ -1,22 +1,18 @@
-#mvn clean verify -Dtags="@104" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64 -Dheadless=true
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@104" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64
+#mvn clean verify -Dtags="@104" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@EBE000320-3307
-@ignore
-@NetReveal
-@P2
 @104
-@CPL
-@EBE000320-3450
 
 Feature: Comma in the amount field in SEPA messages should be automatically replaced by dots
 
   @104-1
-    @positive
+  @CPL
+  @Positive
+  @EBE000320-3307
+  @EBE000320-3450
   Scenario Outline:  Add payment to CPL and verify that comma is replaced by dot plus Cancelled Payment List Entry Info contains value for amount field
     Given I have file "<Request message>" available in SVN
     And I open NetReveal Environment
-    When I log into NetReveal as "qa_l3_sanction_investigator_no"
+    When I log into NetReveal as "L3 TSS Sanction Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Add Payment to CPL"
     And I insert request message from SVN "<Request message>" file into message box on Add Payment to CPL screen
