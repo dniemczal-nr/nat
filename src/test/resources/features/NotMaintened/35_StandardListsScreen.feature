@@ -135,5 +135,5 @@ Feature: Standard lists screen
   @EBE000320-1630
   @WatchlistManager
     Examples:
-      | User                    |
-      | Watchlist Administrator |
+      | User                         |
+      | Watchlist Administrator Role |

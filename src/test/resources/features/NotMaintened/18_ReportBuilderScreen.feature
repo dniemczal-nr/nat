@@ -31,51 +31,8 @@ Feature: 18 Report Builder screen
     And I log out
 
     Examples:
-      | User              |
-      | TSS L1 Supervisor |
-
-  @18-2
-    @Visibility
-    @Positive
-    @Functional
-    @ignore
-    @NetReveal
-    @P2
-    @Sanity
-    @Sanity18-2
-  Scenario Outline: Verify that it is possible to configure a report based on given conditions - (Category, X-axis, Y-axis, Series) dropdowns need to contain correct options
-    When I log into NetReveal as "<User>"
-    And I am on Main Menu
-    And I open menu item: "Command And Control->Report Builder"
-    And I provide following criteria on Report Builder screen:
-      | field       | value         |
-      | Channel     | <Channel>     |
-      | Data Source | <Data Source> |
-    Then I assert that I can see following options in Category dropdown on Report Builder screen:
-      | <Category Options> |
-    And I assert that I can see following options in X-axis dropdown on Report Builder screen:
-      | <X-axis Options> |
-    And I assert that I can see following options in Y-axis dropdown on Report Builder screen:
-      | <Y-axis Options> |
-    And I assert that I can see following options in Series dropdown on Report Builder screen:
-      | <Series Options> |
-    And I am on Main Menu
-    And I log out
-
-    @EBE000320-2287
-    @EBE000320-2287UC1
-    @EBE000320-3441Regression
-    Examples:
-      | User                       | Channel | Data Source                   | Category Options                                                          | X-axis Options                                                                                                                  | Y-axis Options                                                              | Series Options                                                                                                             |
-      | TSS L1 Supervisor DK group | WLM     | Cases                         | Open WLM Cases,Previous 12 months closed cases,WLM Cases,WLM Closed Cases | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Orgunit,Sub Type,Time | Count of Cases                                                              | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Orgunit,Sub Type |
-      | TSS L1 Supervisor DK group | WLM     | Alerted Subjects by Watchlist |                                                                           | Subject ID,Subject Name,Subject Type,Watchlist                                                                                  | Count of Subject ID                                                         | Subject ID,Subject Name,Subject Type,Watchlist                                                                             |
-      | TSS L2 Supervisor DK group | WLM     | Cases                         | Open WLM Cases,Previous 12 months closed cases,WLM Cases,WLM Closed Cases | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Orgunit,Sub Type,Time | Count of Cases                                                              | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Orgunit,Sub Type |
-      | TSS L2 Supervisor DK group | WLM     | Alerted Subjects by Watchlist |                                                                           | Subject ID,Subject Name,Subject Type,Watchlist                                                                                  | Count of Subject ID                                                         | Subject ID,Subject Name,Subject Type,Watchlist                                                                             |
-      | TSS L3 Supervisor DK group | WLM     | Cases                         | Open WLM Cases,Previous 12 months closed cases,WLM Cases,WLM Closed Cases | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Orgunit,Sub Type,Time | Count of Cases                                                              | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Orgunit,Sub Type |
-      | TSS L3 Supervisor DK group | WLM     | Alerted Subjects by Watchlist |                                                                           | Subject ID,Subject Name,Subject Type,Watchlist                                                                                  | Count of Subject ID                                                         | Subject ID,Subject Name,Subject Type,Watchlist                                                                             |
-      | WLM Reporting GB group     | WLM     | Cases                         | Open WLM Cases,Previous 12 months closed cases,WLM Cases,WLM Closed Cases | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Orgunit,Sub Type,Time | Count of Cases                                                              | Assigned By,Assigned To,Case Age,Case Priority,Case Risk,Case Status,Closed Date,Created By,Creation Date,Orgunit,Sub Type |
-      | WLM Reporting GB group     | WLM     | Alerted Subjects by Watchlist |                                                                           | Subject ID,Subject Name,Subject Type,Watchlist                                                                                  | Count of Subject ID                                                         | Subject ID,Subject Name,Subject Type,Watchlist                                                                             |
-      | WLM Reporting GB group     | WLM     | SSU CI Alerts                 |                                                                           | Check Name,Customer Orgunit Id,Event Date                                                                                       | Alert Identifier,Alert Key,Check Name,Customer Orgunit Id,Number Of Matches | Check Name                                                                                                                 |
+      | User               |
+      | L1 Supervisor Role |
 
   @18-3
     @Visibility
@@ -103,9 +60,9 @@ Feature: 18 Report Builder screen
     @EBE000320-3441Regression
     Examples:
       | User                       | Channel | Channel Options | Data Source Options                                                                                                                                                                                                      |
-      | TSS L1 Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List,Reconciliation |
-      | TSS L2 Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List,Reconciliation |
-      | TSS L3 Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List,Reconciliation |
+      | L1 TSS Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List,Reconciliation |
+      | L2 TSS Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List,Reconciliation |
+      | L3 TSS Supervisor DK group | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List,Reconciliation |
       | WLM Reporting GB group     | WLM     | WLM             | Alerted Subjects by Watchlist,Alerted Transactions,Alerted Transactions by Check,Alerted Transactions by Watchlist,Alerts,Cases,Detections,Matches,SSI CI Orgunits,SSU CI Alerts,Sanctions,Sanctions List,Reconciliation |
 
   @18-4
@@ -195,9 +152,9 @@ Feature: 18 Report Builder screen
     @EBE000320-2287UC4
     Examples:
       | User                                      | Reports                                                                                                                       |
-      | TSS L1 Supervisor DK group                | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
-      | TSS L2 Supervisor DK group                | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
-      | TSS L3 Supervisor DK group                | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
+      | L1 TSS Supervisor DK group                | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
+      | L2 TSS Supervisor DK group                | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
+      | L3 TSS Supervisor DK group                | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
       | WLM Reporting GB group                    | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
       | WLM Reporting Administration Nordea Group | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |
       | WLM Reporting Administration Nordic Group | WLM001,WLM003,WLM005,WLM014,WLM017,WLM101,WLM103,WLM010,WLM019,WLM020,WLM021,WLM022,WLM023,WLM027,WLM029,WLM110,WLM113,WLM018 |

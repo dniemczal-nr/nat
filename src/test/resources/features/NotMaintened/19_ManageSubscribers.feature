@@ -43,16 +43,16 @@ Feature: 19 Manage Subscribers
 
     @EBE000320-1630
     Examples:
-      | User1                                 | User2            | Queue                            |
-      | TSS L1 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
-      | TSS L2 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
-      | WLM Alert Investigation Administrator | wlm investigator | TF Real time Investigation Queue |
+      | User1                                       | User2            | Queue                            |
+      | L1 Supervisor Role                          | wlm investigator | TF Real time Investigation Queue |
+      | L2 Supervisor Role                          | wlm investigator | TF Real time Investigation Queue |
+      | WLM Alert Investigation Administrator Role  | wlm investigator | TF Real time Investigation Queue |
 
     @EBE000320-1652
     Examples:
       | User1                      | User2            | Queue                            |
-      | TSS L1 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
-      | TSS L2 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
+      | L1 TSS Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
+      | L2 TSS Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
 
   @ignore
     @19-2
@@ -85,16 +85,16 @@ Feature: 19 Manage Subscribers
 
     @EBE000320-1630
     Examples:
-      | User1                                 | User2            | Queue                            |
-      | TSS L1 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
-      | TSS L2 Supervisor                     | wlm investigator | TF Real time Investigation Queue |
-      | WLM Alert Investigation Administrator | wlm investigator | TF Real time Investigation Queue |
+      | User1                                       | User2            | Queue                            |
+      | L1 Supervisor Role                          | wlm investigator | TF Real time Investigation Queue |
+      | L2 Supervisor Role                          | wlm investigator | TF Real time Investigation Queue |
+      | WLM Alert Investigation Administrator Role  | wlm investigator | TF Real time Investigation Queue |
 
     @EBE000320-1652
     Examples:
       | User1                      | User2            | Queue                            |
-      | TSS L1 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
-      | TSS L2 Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
+      | L1 TSS Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
+      | L2 TSS Supervisor DK group | wlm investigator | TF Real time Investigation Queue |
 
   @19-3
     @ignore

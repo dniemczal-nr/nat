@@ -195,8 +195,8 @@ Feature: 26 Case Details Screen
 
     @EBE000320-1036
     Examples:
-      | User Role             | Type/Sub-Type             |
-      | AML Quality Assurance | AML - Suspicious Activity |
+      | User Role                  | Type/Sub-Type             |
+      | AML Quality Assurance Role | AML - Suspicious Activity |
 
   @ignore
     @26-6
@@ -233,8 +233,8 @@ Feature: 26 Case Details Screen
     @EBE000320-1036
     @EBE000320-1924
     Examples:
-      | User 1 Role | User 2 Role   | Case Name             | Type/Sub-Type             | Organization Unit   |
-      | admin       | AML Read-Only | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
+      | User 1 Role | User 2 Role        | Case Name             | Type/Sub-Type             | Organization Unit   |
+      | admin       | AML Read-Only Role | testAmlSaCaseReadOnly | AML - Suspicious Activity | Nordea Bank Finland |
 
     @EBE000320-3737
     Examples:
@@ -341,82 +341,6 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I log out
 
-  @26-10
-  @EBE000320-1218
-  @EBE000320-3402Regression
-  @Positive
-  @Disclosures
-  @CreateDisclosure
-  @Functional
-  @ignore
-  @NetReveal
-  @P2
-  @Sanity
-  @Sanity26-10
-  Scenario: 26-10 Verify that logged user can Create 'NORDEA' type disclousure action on AML case (Under Investigation -> Disclosure Determined)
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "My Work->My Cases->Create Case"
-    And I create a new case with the following data:
-      | field             | value               |
-      | Name              | AutoTestCase[26-10] |
-      | Description       | desc                |
-      | Type/Sub-Type     | AML                 |
-      | Organization Unit | Nordea Bank Finland |
-    Then I assert that I see "CFG-20009 - Workflow action completed" success message
-    And I assert that the case is in status "Under Investigation" on Case Details screen
-    When In Key Actions section I click on "Create Disclosure" button on Case Details screen
-    And I click on link with text: "Continue"
-    And I create disclosure with following data on Create Disclosure screen:
-      | field                     | value               |
-      | Script                    | Case Narrative      |
-      | Explanation / Description | AutoTestDisc[26-10] |
-    Then I assert that the case is in status "Disclosure Determined" on Case Details screen
-    When I click on link with text: "Case Details"
-    Then I assert that case description is equal to "AutoTestDisc[26-10]" on Case Details screen
-    When I click on link with text: "Content"
-    And I click on link with text: "Disclosures"
-    Then I assert that I can see following data in disclosures tab on Case Details screen
-      | Created By     | Status         |
-      | admin lastname | New Disclosure |
-    And I am on Main Menu
-    And I log out
-
-  @26-11
-    @EBE000320-1218
-    @EBE000320-3402Regression
-    @Negative
-    @Disclosures
-    @CreateDisclosure
-    @Functional
-    @ignore
-    @NetReveal
-    @P2
-  Scenario Outline: 26-11 Verify that logged user can't perform Create 'NORDEA' type disclousure action on AML case with <Status> status
-    When I log into NetReveal as "admin"
-    And I am on Main Menu
-    And I open menu item: "Group Work->All Cases"
-    And I provide and submit a search criteria on All Cases screen:
-      | field                  | value      |
-      | Type/Sub-Type          | AML        |
-      | Status                 | <Status>   |
-      | Created Between (From) | 01/05/2020 |
-    And I open the first not locked case from the search results list on All Cases screen
-    Then I assert that the case is in status "<Status>" on Case Details screen
-    And I assert that I cannot see "Create Disclosure" button in Key Actions sections on Case Details screen
-    And I am on Main Menu
-    And I log out
-
-    Examples:
-      | Status                |
-      | Awaiting Information  |
-      | Closed                |
-      | Case QA               |
-      | Disclosure Determined |
-      | Disclosure Review     |
-      | Reported              |
-      | Reported/Closed       |
-
   @26-12
     @EBE000320-1218
     @EBE000320-3402Regression
@@ -521,20 +445,20 @@ Feature: 26 Case Details Screen
 
     @EBE000320-1036
     Examples:
-      | User Role             | User Name                      |
-      | AML Investigator      | aml_investigator lastname      |
-      | AML Quality Assurance | aml_quality_assurance lastname |
+      | User Role                  | User Name                           |
+      | AML Investigator           | aml_investigator lastname           |
+      | AML Quality Assurance  Role| aml_quality_assurance_role lastname |
     @EBE000320-1036
     @EBE000320-1933
     @EBE000320-1924
     Examples:
-      | User Role     | User Name                 |
-      | AML Read-Only | qa_aml_read_only lastname |
+      | User Role          | User Name                      |
+      | AML Read-Only Role | qa_aml_read_only_role lastname |
     @EBE000320-1036
     @EBE000320-1923
     Examples:
-      | User Role      | User Name                  |
-      | AML Supervisor | qa_aml_supervisor lastname |
+      | User Role           | User Name                       |
+      | AML Supervisor Role | qa_aml_supervisor_role lastname |
     @EBE000320-1036
     @EBE000320-1922
     Examples:
@@ -563,20 +487,20 @@ Feature: 26 Case Details Screen
 
     @EBE000320-1036
     Examples:
-      | User Role             |
-      | AML Investigator      |
-      | AML Quality Assurance |
+      | User Role                  |
+      | AML Investigator           |
+      | AML Quality Assurance Role |
     @EBE000320-1036
     @EBE000320-1924
     @EBE000320-1933
     Examples:
-      | User Role     |
-      | AML Read-Only |
+      | User Role          |
+      | AML Read-Only Role |
     @EBE000320-1036
     @EBE000320-1923
     Examples:
-      | User Role      |
-      | AML Supervisor |
+      | User Role          |
+      | AML Supervisor Role|
     @EBE000320-1036
     @EBE000320-1922
     Examples:

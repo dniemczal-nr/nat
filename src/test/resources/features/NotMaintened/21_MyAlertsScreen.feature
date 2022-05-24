@@ -60,42 +60,42 @@ Feature: 21 My Alerts Screen
       | WLM Real-Time L1 Investigator 4-eyes Required | Link to the current Case | Watch List Manager |
   @EBE000320-3227
     Examples:
-      | User Role                    | Action     | View               |
-      | TSS L1 Investigator          | Send Email | Generic            |
-      | TSS L1 Investigator          | Send Email | Watch List Manager |
-      | TSS L1 Trainee               | Send Email | Generic            |
-      | TSS L1 Trainee               | Send Email | Watch List Manager |
-      | TSS L2 Investigator          | Send Email | Generic            |
-      | TSS L2 Investigator          | Send Email | Watch List Manager |
-      | TSS L2 Trainee               | Send Email | Generic            |
-      | TSS L2 Trainee               | Send Email | Watch List Manager |
-      | TSS L3 Sanction Investigator | Send Email | Generic            |
-      | TSS L3 Sanction Investigator | Send Email | Watch List Manager |
-      | TSS L3 Sanction Trainee      | Send Email | Generic            |
-      | TSS L3 Sanction Trainee      | Send Email | Watch List Manager |
-      | TSS L3 Fraud Investigator    | Send Email | Generic            |
-      | TSS L3 Fraud Investigator    | Send Email | Watch List Manager |
-      | TSS L3 Fraud Trainee         | Send Email | Generic            |
-      | TSS L3 Fraud Trainee         | Send Email | Watch List Manager |
+      | User Role                     | Action     | View               |
+      | L1 Investigator Role          | Send Email | Generic            |
+      | L1 Investigator Role          | Send Email | Watch List Manager |
+      | L1 Trainee Role               | Send Email | Generic            |
+      | L1 Trainee Role               | Send Email | Watch List Manager |
+      | L2 Investigator Role          | Send Email | Generic            |
+      | L2 Investigator Role          | Send Email | Watch List Manager |
+      | L2 Trainee Role               | Send Email | Generic            |
+      | L2 Trainee Role               | Send Email | Watch List Manager |
+      | L3 Sanction Investigator Role | Send Email | Generic            |
+      | L3 Sanction Investigator Role | Send Email | Watch List Manager |
+      | L3 Sanction Trainee Role      | Send Email | Generic            |
+      | L3 Sanction Trainee Role      | Send Email | Watch List Manager |
+      | L3 Fraud Investigator Role    | Send Email | Generic            |
+      | L3 Fraud Investigator Role    | Send Email | Watch List Manager |
+      | L3 Fraud Trainee Role         | Send Email | Generic            |
+      | L3 Fraud Trainee Role         | Send Email | Watch List Manager |
   @EBE000320-3260
     Examples:
-      | User Role                    | Action             | View               |
-      | TSS L1 Investigator          | Link to a new Case | Generic            |
-      | TSS L1 Investigator          | Link to a new Case | Watch List Manager |
-      | TSS L1 Trainee               | Link to a new Case | Generic            |
-      | TSS L1 Trainee               | Link to a new Case | Watch List Manager |
-      | TSS L2 Investigator          | Link to a new Case | Generic            |
-      | TSS L2 Investigator          | Link to a new Case | Watch List Manager |
-      | TSS L2 Trainee               | Link to a new Case | Generic            |
-      | TSS L2 Trainee               | Link to a new Case | Watch List Manager |
-      | TSS L3 Sanction Investigator | Link to a new Case | Generic            |
-      | TSS L3 Sanction Investigator | Link to a new Case | Watch List Manager |
-      | TSS L3 Sanction Trainee      | Link to a new Case | Generic            |
-      | TSS L3 Sanction Trainee      | Link to a new Case | Watch List Manager |
-      | TSS L3 Fraud Investigator    | Link to a new Case | Generic            |
-      | TSS L3 Fraud Investigator    | Link to a new Case | Watch List Manager |
-      | TSS L3 Fraud Trainee         | Link to a new Case | Generic            |
-      | TSS L3 Fraud Trainee         | Link to a new Case | Watch List Manager |
+      | User Role                     | Action             | View               |
+      | L1 Investigator Role          | Link to a new Case | Generic            |
+      | L1 Investigator Role          | Link to a new Case | Watch List Manager |
+      | L1 Trainee Role               | Link to a new Case | Generic            |
+      | L1 Trainee Role               | Link to a new Case | Watch List Manager |
+      | L2 Investigator Role          | Link to a new Case | Generic            |
+      | L2 Investigator Role          | Link to a new Case | Watch List Manager |
+      | L2 Trainee Role               | Link to a new Case | Generic            |
+      | L2 Trainee Role               | Link to a new Case | Watch List Manager |
+      | L3 Sanction Investigator Role | Link to a new Case | Generic            |
+      | L3 Sanction Investigator Role | Link to a new Case | Watch List Manager |
+      | L3 Sanction Trainee Role      | Link to a new Case | Generic            |
+      | L3 Sanction Trainee Role      | Link to a new Case | Watch List Manager |
+      | L3 Fraud Investigator Role    | Link to a new Case | Generic            |
+      | L3 Fraud Investigator Role    | Link to a new Case | Watch List Manager |
+      | L3 Fraud Trainee Role         | Link to a new Case | Generic            |
+      | L3 Fraud Trainee Role         | Link to a new Case | Watch List Manager |
   @P3
   @EBE000320-3409
     Examples:
@@ -407,29 +407,29 @@ Feature: 21 My Alerts Screen
 
   @EBE000320-1630
     Examples:
-      | User                         |
-      | TSS L1 Investigator          |
-      | TSS L1 Trainee               |
-      | TSS L2 Investigator          |
-      | TSS L2 Trainee               |
-      | TSS L3 Sanction Investigator |
-      | TSS L3 Fraud Investigator    |
-      | TSS L3 Sanction Trainee      |
-      | TSS L3 Fraud Trainee         |
+      | User                          |
+      | L1 Investigator Role          |
+      | L1 Trainee Role               |
+      | L2 Investigator Role          |
+      | L2 Trainee Role               |
+      | L3 Sanction Investigator Role |
+      | L3 Fraud Investigator Role    |
+      | L3 Sanction Trainee Role      |
+      | L3 Fraud Trainee Role         |
 
   @EBE000320-1652
     Examples:
-      | User                                          |
-      | TSS L1 Investigator DK group                  |
-      | TSS L1 Trainee DK group                       |
-      | TSS L2 Investigator DK group                  |
-      | TSS L2 Trainee DK group                       |
-      | Sanctions Response Unit Investigator DK group |
-      | Fraud Response Unit Investigator DK group     |
-      | TSS L3 Sanction Trainee DK group              |
-      | TSS L3 Fraud Trainee DK group                 |
-      | International Units Investigator GB group     |
-      | International Units Investigator CN group     |
+      | User                                             |
+      | L1 TSS Investigator DK group                     |
+      | L1 TSS Trainee DK group                          |
+      | L2 TSS Investigator DK group                     |
+      | L2 TSS Trainee DK group                          |
+      | L3 TSS Sanction Investigator DK group            |
+      | L3 TSS Fraud Investigator DK group               |
+      | L3 TSS Sanction Trainee DK group                 |
+      | L3 TSS Fraud Trainee DK group                    |
+      | L3 TSS International Units Investigator GB group |
+      | L3 TSS International Units Investigator CN group |
 
   @ignore
   @21-19
@@ -450,17 +450,17 @@ Feature: 21 My Alerts Screen
 
   @EBE000320-1652
     Examples:
-      | User                                          | Options                                                        |
-      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared                                     |
-      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared                                     |
-      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared                                     |
-      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared                                     |
-      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared                                     |
-      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared                                     |
-      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared                                     |
-      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared                                     |
-      | International Units Investigator GB group     | Nordea Bank London,Nordea Bank London - Wholesale, Shared      |
-      | International Units Investigator CN group     | Nordea Bank Shanghai, Nordea Bank Shanghai - Wholesale, Shared |
+      | User                                             | Options                                                        |
+      | L1 TSS Investigator DK group                     | Nordea Bank Denmark,Shared                                     |
+      | L1 TSS Trainee DK group                          | Nordea Bank Denmark,Shared                                     |
+      | L2 TSS Investigator DK group                     | Nordea Bank Denmark,Shared                                     |
+      | L2 TSS Trainee DK group                          | Nordea Bank Denmark,Shared                                     |
+      | L3 TSS Sanction Investigator DK group            | Nordea Bank Denmark,Shared                                     |
+      | L3 TSS Fraud Investigator DK group               | Nordea Bank Denmark,Shared                                     |
+      | L3 TSS Sanction Trainee DK group                 | Nordea Bank Denmark,Shared                                     |
+      | L3 TSS Fraud Trainee DK group                    | Nordea Bank Denmark,Shared                                     |
+      | L3 TSS International Units Investigator GB group | Nordea Bank London,Nordea Bank London - Wholesale, Shared      |
+      | L3 TSS International Units Investigator CN group| Nordea Bank Shanghai, Nordea Bank Shanghai - Wholesale, Shared |
 
   @ignore
   @21-20
@@ -947,15 +947,15 @@ Feature: 21 My Alerts Screen
     And I log out
 
     Examples:
-      | User role                    | View               |
-      | QA_L1_Investigator           | Watch List Manager |
-      | QA_L1_Trainee                | Watch List Manager |
-      | QA_L2_Investigator           | Watch List Manager |
-      | QA_L2_Trainee                | Watch List Manager |
-      | QA_L3_Sanctions_Investigator | Watch List Manager |
-      | QA_L3_Fraud_Investigator     | Watch List Manager |
-      | QA_L3_Sanctions_Trainee      | Watch List Manager |
-      | QA_L3_Fraud_Trainee          | Watch List Manager |
+      | User role                          | View               |
+      | L1 TSS Investigator group          | Watch List Manager |
+      | L1 TSS Trainee group               | Watch List Manager |
+      | L2 TSS Investigator group          | Watch List Manager |
+      | L2 TSS Trainee group               | Watch List Manager |
+      | L3 TSS Sanction Investigator group | Watch List Manager |
+      | L3 TSS Fraud Investigator group    | Watch List Manager |
+      | L3 TSS Sanction Trainee group      | Watch List Manager |
+      | L3 TSS Fraud Trainee group         | Watch List Manager |
 
   @ignore
   @21-23
@@ -983,45 +983,45 @@ Feature: 21 My Alerts Screen
 
   @EBE000320-3260
     Examples:
-      | User Role                    | Action          | View               |
-      | TSS L1 Investigator          | Attach new Note | Generic            |
-      | TSS L1 Investigator          | Attach new Note | Watch List Manager |
-      | TSS L1 Trainee               | Attach new Note | Generic            |
-      | TSS L1 Trainee               | Attach new Note | Watch List Manager |
-      | TSS L2 Investigator          | Attach new Note | Generic            |
-      | TSS L2 Investigator          | Attach new Note | Watch List Manager |
-      | TSS L2 Trainee               | Attach new Note | Generic            |
-      | TSS L2 Trainee               | Attach new Note | Watch List Manager |
-      | TSS L3 Sanction Investigator | Attach new Note | Generic            |
-      | TSS L3 Sanction Investigator | Attach new Note | Watch List Manager |
-      | TSS L3 Sanction Trainee      | Attach new Note | Generic            |
-      | TSS L3 Sanction Trainee      | Attach new Note | Watch List Manager |
-      | TSS L3 Fraud Investigator    | Attach new Note | Generic            |
-      | TSS L3 Fraud Investigator    | Attach new Note | Watch List Manager |
-      | TSS L3 Fraud Trainee         | Attach new Note | Generic            |
-      | TSS L3 Fraud Trainee         | Attach new Note | Watch List Manager |
+      | User Role                     | Action          | View               |
+      | L1 Investigator Role          | Attach new Note | Generic            |
+      | L1 Investigator Role          | Attach new Note | Watch List Manager |
+      | L1 Trainee Role               | Attach new Note | Generic            |
+      | L1 Trainee Role               | Attach new Note | Watch List Manager |
+      | L2 Investigator Role          | Attach new Note | Generic            |
+      | L2 Investigator Role          | Attach new Note | Watch List Manager |
+      | L2 Trainee Role               | Attach new Note | Generic            |
+      | L2 Trainee Role               | Attach new Note | Watch List Manager |
+      | L3 Sanction Investigator Role | Attach new Note | Generic            |
+      | L3 Sanction Investigator Role | Attach new Note | Watch List Manager |
+      | L3 Sanction Trainee Role      | Attach new Note | Generic            |
+      | L3 Sanction Trainee Role      | Attach new Note | Watch List Manager |
+      | L3 Fraud Investigator Role    | Attach new Note | Generic            |
+      | L3 Fraud Investigator Role    | Attach new Note | Watch List Manager |
+      | L3 Fraud Trainee Role         | Attach new Note | Generic            |
+      | L3 Fraud Trainee Role         | Attach new Note | Watch List Manager |
 
-      | TSS L2 Investigator          | Create new Task | Generic            |
-      | TSS L2 Investigator          | Create new Task | Watch List Manager |
-      | TSS L2 Trainee               | Create new Task | Generic            |
-      | TSS L2 Trainee               | Create new Task | Watch List Manager |
-      | TSS L3 Sanction Investigator | Create new Task | Generic            |
-      | TSS L3 Sanction Investigator | Create new Task | Watch List Manager |
-      | TSS L3 Sanction Trainee      | Create new Task | Generic            |
-      | TSS L3 Sanction Trainee      | Create new Task | Watch List Manager |
-      | TSS L3 Fraud Investigator    | Create new Task | Generic            |
-      | TSS L3 Fraud Investigator    | Create new Task | Watch List Manager |
-      | TSS L3 Fraud Trainee         | Create new Task | Generic            |
-      | TSS L3 Fraud Trainee         | Create new Task | Watch List Manager |
+      | L2 Investigator Role          | Create new Task | Generic            |
+      | L2 Investigator Role          | Create new Task | Watch List Manager |
+      | L2 Trainee Role               | Create new Task | Generic            |
+      | L2 Trainee Role               | Create new Task | Watch List Manager |
+      | L3 Sanction Investigator Role | Create new Task | Generic            |
+      | L3 Sanction Investigator Role | Create new Task | Watch List Manager |
+      | L3 Sanction Trainee Role      | Create new Task | Generic            |
+      | L3 Sanction Trainee Role      | Create new Task | Watch List Manager |
+      | L3 Fraud Investigator Role    | Create new Task | Generic            |
+      | L3 Fraud Investigator Role    | Create new Task | Watch List Manager |
+      | L3 Fraud Trainee Role         | Create new Task | Generic            |
+      | L3 Fraud Trainee Role         | Create new Task | Watch List Manager |
 
-      | TSS L3 Sanction Investigator | Assign          | Generic            |
-      | TSS L3 Sanction Investigator | Assign          | Watch List Manager |
-      | TSS L3 Sanction Trainee      | Assign          | Generic            |
-      | TSS L3 Sanction Trainee      | Assign          | Watch List Manager |
-      | TSS L3 Fraud Investigator    | Assign          | Generic            |
-      | TSS L3 Fraud Investigator    | Assign          | Watch List Manager |
-      | TSS L3 Fraud Trainee         | Assign          | Generic            |
-      | TSS L3 Fraud Trainee         | Assign          | Watch List Manager |
+      | L3 Sanction Investigator Role | Assign          | Generic            |
+      | L3 Sanction Investigator Role | Assign          | Watch List Manager |
+      | L3 Sanction Trainee Role      | Assign          | Generic            |
+      | L3 Sanction Trainee Role      | Assign          | Watch List Manager |
+      | L3 Fraud Investigator Role    | Assign          | Generic            |
+      | L3 Fraud Investigator Role    | Assign          | Watch List Manager |
+      | L3 Fraud Trainee Role         | Assign          | Generic            |
+      | L3 Fraud Trainee Role         | Assign          | Watch List Manager |
 
   @21-24
   @ignore
