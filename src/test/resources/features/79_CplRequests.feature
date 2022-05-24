@@ -1,22 +1,13 @@
-#mvn clean verify -Dtags="@79" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.23
-
-#   Before executing scenarios from 79-2 to 79-6, please run test with tags (for more info visit CplHelper.feature):
-#     @CreateCplRequest_EBE000320-2288
-#     @AddRequestToCpl_EBE000320-2288
-#     @RejectCplRequest_EBE000320-2288
+#mvn clean verify -Dtags="@79" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @79
-@NetReveal
-@CplRequestsScreen
-@CPL
+
 Feature: 79 CPL Requests
 
   Background:
     Given I open NetReveal Environment
 
-  @ignore
   @79-1
-  @P2
   @Positive
   @Permissions
   @EBE000320-2288
@@ -39,11 +30,10 @@ Feature: 79 CPL Requests
     And I am on Main Menu
     And I log out
 
-  @ignore
-    @79-2
-    @P2
-    @Negative
-    @Permissions
+  #Before executing scenario run tests with tags: @CreateCplRequest_EBE000320-2288, @AddRequestToCpl_EBE000320-2288, @RejectCplRequest_EBE000320-2288
+  @79-2
+  @Negative
+  @Permissions
   Scenario Outline: 79-2 Verify that logged user with <User role> role cannot perform <Action> action for requests in status <Status>
     When I log into NetReveal as "<User role>"
     And I am on Main Menu
@@ -64,14 +54,13 @@ Feature: 79 CPL Requests
       | L3 Sanction Investigator + CPL Requestor | Rejected     | Reject |
       | L3 Sanction Investigator + CPL Requestor | New          | Reject |
 
-  @ignore
-    @79-3
-    @P2
-    @Negative
-    @Permissions
-    @EBE000320-2288
+  #Before executing scenario run tests with tags: @CreateCplRequest_EBE000320-2288, @AddRequestToCpl_EBE000320-2288, @RejectCplRequest_EBE000320-2288
+  @79-3
+  @Negative
+  @Permissions
+  @EBE000320-2288
   Scenario Outline: 79-3 Verify that logged user with 'CPL Administrator' role cannot perform 'Add' action for requests in status <Status>
-    When I log into NetReveal as "CPL Administrator"
+    When I log into NetReveal as "CPL Administrator Role"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "<Status>" status on CPL Requests screen
@@ -86,14 +75,13 @@ Feature: 79 CPL Requests
       | Added to CPL |
       | Rejected     |
 
-  @ignore
-    @79-4
-    @P2
-    @Negative
-    @Permissions
-    @EBE000320-2288
+  #Before executing scenario run tests with tags: @CreateCplRequest_EBE000320-2288, @AddRequestToCpl_EBE000320-2288, @RejectCplRequest_EBE000320-2288
+  @79-4
+  @Negative
+  @Permissions
+  @EBE000320-2288
   Scenario Outline: 79-4 Verify that logged user with 'CPL Administrator' role cannot perform 'Reject' action for requests in status <Status>
-    When I log into NetReveal as "CPL Administrator"
+    When I log into NetReveal as "CPL Administrator Role"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "<Status>" status on CPL Requests screen
@@ -110,15 +98,14 @@ Feature: 79 CPL Requests
       | Added to CPL | Administrator's comment1 |
       | Rejected     | Administrator's comment2 |
 
-  @ignore
-    @79-5
-    @P2
-    @Positive
-    @Permissions
-    @EBE000320-2288
-    @EBE000320-2873Regression
+  #Before executing scenario run tests with tags: @CreateCplRequest_EBE000320-2288, @AddRequestToCpl_EBE000320-2288, @RejectCplRequest_EBE000320-2288
+  @79-5
+  @Positive
+  @Permissions
+  @EBE000320-2288
+  @EBE000320-2873Regression
   Scenario Outline: 79-5 Verify that logged user with 'CPL Administrator' role can perform 'Reject' action on requests in <Status before> status
-    When I log into NetReveal as "CPL Administrator"
+    When I log into NetReveal as "CPL Administrator Role"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "<Status before>" status on CPL Requests screen
@@ -147,16 +134,15 @@ Feature: 79 CPL Requests
       | User role name                | Status before | Administrator's comment | Status after | Requestor's comment       |
       | QA_cpl_administrator lastname | New           | Administrator's comment | Rejected     | CplRequestorsComment_79-5 |
 
-  @ignore
-    @79-6
-    @P2
-    @Positive
-    @Permissions
-    @EBE000320-2288
-    @EBE000320-2873Regression
-    @EBE000320-3016Regression
+  #Before executing scenario run tests with tags: @CreateCplRequest_EBE000320-2288, @AddRequestToCpl_EBE000320-2288, @RejectCplRequest_EBE000320-2288
+  @79-6
+  @Positive
+  @Permissions
+  @EBE000320-2288
+  @EBE000320-2873Regression
+  @EBE000320-3016Regression
   Scenario Outline: 79-6 Verify that logged user with 'CPL Administrator' role can perform 'Add' action on requests in 'New' status
-    When I log into NetReveal as "CPL Administrator"
+    When I log into NetReveal as "CPL Administrator Role"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
