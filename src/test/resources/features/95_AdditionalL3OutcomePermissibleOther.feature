@@ -1,71 +1,21 @@
 #mvn clean verify -Dtags="@95" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123 -Dheadless=true
 #mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@95" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.123
 
-@EBE000320-2996
-@ignore
-@NetReveal
-@P3
 @95
-@EBE000320-3147
 
 Feature: Additional L3 Outcome - Sanctions: Permissible - Other
 
   Background:
     Given I open NetReveal Environment
 
-  @95-helper-1
-  Scenario Outline: Send message from SVN
-    Given I have file "<Message>" available in SVN
-    When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
-
-    Examples:
-      | Message                                                                |
-      | EBE000320-2996#negative#fraud#JB#L3AdviceReceived#1_SE.xml             |
-      | EBE000320-2996#negative#fraud#JB#L3AwaitingAdvice#1_SE.xml             |
-      | EBE000320-2996#negative#fraud#JB#L3AwaitingInformation#1_SE.xml        |
-      | EBE000320-2996#negative#fraud#JB#L3InformationReceived#1_SE.xml        |
-      | EBE000320-2996#negative#fraud#JB#L3Pending#1_SE.xml                    |
-      | EBE000320-2996#negative#fraud#JB#L3ReviewRequested#1_SE.xml            |
-      | EBE000320-2996#negative#fraudtrainee#JB#L3AdviceReceived#1_SE.xml      |
-      | EBE000320-2996#negative#fraudtrainee#JB#L3AwaitingAdvice#1_SE.xml      |
-      | EBE000320-2996#negative#fraudtrainee#JB#L3AwaitingInformation#1_SE.xml |
-      | EBE000320-2996#negative#fraudtrainee#JB#L3InformationReceived#1_SE.xml |
-      | EBE000320-2996#negative#fraudtrainee#JB#L3Pending#1_SE.xml             |
-      | EBE000320-2996#negative#fraudtrainee#JB#L3ReviewRequested#1_SE.xml     |
-      | EBE000320-2996#negative#JB#L1New#1_SE.xml                              |
-      | EBE000320-2996#negative#JB#L1ReviewRequested#1_SE.xml                  |
-      | EBE000320-2996#negative#JB#L2AwaitingInformation#1_SE.xml              |
-      | EBE000320-2996#negative#JB#L2InformationReceived#1_SE.xml              |
-      | EBE000320-2996#negative#JB#L2Pending#1_SE.xml                          |
-      | EBE000320-2996#negative#JB#L2ReviewRequested#1_SE.xml                  |
-      | EBE000320-2996#negative#trainee#JB#L1New#1_SE.xml                      |
-      | EBE000320-2996#negative#trainee#JB#L1ReviewRequested#1_SE.xml          |
-      | EBE000320-2996#negative#trainee#JB#L2AwaitingInformation#1_SE.xml      |
-      | EBE000320-2996#negative#trainee#JB#L2InformationReceived#1_SE.xml      |
-      | EBE000320-2996#negative#trainee#JB#L2Pending#1_SE.xml                  |
-      | EBE000320-2996#negative#trainee#JB#L2ReviewRequested#1_SE.xml          |
-      | EBE000320-2996#outcome#JB#L3AdviceReceived#1_SE.xml                    |
-      | EBE000320-2996#outcome#JB#L3AwaitingAdvice#1_SE.xml                    |
-      | EBE000320-2996#outcome#JB#L3AwaitingInformation#1_SE.xml               |
-      | EBE000320-2996#outcome#JB#L3InformationReceived#1_SE.xml               |
-      | EBE000320-2996#outcome#JB#L3Pending#1_SE.xml                           |
-      | EBE000320-2996#outcome#JB#L3ReviewRequested#1_SE.xml                   |
-      | EBE000320-2996#positive#JB#L3AdviceReceived#1_SE.xml                   |
-      | EBE000320-2996#positive#JB#L3AwaitingAdvice#1_SE.xml                   |
-      | EBE000320-2996#positive#JB#L3AwaitingInformation#1_SE.xml              |
-      | EBE000320-2996#positive#JB#L3InformationReceived#1_SE.xml              |
-      | EBE000320-2996#positive#JB#L3Pending#1_SE.xml                          |
-      | EBE000320-2996#positive#JB#L3ReviewRequested#1_SE.xml                  |
-
-  @95-helper-2
-  Scenario: Convert alerts to alerts in different statuses
-    When I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
-
   @95-1
-    @positive
+  @Positive
+  @EBE000320-2996
+  @EBE000320-3147
   Scenario Outline: Verify that "Permissible - Other" outcome is available for L3 Sanction units (investigator, trainee) on sanction matches for L3 alerts
-    When I log into NetReveal as "qa_l3_sanction_investigator_se"
+    When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
     And I am on Main Menu
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -92,11 +42,14 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
       | L3 Pending              |
       | L3 Review Requested     |
 
-  @95-2a
-  @positive
+  @95-2
+  @Positive
+  @EBE000320-2996
+  @EBE000320-3147
   Scenario: Verify that after setting L3 Information Received alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
-    When I log into NetReveal as "qa_l3_sanction_investigator_se"
+    When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
     And I am on Main Menu
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -133,11 +86,14 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I am on Main Menu
     And I log out
 
-  @95-2b
-  @positive
+  @95-3
+  @Positive
+  @EBE000320-2996
+  @EBE000320-3147
   Scenario: Verify that after setting L3 Pending matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
-    When I log into NetReveal as "qa_l3_sanction_investigator_se"
+    When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
     And I am on Main Menu
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -174,11 +130,14 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I am on Main Menu
     And I log out
 
-  @95-2c
-  @positive
+  @95-4
+  @Positive
+  @EBE000320-2996
+  @EBE000320-3147
   Scenario: Verify that after setting L3 Review Requested alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
-    When I log into NetReveal as "qa_l3_sanction_investigator_se"
+    When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
     And I am on Main Menu
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -212,11 +171,14 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I am on Main Menu
     And I log out
 
-  @95-2d
-  @positive
+  @95-5
+  @Positive
+  @EBE000320-2996
+  @EBE000320-3147
   Scenario: Verify that after setting L3 Advice Received alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
-    When I log into NetReveal as "qa_l3_sanction_investigator_se"
+    When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
     And I am on Main Menu
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -253,11 +215,14 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I am on Main Menu
     And I log out
 
-  @95-2e
-  @positive
+  @95-6
+  @Positive
+  @EBE000320-2996
+  @EBE000320-3147
   Scenario: Verify that after setting L3 Awaiting Information alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
-    When I log into NetReveal as "qa_l3_sanction_investigator_se"
+    When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
     And I am on Main Menu
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -295,11 +260,14 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I am on Main Menu
     And I log out
 
-  @95-2f
-  @positive
+  @95-7
+  @Positive
+  @EBE000320-2996
+  @EBE000320-3147
   Scenario: Verify that after setting L3 Awaiting Advice alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
-    When I log into NetReveal as "qa_l3_sanction_investigator_se"
+    When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
     And I am on Main Menu
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -320,11 +288,14 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I am on Main Menu
     And I log out
 
-  @95-3a
-    @negative
+  @95-8
+  @Negative
+  @EBE000320-2996
+  @EBE000320-3147
   Scenario Outline: Verify that "Permissible - Other" outcome cannot be set by L1, L2 and L3 Fraud units (investigator, trainee) on L1, L2 alerts and L3 Fraud alerts
     When I log into NetReveal as "<User>"
     And I am on Main Menu
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -343,25 +314,28 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I log out
 
     Examples:
-      | User                  | Statuses                | Message ID                        |
-      | qa_l1_investigator_se | L1 New                  | %EBE000320-2996%negative%         |
-      | qa_l1_investigator_se | L1 Review Requested     | %EBE000320-2996%negative%         |
-      | qa_l2_investigator_se | L2 Awaiting Information | %EBE000320-2996%negative%         |
-      | qa_l2_investigator_se | L2 Information Received | %EBE000320-2996%negative%         |
-      | qa_l2_investigator_se | L2 Pending              | %EBE000320-2996%negative%         |
-      | qa_l2_investigator_se | L2 Review Requested     | %EBE000320-2996%negative%         |
-      | qa_l1_trainee_se      | L1 New                  | %EBE000320-2996%negative#trainee% |
-      | qa_l1_trainee_se      | L1 Review Requested     | %EBE000320-2996%negative#trainee% |
-      | qa_l2_trainee_se      | L2 Awaiting Information | %EBE000320-2996%negative#trainee% |
-      | qa_l2_trainee_se      | L2 Information Received | %EBE000320-2996%negative#trainee% |
-      | qa_l2_trainee_se      | L2 Pending              | %EBE000320-2996%negative#trainee% |
-      | qa_l2_trainee_se      | L2 Review Requested     | %EBE000320-2996%negative#trainee% |
+      | User                         | Statuses                | Message ID                        |
+      | L1 TSS Investigator SE group | L1 New                  | %EBE000320-2996%negative%         |
+      | L1 TSS Investigator SE group | L1 Review Requested     | %EBE000320-2996%negative%         |
+      | L2 TSS Investigator SE group | L2 Awaiting Information | %EBE000320-2996%negative%         |
+      | L2 TSS Investigator SE group | L2 Information Received | %EBE000320-2996%negative%         |
+      | L2 TSS Investigator SE group | L2 Pending              | %EBE000320-2996%negative%         |
+      | L2 TSS Investigator SE group | L2 Review Requested     | %EBE000320-2996%negative%         |
+      | L1 TSS Trainee SE group      | L1 New                  | %EBE000320-2996%negative#trainee% |
+      | L1 TSS Trainee SE group      | L1 Review Requested     | %EBE000320-2996%negative#trainee% |
+      | L2 TSS Trainee SE group      | L2 Awaiting Information | %EBE000320-2996%negative#trainee% |
+      | L2 TSS Trainee SE group      | L2 Information Received | %EBE000320-2996%negative#trainee% |
+      | L2 TSS Trainee SE group      | L2 Pending              | %EBE000320-2996%negative#trainee% |
+      | L2 TSS Trainee SE group      | L2 Review Requested     | %EBE000320-2996%negative#trainee% |
 
-  @95-3b
-    @negative
+  @95-9
+  @Negative
+  @EBE000320-2996
+  @EBE000320-3147
   Scenario Outline: Verify that "Permissible - Other" outcome cannot be set by L1, L2 and L3 Fraud units (investigator, trainee) on L1, L2 alerts and L3 Fraud alerts
     When I log into NetReveal as "<User>"
     And I am on Main Menu
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -380,25 +354,28 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
     And I log out
 
     Examples:
-      | User                        | Statuses                | Message ID                             |
-      | qa_l3_fraud_investigator_se | L3 Advice Received      | %EBE000320-2996%negative#fraud%        |
-      | qa_l3_fraud_investigator_se | L3 Awaiting Advice      | %EBE000320-2996%negative#fraud%        |
-      | qa_l3_fraud_investigator_se | L3 Awaiting Information | %EBE000320-2996%negative#fraud%        |
-      | qa_l3_fraud_investigator_se | L3 Information Received | %EBE000320-2996%negative#fraud%        |
-      | qa_l3_fraud_investigator_se | L3 Pending              | %EBE000320-2996%negative#fraud%        |
-      | qa_l3_fraud_investigator_se | L3 Review Requested     | %EBE000320-2996%negative#fraud%        |
-      | qa_l3_fraud_trainee_se      | L3 Advice Received      | %EBE000320-2996%negative#fraudtrainee% |
-      | qa_l3_fraud_trainee_se      | L3 Awaiting Advice      | %EBE000320-2996%negative#fraudtrainee% |
-      | qa_l3_fraud_trainee_se      | L3 Awaiting Information | %EBE000320-2996%negative#fraudtrainee% |
-      | qa_l3_fraud_trainee_se      | L3 Information Received | %EBE000320-2996%negative#fraudtrainee% |
-      | qa_l3_fraud_trainee_se      | L3 Pending              | %EBE000320-2996%negative#fraudtrainee% |
-      | qa_l3_fraud_trainee_se      | L3 Review Requested     | %EBE000320-2996%negative#fraudtrainee% |
+      | User                               | Statuses                | Message ID                             |
+      | L3 TSS Fraud Investigator SE group | L3 Advice Received      | %EBE000320-2996%negative#fraud%        |
+      | L3 TSS Fraud Investigator SE group | L3 Awaiting Advice      | %EBE000320-2996%negative#fraud%        |
+      | L3 TSS Fraud Investigator SE group | L3 Awaiting Information | %EBE000320-2996%negative#fraud%        |
+      | L3 TSS Fraud Investigator SE group | L3 Information Received | %EBE000320-2996%negative#fraud%        |
+      | L3 TSS Fraud Investigator SE group | L3 Pending              | %EBE000320-2996%negative#fraud%        |
+      | L3 TSS Fraud Investigator SE group | L3 Review Requested     | %EBE000320-2996%negative#fraud%        |
+      | L3 TSS Fraud Trainee SE group      | L3 Advice Received      | %EBE000320-2996%negative#fraudtrainee% |
+      | L3 TSS Fraud Trainee SE group      | L3 Awaiting Advice      | %EBE000320-2996%negative#fraudtrainee% |
+      | L3 TSS Fraud Trainee SE group      | L3 Awaiting Information | %EBE000320-2996%negative#fraudtrainee% |
+      | L3 TSS Fraud Trainee SE group      | L3 Information Received | %EBE000320-2996%negative#fraudtrainee% |
+      | L3 TSS Fraud Trainee SE group      | L3 Pending              | %EBE000320-2996%negative#fraudtrainee% |
+      | L3 TSS Fraud Trainee SE group      | L3 Review Requested     | %EBE000320-2996%negative#fraudtrainee% |
 
-  @95-4
-    @regression
+  @95-10
+  @Regression
+  @EBE000320-2996
+  @EBE000320-3147
   Scenario Outline: Verify that outcomes can be set for L3 Sanction alerts
-    When I log into NetReveal as "qa_l3_sanction_investigator_se"
+    When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
     And I am on Main Menu
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
     And I provide and submit a search criteria on All Alerts screen:
@@ -421,9 +398,7 @@ Feature: Additional L3 Outcome - Sanctions: Permissible - Other
       | Sanctions: Pass - False Positive                |
       | Sanctions: Pass - No US Nexus                   |
       | Sanctions: Pass - Sectoral Sanction             |
-#      remove below line when @EBE000320-2985 is finished
       | Sanctions: Pass - GFCC Exemption in Place       |
-#      | Sanctions: Pass - Sanctions Standards Exception | uncomment when @EBE000320-2985 is finished
       | Sanctions: Permissible - General Licence        |
       | Sanctions: Permissible - Specific Licence       |
       | Sanctions: Cancel - Company Policy              |
