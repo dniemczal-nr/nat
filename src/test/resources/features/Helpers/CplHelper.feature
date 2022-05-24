@@ -1,5 +1,4 @@
 #mvn clean verify -Dtags="@CplHelper" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dheadless=true
-# QA2 = -Dapplication.hostname=10.222.21.23
 
 # Feature file to create CPL requests and add them to CPL
 
@@ -73,6 +72,12 @@ Feature: CPL Entry Creation
       | Request message                            | Comment        | Datasource |
       | EBE000320-3999#L1New#AddPaymentToCpl#1.xml | EBE000320-3999 | SWIFT_MX   |
 
+    @AddRequestToCpl_EBE000320-3512
+    Examples:
+      | Request message                                        | Comment                              |
+      | EBE000320-3493#L3ReviewRequested#AddPaymentToCpl#1.xml | EBE000320-3493#AddPaymentToCpl#1.xml |
+      | EBE000320-3493#L3ReviewRequested#AddPaymentToCpl#2.xml | EBE000320-3493#AddPaymentToCpl#2.xml |
+
   @RejectCplRequest
   Scenario Outline: Create CPL request and reject
     Given I have file "<Request message>" available in SVN
@@ -84,7 +89,7 @@ Feature: CPL Entry Creation
     And I click on "Submit" button on Add Payment to CPL screen
     And I am on Main Menu
     And I log out
-    And I log into NetReveal as "CPL Administrator"
+    And I log into NetReveal as "CPL Administrator Role"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->CPL Requests"
     And I search for requests with "New" status on CPL Requests screen
