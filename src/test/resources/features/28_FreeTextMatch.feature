@@ -1,16 +1,10 @@
 #mvn clean verify -Dtags="@28" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@ignore
 @28
-@FTM
-@NetReveal
-@Wlm
-@P2
 
 Feature: 28 Free Text Match
 
   @28-1
-  @ignore
   @api
   @FTMCheckDefinitions
   @CheckDefinitions
@@ -43,7 +37,6 @@ Feature: 28 Free Text Match
       | DUMMY_50_Free_Text_Match_95 |
 
   @28-2
-  @ignore
   @CFTMRegression
   @Positive
   Scenario Outline: 28-2 Verify that FTM generate alerts without Match Exclusion and <score> score.
@@ -87,7 +80,6 @@ Feature: 28 Free Text Match
       | FTM#017.txt | Aliya x Rakhmetovna Mukasheva               | 0.95       | FreeTextMatch#017 | DUMMY_50_Free_Text_Match_95 |
 
   @28-3
-  @ignore
   @CFTMRegression
   @Negative
   Scenario Outline: 27-3 Verify that FTM do not generate match.
