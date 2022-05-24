@@ -32,18 +32,18 @@ Feature: 107 Transaction Details Screen
     @EBE000320-3407
     Examples:
       | User               |
-      | AML Read-Only role |
+      | AML Read-Only Role |
 
     @EBE000320-3795
     Examples:
       | User                  |
-      | AML Investigator role |
-      | AML Supervisor role   |
+      | AML Investigator Role |
+      | AML Supervisor Role   |
 
     @EBE000320-3796
     Examples:
       | User           |
-      | Group CRO role |
+      | Group CRO Role |
 
   @107-2
     @ignore
@@ -68,22 +68,22 @@ Feature: 107 Transaction Details Screen
     @EBE000320-3407
     Examples:
       | User               | Tab    | Footer                 |
-      | AML Read-Only role | Alerts | EIM_Transaction_Alerts |
-      | AML Read-Only role | Cases  | EIM_Transaction_Cases  |
+      | AML Read-Only Role | Alerts | EIM_Transaction_Alerts |
+      | AML Read-Only Role | Cases  | EIM_Transaction_Cases  |
 
     @EBE000320-3795
     Examples:
       | User                  | Tab    | Footer                 |
-      | AML Investigator role | Alerts | EIM_Transaction_Alerts |
-      | AML Investigator role | Cases  | EIM_Transaction_Cases  |
-      | AML Supervisor role   | Alerts | EIM_Transaction_Alerts |
-      | AML Supervisor role   | Cases  | EIM_Transaction_Cases  |
+      | AML Investigator Role | Alerts | EIM_Transaction_Alerts |
+      | AML Investigator Role | Cases  | EIM_Transaction_Cases  |
+      | AML Supervisor Role   | Alerts | EIM_Transaction_Alerts |
+      | AML Supervisor Role   | Cases  | EIM_Transaction_Cases  |
 
     @EBE000320-3796
     Examples:
       | User           | Tab    | Footer                 |
-      | Group CRO role | Alerts | EIM_Transaction_Alerts |
-      | Group CRO role | Cases  | EIM_Transaction_Cases  |
+      | Group CRO Role | Alerts | EIM_Transaction_Alerts |
+      | Group CRO Role | Cases  | EIM_Transaction_Cases  |
 
   @107-3
     @ignore
@@ -110,21 +110,21 @@ Feature: 107 Transaction Details Screen
     @EBE000320-3407
     Examples:
       | User               | Tab    | Action                                               |
-      | AML Read-Only role | Alerts | Attach new Note to selected alert(s)                 |
-      | AML Read-Only role | Alerts | Send notification                                    |
-      | AML Read-Only role | Alerts | Send Email                                           |
-      | AML Read-Only role | Alerts | Create new task and associate with selected alert(s) |
-      | AML Read-Only role | Alerts | Link alert(s) to a new case                          |
-      | AML Read-Only role | Alerts | Link selected Alert(s) to current Case               |
-      | AML Read-Only role | Alerts | Link alert(s) to an existing case                    |
-      | AML Read-Only role | Alerts | Assign                                               |
-      | AML Read-Only role | Alerts | Create an Alert on Transaction                       |
-      | AML Read-Only role | Cases  | Add Note                                             |
-      | AML Read-Only role | Cases  | Send notification                                    |
-      | AML Read-Only role | Cases  | Send Email                                           |
-      | AML Read-Only role | Cases  | Create new task                                      |
-      | AML Read-Only role | Cases  | Link selected cases to current case                  |
-      | AML Read-Only role | Cases  | Create New Minor Group on selected Cases             |
-      | AML Read-Only role | Cases  | Link to existing Minor Group                         |
-      | AML Read-Only role | Cases  | Assign                                               |
-      | AML Read-Only role | Cases  | Create a new Case on this transaction                |
+      | AML Read-Only Role | Alerts | Attach new Note to selected alert(s)                 |
+      | AML Read-Only Role | Alerts | Send notification                                    |
+      | AML Read-Only Role | Alerts | Send Email                                           |
+      | AML Read-Only Role | Alerts | Create new task and associate with selected alert(s) |
+      | AML Read-Only Role | Alerts | Link alert(s) to a new case                          |
+      | AML Read-Only Role | Alerts | Link selected Alert(s) to current Case               |
+      | AML Read-Only Role | Alerts | Link alert(s) to an existing case                    |
+      | AML Read-Only Role | Alerts | Assign                                               |
+      | AML Read-Only Role | Alerts | Create an Alert on Transaction                       |
+      | AML Read-Only Role | Cases  | Add Note                                             |
+      | AML Read-Only Role | Cases  | Send notification                                    |
+      | AML Read-Only Role | Cases  | Send Email                                           |
+      | AML Read-Only Role | Cases  | Create new task                                      |
+      | AML Read-Only Role | Cases  | Link selected cases to current case                  |
+      | AML Read-Only Role | Cases  | Create New Minor Group on selected Cases             |
+      | AML Read-Only Role | Cases  | Link to existing Minor Group                         |
+      | AML Read-Only Role | Cases  | Assign                                               |
+      | AML Read-Only Role | Cases  | Create a new Case on this transaction                |

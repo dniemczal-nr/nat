@@ -36,11 +36,11 @@ Feature: 109 My Tasks Weekly View Screen
     @EBE000320-3432
     Examples:
       | User               | Section   |
-      | AML Read-Only role | Monday    |
-      | AML Read-Only role | Tuesday   |
-      | AML Read-Only role | Wednesday |
-      | AML Read-Only role | Thursday  |
-      | AML Read-Only role | Friday    |
+      | AML Read-Only Role | Monday    |
+      | AML Read-Only Role | Tuesday   |
+      | AML Read-Only Role | Wednesday |
+      | AML Read-Only Role | Thursday  |
+      | AML Read-Only Role | Friday    |
 
   @109-2
     @ignore

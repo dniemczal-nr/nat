@@ -36,7 +36,7 @@ Feature: 110 My Tasks Overdue Screen
     @EBE000320-3432
     Examples:
       | User               |
-      | AML Read-Only role |
+      | AML Read-Only Role |
 
   @110-2
     @ignore

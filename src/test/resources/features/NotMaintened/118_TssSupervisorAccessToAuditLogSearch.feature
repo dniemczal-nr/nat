@@ -28,21 +28,21 @@ Feature: Checking access to Audit Log Search
     And I log out
 
     Examples:
-      | User                                         |
-      | qa_l1_supervisor_se                          |
-      | qa_l1_supervisor_no                          |
-      | qa_l1_supervisor_dk                          |
-      | qa_l1_supervisor_fi                          |
-      | qa_l2_supervisor_se                          |
-      | qa_l2_supervisor_no                          |
-      | qa_l2_supervisor_dk                          |
-      | qa_l2_supervisor_fi                          |
-      | qa_l3_supervisor_se                          |
-      | qa_l3_supervisor_no                          |
-      | qa_l3_supervisor_dk                          |
-      | qa_l3_supervisor_fi                          |
-      | QA_International_Units_Investigator_CN_group |
-      | QA_International_Units_Investigator_GB_group |
+      | User                                             |
+      | qa_l1_supervisor_se                              |
+      | qa_l1_supervisor_no                              |
+      | qa_l1_supervisor_dk                              |
+      | qa_l1_supervisor_fi                              |
+      | qa_l2_supervisor_se                              |
+      | qa_l2_supervisor_no                              |
+      | qa_l2_supervisor_dk                              |
+      | qa_l2_supervisor_fi                              |
+      | qa_l3_supervisor_se                              |
+      | qa_l3_supervisor_no                              |
+      | qa_l3_supervisor_dk                              |
+      | qa_l3_supervisor_fi                              |
+      | L3 TSS International Units Investigator CN group |
+      | L3 TSS International Units Investigator GB group |
 
   @118-2
     @negative
@@ -56,18 +56,18 @@ Feature: Checking access to Audit Log Search
     And I log out
 
     Examples:
-      | User                                         |
-      | qa_l1_supervisor_se                          |
-      | qa_l1_supervisor_no                          |
-      | qa_l1_supervisor_dk                          |
-      | qa_l1_supervisor_fi                          |
-      | qa_l2_supervisor_se                          |
-      | qa_l2_supervisor_no                          |
-      | qa_l2_supervisor_dk                          |
-      | qa_l2_supervisor_fi                          |
-      | qa_l3_supervisor_se                          |
-      | qa_l3_supervisor_no                          |
-      | qa_l3_supervisor_dk                          |
-      | qa_l3_supervisor_fi                          |
-      | QA_International_Units_Investigator_CN_group |
-      | QA_International_Units_Investigator_GB_group |
+      | User                                             |
+      | qa_l1_supervisor_se                              |
+      | qa_l1_supervisor_no                              |
+      | qa_l1_supervisor_dk                              |
+      | qa_l1_supervisor_fi                              |
+      | qa_l2_supervisor_se                              |
+      | qa_l2_supervisor_no                              |
+      | qa_l2_supervisor_dk                              |
+      | qa_l2_supervisor_fi                              |
+      | qa_l3_supervisor_se                              |
+      | qa_l3_supervisor_no                              |
+      | qa_l3_supervisor_dk                              |
+      | qa_l3_supervisor_fi                              |
+      | L3 TSS International Units Investigator CN group |
+      | L3 TSS International Units Investigator GB group |

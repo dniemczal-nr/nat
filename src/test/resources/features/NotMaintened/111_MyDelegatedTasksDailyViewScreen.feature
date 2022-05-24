@@ -38,7 +38,7 @@ Feature: 111 My Delegated Tasks Daily View Screen
     @EBE000320-3432
     Examples:
       | User               |
-      | AML Read-Only role |
+      | AML Read-Only Role |
 
   @111-2
     @ignore
