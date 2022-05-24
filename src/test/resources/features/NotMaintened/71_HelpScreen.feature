@@ -28,15 +28,15 @@ Feature: 71 Help menu item
 
   @EBE000320-1036
     Examples:
-      | User Role                         | Page                                                | URL                                       |
-      | Command and Control Administrator | Help->Command And Control Report Builder User Guide | /Command%20And%20Control%20UI%20Guide.pdf |
-      | Scenario Manager Lists - Denmark  | Help->Scenario Manager User Guide                   | /Scenario%20Manager%20UI%20Guide.pdf      |
+      | User Role                              | Page                                                | URL                                       |
+      | Command and Control Administrator Role | Help->Command And Control Report Builder User Guide | /Command%20And%20Control%20UI%20Guide.pdf |
+      | Scenario Manager Lists - Denmark Role  | Help->Scenario Manager User Guide                   | /Scenario%20Manager%20UI%20Guide.pdf      |
 
   @EBE000320-1036
   @EBE000320-1906
     Examples:
-      | User Role            | Page                              | URL                                  |
-      | AML Scenario Manager | Help->Scenario Manager User Guide | /Scenario%20Manager%20UI%20Guide.pdf |
+      | User Role                 | Page                              | URL                                  |
+      | AML Scenario Manager Role | Help->Scenario Manager User Guide | /Scenario%20Manager%20UI%20Guide.pdf |
 
   @ignore
   @71-2
@@ -55,5 +55,5 @@ Feature: 71 Help menu item
     And I log out
 
     Examples:
-      | User Role             | Page        |
-      | System Administration | Help->About |
+      | User Role                  | Page        |
+      | System Administration Role | Help->About |

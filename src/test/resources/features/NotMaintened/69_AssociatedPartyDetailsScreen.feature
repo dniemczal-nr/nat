@@ -36,33 +36,33 @@ Feature: 69 Associated Parties Details Screen
 
     @EBE000320-1630
     Examples:
-      | User                         | Name | Type | Category |
-      | TSS L2 Investigator          | k%   |      |          |
-      | TSS L2 Trainee               | k%   |      |          |
-      | TSS L3 Sanction Investigator | k%   |      |          |
-      | TSS L3 Fraud Investigator    | k%   |      |          |
-      | TSS L3 Sanction Trainee      | k%   |      |          |
-      | TSS L3 Fraud Trainee         | k%   |      |          |
+      | User                          | Name | Type | Category |
+      | L2 Investigator Role          | k%   |      |          |
+      | L2 Trainee Role               | k%   |      |          |
+      | L3 Sanction Investigator Role | k%   |      |          |
+      | L3 Fraud Investigator Role    | k%   |      |          |
+      | L3 Sanction Trainee Role      | k%   |      |          |
+      | L3 Fraud Trainee Role         | k%   |      |          |
 
     @EBE000320-1652
     Examples:
-      | User                                          | Name | Type | Category |
-      | TSS L2 Investigator DK group                  | k%   |      |          |
-      | TSS L2 Trainee DK group                       | k%   |      |          |
-      | Sanctions Response Unit Investigator DK group | k%   |      |          |
-      | Fraud Response Unit Investigator DK group     | k%   |      |          |
-      | TSS L3 Sanction Trainee DK group              | k%   |      |          |
-      | TSS L3 Fraud Trainee DK group                 | k%   |      |          |
-      | International Units Investigator GB group     | k%   |      |          |
-      | International Units Investigator CN group     | k%   |      |          |
+      | User                                             | Name | Type | Category |
+      | L2 TSS Investigator DK group                     | k%   |      |          |
+      | L2 TSS Trainee DK group                          | k%   |      |          |
+      | L3 TSS Sanction Investigator DK group            | k%   |      |          |
+      | L3 TSS Fraud Investigator DK group               | k%   |      |          |
+      | L3 TSS Sanction Trainee DK group                 | k%   |      |          |
+      | L3 TSS Fraud Trainee DK group                    | k%   |      |          |
+      | L3 TSS International Units Investigator GB group | k%   |      |          |
+      | L3 TSS International Units Investigator CN group | k%   |      |          |
 
     @EBE000320-3408
     Examples:
-      | User                   | Name | Type      | Category        |
-      | MLRO Nordea Bank Group | %a%  | Personal  | Other           |
-      | MLRO Nordea Bank Group | %a%  | Corporate | Other           |
-      | MLRO Nordea Bank Group | %a%  | Personal  | Connected Party |
-      | MLRO Nordea Bank Group | %a%  | Corporate | Connected Party |
+      | User                             | Name | Type      | Category        |
+      | AML Supervisor Nordea Bank Group | %a%  | Personal  | Other           |
+      | AML Supervisor Nordea Bank Group | %a%  | Corporate | Other           |
+      | AML Supervisor Nordea Bank Group | %a%  | Personal  | Connected Party |
+      | AML Supervisor Nordea Bank Group | %a%  | Corporate | Connected Party |
 
     @EBE000320-3793
     Examples:
@@ -98,13 +98,13 @@ Feature: 69 Associated Parties Details Screen
 
     @EBE000320-3408
     Examples:
-      | User                   | Tab       | Footer                              |
-      | MLRO Nordea Bank Group | Alerts    | EIM_AssociatedParties_AlertsScreen  |
-      | MLRO Nordea Bank Group | Content   | EIM_AssociatedParty_Content         |
-      | MLRO Nordea Bank Group | Subjects  | EIM_AssociatedParty_SummarySubjects |
-      | MLRO Nordea Bank Group | CDD Risk  | CDD__AssocPartyCDDRisk              |
-      | MLRO Nordea Bank Group | Audit Log | EIM_AssociatedParty_AuditLog        |
-      | MLRO Nordea Bank Group | Network   | EIM__AssocParty_Keylines            |
+      | User                             | Tab       | Footer                              |
+      | AML Supervisor Nordea Bank Group | Alerts    | EIM_AssociatedParties_AlertsScreen  |
+      | AML Supervisor Nordea Bank Group | Content   | EIM_AssociatedParty_Content         |
+      | AML Supervisor Nordea Bank Group | Subjects  | EIM_AssociatedParty_SummarySubjects |
+      | AML Supervisor Nordea Bank Group | CDD Risk  | CDD__AssocPartyCDDRisk              |
+      | AML Supervisor Nordea Bank Group | Audit Log | EIM_AssociatedParty_AuditLog        |
+      | AML Supervisor Nordea Bank Group | Network   | EIM__AssocParty_Keylines            |
 
     @EBE000320-3793
     Examples:
@@ -142,8 +142,8 @@ Feature: 69 Associated Parties Details Screen
 
     @EBE000320-3408
     Examples:
-      | User                   | View                | Footer                      |
-      | MLRO Nordea Bank Group | Risk Score Analysis | CDD__AssocPartyRiskAnalysis |
+      | User                             | View                | Footer                      |
+      | AML Supervisor Nordea Bank Group | Risk Score Analysis | CDD__AssocPartyRiskAnalysis |
 
     @EBE000320-3793
     Examples:

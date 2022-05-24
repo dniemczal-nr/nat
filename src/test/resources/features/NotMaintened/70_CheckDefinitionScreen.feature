@@ -33,5 +33,5 @@ Feature: 70 Check Definition Screen
 
   @EBE000320-1630
     Examples:
-      | User                        |
-      | WLM Screening Administrator |
+      | User                             |
+      | WLM Screening Administrator Role |

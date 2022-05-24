@@ -123,29 +123,29 @@ Feature: 63 Transaction Worklist Screen
 
   @EBE000320-1630
     Examples:
-      | User                         |
-      | TSS L1 Investigator          |
-      | TSS L1 Trainee               |
-      | TSS L2 Investigator          |
-      | TSS L2 Trainee               |
-      | TSS L3 Sanction Investigator |
-      | TSS L3 Fraud Investigator    |
-      | TSS L3 Sanctions Trainee     |
-      | TSS L3 Fraud Trainee         |
+      | User                          |
+      | L1 Investigator Role          |
+      | L1 Trainee Role               |
+      | L2 Investigator Role          |
+      | L2 Trainee Role               |
+      | L3 Sanction Investigator Role |
+      | L3 Fraud Investigator Role    |
+      | L3 Sanction Trainee Role      |
+      | L3 Fraud Trainee Role         |
 
   @EBE000320-1652
     Examples:
-      | User                                          |
-      | TSS L1 Investigator DK group                  |
-      | TSS L1 Trainee DK group                       |
-      | TSS L2 Investigator DK group                  |
-      | TSS L2 Trainee DK group                       |
-      | Sanctions Response Unit Investigator DK group |
-      | Fraud Response Unit Investigator DK group     |
-      | TSS L3 Sanction Trainee DK group              |
-      | TSS L3 Fraud Trainee DK group                 |
-      | International Units Investigator GB group     |
-      | International Units Investigator CN group     |
+      | User                                             |
+      | L1 TSS Investigator DK group                     |
+      | L1 TSS Trainee DK group                          |
+      | L2 TSS Investigator DK group                     |
+      | L2 TSS Trainee DK group                          |
+      | L3 TSS Sanction Investigator DK group            |
+      | L3 TSS Fraud Investigator DK group               |
+      | L3 TSS Sanction Trainee DK group                 |
+      | L3 TSS Fraud Trainee DK group                    |
+      | L3 TSS International Units Investigator GB group |
+      | L3 TSS International Units Investigator CN group |
 
   @ignore
   @63-4
@@ -165,17 +165,17 @@ Feature: 63 Transaction Worklist Screen
 
   @EBE000320-1652
     Examples:
-      | User                                          | Options                                                      |
-      | TSS L1 Investigator DK group                  | Nordea Bank Denmark,Shared                                   |
-      | TSS L1 Trainee DK group                       | Nordea Bank Denmark,Shared                                   |
-      | TSS L2 Investigator DK group                  | Nordea Bank Denmark,Shared                                   |
-      | TSS L2 Trainee DK group                       | Nordea Bank Denmark,Shared                                   |
-      | Sanctions Response Unit Investigator DK group | Nordea Bank Denmark,Shared                                   |
-      | Fraud Response Unit Investigator DK group     | Nordea Bank Denmark,Shared                                   |
-      | TSS L3 Sanction Trainee DK group              | Nordea Bank Denmark,Shared                                   |
-      | TSS L3 Fraud Trainee DK group                 | Nordea Bank Denmark,Shared                                   |
-      | International Units Investigator GB group     | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
-      | International Units Investigator CN group     | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |
+      | User                                             | Options                                                      |
+      | L1 TSS Investigator DK group                     | Nordea Bank Denmark,Shared                                   |
+      | L1 TSS Trainee DK group                          | Nordea Bank Denmark,Shared                                   |
+      | L2 TSS Investigator DK group                     | Nordea Bank Denmark,Shared                                   |
+      | L2 TSS Trainee DK group                          | Nordea Bank Denmark,Shared                                   |
+      | L3 TSS Sanction Investigator DK group            | Nordea Bank Denmark,Shared                                   |
+      | L3 TSS Fraud Investigator DK group               | Nordea Bank Denmark,Shared                                   |
+      | L3 TSS Sanction Trainee DK group                 | Nordea Bank Denmark,Shared                                   |
+      | L3 TSS Fraud Trainee DK group                    | Nordea Bank Denmark,Shared                                   |
+      | L3 TSS International Units Investigator GB group | Nordea Bank London,Nordea Bank London - Wholesale,Shared     |
+      | L3 TSS International Units Investigator CN group | Nordea Bank Shanghai,Nordea Bank Shanghai - Wholesale,Shared |
 
   @ignore
   @63-5

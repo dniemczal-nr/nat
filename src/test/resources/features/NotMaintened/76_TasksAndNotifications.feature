@@ -128,12 +128,12 @@ Feature: 76 Tasks and notifications new features
       | qa_tasks_l2_supervisor_3_no | L2 Awaiting Information | Today 23:59:00 | qa_ta%l2 investigator_3_no       | qa_tasks_l2 investigator_3_no       | Delegated task 2 PL L2 Awaiting Information | Nordea Bank Norway |
       | qa_tasks_l2_supervisor_3_no | L2 Information Received | Today 23:59:00 | qa_ta%l2 investigator_3_no       | qa_tasks_l2 investigator_3_no       | Delegated task 3 PL L2 Information Received | Nordea Bank Norway |
       | qa_tasks_l2_supervisor_3_no | L2 Review Requested     | Today 23:59:00 | qa_ta%l2 investigator_3_no       | qa_tasks_l2 investigator_3_no       | Delegated task 4 PL L2 Review Requested     | Nordea Bank Norway |
-      | qa_tasks_l3_supervisor_3_no | L3 Pending              | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 5 PL L3 Pending              | Nordea Bank Norway |
-      | qa_tasks_l3_supervisor_3_no | L3 Awaiting Information | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 6 PL L3 Awaiting Information | Nordea Bank Norway |
-      | qa_tasks_l3_supervisor_3_no | L3 Information Received | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 7 PL L3 Information Received | Nordea Bank Norway |
-      | qa_tasks_l3_supervisor_3_no | L3 Awaiting Advice      | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 8 PL L3 Awaiting Advice      | Nordea Bank Norway |
-      | qa_tasks_l3_supervisor_3_no | L3 Advice Received      | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 9 PL L3 Advice Received      | Nordea Bank Norway |
-      | qa_tasks_l3_supervisor_3_no | L3 Review Requested     | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 10 PL L3 Review Requested    | Nordea Bank Norway |
+      | L3 TSS Supervisor NO group  | L3 Pending              | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 5 PL L3 Pending              | Nordea Bank Norway |
+      | L3 TSS Supervisor NO group  | L3 Awaiting Information | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 6 PL L3 Awaiting Information | Nordea Bank Norway |
+      | L3 TSS Supervisor NO group  | L3 Information Received | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 7 PL L3 Information Received | Nordea Bank Norway |
+      | L3 TSS Supervisor NO group  | L3 Awaiting Advice      | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 8 PL L3 Awaiting Advice      | Nordea Bank Norway |
+      | L3 TSS Supervisor NO group  | L3 Advice Received      | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 9 PL L3 Advice Received      | Nordea Bank Norway |
+      | L3 TSS Supervisor NO group  | L3 Review Requested     | Today 23:59:00 | qa_ta%l3 fraud_investigator_3_no | qa_tasks_l3 fraud_investigator_3_no | Delegated task 10 PL L3 Review Requested    | Nordea Bank Norway |
       | qa_tasks_l2_supervisor_3_se | L2 Pending              | Today 23:59:00 | qa_ta%l2 investigator_3_se       | qa_tasks_l2 investigator_3_se       | Delegated task 1 DE L2 Pending              | Nordea Bank Sweden |
       | qa_tasks_l2_supervisor_3_se | L2 Awaiting Information | Today 23:59:00 | qa_ta%l2 investigator_3_se       | qa_tasks_l2 investigator_3_se       | Delegated task 2 DE L2 Awaiting Information | Nordea Bank Sweden |
       | qa_tasks_l2_supervisor_3_se | L2 Information Received | Today 23:59:00 | qa_ta%l2 investigator_3_se       | qa_tasks_l2 investigator_3_se       | Delegated task 3 DE L2 Information Received | Nordea Bank Sweden |
@@ -167,12 +167,12 @@ Feature: 76 Tasks and notifications new features
       | qa_tasks_l2_supervisor_3_no | L2 Tasks | Delegated task 2 PL L2 Awaiting Information | Delegated task 2 DE L2 Awaiting Information |
       | qa_tasks_l2_supervisor_3_no | L2 Tasks | Delegated task 3 PL L2 Information Received | Delegated task 3 DE L2 Information Received |
       | qa_tasks_l2_supervisor_3_no | L2 Tasks | Delegated task 4 PL L2 Review Requested     | Delegated task 4 DE L2 Review Requested     |
-      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 5 PL L3 Pending              | Delegated task 5 DE L3 Pending              |
-      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 6 PL L3 Awaiting Information | Delegated task 6 DE L3 Awaiting Information |
-      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 7 PL L3 Information Received | Delegated task 7 DE L3 Information Received |
-      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 8 PL L3 Awaiting Advice      | Delegated task 8 DE L3 Awaiting Advice      |
-      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 9 PL L3 Advice Received      | Delegated task 9 DE L3 Advice Received      |
-      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task 10 PL L3 Review Requested    | Delegated task 10 DE L3 Review Requested    |
+      | L3 TSS Supervisor NO group  | L3 Tasks | Delegated task 5 PL L3 Pending              | Delegated task 5 DE L3 Pending              |
+      | L3 TSS Supervisor NO group  | L3 Tasks | Delegated task 6 PL L3 Awaiting Information | Delegated task 6 DE L3 Awaiting Information |
+      | L3 TSS Supervisor NO group  | L3 Tasks | Delegated task 7 PL L3 Information Received | Delegated task 7 DE L3 Information Received |
+      | L3 TSS Supervisor NO group  | L3 Tasks | Delegated task 8 PL L3 Awaiting Advice      | Delegated task 8 DE L3 Awaiting Advice      |
+      | L3 TSS Supervisor NO group  | L3 Tasks | Delegated task 9 PL L3 Advice Received      | Delegated task 9 DE L3 Advice Received      |
+      | L3 TSS Supervisor NO group  | L3 Tasks | Delegated task 10 PL L3 Review Requested    | Delegated task 10 DE L3 Review Requested    |
 
   @76-4-h
   @Tasks
@@ -205,7 +205,7 @@ Feature: 76 Tasks and notifications new features
     Examples:
       | User                        | Label    | Description    |
       | qa_tasks_l2_supervisor_3_no | L2 Tasks | Delegated task |
-      | qa_tasks_l3_supervisor_3_no | L3 Tasks | Delegated task |
+      | L3 TSS Supervisor NO group  | L3 Tasks | Delegated task |
 
   @76-5-h
   @Tasks

@@ -58,7 +58,7 @@ Feature: Check that case buttons are hidden for SEPA L1 L2 L3 roles
       | qa_l3_fraud_investigator_se    |
       | qa_l3_fraud_investigator_no    |
       | qa_l3_fraud_investigator_dk    |
-      | qa_l3_fraud_investigator_fi    |
+      | L3 TSS Fraud Investigator FI Group    |
 
   @105-2
     @negative
@@ -105,7 +105,7 @@ Feature: Check that case buttons are hidden for SEPA L1 L2 L3 roles
       | qa_l3_fraud_investigator_se    |
       | qa_l3_fraud_investigator_no    |
       | qa_l3_fraud_investigator_dk    |
-      | qa_l3_fraud_investigator_fi    |
+      | L3 TSS Fraud Investigator FI Group    |
 
   @105-3
     @negative
@@ -167,4 +167,4 @@ Feature: Check that case buttons are hidden for SEPA L1 L2 L3 roles
       | qa_l3_fraud_investigator_se    |
       | qa_l3_fraud_investigator_no    |
       | qa_l3_fraud_investigator_dk    |
-      | qa_l3_fraud_investigator_fi    |
+      | L3 TSS Fraud Investigator FI group    |

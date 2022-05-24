@@ -48,20 +48,20 @@ Feature: 75 Lock Manager Screen
 
     @EBE000320-1630
     Examples:
-      | User              | Org unit            |
-      | TSS L1 Supervisor | Nordea Bank Denmark |
-      | TSS L2 Supervisor | Nordea Bank Denmark |
-      | TSS L3 Supervisor | Nordea Bank Denmark |
+      | User               | Org unit            |
+      | L1 Supervisor Role | Nordea Bank Denmark |
+      | L2 Supervisor Role | Nordea Bank Denmark |
+      | L3 Supervisor Role | Nordea Bank Denmark |
 
     @EBE000320-1652
     @EBE000320-2277
     Examples:
-      | User                                      | Org unit             |
-      | TSS L1 Supervisor DK group                | Nordea Bank Denmark  |
-      | TSS L2 Supervisor DK group                | Nordea Bank Denmark  |
-      | TSS L3 Supervisor DK group                | Nordea Bank Denmark  |
-      | International Units Investigator CN group | Nordea Bank Shanghai |
-      | International Units Investigator GB group | Nordea Bank London   |
+      | User                                             | Org unit             |
+      | L1 TSS Supervisor DK group                       | Nordea Bank Denmark  |
+      | L2 TSS Supervisor DK group                       | Nordea Bank Denmark  |
+      | L3 TSS Supervisor DK group                       | Nordea Bank Denmark  |
+      | L3 TSS International Units Investigator CN group | Nordea Bank Shanghai |
+      | L3 TSS International Units Investigator GB group | Nordea Bank London   |
 
   @75-2
     @ignore
@@ -88,7 +88,7 @@ Feature: 75 Lock Manager Screen
     @P3
     @EBE000320-3672
     Examples:
-      | User              | User Login                     |
-      | TSS L1 Supervisor | qa_wf_l1_investigator          |
-      | TSS L2 Supervisor | qa_wf_l2_investigator          |
-      | TSS L3 Supervisor | qa_wf_l3_sanction_investigator |
+      | User               | User Login                     |
+      | L1 Supervisor Role | qa_wf_l1_investigator          |
+      | L2 Supervisor Role | qa_wf_l2_investigator          |
+      | L3 Supervisor Role | qa_wf_l3_sanction_investigator |

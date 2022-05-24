@@ -48,9 +48,9 @@ Feature: 103 Text Normalization Rule Sets Screen
 
   @EBE000320-3429
     Examples:
-      | User Role                     | Action                |
-      | Match Exclusion Administrator | Import Rule Sets      |
-      | Match Exclusion Administrator | Export Rule Sets      |
-      | Match Exclusion Administrator | Rebuild Indexes       |
-      | Match Exclusion Administrator | Add Global Rule Set   |
-      | Match Exclusion Administrator | Add Specific Rule Set |
+      | User Role                          | Action                |
+      | Match Exclusion Administrator Role | Import Rule Sets      |
+      | Match Exclusion Administrator Role | Export Rule Sets      |
+      | Match Exclusion Administrator Role | Rebuild Indexes       |
+      | Match Exclusion Administrator Role | Add Global Rule Set   |
+      | Match Exclusion Administrator Role | Add Specific Rule Set |
