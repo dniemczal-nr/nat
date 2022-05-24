@@ -17,51 +17,7 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(), 3);
                 break;
-            case "tss sepa all level investigator":
-                loginPage.loginToNetReveal("qa_sepa_all_level_investigator");
-                break;
-            case "aml investigator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername());
-                break;
-            case "aml supervisor":
-                loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorUsername());
-                break;
-            case "aml read-only":
-                loginPage.loginToNetReveal(Config.getUserDataAmlReadOnlyUsername());
-                break;
-            case "aml quality assurance":
-                loginPage.loginToNetReveal(Config.getUserDataAmlQualityAssuranceUsername());
-                break;
-            case "system administration":
-                loginPage.loginToNetReveal(Config.getUserDataSystemAdministrationRoleUsername());
-                break;
-            case "user administration":
-                loginPage.loginToNetReveal(Config.getUserDataUserAdministrationRoleUsername());
-                break;
-            case "administration role":
-                loginPage.loginToNetReveal(Config.getUserDataAmlAdministrationRoleUsername());
-                break;
-            case "enterprise investigation administrator":
-                loginPage.loginToNetReveal(Config.getUserDataEnterpriseInvestigationAdministratorRoleUsername());
-                break;
-            case "aml scenario manager":
-                loginPage.loginToNetReveal(Config.getUserDataAmlScenarioManagerRoleUsername());
-                break;
-            case "nordea local administrator":
-                loginPage.loginToNetReveal(Config.getUserDataAmlNordeaLocalAdministratorUsername());
-                break;
-            case "group cro":
-                loginPage.loginToNetReveal(Config.getUserDataAmlGroupCroRoleUsername());
-                break;
-            case "command and control report builder":
-                loginPage.loginToNetReveal(Config.getUserDataCommandAndControlReportBuilderRoleUsername());
-                break;
-            case "command and control administrator":
-                loginPage.loginToNetReveal(Config.getUserDataCommandAndControlAdministratorRoleUsername());
-                break;
-            case "scenario manager lists - denmark":
-                loginPage.loginToNetReveal(Config.getUserDataScenarioManagerListsDenmarkRoleUsername());
-                break;
+                // WLM RT (archaic)
             case "wlm real-time l1 investigator (4-eyes on)":
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1Investigator4EyesOnUsername(),
                         Config.getUserDataWlmRtL1Investigator4EyesOnPassword(), 3);
@@ -78,253 +34,46 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataWlmRtL1SupervisorUsername(),
                         Config.getUserDataWlmRtL1SupervisorPassword(), 3);
                 break;
-            case "qa_l1_investigator":
-                loginPage.loginToNetReveal("qa_l1_investigator");
+                // GENERAL
+            case "system administration role":
+                loginPage.loginToNetReveal(Config.getUserDataSystemAdministrationRoleUsername());
                 break;
-            case "qa_l2_investigator":
-                loginPage.loginToNetReveal("qa_l2_investigator");
+            case "user administration role":
+                loginPage.loginToNetReveal(Config.getUserDataUserAdministrationRoleUsername());
                 break;
-            case "qa_l3_fraud_investigator":
-                loginPage.loginToNetReveal("qa_l3_fraud_investigator");
+            case "enterprise investigation administrator role":
+                loginPage.loginToNetReveal(Config.getUserDataEnterpriseInvestigationAdministratorRoleUsername());
                 break;
-            case "qa_l3_sanctions_investigator":
-                loginPage.loginToNetReveal("qa_l3_sanctions_investigator");
+            case "nordea local administrator role":
+                loginPage.loginToNetReveal(Config.getUserDataAmlNordeaLocalAdministratorUsername());
                 break;
-            case "qa_l1_trainee":
-                loginPage.loginToNetReveal("qa_l1_trainee");
+            case "group cro":
+                loginPage.loginToNetReveal(Config.getUserDataAmlGroupCroRoleUsername());
                 break;
-            case "qa_l2_trainee":
-                loginPage.loginToNetReveal("qa_l2_trainee");
+            case "group cro role":
+                loginPage.loginToNetReveal(Config.getUserDataGroupCroRoleUsername());
                 break;
-            case "qa_l3_sanctions_trainee":
-                loginPage.loginToNetReveal("qa_l3_sanctions_trainee");
+            case "command and control report builder role":
+                loginPage.loginToNetReveal(Config.getUserDataCommandAndControlReportBuilderRoleUsername());
                 break;
-            case "qa_l3_fraud_trainee":
-                loginPage.loginToNetReveal("qa_l3_fraud_trainee");
+            case "command and control administrator role":
+                loginPage.loginToNetReveal(Config.getUserDataCommandAndControlAdministratorRoleUsername());
                 break;
-            case "qa_l1_supervisor":
-                loginPage.loginToNetReveal("qa_l1_supervisor");
+            case "scenario manager lists - denmark role":
+                loginPage.loginToNetReveal(Config.getUserDataScenarioManagerListsDenmarkRoleUsername());
                 break;
-            case "qa_l2_supervisor":
-                loginPage.loginToNetReveal("qa_l2_supervisor");
+            case "l3 tss international units investigator cn group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssInternationalUnitsInvestigatorCnGroupUsername());
                 break;
-            case "qa_l3_supervisor":
-                loginPage.loginToNetReveal("qa_l3_supervisor");
+            case "l3 tss international units investigator gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssInternationalUnitsInvestigatorGbGroupUsername());
                 break;
-            case "tss l1 investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL1InvestigatorRoleUsername());
+                // AML
+            case "aml investigator":
+                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorUsername());
                 break;
-            case "tss l1 supervisor":
-                loginPage.loginToNetReveal(Config.getUserDataL1SupervisorRoleUsername());
-                break;
-            case "tss l1 trainee":
-                loginPage.loginToNetReveal(Config.getUserDataL1TraineeRoleUsername());
-                break;
-            case "tss l2 investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL2InvestigatorRoleUsername());
-                break;
-            case "tss l2 supervisor":
-                loginPage.loginToNetReveal(Config.getUserDataL2SupervisorRoleUsername());
-                break;
-            case "tss l2 trainee":
-                loginPage.loginToNetReveal(Config.getUserDataL2TraineeRoleUsername());
-                break;
-            case "tss l3 sanction investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL3SanctionInvestigatorRoleUsername());
-                break;
-            case "tss l3 fraud investigator":
-                loginPage.loginToNetReveal(Config.getUserDataL3FraudInvestigatorRoleUsername());
-                break;
-            case "tss l3 supervisor":
-                loginPage.loginToNetReveal(Config.getUserDataL3SupervisorRoleUsername());
-                break;
-            case "tss l3 sanction trainee":
-                loginPage.loginToNetReveal(Config.getUserDataL3SanctionTraineeRoleUsername());
-                break;
-            case "tss l3 fraud trainee":
-                loginPage.loginToNetReveal(Config.getUserDataL3FraudTraineeRoleUsername());
-                break;
-            case "watchlist administrator":
-                loginPage.loginToNetReveal(Config.getUserDataWatchlistAdministratorRoleUsername());
-                break;
-            case "match exclusion administrator":
-                loginPage.loginToNetReveal(Config.getUserDataMatchExclusionAdministratorRoleUsername());
-                break;
-            case "wlm screening administrator":
-                loginPage.loginToNetReveal(Config.getUserDataWlmScreeningAdministratorRoleUsername());
-                break;
-            case "wlm alert investigation administrator":
-                loginPage.loginToNetReveal(Config.getUserWlmAlertInvestigationAdministratorRoleUsername());
-                break;
-            case "wlm manual screening":
-                loginPage.loginToNetReveal(Config.getUserWlmManualScreeningRoleUsername());
-                break;
-            case "tss l1 investigator dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL1TssInvestigatorDkGroupUsername());
-                break;
-            case "tss l1 supervisor dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL1TssSupervisorDkGroupUsername());
-                break;
-            case "tss l1 trainee dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL1TssTraineeDkGroupUsername());
-                break;
-            case "tss l2 investigator dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL2TssInvestigatorDkGroupUsername());
-                break;
-            case "tss l2 supervisor dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL2TssSupervisorDkGroupUsername());
-                break;
-            case "tss l2 trainee dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL2TssTraineeDkGroupUsername());
-                break;
-            case "tss l3 sanction investigator dk group":
-                loginPage.loginToNetReveal("qa_l3_sanction_investigator_dk");
-                break;
-            case "tss l3 fraud investigator dk group":
-                loginPage.loginToNetReveal("qa_l3_fraud_investigator_dk");
-                break;
-            case "sanctions response unit investigator dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionInvestigatorDkGroupUsername());
-                break;
-            case "fraud response unit investigator dk group":
-                loginPage.loginToNetReveal(Config.getUserDataSepaL3FraudInvestigatorDkUsername());
-                break;
-            case "tss l3 supervisor dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssSupervisorDkGroupUsername());
-                break;
-            case "tss l3 sanction trainee dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionTraineeDkGroupUsername());
-                break;
-            case "tss l3 fraud trainee dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudTraineeDkGroupUsername());
-                break;
-            case "international units investigator gb group":
-                loginPage.loginToNetReveal("qa_international_units_investigator_gb_group");
-                break;
-            case "international units investigator cn group":
-                loginPage.loginToNetReveal("qa_international_units_investigator_cn_group");
-                break;
-            case "mlro":
-                loginPage.loginToNetReveal(Config.getUserDataMlroUsername());
-                break;
-            case "l3 sanction investigator + cpl requestor":
-                loginPage.loginToNetReveal("qa_l3_s_i_cpl_requestor");
-                break;
-            case "l3 fraud investigator + cpl requestor":
-                loginPage.loginToNetReveal("qa_l3_f_i_cpl_requestor");
-                break;
-            case "cpl requestor":
-                loginPage.loginToNetReveal("qa_cpl_requestor_2");
-                break;
-            case "cpl administrator":
-                loginPage.loginToNetReveal("qa_cpl_administrator_2");
-                break;
-            case "tss l3 supervisor no group":
-                loginPage.loginToNetReveal("qa_tasks_l3_supervisor_3_no");
-                break;
-            case "tss l1 investigator no group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL1InvestigatorNoGroupUsername());
-                break;
-            case "tss l1 investigator no group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL1InvestigatorNoGroupRrUsername());
-                break;
-            case "tss l1 trainee no group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL1TraineeNoGroupUsername());
-                break;
-            case "tss l1 trainee no group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL1TraineeNoGroupRrUsername());
-                break;
-            case "tss l2 investigator no group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL2InvestigatorNoGroupUsername());
-                break;
-            case "tss l2 investigator no group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL2InvestigatorNoGroupRrUsername());
-                break;
-            case "tss l2 trainee no group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL2TraineeNoGroupUsername());
-                break;
-            case "tss l2 trainee no group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL2TraineeNoGroupRrUsername());
-                break;
-            case "tss l3 sanction investigator no group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionInvestigatorNoGroupUsername());
-                break;
-            case "tss l3 sanction investigator no group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionInvestigatorNoGroupRrUsername());
-                break;
-            case "tss l3 sanction trainee no group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionTraineeNoGroupUsername());
-                break;
-            case "tss l3 sanction trainee no group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3SanctionTraineeNoGroupRrUsername());
-                break;
-            case "tss l3 fraud investigator no group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudInvestigatorNoGroupUsername());
-                break;
-            case "tss l3 fraud investigator no group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudInvestigatorNoGroupRrUsername());
-                break;
-            case "tss l3 fraud trainee no group":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudTraineeNoGroupUsername());
-                break;
-            case "tss l3 fraud trainee no group rr":
-                loginPage.loginToNetReveal(Config.getUserDataTssL3FraudTraineeNoGroupRrUsername());
-                break;
-            case "l3 investigator nordea bank london":
-                loginPage.loginToNetReveal("qa_l3_investigator_gb");
-                break;
-            case "l3 trainee nordea bank london":
-                loginPage.loginToNetReveal("qa_l3_trainee_gb");
-                break;
-            case "l3 investigator nordea bank shanghai":
-                loginPage.loginToNetReveal("qa_l3_investigator_cn");
-                break;
-            case "l3 trainee nordea bank shanghai":
-                loginPage.loginToNetReveal("qa_l3_trainee_cn");
-                break;
-            case "l3 sanction investigator nordea bank sweden":
-                loginPage.loginToNetReveal("qa_l3_s_investigator_se");
-                break;
-            case "l3 fraud investigator nordea bank sweden":
-                loginPage.loginToNetReveal("qa_l3_f_investigator_se");
-                break;
-            case "l3 trainee nordea bank sweden":
-                loginPage.loginToNetReveal("qa_l3_trainee_se");
-                break;
-            case "l3 sanction investigator nordea bank denmark":
-                loginPage.loginToNetReveal("qa_l3_s_investigator_dk");
-                break;
-            case "l3 fraud investigator nordea bank denmark":
-                loginPage.loginToNetReveal("qa_l3_f_investigator_dk");
-                break;
-            case "l3 trainee nordea bank denmark":
-                loginPage.loginToNetReveal("qa_l3_trainee_dk");
-                break;
-            case "l3 sanction investigator nordea bank finland":
-                loginPage.loginToNetReveal("qa_l3_s_investigator_fi");
-                break;
-            case "l3 fraud investigator nordea bank finland":
-                loginPage.loginToNetReveal("qa_l3_f_investigator_fi");
-                break;
-            case "l3 trainee nordea bank finland":
-                loginPage.loginToNetReveal("qa_l3_trainee_fi");
-                break;
-            case "wlm reporting gb group":
-                loginPage.loginToNetReveal(Config.getUserDataWlmReportingGbUsername());
-                break;
-            case "wlm reporting administration nordea group":
-                loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordeaGroupUsername(), 3);
-                break;
-            case "wlm reporting administration nordic group":
-                loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordicGroupUsername(), 3);
-                break;
-            case "wlm investigator report group":
-                loginPage.loginToNetReveal("qa_wlm_investigator_report_group",
-                        "Password123!", 3);
-                break;
-            case "wlm supervisor report group":
-                loginPage.loginToNetReveal("qa_wlm_supervisor_report_group",
-                        "Password123!", 3);
+            case "aml scenario manager role":
+                loginPage.loginToNetReveal(Config.getUserDataAmlScenarioManagerRoleUsername());
                 break;
             case "aml investigator role":
                 loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorRoleUsername());
@@ -338,27 +87,27 @@ public class LoginHelper {
             case "aml quality assurance role":
                 loginPage.loginToNetReveal(Config.getUserDataAmlQualityAssuranceRoleUsername());
                 break;
-            case "group cro role":
-                loginPage.loginToNetReveal(Config.getUserDataGroupCroRoleUsername());
-                break;
-            case "mlro nordea bank group":
-                loginPage.loginToNetReveal(Config.getUserDataMlroNordeaBankGroupUsername());
-                break;
-            case "aml investigator nordea bank group":
-                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorNordeaBankGroupUsername());
-                break;
             case "aml supervisors group":
                 loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorsGroupUsername());
                 break;
-            case "wlm user administrator group":
-                loginPage.loginToNetReveal(Config.getUserDataWlmUserAdministratorGroupUsername());
-                break;
+                // FACP
             case "facp admin and support group":
                 loginPage.loginToNetReveal(Config.getUserDataFacpAdminAndSupportGroupUsername());
                 break;
-            case "facp application support group":
+            case "facp applications support group":
                 loginPage.loginToNetReveal(Config.getUserDataFacpApplicationSupportGroupUsername());
                 break;
+                // Nordea Bank
+            case "aml investigator nordea bank group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlInvestigatorNordeaBankGroupUsername());
+                break;
+            case "aml read-only nordea bank group":
+                loginPage.loginToNetReveal(Config.getUserDataAmlReadOnlyNordeaBankGroupUsername());
+                break;
+            case "aml supervisor nordea bank group":
+                loginPage.loginToNetReveal(Config.getUserDataMlroNordeaBankGroupUsername());
+                break;
+                // NB
             case "aml supervisor nordea bank cn group":
                 loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankCnGroupUsername());
                 break;
@@ -392,139 +141,142 @@ public class LoginHelper {
             case "aml supervisor nordea bank sg group":
                 loginPage.loginToNetReveal(Config.getUserDataAmlSupervisorNordeaBankSgGroupUsername());
                 break;
-            case "aml read-only nordea bank group":
-                loginPage.loginToNetReveal(Config.getUserDataAmlReadOnlyNordeaBankGroupUsername());
-                break;
-            case "aml employee group":
-                loginPage.loginToNetReveal(Config.getUserDataAmlEmployeeGroupUsername());
-                break;
+                // MLRO
             case "mlro group":
                 loginPage.loginToNetReveal(Config.getUserDataMlroGroupUsername());
                 break;
-            case "system administration role":
-                loginPage.loginToNetReveal(Config.getUserDataSystemAdministrationRoleUsername());
+            case "mlro":
+                loginPage.loginToNetReveal(Config.getUserDataMlroUsername());
                 break;
-            case "user administration role":
-                loginPage.loginToNetReveal(Config.getUserDataUserAdministrationRoleUsername());
-                break;
-            case "enterprise investigation administrator role":
-                loginPage.loginToNetReveal(Config.getUserDataEnterpriseInvestigationAdministratorRoleUsername());
-                break;
-            case "nordea local administrator role":
-                loginPage.loginToNetReveal(Config.getUserDataAmlNordeaLocalAdministratorUsername());
-                break;
-            case "command and control report builder role":
-                loginPage.loginToNetReveal(Config.getUserDataCommandAndControlReportBuilderRoleUsername());
-                break;
-            case "command and control administrator role":
-                loginPage.loginToNetReveal(Config.getUserDataCommandAndControlAdministratorRoleUsername());
-                break;
-            case "scenario manager lists - denmark role":
-                loginPage.loginToNetReveal(Config.getUserDataScenarioManagerListsDenmarkRoleUsername());
-                break;
-            case "aml scenario manager role":
-                loginPage.loginToNetReveal(Config.getUserDataAmlScenarioManagerRoleUsername());
-                break;
-            case "l1 investigator role":
-                loginPage.loginToNetReveal(Config.getUserDataL1InvestigatorRoleUsername());
-                break;
-            case "l1 tss investigator dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL1TssInvestigatorDkGroupUsername());
-                break;
-            case "l1 trainee role":
-                loginPage.loginToNetReveal(Config.getUserDataL1TraineeRoleUsername());
-                break;
-            case "l1 tss trainee dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL1TssTraineeDkGroupUsername());
-                break;
-            case "l1 supervisor role":
-                loginPage.loginToNetReveal(Config.getUserDataL1SupervisorRoleUsername());
-                break;
-            case "l1 tss supervisor dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL1TssSupervisorDkGroupUsername());
-                break;
-            case "l2 investigator role":
-                loginPage.loginToNetReveal(Config.getUserDataL2InvestigatorRoleUsername());
-                break;
-            case "l2 tss investigator dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL2TssInvestigatorDkGroupUsername());
-                break;
-            case "l2 trainee role":
-                loginPage.loginToNetReveal(Config.getUserDataL2TraineeRoleUsername());
-                break;
-            case "l2 tss trainee dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL2TssTraineeDkGroupUsername());
-                break;
-            case "l2 supervisor role":
-                loginPage.loginToNetReveal(Config.getUserDataL2SupervisorRoleUsername());
-                break;
-            case "l2 tss supervisor dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL2TssSupervisorDkGroupUsername());
-                break;
-            case "l3 sanction investigator role":
-                loginPage.loginToNetReveal(Config.getUserDataL3SanctionInvestigatorRoleUsername());
-                break;
-            case "l3 tss sanction investigator dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionInvestigatorDkGroupUsername());
-                break;
-            case "l3 fraud investigator role":
-                loginPage.loginToNetReveal(Config.getUserDataL3FraudInvestigatorRoleUsername());
-                break;
-            case "l3 tss fraud investigator dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudInvestigatorDkGroupUsername());
-                break;
-            case "l3 sanction trainee role":
-                loginPage.loginToNetReveal(Config.getUserDataL3SanctionTraineeRoleUsername());
-                break;
-            case "l3 tss sanction trainee dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionTraineeDkGroupUsername());
-                break;
-            case "l3 fraud trainee role":
-                loginPage.loginToNetReveal(Config.getUserDataL3FraudTraineeRoleUsername());
-                break;
-            case "l3 tss fraud trainee dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudTraineeDkGroupUsername());
-                break;
-            case "l3 supervisor role":
-                loginPage.loginToNetReveal(Config.getUserDataL3SupervisorRoleUsername());
-                break;
-            case "l3 tss supervisor dk group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssSupervisorDkGroupUsername());
-                break;
-            case "wlm manual screening role":
-                loginPage.loginToNetReveal(Config.getUserWlmManualScreeningRoleUsername());
-                break;
-            case "watchlist administrator role":
-                loginPage.loginToNetReveal(Config.getUserDataWatchlistAdministratorRoleUsername());
-                break;
-            case "match exclusion administrator role":
-                loginPage.loginToNetReveal(Config.getUserDataMatchExclusionAdministratorRoleUsername());
-                break;
-            case "wlm screening administrator role":
-                loginPage.loginToNetReveal(Config.getUserDataWlmScreeningAdministratorRoleUsername());
-                break;
-            case "wlm alert investigation administrator role":
-                loginPage.loginToNetReveal(Config.getUserWlmAlertInvestigationAdministratorRoleUsername());
-                break;
-            case "l3 tss international units investigator cn group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssInternationalUnitsInvestigatorCnGroupUsername());
+                // CPL
+            case "cpl requestor role":
+                loginPage.loginToNetReveal(Config.getUserDataCplRequestorRoleUsername());
                 break;
             case "cpl administrator role":
                 loginPage.loginToNetReveal(Config.getUserDataCplAdministratorRoleUsername());
                 break;
-            case "aml supervisor nordea bank group":
-                loginPage.loginToNetReveal(Config.getUserDataMlroNordeaBankGroupUsername());
+                // SEPA TSS
+            case "l1 investigator role":
+                loginPage.loginToNetReveal(Config.getUserDataL1InvestigatorRoleUsername());
                 break;
-            case "facp applications support group":
-                loginPage.loginToNetReveal(Config.getUserDataFacpApplicationSupportGroupUsername());
+            case "l1 supervisor role":
+                loginPage.loginToNetReveal(Config.getUserDataL1SupervisorRoleUsername());
                 break;
-            case "wlm user administration role":
-                loginPage.loginToNetReveal(Config.getUserDataWlmUserAdministrationRoleUsername());
+            case "l1 trainee role":
+                loginPage.loginToNetReveal(Config.getUserDataL1TraineeRoleUsername());
                 break;
-            case "cpl requestor role":
-                loginPage.loginToNetReveal(Config.getUserDataCplRequestorRoleUsername());
+            case "l2 investigator role":
+                loginPage.loginToNetReveal(Config.getUserDataL2InvestigatorRoleUsername());
                 break;
-            //GB
+            case "l2 supervisor role":
+                loginPage.loginToNetReveal(Config.getUserDataL2SupervisorRoleUsername());
+                break;
+            case "l2 trainee role":
+                loginPage.loginToNetReveal(Config.getUserDataL2TraineeRoleUsername());
+                break;
+            case "l3 sanction investigator role":
+                loginPage.loginToNetReveal(Config.getUserDataL3SanctionInvestigatorRoleUsername());
+                break;
+            case "l3 fraud investigator role":
+                loginPage.loginToNetReveal(Config.getUserDataL3FraudInvestigatorRoleUsername());
+                break;
+            case "l3 supervisor role":
+                loginPage.loginToNetReveal(Config.getUserDataL3SupervisorRoleUsername());
+                break;
+            case "l3 sanction trainee role":
+                loginPage.loginToNetReveal(Config.getUserDataL3SanctionTraineeRoleUsername());
+                break;
+            case "l3 fraud trainee role":
+                loginPage.loginToNetReveal(Config.getUserDataL3FraudTraineeRoleUsername());
+                break;
+                // DK
+            case "l1 tss investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL1TssInvestigatorDkGroupUsername());
+                break;
+            case "l1 tss trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL1TssTraineeDkGroupUsername());
+                break;
+            case "l1 tss supervisor dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL1TssSupervisorDkGroupUsername());
+                break;
+            case "l2 tss investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL2TssInvestigatorDkGroupUsername());
+                break;
+            case "l2 tss trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL2TssTraineeDkGroupUsername());
+                break;
+            case "l2 tss supervisor dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL2TssSupervisorDkGroupUsername());
+                break;
+            case "l3 tss sanction investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionInvestigatorDkGroupUsername());
+                break;
+            case "l3 tss fraud investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudInvestigatorDkGroupUsername());
+                break;
+            case "l3 tss sanction trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionTraineeDkGroupUsername());
+                break;
+            case "l3 tss fraud trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudTraineeDkGroupUsername());
+                break;
+            case "l3 tss supervisor dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSupervisorDkGroupUsername());
+                break;
+                // SE
+            case "l3 tss sanction investigator se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionInvestigatorSeGroupUsername());
+                break;
+            case "l3 tss fraud investigator se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudInvestigatorSeGroupUsername());
+                break;
+            case "l3 tss fraud trainee se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudTraineeSeGroupUsername());
+                break;
+            case "l1 tss investigator se group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL1InvestigatorSeGroupUsername());
+                break;
+            case "l2 tss investigator se group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL2InvestigatorSeGroupUsername());
+                break;
+            case "l1 tss trainee se group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL1TraineeSeGroupUsername());
+                break;
+            case "l2 tss trainee se group":
+                loginPage.loginToNetReveal(Config.getUserDataTssL2TraineeSeGroupUsername());
+                break;
+            case "l3 trainee nordea bank sweden":
+                loginPage.loginToNetReveal(Config.getUserDataL3TraineeNordeaBankSwedenRoleUsername());
+                break;
+                // NO
+            case "l1 tss investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL1TssInvestigatorNoGroupUsername());
+                break;
+            case "l2 tss investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL2TssInvestigatorNoGroupUsername());
+                break;
+            case "l1 tss trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL1TssTraineeNoGroupUsername());
+                break;
+            case "l2 tss trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL2TssTraineeNoGroupUsername());
+                break;
+            case "l3 tss fraud investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudInvestigatorNoGroupUsername());
+                break;
+            case "l3 tss sanction investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionInvestigatorNoGroupUsername());
+                break;
+            case "l3 tss fraud trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudTraineeNoGroupUsername());
+                break;
+            case "l3 tss sanction trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionTraineeNoGroupUsername());
+                break;
+            case "l3 tss supervisor no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSupervisorNoGroupUsername());
+                break;
+                // GB
             case "l1 tss investigator gb group":
                 loginPage.loginToNetReveal(Config.getUserDataL1TssInvestigatorGbGroupUsername());
                 break;
@@ -549,30 +301,117 @@ public class LoginHelper {
             case "l3 tss fraud trainee gb group":
                 loginPage.loginToNetReveal(Config.getUserDataL3TssFraudTraineeGbGroupUsername());
                 break;
-            //NO
-            case "l1 tss investigator no group":
-                loginPage.loginToNetReveal(Config.getUserDataL1TssInvestigatorNoGroupUsername());
+            case "wlm reporting gb group":
+                loginPage.loginToNetReveal(Config.getUserDataWlmReportingGbUsername());
                 break;
-            case "l2 tss investigator no group":
-                loginPage.loginToNetReveal(Config.getUserDataL2TssInvestigatorNoGroupUsername());
+            case "l3 investigator nordea bank london":
+                loginPage.loginToNetReveal(Config.getUserDataL3InvestigatorNordeaBankLondonRoleUsername());
                 break;
-            case "l1 tss trainee no group":
-                loginPage.loginToNetReveal(Config.getUserDataL1TssTraineeNoGroupUsername());
+            case "l3 trainee nordea bank london":
+                loginPage.loginToNetReveal(Config.getUserDataL3TraineeNordeaBankLondonRoleUsername());
                 break;
-            case "l2 tss trainee no group":
-                loginPage.loginToNetReveal(Config.getUserDataL2TssTraineeNoGroupUsername());
+                // FI
+            case "l3 tss fraud investigator fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudInvestigatorFiGroupUsername());
                 break;
-            case "l3 tss fraud investigator no group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudInvestigatorNoGroupUsername());
+            case "l3 tss sanction investigator fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionInvestigatorFiGroupUsername());
                 break;
-            case "l3 tss sanction investigator no group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionInvestigatorNoGroupUsername());
+            case "l3 trainee nordea bank finland":
+                loginPage.loginToNetReveal(Config.getUserDataL3TraineeNordeaBankFinlandRoleUsername());
                 break;
-            case "l3 tss fraud trainee no group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudTraineeNoGroupUsername());
+                // WLM Reporting
+            case "wlm reporting administration nordea group":
+                loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordeaGroupUsername(), 3);
                 break;
-            case "l3 tss sanction trainee no group":
-                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionTraineeNoGroupUsername());
+            case "wlm reporting administration nordic group":
+                loginPage.loginToNetReveal(Config.getUserDataWlmReportingAdministrationNordicGroupUsername(), 3);
+                break;
+                // WLM Administration Roles
+            case "wlm manual screening role":
+                loginPage.loginToNetReveal(Config.getUserWlmManualScreeningRoleUsername());
+                break;
+            case "watchlist administrator role":
+                loginPage.loginToNetReveal(Config.getUserDataWatchlistAdministratorRoleUsername());
+                break;
+            case "match exclusion administrator role":
+                loginPage.loginToNetReveal(Config.getUserDataMatchExclusionAdministratorRoleUsername());
+                break;
+            case "wlm screening administrator role":
+                loginPage.loginToNetReveal(Config.getUserDataWlmScreeningAdministratorRoleUsername());
+                break;
+            case "wlm alert investigation administrator role":
+                loginPage.loginToNetReveal(Config.getUserWlmAlertInvestigationAdministratorRoleUsername());
+                break;
+            case "wlm user administrator group":
+                loginPage.loginToNetReveal(Config.getUserDataWlmUserAdministratorGroupUsername());
+                break;
+                // WLM without a specific org unit
+            case "l1 tss investigator group":
+                loginPage.loginToNetReveal(Config.getUserDataL1TssInvestigatorGroupUsername());
+                break;
+            case "l1 tss supervisor group":
+                loginPage.loginToNetReveal(Config.getUserDataL1TssSupervisorGroupUsername());
+                break;
+            case "l1 tss trainee group":
+                loginPage.loginToNetReveal(Config.getUserDataL1TssTraineeGroupUsername());
+                break;
+            case "l2 tss investigator group":
+                loginPage.loginToNetReveal(Config.getUserDataL2TssInvestigatorGroupUsername());
+                break;
+            case "l2 tss supervisor group":
+                loginPage.loginToNetReveal(Config.getUserDataL2TssSupervisorGroupUsername());
+                break;
+            case "l2 tss trainee group":
+                loginPage.loginToNetReveal(Config.getUserDataL2TssTraineeGroupUsername());
+                break;
+            case "l3 tss fraud investigator group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudInvestigatorGroupUsername());
+                break;
+            case "l3 tss sanction investigator group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionInvestigatorGroupUsername());
+                break;
+            case "l3 tss sanction trainee group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionTraineeGroupUsername());
+                break;
+            case "l3 tss fraud trainee group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssFraudTraineeGroupUsername());
+                break;
+            case "l3 tss supervisor group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssSupervisorGroupUsername());
+                break;
+                // Investigator + CPL
+            case "l3 sanction investigator + cpl requestor":
+                loginPage.loginToNetReveal(Config.getUserDataL3SanctionInvestigatorAndCplRequestorRoleUsername());
+                break;
+            case "l3 fraud investigator + cpl requestor":
+                loginPage.loginToNetReveal(Config.getUserDataL3FraudInvestigatorAndCplRequestorRoleUsername());
+                break;
+                // Lost email
+            case "lost email manager role":
+                loginPage.loginToNetReveal(Config.getUserDataLostEmailManagerRoleUsername());
+                break;
+                // User is missing in DB / OTHER
+            case "tss sepa all level investigator":
+                loginPage.loginToNetReveal(Config.getUserDataTssSepaAllLevelInvestigatorUsername());
+                break;
+            case "l3 sanction investigator nordea bank sweden":
+                loginPage.loginToNetReveal(Config. getUserDataL3TssSanctionInvestigatorSeRoleUsername());
+                break;
+            case "l3 fraud investigator nordea bank sweden":
+                loginPage.loginToNetReveal(Config. getUserDataL3TssFraudInvestigatorSeRoleUsername());
+                break;
+            case "l3 sanction investigator nordea bank denmark":
+                loginPage.loginToNetReveal(Config. getUserDataL3TssSanctionInvestigatorDkRoleUsername());
+                break;
+            case "l3 fraud investigator nordea bank denmark":
+                loginPage.loginToNetReveal(Config. getUserDataL3TssFraudInvestigatorDkRoleUsername());
+                break;
+            case "l3 sanction investigator nordea bank finland":
+                loginPage.loginToNetReveal(Config. getUserDataL3TssSanctionInvestigatorFiRoleUsername());
+                break;
+            case "l3 fraud investigator nordea bank finland":
+                loginPage.loginToNetReveal(Config. getUserDataL3TssFraudInvestigatorFiRoleUsername());
                 break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
