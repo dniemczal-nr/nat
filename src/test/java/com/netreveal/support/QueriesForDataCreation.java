@@ -20,8 +20,44 @@ public class QueriesForDataCreation {
             Statement stmt = connection.createStatement();
             connection.setAutoCommit(false);
 
-            //update alerts to L1 Review Requested
+            //update alerts to L1 New status (From Auto Cancelled)
             String query = "UPDATE alert_header\n"
+                    + "SET ww_status_id =\n"
+                    + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_001' and deleted = 'N'),\n"
+                    + "ww_status_code = 'S_WLM_NORD_001',\n"
+                    + "ww_latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
+                    + "where CODE ='SRV001'),\n"
+                    + "WW_STATUS_ACTIVE_FLAG='Y'\n"
+                    + "where alert_key in (select alert_key from alert_header\n"
+                    + "where at_txn_identifier like '" + atTxnIdentifier + "%L1New%')";
+            stmt.executeUpdate(query);
+
+            query = "UPDATE WORKFLOW_WORKITEM\n"
+                    + "SET status_id =\n"
+                    + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_001' and deleted = 'N'),\n"
+                    + "status_code = 'S_WLM_NORD_001',\n"
+                    + "latest_action_reason_id = (select ID from WORKFLOW_ACTION_REASONS \n"
+                    + "where CODE ='SRV001')\n"
+                    + "where entity_key_num in\n"
+                    + "(select w.entity_key_num from workflow_workitem w\n"
+                    + "join alert_header ah on w.entity_key_num=ah.alert_key\n"
+                    + "where ah.alert_key in (select alert_key from alert_header\n"
+                    + "where at_txn_identifier like '" + atTxnIdentifier + "%L1New%'))\n"
+                    + "and entity_name = 'WL Alert'";
+            stmt.executeUpdate(query);
+
+            query = "update alert_reasons\n"
+                    + "SET\n"
+                    + "reason_outcome_id = 'R_WLM_NORD_904'\n"
+                    + "where alert_key in\n"
+                    + "(select ar.alert_key from alert_reasons ar\n"
+                    + "join alert_header ah on ar.alert_key=ah.alert_key\n"
+                    + "where ah.alert_key in (select alert_key from alert_header\n"
+                    + "where at_txn_identifier like '" + atTxnIdentifier + "%L1New%'))";
+            stmt.executeUpdate(query);
+
+            //update alerts to L1 Review Requested
+            query = "UPDATE alert_header\n"
                     + "SET \n ww_status_id =\n"
                     + "(select ID from WORKFLOW_STATUSES where code = 'S_WLM_NORD_002' and deleted = 'N'),\n"
                     + "ww_status_code = 'S_WLM_NORD_002',\n"
