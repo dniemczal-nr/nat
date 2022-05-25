@@ -511,7 +511,6 @@ public class Queries {
                 + "WHERE USER_NAME like '%" + userName.trim() + "%'\n"
                 + "AND (GROUPS like '%" + role + "%'"
                 + "OR GROUPS like '%AML Sup%')";
-        System.out.println(strSelect);
         int roles = 0;
         try (Connection connection = DatabaseConnection.getConnection()) {
             PreparedStatement stmt = connection.prepareStatement(strSelect);
@@ -562,7 +561,6 @@ public class Queries {
             String strSelect = "SELECT * FROM CHECK_DEFINITION "
                     + "WHERE CHECK_NAME in "
                     + Utils.prepareListToSqlInStatement(checkNames);
-            System.out.println(strSelect);
             ResultSet resultSet = stmt.executeQuery(strSelect);
             while (resultSet.next()) {
                 dbCheckNames.add(resultSet.getString("CHECK_NAME"));
@@ -655,7 +653,6 @@ public class Queries {
                     + " AND cd.CHECK_NAME = '" + checkName + "'\n"
                     + " AND Replace(Replace(amd.INPUT, '</cm>', ''), '<cm>', '') like ('%" + matchData + "%')\n"
                     + " order by amd.INPUT";
-            System.out.println(selectStr);
             ResultSet rset = stmt.executeQuery(selectStr);
             if (rset.next()) {
                 score = rset.getDouble("SCORE");
@@ -708,7 +705,6 @@ public class Queries {
                     + "WHERE LARGESTRING_PART.LARGESTRING_ID = " + contentLargestringId + "\n"
                     + "ORDER BY LARGESTRING_PART.PART_NUMBER";
             Statement stmt = connection.createStatement();
-            System.out.println(selectStr);
             ResultSet resultSet = stmt.executeQuery(selectStr);
             StringBuilder largeString = new StringBuilder();
             while (resultSet.next()) {
@@ -909,7 +905,6 @@ public class Queries {
         try (Connection connection = DatabaseConnection.getConnection()) {
             Statement stmt = connection.createStatement();
             String selectStr = "select count(*) from alert_header where alert_identifier = '" + alertId + "'";
-            System.out.println(selectStr);
             ResultSet rset = stmt.executeQuery(selectStr);
             if (rset.next()) {
                 dbAlertCount = rset.getInt("COUNT(*)");

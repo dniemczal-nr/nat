@@ -12,6 +12,7 @@ import net.lingala.zip4j.exception.ZipException;
 import net.schmizz.sshj.SSHClient;
 import net.schmizz.sshj.connection.channel.direct.Session;
 import net.schmizz.sshj.transport.verification.PromiscuousVerifier;
+import net.schmizz.sshj.userauth.keyprovider.KeyProvider;
 import net.schmizz.sshj.xfer.FileSystemFile;
 import org.apache.commons.configuration.PropertiesConfiguration;
 import org.apache.commons.io.FileUtils;
@@ -22,16 +23,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
-import java.util.NoSuchElementException;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -43,8 +34,17 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.NoSuchElementException;
+import java.util.*;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
-import static com.util.Config.getNordeaQaPassword;
 import static com.util.Config.getNordeaQaUsername;
 import static java.lang.Thread.sleep;
 
@@ -360,6 +360,17 @@ public class Utils extends BasePage<Utils> {
         producer.send(destination, message);
     }
 
+    public void putMsgsInQueue(String queueName, List<MqMessage> msgs) throws Throwable {
+        JMSContext context = prepareJMSCF().createContext();
+        Destination destination = context.createQueue("queue:///" + queueName);
+        JMSProducer producer = context.createProducer();
+        for (MqMessage msg : msgs) {
+            TextMessage message = context.createTextMessage(msg.getBody());
+            producer.send(destination, message);
+            Thread.sleep(800);
+        }
+    }
+
     public void clearAllMsgFromQueue(String queueName) throws Throwable {
         JMSContext context = prepareJMSCF().createContext();
         Destination destination = context.createQueue("queue:///" + queueName);
@@ -440,6 +451,13 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    /**
+     *
+     * @param fileToDownload
+     * @param serverHostname
+     * @param savePath
+     * @throws IOException
+     */
     public void scpDownload(String fileToDownload, String serverHostname, String savePath) throws IOException {
         Path path = Paths.get(savePath);
         if (Files.notExists(path.getParent())) {
@@ -449,8 +467,10 @@ public class Utils extends BasePage<Utils> {
             SSHClient ssh = new SSHClient();
             ssh.addHostKeyVerifier(new PromiscuousVerifier());
             ssh.connect(serverHostname);
+            String keyfilePath = ".\\OPENSSH_NORDEA_UPGRADE_NR_TEMPLATE.ppk";
+            KeyProvider keyProvider = ssh.loadKeys(keyfilePath);
             try {
-                ssh.authPassword(getNordeaQaUsername(), getNordeaQaPassword());
+                ssh.authPublickey(getNordeaQaUsername(), keyProvider);
                 try (Session session = ssh.startSession()) {
                     ssh.newSCPFileTransfer().download(fileToDownload,
                             new FileSystemFile(savePath));
