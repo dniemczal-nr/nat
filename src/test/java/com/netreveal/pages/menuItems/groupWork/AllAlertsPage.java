@@ -192,6 +192,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(text(),'Actions cannot be performed')]")
     private WebElement actionsCannotBePerformedWarring;
 
+    @FindBy(xpath = "//td[contains(@class,'REASON_CONFIRMED_FLAG')][not(a)]")
+    private WebElement reviewCompletedLabel;
+
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
@@ -462,6 +465,24 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
             if (utils.isElementPresent(By.xpath("//div[@class='warning']"))
                     || utils.isElementPresent(actionsCannotBePerformedWarring)) {
+                clickBackButton();
+                i++;
+            } else {
+                found = true;
+            }
+        }
+    }
+
+    public void openUnlockedUnconfirmedAlertFromAllAlertsScreen() {
+        utils.waitForTableProcessingToFinish();
+        boolean found = false;
+        int i = 0;
+        while (!found) {
+            findUnlockedAlert(i);
+            waits.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
+            if (utils.isElementPresent(By.xpath("//div[@class='warning']"))
+                    || utils.isElementPresent(actionsCannotBePerformedWarring)
+                    || utils.isElementPresent(reviewCompletedLabel)) {
                 clickBackButton();
                 i++;
             } else {
