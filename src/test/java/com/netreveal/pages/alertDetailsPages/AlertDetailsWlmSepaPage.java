@@ -418,6 +418,19 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
         return alertDetailsTabMessageId.getText().trim();
     }
 
+    public void clickOnConfirmReviewForFirstTypeMatch(String matchType) {
+        matchType = matchType.toLowerCase();
+        if (matchType.equals("sanction")) {
+            By xpath = By.xpath("(//td[contains(@class, 'MATCH_REASON_NAME') and contains(text(), 'sanc')]"
+                    + "/following-sibling::td/a[text() = 'Confirm Review'])[1]");
+            waits.waitForElementToBeClickableAndClick(xpath);
+        } else if (matchType.equals("fraud")) {
+            By xpath = By.xpath("(//td[contains(@class, 'MATCH_REASON_NAME') and contains(text(), 'fraud')]"
+                    + "/following-sibling::td/a[text() = 'Confirm Review'])[1]");
+            waits.waitForElementToBeClickableAndClick(xpath);
+        }
+    }
+
     public void clickOnConfirmReviewForFirstSanctionMatch() {
         By xpath = By.xpath("(//td[contains(@class, 'MATCH_REASON_NAME') and contains(text(), 'sanc')]"
                 + "/following-sibling::td/a[text() = 'Confirm Review'])[1]");
