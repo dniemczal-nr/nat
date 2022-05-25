@@ -24,14 +24,11 @@ Feature: Project Specific - 128 - ID&V Investigator 'Assign to me' actions is no
     And I select the first available link on customer All Alerts Page
     And I click on link with text: "Alerts"
     Then I do not see link with text: "Assign to me"
-    And I see value: "Assign to me" in field: " ASSIGNED_TO"
     When I click on link with text: "Open CDD/KYC Alerts"
-    Then I see value: "Assign to me" in field: " ASSIGNED_TO"
-    And I do not see link with text: "Assign to me"
+    Then I do not see link with text: "Assign to me"
     And I click on link with text: "Summary"
     And I click element by id: "EIMBHFS_CustomerAlertsListtab"
-    Then I see value: "Assign to me" in field: " ASSIGNED_TO"
-    And I do not see link with text: "Assign to me"
+    Then I do not see link with text: "Assign to me"
 
     Examples:
       | user                 | id |
