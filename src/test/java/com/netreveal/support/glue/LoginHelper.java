@@ -148,13 +148,6 @@ public class LoginHelper {
             case "mlro":
                 loginPage.loginToNetReveal(Config.getUserDataMlroUsername());
                 break;
-                // CPL
-            case "cpl requestor role":
-                loginPage.loginToNetReveal(Config.getUserDataCplRequestorRoleUsername());
-                break;
-            case "cpl administrator role":
-                loginPage.loginToNetReveal(Config.getUserDataCplAdministratorRoleUsername());
-                break;
                 // SEPA TSS
             case "l1 investigator role":
                 loginPage.loginToNetReveal(Config.getUserDataL1InvestigatorRoleUsername());
@@ -379,6 +372,13 @@ public class LoginHelper {
                 break;
             case "l3 tss supervisor group":
                 loginPage.loginToNetReveal(Config.getUserDataL3TssSupervisorGroupUsername());
+                break;
+                // CPL
+            case "cpl requestor role":
+                loginPage.loginToNetReveal(Config.getUserDataCplRequestorRoleUsername());
+                break;
+            case "cpl administrator role":
+                loginPage.loginToNetReveal(Config.getUserDataCplAdministratorRoleUsername());
                 break;
                 // Investigator + CPL
             case "l3 sanction investigator + cpl requestor":
