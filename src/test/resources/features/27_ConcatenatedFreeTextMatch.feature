@@ -1,16 +1,10 @@
 #mvn clean verify -Dtags="@27" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@ignore
 @27
-@CFTM
-@NetReveal
-@Wlm
-@P2
 
 Feature: 27 Concatenated Free Text Match
 
   @27-1
-  @ignore
   @api
   @CFTMCheckDefinitions
   @CheckDefinitions
@@ -43,7 +37,6 @@ Feature: 27 Concatenated Free Text Match
       | DUMMY_50_Concatenated_Free_Text_Match_95 |
 
   @27-2
-  @ignore
   @CFTMRegression
   @Positive
   Scenario Outline: 27-2 Verify that CFTM generate alerts without Match Exclusion and <Score> score.
@@ -87,7 +80,6 @@ Feature: 27 Concatenated Free Text Match
       | CFTM#017.txt | CaXrmen Liliana Burlacu                          | 0.95       | CFTM#017   | DUMMY_50_Concatenated_Free_Text_Match_95 |
 
   @27-3
-  @ignore
   @CFTMRegression
   @Negative
   Scenario Outline: 27-3 Verify that CFTM do not generate match.

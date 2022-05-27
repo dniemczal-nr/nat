@@ -51,7 +51,8 @@ public class Constants {
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
     public static final String sCommonQaUserPassword = "commonQaUserPassword";
-    public static final String sUserDataMlroUsername = "userDataMlroUsername";
+
+    // WLM RT (archaic)
     public static final String sUserDataWlmRtL1Investigator4EyesOnUsername
             = "userDataWlmRtL1Investigator4EyesOnUsername";
     public static final String sUserDataWlmRtL1Investigator4EyesOnPassword
@@ -66,114 +67,49 @@ public class Constants {
             = "userDataWlmRtL1Investigator4EyesRequiredPassword";
     public static final String sUserDataWlmRtL1SupervisorUsername = "userDataWlmRtL1SupervisorUsername";
     public static final String sUserDataWlmRtL1SupervisorPassword = "userDataWlmRtL1SupervisorPassword";
-    public static final String sUserDataAmlInvestigatorUsername = "userDataAmlInvestigatorUsername";
-    public static final String sUserDataAmlSupervisorUsername = "userDataAmlSupervisorUsername";
-    public static final String sUserDataAmlReadOnlyUsername = "userDataAmlReadOnlyUsername";
-    public static final String sUserDataAmlQualityAssuranceUsername = "userDataAmlQualityAssuranceUsername";
+
+    // GENERAL
     public static final String sUserDataSystemAdministrationRoleUsername = "userDataSystemAdministrationRoleUsername";
     public static final String sUserDataUserAdministrationRoleUsername = "userDataUserAdministrationRoleUsername";
-    public static final String sUserDataAmlAdministrationRoleUsername = "userDataAmlAdministrationRoleUsername";
     public static final String sUserDataEnterpriseInvestigationAdministratorRoleUsername
             = "userDataEnterpriseInvestigationAdministratorRoleUsername";
-    public static final String sUserDataAmlScenarioManagerRoleUsername = "userDataAmlScenarioManagerRoleUsername";
     public static final String sUserDataAmlNordeaLocalAdministratorUsername
             = "userDataAmlNordeaLocalAdministratorUsername";
     public static final String sUserDataAmlGroupCroRoleUsername = "userDataAmlGroupCroRoleUsername";
+    public static final String sUserDataGroupCroRoleUsername = "userDataGroupCroRoleUsername";
     public static final String sUserDataCommandAndControlReportBuilderRoleUsername
             = "userDataCommandAndControlReportBuilderRoleUsername";
     public static final String sUserDataCommandAndControlAdministratorRoleUsername
             = "userDataCommandAndControlAdministratorRoleUsername";
     public static final String sUserDataScenarioManagerListsDenmarkRoleUsername
             = "userDataScenarioManagerListsDenmarkRoleUsername";
-    public static final String sUserDataL1InvestigatorRoleUsername = "userDataL1InvestigatorRoleUsername";
-    public static final String sUserDataL1SupervisorRoleUsername = "userDataL1SupervisorRoleUsername";
-    public static final String sUserDataL1TraineeRoleUsername = "userDataL1TraineeRoleUsername";
-    public static final String sUserDataL2InvestigatorRoleUsername = "userDataL2InvestigatorRoleUsername";
-    public static final String sUserDataL2SupervisorRoleUsername = "userDataL2SupervisorRoleUsername";
-    public static final String sUserDataL2TraineeRoleUsername = "userDataL2TraineeRoleUsername";
-    public static final String sUserDataL3SanctionInvestigatorRoleUsername =
-            "userDataL3SanctionInvestigatorRoleUsername";
-    public static final String sUserDataL3FraudInvestigatorRoleUsername = "userDataL3FraudInvestigatorRoleUsername";
-    public static final String sUserDataL3TssFraudInvestigatorDkGroupUsername =
-            "userDataL3TssFraudInvestigatorDkGroupUsername";
-    public static final String sUserDataL3SupervisorRoleUsername = "userDataL3SupervisorRoleUsername";
-    public static final String sUserDataL3SanctionTraineeRoleUsername = "userDataL3SanctionTraineeRoleUsername";
-    public static final String sUserDataL3FraudTraineeRoleUsername = "userDataL3FraudTraineeRoleUsername";
-    public static final String sUserDataL1TssInvestigatorDKGroupUsername = "userDataL1TssInvestigatorDkGroupUsername";
-    public static final String sUserDataL1TssSupervisorDKGroupUsername = "userDataL1TssSupervisorDkGroupUsername";
-    public static final String sUserDataL1TssTraineeDKGroupUsername = "userDataL1TssTraineeDkGroupUsername";
-    public static final String sUserDataL2TssInvestigatorDKGroupUsername = "userDataL2TssInvestigatorDkGroupUsername";
-    public static final String sUserDataL2TssSupervisorDKGroupUsername = "userDataL2TssSupervisorDkGroupUsername";
-    public static final String sUserDataL2TssTraineeDKGroupUsername = "userDataL2TssTraineeDkGroupUsername";
-    public static final String sUserDataL3TssSanctionInvestigatorDkGroupUsername =
-            "userDataL3TssSanctionInvestigatorDkGroupUsername";
-    public static final String sUserDataSepaL3FraudInvestigatorDkUsername = "userDataSepaL3FraudInvestigatorDkUsername";
-    public static final String sUserDataL3TssSupervisorDkGroupUsername = "userDataL3TssSupervisorDkGroupUsername";
-    public static final String sUserDataL3TssSanctionTraineeDkGroupUsername =
-            "userDataL3TssSanctionTraineeDkGroupUsername";
-    public static final String sUserDataL3TssFraudTraineeDkGroupUsername = "userDataL3TssFraudTraineeDkGroupUsername";
-    public static final String sUserDataSepaL3FraudTraineeDkPassword = "userDataSepaL3FraudTraineeDkPassword";
-    public static final String sUserDataWlmManualScreeningRoleUsername = "userDataWlmManualScreeningRoleUsername";
-    public static final String sUserDataWatchlistAdministratorRoleUsername =
-            "userDataWatchlistAdministratorRoleUsername";
-    public static final String sUserDataMatchExclusionAdministratorRoleUsername =
-            "userDataMatchExclusionAdministratorRoleUsername";
-    public static final String sUserDataWlmScreeningAdministratorRoleUsername =
-            "userDataWlmScreeningAdministratorRoleUsername";
-    public static final String sUserWlmAlertInvestigationAdministratorRoleUsername =
-            "userWlmAlertInvestigationAdministratorRoleUsername";
-    public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
-    public static final String sUserDataWlmReportingGbUsername = "userDataWlmReportingGbUsername";
-    public static final String sUserDataWlmReportingGbPassword = "userDataWlmReportingGbPassword";
-    public static final String sUserDataWlmReportingAdministrationNordeaGroupUsername
-            = "userDataWlmReportingAdministrationNordeaGroupUsername";
-    public static final String sUserDataWlmReportingAdministrationNordeaGroupPassword =
-            "userDataWlmReportingAdministrationNordeaGroupPassword";
-    public static final String sUserDataWlmReportingAdministrationNordicGroupUsername
-            = "userDataWlmReportingAdministrationNordicGroupUsername";
-    public static final String sUserDataWlmReportingAdministrationNordicGroupPassword =
-            "userDataWlmReportingAdministrationNordicGroupPassword";
-    public static final String sUserDataTssL1InvestigatorNoGroupUsername = "userDataTssL1InvestigatorNoGroupUsername";
-    public static final String sUserDataTssL1InvestigatorNoGroupRrUsername =
-            "userDataTssL1InvestigatorNoGroupRrUsername";
-    public static final String sUserDataTssL1TraineeNoGroupUsername = "userDataTssL1TraineeNoGroupUsername";
-    public static final String sUserDataTssL1TraineeNoGroupRrUsername = "userDataTssL1TraineeNoGroupRrUsername";
-    public static final String sUserDataTssL2InvestigatorNoGroupUsername = "userDataTssL2InvestigatorNoGroupUsername";
-    public static final String sUserDataTssL2InvestigatorNoGroupRrUsername =
-            "userDataTssL2InvestigatorNoGroupRrUsername";
-    public static final String sUserDataTssL2TraineeNoGroupUsername = "userDataTssL2TraineeNoGroupUsername";
-    public static final String sUserDataTssL2TraineeNoGroupRrUsername = "userDataTssL2TraineeNoGroupRrUsername";
-    public static final String sUserDataTssL3SanctionInvestigatorNoGroupUsername =
-            "userDataTssL3SanctionInvestigatorNoGroupUsername";
-    public static final String sUserDataTssL3SanctionInvestigatorNoGroupRrUsername =
-            "userDataTssL3SanctionInvestigatorNoGroupRrUsername";
-    public static final String sUserDataTssL3SanctionTraineeNoGroupUsername =
-            "userDataTssL3SanctionTraineeNoGroupUsername";
-    public static final String sUserDataTssL3SanctionTraineeNoGroupRrUsername =
-            "userDataTssL3SanctionTraineeNoGroupRrUsername";
-    public static final String sUserDataTssL3FraudInvestigatorNoGroupUsername =
-            "userDataTssL3FraudInvestigatorNoGroupUsername";
-    public static final String sUserDataTssL3FraudInvestigatorNoGroupRrUsername =
-            "userDataTssL3FraudInvestigatorNoGroupRrUsername";
-    public static final String sUserDataTssL3FraudTraineeNoGroupUsername = "userDataTssL3FraudTraineeNoGroupUsername";
-    public static final String sUserDataTssL3FraudTraineeNoGroupRrUsername =
-            "userDataTssL3FraudTraineeNoGroupRrUsername";
+    public static final String sUserDataL3TssInternationalUnitsInvestigatorCnGroupUsername =
+            "userDataL3TssInternationalUnitsInvestigatorCnGroupUsername";
+    public static final String sUserDataL3TssInternationalUnitsInvestigatorGbGroupUsername =
+            "userDataL3TssInternationalUnitsInvestigatorGbGroupUsername";
+
+    // AML
+    public static final String sUserDataAmlInvestigatorUsername = "userDataAmlInvestigatorUsername";
+    public static final String sUserDataAmlScenarioManagerRoleUsername = "userDataAmlScenarioManagerRoleUsername";
     public static final String sUserDataAmlInvestigatorRoleUsername = "userDataAmlInvestigatorRoleUsername";
     public static final String sUserDataAmlSupervisorRoleUsername = "userDataAmlSupervisorRoleUsername";
     public static final String sUserDataAmlReadOnlyRoleUsername = "userDataAmlReadOnlyRoleUsername";
     public static final String sUserDataAmlQualityAssuranceRoleUsername = "userDataAmlQualityAssuranceRoleUsername";
-    public static final String sUserDataGroupCroRoleUsername = "userDataGroupCroRoleUsername";
-    public static final String sUserDataMlroNordeaBankGroupUsername = "userDataMlroNordeaBankGroupUsername";
-    public static final String sUserDataL3TssInternationalUnitsInvestigatorCnGroupUsername =
-            "userDataL3TssInternationalUnitsInvestigatorCnGroupUsername";
-    public static final String sUserDataCplAdministratorRoleUsername = "userDataCplAdministratorRoleUsername";
-    public static final String sUserDataAmlInvestigatorNordeaBankGroupUsername =
-            "userDataAmlInvestigatorNordeaBankGroupUsername";
     public static final String sUserDataAmlSupervisorsGroupUsername = "userDataAmlSupervisorsGroupUsername";
-    public static final String sUserDataWlmUserAdministratorGroupUsername = "userDataWlmUserAdministratorGroupUsername";
+
+    // FACP
     public static final String sUserDataFacpAdminAndSupportGroupUsername = "userDataFacpAdminAndSupportGroupUsername";
     public static final String sUserDataFacpApplicationSupportGroupUsername =
             "userDataFacpApplicationSupportGroupUsername";
+
+    // Nordea Bank
+    public static final String sUserDataAmlInvestigatorNordeaBankGroupUsername =
+            "userDataAmlInvestigatorNordeaBankGroupUsername";
+    public static final String sUserDataAmlReadOnlyNordeaBankGroupUsername =
+            "userDataAmlReadOnlyNordeaBankGroupUsername";
+    public static final String sUserDataMlroNordeaBankGroupUsername = "userDataMlroNordeaBankGroupUsername";
+
+    // NB
     public static final String sUserDataAmlSupervisorNordeaBankCnGroupUsername =
             "userDataAmlSupervisorNordeaBankCnGroupUsername";
     public static final String sUserDataAmlSupervisorNordeaBankDeGroupUsername =
@@ -196,27 +132,56 @@ public class Constants {
             "userDataAmlSupervisorNordeaBankSeGroupUsername";
     public static final String sUserDataAmlSupervisorNordeaBankSgGroupUsername =
             "userDataAmlSupervisorNordeaBankSgGroupUsername";
-    public static final String sUserDataAmlSupervisorNordeaBankGroupUsername =
-            "userDataAmlSupervisorNordeaBankGroupUsername";
-    public static final String sUserDataAmlReadOnlyNordeaBankGroupUsername =
-            "userDataAmlReadOnlyNordeaBankGroupUsername";
-    public static final String sUserDataAmlEmployeeGroupUsername = "userDataAmlEmployeeGroupUsername";
-    public static final String sUserDataMlroGroupUsername = "userDataMlroGroupUsername";
-    public static final String sUserDataWlmUserAdministrationRoleUsername = "userDataWlmUserAdministrationRoleUsername";
-    public static final String sUserDataCplRequestorRoleUsername = "userDataCplRequestorRoleUsername";
-    public static final String sUserDataL1TssInvestigatorGbGroupUsername = "userDataL1TssInvestigatorGbGroupUsername";
-    public static final String sUserDataL2TssInvestigatorGbGroupUsername = "userDataL2TssInvestigatorGbGroupUsername";
-    public static final String sUserDataL1TssTraineeGbGroupUsername = "userDataL1TssTraineeGbGroupUsername";
-    public static final String sUserDataL2TssTraineeGbGroupUsername = "userDataL2TssTraineeGbGroupUsername";
-    public static final String sUserDataL3TssSanctionInvestigatorGbGroupUsername =
-            "userDataL3TssSanctionInvestigatorGbGroupUsername";
-    public static final String sUserDataL3TssFraudInvestigatorGbGroupUsername =
-            "userDataL3TssFraudInvestigatorGbGroupUsername";
-    public static final String sUserDataL3TssSanctionTraineeGbGroupUsername =
-            "userDataL3TssSanctionTraineeGbGroupUsername";
-    public static final String sUserDataL3TssFraudTraineeGbGroupUsername = "userDataL3TssFraudTraineeGbGroupUsername";
 
-    //NO
+    // MLRO
+    public static final String sUserDataMlroGroupUsername = "userDataMlroGroupUsername";
+    public static final String sUserDataMlroUsername = "userDataMlroUsername";
+
+    // SEPA TSS
+    public static final String sUserDataL1InvestigatorRoleUsername = "userDataL1InvestigatorRoleUsername";
+    public static final String sUserDataL1SupervisorRoleUsername = "userDataL1SupervisorRoleUsername";
+    public static final String sUserDataL1TraineeRoleUsername = "userDataL1TraineeRoleUsername";
+    public static final String sUserDataL2InvestigatorRoleUsername = "userDataL2InvestigatorRoleUsername";
+    public static final String sUserDataL2SupervisorRoleUsername = "userDataL2SupervisorRoleUsername";
+    public static final String sUserDataL2TraineeRoleUsername = "userDataL2TraineeRoleUsername";
+    public static final String sUserDataL3SanctionInvestigatorRoleUsername =
+            "userDataL3SanctionInvestigatorRoleUsername";
+    public static final String sUserDataL3FraudInvestigatorRoleUsername = "userDataL3FraudInvestigatorRoleUsername";
+    public static final String sUserDataL3SupervisorRoleUsername = "userDataL3SupervisorRoleUsername";
+    public static final String sUserDataL3SanctionTraineeRoleUsername = "userDataL3SanctionTraineeRoleUsername";
+    public static final String sUserDataL3FraudTraineeRoleUsername = "userDataL3FraudTraineeRoleUsername";
+
+    // DK
+    public static final String sUserDataL1TssInvestigatorDkGroupUsername = "userDataL1TssInvestigatorDkGroupUsername";
+    public static final String sUserDataL1TssSupervisorDkGroupUsername = "userDataL1TssSupervisorDkGroupUsername";
+    public static final String sUserDataL1TssTraineeDkGroupUsername = "userDataL1TssTraineeDkGroupUsername";
+    public static final String sUserDataL2TssInvestigatorDkGroupUsername = "userDataL2TssInvestigatorDkGroupUsername";
+    public static final String sUserDataL2TssSupervisorDkGroupUsername = "userDataL2TssSupervisorDkGroupUsername";
+    public static final String sUserDataL2TssTraineeDkGroupUsername = "userDataL2TssTraineeDkGroupUsername";
+    public static final String sUserDataL3TssSanctionInvestigatorDkGroupUsername =
+            "userDataL3TssSanctionInvestigatorDkGroupUsername";
+    public static final String sUserDataL3TssFraudInvestigatorDkGroupUsername =
+            "userDataL3TssFraudInvestigatorDkGroupUsername";
+    public static final String sUserDataL3TssSanctionTraineeDkGroupUsername =
+            "userDataL3TssSanctionTraineeDkGroupUsername";
+    public static final String sUserDataL3TssFraudTraineeDkGroupUsername = "userDataL3TssFraudTraineeDkGroupUsername";
+    public static final String sUserDataL3TssSupervisorDkGroupUsername = "userDataL3TssSupervisorDkGroupUsername";
+
+    //SE
+    public static final String sUserDataL3TssSanctionInvestigatorSeGroupUsername =
+            "userDataL3TssSanctionInvestigatorSeGroupUsername";
+    public static final String sUserDataL3TssFraudInvestigatorSeGroupUsername =
+            "userDataL3TssFraudInvestigatorSeGroupUsername";
+    public static final String sUserDataL3TssFraudTraineeSeGroupUsername =
+            "userDataL3TssFraudTraineeSeGroupUsername";
+    public static final String sUserDataTssL1InvestigatorSeGroupUsername = "userDataTssL1InvestigatorSeGroupUsername";
+    public static final String sUserDataTssL2InvestigatorSeGroupUsername = "userDataTssL2InvestigatorSeGroupUsername";
+    public static final String sUserDataTssL1TraineeSeGroupUsername = "userDataTssL1TraineeSeGroupUsername";
+    public static final String sUserDataTssL2TraineeSeGroupUsername = "userDataTssL2TraineeSeGroupUsername";
+    public static final String sUserDataL3TraineeNordeaBankSwedenRoleUsername =
+            "userDataL3TraineeNordeaBankSwedenRoleUsername";
+
+    // NO
     public static final String sUserDataL1TssInvestigatorNoGroupUsername = "userDataL1TssInvestigatorNoGroupUsername";
     public static final String sUserDataL2TssInvestigatorNoGroupUsername = "userDataL2TssInvestigatorNoGroupUsername";
     public static final String sUserDataL1TssTraineeNoGroupUsername = "userDataL1TssTraineeNoGroupUsername";
@@ -228,6 +193,87 @@ public class Constants {
     public static final String sUserDataL3TssFraudTraineeNoGroupUsername = "userDataL3TssFraudTraineeNoGroupUsername";
     public static final String sUserDataL3TssSanctionTraineeNoGroupUsername
             = "userDataL3TssSanctionTraineeNoGroupUsername";
+    public static final String sUserDataL3TssSupervisorNoGroupUsername = "userDataL3TssSupervisorNoGroupUsername";
+
+    // GB
+    public static final String sUserDataL1TssInvestigatorGbGroupUsername = "userDataL1TssInvestigatorGbGroupUsername";
+    public static final String sUserDataL2TssInvestigatorGbGroupUsername = "userDataL2TssInvestigatorGbGroupUsername";
+    public static final String sUserDataL1TssTraineeGbGroupUsername = "userDataL1TssTraineeGbGroupUsername";
+    public static final String sUserDataL2TssTraineeGbGroupUsername = "userDataL2TssTraineeGbGroupUsername";
+    public static final String sUserDataL3TssSanctionInvestigatorGbGroupUsername =
+            "userDataL3TssSanctionInvestigatorGbGroupUsername";
+    public static final String sUserDataL3TssFraudInvestigatorGbGroupUsername =
+            "userDataL3TssFraudInvestigatorGbGroupUsername";
+    public static final String sUserDataL3TssSanctionTraineeGbGroupUsername =
+            "userDataL3TssSanctionTraineeGbGroupUsername";
+    public static final String sUserDataL3TssFraudTraineeGbGroupUsername = "userDataL3TssFraudTraineeGbGroupUsername";
+    public static final String sUserDataWlmReportingGbUsername = "userDataWlmReportingGbUsername";
+    public static final String sUserDataL3InvestigatorNordeaBankLondonRoleUsername =
+            "userDataL3InvestigatorNordeaBankLondonRoleUsername";
+    public static final String sUserDataL3TraineeNordeaBankLondonRoleUsername =
+            "userDataL3TraineeNordeaBankLondonRoleUsername";
+
+    // FI
+    public static final String sUserDataL3TssFraudInvestigatorFiGroupUsername =
+            "userDataL3TssFraudInvestigatorFiGroupUsername";
+    public static final String sUserDataL3TssSanctionInvestigatorFiGroupUsername =
+            "userDataL3TssSanctionInvestigatorFiGroupUsername";
+    public static final String sUserDataL3TraineeNordeaBankFinlandRoleUsername =
+            "userDataL3TraineeNordeaBankFinlandRoleUsername";
+
+    // WLM Reporting
+    public static final String sUserDataWlmReportingAdministrationNordeaGroupUsername
+            = "userDataWlmReportingAdministrationNordeaGroupUsername";
+    public static final String sUserDataWlmReportingAdministrationNordicGroupUsername
+            = "userDataWlmReportingAdministrationNordicGroupUsername";
+
+    // WLM Administration Roles
+    public static final String sUserDataWlmManualScreeningRoleUsername = "userDataWlmManualScreeningRoleUsername";
+    public static final String sUserDataWatchlistAdministratorRoleUsername =
+            "userDataWatchlistAdministratorRoleUsername";
+    public static final String sUserDataMatchExclusionAdministratorRoleUsername =
+            "userDataMatchExclusionAdministratorRoleUsername";
+    public static final String sUserDataWlmScreeningAdministratorRoleUsername =
+            "userDataWlmScreeningAdministratorRoleUsername";
+    public static final String sUserWlmAlertInvestigationAdministratorRoleUsername =
+            "userWlmAlertInvestigationAdministratorRoleUsername";
+    public static final String sUserDataWlmUserAdministratorGroupUsername = "userDataWlmUserAdministratorGroupUsername";
+
+    // WLM without a specific org unit
+    public static final String sUserDataL1TssInvestigatorGroupUsername = "userDataL1TssInvestigatorGroupUsername";
+    public static final String sUserDataL1TssSupervisorGroupUsername = "userDataL1TssSupervisorGroupUsername";
+    public static final String sUserDataL1TssTraineeGroupUsername = "userDataL1TssTraineeGroupUsername";
+    public static final String sUserDataL2TssInvestigatorGroupUsername = "userDataL2TssInvestigatorGroupUsername";
+    public static final String sUserDataL2TssSupervisorGroupUsername = "userDataL2TssSupervisorGroupUsername";
+    public static final String sUserDataL2TssTraineeGroupUsername = "userDataL2TssTraineeGroupUsername";
+    public static final String sUserDataL3TssFraudInvestigatorGroupUsername =
+            "userDataL3TssFraudInvestigatorGroupUsername";
+    public static final String sUserDataL3TssSanctionInvestigatorGroupUsername =
+            "userDataL3TssSanctionInvestigatorGroupUsername";
+    public static final String sUserDataL3TssFraudTraineeGroupUsername = "userDataL3TssFraudTraineeGroupUsername";
+    public static final String sUserDataL3TssSanctionTraineeGroupUsername = "userDataL3TssSanctionTraineeGroupUsername";
+    public static final String sUserDataL3TssSupervisorGroupUsername = "userDataL3TssSupervisorGroupUsername";
+
+    // CPL
+    public static final String sUserDataCplRequestorRoleUsername = "userDataCplRequestorRoleUsername";
+    public static final String sUserDataCplAdministratorRoleUsername = "userDataCplAdministratorRoleUsername";
+    public static final String sUserDataL3SanctionInvestigatorAndCplRequestorRoleUsername =
+            "userDataL3SanctionInvestigatorAndCplRequestorRoleUsername";
+
+    // Lost Email Manager
+    public static final String sUserDataLostEmailManagerRoleUsername = "userDataLostEmailManagerRoleUsername";
+
+    // User is missing in DB / OTHER
+    public static final String sUserDataTssSepaAllLevelInvestigatorUsername =
+            "userDataTssSepaAllLevelInvestigatorUsername";
+    public static final String sUserDataL3TssSanctionInvestigatorSeRoleUsername =
+            "userDataL3TssSanctionInvestigatorSeRoleUsername";
+    public static final String sUserDataL3TssFraudInvestigatorSeRoleUsername =
+            "userDataL3TssFraudInvestigatorSeRoleUsername";
+    public static final String sUserDataL3TssSanctionInvestigatorFiRoleUsername =
+            "userDataL3TssSanctionInvestigatorFiRoleUsername";
+    public static final String sUserDataL3TssFraudInvestigatorFiRoleUsername =
+            "userDataL3TssFraudInvestigatorFiRoleUsername";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";

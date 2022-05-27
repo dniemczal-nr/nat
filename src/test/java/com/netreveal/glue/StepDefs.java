@@ -831,6 +831,13 @@ public class StepDefs {
         assertThat(allAlertsPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
+    @When("^I open the first not locked not confirmed alert from the search results list on All Alerts screen$")
+    public void iOpenTheFirstNotLockedNotConfirmedAlertFromTheSearchResultsListOnAllAlertsScreen() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openUnlockedUnconfirmedAlertFromAllAlertsScreen();
+        assertThat(allAlertsPage.isWarningOrErrorMsgDisplayed()).isFalse();
+    }
+
     @When("^I switch My Alerts screen view to \"(.*)\"$")
     public void iSwitchMyAlertsScreenViewTo(String viewName) {
         myActiveAlertsPage = MyActiveAlertsPage.initMyActiveAlertsPage();
@@ -5118,6 +5125,12 @@ public class StepDefs {
     public void iClickOnConfirmReviewForSanctionMatchOnWlmSepaAlertDetailsScreen() {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         alertDetailsWlmSepaPage.clickOnConfirmReviewForFirstSanctionMatch();
+    }
+
+    @When("^I click on Confirm Review for \"(.*)\" match on WLM SEPA Alert Details screen$")
+    public void iClickOnConfirmReviewForMatchOnWlmSepaAlertDetailsScreen(String matchType) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.clickOnConfirmReviewForFirstTypeMatch(matchType);
     }
 
     @When("^I click on Confirm Review for fraud match on WLM SEPA Alert Details screen$")

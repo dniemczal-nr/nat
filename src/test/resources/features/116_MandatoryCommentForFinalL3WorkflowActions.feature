@@ -1,46 +1,19 @@
 #mvn clean verify -Dtags="@116" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64 -Dheadless=true
-#mvn clean test -Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=6666 -Xnoagent -Djava.compiler=NONE" -Dtags="@116" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64
-#mvn clean verify -Dtags="@116-1,@116-2" -Dbrowser=edge -Dmaximise=true -Dapplication.hostname=10.222.21.23
 
-@EBE000320-3653
-@ignore
-@NetReveal
-@Functional
-@P3
 @116
-@EBE000320-3847
 
 Feature: Verify if L3 Final Workflow Actions Cancel, Seize, Freeze have mandatory comment
 
   Background:
     Given I open NetReveal Environment
-
-  @116-helper-1
-  Scenario Outline: Send message from SVN
-    Given I have file "<Message>" available in SVN
-    When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
-
-    Examples:
-      | Message                            |
-      | one_fraud_match#L3Pending#CN_1.xml |
-      | one_fraud_match#L3Pending#CN_2.xml |
-      | one_fraud_match#L3Pending#NO_1.xml |
-      | one_fraud_match#L3Pending#NO_2.xml |
-      | one_fraud_match#L3Pending#SE_1.xml |
-      | one_fraud_match#L3Pending#SE_2.xml |
-      | one_fraud_match#L3Pending#DK_1.xml |
-      | one_fraud_match#L3Pending#DK_2.xml |
-      | one_fraud_match#L3Pending#FI_1.xml |
-      | one_fraud_match#L3Pending#FI_2.xml |
-      | one_fraud_match#L3Pending#GB_1.xml |
-      | one_fraud_match#L3Pending#GB_2.xml |
-
-  @116-helper-2
-  Scenario: Change alert statuses helper
-    When I change alert statuses with at_txn_identifier value like ""
+    And I change alert statuses with at_txn_identifier value like "%EBE000320-3562%"
+    And I change alert statuses with at_txn_identifier value like "%one_fraud_match%"
 
   @116-1
-    @positive
+  @Functional
+  @Positive
+  @EBE000320-3653
+  @EBE000320-3847
   Scenario Outline: Verify if L3 Final Workflow Action <Action> has mandatory comment
     When I log into NetReveal as "<User>"
     And I am on Main Menu
@@ -66,34 +39,37 @@ Feature: Verify if L3 Final Workflow Actions Cancel, Seize, Freeze have mandator
     And I log out
 
     Examples:
-      | User                                         | Outcome | Action | Alert Status | Comment                                             | Msg Id                                  |
-      | qa_l3_sanction_investigator_no               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_no               | %EBE000320-3562#positive#L3Pending#1_NO |
-      | qa_l3_sanction_investigator_no               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_no               | %EBE000320-3562#positive#L3Pending#3_NO |
-      | qa_l3_sanction_investigator_se               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_se               | %EBE000320-3562#positive#L3Pending#1_SE |
-      | qa_l3_sanction_investigator_se               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_se               | %EBE000320-3562#positive#L3Pending#3_SE |
-      | qa_l3_sanction_investigator_dk               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_dk               | %EBE000320-3562#positive#L3Pending#1_Dk |
-      | qa_l3_sanction_investigator_dk               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_dk               | %EBE000320-3562#positive#L3Pending#3_Dk |
-      | qa_l3_sanction_investigator_fi               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_fi               | %EBE000320-3562#positive#L3Pending#1_FI |
-      | qa_l3_sanction_investigator_fi               | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_fi               | %EBE000320-3562#positive#L3Pending#2_FI |
-      | qa_international_units_investigator_gb_group | Cancel  | Cancel | L3 Cancelled | Cancel/qa_international_units_investigator_gb_group | %EBE000320-3562#positive#L3Pending#2_GB |
-      | qa_international_units_investigator_gb_group | Seize   | Seize  | L3 Seized    | Seize/qa_international_units_investigator_gb_group  | %one_fraud_match#L3Pending#GB_1         |
-      | qa_international_units_investigator_gb_group | Freeze  | Freeze | L3 Frozen    | Freeze/qa_international_units_investigator_gb_group | %EBE000320-3562#positive#L3Pending#3_GB |
-      | qa_international_units_investigator_cn_group | Cancel  | Cancel | L3 Cancelled | Cancel/qa_international_units_investigator_cn_group | %EBE000320-3562#positive#L3Pending#1_CN |
-      | qa_international_units_investigator_cn_group | Seize   | Seize  | L3 Seized    | Seize/qa_international_units_investigator_cn_group  | %one_fraud_match#L3Pending#CN_1         |
-      | qa_international_units_investigator_cn_group | Freeze  | Freeze | L3 Frozen    | Freeze/qa_international_units_investigator_cn_group | %EBE000320-3562#positive#L3Pending#3_CN |
-      | qa_l3_fraud_investigator_no                  | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_fraud_investigator_no                  | %one_fraud_match#L3Pending#NO_1         |
-      | qa_l3_fraud_investigator_no                  | Seize   | Seize  | L3 Seized    | Seize/qa_l3_fraud_investigator_no                   | %one_fraud_match#L3Pending#NO_2         |
-      | qa_l3_fraud_investigator_se                  | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_fraud_investigator_se                  | %one_fraud_match#L3Pending#SE_1         |
-      | qa_l3_fraud_investigator_se                  | Seize   | Seize  | L3 Seized    | Seize/qa_l3_fraud_investigator_se                   | %one_fraud_match#L3Pending#SE_2         |
-      | qa_l3_fraud_investigator_dk                  | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_fraud_investigator_dk                  | %one_fraud_match#L3Pending#DK_1         |
-      | qa_l3_fraud_investigator_dk                  | Seize   | Seize  | L3 Seized    | Seize/qa_l3_fraud_investigator_dk                   | %one_fraud_match#L3Pending#DK_2         |
-      | qa_l3_fraud_investigator_fi                  | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_fraud_investigator_fi                  | %one_fraud_match#L3Pending#FI_1         |
-      | qa_l3_fraud_investigator_fi                  | Seize   | Seize  | L3 Seized    | Seize/qa_l3_fraud_investigator_fi                   | %one_fraud_match#L3Pending#FI_2         |
+      | User                                             | Outcome | Action | Alert Status | Comment                                             | Msg Id                                  |
+      | L3 TSS Sanction Investigator NO group            | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_no               | %EBE000320-3562#positive#L3Pending#1_NO |
+      | L3 TSS Sanction Investigator NO group            | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_no               | %EBE000320-3562#positive#L3Pending#3_NO |
+      | L3 TSS Sanction Investigator SE group            | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_se               | %EBE000320-3562#positive#L3Pending#1_SE |
+      | L3 TSS Sanction Investigator SE group            | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_se               | %EBE000320-3562#positive#L3Pending#3_SE |
+      | L3 TSS Sanction Investigator DK group            | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_dk               | %EBE000320-3562#positive#L3Pending#1_Dk |
+      | L3 TSS Sanction Investigator DK group            | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_dk               | %EBE000320-3562#positive#L3Pending#3_Dk |
+      | L3 TSS Sanction Investigator FI group            | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_sanction_investigator_fi               | %EBE000320-3562#positive#L3Pending#1_FI |
+      | L3 TSS Sanction Investigator FI group            | Freeze  | Freeze | L3 Frozen    | Freeze/qa_l3_sanction_investigator_fi               | %EBE000320-3562#positive#L3Pending#2_FI |
+      | L3 TSS International Units Investigator GB Group | Cancel  | Cancel | L3 Cancelled | Cancel/qa_international_units_investigator_gb_group | %EBE000320-3562#positive#L3Pending#2_GB |
+      | L3 TSS International Units Investigator GB Group | Seize   | Seize  | L3 Seized    | Seize/qa_international_units_investigator_gb_group  | %one_fraud_match#L3Pending#GB_1         |
+      | L3 TSS International Units Investigator GB Group | Freeze  | Freeze | L3 Frozen    | Freeze/qa_international_units_investigator_gb_group | %EBE000320-3562#positive#L3Pending#3_GB |
+      | L3 TSS International Units Investigator GB Group | Cancel  | Cancel | L3 Cancelled | Cancel/qa_international_units_investigator_cn_group | %EBE000320-3562#positive#L3Pending#1_CN |
+      | L3 TSS International Units Investigator GB Group | Seize   | Seize  | L3 Seized    | Seize/qa_international_units_investigator_cn_group  | %one_fraud_match#L3Pending#CN_1         |
+      | L3 TSS International Units Investigator GB Group | Freeze  | Freeze | L3 Frozen    | Freeze/qa_international_units_investigator_cn_group | %EBE000320-3562#positive#L3Pending#3_CN |
+      | L3 TSS Fraud Investigator NO group               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_fraud_investigator_no                  | %one_fraud_match#L3Pending#NO_1         |
+      | L3 TSS Fraud Investigator NO group               | Seize   | Seize  | L3 Seized    | Seize/qa_l3_fraud_investigator_no                   | %one_fraud_match#L3Pending#NO_2         |
+      | L3 TSS Fraud Investigator SE group               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_fraud_investigator_se                  | %one_fraud_match#L3Pending#SE_1         |
+      | L3 TSS Fraud Investigator SE group               | Seize   | Seize  | L3 Seized    | Seize/qa_l3_fraud_investigator_se                   | %one_fraud_match#L3Pending#SE_2         |
+      | L3 TSS Fraud Investigator DK group               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_fraud_investigator_dk                  | %one_fraud_match#L3Pending#DK_1         |
+      | L3 TSS Fraud Investigator DK group               | Seize   | Seize  | L3 Seized    | Seize/qa_l3_fraud_investigator_dk                   | %one_fraud_match#L3Pending#DK_2         |
+      | L3 TSS Fraud Investigator FI group               | Cancel  | Cancel | L3 Cancelled | Cancel/qa_l3_fraud_investigator_fi                  | %one_fraud_match#L3Pending#FI_1         |
+      | L3 TSS Fraud Investigator FI group               | Seize   | Seize  | L3 Seized    | Seize/qa_l3_fraud_investigator_fi                   | %one_fraud_match#L3Pending#FI_2         |
 
   @116-2
-  @positive
+  @Functional
+  @Positive
+  @EBE000320-3653
+  @EBE000320-3847
   Scenario: Verify if L3 Final Workflow Action Release has mandatory comment
-    When I log into NetReveal as "qa_l3_sanction_investigator_no"
+    When I log into NetReveal as "L3 TSS Sanction Investigator NO group"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"

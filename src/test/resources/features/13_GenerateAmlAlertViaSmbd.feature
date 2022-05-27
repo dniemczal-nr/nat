@@ -1,8 +1,6 @@
 #mvn clean verify -Dtags="@13" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @13
-@AML
-@SMBDProcessing
 
 Feature: 13 Generate an AML alert on Nordea's SMBD configuration
 
@@ -13,14 +11,14 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
     And I open menu item: "Back Office->Subjects->Customers"
 
   @13-1
-  @NetReveal
-  @P1
-  @OpenJDK
+  @Sanity
+  @Sanity13-1
+  @AML
+  @SMBDProcessing
   @AlertCreation
   @TimeBased
   @Functional
-  @Sanity
-  @Sanity13-1
+  @Positive
   Scenario: 13-1 Generate a tagged AML Alert on time based scenario
     Given I have the information about a Transaction made on Account of a Customer in the DB
       | CUSTOMER_SOURCE_UNIQUE_ID | ACCOUNT_SOURCE_UNIQUE_ID |
@@ -51,14 +49,14 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
     And I log out
 
   @13-2
-  @NetReveal
-  @OpenJDK
-  @P1
+  @Sanity
+  @Sanity13-2
+  @AML
+  @SMBDProcessing
   @AlertCreation
   @FETR
   @Functional
-  @Sanity
-  @Sanity13-2
+  @Positive
   Scenario: 13-2 Generate a tagged AML Alert on FETR scenario
     Given I have the information about a Transaction made on Account of a Customer in the DB
       | CUSTOMER_SOURCE_UNIQUE_ID | ACCOUNT_SOURCE_UNIQUE_ID |

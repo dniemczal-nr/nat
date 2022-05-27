@@ -1,17 +1,12 @@
 #mvn clean verify -Dtags="@78" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @78
-@NetReveal
-@AddPaymentToCplScreen
-@CPL
 Feature: 78 Add Payment to CPL
 
   Background:
     Given I open NetReveal Environment
 
-  @ignore
   @78-1
-  @P2
   @Positive
   @Permissions
   @EBE000320-2288
