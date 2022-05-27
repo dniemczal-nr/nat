@@ -238,7 +238,7 @@ public class LoginHelper {
             case "l2 tss trainee se group":
                 loginPage.loginToNetReveal(Config.getUserDataTssL2TraineeSeGroupUsername());
                 break;
-            case "l3 trainee nordea bank sweden":
+            case "l3 tss trainee se role":
                 loginPage.loginToNetReveal(Config.getUserDataL3TraineeNordeaBankSwedenRoleUsername());
                 break;
                 // NO
@@ -310,7 +310,7 @@ public class LoginHelper {
             case "l3 tss sanction investigator fi group":
                 loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionInvestigatorFiGroupUsername());
                 break;
-            case "l3 trainee nordea bank finland":
+            case "l3 tss trainee fi role":
                 loginPage.loginToNetReveal(Config.getUserDataL3TraineeNordeaBankFinlandRoleUsername());
                 break;
                 // WLM Reporting
@@ -380,12 +380,8 @@ public class LoginHelper {
             case "cpl administrator role":
                 loginPage.loginToNetReveal(Config.getUserDataCplAdministratorRoleUsername());
                 break;
-                // Investigator + CPL
             case "l3 sanction investigator + cpl requestor":
                 loginPage.loginToNetReveal(Config.getUserDataL3SanctionInvestigatorAndCplRequestorRoleUsername());
-                break;
-            case "l3 fraud investigator + cpl requestor":
-                loginPage.loginToNetReveal(Config.getUserDataL3FraudInvestigatorAndCplRequestorRoleUsername());
                 break;
                 // Lost email
             case "lost email manager role":
@@ -394,24 +390,6 @@ public class LoginHelper {
                 // User is missing in DB / OTHER
             case "tss sepa all level investigator":
                 loginPage.loginToNetReveal(Config.getUserDataTssSepaAllLevelInvestigatorUsername());
-                break;
-            case "l3 sanction investigator nordea bank sweden":
-                loginPage.loginToNetReveal(Config. getUserDataL3TssSanctionInvestigatorSeRoleUsername());
-                break;
-            case "l3 fraud investigator nordea bank sweden":
-                loginPage.loginToNetReveal(Config. getUserDataL3TssFraudInvestigatorSeRoleUsername());
-                break;
-            case "l3 sanction investigator nordea bank denmark":
-                loginPage.loginToNetReveal(Config. getUserDataL3TssSanctionInvestigatorDkRoleUsername());
-                break;
-            case "l3 fraud investigator nordea bank denmark":
-                loginPage.loginToNetReveal(Config. getUserDataL3TssFraudInvestigatorDkRoleUsername());
-                break;
-            case "l3 sanction investigator nordea bank finland":
-                loginPage.loginToNetReveal(Config. getUserDataL3TssSanctionInvestigatorFiRoleUsername());
-                break;
-            case "l3 fraud investigator nordea bank finland":
-                loginPage.loginToNetReveal(Config. getUserDataL3TssFraudInvestigatorFiRoleUsername());
                 break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());

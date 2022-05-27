@@ -447,7 +447,7 @@ Feature: 26 Case Details Screen
     Examples:
       | User Role                  | User Name                           |
       | AML Investigator           | aml_investigator lastname           |
-      | AML Quality Assurance  Role| aml_quality_assurance_role lastname |
+      | AML Quality Assurance Role | aml_quality_assurance_role lastname |
     @EBE000320-1036
     @EBE000320-1933
     @EBE000320-1924

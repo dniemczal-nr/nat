@@ -42,15 +42,15 @@ Feature: 22 All Alerts Screen
 
     @EBE000320-1620
     Examples:
-      | User                                         | Options                    |
-      | L3 Sanction Investigator Nordea Bank Sweden  | Nordea Bank Sweden,Shared  |
-      | L3 Fraud Investigator Nordea Bank Sweden     | Nordea Bank Sweden,Shared  |
-      | L3 Trainee Nordea Bank Sweden                | Nordea Bank Sweden,Shared  |
-      | L3 Sanction Investigator Nordea Bank Denmark | Nordea Bank Denmark,Shared |
-      | L3 Fraud Investigator Nordea Bank Denmark    | Nordea Bank Denmark,Shared |
-      | L3 Sanction Investigator Nordea Bank Finland | Nordea Bank Finland,Shared |
-      | L3 Fraud Investigator Nordea Bank Finland    | Nordea Bank Finland,Shared |
-      | L3 Trainee Nordea Bank Finland               | Nordea Bank Finland,Shared |
+      | User                                  | Options                    |
+      | L3 TSS Sanction Investigator SE group | Nordea Bank Sweden,Shared  |
+      | L3 TSS Fraud Investigator SE group    | Nordea Bank Sweden,Shared  |
+      | L3 TSS Trainee SE Role                | Nordea Bank Sweden,Shared  |
+      | L3 TSS Sanction Investigator DK group | Nordea Bank Denmark,Shared |
+      | L3 TSS Fraud Investigator DK group    | Nordea Bank Denmark,Shared |
+      | L3 TSS Sanction Investigator FI group | Nordea Bank Finland,Shared |
+      | L3 TSS Fraud Investigator FI group    | Nordea Bank Finland,Shared |
+      | L3 TSS Trainee FI Role                | Nordea Bank Finland,Shared |
 
   @22-24
   @WLM

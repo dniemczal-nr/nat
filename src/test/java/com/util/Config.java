@@ -434,27 +434,27 @@ public class Config {
 
     // DK
     public static String getUserDataL1TssInvestigatorDkGroupUsername() {
-        return getProperty(sUserDataL1TssInvestigatorDKGroupUsername, false);
+        return getProperty(sUserDataL1TssInvestigatorDkGroupUsername, false);
     }
 
     public static String getUserDataL1TssSupervisorDkGroupUsername() {
-        return getProperty(sUserDataL1TssSupervisorDKGroupUsername, false);
+        return getProperty(sUserDataL1TssSupervisorDkGroupUsername, false);
     }
 
     public static String getUserDataL1TssTraineeDkGroupUsername() {
-        return getProperty(sUserDataL1TssTraineeDKGroupUsername, false);
+        return getProperty(sUserDataL1TssTraineeDkGroupUsername, false);
     }
 
     public static String getUserDataL2TssInvestigatorDkGroupUsername() {
-        return getProperty(sUserDataL2TssInvestigatorDKGroupUsername, false);
+        return getProperty(sUserDataL2TssInvestigatorDkGroupUsername, false);
     }
 
     public static String getUserDataL2TssSupervisorDkGroupUsername() {
-        return getProperty(sUserDataL2TssSupervisorDKGroupUsername, false);
+        return getProperty(sUserDataL2TssSupervisorDkGroupUsername, false);
     }
 
     public static String getUserDataL2TssTraineeDkGroupUsername() {
-        return getProperty(sUserDataL2TssTraineeDKGroupUsername, false);
+        return getProperty(sUserDataL2TssTraineeDkGroupUsername, false);
     }
 
     public static String getUserDataL3TssSanctionInvestigatorDkGroupUsername() {
@@ -693,13 +693,8 @@ public class Config {
         return getProperty(sUserDataCplAdministratorRoleUsername, false);
     }
 
-    // Investigator + CPL
     public static String getUserDataL3SanctionInvestigatorAndCplRequestorRoleUsername() {
         return getProperty(sUserDataL3SanctionInvestigatorAndCplRequestorRoleUsername, false);
-    }
-
-    public static String getUserDataL3FraudInvestigatorAndCplRequestorRoleUsername() {
-        return getProperty(sUserDataL3FraudInvestigatorAndCplRequestorRoleUsername, false);
     }
 
     // Lost Email Manager
@@ -718,14 +713,6 @@ public class Config {
 
     public static String getUserDataL3TssFraudInvestigatorSeRoleUsername() {
         return getProperty(sUserDataL3TssFraudInvestigatorSeRoleUsername, false);
-    }
-
-    public static String getUserDataL3TssSanctionInvestigatorDkRoleUsername() {
-        return getProperty(sUserDataL3TssSanctionInvestigatorDkRoleUsername, false);
-    }
-
-    public static String getUserDataL3TssFraudInvestigatorDkRoleUsername() {
-        return getProperty(sUserDataL3TssFraudInvestigatorDkRoleUsername, false);
     }
 
     public static String getUserDataL3TssSanctionInvestigatorFiRoleUsername() {

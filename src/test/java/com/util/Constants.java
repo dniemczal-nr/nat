@@ -152,12 +152,12 @@ public class Constants {
     public static final String sUserDataL3FraudTraineeRoleUsername = "userDataL3FraudTraineeRoleUsername";
 
     // DK
-    public static final String sUserDataL1TssInvestigatorDKGroupUsername = "userDataL1TssInvestigatorDkGroupUsername";
-    public static final String sUserDataL1TssSupervisorDKGroupUsername = "userDataL1TssSupervisorDkGroupUsername";
-    public static final String sUserDataL1TssTraineeDKGroupUsername = "userDataL1TssTraineeDkGroupUsername";
-    public static final String sUserDataL2TssInvestigatorDKGroupUsername = "userDataL2TssInvestigatorDkGroupUsername";
-    public static final String sUserDataL2TssSupervisorDKGroupUsername = "userDataL2TssSupervisorDkGroupUsername";
-    public static final String sUserDataL2TssTraineeDKGroupUsername = "userDataL2TssTraineeDkGroupUsername";
+    public static final String sUserDataL1TssInvestigatorDkGroupUsername = "userDataL1TssInvestigatorDkGroupUsername";
+    public static final String sUserDataL1TssSupervisorDkGroupUsername = "userDataL1TssSupervisorDkGroupUsername";
+    public static final String sUserDataL1TssTraineeDkGroupUsername = "userDataL1TssTraineeDkGroupUsername";
+    public static final String sUserDataL2TssInvestigatorDkGroupUsername = "userDataL2TssInvestigatorDkGroupUsername";
+    public static final String sUserDataL2TssSupervisorDkGroupUsername = "userDataL2TssSupervisorDkGroupUsername";
+    public static final String sUserDataL2TssTraineeDkGroupUsername = "userDataL2TssTraineeDkGroupUsername";
     public static final String sUserDataL3TssSanctionInvestigatorDkGroupUsername =
             "userDataL3TssSanctionInvestigatorDkGroupUsername";
     public static final String sUserDataL3TssFraudInvestigatorDkGroupUsername =
@@ -257,12 +257,8 @@ public class Constants {
     // CPL
     public static final String sUserDataCplRequestorRoleUsername = "userDataCplRequestorRoleUsername";
     public static final String sUserDataCplAdministratorRoleUsername = "userDataCplAdministratorRoleUsername";
-
-    // Investigator + CPL
     public static final String sUserDataL3SanctionInvestigatorAndCplRequestorRoleUsername =
             "userDataL3SanctionInvestigatorAndCplRequestorRoleUsername";
-    public static final String sUserDataL3FraudInvestigatorAndCplRequestorRoleUsername =
-            "userDataL3FraudInvestigatorAndCplRequestorRoleUsername";
 
     // Lost Email Manager
     public static final String sUserDataLostEmailManagerRoleUsername = "userDataLostEmailManagerRoleUsername";
@@ -274,10 +270,6 @@ public class Constants {
             "userDataL3TssSanctionInvestigatorSeRoleUsername";
     public static final String sUserDataL3TssFraudInvestigatorSeRoleUsername =
             "userDataL3TssFraudInvestigatorSeRoleUsername";
-    public static final String sUserDataL3TssSanctionInvestigatorDkRoleUsername =
-            "userDataL3TssSanctionInvestigatorDkRoleUsername";
-    public static final String sUserDataL3TssFraudInvestigatorDkRoleUsername =
-            "userDataL3TssFraudInvestigatorDkRoleUsername";
     public static final String sUserDataL3TssSanctionInvestigatorFiRoleUsername =
             "userDataL3TssSanctionInvestigatorFiRoleUsername";
     public static final String sUserDataL3TssFraudInvestigatorFiRoleUsername =
