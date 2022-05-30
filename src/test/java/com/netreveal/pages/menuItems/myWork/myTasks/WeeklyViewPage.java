@@ -323,6 +323,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         editableDescriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateTaskButton);
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {

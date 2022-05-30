@@ -1255,6 +1255,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return utils.isElementPresent(By.xpath(path));
             } else {
                 while (isNextPagePresent) {
+                    try {
+                        Thread.sleep(2000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
                     if (utils.isElementPresent(By.xpath(path))) {
                         return utils.isElementPresent(By.xpath(path));
                     }
@@ -1277,6 +1282,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(caseNameFilterCell);
         caseNameFilterCell.clear();
         String caseName = scenarioDataContainer.getValue("caseName");
+        System.out.println("caseName: " + caseName);
         if (caseName.length() > 25) {
             caseName = caseName.substring(0, 24);
         }

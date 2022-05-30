@@ -934,8 +934,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void findCustomerByName(String customerName) {
         waits.waitForElementVisibility(customerNameField);
-        customerIdField.clear();
-        customerIdField.sendKeys(customerName);
+        customerNameField.clear();
+        customerNameField.sendKeys(customerName);
         searchButton.click();
     }
 

@@ -33,4 +33,4 @@ Feature: Permissions - 083 - Case - Link a Customer
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |
+#      | test_analyste_lab          |

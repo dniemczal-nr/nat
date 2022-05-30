@@ -122,6 +122,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void clickMarkAsDoneHyperlink() {
         waits.waitForElementToBeClickableAndClick(markAsDoneHyperlink);
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public void accessFirstTaskDetails() {
@@ -148,6 +149,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void clickMarkAsToDoHyperlink() {
         waits.waitForElementToBeClickableAndClick(markAsToDoHyperlink);
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public void updateTaskDescription() {

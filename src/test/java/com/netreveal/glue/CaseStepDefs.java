@@ -550,7 +550,7 @@ public class CaseStepDefs {
     @Then("^I assert that selected Case is linked to Task on Case Details Page$")
     public void iAssertThatSelectedCaseIsLinkedToTaskOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isRememberedCaseLinkedToTask()).isTrue();
+        assertThat(caseDetailsPage.verifyCaseCreatedSuccessfully()).isTrue();
     }
 
     @When("^I add a Task if there is no Task added on Case Details Page$")
