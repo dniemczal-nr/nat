@@ -2210,4 +2210,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         iWaitForProcessingEnd();
     }
+
+    @When("^I do not see link with text: \"([^\"]*)\"$")
+    public void iDoNotSeeLinkWithText(String text) throws Throwable {
+        String xpath = ".//a[text()='" + text + "']";
+        if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
+            throw new Exception(text + " was found while it should not be available.");
+        }
+        iWaitForProcessingEnd();
+    }
 }
