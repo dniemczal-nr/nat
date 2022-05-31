@@ -505,6 +505,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         boolean isNextPagePresent = utils.isElementPresent(
                 driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
         while (isNextPagePresent) {
+            Thread.sleep(3000);
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
             }
