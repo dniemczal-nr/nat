@@ -32,4 +32,4 @@ Feature: Project Specific - 129 - ID&V Investigator 'Assign to me' actions can b
 
     Examples:
       | user                 | id           |
-      | test-cddinvestigator | CDDIDV149874 |
+      | test-cddinvestigator | CDDIDV239557 |
