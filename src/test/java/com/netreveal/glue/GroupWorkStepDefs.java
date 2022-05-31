@@ -93,8 +93,8 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @When("^I am searching for all alerts in status \"(.*)\" and type \"(.*)\" on All Alerts Page$")
-    public void iAmSearchingForAllAlertsInStatusAndType(String status, String type) {
+    @When("^I search for all alerts in status \"([^\"]*)\" and types \"([^\"]*)\" on All Alerts Page$")
+    public void iSearchForAllAlertsInStatusAndType(String status, String type) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField("A%");
