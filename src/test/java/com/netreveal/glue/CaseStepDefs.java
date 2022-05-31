@@ -455,6 +455,12 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.isRememberedCasePresent()).isTrue();
     }
 
+    @Then("^I assert that remembered Case Name is present on Case Details Page$")
+    public void iAssertThatRememberedCaseNameIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedCaseNamePresent()).isTrue();
+    }
+
     @Then("^I assert that remembered Case is not present on Case Details Page$")
     public void iAssertThatRememberedCaseIsNotPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

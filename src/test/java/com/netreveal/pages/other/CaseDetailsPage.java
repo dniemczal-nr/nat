@@ -1216,6 +1216,49 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
     }
 
+    public boolean isRememberedCaseNamePresent() {
+        int i = 2;
+        Boolean found = false;
+        waits.waitForElementVisibility(casesSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String caseName = scenarioDataContainer.getValue("caseName");
+            System.out.println(caseName);
+            if (caseName.length() > 25) {
+                caseName = caseName.substring(0, 24);
+            }
+            waits.waitForElementVisibility(firstEntitiesRow);
+            String path = "//td[contains(@class,'ASSOC_CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
+            System.out.println(path);
+            boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
+            if (!isNextPagePresent) {
+                return utils.isElementPresent(By.xpath(path));
+            } else {
+                while (isNextPagePresent) {
+                    try {
+                        Thread.sleep(2000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    if (utils.isElementPresent(By.xpath(path))) {
+                        return utils.isElementPresent(By.xpath(path));
+                    }
+                    if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+                        nextPageButton.click();
+                        try {
+                            Thread.sleep(2000);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                    isNextPagePresent = utils.isElementPresent(nextPageButton);
+                }
+            }
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
     public void searchRememberedCaseUsingFilterCell() {
         waits.waitForElementVisibility(caseNameFilterCell);
         caseNameFilterCell.clear();
