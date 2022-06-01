@@ -31,5 +31,5 @@ Feature: Project Specific - 104 - Alert screen for ID&V review alerts
     And I see link with text: "Notes"
 
     Examples:
-      | user  | id |
-      | admin |    |
+      | user  | id           |
+      | admin | CDDIDV249632 |

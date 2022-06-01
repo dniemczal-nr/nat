@@ -2219,4 +2219,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         iWaitForProcessingEnd();
     }
+
+    @When("I see links with title: \"(.*)\"$")
+    public void iSeeLinksWithTitle(String title) {
+        By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElements(elementXpath);
+    }
+
+    @When("I see link with title: \"(.*)\"$")
+    public void iSeeLinkWithTitle(String title) {
+        By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath);
+    }
 }
