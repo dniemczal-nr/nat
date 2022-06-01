@@ -20,6 +20,7 @@ import java.io.*;
 import java.nio.file.Path;
 import java.sql.Timestamp;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
@@ -398,6 +399,9 @@ public class Utils extends BasePage<Utils> {
         return "30/04/2025";
     }
 
+    public String getCurrentDate() {
+        return LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/uuuu"));
+    }
 
     // GENERIC //
     public WebElement getSectionByName(String sectionName) {

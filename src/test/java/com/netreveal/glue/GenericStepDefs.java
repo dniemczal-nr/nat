@@ -952,7 +952,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "' and text()='" + value + "'] | .//div[@class='"
                 + fieldName + "']//a[contains(text(),'" + value + "')] | .//div[@class='"
                 + fieldName + "']//b[contains(text(),'" + value + "')] | .//tbody//tr/td[@class='"
-                + fieldName + "']//a[contains(text(),'" + value + "')]";
+                + fieldName + "']//a[contains(text(),'" + value + "')]" ;
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
@@ -964,8 +964,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("^I see current date value in field: \"([^\"]*)\"$")
+    public void iSeeAnyValueInFieldWithLabel(String fieldName) {
+        String currentDate = utils.getCurrentDate();
+        String xpath = ".//label[contains(text(),'" + fieldName + "')]"
+                + "//parent::span//following-sibling::span";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        assertThat(driver.findElement(By.xpath(xpath)).getText().contains(currentDate));
+    }
+
     @Then("^I do not see field: \"([^\"]*)\"$")
-    public void iDoNotSeeFieldWithGivenName(String fieldName) throws Throwable {
+    public void iDoNotSeeFieldWithGivenName(String fieldName) {
         iDoNotSeeFieldWithGivenName(fieldName, "");
     }
 
@@ -1228,6 +1237,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I do not see any value in element: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
+    public void iDoNotSeeValueInElementInRowInSection(String elementName, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        WebElement element = section.findElement(By.xpath(".//label[contains(text(),'" + elementName + "')]"
+                + "//parent::span//following-sibling::span/input"));
+        assertThat(element.getAttribute("value")).isEqualTo("");
+    }
+
     @Then("^I see selected radio button with id: \"([^\"]*)\"$")
     public void iSeeSelectedRadioButtonWithId(String radioId) {
         WebElement radiobutton = driver.findElement(By.id(radioId));
@@ -1257,6 +1274,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         for (WebElement currentRow : column.findElements(By.xpath("./../following-sibling::tr"))) {
             String text = currentRow.findElement(By.xpath(".//td[" + columnNo + "]")).getText();
             assertThat(text.trim()).isEmpty();
+
+        }
+    }
+
+    @Then("^I do not see any value: \"([^\"]*)\" in column name: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    public void iDoNotSeeValueInColumnNameInRowInSection(String valueName, String columnName, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        WebElement column = waits.getElementWithWaitForElementVisibility(By.xpath(".//th[@scope='col' and contains(.,'"
+                + columnName + "')] | .//th[contains(.,'" + columnName + "')]"));
+
+        int columnNo = section.findElements(By.xpath(".//th[@scope='col' and contains(.,'"
+                + columnName + "')]/preceding-sibling::th | .//th[contains(.,'"
+                + columnName + "')]/preceding-sibling::th")).size() + 1;
+        for (WebElement currentRow : column.findElements(By.xpath("./../following-sibling::tr"))) {
+            String text = currentRow.findElement(By.xpath(".//td[" + columnNo + "]")).getText();
+            assertThat(text.trim()).doesNotContain(valueName);
 
         }
     }

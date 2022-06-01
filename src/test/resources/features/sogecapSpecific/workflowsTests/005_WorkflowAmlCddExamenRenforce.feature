@@ -2,7 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsWorkflow
-@SOG_004_WFAmlCddExamen
+@SOG_005_WFAmlCddReason
 @screenshot
 
 Feature: Sogecap Specific - 005 - Workflow Action Aml Cdd Reason - Closure of a manual alert Verification of Enhanced due diligence
