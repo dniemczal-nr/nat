@@ -18,7 +18,7 @@ Feature: Project Specific - 103 - ID&V new Customer Category Code - 'IDV-Review'
     And I click element by id: "EIMBHFS_OtherCustAttributesPartition"
     And I select value: "IDV-Review" from dropdown list with name: "CUSTOMER_CATEGORY_CODE"
     And I am searching for all customers
-    Then I see value: "IDV-Review" in field: " CUSTOMER_CATEGORY"
+    Then I see values: "IDV-Review" in field: " CUSTOMER_CATEGORY"
     When I select the first available Customer on Customers Page
     Then I see link with text: "Biographical Summary"
     And I see link with text: "ID&V"

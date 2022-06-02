@@ -2233,4 +2233,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath);
     }
+
+    @Then("^I see values: \"([^\"]*)\" in field: \"([^\"]*)\"$")
+    public void iSeeValuesInFieldWithLabel(String value, String fieldName) throws Throwable {
+        String xpath = ".//td[@class='"
+                + fieldName + "' and text()='" + value + "'] | .//td[contains(text(),'" + value + "')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        String convertedValue = utils.getOrConvertValue(value);
+        assertThat(driver.findElements(By.xpath(xpath)).contains(convertedValue));
+        iWaitForProcessingEnd();
+    }
 }
