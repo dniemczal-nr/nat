@@ -1088,6 +1088,14 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSave();
     }
 
+    @When("^I assign case to user \"(.*)\" on All Cases Page$")
+    public void iAssignCaseToUserOnAllCasesPage(String user) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.selectGroupToWhomCaseWillBeAssigned(user);
+        allCasesPage.fillCommentField();
+        allCasesPage.clickSave();
+    }
+
     @Then("^I assert that first Case is assigned to \"(.*)\" on All Cases Page$")
     public void iAssertThatFirstCaseIsAssignedToOnAllCasesPage(String user) {
         allCasesPage = AllCasesPage.initAllCasesPage();
