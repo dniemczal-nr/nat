@@ -29,5 +29,5 @@ Feature: Project Specific - 132 - QA2-8.3: "CFG-81002 unable to determine the ro
     And I see text: "Sanctions & PEP" in : " DOMAIN_CODE"
 
     Examples:
-      | user  | screen | id           |
-      | admin | Alerts | RT_1240_0001 |
+      | user  | screen | id        |
+      | admin | Alerts | RT_1240_% |
