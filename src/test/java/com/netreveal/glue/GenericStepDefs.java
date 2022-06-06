@@ -2243,4 +2243,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElements(By.xpath(xpath)).contains(convertedValue));
         iWaitForProcessingEnd();
     }
+
+    @When("I clear and enter with alertid: \"(.*)\"$")
+    public void iClearAndEnterWithAlertid(String alertid) throws Throwable {
+        By elementXpath = By.xpath("//input[@title='Alert Identifier']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+        String all = Keys.chord(Keys.CONTROL, "a");
+        driver.findElement(elementXpath).sendKeys(all);
+        driver.findElement(elementXpath).clear();
+        driver.findElement(elementXpath).sendKeys(alertid);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I clear field alertid$")
+    public void iClearFieldAlertid() throws Throwable {
+        By elementXpath = By.xpath("//input[@title='Alert Identifier']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+        String all = Keys.chord(Keys.CONTROL, "a");
+        driver.findElement(elementXpath).sendKeys(all);
+        driver.findElement(elementXpath).clear();
+        iWaitForProcessingEnd();
+    }
 }

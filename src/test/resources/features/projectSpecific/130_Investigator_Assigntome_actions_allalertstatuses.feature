@@ -23,6 +23,7 @@ Feature: Project Specific - 130 - ID&V Investigator 'Assign to me' actions can b
     And I am searching for all alerts on All Alerts Page
     And I select the first available link on customer All Alerts Page
     And I click on link with text: "Alerts"
+    And I clear and enter with alertid: "<id>"
     Then I see value: "Assign to me" in field: " ASSIGNED_TO"
     And I see link with text: "Assign to me"
     When I click on link with text: "Open CDD/KYC Alerts"
