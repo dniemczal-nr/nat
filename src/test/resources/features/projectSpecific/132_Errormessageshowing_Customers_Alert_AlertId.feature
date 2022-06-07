@@ -20,7 +20,7 @@ Feature: Project Specific - 132 - QA2-8.3: "CFG-81002 unable to determine the ro
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     And I click on link with text: "<screen>"
-    And I clear field alertid
+    And I clear field Alert Identifier
     Then I see links with title: "Alert Identifier"
     When I click on link with text: "Open CDD/KYC Alerts"
     And I see text: "CDD - Customer Acceptance" in : " DOMAIN_CODE"
