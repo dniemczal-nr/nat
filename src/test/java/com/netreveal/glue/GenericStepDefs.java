@@ -2256,8 +2256,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I clear field alertid$")
-    public void iClearFieldAlertid() throws Throwable {
+    @When("^I clear field Alert Identifier$")
+    public void iClearFieldAlertidentifier() throws Throwable {
         By elementXpath = By.xpath("//input[@title='Alert Identifier']");
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath).click();
