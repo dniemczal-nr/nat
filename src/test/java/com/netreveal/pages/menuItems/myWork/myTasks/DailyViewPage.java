@@ -16,6 +16,9 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//span[contains(text(),'Save')]")
+    private WebElement saveButtonSecond;
+
     @FindBy(xpath = "(//table[contains(@id,'EIM_ListTask_listTable')]/tbody//label)[1]")
     private WebElement firstTaskCheckbox;
 
@@ -122,6 +125,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void clickMarkAsDoneHyperlink() {
         waits.waitForElementToBeClickableAndClick(markAsDoneHyperlink);
+        waits.waitForElementToBeClickableAndClick(saveButtonSecond);
     }
 
     public void accessFirstTaskDetails() {
@@ -148,6 +152,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void clickMarkAsToDoHyperlink() {
         waits.waitForElementToBeClickableAndClick(markAsToDoHyperlink);
+        waits.waitForElementToBeClickableAndClick(saveButtonSecond);
     }
 
     public void updateTaskDescription() {

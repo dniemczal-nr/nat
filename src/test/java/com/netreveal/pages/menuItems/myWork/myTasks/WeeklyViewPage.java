@@ -16,6 +16,9 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//span[contains(text(),'Save')]")
+    private WebElement saveButtonSecond;
+
     @FindBy(xpath = "//textarea[contains(@id,'TaskDescription')]")
     private WebElement descriptionField;
 
@@ -323,7 +326,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         editableDescriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateTaskButton);
-        waits.waitForElementToBeClickableAndClick(saveButton);
+        waits.waitForElementToBeClickableAndClick(saveButtonSecond);
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {
