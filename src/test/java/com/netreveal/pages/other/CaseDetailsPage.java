@@ -1222,6 +1222,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         int i = 2;
         Boolean found = false;
         waits.waitForElementVisibility(casesSection);
+        waits.waitForProcessingToFinish(processingTable);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
@@ -1239,6 +1240,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             } else {
                 while (isNextPagePresent) {
                     try {
+                        waits.waitForProcessingToFinish(processingTable);
                         Thread.sleep(2000);
                     } catch (InterruptedException e) {
                         e.printStackTrace();
@@ -1249,6 +1251,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                     if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
                         nextPageButton.click();
                         try {
+                            waits.waitForProcessingToFinish(processingTable);
                             Thread.sleep(2000);
                         } catch (InterruptedException e) {
                             e.printStackTrace();
