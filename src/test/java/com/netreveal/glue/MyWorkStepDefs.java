@@ -56,6 +56,7 @@ public class MyWorkStepDefs {
     @When("^I am providing and submitting a search criteria on Create Alert:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
