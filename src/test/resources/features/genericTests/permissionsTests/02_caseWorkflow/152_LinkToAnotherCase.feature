@@ -26,9 +26,9 @@ Feature: Permissions - 152 - Case - Link to Another Case
     Then I assert that remembered Case Name is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |
