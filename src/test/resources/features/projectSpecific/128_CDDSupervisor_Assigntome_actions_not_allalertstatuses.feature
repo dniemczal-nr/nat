@@ -27,7 +27,7 @@ Feature: Project Specific - 128 - ID&V Investigator 'Assign to me' actions is no
     When I click on link with text: "Open CDD/KYC Alerts"
     Then I do not see link with text: "Assign to me"
     And I click on link with text: "Summary"
-    And I click element by id: "EIMBHFS_CustomerAlertsListtab"
+    And I click element by id: "EIM_CustomerAlertsListtab"
     Then I do not see link with text: "Assign to me"
 
     Examples:
