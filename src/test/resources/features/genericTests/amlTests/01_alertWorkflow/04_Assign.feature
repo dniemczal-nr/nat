@@ -21,7 +21,7 @@ Feature: AML - 004 - Alert - Assign an Alert
       | Active/Inactive | Active     |
       | Status          | New        |
     And I assign first not locked Alert to me (using hyperlink) on Alert Details Page
-    Then I assert that Alert status is "Assigned" on Alert Details Page
+    Then I assert that Alert status is "Under investigation" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
     Then I assert that Alert is assigned to user "<user>" on Alert Details Page
 
