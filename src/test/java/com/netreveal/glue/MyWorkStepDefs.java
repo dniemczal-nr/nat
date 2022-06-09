@@ -71,6 +71,7 @@ public class MyWorkStepDefs {
 
     @When("^I make sure that Search My Alerts section is maximized$")
     public void iMakeSureThatSearchMyAlertsSectionIsMaximized() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
         assertThat(myAlertsPage.isSearchForMyAlertsMaximized()).isTrue();
     }
 
