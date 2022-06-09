@@ -19,10 +19,11 @@ Feature: Sogecap Specific - 005 - Workflow Action Aml Cdd Reason - Closure of a 
     When I search for all alerts in status "Under investigation" and types "AML" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Under investigation" on Alert Details Page
+    When I click on tab with label: "Alert Management"
     And I see value: "Enhanced due diligence" in text field: "EnhancedDueDiligenceFlag"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alert"
-    Then I see value: "Enhanced due diligence" in text field: "EIM_AlertsSearch__ENHANCED_DUE_DILIGENCE_FLAG"
+    Then I see value: "Enhanced due diligence" in text field: "EnhancedDueDiligenceFlag"
     When I search for all alerts in status "Under investigation" and types "CDD" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Under investigation" on Alert Details Page

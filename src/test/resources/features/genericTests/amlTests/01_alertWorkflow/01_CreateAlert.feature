@@ -17,13 +17,13 @@ Feature: AML - 001 - Alert - Create an Alert
       | field             | value                     |
       | Assignment        | <user>                    |
       | Type/Sub-Type     | AML - Suspicious Activity |
-      | Description       | BEST                      |
-      | Organization Unit | Head Office               |
+      | Description       | BEAST                     |
+      | Organization Unit | NON VIP                   |
       | Score             | 55                        |
     Then I assert that Alert is created on Alert Details Page
-    And I assert that Alert status is "Assigned" on Alert Details Page
+    And I assert that Alert status is "Under investigation" on Alert Details Page
 
     Examples:
-      | user                       |
-      | admin                      |
-      | test_analyste_lab          |
+      | user              |
+      | admin             |
+      | test_analyste_lab |
