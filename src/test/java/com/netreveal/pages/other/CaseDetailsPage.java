@@ -724,6 +724,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedAssociatedPartyPresent() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(associatedPartySection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
@@ -737,8 +738,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return utils.isElementPresent(By.xpath(path));
             } else {
                 while (isNextPagePresent) {
+                    waits.waitForProcessingToFinish(processingTable);
                     try {
-                        Thread.sleep(1000);
+                        Thread.sleep(2000);
                     } catch (InterruptedException e) {
                         e.printStackTrace();
                     }
