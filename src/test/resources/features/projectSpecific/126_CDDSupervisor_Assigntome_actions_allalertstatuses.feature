@@ -24,12 +24,12 @@ Feature: Project Specific - 126 - CDD Supervisor 'Assign to me' actions can be p
     Then I see links with text: "Assign to me"
     When I select the first available link on customer All Alerts Page
     And I click on link with text: "Alerts"
-    And I clear field Alert Identifier
+    And I clear and enter with alertid: "C"
     Then I see link with text: "Assign to me"
     When I click on link with text: "Open CDD/KYC Alerts"
     Then I see link with text: "Assign to me"
     And I click on link with text: "Summary"
-    And I click on link with text: "Alerts"
+    And I click on link navigate to Page
     Then I see link with text: "Assign to me"
 
 

@@ -38,5 +38,4 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
       | admin                | AML Investigator |
       | test-wlminvestigator | AML Investigator |
       | test-wlmsupervisor   | AML Investigator |
-      | test-cddinvestigator | AML Investigator |
       | test-cddsupervisor   | AML Investigator |

@@ -2099,7 +2099,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on link navigate to Page$")
     public void iClickOnLinkNavigateToPage() {
-        By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a | //table/tbody/tr[2]/td[1]/a");
+        By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a | //table/tbody/tr[2]/td[1]/a | " +
+                "//div[@id='outerSectionAMLCUST_ReportingTransactionSummary']//a[text()='Alerts']");
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
