@@ -1,8 +1,9 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_195_ChangeRelationshipTypeOfCustomerToCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @GEN_195_ChangeRelationshipTypeOfCustomerToCustomer
+@ignore
 
 
 Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to Customer
