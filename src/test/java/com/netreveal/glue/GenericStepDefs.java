@@ -2099,8 +2099,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on link navigate to Page$")
     public void iClickOnLinkNavigateToPage() throws Throwable {
-        By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a | //table/tbody/tr[2]/td[1]/a | "
-                + "//div[@id='outerSectionAMLCUST_ReportingTransactionSummary']//a[text()='Alerts']");
+        By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a | //table/tbody/tr[2]/td[1]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
@@ -2266,6 +2265,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String all = Keys.chord(Keys.CONTROL, "a");
         driver.findElement(elementXpath).sendKeys(all);
         driver.findElement(elementXpath).clear();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Alert button on Summary Page$")
+    public void iClickOnSummaryAlert() throws Throwable {
+        By elementXpath = By.xpath("(//div[contains(concat('',normalize-space(@id),' '),'outerSectionAMLCUST')]//a)[2]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
 }

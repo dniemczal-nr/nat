@@ -30,7 +30,7 @@ Feature: Project Specific - 130 - ID&V Investigator 'Assign to me' actions can b
     Then I see value: "Assign to me" in field: " ASSIGNED_TO"
     And I see link with text: "Assign to me"
     When I click on link with text: "Summary"
-    And I click on link navigate to Page
+    And I click on Alert button on Summary Page
     Then I see value: "Assign to me" in field: " ASSIGNED_TO"
     And I see link with text: "Assign to me"
 

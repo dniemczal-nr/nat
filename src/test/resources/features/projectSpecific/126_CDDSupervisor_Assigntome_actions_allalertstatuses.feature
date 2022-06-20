@@ -29,7 +29,7 @@ Feature: Project Specific - 126 - CDD Supervisor 'Assign to me' actions can be p
     When I click on link with text: "Open CDD/KYC Alerts"
     Then I see link with text: "Assign to me"
     And I click on link with text: "Summary"
-    And I click on link navigate to Page
+    And I click on Alert button on Summary Page
     Then I see link with text: "Assign to me"
 
 
