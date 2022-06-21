@@ -2270,7 +2270,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on Alert button on Summary Page$")
     public void iClickOnSummaryAlert() throws Throwable {
-        By elementXpath = By.xpath("(//div[contains(concat('',normalize-space(@id),' '),'outerSectionAMLCUST')]//a)[2]");
+        By elementXpath = By.xpath(""
+                + "(//div[contains(concat('',normalize-space(@id),' '),'outerSectionAMLCUST')]//a)[2]");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
