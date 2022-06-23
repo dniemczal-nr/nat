@@ -18,6 +18,8 @@ Feature: Project Specific - 136 - Wrong values of reason dropdowns when selectin
     And I enter value: "<id>" to text field with Id: "EIM_AlertsSearch__EIM_SearchAlertId"
     And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - ODD" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "Under Investigation" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I click element with label: "Recommend to Accept"
