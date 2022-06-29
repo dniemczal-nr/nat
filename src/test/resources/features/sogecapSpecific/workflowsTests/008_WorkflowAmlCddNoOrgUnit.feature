@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@SOG_004_WFClotureeDS" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SOG_008_WFOrgUnit" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsWorkflow
@@ -14,8 +14,8 @@ Feature: Sogecap Specific - 008 - Workflow Action Creation Manual Alert Organisa
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->Create Alert"
-    Then I see value: "VIP" in dropdown field: "ORGUNIT_ID"
-    And I see value: "NON VIP" in dropdown field: "ORGUNIT_ID"
+    Then I see value: "NON VIP" in field: "ORGUNIT_ID"
+    And I see value: "VIP" in field: "ORGUNIT_ID"
     When I fill description: "An alert description" and score: "1"
     Then I see successfully created or assigned Manual Alert with alert ID, status: "Under investigation" and description on Manual Alert Details screen
 

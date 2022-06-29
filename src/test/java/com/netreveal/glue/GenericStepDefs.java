@@ -1789,6 +1789,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("^I see field: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    public void iSeeFieldInSection(String text, String sectionName) throws Throwable {
+        String xpath = " .//span/label[contains(text(),'" + text + "')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        String convertedValue = utils.getOrConvertValue(text);
+        if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
+            if (!driver.findElement(By.xpath(".//input[@name='" + sectionName + "']/ancestor::span | .//h3/a[text()='"
+                    + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='" + sectionName + "] | .//div[@class='"
+                    + sectionName + "'] | .//div[contains(@id,'" + sectionName + "')]")).getText()
+                    .contains(convertedValue)) {
+                assertThat(driver.findElement(By.xpath(xpath)).getAttribute(text)).contains(convertedValue);
+            }
+        }
+    }
+
     @When("^I see html attribute: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeHtmlAttributeInField(String attribute, String fieldName) {
         String xpath = ".//input[@type='text' or @type='password'][@name='"
