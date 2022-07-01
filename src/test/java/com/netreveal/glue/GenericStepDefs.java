@@ -1315,6 +1315,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(warningMessage);
     }
 
+    @Then("^I do not see error containing message: \"([^\"]*)\"$")
+    public void iDoNotSeeErrorMessageWithText(String errorMessage) {
+        String xpath = ".//div[contains(@class, 'error')] | .//span[@class='validationError']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        assertThat(driver.findElement(By.xpath(xpath)).getText()).doesNotContain(errorMessage);
+    }
+
     @When("^I wait here for: \"([^\"]*)\" seconds$")
     public void iWaitHereForSeconds(String time) throws Throwable {
         Thread.sleep(1000 * Integer.parseInt(time));

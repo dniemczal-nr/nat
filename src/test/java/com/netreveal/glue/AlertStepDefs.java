@@ -41,6 +41,18 @@ public class AlertStepDefs {
         createAlertStepTwoPage.clickNextPageButton();
     }
 
+    @When("^I fill type: \"(.*)\" description: \"(.*)\" and score: \"(.*)\"")
+    public void iFillDescriptionAndScore(String type, String description, String score) {
+        createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
+        createAlertStepOnePage.fillAlertDescription();
+        createAlertStepOnePage.fillAlertDescription(description);
+        createAlertStepOnePage.clickNextPageButton();
+        createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
+        createAlertStepTwoPage.fillScore(score);
+        createAlertStepTwoPage.fillDueDate();
+        createAlertStepTwoPage.clickNextPageButton();
+    }
+
     @Then("^I assert that I can not go to Alert Details Page by clicking Alert Identifier$")
     public void iAssertThatICanNotGoToAlertDetailsPageByClickingAlertIdentifier() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
