@@ -21,8 +21,8 @@ Feature: Project Specific - 139 - CDD_Customer_records_ordered_by_PartnerType(As
 
     Examples:
       | user  | customerType | partnerType | organizationUnit |
-      | admin | Personal     | Chain       |                  |
-      | admin | Personal     | Core        |                  |
-      | admin | Personal     | Home        |                  |
-      | admin | Personal     | MPP         |                  |
+      | admin | Personal     | Chain       | Shared           |
+      | admin | Personal     | Core        | Shared           |
+      | admin | Personal     | Home        | Shared           |
+      | admin | Personal     | MPP         | Shared           |
 
