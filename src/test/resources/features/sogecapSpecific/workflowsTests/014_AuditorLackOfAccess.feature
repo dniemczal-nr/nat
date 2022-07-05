@@ -18,6 +18,7 @@ Feature: Sogecap Specific - 014 - Auditor Sanity Access Checks
     When I am on Main Menu
     And I open menu item: "Back Office->Operations"
     Then I assert that the title of the page contains: "<title>"
+    And I click browse button with name: "<string>" and upload file: "<string>"
 
     Examples:
       | user          |
