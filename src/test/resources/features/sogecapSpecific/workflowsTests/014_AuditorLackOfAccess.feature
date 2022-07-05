@@ -14,7 +14,7 @@ Feature: Sogecap Specific - 014 - Auditor Sanity Access Checks
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Policies"
-    Then I assert that the title of the page contains: "<title>"
+    Then I assert that the title of the page contains: "Policy Search"
     When I am on Main Menu
     And I open menu item: "Back Office->Operations"
     Then I assert that the title of the page contains: "<title>"
