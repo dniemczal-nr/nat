@@ -19,11 +19,11 @@ Feature: NetReveal Menu Items test for Admin
       | My Work->My Alerts->My Active Alerts                                      | My Alerts                                           |
       | My Work->My Alerts->Create Alert                                          | Create Alert                                        |
 #      | My Work->Get Next Alert                                                   |                                                     |
-      | My Work->Get Next TF Alert                                                |                                                     |
+#      | My Work->Get Next TF Alert                                                |                                                     |
       | My Work->My Cases->My Active Cases                                        | My Cases                                            |
-      | My Work->My Cases->Create Case                                            | Create Case                                         |
-      | My Work->My Minor Groups->My Minor Groups                                 | My Minor Groups                                     |
-      | My Work->My Minor Groups->Create Minor Group                              | Create Minor Group                                  |
+#      | My Work->My Cases->Create Case                                            | Create Case                                         |
+#      | My Work->My Minor Groups->My Minor Groups                                 | My Minor Groups                                     |
+#      | My Work->My Minor Groups->Create Minor Group                              | Create Minor Group                                  |
       | My Work->My Tasks->Daily View                                             | My Tasks                                            |
       | My Work->My Tasks->Weekly View                                            | My Tasks                                            |
       | My Work->My Tasks->Overdue                                                | My Tasks                                            |
@@ -39,28 +39,30 @@ Feature: NetReveal Menu Items test for Admin
       | Group Work->All Alerts                                                    | Search Alerts                                       |
       | Group Work->Alerting Subjects                                             | Alerting Subjects                                   |
       | Group Work->All Cases                                                     | Search All Cases                                    |
-      | Group Work->All Minor Groups                                              | Search Minor Groups                                 |
+#      | Group Work->All Minor Groups                                              | Search Minor Groups                                 |
 #      | Group Work->Disclosures: Home                                             | Disclosures Home                           |
 #      | Group Work->All Disclosures                                               | Search Disclosures                         |
-#      | Group Work->All E-Files                                                   | Search E-Files                             |
+#      | Group Work->All E-Files                                                   | Search E-Files                                      |
 #      | Group Work->All E-Files->FinCEN                                           | Search E-Files                             |
 #      | Group Work->All E-Files->FinCEN SAR (2012)                                | Search E-Files                             |
-      | Group Work->Transaction Worklist                                          | Transaction Worklist                                |
-      | Group Work->All Screening Batches                                         | All Screening Batches                               |
+#      | Group Work->Transaction Worklist                                          | Transaction Worklist                                |
+#      | Group Work->All Screening Batches                                         | All Screening Batches                               |
 
-      | Back Office->Subjects->Customers                                          | Search Subjects                                     |
-      | Back Office->Subjects->Associated Parties                                 | Search Subjects                                     |
+      | Back Office->Customers                                                    | Search Subjects                                     |
+#      | Back Office->Subjects->Associated Parties                                 | Search Subjects                                     |
       | Back Office->Subjects->Counterparties                                     | Search Subjects                                     |
       | Back Office->Accounts                                                     | Search Accounts                                     |
       | Back Office->Transactions                                                 | Search Transactions                                 |
-#      | Back Office->Policies                                                     | Insurance Investigator: Policy Search |
+      | Back Office->Policies                                                     | Policy Search                                       |
+      | Back Office->Operations                                                   | Operation Search                                    |
+
 
       | Dashboards->Customer Risk Dashboard                                       | Customer Risk Dashboard                             |
       | Dashboards->Alerts Dashboard                                              | Alerts Dashboard                                    |
       | Dashboards->Cases Dashboard                                               | Cases Dashboard                                     |
-      | Dashboards->Transaction Filtering MIS                                     | MIS Report: Transaction Filtering                   |
-      | Dashboards->Transaction Filtering MIS Alerts                              | MIS Alerts Report: Transaction Filtering            |
-      | Dashboards->Sanction & PEP MIS Alerts                                     | Sanction & PEP MIS                                  |
+#      | Dashboards->Transaction Filtering MIS                                     | MIS Report: Transaction Filtering                   |
+#      | Dashboards->Transaction Filtering MIS Alerts                              | MIS Alerts Report: Transaction Filtering            |
+#      | Dashboards->Sanction & PEP MIS Alerts                                     | Sanction & PEP MIS                                  |
 
       | Administration->Authentication->Users                                     | Users                                               |
       | Administration->Authentication->Create User                               | Create User                                         |
@@ -109,7 +111,7 @@ Feature: NetReveal Menu Items test for Admin
       | Administration->Operations->Tracing Parameters                            | Tracing Parameters                                  |
       | Administration->Operations->Database Release History                      | Database Release History                            |
       | Administration->Operations->Login Notices                                 | Login Notices                                       |
-      | Administration->Batch Process Monitor                                     | Batch Process Monitor                               |
+#      | Administration->Batch Process Monitor                                     | Batch Process Monitor                               |
       | Administration->Queuing and Routing->Manage Queues                        | Manage Queues                                       |
       | Administration->Queuing and Routing->Manage Subscribers                   | Manage Subscribers                                  |
       | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                                        |
@@ -135,49 +137,49 @@ Feature: NetReveal Menu Items test for Admin
       | Application Builder->Procedures                                           | Procedures List                                     |
       | Application Builder->Application Triggers                                 | Application Triggers                                |
 
-      | Workflow Configurator->Workflows                                          | Workflow Configurator                               |
+      | Workflow Configurator->Workflows                                          | Workflow List                                       |
       | Workflow Configurator->Import Workflows                                   | Workflow Import/Export                              |
-      | Workflow Configurator->Export Workflows                                   | Workflow Configurator                               |
-      | Workflow Configurator->Merge Workflows                                    | Workflow Configurator                               |
+      | Workflow Configurator->Export Workflows                                   | Workflow Export                                     |
+      | Workflow Configurator->Merge Workflows                                    | Workflow Merge                                      |
       | Workflow Configurator->Reload Workflows                                   |                                                     |
       | Workflow Configurator->Consistency Checking Tools                         | Consistency Checking Tools                          |
 
-      | Watchlist Manager->Lists->DowJones PFA                                    | Dow Jones List Manager                              |
+#      | Watchlist Manager->Lists->DowJones PFA                                    | Dow Jones List Manager                              |
 #      |Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager   |
 #      | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager |
 #      | Watchlist Manager->Lists->Factiva                                         | Dow Jones List Manager  |
 #      | Watchlist Manager->Lists->Accuity                                         | Accuity List Manager    |
-      | Watchlist Manager->Administration->Data Source Manager                    | DataSource Manager                                  |
-      | Watchlist Manager->Administration->Data Source Checks                     | Detection Check Manager                             |
-      | Watchlist Manager->Administration->Data Labels                            | Detection Manager                                   |
-      | Watchlist Manager->Administration->Export WLM config                      | Export WLM Configuration                            |
-      | Watchlist Manager->Administration->Import WLM config                      | Import WLM Configuration                            |
-      | Watchlist Manager->Administration->Check Reason Manager                   | Check Reason Manager                                |
-      | Watchlist Manager->Administration->Text Normalization Rule Sets           | Normalization Rule Sets                             |
-      | Watchlist Manager->Administration->Text Normalization Data Source Rules   | Text Normalization Data Source Rules                |
-      | Watchlist Manager->Administration->Text Normalization Watch List Rules    | Text Normalization Watch List Rules                 |
-      | Watchlist Manager->Administration->Text Normalization Test                | Text Normalization Test                             |
+#      | Watchlist Manager->Administration->Data Source Manager                    | DataSource Manager                                  |
+#      | Watchlist Manager->Administration->Data Source Checks                     | Detection Check Manager                             |
+#      | Watchlist Manager->Administration->Data Labels                            | Detection Manager                                   |
+#      | Watchlist Manager->Administration->Export WLM config                      | Export WLM Configuration                            |
+#      | Watchlist Manager->Administration->Import WLM config                      | Import WLM Configuration                            |
+#      | Watchlist Manager->Administration->Check Reason Manager                   | Check Reason Manager                                |
+#      | Watchlist Manager->Administration->Text Normalization Rule Sets           | Normalization Rule Sets                             |
+#      | Watchlist Manager->Administration->Text Normalization Data Source Rules   | Text Normalization Data Source Rules                |
+#      | Watchlist Manager->Administration->Text Normalization Watch List Rules    | Text Normalization Watch List Rules                 |
+#      | Watchlist Manager->Administration->Text Normalization Test                | Text Normalization Test                             |
 #      | Watchlist Manager->Administration->WLM Metrics                            | WLM Metrics  |
-      | Watchlist Manager->Administration->WLM List Metrics                       | WLM Metrics List Report                             |
-      | Watchlist Manager->Administration->WLM Indexes Metrics                    | WLM Metrics                                         |
-      | Watchlist Manager->Administration->View Coverage Report                   | WLM Coverage Report                                 |
-      | Watchlist Manager->Administration->ReCalculate BO Screening Flag          | Calculate WLM BO Screening Flag                     |
-#      |Watchlist Manager->Business Areas->Business Area Listing                  | Business Area Listing                               |
+#      | Watchlist Manager->Administration->WLM List Metrics                       | WLM Metrics List Report                             |
+#      | Watchlist Manager->Administration->WLM Indexes Metrics                    | WLM Metrics                                         |
+#      | Watchlist Manager->Administration->View Coverage Report                   | WLM Coverage Report                                 |
+#      | Watchlist Manager->Administration->ReCalculate BO Screening Flag          | Calculate WLM BO Screening Flag                     |
+#      | Watchlist Manager->Business Areas->Business Area Listing                  | Business Area Listing                               |
 #      | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area                                |
 #      | Watchlist Manager->Processing->Single Lookup                              | Single Lookup  |
-      | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                                    |
-      | Watchlist Manager->Processing->Business Area processing                   | Business Area Processing                            |
+#      | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                                    |
+#      | Watchlist Manager->Processing->Business Area processing                   | Business Area Processing                            |
 #      | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing  | WLM Validation processing  |
 #      | Watchlist Manager->Processing->WLM Validation->WLM Validation Results     | WLM Validation processing  |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Rules                 | Match Exclusion Rules                               |
-      | Watchlist Manager->Match Exclusion->Recorded Match Exclusions             | Recorded Match Exclusions                           |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Groups                | Match Exclusion Groups                              |
-      | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration  |                                                     |
-      | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration  | Export Match Exclusion Configuration                |
-      | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration  | Import Match Exclusion Configuration                |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker          | Match Exclusion Rule Checker                        |
-      | Watchlist Manager->Ad hoc Lookup                                          | Ad hoc Lookup                                       |
-      | Watchlist Manager->Email Admin Table                                      | Email Request Admin Table                           |
+#      | Watchlist Manager->Match Exclusion->Match Exclusion Rules                 | Match Exclusion Rules                               |
+#      | Watchlist Manager->Match Exclusion->Recorded Match Exclusions             | Recorded Match Exclusions                           |
+#      | Watchlist Manager->Match Exclusion->Match Exclusion Groups                | Match Exclusion Groups                              |
+#      | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration  |                                                     |
+#      | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration  | Export Match Exclusion Configuration                |
+#      | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration  | Import Match Exclusion Configuration                |
+#      | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker          | Match Exclusion Rule Checker                        |
+#      | Watchlist Manager->Ad hoc Lookup                                          | Ad hoc Lookup                                       |
+#      | Watchlist Manager->Email Admin Table                                      | Email Request Admin Table                           |
 
 #      | Scenario Manager->Scenario Manager                                        | Configurations                             |
 #      | Scenario Manager->Scenario Manager Lists                                  | Top Level Configurations                   |

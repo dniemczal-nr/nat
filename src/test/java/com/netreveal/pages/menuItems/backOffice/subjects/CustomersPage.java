@@ -22,6 +22,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//input[contains(@id,'SearchCustomerSourceRefId')]")
     private WebElement customerIdField;
 
+    @FindBy(xpath = "//input[contains(@id,'SearchCustomerName')]")
+    private WebElement customerNameField;
+
     @FindBy(xpath = "//span[contains(@id,'CreateNewAlertLinkCustomer')]/img")
     private WebElement addAlertIconInOpenAmlAlertsTab;
 
@@ -113,6 +116,13 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
+        searchButton.click();
+    }
+
+    public void findCustomerByName(String customerId) {
+        waits.waitForElementVisibility(customerNameField);
+        customerNameField.clear();
+        customerNameField.sendKeys(customerId);
         searchButton.click();
     }
 
@@ -260,8 +270,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
+        System.out.println("Text: " + uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        dueDate.clear();
+        dueDate.click();
         dueDate.sendKeys(utils.getSampleDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -281,6 +294,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
         clickContinue();
+        dueDate.clear();
+        dueDate.click();
         dueDate.sendKeys(utils.getSampleDueDate());
         clickSave();
     }

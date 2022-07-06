@@ -19,20 +19,50 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement domainType;
 
+    @FindBy(xpath = "//select[contains(@id,'ORGANIZATION_UNIT')]")
+    private WebElement orgUnit;
+
+    @FindBy(xpath = "//select[contains(@id,'CASE_RISK')]")
+    private WebElement risk;
+
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    public void fillCreateCaseFields(CreateCase createCase) {
+    @FindBy(xpath = "//input[contains(@id,'DueDate')]")
+    private WebElement dueDate;
+
+    @FindBy(xpath = "//div[contains(@id,'datepicker')]//button[contains(text(),'Today')]")
+    private WebElement todayButton;
+
+    public void fillCreateCaseFieldsAml(CreateCase createCase) {
         waits.waitForElementVisibility(name);
         name.sendKeys(createCase.getName());
         waits.waitForElementVisibility(description);
         description.sendKeys(createCase.getDescription());
         waits.waitForElementVisibility(domainType);
         utils.selectElementByVisibleText(domainType, createCase.getDomainType());
+        waits.waitForElementVisibility(orgUnit);
+        utils.selectElementByVisibleText(orgUnit, createCase.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void fillCreateCaseFieldsWlm(CreateCase createCase) {
+        waits.waitForElementVisibility(name);
+        name.sendKeys(createCase.getName());
+        waits.waitForElementVisibility(description);
+        description.sendKeys(createCase.getDescription());
+        waits.waitForElementVisibility(domainType);
+        utils.selectElementByVisibleText(domainType, createCase.getDomainType());
+        waits.waitForElementVisibility(orgUnit);
+        utils.selectElementByVisibleText(orgUnit, createCase.getOrgUnit());
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        waits.waitForElementToBeClickableAndClick(dueDate);
+        waits.waitForElementToBeClickableAndClick(todayButton);
+        waits.waitForElementInvisibility(todayButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

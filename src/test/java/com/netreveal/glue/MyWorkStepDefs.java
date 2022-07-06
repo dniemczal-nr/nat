@@ -56,6 +56,7 @@ public class MyWorkStepDefs {
     @When("^I am providing and submitting a search criteria on Create Alert:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnCreateAlert(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
@@ -70,6 +71,7 @@ public class MyWorkStepDefs {
 
     @When("^I make sure that Search My Alerts section is maximized$")
     public void iMakeSureThatSearchMyAlertsSectionIsMaximized() {
+        myAlertsPage = MyAlertsPage.initMyAlertsPage();
         assertThat(myAlertsPage.isSearchForMyAlertsMaximized()).isTrue();
     }
 
@@ -136,7 +138,16 @@ public class MyWorkStepDefs {
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);
         createCasePage = CreateCasePage.initCreateCasePage();
-        createCasePage.fillCreateCaseFields(simpleSupport.getCreateCase());
+        createCasePage.fillCreateCaseFieldsAml(simpleSupport.getCreateCase());
+    }
+
+    @Then("^I create WLM case with following data and save:$")
+    public void iCreateWlmCaseWithFollowingDataAndSave(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFieldsWlm(simpleSupport.getCreateCase());
     }
 
     @When("^I am providing and submitting a search criteria on My Cases:$")
@@ -569,5 +580,11 @@ public class MyWorkStepDefs {
     public void iAssertThatTaskIsDelegatedToOnDelegatedTaskOverduePage(String delegation) {
         delegatedOverduePage = DelegatedOverduePage.initMyDelegatedTasksOverduePage();
         assertThat(delegatedOverduePage.isCorrectDelegationPresent(delegation)).isTrue();
+    }
+
+    @When("I click create case button on My Cases page")
+    public void iClickCreateCaseButtonOnMyCasesPage() {
+        myCasesPage = MyCasesPage.initMyCasesPage();
+        myCasesPage.clickCreateNewCaseButton();
     }
 }

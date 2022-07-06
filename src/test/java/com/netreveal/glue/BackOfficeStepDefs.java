@@ -1527,4 +1527,10 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartiesPage.isRememberedAssociatedPartyPresent()).isFalse();
     }
+
+    @When("I get Case Name on Case Details Page")
+    public void iGetCaseNameOnCaseDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.getCaseName();
+    }
 }
