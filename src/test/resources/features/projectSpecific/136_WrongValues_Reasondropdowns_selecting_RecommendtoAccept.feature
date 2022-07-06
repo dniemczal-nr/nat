@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_136_WrongValues_Reasondropdowns_selecting_RecommendtoAccept" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@All
 @NetRevealGenericPermissionsCdd
 @PRO_136_WrongValues_Reasondropdowns_selecting_RecommendtoAccept
 @BHFSGEP-4351

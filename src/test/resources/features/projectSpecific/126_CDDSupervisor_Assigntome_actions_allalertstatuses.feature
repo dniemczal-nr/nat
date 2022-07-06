@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_126_CDDSupervisor_Assigntome_actions_allalertstatuses" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@All
 @NetRevealGenericPermissionsCdd
 @PRO_126_CDDSupervisor_Assigntome_actions_allalertstatuses
 @BHFSGEP-3571

@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_134_Comparative_Information_for_Watchlist_Entry" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@All
 @NetRevealGenericPermissionsCdd
 @PRO_134_Comparative_Information_for_Watchlist_Entry
 @BHFSGEP-4516

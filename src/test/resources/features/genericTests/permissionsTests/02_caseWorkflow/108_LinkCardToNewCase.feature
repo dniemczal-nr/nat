@@ -2,6 +2,7 @@
 
 #@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_108_LinkCardToNewCase
 
 Feature:  Permissions - 108 - Case - Link Card to New Case

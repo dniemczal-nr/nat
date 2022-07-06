@@ -4,6 +4,7 @@
 
 #@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_036_LinkEmployeesToNewAlert
 @ignore
 

@@ -4,6 +4,7 @@
 
 #@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_062_MakeMainEmployee
 @ignore
 

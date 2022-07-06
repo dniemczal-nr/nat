@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@All
 @GEN_175_DeleteTask
 
 Feature:  Permissions - 175 - Tasks - Delete Task

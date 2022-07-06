@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_084_WLM_Checks_Config_DeltaSubjectName_DOB_CTRY_DJNonAppSanct"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@All
 @NetRevealGenericPermissionsCdd
 @PRO_084_WLM_Checks_Config_DeltaSubjectName_DOB_CTRY_DJNonAppSanct
 @BHFSGEP-1479

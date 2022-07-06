@@ -5,6 +5,7 @@
 
 #@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_112_LinkCardToExistingCase
 @ignore
 

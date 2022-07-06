@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_001_CreateAlert
 
 Feature: Permissions - 001 - Alert - Create Alert

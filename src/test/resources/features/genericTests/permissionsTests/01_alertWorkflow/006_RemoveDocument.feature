@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_006_RemoveDocument
 
 Feature: Permissions - 006 - Alert - Remove Document

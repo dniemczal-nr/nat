@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
+@All
 @GEN_170_ReopenMinorGroup
 
 Feature: Permissions - 170 - Minor Groups - Reopen Minor Group

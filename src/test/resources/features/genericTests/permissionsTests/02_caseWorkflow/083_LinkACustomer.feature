@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_083_LinkACustomer
 
 Feature: Permissions - 083 - Case - Link a Customer

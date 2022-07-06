@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
+@All
 @GEN_180_SendNotification
 
 Feature:  Permissions - 180 - Notifications - Send

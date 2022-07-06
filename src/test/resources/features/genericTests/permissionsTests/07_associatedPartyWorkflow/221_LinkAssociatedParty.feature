@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_221_LinkAssociatedParty
 
 Feature: Permissions - 221 - Associated Party - Link Associated Party

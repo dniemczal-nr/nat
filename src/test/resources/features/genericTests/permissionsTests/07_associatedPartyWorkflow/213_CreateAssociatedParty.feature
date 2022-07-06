@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_213_CreateAssociatedParty
 
 Feature: Permissions - 213 - Associated Party - Create Associated Party

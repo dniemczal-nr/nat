@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_123_Revisepermission_for_CDDSupervisor_Investigator" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@All
 @NetRevealGenericPermissionsCdd
 @PRO_123_Revisepermission_for_CDDSupervisor_Investigator
 @BHFSGEP-3696

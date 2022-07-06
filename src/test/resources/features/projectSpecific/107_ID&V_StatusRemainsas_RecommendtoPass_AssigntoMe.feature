@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_107_ID&V_StatusRemainsas_RecommendtoPass_AssigntoMe" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@All
 @NetRevealGenericPermissionsCdd
 @PRO_107_ID&V_StatusRemainsas_RecommendtoPass_AssigntoMe
 @BHFSGEP-3236

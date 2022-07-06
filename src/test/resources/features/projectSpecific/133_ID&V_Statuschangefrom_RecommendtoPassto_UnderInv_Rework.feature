@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_133_ID&V_Statuschangefrom_RecommendtoPassto_UnderInv_Rework" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@All
 @NetRevealGenericPermissionsCdd
 @PRO_133_ID&V_Statuschangefrom_RecommendtoPassto_UnderInv_Rework
 @BHFSGEP-0000

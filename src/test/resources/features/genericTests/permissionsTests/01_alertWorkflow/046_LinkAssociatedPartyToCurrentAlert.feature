@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_046_LinkAssociatedPartyToCurrentAlert
 
 Feature: Permissions - 046 - Alert - Link Associated Party To Current Alert

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_008_CreateAssociatedParty
 
 Feature: Permissions - 008 - Alert - Create Associated Party

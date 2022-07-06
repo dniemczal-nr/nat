@@ -4,6 +4,7 @@
 
 #@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_134_LinkAssociatedPartyToExistingCase
 @ignore
 

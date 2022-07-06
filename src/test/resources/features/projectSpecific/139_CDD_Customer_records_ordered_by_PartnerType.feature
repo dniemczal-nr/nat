@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_139_CDD_Customer_records_ordered_by_PartnerType" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@All
 @NetRevealGenericPermissionsCdd
 @PRO_139_CDD_Customer_records_ordered_by_PartnerType
 @BHFSGEP-1120

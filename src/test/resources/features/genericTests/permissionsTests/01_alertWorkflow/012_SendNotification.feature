@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_012_SendNotification
 
 Feature: Permissions - 012 - Alert - Send Notification

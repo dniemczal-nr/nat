@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_074_LinkCaseToNewMinorGroup
 
 Feature:  Permissions - 074 - Case - Link to a New Minor Group

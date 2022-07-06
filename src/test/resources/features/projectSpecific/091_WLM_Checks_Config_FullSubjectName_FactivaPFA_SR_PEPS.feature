@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_091_WLM_Checks_Config_FullSubjectName_FactivaPFA_SR_PEPS"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@All
 @NetRevealGenericPermissionsCdd
 @PRO_091_WLM_Checks_Config_FullSubjectName_FactivaPFA_SR_PEPS
 @BHFSGEP-1425

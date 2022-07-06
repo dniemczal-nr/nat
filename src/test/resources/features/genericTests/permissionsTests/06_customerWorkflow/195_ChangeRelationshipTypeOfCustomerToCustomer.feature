@@ -2,6 +2,7 @@
 
 #@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_195_ChangeRelationshipTypeOfCustomerToCustomer
 @ignore
 

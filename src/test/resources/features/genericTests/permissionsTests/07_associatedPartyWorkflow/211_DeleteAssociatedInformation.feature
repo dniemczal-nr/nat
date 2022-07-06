@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_211_DeleteAssociatedInformation
 
 Feature: Permissions - 211 - Associated Party - Delete Associated Information

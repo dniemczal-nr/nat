@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_217_RemoveDocument
 
 Feature: Permissions - 217 - Associated Party - Remove Document

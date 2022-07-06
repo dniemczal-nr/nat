@@ -2,6 +2,7 @@
 
 #@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_031_LinkTransactionToNewAlert
 
 Feature: Permissions - 031 - Alert - Link Transaction To New Alert

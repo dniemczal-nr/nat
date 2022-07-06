@@ -2,6 +2,7 @@
 
 #@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_090_LinkAccountToNewCase
 
 Feature: Permissions - 090 - Case - Link Account To New Case

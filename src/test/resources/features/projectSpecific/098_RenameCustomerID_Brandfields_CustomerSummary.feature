@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_098_RenameCustomerID_Brandfields_CustomerSummary" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@All
 @NetRevealGenericPermissionsCdd
 @PRO_098_RenameCustomerID_Brandfields_CustomerSummary
 @BHFSGEP-2687

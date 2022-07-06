@@ -1,7 +1,9 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_093_Sp_Case_Notes_Datefield" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
+@All
 @NetRevealGenericPermissionsCustomer
+@All
 @PRO_093_Sp_Case_Notes_Datefield
 @BHFSGEP-2238
 @screenshot
