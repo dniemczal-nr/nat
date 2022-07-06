@@ -54,4 +54,3 @@ Feature: WLM - Permissions - 03 - Case - Close case from Under Investigation sta
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

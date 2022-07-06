@@ -48,4 +48,3 @@ Feature: WLM - Permissions - 06 - Case - Reopen case from Closed status
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

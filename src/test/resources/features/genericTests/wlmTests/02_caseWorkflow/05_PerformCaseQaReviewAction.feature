@@ -27,4 +27,3 @@ Feature: WLM - Permissions - 05 - Case - Perform case Qa Review action
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

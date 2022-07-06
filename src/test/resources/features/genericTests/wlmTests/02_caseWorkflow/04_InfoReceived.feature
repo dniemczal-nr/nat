@@ -38,4 +38,3 @@ Feature: WLM - Permissions - 04 - Case - Info Received
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

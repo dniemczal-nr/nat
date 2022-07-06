@@ -41,4 +41,3 @@ Feature: WLM - Permissions - 07 - Case - Reopen case from Case Qa status
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

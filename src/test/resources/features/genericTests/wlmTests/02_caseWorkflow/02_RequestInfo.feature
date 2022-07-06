@@ -35,4 +35,3 @@ Feature: WLM - Permissions - 02 - Case - Request Info
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

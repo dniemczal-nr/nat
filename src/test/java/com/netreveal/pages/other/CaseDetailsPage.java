@@ -1,6 +1,7 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.pages.CaseDetails;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -8,6 +9,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
 
@@ -18,6 +20,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
+
+    @FindBy(xpath = "//a[contains(@id,'back')]")
+    private WebElement backButton;
+
+    @FindBy(xpath = "//a[contains(@title,'Refresh')]")
+    private WebElement refreshButton;
 
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFoundLabel;
@@ -224,6 +232,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefID')]")
     private WebElement customerIdField;
 
+    @FindBy(xpath = "//input[contains(@id,'CustomerName')]")
+    private WebElement customerNameField;
+
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
     private WebElement caseNameField;
 
@@ -412,6 +423,56 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
+
+    @FindBy(xpath = "//h3/a[@id='EIM_CaseKeyActiontab']")
+    private WebElement keyActionText;
+
+    @FindBy(xpath = "//input[contains(@title,'Alert Identifier')]")
+    private WebElement alertIdFilterCell;
+
+    @FindBy(xpath = "//input[contains(@title,'Name')]")
+    private WebElement associatedPartyNameFilterCell;
+
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstEntityRow;
+
+    @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
+    private WebElement firstAlertRow;
+
+    @FindBy(xpath = "//a[contains(@id,'interactiveListTable_next')]")
+    private WebElement nextResultPage;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
+    private WebElement reasonDropdown;
+
+    @FindBy(xpath = "//span[label[contains(text(),'Case Reason')]]"
+            + "/following-sibling::span/span[contains(@class,'text-field')]")
+    private WebElement caseReason;
+
+    @FindBy(xpath = "//select[contains(@name,'ORGANIZATION_UNIT')]")
+    private WebElement orgUnitDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,'DOM_REP_REASON_CODE_PARENT')]")
+    private WebElement categoryDropdown;
+
+    @FindBy(xpath = "//span[contains(@class,'SubCategory')]//select[contains(@name,'DOM_REP_REASON_CODE')]")
+    private WebElement subCategoryDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,'CASE_RISK')]")
+    private WebElement riskDropdown;
+
+    @FindBy(xpath = "//input[contains(@name,'ALTERNATE_CASE_ID')]")
+    private WebElement alternativeIdentifier;
+
+    @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
+    private WebElement caseDueDate;
+
+    @FindBy(xpath = "//img[contains(@alt,'Audit')]")
+    private WebElement auditButton;
+
+    @FindBy(xpath = "//span[label[contains(text(),'Priority')]]"
+            + "/following-sibling::span/span[contains(@class,'text-field')]")
+    private WebElement casePriority;
 
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
@@ -785,6 +846,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
+        searchButton.click();
+    }
+
+    public void findCustomerByName(String customerName) {
+        waits.waitForElementVisibility(customerNameField);
+        customerNameField.clear();
+        customerNameField.sendKeys(customerName);
         searchButton.click();
     }
 
@@ -1268,6 +1336,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(caseNameFilterCell);
         caseNameFilterCell.clear();
         String caseName = scenarioDataContainer.getValue("caseName");
+        System.out.println("caseName: " + caseName);
         if (caseName.length() > 25) {
             caseName = caseName.substring(0, 24);
         }
@@ -1464,6 +1533,172 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
             fillRequiredToAttachFileFields();
+        }
+    }
+
+    public void searchRememberedAlertIdUsingSubsearcher() {
+        waits.waitForElementVisibility(alertIdFilterCell);
+        waits.waitForElementToBeClickable(alertIdFilterCell);
+        alertIdFilterCell.clear();
+        Thread currentThread = Thread.currentThread();
+        alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId" + currentThread.getId()));
+        clickRefreshButton();
+    }
+
+    public void selectRememberedAlert() {
+        Thread currentThread = Thread.currentThread();
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void searchRememberedAssociatedPartyNameUsingSubsearcher() {
+        waits.waitForElementToBeClickable(associatedPartyNameFilterCell);
+        associatedPartyNameFilterCell.clear();
+        associatedPartyNameFilterCell.sendKeys(scenarioDataContainer.getValue("associatedPartyName"));
+        clickRefreshButton();
+        waits.waitForElementVisibility(firstEntityRow);
+    }
+
+    public boolean isRememberedAlertIdPresent() {
+        Thread currentThread = Thread.currentThread();
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("alertId" + currentThread.getId()) + "')]";
+        waits.waitForElementVisibility(firstAlertRow);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickLinkAlertToCaseButton() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToTheCaseButton);
+    }
+
+    public void selectFirstNotLockedAlert() {
+        boolean found = false;
+        while (!found) {
+            for (int i = 1; i < 21; i++) {
+                String firstNotLockedRecordPath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]"
+                        + "/td[contains(@class,'ROW_LOCK')][not(.//img)]";
+                String firstNotLockedAlertIdPath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i
+                        + "]/td[contains(@class,'SELECT_ALERT')]/a";
+                waits.waitForElementToBeClickable(firstAvailableToSelectAlert);
+                if (!utils.isElementPresent(By.xpath(firstNotLockedRecordPath)) && i == 20) {
+                    waits.waitForElementToBeClickableAndClick(nextResultPage);
+                } else if (utils.isElementPresent(By.xpath(firstNotLockedRecordPath))
+                        && utils.isElementPresent(By.xpath(firstNotLockedAlertIdPath))) {
+                    getAlertId(i);
+                    waits.waitForElementToBeClickableAndClick(By.xpath(firstNotLockedAlertIdPath));
+                    found = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    private String getAlertId(int i) {
+        String alertId = driver.findElement(By.xpath("//table/tbody/tr["
+                + i + "]//td[contains(@class,'ALERT')]/a")).getText();
+        if (alertId.startsWith("Select:")) {
+            alertId = alertId.substring(7);
+        }
+        Thread currentThread = Thread.currentThread();
+        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
+        return alertId;
+    }
+
+    public void selectReason(String reason) {
+        waits.waitForElementToBeClickableAndClick(reasonDropdown);
+        String reasonOptionPath = "//select[contains(@name,'REASON_CODE')]/option[contains(text(),'" + reason + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
+    }
+
+    public String getCaseReason() {
+        waits.waitForElementVisibility(caseReason);
+        return (caseReason.getText());
+    }
+
+    public String getCasePriority() {
+        waits.waitForElementVisibility(casePriority);
+        return (casePriority.getText());
+    }
+
+    public void fillCaseDetailsFields(CaseDetails caseDetails) {
+        waits.waitForElementVisibility(createCaseNameField);
+        createCaseNameField.clear();
+        createCaseNameField.sendKeys(caseDetails.getName());
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.clear();
+        caseDescriptionField.sendKeys(caseDetails.getDescription());
+        waits.waitForElementVisibility(orgUnitDropdown);
+        utils.selectElementByVisibleText(orgUnitDropdown, caseDetails.getOrgUnit());
+        waits.waitForElementVisibility(categoryDropdown);
+        utils.selectElementByVisibleText(categoryDropdown, caseDetails.getCategory());
+        waits.waitForElementVisibility(subCategoryDropdown);
+        utils.selectElementByVisibleText(subCategoryDropdown, caseDetails.getSubCategory());
+        waits.waitForElementVisibility(riskDropdown);
+        utils.selectElementByVisibleText(riskDropdown, caseDetails.getRisk());
+        waits.waitForElementVisibility(caseDueDate);
+        caseDueDate.clear();
+        caseDueDate.sendKeys(caseDetails.getDueDate());
+        waits.waitForElementVisibility(alternativeIdentifier);
+        alternativeIdentifier.clear();
+        alternativeIdentifier.sendKeys(caseDetails.getAlternativeIdentifier());
+        waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
+    }
+
+    public boolean checkCaseDetailsFields(CaseDetails caseDetails) {
+        boolean check = true;
+        waits.waitForElementVisibility(createCaseNameField);
+        if (!(createCaseNameField.getAttribute("value").equals(caseDetails.getName()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(caseDescriptionField);
+        if (!(caseDescriptionField.getText().equals(caseDetails.getDescription()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(orgUnitDropdown);
+        Select orgUnit = new Select(orgUnitDropdown);
+        if (!(orgUnit.getFirstSelectedOption().getText().equals(caseDetails.getOrgUnit()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(categoryDropdown);
+        Select category = new Select(categoryDropdown);
+        if (!(category.getFirstSelectedOption().getText().equals(caseDetails.getCategory()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(subCategoryDropdown);
+        Select subCategory = new Select(subCategoryDropdown);
+        if (!(subCategory.getFirstSelectedOption().getText().equals(caseDetails.getSubCategory()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(riskDropdown);
+        Select risk = new Select(riskDropdown);
+        if (!(risk.getFirstSelectedOption().getText().equals(caseDetails.getRisk()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(caseDueDate);
+        if (!(caseDueDate.getAttribute("value").equals(caseDetails.getDueDate()))) {
+            check = false;
+        }
+        waits.waitForElementVisibility(alternativeIdentifier);
+        if (!(alternativeIdentifier.getAttribute("value").equals(caseDetails.getAlternativeIdentifier()))) {
+            check = false;
+        }
+        return check;
+    }
+
+    public void clickAuditButton() {
+        waits.waitForElementToBeClickableAndClick(auditButton);
+    }
+
+    public void iWaitRefreshAndCheckStatus(String statusName) throws InterruptedException {
+        String currentStatus;
+        for (int i = 0; i <= 10; i++) {
+            waits.waitForSeconds("10");
+            refreshButton.click();
+            currentStatus = keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
+            if (currentStatus.equals(statusName)) {
+                break;
+            }
         }
     }
 }

@@ -26,7 +26,6 @@ Feature: WLM - Permissions - 01 - Case - Create Case
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |
 
   Scenario Outline: Checking if user with permissions can create case from create case button
     When I log into NetReveal as "<user>"
@@ -46,7 +45,6 @@ Feature: WLM - Permissions - 01 - Case - Create Case
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |
 
 #  BELOW HAS NOT BEEN PREVIOUSLY TESTED DUE TO LACK OF WLM ALERT DATA
 #  Scenario Outline: Checking if user with permissions can create case from alert details screen
