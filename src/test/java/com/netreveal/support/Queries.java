@@ -290,7 +290,7 @@ public class Queries {
 
     public void waitForCustomerWithSourceUniqueIdFromCustomersTable(String customerId) {
         await()
-                .atMost(1, TimeUnit.MINUTES)
+                .atMost(5, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(customerId) > 0);
@@ -316,7 +316,7 @@ public class Queries {
 
     public void waitForAccountWithSourceUniqueIdFromAccountsTable(String accountId) {
         await()
-                .atMost(1, TimeUnit.HOURS)
+                .atMost(5, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(5, TimeUnit.MINUTES)
                 .until(() -> getNumberOfAccountsWithSourceUniqueIdFromCustomersTable(accountId) > 0);
@@ -356,7 +356,7 @@ public class Queries {
     }
 
     public void waitForAlertGenerationForCustomer(String customerId, Map<String, String> parameters) {
-        await().atMost(1, TimeUnit.MINUTES)
+        await().atMost(5, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> getNumberOfAlertsOfCustomer(customerId, parameters) > 0);

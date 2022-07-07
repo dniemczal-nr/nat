@@ -598,7 +598,7 @@ public class StepDefs {
             String transactionReference, String checkName) throws SQLException {
         Queries queries = new Queries();
         await()
-                .atMost(1, TimeUnit.MINUTES)
+                .atMost(5, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(30, TimeUnit.SECONDS)
                 .until(() -> !queries.getSwiftAlertCheckNameFromDb(transactionReference, checkName).isEmpty());
@@ -703,7 +703,7 @@ public class StepDefs {
         List<Map<String, String>> data = table.asMaps(String.class, String.class);
         for (Map<String, String> element : data) {
             await()
-                    .atMost(1, TimeUnit.MINUTES)
+                    .atMost(5, TimeUnit.MINUTES)
                     .pollDelay(100, TimeUnit.MILLISECONDS)
                     .pollInterval(1, TimeUnit.SECONDS)
                     .until(() -> new Queries()
@@ -3680,7 +3680,7 @@ public class StepDefs {
     @Then("^I assert that content of message with id \"(.*)\" contains \"(.*)\"$")
     public void iAssertThatContentOfMessageWithIdContains(String txnId, List<String> contentFields)
             throws SQLException {
-        await().atMost(1, TimeUnit.MINUTES)
+        await().atMost(5, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> !Queries.getTransactionContentByTxnId(txnId).isEmpty());
@@ -3694,7 +3694,7 @@ public class StepDefs {
     public void iAssertThatContentOfMessageThatWasSendViaQueueWithIdContains(String queue, String txnId,
                                                                              List<String> contentFields)
             throws SQLException {
-        await().atMost(1, TimeUnit.MINUTES)
+        await().atMost(5, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> !Queries.getTransactionContentByTxnIdAndQueue(txnId, queue).isEmpty());
