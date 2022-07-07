@@ -14,11 +14,11 @@ Feature: NetReveal login permission procedure tests per user
     And I am on Main Menu
 
     Examples:
-      | user         |
-      | admin        |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+      | user                     |
+      | admin                    |
+      | test-wlminvestigator     |
+      | test-wlmsupervisor       |
+      | test-cddinvestigator     |
+      | test-cddsupervisor       |
       | test-sanandpepsupervisor |
-      | test-tfsupervisor |
+      | test-tfsupervisor        |
