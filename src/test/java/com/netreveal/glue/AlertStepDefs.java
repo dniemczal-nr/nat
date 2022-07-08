@@ -44,7 +44,6 @@ public class AlertStepDefs {
     @When("^I fill type: \"(.*)\" description: \"(.*)\" and score: \"(.*)\"")
     public void iFillDescriptionAndScore(String type, String description, String score) {
         createAlertStepOnePage = CreateAlertStepOnePage.initCreateAlertStepOnePage();
-        createAlertStepOnePage.fillAlertDescription();
         createAlertStepOnePage.fillAlertDescription(description);
         createAlertStepOnePage.clickNextPageButton();
         createAlertStepTwoPage = CreateAlertStepTwoPage.initCreateAlertStepTwoPage();
