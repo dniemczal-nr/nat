@@ -48,7 +48,7 @@ Feature: NetReveal Menu Items test for Admin
 #      | Group Work->Transaction Worklist                                          | Transaction Worklist                                |
 #      | Group Work->All Screening Batches                                         | All Screening Batches                               |
 
-      | Back Office->Customers                                                    | Search Subjects                                     |
+      | Back Office->Subjects->Customers                                          | Search Subjects                                     |
 #      | Back Office->Subjects->Associated Parties                                 | Search Subjects                                     |
       | Back Office->Subjects->Counterparties                                     | Search Subjects                                     |
       | Back Office->Accounts                                                     | Search Accounts                                     |
@@ -139,8 +139,8 @@ Feature: NetReveal Menu Items test for Admin
 
       | Workflow Configurator->Workflows                                          | Workflow List                                       |
       | Workflow Configurator->Import Workflows                                   | Workflow Import/Export                              |
-      | Workflow Configurator->Export Workflows                                   | Workflow Export                                     |
-      | Workflow Configurator->Merge Workflows                                    | Workflow Merge                                      |
+      | Workflow Configurator->Export Workflows                                   | Workflow Configurator                               |
+      | Workflow Configurator->Merge Workflows                                    | Workflow Configurator                               |
       | Workflow Configurator->Reload Workflows                                   |                                                     |
       | Workflow Configurator->Consistency Checking Tools                         | Consistency Checking Tools                          |
 
