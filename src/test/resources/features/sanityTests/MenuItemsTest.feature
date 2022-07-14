@@ -137,7 +137,7 @@ Feature: NetReveal Menu Items test for Admin
       | Application Builder->Procedures                                           | Procedures List                                     |
       | Application Builder->Application Triggers                                 | Application Triggers                                |
 
-      | Workflow Configurator->Workflows                                          | Workflow List                                       |
+      | Workflow Configurator->Workflows                                          | Workflow Configurator                                       |
       | Workflow Configurator->Import Workflows                                   | Workflow Import/Export                              |
       | Workflow Configurator->Export Workflows                                   | Workflow Configurator                               |
       | Workflow Configurator->Merge Workflows                                    | Workflow Configurator                               |
