@@ -33,7 +33,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[@name = 'SCENARIO']")
     private WebElement scenarioTextboxGeneric;
 
-    @FindBy(xpath = "//input[@name = 'AT_MSG_ID']")
+    @FindBy(xpath = "//input[@name = 'AT_MESSAGE_IDENTIFIER']")
     private WebElement messageIdTextBoxWlm;
 
     @FindBy(xpath = "//input[contains(@id, 'MessageIDSearch')]")
