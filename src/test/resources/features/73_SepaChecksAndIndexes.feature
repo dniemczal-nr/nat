@@ -1353,48 +1353,48 @@ Feature: 73 SEPA Checks and Indexes
       | Message              | Message Id       | Check                        | Index             |
       | cplChecksRange00.xml | cplChecksRange00 | CPL C Debtor Name and Amount | tss_sanc_mx_cpl_c |
 
-#  @73-5
-#  @CPL
-#  @Negative
-#  Scenario Outline: 73-5
-#    Given I have file "<Message>" available in SVN
-#    When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
-#    Then SEPA message with id "<Message Id>" was sent and have not created an alert within "240" seconds
-#
-##   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
-#    @EBE000320-2525
-#    Examples:
-#      | Message                         | Message Id                  |
-#      | cplChecksRange25_TOO_HIGH_F.xml | cplChecksRange25_TOO_HIGH_F |
-#      | cplChecksRange25_TOO_LOW_F.xml  | cplChecksRange25_TOO_LOW_F  |
-#
-#  @73-6
-#  @CPL
-#  @Negative
-#  @Checks
-#  @Indexes
-#  Scenario Outline: 73-6 Verify that range type check <Check> work as described in Detection Manager
-#    Given I have file "<Message>" available in SVN
-#    When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
-#    Then SEPA message with id "<Message Id>" was sent and have created an alert within "240" seconds
-#    And I assert that SEPA message "<Message Id>" did not hit "<Check>" check on "<Index>" index with prefix set "OFF"
-#
-#    #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
-#    @EBE000320-2525
-#    Examples:
-#      | Message                         | Message Id                  | Check                                  | Index |
-#      | cplChecksRange05_TOO_HIGH_F.xml | cplChecksRange05_TOO_HIGH_F | CPL C Debtor Name and Amount range 0.5 | None  |
-#      | cplChecksRange05_TOO_LOW_F.xml  | cplChecksRange05_TOO_LOW_F  | CPL C Debtor Name and Amount range 0.5 | None  |
-#
-#    @EBE000320-5133
-#    @EBE000320-5133_cpl
-#    Examples:
-#      | Message                  | Message Id           | Check                                  | Index             |
-#      | cplChecksRange25_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
-#      | cplChecksRange25_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
-#
-#      | cplChecksRange05_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
-#      | cplChecksRange05_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
-#
-#      | cplChecksRange05_MAX.xml | cplChecksRange05_MAX | CPL C Debtor Name and Amount range 0.5 | tss_sanc_mx_cpl_c |
-#      | cplChecksRange05_MIN.xml | cplChecksRange05_MIN | CPL C Debtor Name and Amount range 0.5 | tss_sanc_mx_cpl_c |
+  @73-5
+  @CPL
+  @Negative
+  Scenario Outline: 73-5
+    Given I have file "<Message>" available in SVN
+    When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+    Then SEPA message with id "<Message Id>" was sent and have not created an alert within "240" seconds
+
+#   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
+    @EBE000320-2525
+    Examples:
+      | Message                         | Message Id                  |
+      | cplChecksRange25_TOO_HIGH_F.xml | cplChecksRange25_TOO_HIGH_F |
+      | cplChecksRange25_TOO_LOW_F.xml  | cplChecksRange25_TOO_LOW_F  |
+
+  @73-6
+  @CPL
+  @Negative
+  @Checks
+  @Indexes
+  Scenario Outline: 73-6 Verify that range type check <Check> work as described in Detection Manager
+    Given I have file "<Message>" available in SVN
+    When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
+    Then SEPA message with id "<Message Id>" was sent and have created an alert within "240" seconds
+    And I assert that SEPA message "<Message Id>" did not hit "<Check>" check on "<Index>" index with prefix set "OFF"
+
+    #   Before executing below test cases, please run tests with tag @AddRequestToCpl_EBE000320-2525
+    @EBE000320-2525
+    Examples:
+      | Message                         | Message Id                  | Check                                  | Index |
+      | cplChecksRange05_TOO_HIGH_F.xml | cplChecksRange05_TOO_HIGH_F | CPL C Debtor Name and Amount range 0.5 | None  |
+      | cplChecksRange05_TOO_LOW_F.xml  | cplChecksRange05_TOO_LOW_F  | CPL C Debtor Name and Amount range 0.5 | None  |
+
+    @EBE000320-5133
+    @EBE000320-5133_cpl
+    Examples:
+      | Message                  | Message Id           | Check                                  | Index             |
+      | cplChecksRange25_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
+      | cplChecksRange25_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
+
+      | cplChecksRange05_MAX.xml | cplChecksRange25_MAX | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
+      | cplChecksRange05_MIN.xml | cplChecksRange25_MIN | CPL C Debtor Name and Amount range 2.5 | tss_sanc_mx_cpl_c |
+
+      | cplChecksRange05_MAX.xml | cplChecksRange05_MAX | CPL C Debtor Name and Amount range 0.5 | tss_sanc_mx_cpl_c |
+      | cplChecksRange05_MIN.xml | cplChecksRange05_MIN | CPL C Debtor Name and Amount range 0.5 | tss_sanc_mx_cpl_c |

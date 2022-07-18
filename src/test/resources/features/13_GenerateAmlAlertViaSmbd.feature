@@ -48,38 +48,38 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
     And I am on Main Menu
     And I log out
 
-#  @13-2
-#  @Sanity
-#  @Sanity13-2
-#  @AML
-#  @SMBDProcessing
-#  @AlertCreation
-#  @FETR
-#  @Functional
-#  @Positive
-#  Scenario: 13-2 Generate a tagged AML Alert on FETR scenario
-#    Given I have the information about a Transaction made on Account of a Customer in the DB
-#      | CUSTOMER_SOURCE_UNIQUE_ID | ACCOUNT_SOURCE_UNIQUE_ID |
-#      | 535_UQ_CUST_CB04_01       | 535_UQ_ACCT_CB04_01      |
-#    Then I assert that jobs are finished and I am able to see following detection in SMBD_detection DB table
-#      | CHECK_NAME                                                                       | VIEW_ID             | CHECK_TIME_PERIOD | VALID |
-#      | CB04 Large cross border transaction to or from a new country compared to history | 535_UQ_ACCT_CB04_01 | ForEachRecord     | 1     |
-#    And I assert that Customer with ID "535_UQ_CUST_CB04_01" have following alert:
-#      | Source system | Alert Reason                                                                     |
-#      | SM            | CB04 Large cross border transaction to or from a new country compared to history |
-#    When I search for the customer: "535_RF_CUST_CB04_01" and I click on the value in Name column to go to EIM: Customer screen
-#    And I open the Alerts tab
-#    And I click on the Alert Identifier value with description "CB04" to open alert displayed on the list
-#    Then I assert that the following detection is visible in Alert Score section on AML Alert Details screen:
-#      | Time Period   | Scenario Name                                                                    | Account ID          |
-#      | ForEachRecord | CB04 Large cross border transaction to or from a new country compared to history | 535_RF_ACCT_CB04_01 |
-#    When I click on view hyperlink in Contributing Transactions column next to detection details on AML Alert Details screen
-#    Then I assert that the Contributing Transactions section gets populated with transactions on AML Alert Details screen:
-#      | Transaction ID                | Linked As | Unlink |
-#      | 535-TX20161009000000-CB04-1.2 | Automatic |        |
-#    When I click on Link transactions to current alert icon on AML Alert Details screen
-#    Then I assert that the transaction is described by initial values on AML Alert Details screen
-#      | Transaction ID                | Linked As | Unlink |
-#      | 535-TX20161009000000-CB04-1.2 | Automatic |        |
-#    And I am on Main Menu
-#    And I log out
+  @13-2
+  @Sanity
+  @Sanity13-2
+  @AML
+  @SMBDProcessing
+  @AlertCreation
+  @FETR
+  @Functional
+  @Positive
+  Scenario: 13-2 Generate a tagged AML Alert on FETR scenario
+    Given I have the information about a Transaction made on Account of a Customer in the DB
+      | CUSTOMER_SOURCE_UNIQUE_ID | ACCOUNT_SOURCE_UNIQUE_ID |
+      | 535_UQ_CUST_CB04_01       | 535_UQ_ACCT_CB04_01      |
+    Then I assert that jobs are finished and I am able to see following detection in SMBD_detection DB table
+      | CHECK_NAME                                                                       | VIEW_ID             | CHECK_TIME_PERIOD | VALID |
+      | CB04 Large cross border transaction to or from a new country compared to history | 535_UQ_ACCT_CB04_01 | ForEachRecord     | 1     |
+    And I assert that Customer with ID "535_UQ_CUST_CB04_01" have following alert:
+      | Source system | Alert Reason                                                                     |
+      | SM            | CB04 Large cross border transaction to or from a new country compared to history |
+    When I search for the customer: "535_RF_CUST_CB04_01" and I click on the value in Name column to go to EIM: Customer screen
+    And I open the Alerts tab
+    And I click on the Alert Identifier value with description "CB04" to open alert displayed on the list
+    Then I assert that the following detection is visible in Alert Score section on AML Alert Details screen:
+      | Time Period   | Scenario Name                                                                    | Account ID          |
+      | ForEachRecord | CB04 Large cross border transaction to or from a new country compared to history | 535_RF_ACCT_CB04_01 |
+    When I click on view hyperlink in Contributing Transactions column next to detection details on AML Alert Details screen
+    Then I assert that the Contributing Transactions section gets populated with transactions on AML Alert Details screen:
+      | Transaction ID                | Linked As | Unlink |
+      | 535-TX20161009000000-CB04-1.2 | Automatic |        |
+    When I click on Link transactions to current alert icon on AML Alert Details screen
+    Then I assert that the transaction is described by initial values on AML Alert Details screen
+      | Transaction ID                | Linked As | Unlink |
+      | 535-TX20161009000000-CB04-1.2 | Automatic |        |
+    And I am on Main Menu
+    And I log out
