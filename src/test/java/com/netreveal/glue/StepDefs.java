@@ -226,7 +226,7 @@ public class StepDefs {
     }
 
     @When("^I log into NetReveal as \"(.*)\"$")
-    public void iLogIntoNetRevealAs(String userName) {
+    public void okiLogIntoNetRevealAs(String userName) {
         simpleSupport = new SimpleSupport();
         simpleSupport.getLoginHelper().loginAsUser(userName, loginPage);
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
