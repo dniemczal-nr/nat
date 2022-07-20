@@ -302,7 +302,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectStatus(String status) {
-        String path = "//select[@id=\"EIM_AlertsSearch_ISP__STATUS_ID\"]/option[contains(text(),\'" + status + "\')]";
+        String path = "//select[contains(@id, 'STATUS_ID')]/option[contains(text(),\'" + status + "\')]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.selectElementByVisibleText(activeFlag, "Active");
         if (!utils.isElementPresent(By.xpath(path))) {
@@ -461,7 +461,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectType(String type) {
-        String path = "//select[@id=\"EIM_AlertsSearch_ISP__DOMAIN_ID\"]"
+        String path = "//select[contains(@id, 'DOMAIN_ID')]"
                 + "/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
