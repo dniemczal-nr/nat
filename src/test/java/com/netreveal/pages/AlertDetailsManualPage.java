@@ -49,7 +49,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//span/img[contains(@src, '/netreveal/imgs/Summary.png')]")
+    @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
     private WebElement manualAlertDetails;
 
     @FindBy(xpath = "//div[contains(@class,'warning')]")
