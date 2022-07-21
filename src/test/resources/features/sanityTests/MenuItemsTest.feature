@@ -109,7 +109,7 @@ Feature: NetReveal Menu Items test for Admin
       | Administration->Operations->Tracing Parameters                            | Tracing Parameters                                  |
       | Administration->Operations->Database Release History                      | Database Release History                            |
       | Administration->Operations->Login Notices                                 | Login Notices                                       |
-      | Administration->Batch Process Monitor                                     | Batch Process Monitor                               |
+      | Administration->Batch Process Monitor                                     | Batch Processes                                     |
       | Administration->Queuing and Routing->Manage Queues                        | Manage Queues                                       |
       | Administration->Queuing and Routing->Manage Subscribers                   | Manage Subscribers                                  |
       | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                                        |

@@ -220,6 +220,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
                         break;
+                    case "Active/Inactive":
+                        waits.waitForElementVisibility(activeFlag);
+                        utils.selectElementByVisibleText(activeFlag, allAlerts.getActiveInactive());
+                        break;
+                    case "Status":
+                        waits.waitForElementVisibility(alertStatus);
+                        utils.selectElementByVisibleText(alertStatus, allAlerts.getStatus());
+                        break;
                     case "Assigned to":
                         waits.waitForElementVisibility(assignedToField);
                         assignedToField.clear();

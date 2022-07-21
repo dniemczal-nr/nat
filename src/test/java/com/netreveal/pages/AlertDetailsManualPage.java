@@ -22,7 +22,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
-    @FindBy(xpath = "//span[contains(@id,'AssignAlert')]")
+    @FindBy(xpath = "//span[contains(@id,'AssignAlert')] | //span[contains(@id,'AlertAssign')]")
     private WebElement firstAction;
 
     @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
@@ -416,6 +416,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstAvailableToSelectCase;
+
+    @FindBy(xpath = "//span[contains(text(),'Disprove')]")
+    private WebElement disproveKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Match')]")
+    private WebElement matchKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Refer')]")
+    private WebElement referKeyActionButton;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -1493,7 +1502,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(assignmentPath));
     }
 
-    public void selectKeyAction(String action) {
+    public void selectKeyActionAml(String action) {
         switch (action) {
             case "Assign":
                 keyAction(assignKeyActionButton);
@@ -1524,6 +1533,27 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
         }
     }
+
+    public void selectKeyActionWlm(String action) {
+        switch (action) {
+            case "Assign":
+                keyAction(assignKeyActionButton);
+                break;
+            case "Disprove":
+                keyAction(disproveKeyActionButton);
+                break;
+            case "Match":
+                keyAction(matchKeyActionButton);
+                break;
+            case "Refer":
+                keyAction(referKeyActionButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
 
     public void selectReason(String reason) {
         waits.waitForElementToBeClickableAndClick(reasonDropdown);
