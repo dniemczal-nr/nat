@@ -138,7 +138,7 @@ Feature: NetReveal Menu Items test for Admin
       | Workflow Configurator->Workflows                                          | Workflow List                               |
       | Workflow Configurator->Import Workflows                                   | Workflow Import/Export                              |
       | Workflow Configurator->Export Workflows                                   | Workflow Export                               |
-      | Workflow Configurator->Merge Workflows                                    | Workflow Export                               |
+      | Workflow Configurator->Merge Workflows                                    | Workflow Merge                               |
       | Workflow Configurator->Reload Workflows                                   |                                                     |
       | Workflow Configurator->Consistency Checking Tools                         | Consistency Checking Tools                          |
 
