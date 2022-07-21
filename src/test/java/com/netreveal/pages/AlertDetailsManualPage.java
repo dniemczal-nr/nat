@@ -22,7 +22,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
-    @FindBy(xpath = "//span[contains(@id,'AssingAlert')]")
+    @FindBy(xpath = "//span[contains(@id,'AssignAlert')] | //span[contains(@id,'AssingAlert')]")
     private WebElement firstAction;
 
     @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")

@@ -89,7 +89,6 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.fillSearchAlertIdField("A%");
         allAlertsPage.openAdditionalAttributesSection();
-
         allAlertsPage.selectStatus(status);
         allAlertsPage.clickSearch();
     }

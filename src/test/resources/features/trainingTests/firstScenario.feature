@@ -20,9 +20,12 @@ Feature: Workflow AML Alert - Change the status from New to Close as Non Suspici
     #And I open alert in status "New" on All Alerts Page
 
     And I am searching for alerts in status "New", and type "AML" on All Alerts Page
+   # And I am searching for all alerts in status "New" on All Alerts Page
     And I select the first available alert on My Alerts Page
-    #And I select key action "Close as Non Suspicious" on Alert Details Page
-    #And I continue closing as non suspicious action with action on save "Stay on this alert" on Alert Details Pag
+    And I select key action "Close as Non Suspicious" on Alert Details Page
+    And I continue closing as non suspicious action with action on save "Stay on this alert" on Alert Details Page
+    And I assert that Alert status is "Close as Non Suspicious" on Alert Details Page
+
 
       #And I wait here for: "120" seconds
 

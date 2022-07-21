@@ -461,8 +461,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectType(String type) {
-        String path = "//select[@id=\"EIM_AlertsSearch_ISP__DOMAIN_ID\"]"
-                + "/option[contains(text(),\"" + type + "\")]";
+        String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
