@@ -1276,6 +1276,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(warningMessage);
     }
 
+    @Then("^I see success containing message: \"([^\"]*)\"$")
+    public void iSeeSuccessMessageWithText(String successMessage) {
+        String xpath = ".//div[contains(@class,'success')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(successMessage);
+    }
+
     @When("^I wait here for: \"([^\"]*)\" seconds$")
     public void iWaitHereForSeconds(String time) throws Throwable {
         Thread.sleep(1000 * Integer.parseInt(time));
@@ -2034,11 +2041,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {
-        String expanded = "//a[contains(@class,'expanded')]/following-sibling::span[contains(text(),'" + text + "')]";
+        String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
+                        + text.replaceAll("\\s+","") + "')]";
         boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
         if (isSectionOpened) {
-            String collapsed = "//a[contains(@class,'collapsed')]/"
-                    + "following-sibling::span[contains(text(),'" + text + "')]";
+            String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
+                    + text.replaceAll("\\s+","") + "')]";
             driver.findElement(By.xpath(collapsed)).click();
         }
     }
