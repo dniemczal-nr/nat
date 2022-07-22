@@ -22,7 +22,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
-    @FindBy(xpath = "//span[contains(@id,'AssignAlert')]")
+    @FindBy(xpath = "//span[contains(@id,'AssignAlert')] | //span[contains(@id,'AlertAssign')]")
     private WebElement firstAction;
 
     @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
@@ -417,6 +417,63 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstAvailableToSelectCase;
 
+    @FindBy(xpath = "//span[contains(@id, 'WLM__uBatchAlertDisprove(New)_v46_EimInt')]")
+    private WebElement disproveButton;
+
+
+    @FindBy(xpath = "//*[@id=WLM__uAlertAssign_EimInt_spanicon]")
+    private WebElement assignButton;
+
+    @FindBy(xpath = "//*[@id=WLM__uMatchSingleAlert(New) _EimInt_spanicon]")
+    private WebElement matchButton;
+
+    @FindBy(xpath = "//*[@id=WLM__uReferSingleAlert(New) _EimInt_spanicon]")
+    private WebElement referButton;
+
+    @FindBy(xpath = "//*[@id=WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47WLM_OutcomeActionFromAllMatches15]")
+    private WebElement outcomeButton;
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[1]")
+    private WebElement outcomeopt1;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[2]")
+    private WebElement outcomeopt2;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[3]")
+    private WebElement outcomeopt3;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[4]")
+    private WebElement outcomeopt4;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[5]")
+    private WebElement outcomeopt5;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[6]")
+    private WebElement outcomeopt6;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[7]")
+    private WebElement outcomeopt7;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[8]")
+    private WebElement outcomeopt8;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[9]")
+    private WebElement outcomeopt9;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[10]")
+    private WebElement outcomeopt10;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[11]")
+    private WebElement outcomeopt11;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[12]")
+    private WebElement outcomeopt12;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[13]")
+    private WebElement outcomeopt13;
+
+    @FindBy(xpath = "//*[@id=WLM_OutcomeActionFromAllMatches__REASON_OUTCOME_ID_MASS]/option[14]")
+    private WebElement outcomeopt14;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -450,6 +507,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickable(firstAction);
         new Actions(driver)
                 .moveToElement(firstAction)
+                .pause(3000)
+                .moveToElement(action)
+                .click(action)
+                .build()
+                .perform();
+    }
+
+    private void keyOutcomeAction(WebElement action) {
+        new Actions(driver)
+                .moveToElement(outcomeButton)
                 .pause(3000)
                 .moveToElement(action)
                 .click(action)
@@ -1525,6 +1592,77 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public void selectWLMKeyAction(String action) {
+        switch (action) {
+            case "Disprove":
+                keyAction(disproveButton);
+                break;
+            case "Assign ":
+                keyAction(assignButton);
+                break;
+            case "Match":
+                keyAction(matchButton);
+                break;
+            case "Refer":
+                keyAction(referButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+    public void selectOutcome(String outcome) {
+        switch (outcome) {
+            case "FM-Entity not individual":
+                keyOutcomeAction(outcomeopt1);
+                break;
+            case "FM-Due to external Source":
+                keyOutcomeAction(outcomeopt2);
+                break;
+            case "FM-Evaluated by Intelligent Event Triage":
+                keyOutcomeAction(outcomeopt3);
+                break;
+            case "FM-Individual not Entity":
+                keyOutcomeAction(outcomeopt4);
+                break;
+            case "FM-Name match algorithm discrepancy":
+                keyOutcomeAction(outcomeopt5);
+                break;
+            case "FM-Secondary identifiers not a match":
+                keyOutcomeAction(outcomeopt6);
+                break;
+            case "Other":
+                keyOutcomeAction(outcomeopt7);
+                break;
+            case "TM-AKA of SDN":
+                keyOutcomeAction(outcomeopt8);
+                break;
+            case "TM-Custom List Entry":
+                keyOutcomeAction(outcomeopt9);
+                break;
+            case "TM-Due to external Source":
+                keyOutcomeAction(outcomeopt10);
+                break;
+            case "TM-Matching PEP":
+                keyOutcomeAction(outcomeopt11);
+                break;
+            case "TM-Matching RCA":
+                keyOutcomeAction(outcomeopt12);
+                break;
+            case "TM-Regulatory List Entry":
+                keyOutcomeAction(outcomeopt13);
+                break;
+            case "TM-Secondary identifiers matching":
+                keyOutcomeAction(outcomeopt14);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+
     public void selectReason(String reason) {
         waits.waitForElementToBeClickableAndClick(reasonDropdown);
         String reasonOptionPath = "//select[contains(@name,'REASON_CODE')]/option[contains(text(),'" + reason + "')]";
@@ -1552,7 +1690,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         Thread currentThread = Thread.currentThread();
         String caseName = scenarioDataContainer.getValue("caseName" + currentThread.getId());
         if (caseName.length() > 25) {
-            caseName = caseName.substring(0,25);
+            caseName = caseName.substring(0, 25);
         }
         String caseNamePath = "//input[contains(@name,'CASE_NAME')][contains(@value,'" + caseName + "')]";
         return utils.isElementPresent(By.xpath(caseNamePath));

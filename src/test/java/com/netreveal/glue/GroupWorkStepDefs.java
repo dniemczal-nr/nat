@@ -226,6 +226,13 @@ public class GroupWorkStepDefs {
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
 
+
+    @When("^I select \"(.*)\" and submit the outcome$")
+    public void iSelectAndSubmitTheOutcome(String outcome) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectOutcome(outcome);
+    }
+
     @Then("^I see successfully created or assigned Manual Alert with alert ID, status: \"(.*)\" and description on "
             + "Manual Alert Details screen$")
     public void iSeeSuccessfullyCreatedOrAssignedManualAlertWithAlertIDStatusAndDescriptionOnManualAlertDetailsScreen(
@@ -1327,6 +1334,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
         alertDetailsManualPage.getAlertIdFromMainContent();
+    }
+
+    @When("I select key action {string} on WLM Details Page")
+    public void iSelectKeyActionOnWLMDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectWLMKeyAction(keyAction);
     }
 
     @When("I select key action {string} on Alert Details Page")
