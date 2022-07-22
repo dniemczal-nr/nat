@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@02_DisproveAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@AmlSa
-@AmlSaAlerts
+@WmlSa
+@WmlSaAlerts
 @02_DisproveAlert
 
 Feature: WML - Disprove Alert
