@@ -509,6 +509,33 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickUniversalSaveButton();
     }
 
+    @When("^I select \"(.*)\" checkbox in All Matches tab on Alert Details Page$")
+    public void iSelectCheckboxInAllMatchesTabOnAlertDetailsPage(String checkboxNo) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        if (alertDetailsManualPage.isRowDisplayedInAllMatchesTab(checkboxNo)) {
+            alertDetailsManualPage.selectSpecifiedCheckboxInAllMatchesTab(checkboxNo);
+        }
+    }
+
+    @When("^I select all checkboxes in All Matches tab on Alert Details Page$")
+    public void iSelectAllCheckboxesInAllMatchesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        int nextRow = 1;
+        while (alertDetailsManualPage.isRowDisplayedInAllMatchesTab(Integer.toString(nextRow))) {
+            alertDetailsManualPage.selectSpecifiedCheckboxInAllMatchesTab(Integer.toString(nextRow));
+            nextRow++;
+        }
+    }
+
+    @When("^I perform an \"Outcome\" action in All Matches tab "
+            + "and choose \"(.*)\" in Outcome window on Alert Details Page$")
+    public void iPrepareAlertForDisproveActionOnAlertDetailsPage(String actionInOutcomeWindow) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOutcomeInAllMachesTab();
+        alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
+        alertDetailsManualPage.clickSaveOutcome();
+    }
+
     @Then("^I assert that new Note is created on Alert Details Page$")
     public void iAssertThatNewNoteIsCreatedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();

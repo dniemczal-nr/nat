@@ -22,7 +22,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
-    @FindBy(xpath = "//span[contains(@id,'AssignAlert')] | //span[contains(@id,'AssingAlert')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
     private WebElement firstAction;
 
     @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
@@ -40,6 +40,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//span[contains(@id,'SaveOutcome')]")
+    private WebElement saveOutcomeButton;
+
     @FindBy(xpath = "//span[contains(@id,'LinkCardToAlert')]")
     private WebElement linkCardToNewAlertButton;
 
@@ -48,6 +51,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
+
+    @FindBy(xpath = "//div[contains(@id, 'MatchResult')]//a[contains(@title,'Outcome')]")
+    private WebElement outcomeButtonInAllMatchesTab;
 
     @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
     private WebElement manualAlertDetails;
@@ -393,6 +399,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
     private WebElement closeAsNonSuspiciousKeyActionButton;
 
+    @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Disprove')]")
+    private WebElement disproveActionButton;
+
     @FindBy(xpath = "//span[contains(text(),'Close as  Suspicious')]")
     private WebElement closeAsSuspiciousKeyActionButton;
 
@@ -416,6 +425,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstAvailableToSelectCase;
+
+    @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]/td/label[(contains(@for,'listrow'))]")
+    private WebElement allMathesSpecifiedRow;
+
+
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -479,6 +493,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
+    public void clickOutcomeInAllMachesTab() {
+        waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
+    }
+
     public void selectFirstAvailableCard() {
         waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCard);
     }
@@ -490,6 +508,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickSaveOutcome() {
+        waits.waitForElementToBeClickableAndClick(saveOutcomeButton);
     }
 
     public boolean isCorrectStatusPresent(String status) {
@@ -1519,6 +1541,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Close as Non Suspicious":
                 keyAction(closeAsNonSuspiciousKeyActionButton);
                 break;
+            case "Disprove":
+                keyAction(disproveActionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -1608,4 +1633,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickContinue() {
         continueButton.click();
     }
+
+    public boolean isRowDisplayedInAllMatchesTab(String row) {
+        String rowXpath = "(//tr[contains(@id,'ListMatches')]//label[(contains(@for,'listrow'))])[" + row + "]";
+        return utils.isElementPresent(By.xpath(rowXpath));
+    }
+
+    public void selectSpecifiedCheckboxInAllMatchesTab(String row) {
+        String rowCheckboxXpath = "(//tr[contains(@id,'ListMatches')]//label[(contains(@for,'listrow'))])[" + row + "]";
+        driver.findElement(By.xpath(rowCheckboxXpath)).click();
+    }
+
 }
