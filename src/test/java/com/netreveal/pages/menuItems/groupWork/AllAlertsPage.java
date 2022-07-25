@@ -174,11 +174,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
 
-    @FindBy(xpath = "//*[@id=WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47WLM_OutcomeActionFromAllMatches15]")
+    @FindBy(xpath = "//a[contains(@id, 'v47WLM_OutcomeActionFromAllMatches15')]")
     private WebElement outcomeButton;
-
-
-
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {

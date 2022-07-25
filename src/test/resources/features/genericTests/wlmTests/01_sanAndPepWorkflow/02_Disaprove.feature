@@ -10,7 +10,7 @@ Feature: WML - Disprove Alert
     Given I open NetReveal Environment
 
   Scenario Outline: Check if specified user can disprove Alert
-    When I log into NetReveal as "<user>"
+    When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -24,7 +24,3 @@ Feature: WML - Disprove Alert
     Then I select key action "Disprove" on WLM Details Page
     When I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Disproved" on Alert Details Page
-
-    Examples:
-      | user  | status   |
-      | admin | Assigned |
