@@ -527,9 +527,9 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @When("^I perform an \"Outcome\" action in All Matches tab "
+    @When("^I perform an Outcome action in All Matches tab "
             + "and choose \"(.*)\" in Outcome window on Alert Details Page$")
-    public void iPrepareAlertForDisproveActionOnAlertDetailsPage(String actionInOutcomeWindow) {
+    public void iPerformAnOutcomeActionInAllMatchTabAndChooseInOutcomeWinOnAlertDetPage(String actionInOutcomeWindow) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOutcomeInAllMachesTab();
         alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
@@ -1372,6 +1372,11 @@ public class GroupWorkStepDefs {
     public void iContinueUnlinkingActionOnAlertDetailsPage() {
         alertDetailsManualPage.selectReason("Irrelevant Regroupment");
         alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue Request Info action on Alert Details Page")
+    public void iContinueRequestInfoActionOnAlertDetailsPage() {
         alertDetailsManualPage.clickSave();
     }
 

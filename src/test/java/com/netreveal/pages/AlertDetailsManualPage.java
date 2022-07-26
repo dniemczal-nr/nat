@@ -402,6 +402,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Disprove')]")
     private WebElement disproveActionButton;
 
+    @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Request Info')]")
+    private WebElement requestInfoActionButton;
+
     @FindBy(xpath = "//span[contains(text(),'Close as  Suspicious')]")
     private WebElement closeAsSuspiciousKeyActionButton;
 
@@ -1544,6 +1547,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Disprove":
                 keyAction(disproveActionButton);
                 break;
+            case "Request Info":
+                keyAction(requestInfoActionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -1643,5 +1649,4 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String rowCheckboxXpath = "(//tr[contains(@id,'ListMatches')]//label[(contains(@for,'listrow'))])[" + row + "]";
         driver.findElement(By.xpath(rowCheckboxXpath)).click();
     }
-
 }
