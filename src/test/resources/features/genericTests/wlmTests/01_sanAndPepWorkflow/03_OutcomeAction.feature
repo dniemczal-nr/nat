@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@09_CloseAsNonSuspicious" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@03_OutcomeAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @Wlm
 @WlmAlerts
-@01_Disprove
+@03_OutcomeAction
 @TESTAUTOAI-580
 Feature: WLM - 003 - Alert - set Alert as Disproved by Outcome action
 
