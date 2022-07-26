@@ -2276,4 +2276,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
+
+    @When("^I enter double quotes value: \"(.*)\" to text field with Id : \"(.*)\"$")
+    public void iEnterDoubleQuoteValueToTextFieldWithId(String value, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        driver.findElement(By.id(fieldId)).sendKeys("\"" + value + "\"");
+        iWaitForProcessingEnd();
+    }
 }
