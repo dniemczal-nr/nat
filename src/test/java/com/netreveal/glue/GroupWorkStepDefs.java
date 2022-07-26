@@ -1375,8 +1375,8 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
-    @When("I continue Request Info action on Alert Details Page")
-    public void iContinueRequestInfoActionOnAlertDetailsPage() {
+    @When("I continue last action by clicking Save only on Alert Details Page")
+    public void iContinueLastActionByClickingSaveOnlyOnAlertDetailsPage() {
         alertDetailsManualPage.clickSave();
     }
 
