@@ -226,11 +226,23 @@ public class GroupWorkStepDefs {
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
 
-
-    @When("^I select \"(.*)\" and submit the outcome$")
+    @When("I select and submit {string} outcome")
     public void iSelectAndSubmitTheOutcome(String outcome) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectOutcome(outcome);
+    }
+
+    @When("I see Cannot Exclude error message so I select and submit the {string} outcome")
+    public void iSeeExcludeErrorMessageISelectAndSubmitTheOutcome(String outcome) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.disproveWLMMessageByOutcome();
+        alertDetailsManualPage.selectOutcome(outcome);
+    }
+
+    @When("I disprove the WLM Alert by Outcome selection")
+    public void iDisproveTheWLMAlertByOutcomeSelection() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.disproveWLMMessageByOutcome();
     }
 
     @Then("^I see successfully created or assigned Manual Alert with alert ID, status: \"(.*)\" and description on "
@@ -1178,6 +1190,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectFirstCheckbox();
     }
 
+    @When("I select first matching Alert checkbox")
+    public void iSelectFirstMatchingAlertCheckbox() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectMatchingAlertCheckbox();
+    }
+
+
     @When("^I create a new Task is there is no Task added on Alert Details Page$")
     public void iCreateANewTaskIsThereIsNoTaskAddedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1323,6 +1342,12 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
 
+    @Then("I assert that Workflow completion success message is visible")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisible() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isWorkflowSuccessMsgPresent()).isTrue();
+    }
+
     @Then("^I assert that Alert status is exactly \"(.*)\" on Alert Details Page$")
     public void iAssertThatAlertStatusIsExactlyOnAlertDetailsPage(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1345,7 +1370,7 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectKeyAction(keyAction);
+        alertDetailsManualPage.selectKeyAMLAction(keyAction);
     }
 
     @Then("I assert that remembered Minor Group is assigned to {string} on All Minor Groups Page")

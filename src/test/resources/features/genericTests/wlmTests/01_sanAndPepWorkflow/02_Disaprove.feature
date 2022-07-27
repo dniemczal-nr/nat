@@ -9,7 +9,7 @@ Feature: WML - Disprove Alert
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can disprove Alert
+  Scenario: Check if specified user can disprove Alert
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
