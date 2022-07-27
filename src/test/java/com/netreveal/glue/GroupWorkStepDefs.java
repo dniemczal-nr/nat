@@ -1399,12 +1399,37 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
-    @When("I continue reopening action on Alert Details Page")
-    public void iContinueReopeningActionOnAlertDetailsPage() {
+    @When("I continue reopening action {string} removing from Exclusion List on Alert Details Page")
+    public void iContinueReopeningActionRemovingFromExclusionListOnAlertDetailsPage(String withOrWithout) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectReason("Additional Investigation Required");
         alertDetailsManualPage.fillCommentField();
-        alertDetailsManualPage.clickSave();
+        if (withOrWithout.equals("without")) {
+            alertDetailsManualPage.clickSave();
+        }
+    }
+
+    @When("I continue reopening action selecting {string} to remove from Exclusion List on Alert Details Page")
+    public void iContinueReopeningActionSelectingToRemoveFromExclusionListOnAlertDetailsPage(String removeOption) {
+        switch (removeOption.toLowerCase()) {
+            case "all":
+                alertDetailsManualPage.chooseCheckbox("All");
+                alertDetailsManualPage.clickSave();
+                break;
+            case "none":
+                alertDetailsManualPage.chooseCheckbox("None");
+                alertDetailsManualPage.clickSave();
+                break;
+            case "select":
+                alertDetailsManualPage.chooseCheckbox("Select");
+                alertDetailsManualPage.clickSave();
+                alertDetailsManualPage.selectFirstCheckbox();
+                alertDetailsManualPage.clickSave();
+                break;
+            default:
+                break;
+        }
+
     }
 
     @When("I search any Case on Alert Details Page")

@@ -37,7 +37,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentFields;
 
-    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    @FindBy(xpath = "//a[@type='button']/span[contains(text(),'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//span[contains(@id,'SaveOutcome')]")
