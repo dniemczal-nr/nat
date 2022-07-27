@@ -1446,6 +1446,16 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I continue Confirm action with action on save {string} on Alert Details Page")
+    public void iContinueConfirmActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectReason("Other");
+        alertDetailsManualPage.chooseCheckbox("On Other Watch List");
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+    }
+
     @When("I continue closing as suspicious action with action on save {string} on Alert Details Page")
     public void iContinueClosingAsSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String arg0) {
         //To implement - ISP don't have such action

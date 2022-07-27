@@ -20,6 +20,7 @@ Feature: WLM - Alert - Request Info Action
       | Active/Inactive | Active          |
       | Status          | Referred        |
     And I select the first not locked alert on All Alerts Page
+    And I assert that Alert status is "Referred" on Alert Details Page
     And I select key action "Request Info" on Alert Details Page
     And I continue last action by clicking Save only on Alert Details Page
     And I assert that Alert status is "Awaiting Information" on Alert Details Page

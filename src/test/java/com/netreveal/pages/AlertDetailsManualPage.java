@@ -408,6 +408,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Info Received')]")
     private WebElement infoReceivedActionButton;
 
+    @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Confirm')]")
+    private WebElement confirmActionButton;
+
     @FindBy(xpath = "//span[contains(text(),'Close as  Suspicious')]")
     private WebElement closeAsSuspiciousKeyActionButton;
 
@@ -1555,6 +1558,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Info Received":
                 keyAction(infoReceivedActionButton);
+                break;
+            case "Confirm":
+                keyAction(confirmActionButton);
                 break;
             default:
                 System.out.println("Action not found");
