@@ -470,11 +470,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     private void keyAction(WebElement action) {
-        waits.waitForElementToBeClickable(firstAction);
+        waits.waitForElementToBeClickable(action);
         new Actions(driver)
-                .moveToElement(firstAction)
-                .pause(3000)
                 .moveToElement(action)
+                .pause(3000)
                 .click(action)
                 .build()
                 .perform();

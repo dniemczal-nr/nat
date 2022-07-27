@@ -1399,12 +1399,11 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
-    @When("I continue reopening action with action on save {string} on Alert Details Page")
-    public void iContinueReopeningActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+    @When("I continue reopening action on Alert Details Page")
+    public void iContinueReopeningActionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectReason("Justification Received");
+        alertDetailsManualPage.selectReason("Additional Investigation Required");
         alertDetailsManualPage.fillCommentField();
-        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
         alertDetailsManualPage.clickSave();
     }
 
