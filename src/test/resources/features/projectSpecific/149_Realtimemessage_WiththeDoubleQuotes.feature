@@ -20,7 +20,7 @@ Feature: Project Specific - 149 - Real time message having one field( e.g.: Cust
     And I click element by id: "Search"
     And I get first Customer Name on Customers Page
     Then I see link with text: "<name>"
-    And I select the first available Customer on Customers Page
+    When I select the first available Customer on Customers Page
 
     Examples:
       | user  | name      |
