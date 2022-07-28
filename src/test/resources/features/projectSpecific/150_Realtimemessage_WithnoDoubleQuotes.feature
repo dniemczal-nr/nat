@@ -20,7 +20,6 @@ Feature: Project Specific - 150 - Real time message with no " in any field
     And I click element by id: "Search"
     Then I see text: "No records found" in : "dataTables_empty"
 
-
     Examples:
       | user  | name                  |
       | admin | Sherlock No Quotation |
