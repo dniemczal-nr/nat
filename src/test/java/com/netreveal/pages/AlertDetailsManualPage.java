@@ -426,6 +426,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
     private WebElement reasonDropdown;
 
+    @FindBy(xpath = "//select[contains(@name,'PEP_TYPE')]")
+    private WebElement pepTypeDropdown;
+
     @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
     private WebElement searchCaseId;
 
@@ -434,11 +437,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstAvailableToSelectCase;
-
-    @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]/td/label[(contains(@for,'listrow'))]")
-    private WebElement allMathesSpecifiedRow;
-
-
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -1570,6 +1568,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectReason(String reason) {
         waits.waitForElementToBeClickableAndClick(reasonDropdown);
         String reasonOptionPath = "//select[contains(@name,'REASON_CODE')]/option[contains(text(),'" + reason + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
+    }
+
+    public void selectPepType(String pepType) {
+        waits.waitForElementToBeClickableAndClick(pepTypeDropdown);
+        String reasonOptionPath = "//select[contains(@name,'PEP_TYPE')]/option[contains(text(),'" + pepType + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
     }
 
