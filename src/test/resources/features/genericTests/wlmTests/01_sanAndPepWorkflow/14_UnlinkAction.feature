@@ -1,11 +1,11 @@
-#mvn clean verify -Dcucumber.filter.tags="@03_OutcomeAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@14_UnlinkAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @Wlm
 @WlmAlerts
-@03_OutcomeAction
-@TESTAUTOAI-607
+@14_UnlinkAction
+@TESTAUTOAI-616
 
-Feature: WLM - 003 - Alert - set Alert as Disproved by Outcome action
+Feature: WLM - Alert - Unlink Action
 
   Background:
     Given I open NetReveal Environment
@@ -18,12 +18,12 @@ Feature: WLM - 003 - Alert - set Alert as Disproved by Outcome action
       | field           | value           |
       | Type/Sub-Type   | Sanctions & PEP |
       | Active/Inactive | Active          |
-      | Status          | New             |
+      | Status          | Linked          |
     And I select the first not locked alert on All Alerts Page
-    And I assert that Alert status is "New" on Alert Details Page
-    And I select all checkboxes in All Matches tab on Alert Details Page
-    And I perform an Outcome action in All Matches tab and choose "stay on this alert" in Outcome window on Alert Details Page
-    And I assert that Alert status is "Disproved"
+    And I assert that Alert status is "Linked" on Alert Details Page
+    And I select key action "Unlink" on Alert Details Page
+    And I continue last action by clicking Save only on Alert Details Page
+    And I assert that Alert status is "Suspected" on Alert Details Page
 
     Examples:
       | user  |
