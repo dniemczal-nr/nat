@@ -1,14 +1,13 @@
-@Test13
 @Wlm
 @WlmAlerts
-@05_WlmReferAlertFromNewStatus
+@04_WlmReferAlertFromNewStatus
 
-Feature: [BEAST Training] Refer Action
+Feature: WLM - 004 - Alert - Refer Alert
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: [TESTAUTOAI-605] [BEAST Training] Refer Action
+  Scenario Outline: Checking if user can Refer an Alert to another user
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
