@@ -20,10 +20,10 @@ Feature: WLM - Alert - Unlink Action
       | Active/Inactive | Active          |
       | Status          | Linked          |
     And I select the first not locked alert on All Alerts Page
-    And I assert that Alert status is "Linked" on Alert Details Page
-    And I select key action "Unlink" on Alert Details Page
+    Then I assert that Alert status is "Linked" on Alert Details Page
+    When  I select key action "Unlink" on Alert Details Page
     And I continue last action by clicking Save only on Alert Details Page
-    And I assert that Alert status is "Suspected" on Alert Details Page
+    Then I assert that Alert status is "Suspected" on Alert Details Page
 
     Examples:
       | user  |
