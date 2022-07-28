@@ -20,10 +20,10 @@ Feature: WLM - Alert - Link To Existing Case action
       | Active/Inactive | Active          |
       | Status          | <status>        |
     And I select the first not locked alert on All Alerts Page
-    And I assert that Alert status is "<status>" on Alert Details Page
-    And I select key action "Link to Existing Case" on Alert Details Page
+    Then I assert that Alert status is "<status>" on Alert Details Page
+    When I select key action "Link to Existing Case" on Alert Details Page
     And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
-    And I assert that Alert status is "Linked" on Alert Details Page
+    Then I assert that Alert status is "Linked" on Alert Details Page
 
     Examples:
       | user  | status    | reason               |

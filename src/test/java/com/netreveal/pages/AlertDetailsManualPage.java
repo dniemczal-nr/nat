@@ -1656,7 +1656,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRowDisplayedInAllMatchesTab(String row) {
-        String rowXpath = "(//tr[contains(@id,'ListMatches')]//label[(contains(@for,'listrow'))])[" + row + "]";
+        String rowXpath = "(//tr[contains(@id,'ListMatches')]//input[(contains(@id,'listrow'))])[" + row + "]";
         return utils.isElementPresent(By.xpath(rowXpath));
     }
 

@@ -20,10 +20,10 @@ Feature: WLM - Alert - Info Received Action
       | Active/Inactive | Active               |
       | Status          | Awaiting Information |
     And I select the first not locked alert on All Alerts Page
-    And I assert that Alert status is "Awaiting Information" on Alert Details Page
-    And I select key action "Info Received" on Alert Details Page
+    Then I assert that Alert status is "Awaiting Information" on Alert Details Page
+    When I select key action "Info Received" on Alert Details Page
     And I continue last action by clicking Save only on Alert Details Page
-    And I assert that Alert status is "Referred" on Alert Details Page
+    Then I assert that Alert status is "Referred" on Alert Details Page
 
     Examples:
       | user  |

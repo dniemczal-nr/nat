@@ -1398,13 +1398,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.chooseActionOnSave(actionOnSave);
         alertDetailsManualPage.clickSave();
     }
-    
+
     @When("I continue reopening action {string} removing from Exclusion List & reason {string} on Alert Details Page")
     public void iContinueReopenActionRemovFromExclListAndReasonOnAlertDetailsPage(String wthOrWthout, String reason) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectReason(reason);
         alertDetailsManualPage.fillCommentField();
-        if (wthOrWthout.equals("w/o")) {
+        if (wthOrWthout.equals("without")) {
             alertDetailsManualPage.clickSave();
         }
     }
@@ -1452,12 +1452,12 @@ public class GroupWorkStepDefs {
 
     @When("I continue linking to existing Case with {string} reason and "
             + "{string} on Alert Details Page")
-    public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason,String actOnSave) {
+    public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason,String actionOnSave) {
         alertDetailsManualPage.selectReason(reason);
         alertDetailsManualPage.selectPepType("Domestic");
         alertDetailsManualPage.chooseCheckbox("On Sanctions List");
         alertDetailsManualPage.fillCommentField();
-        alertDetailsManualPage.chooseActionOnSave(actOnSave);
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
         alertDetailsManualPage.clickSave();
         alertDetailsManualPage.fillSearchCaseIdField("%C%");
         alertDetailsManualPage.clickSearch();

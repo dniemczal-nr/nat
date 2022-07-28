@@ -20,10 +20,10 @@ Feature: WLM - Alert - Confirm Action
       | Active/Inactive | Active          |
       | Status          | <status>        |
     And I select the first not locked alert on All Alerts Page
-    And I assert that Alert status is "<status>" on Alert Details Page
-    And I select key action "Confirm" on Alert Details Page
+    Then I assert that Alert status is "<status>" on Alert Details Page
+    When I select key action "Confirm" on Alert Details Page
     And I continue Confirm action with action on save "stay on this alert" on Alert Details Page
-    And I assert that Alert status is "Confirmed" on Alert Details Page
+    Then I assert that Alert status is "Confirmed" on Alert Details Page
 
     Examples:
       | user  | status               |

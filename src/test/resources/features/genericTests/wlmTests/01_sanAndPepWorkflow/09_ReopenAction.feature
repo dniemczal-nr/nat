@@ -20,10 +20,10 @@ Feature: WLM - Alert - Reopen Action from Confirmed status
       | Active/Inactive | Inactive        |
       | Status          | Confirmed       |
     And I select the first not locked alert on All Alerts Page
-    And I assert that Alert status is "Confirmed" on Alert Details Page
-    And I select key action "Reopen" on Alert Details Page
-    And I continue reopening action "w/" removing from Exclusion List & reason "<reason>" on Alert Details Page
-    And I assert that Alert status is "Reopened" on Alert Details Page
+    Then I assert that Alert status is "Confirmed" on Alert Details Page
+    When I select key action "Reopen" on Alert Details Page
+    And I continue reopening action "with" removing from Exclusion List & reason "<reason>" on Alert Details Page
+    Then I assert that Alert status is "Reopened" on Alert Details Page
 
     Examples:
       | user  | reason                            |
