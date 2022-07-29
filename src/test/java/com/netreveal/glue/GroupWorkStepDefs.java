@@ -438,6 +438,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.navigateToTab(tabName);
     }
 
+    @When("^I navigate to \"(.*)\" tab on WLM Batch Alert Details Page$")
+    public void iNavigateToTabOnWLMBatchAlertDetailsPage(String tabName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.navigateToWMLBatchTab(tabName);
+    }
+
     @When("^I create a new Task on Alert Details Page$")
     public void iCreateANewTaskOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
