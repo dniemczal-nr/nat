@@ -312,6 +312,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.selectElementByVisibleText(alertStatus, status);
     }
 
+    public void selectActiveIncative(String status) {
+        String path = "//select[@id=\"EIM_AlertsSearch__ACTIVE_FLAG\"]/option[contains(text(),\'" + status + "\')]";
+        waits.waitForElementToBeClickable(activeFlag);
+        utils.selectElementByVisibleText(activeFlag, status);
+    }
+
+    public void selectAlertInStatus(String status) {
+        String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\'" + status + "\')]";
+        waits.waitForElementToBeClickable(alertStatus);
+        utils.selectElementByVisibleText(alertStatus, status);
+    }
+
     public void openAdditionalAttributesSection() {
         if (!activeFlag.isDisplayed()) {
             supplementaryAttributesLabel.click();
