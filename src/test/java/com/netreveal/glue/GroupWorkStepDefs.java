@@ -1429,7 +1429,6 @@ public class GroupWorkStepDefs {
             default:
                 break;
         }
-
     }
 
     @When("I search any Case on Alert Details Page")
