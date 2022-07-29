@@ -28,4 +28,3 @@ Feature: AML - 002 - Alert - Edit an Alert
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

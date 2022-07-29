@@ -42,4 +42,3 @@ Feature: AML - Permissions - 08 - Case - Reopen case with linked alerts
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

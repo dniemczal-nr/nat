@@ -28,4 +28,3 @@ Feature: AML - 008 - Alert - Assign an Alert
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

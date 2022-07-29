@@ -60,4 +60,3 @@ Feature: AML - Permissions - 02 - Case - Edit Case
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

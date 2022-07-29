@@ -18,12 +18,11 @@ Feature: AML - 001 - Alert - Create an Alert
       | Assignment        | <user>                    |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Description       | BEAST                     |
-      | Organization Unit | NON VIP                   |
+      | Organization Unit | BHFS                      |
       | Score             | 55                        |
     Then I assert that Alert is created on Alert Details Page
     And I assert that Alert status is "Under investigation" on Alert Details Page
 
     Examples:
-      | user              |
-      | admin             |
-      | test_analyste_lab |
+      | user  |
+      | admin |

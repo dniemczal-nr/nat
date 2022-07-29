@@ -39,4 +39,3 @@ Feature: AML - Permissions - 07 - Case - Close case with linked alerts
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

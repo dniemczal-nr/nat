@@ -27,4 +27,3 @@ Feature: AML - Permissions - 03 - Case - Perform case Qa Review action
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

@@ -39,4 +39,3 @@ Feature: AML - Permissions - 05 - Case - Close case from Case Qa status
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

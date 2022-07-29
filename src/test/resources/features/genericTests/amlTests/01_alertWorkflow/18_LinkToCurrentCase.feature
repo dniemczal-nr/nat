@@ -28,4 +28,3 @@ Feature: AML - 018 - Alert - Link an Alert to current Case
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |

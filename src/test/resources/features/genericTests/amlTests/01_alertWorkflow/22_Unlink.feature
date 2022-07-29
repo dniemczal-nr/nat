@@ -26,4 +26,3 @@ Feature: AML - 022 - Alert - Unlink an Alert
     Examples:
       | user                       |
       | admin                      |
-      | test_analyste_lab          |
