@@ -1,7 +1,6 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.pages.other.*;
 import com.netreveal.support.SimpleSupport;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -13,17 +12,10 @@ import static com.util.Config.getLoginURL;
 
 public class StepDefs {
     private CommonNetRevealPage commonNetRevealPage;
-    private CounterpartsFSGsDetailPage counterpartsFSGsDetailPage;
-    private EimCounterpartPage eimCounterpartPage;
-    private FreeTextSearchPage freeTextSearchPage;
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
-    private PersonalCustomerSummaryPage personalCustomerSummaryPage;
-    private SearchCasePage searchCasePage;
     private SimpleSupport simpleSupport;
-    private TransactionDetailsPage transactionDetailsPage;
-    private TransactionSummaryDetailsPage transactionSummaryDetailsPage;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -100,11 +92,5 @@ public class StepDefs {
     public void iAmNotAbleToAccessAllCasesAsBusinessGroupAccessedFromAHomePage() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
-    }
-
-    @When("^I log into NetReveal as \"(.*)\" - ISP$")
-    public void iLogIntoNetRevealAsISP(String userType) {
-        simpleSupport = new SimpleSupport();
-        simpleSupport.getLoginHelper().iLogIntoNetRevealAsISP(userType, loginPage);
     }
 }
