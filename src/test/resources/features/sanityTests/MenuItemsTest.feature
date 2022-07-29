@@ -51,9 +51,12 @@ Feature: NetReveal Menu Items test for Admin
       | Back Office->Subjects->Customers                                          | Search Subjects                                     |
       | Back Office->Subjects->Associated Parties                                 | Search Subjects                                     |
       | Back Office->Subjects->Counterparties                                     | Search Subjects                                     |
-      | Back Office->Accounts                                                     | Search Accounts                                     |
+#      | Back Office->Accounts                                                     | Search Accounts                                     |
       | Back Office->Transactions                                                 | Search Transactions                                 |
-#      | Back Office->Policies                                                     | Insurance Investigator: Policy Search |
+      | Back Office->Cards                                                        | Search Cards                                        |
+      | Back Office->Events                                                       | Search Events                                       |
+
+      #      | Back Office->Policies                                                     | Insurance Investigator: Policy Search |
 
       | Dashboards->Customer Risk Dashboard                                       | Customer Risk Dashboard                             |
       | Dashboards->Alerts Dashboard                                              | Alerts Dashboard                                    |
