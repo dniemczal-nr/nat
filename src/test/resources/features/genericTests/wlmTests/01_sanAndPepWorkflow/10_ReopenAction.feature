@@ -5,7 +5,7 @@
 @10_ReopenAction
 @TESTAUTOAI-612
 
-Feature: WLM - Alert - Reopen Action from Disproved status
+Feature: WLM - 010 - Alert - Reopen Action from Disproved status
 
   Background:
     Given I open NetReveal Environment
@@ -20,15 +20,18 @@ Feature: WLM - Alert - Reopen Action from Disproved status
       | Active/Inactive | Inactive        |
       | Status          | Disproved       |
     And I select the first not locked alert on All Alerts Page
-    And I assert that Alert status is "Disproved" on Alert Details Page
-    And I select key action "Reopen" on Alert Details Page
-    And I continue reopening action "with" removing from Exclusion List on Alert Details Page
+    Then I assert that Alert status is "Disproved" on Alert Details Page
+    When I select key action "Reopen" on Alert Details Page
+    And I continue reopening action "with" removing from Exclusion List & reason "<reason>" on Alert Details Page
     And I continue reopening action selecting "<removeOption>" to remove from Exclusion List on Alert Details Page
-    And I assert that Alert status is "Reopened" on Alert Details Page
+    Then I assert that Alert status is "Reopened" on Alert Details Page
 
     Examples:
-      | user  | removeOption |
-      | admin | all          |
-      | admin | none         |
-      | admin | select       |
+      | user  | removeOption | reason                            |
+      | admin | all          | Additional Investigation Required |
+      | admin | all          | Other                             |
+      | admin | none         | Additional Investigation Required |
+      | admin | none         | Other                             |
+      | admin | select       | Additional Investigation Required |
+      | admin | select       | Other                             |
 

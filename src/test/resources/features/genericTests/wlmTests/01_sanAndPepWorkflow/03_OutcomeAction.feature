@@ -20,10 +20,10 @@ Feature: WLM - 003 - Alert - set Alert as Disproved by Outcome action
       | Active/Inactive | Active          |
       | Status          | New             |
     And I select the first not locked alert on All Alerts Page
-    And I assert that Alert status is "New" on Alert Details Page
-    And I select all checkboxes in All Matches tab on Alert Details Page
+    Then I assert that Alert status is "New" on Alert Details Page
+    When I select all checkboxes in All Matches tab on Alert Details Page
     And I perform an Outcome action in All Matches tab and choose "stay on this alert" in Outcome window on Alert Details Page
-    And I assert that Alert status is "Disproved"
+    Then I assert that Alert status is "Disproved"
 
     Examples:
       | user  |

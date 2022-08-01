@@ -1379,7 +1379,14 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectKeyAction(keyAction);
+        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+        alertDetailsManualPage.selectKeyActionAml(keyAction);
+    }
+
+    @When("I select key action {string} on WLM Alert Details Page")
+    public void iSelectKeyActionOnWlmAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectKeyActionWlm(keyAction);
     }
 
     @Then("I assert that remembered Minor Group is assigned to {string} on All Minor Groups Page")
@@ -1419,12 +1426,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
-    @When("I continue reopening action {string} removing from Exclusion List on Alert Details Page")
-    public void iContinueReopeningActionRemovingFromExclusionListOnAlertDetailsPage(String withOrWithout) {
+    @When("I continue reopening action {string} removing from Exclusion List & reason {string} on Alert Details Page")
+    public void iContinueReopenActionRemovFromExclListAndReasonOnAlertDetailsPage(String wthOrWthout, String reason) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectReason("Additional Investigation Required");
+        alertDetailsManualPage.selectReason(reason);
         alertDetailsManualPage.fillCommentField();
-        if (withOrWithout.equals("without")) {
+        if (wthOrWthout.equals("without")) {
             alertDetailsManualPage.clickSave();
         }
     }
@@ -1449,7 +1456,6 @@ public class GroupWorkStepDefs {
             default:
                 break;
         }
-
     }
 
     @When("I search any Case on Alert Details Page")
@@ -1468,6 +1474,20 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.chooseActionOnSave(actionOnSave);
         alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue linking to existing Case with {string} reason and "
+            + "{string} on Alert Details Page")
+    public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason,String actionOnSave) {
+        alertDetailsManualPage.selectReason(reason);
+        alertDetailsManualPage.selectPepType("Domestic");
+        alertDetailsManualPage.chooseCheckbox("On Sanctions List");
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+        alertDetailsManualPage.fillSearchCaseIdField("%C%");
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.selectFirstNotLockedCase();
     }
 
     @When("I continue linking to new Case action with action on save {string} on Alert Details Page")

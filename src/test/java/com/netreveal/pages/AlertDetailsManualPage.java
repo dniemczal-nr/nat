@@ -37,7 +37,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentFields;
 
-    @FindBy(xpath = "//a[@type='button']/span[contains(text(),'Save')]")
+    @FindBy(xpath = "//span[contains(@id,'Save')] | //a[@type='button']/span[contains(text(),'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//span[contains(@id,'SaveOutcome')]")
@@ -403,16 +403,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement closeAsNonSuspiciousKeyActionButton;
 
     @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Disprove')]")
-    private WebElement disproveActionButton;
+    private WebElement disproveKeyActionButton;
 
     @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Request Info')]")
-    private WebElement requestInfoActionButton;
+    private WebElement requestInfoKeyActionButton;
 
     @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Info Received')]")
-    private WebElement infoReceivedActionButton;
+    private WebElement infoReceivedKeyActionButton;
 
     @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Confirm')]")
-    private WebElement confirmActionButton;
+    private WebElement confirmKeyActionButton;
 
     @FindBy(xpath = "//span[contains(text(),'Close as  Suspicious')]")
     private WebElement closeAsSuspiciousKeyActionButton;
@@ -429,6 +429,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
     private WebElement reasonDropdown;
 
+    @FindBy(xpath = "//select[contains(@name,'PEP_TYPE')]")
+    private WebElement pepTypeDropdown;
+
     @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
     private WebElement searchCaseId;
 
@@ -438,10 +441,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstAvailableToSelectCase;
 
-    @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]/td/label[(contains(@for,'listrow'))]")
-    private WebElement allMathesSpecifiedRow;
+    @FindBy(xpath = "//span[contains(text(),'Match')]")
+    private WebElement matchKeyActionButton;
 
-
+    @FindBy(xpath = "//span[contains(text(),'Refer')]")
+    private WebElement referKeyActionButton;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -1549,7 +1553,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(assignmentPath));
     }
 
-    public void selectKeyAction(String action) {
+    public void selectKeyActionAml(String action) {
         switch (action) {
             case "Assign":
                 keyAction(assignKeyActionButton);
@@ -1575,17 +1579,52 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Close as Non Suspicious":
                 keyAction(closeAsNonSuspiciousKeyActionButton);
                 break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
+    public void selectKeyActionWlm(String action) {
+        switch (action) {
+            case "Assign":
+                keyAction(assignKeyActionButton);
+                break;
             case "Disprove":
-                keyAction(disproveActionButton);
+                keyAction(disproveKeyActionButton);
+                break;
+            case "Match":
+                keyAction(matchKeyActionButton);
+                break;
+            case "Refer":
+                keyAction(referKeyActionButton);
                 break;
             case "Request Info":
-                keyAction(requestInfoActionButton);
+                keyAction(requestInfoKeyActionButton);
                 break;
             case "Info Received":
-                keyAction(infoReceivedActionButton);
+                keyAction(infoReceivedKeyActionButton);
                 break;
             case "Confirm":
-                keyAction(confirmActionButton);
+                keyAction(confirmKeyActionButton);
+                break;
+            case "Unlink":
+                keyAction(unlinkKeyActionButton);
+                break;
+            case "Link to Current Case":
+                keyAction(linkToCurrentCaseKeyActionButton);
+                break;
+            case "Link to Existing Case":
+                keyAction(linkToExistingCaseKeyActionButton);
+                break;
+            case "Link to New Case":
+                keyAction(linkToNewCaseKeyActionButton);
+                break;
+            case "Close as Suspicious":
+                keyAction(closeAsSuspiciousKeyActionButton);
+                break;
+            case "Close as Non Suspicious":
+                keyAction(closeAsNonSuspiciousKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
@@ -1596,6 +1635,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectReason(String reason) {
         waits.waitForElementToBeClickableAndClick(reasonDropdown);
         String reasonOptionPath = "//select[contains(@name,'REASON_CODE')]/option[contains(text(),'" + reason + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
+    }
+
+    public void selectPepType(String pepType) {
+        waits.waitForElementToBeClickableAndClick(pepTypeDropdown);
+        String reasonOptionPath = "//select[contains(@name,'PEP_TYPE')]/option[contains(text(),'" + pepType + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
     }
 
@@ -1678,7 +1723,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRowDisplayedInAllMatchesTab(String row) {
-        String rowXpath = "(//tr[contains(@id,'ListMatches')]//label[(contains(@for,'listrow'))])[" + row + "]";
+        String rowXpath = "(//tr[contains(@id,'ListMatches')]//input[(contains(@id,'listrow'))])[" + row + "]";
         return utils.isElementPresent(By.xpath(rowXpath));
     }
 

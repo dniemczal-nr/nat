@@ -5,7 +5,7 @@
 @06_RequestInfoAction
 @TESTAUTOAI-608
 
-Feature: WLM - Alert - Request Info Action
+Feature: WLM - 006 - Alert - Request Info Action
 
   Background:
     Given I open NetReveal Environment
@@ -20,10 +20,10 @@ Feature: WLM - Alert - Request Info Action
       | Active/Inactive | Active          |
       | Status          | Referred        |
     And I select the first not locked alert on All Alerts Page
-    And I assert that Alert status is "Referred" on Alert Details Page
-    And I select key action "Request Info" on Alert Details Page
+    Then I assert that Alert status is "Referred" on Alert Details Page
+    When I select key action "Request Info" on Alert Details Page
     And I continue last action by clicking Save only on Alert Details Page
-    And I assert that Alert status is "Awaiting Information" on Alert Details Page
+    Then I assert that Alert status is "Awaiting Information" on Alert Details Page
 
     Examples:
       | user  |
