@@ -226,20 +226,20 @@ public class GroupWorkStepDefs {
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
 
-    @When("I select and submit {string} outcome")
+    @When("I select and submit {string} outcome on Alert Details Page")
     public void iSelectAndSubmitTheOutcome(String outcome) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectOutcome(outcome);
     }
 
-    @When("I see Cannot Exclude error message so I select and submit the {string} outcome")
+    @When("I see Cannot Exclude error message so I select and submit the {string} outcome on Alert Details Page")
     public void iSeeExcludeErrorMessageISelectAndSubmitTheOutcome(String outcome) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.disproveWLMMessageByOutcome();
         alertDetailsManualPage.selectOutcome(outcome);
     }
 
-    @When("I disprove the WLM Alert by Outcome selection")
+    @When("I disprove the WLM Alert by Outcome selection on Alert Details Page")
     public void iDisproveTheWLMAlertByOutcomeSelection() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.disproveWLMMessageByOutcome();
@@ -1190,12 +1190,11 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectFirstCheckbox();
     }
 
-    @When("I select first matching Alert checkbox")
+    @When("I select first matching Alert checkbox on Alert Details Page")
     public void iSelectFirstMatchingAlertCheckbox() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectMatchingAlertCheckbox();
     }
-
 
     @When("^I create a new Task is there is no Task added on Alert Details Page$")
     public void iCreateANewTaskIsThereIsNoTaskAddedOnAlertDetailsPage() {
@@ -1342,7 +1341,7 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
 
-    @Then("I assert that Workflow completion success message is visible")
+    @Then("I assert that Workflow completion success message is visible on Confirmation page")
     public void iAssertThatWorkflowCompletionSuccessMessageIsVisible() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isWorkflowSuccessMsgPresent()).isTrue();
@@ -1354,10 +1353,27 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isExactStatusPresent(status)).isTrue();
     }
 
+    @Then("I select and submit Reason, PEP-type, select Checkboxes and leave a Comment in the Action Comment page")
+    public void iSelectAndSubmitReasonPepTypeCheckboxesAndComment() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectTheReason();
+        alertDetailsManualPage.selectThePEPType();
+        alertDetailsManualPage.selectTheActionReasonCheckbox();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.submitTheActionReason();
+    }
+
     @When("^I get Alert ID from main content on Alert Details Page$")
     public void iGetAlertIDFromMainContentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+        alertDetailsManualPage.getAlertIdFromMainContent();
+    }
+
+    @When("I get Alert ID from main content on WML Alert Details Page")
+    public void iGetAlertIDFromMainContentOnWLMAlertDetailsTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatWLMAlertDetailsAreDisplayed();
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
@@ -1370,7 +1386,7 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectKeyAMLAction(keyAction);
+        alertDetailsManualPage.selectKeyAction(keyAction);
     }
 
     @Then("I assert that remembered Minor Group is assigned to {string} on All Minor Groups Page")

@@ -65,4 +65,15 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementInvisibility(todayButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
+
+    public void linkToNewCaseCreateWLM(CreateCase createCase) {
+        waits.waitForElementVisibility(name);
+        name.sendKeys(createCase.getName());
+        waits.waitForElementVisibility(description);
+        description.sendKeys(createCase.getDescription());
+        waits.waitForElementToBeClickableAndClick(continueButton);
+        waits.waitForElementToBeClickableAndClick(dueDate);
+        waits.waitForElementToBeClickableAndClick(todayButton);
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
 }

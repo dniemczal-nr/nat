@@ -1,15 +1,15 @@
-#mvn clean verify -Dcucumber.filter.tags="@02_DisproveAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@03_DisproveReopened" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @WmlSa
 @WmlSaAlerts
 @03_DisproveReopenedAlert
 
-Feature: WML - Disprove Alert
+Feature: WML - Disprove Reopened Alert by outcome
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Specified user can disprove alert with multiple matches
+  Scenario: Specified user can disprove alert with single or multiple Alert matches
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -21,7 +21,6 @@ Feature: WML - Disprove Alert
       | Status          | Reopened        |
     And I select the first not locked alert on All Alerts Page
     And I assert that Alert status is "Reopened" on Alert Details Page
-    Then I disprove the WLM Alert by Outcome selection
-    And I assert that Workflow completion success message is visible
-
+    Then I disprove the WLM Alert by Outcome selection on Alert Details Page
+    And I assert that Workflow completion success message is visible on Confirmation page
 

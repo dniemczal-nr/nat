@@ -376,6 +376,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'AlertManagement')][contains(@id,'tab')]")
     private WebElement alertManagementTab;
 
+    @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlert')][contains(@id,'tab')]")
+    private WebElement wmlAlerManagementTab;
+
     @FindBy(xpath = "//span[contains(text(),'Assign')]")
     private WebElement assignKeyActionButton;
 
@@ -424,16 +427,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Disprove')]")
     private WebElement disproveButton;
 
-    @FindBy(xpath = "//select[@id=WLM__uAlertAssign_EimInt_spanicon]")
+    @FindBy(xpath = "//span[contains(@id, 'AlertAssign')]")
     private WebElement assignButton;
 
-    @FindBy(xpath = "//select[@id=WLM__uMatchSingleAlert(New) _EimInt_spanicon]")
+    @FindBy(xpath = "//span[contains(@id, 'uMatch')]")
     private WebElement matchButton;
 
-    @FindBy(xpath = "//select[@id=WLM__uReferSingleAlert(New) _EimInt_spanicon]")
+    @FindBy(xpath = "//span[contains(@id, 'Refer')]")
     private WebElement referButton;
 
-    @FindBy(xpath = "//a[contains (@id, 'v47WLM_OutcomeActionFromAllMatches15')]")
+    @FindBy(xpath = "//a[contains (@id, 'WLM_OutcomeActionFrom')]")
     private WebElement outcomeButton;
 
     @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_089')]")
@@ -470,7 +473,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement outcomeTMMatchingPep;
 
     @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_081')]")
-    private WebElement outcomeTMMAtchingRca;
+    private WebElement outcomeTMMatchingRca;
 
     @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_060')]")
     private WebElement outcomeTMRegulatoryListEntry;
@@ -478,7 +481,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_084')]")
     private WebElement outcomeTmSecondaryIdentifiersMatching;
 
-    @FindBy(xpath = "//input[contains(@name, 'TOTAL_LIST_COUNT_WLM_BatchMatchResult')]")
+    @FindBy(xpath = "//input[contains(@name, 'COUNT_WLM_Batch')]")
     private WebElement totalMatchListCount;
 
     @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]/td/label[(contains(@for,'listrow'))]")
@@ -487,23 +490,44 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(text(), 'WRN5094 - Cannot Exclude')] | //div[@class='ab-notification warning']")
     private WebElement excludeErrorMessage;
 
-    @FindBy(xpath = "//textarea[@id='WLM_OutcomeActionFromAllMatches__WLM_Outcome_CommentMass']")
+    @FindBy(xpath = "//textarea[contains(@id, 'WLM_Outcome_CommentMass']")
     private WebElement outcomeComment;
 
-    @FindBy(xpath = "//a[@id='WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5']")
+    @FindBy(xpath = "//a[contains(@id, 'WLM_SaveOutcomeAction')]")
     private WebElement submitOutcomeButton;
 
-    @FindBy(xpath = "//textarea[contains(@id, '__WLM_CommentKey')]")
+    @FindBy(xpath = "//textarea[contains(@id, 'WLM_CommentKey')]")
     private WebElement eimReasonAndComment;
 
     @FindBy(xpath = "//h1[contains(text(), 'Reason and Comment')]")
     private WebElement reasonAndCommentPage;
 
-    @FindBy(xpath = "//tr[contains(@id, 'WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47row')]")
+    @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]")
     private WebElement matchingElementCount;
 
     @FindBy(xpath = "//select[contains(@name, 'REASON_OUTCOME')]")
     private WebElement reasonOutcomeSelect;
+
+    @FindBy(xpath = "//select[contains(@id, 'REASON_CODE')]/option[contains(@value, '11')]")
+    private WebElement actionReasonDoubt;
+
+    @FindBy(xpath = "//select[contains(@id, 'REASON_CODE')]/option[contains(@value, '12')]")
+    private WebElement actionReasonRegrouping;
+
+    @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'DOMESTIC')]")
+    private WebElement pepTypeDomestic;
+
+    @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'FOREIGN')]")
+    private WebElement pepTypeForeign;
+
+    @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'INTERNATIONAL')]\n")
+    private WebElement peTypeInternational;
+
+    @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'UNKNOWN')]")
+    private WebElement peTypeUnknown;
+
+    @FindBy(xpath = "//span[contains(@class, 'WLM__Sanctioned')]/input[contains(@type, 'checkbox')]")
+    private WebElement sanctionListCheckbox;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -555,6 +579,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void getIntoCardsTab() {
         waits.waitForElementToBeClickableAndClick(entitiesOverlap);
         waits.waitForElementToBeClickableAndClick(cardEntitiesOverlap);
+    }
+
+    public void selectTheReason() {
+        waits.waitForElementToBeClickableAndClick(actionReasonDoubt);
+    }
+
+    public void selectThePEPType() {
+        waits.waitForElementToBeClickableAndClick(pepTypeDomestic);
+    }
+
+    public void selectTheActionReasonCheckbox() {
+        waits.waitForElementToBeClickableAndClick(sanctionListCheckbox);
+    }
+
+    public void submitTheActionReason() {
+        waits.waitForElementToBeClickableAndClick(universalSaveButton);
     }
 
     public void fillCommentField() {
@@ -735,91 +775,92 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectOutcome(String outcome) {
         List<WebElement> matchingRowCount = driver.findElements(By.xpath("//tr[contains(@id,'ListMatches')]"));
         int allMatchingRowCount = matchingRowCount.size();
+        Select outcomeReason = new Select(driver.findElement(By.xpath("//select[contains(@name, 'REASON_OUTCOME')]")));
         if (allMatchingRowCount == 1) {
             switch (outcome) {
                 case "any":
                 case "FM-Due to external Source":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_089");
+                    outcomeReason.selectByVisibleText("FM-Due to external Source");
                     commentAndSubmitOutcome();
                     break;
                 case "FM-Entity not individual":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_085");
+                    outcomeReason.selectByVisibleText("FM-Entity not individual");
                     commentAndSubmitOutcome();
                     break;
                 case "FM-Evaluated by Intelligent Event Triage":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_091");
+                    outcomeReason.selectByVisibleText("FM-Evaluated by Intelligent Event Triage");
                     commentAndSubmitOutcome();
                     break;
                 case "FM-Individual not Entity":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_086");
+                    outcomeReason.selectByVisibleText("FM-Individual not Entity");
                     commentAndSubmitOutcome();
                     break;
                 case "FM-Name match algorithm discrepancy":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_090");
+                    outcomeReason.selectByVisibleText("FM-Name match algorithm discrepancy");
                     commentAndSubmitOutcome();
                     break;
                 case "FM-Secondary identifiers not a match":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_087");
+                    outcomeReason.selectByVisibleText("FM-Secondary identifiers not a match");
                     commentAndSubmitOutcome();
                     break;
                 case "Other":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_EIM_AI_001");
+                    outcomeReason.selectByVisibleText("Other");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-AKA of SDN":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_062");
+                    outcomeReason.selectByVisibleText("TM-AKA of SDN");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Custom List Entry":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_063");
+                    outcomeReason.selectByVisibleText("TM-Custom List Entry");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Due to external Source":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_082");
+                    outcomeReason.selectByVisibleText("TM-Due to external Source");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Matching PEP":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_080");
+                    outcomeReason.selectByVisibleText("TM-Matching PEP");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Matching RCA":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_081");
+                    outcomeReason.selectByVisibleText("TM-Matching RCA");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Regulatory List Entry":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_060");
+                    outcomeReason.selectByVisibleText("TM-Regulatory List Entry");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Secondary identifiers matching":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_084");
+                    outcomeReason.selectByVisibleText("TM-Secondary identifiers matching");
                     commentAndSubmitOutcome();
                     break;
                 default:
@@ -836,85 +877,85 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 case "FM-Due to external Source":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_089");
+                    outcomeReason.selectByVisibleText("FM-Due to external Source");
                     commentAndSubmitOutcome();
                     break;
                 case "FM-Entity not individual":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_085");
+                    outcomeReason.selectByVisibleText("FM-Entity not individual");
                     commentAndSubmitOutcome();
                     break;
                 case "FM-Evaluated by Intelligent Event Triage":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_091");
+                    outcomeReason.selectByVisibleText("FM-Evaluated by Intelligent Event Triage");
                     commentAndSubmitOutcome();
                     break;
                 case "FM-Individual not Entity":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_086");
+                    outcomeReason.selectByVisibleText("FM-Individual not Entity");
                     commentAndSubmitOutcome();
                     break;
                 case "FM-Name match algorithm discrepancy":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_090");
+                    outcomeReason.selectByVisibleText("FM-Name match algorithm discrepancy");
                     commentAndSubmitOutcome();
                     break;
                 case "FM-Secondary identifiers not a match":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_087");
+                    outcomeReason.selectByVisibleText("FM-Secondary identifiers not a match");
                     commentAndSubmitOutcome();
                     break;
                 case "Other":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_EIM_AI_001");
+                    outcomeReason.selectByVisibleText("Other");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-AKA of SDN":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_062");
+                    outcomeReason.selectByVisibleText("TM-AKA of SDN");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Custom List Entry":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_063");
+                    outcomeReason.selectByVisibleText("TM-Custom List Entry");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Due to external Source":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_082");
+                    outcomeReason.selectByVisibleText("TM-Due to external Source");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Matching PEP":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_080");
+                    outcomeReason.selectByVisibleText("TM-Matching PEP");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Matching RCA":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_081");
+                    outcomeReason.selectByVisibleText("TM-Matching RCA");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Regulatory List Entry":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_060");
+                    outcomeReason.selectByVisibleText("TM-Regulatory List Entry");
                     commentAndSubmitOutcome();
                     break;
                 case "TM-Secondary identifiers matching":
                     waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
                     waits.waitForElementToBeClickableAndClick(outcomeButton);
-                    keyOutcomeAction("R_WLM_WL_084");
+                    outcomeReason.selectByVisibleText("TM-Secondary identifiers matching");
                     commentAndSubmitOutcome();
                     break;
                 default:
@@ -1810,12 +1851,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public void makeSureThatWLMAlertDetailsAreDisplayed() {
+        if (!utils.isElementPresent(alertDetailHeader) || utils.isElementPresent(alertScoreTabSelected)) {
+            waits.waitForElementToBeClickableAndClick(wmlAlerManagementTab);
+        }
+    }
+
     public boolean isCorrectAssignmentPresent(String user) {
         String assignmentPath = "//span[contains(@class,'AssignedTo')]//input[contains(@value,'" + user + "')]";
         return utils.isElementPresent(By.xpath(assignmentPath));
     }
 
-    public void selectKeyAMLAction(String action) {
+    public void selectKeyAction(String action) {
         switch (action) {
             case "Assign":
                 keyAction(assignKeyActionButton);
@@ -1860,6 +1907,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Refer":
                 keyAction(referButton);
+                break;
+            case "Link to current case":
+                keyAction(linkToCurrentCaseKeyActionButton);
+                break;
+            case "Link to New Case":
+                keyAction((linkToNewCaseKeyActionButton));
                 break;
             default:
                 System.out.println("Action not found");

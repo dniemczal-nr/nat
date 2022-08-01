@@ -14,6 +14,7 @@ import com.netreveal.pages.menuItems.myWork.myTasks.OverduePage;
 import com.netreveal.pages.menuItems.myWork.myTasks.WeeklyViewPage;
 import com.netreveal.support.SimpleSupport;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -141,6 +142,15 @@ public class MyWorkStepDefs {
 
     @Then("^I create WLM case with following data and save:$")
     public void iCreateWlmCaseWithFollowingDataAndSave(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFieldsWlm(simpleSupport.getCreateCase());
+    }
+
+    @Then("I create a new WLM case with following data and save")
+    public void iCreateCaseWithFollowingDataForWLMAlert(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);
@@ -584,5 +594,14 @@ public class MyWorkStepDefs {
     public void iClickCreateCaseButtonOnMyCasesPage() {
         myCasesPage = MyCasesPage.initMyCasesPage();
         myCasesPage.clickCreateNewCaseButton();
+    }
+
+    @And("I create a new WLM case with following data and save:")
+    public void iCreateANewWLMCaseWithFollowingDataAndSave(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.linkToNewCaseCreateWLM(simpleSupport.getCreateCase());
     }
 }
