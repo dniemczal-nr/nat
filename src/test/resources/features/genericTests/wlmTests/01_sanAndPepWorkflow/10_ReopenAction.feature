@@ -5,7 +5,7 @@
 @10_ReopenAction
 @TESTAUTOAI-612
 
-Feature: WLM - Alert - Reopen Action from Disproved status
+Feature: WLM - 010 - Alert - Reopen Action from Disproved status
 
   Background:
     Given I open NetReveal Environment
