@@ -2,7 +2,6 @@ package com.netreveal.support.pages;
 
 public class AllAlerts {
     private String assignedTo;
-    private String activeInactive;
     private String typeSubType;
     private String alertSource;
     private String searchAlertId;
@@ -12,9 +11,10 @@ public class AllAlerts {
     private String relationshipManager;
     private String caseStatus;
     private String caseReason;
-    private String status;
     private String pep;
     private String rca;
+    private String activeInactive;
+    private String status;
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -45,6 +45,12 @@ public class AllAlerts {
             case "Case Status":
                 caseStatus = value;
                 break;
+            case "Active/Inactive":
+                activeInactive = value;
+                break;
+            case "Status":
+                status = value;
+                break;
             case "Case Reason":
                 caseReason = value;
                 break;
@@ -54,20 +60,9 @@ public class AllAlerts {
             case "RCA":
                 rca = value;
                 break;
-            case "Active/Inactive":
-                activeInactive = value;
-                break;
-            case "Status":
-                status = value;
-                break;
             default:
                 break;
         }
-    }
-
-
-    public String getActiveInactive() {
-        return activeInactive;
     }
 
     public String getTypeSubType() {
@@ -116,6 +111,10 @@ public class AllAlerts {
 
     public String getRca() {
         return rca;
+    }
+
+    public String getActiveInactive() {
+        return activeInactive;
     }
 
     public String getStatus() {
