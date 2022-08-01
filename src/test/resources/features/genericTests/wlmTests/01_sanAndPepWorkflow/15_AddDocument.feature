@@ -5,12 +5,12 @@
 @15_AddDocument
 @TESTAUTOAI-620
 
-Feature: WLM - Alert - Add Document
+Feature: WLM - 015 - Alert - Add Document
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can perform Outcome action
+  Scenario Outline: Add Document to WLM Alert action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -20,8 +20,8 @@ Feature: WLM - Alert - Add Document
       | Active/Inactive | Active          |
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Documents" tab on WLM Batch Alert Details Page
-    And I attach document if there is no attachment added on Alert Details Page
-    Then I assert that remembered document is present on Alert Details Page
+    And I attach document on WLM Batch Alert Details Page
+    Then I assert that remembered document is present on WLM Batch Alert Details Page
 
     Examples:
       | user  |

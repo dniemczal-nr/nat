@@ -16,7 +16,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
 
-    @FindBy(xpath = "//a[contains(@id,'AlertKeyActiontab')]")
+    @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
     private WebElement alertStatus;
 
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
@@ -308,6 +308,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(@id,'AlertAttachFile')]/img")
     private WebElement attachFileButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Document_Add')]/img")
+    private WebElement attachWlmBatchFileButton;
 
     @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
     private WebElement documentNameField;
@@ -657,8 +660,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-    public void navigateToWMLBatchTab(String tabName) {
-        String path = "//div[contains(@id,'outerSectionWLM_BatchMatchResult')]//a[contains(@id,'" + tabName + "')]";
+    public void navigateToWlmBatchTab(String tabName) {
+        String path = "//div[contains(@id,'WLM_BatchMatchResult')]//a[contains(@id,'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1292,8 +1295,26 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(locator);
     }
 
+    public boolean isRememberedDocumentPresentWlmBatch() {
+        waits.waitForElementVisibility(alertStatus);
+        By locator = By.xpath("//td[contains(@class,'WLM_document')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("documentName") + "')]");
+        return utils.isElementPresent(locator);
+    }
+
+    public boolean isRememberedWlmDocumentPresent() {
+        waits.waitForElementVisibility(alertStatus);
+        By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("documentName") + "')]");
+        return utils.isElementPresent(locator);
+    }
+
     public void clickAttachFileButton() {
         waits.waitForElementToBeClickableAndClick(attachFileButton);
+    }
+
+    public void clickWlmBatchAttachFileButton() {
+        waits.waitForElementToBeClickableAndClick(attachWlmBatchFileButton);
     }
 
     public void fillRequiredToAttachFileFields() {

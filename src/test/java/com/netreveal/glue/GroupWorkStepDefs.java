@@ -439,9 +439,9 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I navigate to \"(.*)\" tab on WLM Batch Alert Details Page$")
-    public void iNavigateToTabOnWLMBatchAlertDetailsPage(String tabName) {
+    public void iNavigateToTabOnWlmBatchAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.navigateToWMLBatchTab(tabName);
+        alertDetailsManualPage.navigateToWlmBatchTab(tabName);
     }
 
     @When("^I create a new Task on Alert Details Page$")
@@ -1066,10 +1066,24 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("^I attach document on WLM Batch Alert Details Page$")
+    public void iAttachDocumentOnWlmBatchAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickWlmBatchAttachFileButton();
+        alertDetailsManualPage.fillRequiredToAttachFileFields();
+        alertDetailsManualPage.clickSave();
+    }
+
     @Then("^I assert that remembered document is present on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isTrue();
+    }
+
+    @Then("^I assert that remembered document is present on WLM Batch Alert Details Page$")
+    public void iAssertThatRememberedDocumentIsPresentOnWlmBatchAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedDocumentPresentWlmBatch()).isTrue();
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) on All Cases Page$")
