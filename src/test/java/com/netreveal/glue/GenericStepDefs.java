@@ -2284,4 +2284,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id(fieldId)).sendKeys("\"" + value + "\"");
         iWaitForProcessingEnd();
     }
+
+    @When("^I enter value: \"([^\"]*)\" to text field with ValueName: \"([^\"]*)\"$")
+    public void iEnterValueToTextFieldWithValueName(String value, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.name(fieldId));
+        driver.findElement(By.name(fieldId)).clear();
+        driver.findElement(By.name(fieldId)).sendKeys(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
 }
