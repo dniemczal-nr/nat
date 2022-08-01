@@ -528,6 +528,33 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickUniversalSaveButton();
     }
 
+    @When("^I select \"(.*)\" checkbox in All Matches tab on Alert Details Page$")
+    public void iSelectCheckboxInAllMatchesTabOnAlertDetailsPage(String checkboxNo) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        if (alertDetailsManualPage.isRowDisplayedInAllMatchesTab(checkboxNo)) {
+            alertDetailsManualPage.selectSpecifiedCheckboxInAllMatchesTab(checkboxNo);
+        }
+    }
+
+    @When("^I select all checkboxes in All Matches tab on Alert Details Page$")
+    public void iSelectAllCheckboxesInAllMatchesTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        int nextRow = 1;
+        while (alertDetailsManualPage.isRowDisplayedInAllMatchesTab(Integer.toString(nextRow))) {
+            alertDetailsManualPage.selectSpecifiedCheckboxInAllMatchesTab(Integer.toString(nextRow));
+            nextRow++;
+        }
+    }
+
+    @When("^I perform an Outcome action in All Matches tab "
+            + "and choose \"(.*)\" in Outcome window on Alert Details Page$")
+    public void iPerformAnOutcomeActionInAllMatchTabAndChooseInOutcomeWinOnAlertDetPage(String actionInOutcomeWindow) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOutcomeInAllMachesTab();
+        alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
+        alertDetailsManualPage.clickSaveOutcome();
+    }
+
     @Then("^I assert that new Note is created on Alert Details Page$")
     public void iAssertThatNewNoteIsCreatedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1386,7 +1413,14 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectKeyAction(keyAction);
+        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+        alertDetailsManualPage.selectKeyActionAml(keyAction);
+    }
+
+    @When("I select key action {string} on WLM Alert Details Page")
+    public void iSelectKeyActionOnWlmAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectKeyActionWlm(keyAction);
     }
 
     @Then("I assert that remembered Minor Group is assigned to {string} on All Minor Groups Page")
@@ -1399,6 +1433,11 @@ public class GroupWorkStepDefs {
     public void iContinueUnlinkingActionOnAlertDetailsPage() {
         alertDetailsManualPage.selectReason("Irrelevant Regroupment");
         alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue last action by clicking Save only on Alert Details Page")
+    public void iContinueLastActionByClickingSaveOnlyOnAlertDetailsPage() {
         alertDetailsManualPage.clickSave();
     }
 
@@ -1421,13 +1460,36 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
-    @When("I continue reopening action with action on save {string} on Alert Details Page")
-    public void iContinueReopeningActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+    @When("I continue reopening action {string} removing from Exclusion List & reason {string} on Alert Details Page")
+    public void iContinueReopenActionRemovFromExclListAndReasonOnAlertDetailsPage(String wthOrWthout, String reason) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectReason("Justification Received");
+        alertDetailsManualPage.selectReason(reason);
         alertDetailsManualPage.fillCommentField();
-        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
-        alertDetailsManualPage.clickSave();
+        if (wthOrWthout.equals("without")) {
+            alertDetailsManualPage.clickSave();
+        }
+    }
+
+    @When("I continue reopening action selecting {string} to remove from Exclusion List on Alert Details Page")
+    public void iContinueReopeningActionSelectingToRemoveFromExclusionListOnAlertDetailsPage(String removeOption) {
+        switch (removeOption.toLowerCase()) {
+            case "all":
+                alertDetailsManualPage.chooseCheckbox("All");
+                alertDetailsManualPage.clickSave();
+                break;
+            case "none":
+                alertDetailsManualPage.chooseCheckbox("None");
+                alertDetailsManualPage.clickSave();
+                break;
+            case "select":
+                alertDetailsManualPage.chooseCheckbox("Select");
+                alertDetailsManualPage.clickSave();
+                alertDetailsManualPage.selectFirstCheckbox();
+                alertDetailsManualPage.clickSave();
+                break;
+            default:
+                break;
+        }
     }
 
     @When("I search any Case on Alert Details Page")
@@ -1448,6 +1510,20 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I continue linking to existing Case with {string} reason and "
+            + "{string} on Alert Details Page")
+    public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason,String actionOnSave) {
+        alertDetailsManualPage.selectReason(reason);
+        alertDetailsManualPage.selectPepType("Domestic");
+        alertDetailsManualPage.chooseCheckbox("On Sanctions List");
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+        alertDetailsManualPage.fillSearchCaseIdField("%C%");
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.selectFirstNotLockedCase();
+    }
+
     @When("I continue linking to new Case action with action on save {string} on Alert Details Page")
     public void iContinueLinkingToNewCaseActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1463,6 +1539,16 @@ public class GroupWorkStepDefs {
     @When("I continue closing as non suspicious action with action on save {string} on Alert Details Page")
     public void iContinueClosingAsNonSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue Confirm action with action on save {string} on Alert Details Page")
+    public void iContinueConfirmActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectReason("Other");
+        alertDetailsManualPage.chooseCheckbox("On Other Watch List");
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.chooseActionOnSave(actionOnSave);
         alertDetailsManualPage.clickSave();

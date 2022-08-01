@@ -45,6 +45,12 @@ public class AllAlerts {
             case "Case Status":
                 caseStatus = value;
                 break;
+            case "Active/Inactive":
+                activeInactive = value;
+                break;
+            case "Status":
+                status = value;
+                break;
             case "Case Reason":
                 caseReason = value;
                 break;

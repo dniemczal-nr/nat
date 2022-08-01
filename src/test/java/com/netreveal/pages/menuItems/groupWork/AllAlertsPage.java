@@ -223,11 +223,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
                         break;
-                    case "Assigned to":
-                        waits.waitForElementVisibility(assignedToField);
-                        assignedToField.clear();
-                        assignedToField.sendKeys(allAlerts.getAssignedTo());
-                        break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);
                         utils.selectElementByVisibleText(activeFlag, allAlerts.getActiveInactive());
@@ -235,6 +230,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Status":
                         waits.waitForElementVisibility(alertStatus);
                         utils.selectElementByVisibleText(alertStatus, allAlerts.getStatus());
+                        break;
+                    case "Assigned to":
+                        waits.waitForElementVisibility(assignedToField);
+                        assignedToField.clear();
+                        assignedToField.sendKeys(allAlerts.getAssignedTo());
                         break;
                     default:
                         break;
@@ -313,7 +313,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectStatus(String status) {
-        String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(), '" + status + "')]";
+        String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\'" + status + "\')]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.selectElementByVisibleText(activeFlag, "Active");
         if (!utils.isElementPresent(By.xpath(path))) {
@@ -472,8 +472,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectType(String type) {
-        String path = "//select[contains(@id,'DOMAIN_ID')]"
-                + "/option[contains(text(),\"" + type + "\")]";
+        String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
