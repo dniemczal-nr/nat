@@ -5,7 +5,7 @@
 @11_LinkToExistingCaseAction
 @TESTAUTOAI-613
 
-Feature: WLM - Alert - Link To Existing Case action
+Feature: WLM - 011 - Alert - Link To Existing Case action
 
   Background:
     Given I open NetReveal Environment

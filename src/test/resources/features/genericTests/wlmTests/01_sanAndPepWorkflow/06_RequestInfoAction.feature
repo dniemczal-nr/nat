@@ -5,7 +5,7 @@
 @06_RequestInfoAction
 @TESTAUTOAI-608
 
-Feature: WLM - Alert - Request Info Action
+Feature: WLM - 006 - Alert - Request Info Action
 
   Background:
     Given I open NetReveal Environment

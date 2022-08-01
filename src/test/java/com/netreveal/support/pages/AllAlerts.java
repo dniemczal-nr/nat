@@ -121,4 +121,3 @@ public class AllAlerts {
         return status;
     }
 }
-

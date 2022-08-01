@@ -5,7 +5,7 @@
 @07_InfoReceivedAction
 @TESTAUTOAI-609
 
-Feature: WLM - Alert - Info Received Action
+Feature: WLM - 007 - Alert - Info Received Action
 
   Background:
     Given I open NetReveal Environment
