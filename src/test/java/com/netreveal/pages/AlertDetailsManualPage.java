@@ -1851,7 +1851,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void makeSureThatWLMAlertDetailsAreDisplayed() {
+    public void makeSureThatWlmAlertDetailsAreDisplayed() {
         if (!utils.isElementPresent(alertDetailHeader) || utils.isElementPresent(alertScoreTabSelected)) {
             waits.waitForElementToBeClickableAndClick(wmlAlerManagementTab);
         }

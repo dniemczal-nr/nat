@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@03_DisproveReopened" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@03_WLMDisproveReopened" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WmlSa
-@WmlSaAlerts
-@03_DisproveReopenedAlert
+@WlmSa
+@WlmSaAlerts
+@03_WLMDisproveReopenedAlert
 
-Feature: WML - Disprove Reopened Alert by outcome
+Feature: WLM - 003 - Alert - Disprove Reopened Alert by outcome
 
   Background:
     Given I open NetReveal Environment

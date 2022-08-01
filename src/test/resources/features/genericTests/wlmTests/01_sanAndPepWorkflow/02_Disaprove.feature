@@ -4,7 +4,7 @@
 @WmlSaAlerts
 @02_DisproveAlert
 
-Feature: WML - Disprove Alert
+Feature: WML - 002 -Alert - Disprove action
 
   Background:
     Given I open NetReveal Environment

@@ -227,20 +227,20 @@ public class GroupWorkStepDefs {
     }
 
     @When("I select and submit {string} outcome on Alert Details Page")
-    public void iSelectAndSubmitTheOutcome(String outcome) {
+    public void iSelectAndSubmitTheOutcomeOnAlertDetailPage(String outcome) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectOutcome(outcome);
     }
 
     @When("I see Cannot Exclude error message so I select and submit the {string} outcome on Alert Details Page")
-    public void iSeeExcludeErrorMessageISelectAndSubmitTheOutcome(String outcome) {
+    public void iSeeExcludeErrorMessageISelectAndSubmitTheOutcomeOnAlertDetailsPage(String outcome) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.disproveWLMMessageByOutcome();
         alertDetailsManualPage.selectOutcome(outcome);
     }
 
     @When("I disprove the WLM Alert by Outcome selection on Alert Details Page")
-    public void iDisproveTheWLMAlertByOutcomeSelection() {
+    public void iDisproveTheWLMAlertByOutcomeSelectionOnAlertDetailsPAge() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.disproveWLMMessageByOutcome();
     }
@@ -1191,7 +1191,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I select first matching Alert checkbox on Alert Details Page")
-    public void iSelectFirstMatchingAlertCheckbox() {
+    public void iSelectFirstMatchingAlertCheckboxOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectMatchingAlertCheckbox();
     }
@@ -1370,10 +1370,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
-    @When("I get Alert ID from main content on WML Alert Details Page")
-    public void iGetAlertIDFromMainContentOnWLMAlertDetailsTab() {
+    @When("I get Alert ID from main content on WLM Alert Details Page")
+    public void iGetAlertIDFromMainContentOnWlmAlertDetailsTab() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.makeSureThatWLMAlertDetailsAreDisplayed();
+        alertDetailsManualPage.makeSureThatWlmAlertDetailsAreDisplayed();
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 

@@ -272,6 +272,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             iSelectFirstValueFromDropdownListWithName(listName);
         } else {
             waits.waitForElementVisibility(By.name(listName));
+            String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
+            Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
+            ddList.selectByVisibleText(utils.getOrConvertValue(value));
+            iWaitForProcessingEnd();
+        }
+    }
+
+    @When("I select value: {string} from WLM dropdown list with name: {string}")
+    public void iSelectValueFromWLMDropdownListWithName(String value, String listName) throws Throwable {
+        if (value.isEmpty()) {
+            iSelectFirstValueFromDropdownListWithName(listName);
+        } else {
+            waits.waitForElementVisibility(By.name(listName));
             String xpath = String.format(String.valueOf(utils.getSectionById("WLM__ReasonCommentFlags__" + listName)));
             Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
             ddList.selectByVisibleText(utils.getOrConvertValue(value));

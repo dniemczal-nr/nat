@@ -150,7 +150,7 @@ public class MyWorkStepDefs {
     }
 
     @Then("I create a new WLM case with following data and save")
-    public void iCreateCaseWithFollowingDataForWLMAlert(DataTable dataTable) {
+    public void iCreateANewWlmCaseWithFollowingDataDataAndSave(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);

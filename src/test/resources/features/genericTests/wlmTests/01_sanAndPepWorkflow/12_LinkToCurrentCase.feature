@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@12_WMLLinkToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@12_WLMLinkToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WmlSa
-@WmlSaAlerts
-@12_WMLLinkToCurrentCase
+@WlmSa
+@WlmSaAlerts
+@12_WLMLinkToCurrentCase
 
-Feature: WML - 012 - Alert - Link an Alert to current Case
+Feature: WLM - 012 - Alert - Link an Alert to current Case
 
   Background:
     Given I open NetReveal Environment
@@ -24,7 +24,7 @@ Feature: WML - 012 - Alert - Link an Alert to current Case
       | Active/Inactive | Active     |
       | Status          | Reopened   |
     And I select the first not locked alert on All Alerts Page
-    And I get Alert ID from main content on WML Alert Details Page
+    And I get Alert ID from main content on WLM Alert Details Page
     Then I select key action "Link to Current Case" on Alert Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
     And I assert that Workflow completion success message is visible on Confirmation page

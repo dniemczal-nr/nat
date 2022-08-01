@@ -4,7 +4,7 @@
 @WmlSaAlerts
 @13_LinkAlertToNewCase
 
-Feature: WML - 013 - Link Alert to a New case
+Feature: WML - 013 - Alert - Link Alert to a New case
 
   Background:
     Given I open NetReveal Environment
