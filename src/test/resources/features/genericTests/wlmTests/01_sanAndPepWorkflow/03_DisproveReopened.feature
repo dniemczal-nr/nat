@@ -2,9 +2,9 @@
 
 @WlmSa
 @WlmSaAlerts
-@03_WLMDisproveReopenedAlert
+@03_WlmDisproveReopenedAlert
 
-Feature: WLM - 003 - Alert - Disprove Reopened Alert by outcome
+Feature: WLM - 003 - Alert - Disprove Reopened Alert by outcome action
 
   Background:
     Given I open NetReveal Environment
@@ -20,7 +20,7 @@ Feature: WLM - 003 - Alert - Disprove Reopened Alert by outcome
       | Active/Inactive | Active          |
       | Status          | Reopened        |
     And I select the first not locked alert on All Alerts Page
-    And I assert that Alert status is "Reopened" on Alert Details Page
-    Then I disprove the WLM Alert by Outcome selection on Alert Details Page
-    And I assert that Workflow completion success message is visible on Confirmation page
+    Then I assert that Alert status is "Reopened" on Alert Details Page
+    When I disprove the WLM Alert by Outcome selection on Alert Details Page
+    Then I assert that Workflow completion success message is visible on Confirmation page
 

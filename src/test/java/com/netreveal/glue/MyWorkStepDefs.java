@@ -597,7 +597,7 @@ public class MyWorkStepDefs {
     }
 
     @And("I create a new WLM case with following data and save:")
-    public void iCreateANewWLMCaseWithFollowingDataAndSave(DataTable dataTable) {
+    public void iCreateANewWlmCaseWithFollowingDataAndSave(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateCaseList(list);

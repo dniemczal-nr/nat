@@ -240,7 +240,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I disprove the WLM Alert by Outcome selection on Alert Details Page")
-    public void iDisproveTheWLMAlertByOutcomeSelectionOnAlertDetailsPAge() {
+    public void iDisproveTheWlmAlertByOutcomeSelectionOnAlertDetailsPAge() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.disproveWLMMessageByOutcome();
     }

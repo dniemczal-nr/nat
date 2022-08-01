@@ -1,10 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@02_DisproveAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@02_WlmDisproveAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WmlSa
-@WmlSaAlerts
-@02_DisproveAlert
+@WlmSa
+@WlmSaAlerts
+@02_WlmDisproveAlert
 
-Feature: WML - 002 -Alert - Disprove action
+Feature: WLM - 002 - Alert - Disprove action
 
   Background:
     Given I open NetReveal Environment
@@ -17,10 +17,10 @@ Feature: WML - 002 -Alert - Disprove action
       | field           | value           |
       | Type/Sub-Type   | Sanctions & PEP |
       | Date From       | 01/01/2000      |
-      | Active/Inactive | Active        |
-      | Status          | New           |
+      | Active/Inactive | Active          |
+      | Status          | New             |
     And I select the first not locked alert on All Alerts Page
-    And I assert that Alert status is "New" on Alert Details Page
-    Then I select key action "Disprove" on WLM Details Page
-    When I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
+    Then I assert that Alert status is "New" on Alert Details Page
+    When I select key action "Disprove" on WLM Details Page
+    And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Disproved" on Alert Details Page
