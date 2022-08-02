@@ -141,7 +141,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//textarea[contains(@name,'COMMENT_TEXT')]")
     private WebElement commentNoteField;
 
-    @FindBy(xpath = "//span[contains(text(),'Save')]")
+    @FindBy(xpath = "//a[contains(@type,'button')]/span[contains(text(),'Save')]")
     private WebElement universalSaveButton;
 
     @FindBy(xpath = "//a[contains(@id,'CreateNewParty')]/span/img")
