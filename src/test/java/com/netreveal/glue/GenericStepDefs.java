@@ -5,6 +5,7 @@ import com.netreveal.support.DatabaseConnection;
 import com.netreveal.support.Queries;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
+import com.netreveal.support.RemoteServerConnection;
 import com.netreveal.support.glue.Generic;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -33,6 +34,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
     private Waits waits = new Waits();
+    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {
@@ -2041,6 +2043,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     + "following-sibling::span[contains(text(),'" + text + "')]";
             driver.findElement(By.xpath(collapsed)).click();
         }
+    }
+
+    @When("I connect to BATCH server & put a test file {string} from TestFiles path {string} into a waiting folder")
+    public void iConnectToBatchServerAndPutTestFileFromTestFilesPathIntoWaitingFolder(String fileName, String path) {
+        String userName = "centos";
+        String host = "beast.qa.batch.1.fs.caws.local";
+        String privateKeyLocalPath = "./TestFiles/sshKeys/beast_key.ppk";
+        String testFileLocalPath = "./TestFiles" + path + fileName;
+        String waitingFolderRemotePath = "/opt/NetReveal_BATCH_1/data/acquisition/waiting";
+        int port = 22;
+        remoteServerConnection.setConnection(userName, host, port, privateKeyLocalPath);
+        remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath, waitingFolderRemotePath);
     }
 }
 
