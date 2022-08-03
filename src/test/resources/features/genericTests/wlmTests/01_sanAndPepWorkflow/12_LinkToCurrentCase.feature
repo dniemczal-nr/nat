@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@12_WLMLinkToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@12_WLM_LinkToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @WlmSa
 @WlmSaAlerts
-@12_WLMLinkToCurrentCase
+@12_WLM_LinkToCurrentCase
 
 Feature: WLM - 012 - Alert - Link an Alert to current Case
 

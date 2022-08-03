@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@13_LinkAlertToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WmlSa
-@WmlSaAlerts
+@WlmSa
+@WlmSaAlerts
 @13_LinkAlertToNewCase
 
-Feature: WML - 013 - Alert - Link Alert to a New case
+Feature: WLM - 013 - Alert - Link Alert to a New case
 
   Background:
     Given I open NetReveal Environment

@@ -8,6 +8,7 @@ import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -224,19 +225,6 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseFirstAlertCheckBox();
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
-    }
-
-    @When("I select and submit {string} outcome on Alert Details Page")
-    public void iSelectAndSubmitTheOutcomeOnAlertDetailPage(String outcome) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectOutcome(outcome);
-    }
-
-    @When("I see Cannot Exclude error message so I select and submit the {string} outcome on Alert Details Page")
-    public void iSeeExcludeErrorMessageISelectAndSubmitTheOutcomeOnAlertDetailsPage(String outcome) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.disproveWLMMessageByOutcome();
-        alertDetailsManualPage.selectOutcome(outcome);
     }
 
     @When("I disprove the WLM Alert by Outcome selection on Alert Details Page")
@@ -1342,7 +1330,13 @@ public class GroupWorkStepDefs {
     }
 
     @Then("I assert that Workflow completion success message is visible on Confirmation page")
-    public void iAssertThatWorkflowCompletionSuccessMessageIsVisible() {
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleConfirmationPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isWorkflowSuccessMsgPresent()).isTrue();
+    }
+
+    @Then("I assert that Workflow completion success message is visible on Alert Details Page")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isWorkflowSuccessMsgPresent()).isTrue();
     }
@@ -1471,5 +1465,31 @@ public class GroupWorkStepDefs {
     @When("I continue closing as suspicious action with action on save {string} on Alert Details Page")
     public void iContinueClosingAsSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String arg0) {
         //To implement - ISP don't have such action
+    }
+
+    @Then("I search for all user in the WLM Investigation Group on the User Search page")
+    public void iSearchForAllUserInTheWLMInvestigationGroupOnTheUserSearchPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectWmlInvestigationGroup();
+        alertDetailsManualPage.clickSearch();
+    }
+
+    @Then("I select user from user result list on the User Search page")
+    public void iSelectUserFromUserResultListOnTheUserSearchPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectUserFromUserSearchResults();
+    }
+
+
+    @When("I select the first not assigned alert on All Alert Page")
+    public void iSelectTheFirstNotAssignedAlertOnAllAlertPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectNotAssignedAlert();
+    }
+
+    @And("I assert that user is assigned correctly on the Alert Details Page")
+    public void iAssertThatUserIsAssignedCorrectlyOnTheAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.userIsAssignedCorrectly()).isTrue();
     }
 }
