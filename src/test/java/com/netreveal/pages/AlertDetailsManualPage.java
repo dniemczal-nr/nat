@@ -16,7 +16,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
 
-    @FindBy(xpath = "//a[contains(@id,'AlertKeyActiontab')]")
+    @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
     private WebElement alertStatus;
 
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
@@ -143,6 +143,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement universalSaveButton;
+
+    @FindBy(xpath = "//a[contains(@type,'button')]/span[contains(text(),'Save')]")
+    private WebElement universalWlmBatchSaveButton;
 
     @FindBy(xpath = "//a[contains(@id,'CreateNewParty')]/span/img")
     private WebElement createNewAssociatedPartyArrow;
@@ -306,8 +309,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1]")
     private WebElement firstDeleteTrashIcon;
 
+    @FindBy(xpath = "(//img[contains(@alt,'Remove Document')])[1]")
+    private WebElement firstWlmBatchDeleteTrashIcon;
+
     @FindBy(xpath = "//span[contains(@id,'AlertAttachFile')]/img")
     private WebElement attachFileButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Document_Add')]/img")
+    private WebElement attachWlmBatchFileButton;
 
     @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
     private WebElement documentNameField;
@@ -661,6 +670,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
+    public void navigateToWlmBatchTab(String tabName) {
+        String path = "//div[contains(@id,'WLM_BatchMatchResult')]//a[contains(@id,'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
     public void clickNewTaskButton() {
         waits.waitForElementVisibility(newTaskButton);
         waits.waitForElementToBeClickableAndClick(newTaskButton);
@@ -749,6 +763,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickUniversalSaveButton() {
         waits.waitForElementToBeClickableAndClick(universalSaveButton);
+    }
+
+    public void clickUniversalWlmBatchSaveButton() {
+        waits.waitForElementToBeClickableAndClick(universalWlmBatchSaveButton);
     }
 
     public boolean isCorrectNotePresent() {
@@ -1284,7 +1302,25 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
     }
 
+    public void deleteFirstWlmBatchAttachedDocumentUsingTrashIcon() {
+        waits.waitForElementToBeClickableAndClick(firstWlmBatchDeleteTrashIcon);
+    }
+
     public boolean isRememberedDocumentPresent() {
+        waits.waitForElementVisibility(alertStatus);
+        By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("documentName") + "')]");
+        return utils.isElementPresent(locator);
+    }
+
+    public boolean isRememberedWlmBatchDocumentPresent() {
+        waits.waitForElementVisibility(alertStatus);
+        By locator = By.xpath("//td[contains(@class,'WLM_document')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("documentName") + "')]");
+        return utils.isElementPresent(locator);
+    }
+
+    public boolean isRememberedWlmDocumentPresent() {
         waits.waitForElementVisibility(alertStatus);
         By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("documentName") + "')]");
@@ -1293,6 +1329,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickAttachFileButton() {
         waits.waitForElementToBeClickableAndClick(attachFileButton);
+    }
+
+    public void clickWlmBatchAttachFileButton() {
+        waits.waitForElementToBeClickableAndClick(attachWlmBatchFileButton);
     }
 
     public void fillRequiredToAttachFileFields() {
@@ -1324,6 +1364,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void attachDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
+            File file = new File("TestFiles/attachments/BEAST.png");
+            String absolutePath = file.getAbsolutePath();
+            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
+            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
+            addFile.sendKeys(absolutePath);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public void attachWlmBatchDocumentIfThereIsNoAttachmentAdded() {
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(attachWlmBatchFileButton);
             File file = new File("TestFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
             WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
