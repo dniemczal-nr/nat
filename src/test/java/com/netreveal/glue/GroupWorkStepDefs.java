@@ -515,6 +515,14 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickUniversalSaveButton();
     }
 
+    @When("^I add a note on WLM Batch Alert Details Page$")
+    public void iAddANoteOnWlmBatchAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAddNoteToAlertButton();
+        alertDetailsManualPage.fillRequiredToAddNoteFields();
+        alertDetailsManualPage.clickUniversalWlmBatchSaveButton();
+    }
+
     @When("^I select \"(.*)\" checkbox in All Matches tab on Alert Details Page$")
     public void iSelectCheckboxInAllMatchesTabOnAlertDetailsPage(String checkboxNo) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
