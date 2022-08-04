@@ -1052,10 +1052,22 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.deleteFirstAttachedDocumentUsingTrashIcon();
     }
 
+    @When("^I delete first attached document using trash icon on WLM Batch Alert Details Page$")
+    public void iDeleteFirstAttachedDocumentUsingTrashIconOnAlertWlmBatchDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.deleteFirstWlmBatchAttachedDocumentUsingTrashIcon();
+    }
+
     @Then("^I assert that remembered document is deleted on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isFalse();
+    }
+
+    @Then("^I assert that remembered document is deleted on WLM Batch Alert Details Page$")
+    public void iAssertThatRememberedDocumentIsDeletedOnWlmBatchAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentPresent()).isFalse();
     }
 
     @When("^I attach document on Alert Details Page$")
@@ -1083,7 +1095,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is present on WLM Batch Alert Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnWlmBatchAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedDocumentPresentWlmBatch()).isTrue();
+        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentPresent()).isTrue();
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) on All Cases Page$")
@@ -1228,6 +1240,12 @@ public class GroupWorkStepDefs {
     public void iAttachDocumentIfThereIsNoAttachmentAddedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.attachDocumentIfThereIsNoAttachmentAdded();
+    }
+
+    @When("^I attach document if there is no attachment added on WLM Batch Alert Details Page$")
+    public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmBatchAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.attachWlmBatchDocumentIfThereIsNoAttachmentAdded();
     }
 
     @When("^I link Customer if there is no Customer linked in Customers Tab on Alert Details Page$")

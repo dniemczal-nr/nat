@@ -306,6 +306,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1]")
     private WebElement firstDeleteTrashIcon;
 
+    @FindBy(xpath = "(//img[contains(@alt,'Remove Document')])[1]")
+    private WebElement firstWlmBatchDeleteTrashIcon;
+
     @FindBy(xpath = "//span[contains(@id,'AlertAttachFile')]/img")
     private WebElement attachFileButton;
 
@@ -1292,6 +1295,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
     }
 
+    public void deleteFirstWlmBatchAttachedDocumentUsingTrashIcon() {
+        waits.waitForElementToBeClickableAndClick(firstWlmBatchDeleteTrashIcon);
+    }
+
     public boolean isRememberedDocumentPresent() {
         waits.waitForElementVisibility(alertStatus);
         By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
@@ -1299,7 +1306,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(locator);
     }
 
-    public boolean isRememberedDocumentPresentWlmBatch() {
+    public boolean isRememberedWlmBatchDocumentPresent() {
         waits.waitForElementVisibility(alertStatus);
         By locator = By.xpath("//td[contains(@class,'WLM_document')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("documentName") + "')]");
@@ -1350,6 +1357,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void attachDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
+            File file = new File("TestFiles/attachments/BEAST.png");
+            String absolutePath = file.getAbsolutePath();
+            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
+            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
+            addFile.sendKeys(absolutePath);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public void attachWlmBatchDocumentIfThereIsNoAttachmentAdded() {
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(attachWlmBatchFileButton);
             File file = new File("TestFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
             WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));

@@ -10,7 +10,7 @@ Feature: WLM - 018 - Alert - Add Note
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Add Document to WLM Alert action
+  Scenario Outline: Add Note to WLM Alert action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
