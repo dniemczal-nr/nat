@@ -27,4 +27,4 @@ Feature: AML - 009 - Alert - Close an Alert as non suspicious
 
     Examples:
       | user  | status   |
-      | admin | Assigned |
+      | admin | New |
