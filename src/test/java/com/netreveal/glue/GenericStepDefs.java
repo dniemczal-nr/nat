@@ -292,8 +292,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    //    @When ("Some step definition")
-    //    public void someStep ()
     @When("^I select first value from dropdown list with name: \"([^\"]*)\"$")
     public void iSelectFirstValueFromDropdownListWithName(String listName) throws Throwable {
         waits.waitForElementVisibility(By.name(listName));

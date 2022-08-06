@@ -1598,19 +1598,18 @@ public class GroupWorkStepDefs {
         //To implement - ISP don't have such action
     }
 
-    @Then("I search for all user in the WLM Investigation Group on the User Search page")
+    @When("I search for all user in the WLM Investigation Group on the User Search page")
     public void iSearchForAllUserInTheWLMInvestigationGroupOnTheUserSearchPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectWmlInvestigationGroup();
         alertDetailsManualPage.clickSearch();
     }
 
-    @Then("I select user from user result list on the User Search page")
+    @When("I select user from user result list on the User Search page")
     public void iSelectUserFromUserResultListOnTheUserSearchPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectUserFromUserSearchResults();
     }
-
 
     @When("I select the first not assigned alert on All Alert Page")
     public void iSelectTheFirstNotAssignedAlertOnAllAlertPage() {
