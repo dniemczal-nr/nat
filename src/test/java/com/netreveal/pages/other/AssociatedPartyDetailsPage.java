@@ -437,7 +437,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isCorrectNotePresent() {
-        String path = "//textarea[contains(@name,'NOTE_CONTENT')][contains(text(),'"
+        String path = "//textarea[contains(@name,'NOTE')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
