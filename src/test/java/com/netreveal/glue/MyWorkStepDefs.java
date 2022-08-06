@@ -148,7 +148,7 @@ public class MyWorkStepDefs {
         createCasePage.fillCreateCaseFieldsWlm(simpleSupport.getCreateCase());
     }
 
-    @Then("I create a new WLM case with following data and save")
+    @When("I create a new WLM case with following data and save")
     public void iCreateANewWlmCaseWithFollowingDataDataAndSave(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
