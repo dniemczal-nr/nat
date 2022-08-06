@@ -279,6 +279,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("I select value: {string} from WLM dropdown list with name: {string}")
+    public void iSelectValueFromWLMDropdownListWithName(String value, String listName) throws Throwable {
+        if (value.isEmpty()) {
+            iSelectFirstValueFromDropdownListWithName(listName);
+        } else {
+            waits.waitForElementVisibility(By.name(listName));
+            String xpath = String.format(String.valueOf(utils.getSectionById("WLM__ReasonCommentFlags__" + listName)));
+            Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
+            ddList.selectByVisibleText(utils.getOrConvertValue(value));
+            iWaitForProcessingEnd();
+        }
+    }
+
     @When("^I select first value from dropdown list with name: \"([^\"]*)\"$")
     public void iSelectFirstValueFromDropdownListWithName(String listName) throws Throwable {
         waits.waitForElementVisibility(By.name(listName));
@@ -1741,9 +1754,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(text);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(".//input[@name='" + sectionName + "']/ancestor::span | .//h3/a[text()='"
-                    + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='" + sectionName + "] | .//div[@class='"
-                    + sectionName + "'] | .//div[contains(@id,'" + sectionName + "')]")).getText()
+            if (!driver.findElement(By.xpath(".//input[@name='"
+                            + sectionName + "']/ancestor::span | .//h3/a[text()='"
+                            + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='"
+                            + sectionName + "] | .//div[@class='"
+                            + sectionName + "'] | .//div[contains(@id,'"
+                            + sectionName + "')]")).getText()
                     .contains(convertedValue)) {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute(text)).contains(convertedValue);
             }

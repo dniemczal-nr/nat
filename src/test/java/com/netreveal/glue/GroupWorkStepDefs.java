@@ -226,6 +226,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
 
+    @When("I disprove the WLM Alert by Outcome selection on Alert Details Page")
+    public void iDisproveTheWlmAlertByOutcomeSelectionOnAlertDetailsPAge() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.disproveWLMMessageByOutcome();
+    }
+
     @Then("^I see successfully created or assigned Manual Alert with alert ID, status: \"(.*)\" and description on "
             + "Manual Alert Details screen$")
     public void iSeeSuccessfullyCreatedOrAssignedManualAlertWithAlertIDStatusAndDescriptionOnManualAlertDetailsScreen(
@@ -1238,6 +1244,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectFirstCheckbox();
     }
 
+    @When("I select first matching Alert checkbox on Alert Details Page")
+    public void iSelectFirstMatchingAlertCheckboxOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectMatchingAlertCheckbox();
+    }
+
     @When("^I create a new Task is there is no Task added on Alert Details Page$")
     public void iCreateANewTaskIsThereIsNoTaskAddedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1389,10 +1401,32 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
     }
 
+    @Then("I assert that Workflow completion success message is visible on Confirmation page")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleConfirmationPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isWorkflowSuccessMsgPresent()).isTrue();
+    }
+
+    @Then("I assert that Workflow completion success message is visible on Alert Details Page")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isWorkflowSuccessMsgPresent()).isTrue();
+    }
+
     @Then("^I assert that Alert status is exactly \"(.*)\" on Alert Details Page$")
     public void iAssertThatAlertStatusIsExactlyOnAlertDetailsPage(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isExactStatusPresent(status)).isTrue();
+    }
+
+    @Then("I select and submit Reason, PEP-type, select Checkboxes and leave a Comment in the Action Comment page")
+    public void iSelectAndSubmitReasonPepTypeCheckboxesAndComment() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectTheReason();
+        alertDetailsManualPage.selectThePEPType();
+        alertDetailsManualPage.selectTheActionReasonCheckbox();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.submitTheActionReason();
     }
 
     @When("^I get Alert ID from main content on Alert Details Page$")
@@ -1400,6 +1434,19 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
         alertDetailsManualPage.getAlertIdFromMainContent();
+    }
+
+    @When("I get Alert ID from main content on WLM Alert Details Page")
+    public void iGetAlertIDFromMainContentOnWlmAlertDetailsTab() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatWlmAlertDetailsAreDisplayed();
+        alertDetailsManualPage.getAlertIdFromMainContent();
+    }
+
+    @When("I select key action {string} on WLM Details Page")
+    public void iSelectKeyActionOnWLMDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectKeyActionWlm(keyAction);
     }
 
     @When("I select key action {string} on Alert Details Page")
@@ -1549,5 +1596,30 @@ public class GroupWorkStepDefs {
     @When("I continue closing as suspicious action with action on save {string} on Alert Details Page")
     public void iContinueClosingAsSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String arg0) {
         //To implement - ISP don't have such action
+    }
+
+    @When("I search for all user in the WLM Investigation Group on the User Search page")
+    public void iSearchForAllUserInTheWLMInvestigationGroupOnTheUserSearchPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectWmlInvestigationGroup();
+        alertDetailsManualPage.clickSearch();
+    }
+
+    @When("I select user from user result list on the User Search page")
+    public void iSelectUserFromUserResultListOnTheUserSearchPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectUserFromUserSearchResults();
+    }
+
+    @When("I select the first not assigned alert on All Alert Page")
+    public void iSelectTheFirstNotAssignedAlertOnAllAlertPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectNotAssignedAlert();
+    }
+
+    @Then("I assert that user is assigned correctly on the Alert Details Page")
+    public void iAssertThatUserIsAssignedCorrectlyOnTheAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.userIsAssignedCorrectly()).isTrue();
     }
 }
