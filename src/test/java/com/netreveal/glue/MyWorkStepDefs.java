@@ -14,7 +14,6 @@ import com.netreveal.pages.menuItems.myWork.myTasks.OverduePage;
 import com.netreveal.pages.menuItems.myWork.myTasks.WeeklyViewPage;
 import com.netreveal.support.SimpleSupport;
 import io.cucumber.datatable.DataTable;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -596,7 +595,7 @@ public class MyWorkStepDefs {
         myCasesPage.clickCreateNewCaseButton();
     }
 
-    @And("I create a new WLM case with following data and save:")
+    @When("I create a new WLM case with following data and save:")
     public void iCreateANewWlmCaseWithFollowingDataAndSave(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
