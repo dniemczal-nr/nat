@@ -17,7 +17,7 @@ Feature: Project Specific - 116 - ID&V Workflows: Status remains same after 'Ass
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "<value>" from dropdown list with name: "STATUS_ID"
