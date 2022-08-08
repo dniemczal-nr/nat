@@ -7,7 +7,9 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.Select;
 
+import java.util.List;
 import java.io.File;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -16,7 +18,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
 
-    @FindBy(xpath = "//a[contains(@id,'AlertKeyActiontab')]")
+    @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
     private WebElement alertStatus;
 
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
@@ -143,6 +145,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement universalSaveButton;
+
+    @FindBy(xpath = "//a[contains(@type,'button')]/span[contains(text(),'Save')]")
+    private WebElement universalWlmBatchSaveButton;
+
+    @FindBy(xpath = "//span[contains(text(),'Cancel')]")
+    private WebElement universalCancelButton;
 
     @FindBy(xpath = "//a[contains(@id,'CreateNewParty')]/span/img")
     private WebElement createNewAssociatedPartyArrow;
@@ -306,8 +314,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1]")
     private WebElement firstDeleteTrashIcon;
 
+    @FindBy(xpath = "(//img[contains(@alt,'Remove Document')])[1]")
+    private WebElement firstWlmBatchDeleteTrashIcon;
+
     @FindBy(xpath = "//span[contains(@id,'AlertAttachFile')]/img")
     private WebElement attachFileButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Document_Add')]/img")
+    private WebElement attachWlmBatchFileButton;
 
     @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
     private WebElement documentNameField;
@@ -378,6 +392,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'AlertManagement')][contains(@id,'tab')]")
     private WebElement alertManagementTab;
 
+    @FindBy(xpath = "//a[contains(text(),'Alert Management')]")
+    private WebElement alertManagementTabPage;
+
+    @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlert')][contains(@id,'tab')]")
+    private WebElement wmlAlerManagementTab;
+
     @FindBy(xpath = "//span[contains(text(),'Assign')]")
     private WebElement assignKeyActionButton;
 
@@ -444,6 +464,120 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Refer')]")
     private WebElement referKeyActionButton;
 
+    @FindBy(xpath = "//a[contains (@id, 'WLM_OutcomeActionFrom')]")
+    private WebElement outcomeButton;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_089')]")
+    private WebElement outcomeFMDueToExternalSource;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_085')]")
+    private WebElement outcomeFMEntityNotIndividual;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_091')]")
+    private WebElement outcomeFMEvaluatedByIntelligentEventTriage;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_086')]")
+    private WebElement outcomeFMIndividualNotEntity;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_090')]")
+    private WebElement outcomeFMNameMatchAlgoritmDiscrepancy;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_087')]")
+    private WebElement outcomeFMSecondaryIdentifiersNotMatch;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_EIM_AI_001')]")
+    private WebElement outcomeOther;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_062')]")
+    private WebElement outcomeTMAkaOfSdk;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_063')]")
+    private WebElement outcomeTMCustomeListEntry;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_082')]")
+    private WebElement outcomeTMDueToExternalSource;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_080')]")
+    private WebElement outcomeTMMatchingPep;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_081')]")
+    private WebElement outcomeTMMatchingRca;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_060')]")
+    private WebElement outcomeTMRegulatoryListEntry;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]//option[contains(@value, 'R_WLM_WL_084')]")
+    private WebElement outcomeTmSecondaryIdentifiersMatching;
+
+    @FindBy(xpath = "//input[contains(@name, 'COUNT_WLM_Batch')]")
+    private WebElement totalMatchListCount;
+
+    @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]/td/label[(contains(@for,'listrow'))]")
+    private WebElement firstMatchingAlertCheckbox;
+
+    @FindBy(xpath = "//div[contains(text(), 'WRN5094 - Cannot Exclude')] | //div[@class='ab-notification warning']")
+    private WebElement excludeErrorMessage;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'WLM_Outcome_CommentMass']")
+    private WebElement outcomeComment;
+
+    @FindBy(xpath = "//a[contains(@id, 'WLM_SaveOutcomeAction')]")
+    private WebElement submitOutcomeButton;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'WLM_CommentKey')]")
+    private WebElement eimReasonAndComment;
+
+    @FindBy(xpath = "//h1[contains(text(), 'Reason and Comment')]")
+    private WebElement reasonAndCommentPage;
+
+    @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]")
+    private WebElement matchingElementCount;
+
+    @FindBy(xpath = "//select[contains(@name, 'REASON_OUTCOME')]")
+    private WebElement reasonOutcomeSelect;
+
+    @FindBy(xpath = "//select[contains(@id, 'REASON_CODE')]/option[contains(@value, '11')]")
+    private WebElement actionReasonDoubt;
+
+    @FindBy(xpath = "//select[contains(@id, 'REASON_CODE')]/option[contains(@value, '12')]")
+    private WebElement actionReasonRegrouping;
+
+    @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'DOMESTIC')]")
+    private WebElement pepTypeDomestic;
+
+    @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'FOREIGN')]")
+    private WebElement pepTypeForeign;
+
+    @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'INTERNATIONAL')]\n")
+    private WebElement pepTypeInternational;
+
+    @FindBy(xpath = "//select[contains(@id, 'PEP_TYPE')]/option[contains(@value, 'UNKNOWN')]")
+    private WebElement pepTypeUnknown;
+
+    @FindBy(xpath = "//span[contains(@class, 'WLM__Sanctioned')]/input[contains(@type, 'checkbox')]")
+    private WebElement sanctionListCheckbox;
+
+    @FindBy(xpath = "//select[contains(@id, 'GROUP_ID')]")
+    private WebElement userGroupDropdown;
+
+    @FindBy(xpath = "//option[contains(text(), 'WLM Investigation')]")
+    private WebElement wlmInvestigationGroup;
+
+    @FindBy(xpath = "//tr[contains(@id, 'Resultsrow0')]//a")
+    private WebElement firstUserFromList;
+
+    @FindBy(xpath = "//span[contains(text(), 'System User')]")
+    private WebElement systemUser;
+
+    @FindBy(xpath = "//input[contains(@id, 'userName')]")
+    private WebElement userNameInput;
+
+    @FindBy(xpath = "(//a[contains(text(), 'to me')]/parent::td/parent::tr/child::td[3]/a)[1]")
+    private WebElement firstNotAssigned;
+
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan_WLM_assignedToName')]/input")
+    private WebElement assignToNameField;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -483,9 +617,32 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 .perform();
     }
 
+    private void keyOutcomeAction(String action) {
+        new Actions(driver)
+                .pause(2000);
+        Select outcomeReason = new Select(driver.findElement(By.xpath("//select[contains(@name, 'REASON_OUTCOME')]")));
+        outcomeReason.selectByValue(action);
+    }
+
     public void getIntoCardsTab() {
         waits.waitForElementToBeClickableAndClick(entitiesOverlap);
         waits.waitForElementToBeClickableAndClick(cardEntitiesOverlap);
+    }
+
+    public void selectTheReason() {
+        waits.waitForElementToBeClickableAndClick(actionReasonDoubt);
+    }
+
+    public void selectThePEPType() {
+        waits.waitForElementToBeClickableAndClick(pepTypeDomestic);
+    }
+
+    public void selectTheActionReasonCheckbox() {
+        waits.waitForElementToBeClickableAndClick(sanctionListCheckbox);
+    }
+
+    public void submitTheActionReason() {
+        waits.waitForElementToBeClickableAndClick(universalSaveButton);
     }
 
     public void fillCommentField() {
@@ -499,6 +656,31 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void fillSearchCaseNameField(String name) {
         searchCardName.clear();
         searchCardName.sendKeys(name);
+    }
+
+    public void selectWmlInvestigationGroup() {
+        Select userGroup = new Select(driver.findElement(By.xpath("//select[contains(@id, 'GROUP_ID')]")));
+        userGroup.selectByVisibleText("WLM Investigation Group");
+    }
+
+    public void selectNotAssignedAlert() {
+        waits.waitForElementToBeClickableAndClick(firstNotAssigned);
+    }
+
+    public void selectUserFromUserSearchResults() {
+        waits.waitForElementToBeClickableAndClick(userNameInput);
+        userNameInput.sendKeys("System User");
+        Select userGroup = new Select(driver.findElement(By.xpath("//select[contains(@id, 'GROUP_ID')]")));
+        userGroup.selectByVisibleText("WLM Investigation Group");
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        searchButton.click();
+        List<WebElement> userList = driver.findElements(By.xpath("//tr[contains(@id, 'Resultsrow')]"));
+        int userListResult = userList.size();
+        if (userListResult == 1) {
+            waits.waitForElementToBeClickableAndClick(systemUser);
+        } else {
+            System.out.println("No users found, try another user");
+        }
     }
 
     public void clickSearch() {
@@ -528,6 +710,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isCorrectStatusPresent(String status) {
         String path = "//a[contains(text(),'" + status + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isWorkflowSuccessMsgPresent() {
+        String path = "//p[contains(text(), 'Workflow action completed')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -661,9 +848,43 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
+    public void navigateToWlmBatchTab(String tabName) {
+        String path = "//div[contains(@id,'WLM_BatchMatchResult')]//a[contains(@id,'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
     public void clickNewTaskButton() {
         waits.waitForElementVisibility(newTaskButton);
         waits.waitForElementToBeClickableAndClick(newTaskButton);
+    }
+
+    public void commentAndSubmitOutcome() {
+        waits.waitForElementToBeClickableAndClick(outcomeComment);
+        outcomeComment.sendKeys("AutoComment");
+        waits.waitForElementToBeClickableAndClick(submitOutcomeButton);
+    }
+
+    public void disproveWLMMessageByOutcome() {
+        List<WebElement> matchingRowCount = driver.findElements(By.xpath("//tr[contains(@id,'ListMatches')]"));
+        int allMatchingRowCount = matchingRowCount.size();
+        if (allMatchingRowCount == 1) {
+            waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
+            waits.waitForElementToBeClickableAndClick(outcomeButton);
+            commentAndSubmitOutcome();
+        } else {
+            keyAction(disproveKeyActionButton);
+            waits.waitForElementVisibility(excludeErrorMessage);
+            waits.waitForElementToBeClickable(excludeErrorMessage);
+            waits.waitForElementToBeClickableAndClick(firstMatchingAlertCheckbox);
+            waits.waitForElementToBeClickableAndClick(outcomeButton);
+            commentAndSubmitOutcome();
+        }
+    }
+
+    public void selectMatchingAlertCheckbox() {
+        waits.waitForElementToBeClickable(firstMatchingAlertCheckbox);
+        firstMatchingAlertCheckbox
+                .click();
     }
 
     public void fillRequiredToCreateNewTaskFields() {
@@ -749,6 +970,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickUniversalSaveButton() {
         waits.waitForElementToBeClickableAndClick(universalSaveButton);
+    }
+
+    public void clickUniversalWlmBatchSaveButton() {
+        waits.waitForElementToBeClickableAndClick(universalWlmBatchSaveButton);
     }
 
     public boolean isCorrectNotePresent() {
@@ -1284,7 +1509,25 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
     }
 
+    public void deleteFirstWlmBatchAttachedDocumentUsingTrashIcon() {
+        waits.waitForElementToBeClickableAndClick(firstWlmBatchDeleteTrashIcon);
+    }
+
     public boolean isRememberedDocumentPresent() {
+        waits.waitForElementVisibility(alertStatus);
+        By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("documentName") + "')]");
+        return utils.isElementPresent(locator);
+    }
+
+    public boolean isRememberedWlmBatchDocumentPresent() {
+        waits.waitForElementVisibility(alertStatus);
+        By locator = By.xpath("//td[contains(@class,'WLM_document')]/a[contains(text(),'"
+                + scenarioDataContainer.getValue("documentName") + "')]");
+        return utils.isElementPresent(locator);
+    }
+
+    public boolean isRememberedWlmDocumentPresent() {
         waits.waitForElementVisibility(alertStatus);
         By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("documentName") + "')]");
@@ -1293,6 +1536,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickAttachFileButton() {
         waits.waitForElementToBeClickableAndClick(attachFileButton);
+    }
+
+    public void clickWlmBatchAttachFileButton() {
+        waits.waitForElementToBeClickableAndClick(attachWlmBatchFileButton);
     }
 
     public void fillRequiredToAttachFileFields() {
@@ -1324,6 +1571,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void attachDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
+            File file = new File("TestFiles/attachments/BEAST.png");
+            String absolutePath = file.getAbsolutePath();
+            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
+            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
+            addFile.sendKeys(absolutePath);
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public void attachWlmBatchDocumentIfThereIsNoAttachmentAdded() {
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(attachWlmBatchFileButton);
             File file = new File("TestFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
             WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
@@ -1522,6 +1781,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public void makeSureThatWlmAlertDetailsAreDisplayed() {
+        if (!utils.isElementPresent(alertDetailHeader) || utils.isElementPresent(alertScoreTabSelected)) {
+            waits.waitForElementToBeClickableAndClick(wmlAlerManagementTab);
+        }
+    }
+
     public boolean isCorrectAssignmentPresent(String user) {
         String assignmentPath = "//span[contains(@class,'AssignedTo')]//input[contains(@value,'" + user + "')]";
         return utils.isElementPresent(By.xpath(assignmentPath));
@@ -1639,7 +1904,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         Thread currentThread = Thread.currentThread();
         String caseName = scenarioDataContainer.getValue("caseName" + currentThread.getId());
         if (caseName.length() > 25) {
-            caseName = caseName.substring(0,25);
+            caseName = caseName.substring(0, 25);
         }
         String caseNamePath = "//input[contains(@name,'CASE_NAME')][contains(@value,'" + caseName + "')]";
         return utils.isElementPresent(By.xpath(caseNamePath));
@@ -1704,5 +1969,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectSpecifiedCheckboxInAllMatchesTab(String row) {
         String rowCheckboxXpath = "(//tr[contains(@id,'ListMatches')]//label[(contains(@for,'listrow'))])[" + row + "]";
         driver.findElement(By.xpath(rowCheckboxXpath)).click();
+    }
+
+    public boolean userIsAssignedCorrectly() {
+        waits.waitForElementToBeClickableAndClick(alertManagementTabPage);
+        String value = assignToNameField.getAttribute("value");
+        if (value.equals("System User")) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
