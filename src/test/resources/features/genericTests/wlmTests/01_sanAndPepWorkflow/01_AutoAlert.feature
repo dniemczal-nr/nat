@@ -12,10 +12,11 @@ Feature: WLM - 01 - Alert - Generate an Alert by BatchBridge Data Acquisition
 
   Scenario Outline: Check if New Alert is generated
     When I connect to BATCH server & put a test file "<fileName>" from TestFiles path "<path>" into a waiting folder
-
+    And I log into NetReveal as "<user>"
+    
     Examples:
-      | fileName      | path                            |
-      | TEST12345.TXT | /Watchlist/TestDataAcquisition/ |
+      | user  | fileName      | path                            |
+      | admin | TEST12345.TXT | /Watchlist/TestDataAcquisition/ |
 
 
 

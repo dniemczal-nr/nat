@@ -66,6 +66,14 @@ public class Config {
         return logoutURL;
     }
 
+    public static String getWaitingFolderOnBatchServerPath() {
+        return sWaitingFolderOnBatchServerPath;
+    }
+
+    public static String getBeastTestFilesFolderPath() {
+        return sBeastTestFilesFolderPath;
+    }
+
     public static String getProjectName() {
         return getProperty(sProjectName, false);
     }
@@ -123,5 +131,21 @@ public class Config {
 
     public static String getUserDataDefaultPassword() {
         return getProperty(sUserDataDefaultPassword, false);
+    }
+
+    public static String getBatchServerUserName() {
+        return getProperty(sBatchServerUserName, false);
+    }
+
+    public static String getBatchServerHost() {
+        return getProperty(sBatchServerHost, false);
+    }
+
+    public static String getBatchServerPrivateKeyLocalPath() {
+        return getProperty(sBatchServerPrivateKeyLocalPath, false);
+    }
+
+    public static String getBatchServerPort() {
+        return getProperty(sBatchServerPort, false);
     }
 }

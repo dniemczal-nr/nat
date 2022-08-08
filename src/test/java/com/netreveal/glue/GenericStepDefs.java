@@ -2,11 +2,14 @@ package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.DatabaseConnection;
+//import com.netreveal.support.EntityType;
 import com.netreveal.support.Queries;
+import com.netreveal.support.RemoteServerConnection;
+import com.netreveal.support.TestFilesSupplier;
 import com.netreveal.support.Utils;
 import com.netreveal.support.Waits;
-import com.netreveal.support.RemoteServerConnection;
 import com.netreveal.support.glue.Generic;
+import com.util.Config;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -17,6 +20,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -35,6 +39,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private Generic generic;
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {
@@ -2047,14 +2052,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("I connect to BATCH server & put a test file {string} from TestFiles path {string} into a waiting folder")
     public void iConnectToBatchServerAndPutTestFileFromTestFilesPathIntoWaitingFolder(String fileName, String path) {
-        String userName = "centos";
-        String host = "beast.qa.batch.1.fs.caws.local";
-        String privateKeyLocalPath = "./TestFiles/sshKeys/beast_key.ppk";
-        String testFileLocalPath = "./TestFiles" + path + fileName;
-        String waitingFolderRemotePath = "/opt/NetReveal_BATCH_1/data/acquisition/waiting";
-        int port = 22;
-        remoteServerConnection.setConnection(userName, host, port, privateKeyLocalPath);
-        remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath, waitingFolderRemotePath);
+        //String testFileLocalPath = Config.getBeastTestFilesFolderPath() + path + fileName;
+        //String testFileLocalPath = testFilesSupplier.getEntityTypeTestFile(EntityType.TRANSACTION).getPath();
+        String testFileLocalPath = testFilesSupplier.getSpecifiedTestFile(fileName, path).getPath();
+
+        remoteServerConnection.setConnection(Config.getBatchServerUserName(), Config.getBatchServerHost(),
+                Integer.parseInt(Config.getBatchServerPort()), Config.getBatchServerPrivateKeyLocalPath());
+        remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath, Config.getWaitingFolderOnBatchServerPath());
     }
 }
 

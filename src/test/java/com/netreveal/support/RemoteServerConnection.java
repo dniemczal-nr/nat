@@ -7,7 +7,7 @@ public class RemoteServerConnection {
     JSch jsch = new JSch();
     Session session = null;
 
-    public Session setConnection(String username, String host, int port, String privKeyPath) {
+    public void setConnection(String username, String host, int port, String privKeyPath) {
         try {
             jsch.addIdentity(privKeyPath);
             session = jsch.getSession(username, host, port);
@@ -21,7 +21,6 @@ public class RemoteServerConnection {
 
         try {
             session.connect();
-            return session;
         } catch (JSchException e) {
             throw new RuntimeException(e.getMessage());
         }
