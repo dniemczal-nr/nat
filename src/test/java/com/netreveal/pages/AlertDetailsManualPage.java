@@ -578,6 +578,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_WLM_assignedToName')]/input")
     private WebElement assignToNameField;
 
+    @FindBy(xpath = "//span[contains(@id, 'RTAlertRelease')]")
+    private WebElement releaseKeyActionButton;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -1864,6 +1867,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Close as Non Suspicious":
                 keyAction(closeAsNonSuspiciousKeyActionButton);
+                break;
+            case "Release":
+                keyAction(releaseKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
