@@ -19,7 +19,7 @@ Feature: WLM - 04 - Transaction Filtering - Block the Alert for which block was 
       | Type/Sub-Type   | Transaction Filtering |
       | Date From       | 01/01/2000            |
       | Active/Inactive | Active                |
-      | Status          | Block Requested        |
+      | Status          | Block Requested       |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Block" on WLM Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
