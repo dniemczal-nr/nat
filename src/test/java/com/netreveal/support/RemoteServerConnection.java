@@ -2,10 +2,13 @@ package com.netreveal.support;
 
 import com.jcraft.jsch.*;
 
+import java.util.concurrent.TimeUnit;
+
 public class RemoteServerConnection {
 
-    JSch jsch = new JSch();
-    Session session = null;
+    private JSch jsch = new JSch();
+    private Session session = null;
+    private ChannelSftp sftpChannel = null;
 
     public void setConnection(String username, String host, int port, String privKeyPath) {
         try {
@@ -26,14 +29,30 @@ public class RemoteServerConnection {
         }
     }
 
-    public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) {
+    public void disconnectSession() {
+        session.disconnect();
+    }
+
+    public void setSftpChannelConnection() {
         try {
-            ChannelSftp sftpChannel = (ChannelSftp) session.openChannel("sftp");
+            sftpChannel = (ChannelSftp) session.openChannel("sftp");
             sftpChannel.connect();
             System.out.println("SFTP CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    public void disconnectSftpChannel() {
+        sftpChannel.disconnect();
+    }
+
+    public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) {
+        try {
             sftpChannel.cd(remoteDirectoryPath);
             sftpChannel.put(sourceFilePath, remoteDirectoryPath);
-            System.out.println("File properly put in a remote directory.");
+            System.out.println("Put file in a remote directory - SUCCESS");
             /*
             //USEFUL - checking contents of specified path:
 
@@ -43,12 +62,43 @@ public class RemoteServerConnection {
                 System.out.println(entry.getFilename());
             }
             */
-            sftpChannel.disconnect();
-            session.disconnect();
-        } catch (JSchException e) {
+        } catch (SftpException e) {
             throw new RuntimeException(e.getMessage());
+        }
+    }
+
+    public void waitForFileInRemoteDirectory(String remoteDirectoryPath, String fileName, int maxWaitTimeInSeconds) {
+        String fullPath = remoteDirectoryPath + "/" + fileName;
+        for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
+            try {
+                sftpChannel.cd(remoteDirectoryPath);
+                System.out.println(sftpChannel.lstat(fullPath).getSize());
+                count = maxWaitTimeInSeconds + 1;
+            } catch (SftpException e) {
+                if (count == maxWaitTimeInSeconds) {
+                    throw new RuntimeException(e.getMessage());
+                } else {
+                    System.out.println("Checking if the file: " + fullPath + " exists - attempt No: " + count);
+                }
+                try {
+                    TimeUnit.SECONDS.sleep(1);
+                } catch (InterruptedException ex) {
+                    throw new RuntimeException(ex);
+                }
+            }
+        }
+    }
+
+    public void removeFileFromRemoteDirectory(String remoteDirectoryPath, String fileName) {
+        try {
+            sftpChannel.cd(remoteDirectoryPath);
+            String fileToRemovePath = remoteDirectoryPath + "/" + fileName;
+            System.out.println("File to be removed: " + fileToRemovePath);
+            sftpChannel.rm(fileToRemovePath);
+            System.out.println("Remove file from the remote directory - SUCCESS");
         } catch (SftpException e) {
             throw new RuntimeException(e.getMessage());
         }
     }
 }
+

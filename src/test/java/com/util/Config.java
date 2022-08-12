@@ -66,12 +66,32 @@ public class Config {
         return logoutURL;
     }
 
-    public static String getWaitingFolderOnBatchServerPath() {
-        return sWaitingFolderOnBatchServerPath;
+    public static String getAcquisitionFolderOnBatchServerPath() {
+        return sAcquisitionFolderOnBatchServerPath;
+    }
+
+    public static String getAcquisitionWaitingFolderOnBatchServerPath() {
+        return sAcquisitionWaitingFolderOnBatchServerPath;
+    }
+
+    public static String getAcquisitionDoneFolderOnBatchServerPath() {
+        return sAcquisitionDoneFolderOnBatchServerPath;
+    }
+
+    public static String getAcquisitionBadFolderOnBatchServerPath() {
+        return sAcquisitionBadFolderOnBatchServerPath;
     }
 
     public static String getBeastTestFilesFolderPath() {
-        return sBeastTestFilesFolderPath;
+        return sBeastTestFilesPath;
+    }
+
+    public static String getBeastTransactionTestFilesPath() {
+        return sBeastTransactTestFilesPath;
+    }
+
+    public static String getBeastCustomerTestFilesPath() {
+        return sBeastCustomerTestFilesPath;
     }
 
     public static String getProjectName() {

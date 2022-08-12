@@ -9,14 +9,23 @@ Feature: WLM - 01 - Alert - Generate an Alert by BatchBridge Data Acquisition
 
   Background:
     Given I open NetReveal Environment
+#    And I set connection with BATCH server
+#    And I set SFTP Channel connection with BATCH server
 
   Scenario Outline: Check if New Alert is generated
-    When I connect to BATCH server & put a test file "<fileName>" from TestFiles path "<path>" into a waiting folder
+#    When I create test file "<fileName>" with EntityType <entityType> with file "<fileName>" as an example
+#    When I put test file "<fileName>" with Entity Type <entityType> into a waiting folder
+#    And I wait 30 seconds for a test file "<fileName>" in Acquisition Done folder
+    And I get & store "CustomerSourceRefId" column value from a test file "<fileName>" with EntityType <entityType>
     And I log into NetReveal as "<user>"
-    
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I search for an Alert related with stored "CustomerSourceRefId" value
+    And I wait here for: "10" seconds
+
     Examples:
-      | user  | fileName      | path                            |
-      | admin | TEST12345.TXT | /Watchlist/TestDataAcquisition/ |
+      | user  | fileName               | entityType |
+      | admin | CUSTOMERS_20160120.txt | CUSTOMER   |
 
 
 
