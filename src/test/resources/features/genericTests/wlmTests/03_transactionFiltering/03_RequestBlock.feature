@@ -10,8 +10,8 @@ Feature: WLM - 03 - Transaction Filtering - Alert Request Block action
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Check if specified user can Request Block on transaction (key action)
-    When I log into NetReveal as "admin"
+  Scenario Outline: Check if specified user can Request Block on transaction (key action)
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
@@ -24,3 +24,7 @@ Feature: WLM - 03 - Transaction Filtering - Alert Request Block action
     And I select key action "Request Block" on WLM Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+
+    Examples:
+      | user  |
+      | admin |

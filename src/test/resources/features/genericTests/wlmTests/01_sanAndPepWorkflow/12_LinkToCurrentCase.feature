@@ -9,8 +9,8 @@ Feature: WLM - 012 - Alert - Link an Alert to current Case action
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Check if specified user can link an Alert to current Case (key action)
-    When I log into NetReveal as "admin"
+  Scenario Outline: Check if specified user can link an Alert to current Case (key action)
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select the first not locked Case on All Cases Page
@@ -28,3 +28,7 @@ Feature: WLM - 012 - Alert - Link an Alert to current Case action
     And I select key action "Link to Current Case" on Alert Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Confirmation page
+
+    Examples:
+      | user  |
+      | admin |
