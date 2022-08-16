@@ -5,12 +5,12 @@
 @WlmSaAlerts
 @05_ConfirmRelease
 
-Feature: WLM - 04 - Transaction Filtering - Block the Alert for which block was requested
+Feature: WLM - 05 - Transaction Filtering - Confirm release of the alert
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can Block transaction for which block was requested (key action)
+  Scenario Outline: Check if specified user can Confirm release of the reviewed alert (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

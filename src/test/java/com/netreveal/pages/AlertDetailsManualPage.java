@@ -596,6 +596,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id, 'RTAlertConfirmRelease')]")
     private WebElement confirmReleaseKeyAction;
 
+    @FindBy(xpath = "//a[contains(@id, 'RTAlertConfirmBlock')]")
+    private WebElement confirmBlockKeyAction;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -1900,6 +1903,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Confirm Release":
                 keyAction(confirmReleaseKeyAction);
+                break;
+            case "Confirm Block":
+                keyAction(confirmBlockKeyAction);
                 break;
             default:
                 System.out.println("Action not found");
