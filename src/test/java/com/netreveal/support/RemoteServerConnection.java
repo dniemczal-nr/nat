@@ -67,13 +67,14 @@ public class RemoteServerConnection {
         }
     }
 
-    public void waitForFileInRemoteDirectory(String remoteDirectoryPath, String fileName, int maxWaitTimeInSeconds) {
+    public boolean waitForFileInRemoteDirectory(String remoteDirectoryPath, String fileName, int maxWaitTimeInSeconds) {
         String fullPath = remoteDirectoryPath + "/" + fileName;
         for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
             try {
                 sftpChannel.cd(remoteDirectoryPath);
                 System.out.println(sftpChannel.lstat(fullPath).getSize());
                 count = maxWaitTimeInSeconds + 1;
+                return true;
             } catch (SftpException e) {
                 if (count == maxWaitTimeInSeconds) {
                     throw new RuntimeException(e.getMessage());
@@ -87,6 +88,7 @@ public class RemoteServerConnection {
                 }
             }
         }
+        return false;
     }
 
     public void removeFileFromRemoteDirectory(String remoteDirectoryPath, String fileName) {

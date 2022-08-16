@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
 import com.util.Config;
@@ -10,6 +11,7 @@ import io.cucumber.java.en.When;
 public class TestFilesStepDefs {
 
     private AllAlertsPage allAlertsPage;
+    private AlertDetailsManualPage alertDetailsManualPage;
     private Utils utils = new Utils();
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
@@ -45,15 +47,18 @@ public class TestFilesStepDefs {
     }
 
     @When("I wait {int} seconds for a test file {string} in Acquisition Done folder")
-    public void iWaitSecondsForTestFileInAcquisitionDoneFolder(int seconds,String fileName) {
+    public void iWaitSecondsForTestFileInAcquisitionDoneFolder(int seconds, String fileName) {
         remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 fileName, seconds);
     }
 
-    @Then("I remove test file {string} from Acquisition Done folder")
-    public void iRemoveTestFileFromAcquisitionDoneFolder(String fileName) {
-        remoteServerConnection.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
-                fileName);
+    @When("I remove test file {string} from Acquisition Done folder if exists")
+    public void iRemoveTestFileFromAcquisitionDoneFolderIfExists(String fileName) {
+        if (remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                fileName, 1)) {
+            remoteServerConnection.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                    fileName);
+        }
     }
 
     @When("I get & store {string} column value from a test file {string} with EntityType {}")
@@ -68,8 +73,8 @@ public class TestFilesStepDefs {
         testFilesSupplier.rebuildTestFile(entityType, exampleFileName, outputFileName);
     }
 
-    @When("I search for an Alert related with stored {string} value")
-    public void iSearchForAnAlertRelatedWithStored(String storedValue) {
+    @When("I search for an Alert related with stored {string} value in {int} attempts")
+    public void iSearchForAnAlertRelatedWithStored(String storedValue, int attempts) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.expandAllSearchFilters();
         String value = utils.getVariable(storedValue);
@@ -77,10 +82,35 @@ public class TestFilesStepDefs {
             case "CustomerSourceRefId":
                 allAlertsPage.fillDateFromField("01/05/2009");
                 allAlertsPage.fillSearchMainCustomerIdField(value);
+                allAlertsPage.fillSubTypeField("Sanctions & PEP");
                 break;
             default:
                 break;
         }
-        allAlertsPage.clickSearch();
+        for (int count = 0; count <= attempts; count++) {
+            try {
+                allAlertsPage.clickSearch();
+                allAlertsPage.selectFirstAvailableAlertWaitingForSeconds(0);
+                count = attempts + 1;
+            } catch (RuntimeException e) {
+                if (count == attempts) {
+                    throw new RuntimeException(e.getMessage());
+                } else {
+                    System.out.println("Searching an alert: - attempt No: " + count);
+                }
+            }
+        }
+    }
+
+    @Then("I assert that I can click searched alert")
+    public void iAssertThatICanClickSearchedAlert() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlert();
+    }
+
+    @Then("I assert that the alert has {string} status")
+    public void iAssertThatAlertHasStatus(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.isCorrectStatusPresent(status);
     }
 }

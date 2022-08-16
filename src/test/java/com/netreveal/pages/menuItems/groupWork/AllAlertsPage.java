@@ -277,6 +277,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         mainCustomerId.sendKeys(id);
     }
 
+    public void fillActiveInactiveField(String activeInactive) {
+        waits.waitForElementVisibility(activeFlag);
+        utils.selectElementByVisibleText(activeFlag, activeInactive);
+    }
+
+    public void fillSubTypeField(String type) {
+        waits.waitForElementVisibility(typeSubTypeDropDown);
+        selectElementByVisibleText(typeSubTypeDropDown, type);
+    }
+
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
         String checkboxPath = "//span[text()=\"" + column + "\"]/preceding-sibling::input";
         WebElement columnCheckbox = driver.findElement(By.xpath(checkboxPath));
@@ -486,6 +496,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectFirstAvailableAlert() {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+    }
+
+    public void selectFirstAvailableAlertWaitingForSeconds(int seconds) {
+        waits.waitForElementToBeClickable(firstAvailableAlert, seconds);
+        firstAvailableAlert.click();
     }
 
     public void openFirstNotLockedAlert() {
