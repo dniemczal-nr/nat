@@ -11,7 +11,6 @@ Feature: WLM - 23 - Case - Request Info action
     Given I open NetReveal Environment
 
   Scenario Outline: Perform Request Info action on Case with Under Investigation status
-
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"

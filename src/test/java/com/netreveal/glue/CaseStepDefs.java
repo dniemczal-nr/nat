@@ -41,6 +41,12 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
+    @When("I continue action choosing reason {string} on Case Details Page")
+    public void iContinueActionChoosingReasonOnCaseDetailsPage(String reason) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectReason(reason);
+    }
+
     @Then("^I assert that Case status is \"(.*)\" on Case Details Page$")
     public void iAssertThatCaseStatusIsOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
