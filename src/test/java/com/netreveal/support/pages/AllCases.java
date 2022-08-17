@@ -6,6 +6,7 @@ public class AllCases {
     private String assignedTo;
     private String caseStatus;
     private String caseOrgUnit;
+    private String dateFrom;
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -20,6 +21,9 @@ public class AllCases {
                 break;
             case "Organization Unit":
                 caseOrgUnit = value;
+                break;
+            case "Date From":
+                dateFrom = value;
                 break;
             default:
                 break;
@@ -40,5 +44,9 @@ public class AllCases {
 
     public String getCaseOrgUnit() {
         return caseOrgUnit;
+    }
+
+    public String getDateFrom() {
+        return dateFrom;
     }
 }

@@ -317,6 +317,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                         assignedToField.clear();
                         assignedToField.sendKeys(allCases.getAssignedTo());
                         break;
+                    case "Date From":
+                        waits.waitForElementVisibility(dateFrom);
+                        dateFrom.clear();
+                        dateFrom.sendKeys(allCases.getDateFrom());
+                        break;
                     default:
                         break;
                 }

@@ -74,7 +74,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I search for an Alert related with stored {string} value in {int} attempts")
-    public void iSearchForAnAlertRelatedWithStored(String storedValue, int attempts) {
+    public void iSearchForAnAlertRelatedWithStoredValueInAttempts(String storedValue, int attempts) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.expandAllSearchFilters();
         String value = utils.getVariable(storedValue);
