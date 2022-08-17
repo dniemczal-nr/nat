@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@24_Close" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@24_CloseAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @Wlm
 @WlmAlerts
-@24_Close
+@24_CloseAction
 @TESTAUTOAI-649
 
 Feature: WLM - 23 - Case - Close action

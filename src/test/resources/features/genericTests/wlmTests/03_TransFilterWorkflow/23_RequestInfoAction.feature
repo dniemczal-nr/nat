@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@23_Request_Info" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@23_RequestInfoAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @Wlm
 @WlmAlerts
-@23_RequestInfo
+@23_RequestInfoAction
 @TESTAUTOAI-648
 
 Feature: WLM - 23 - Case - Request Info action
