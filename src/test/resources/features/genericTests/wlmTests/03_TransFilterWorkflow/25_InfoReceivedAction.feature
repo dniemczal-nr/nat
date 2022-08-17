@@ -5,7 +5,7 @@
 @25_InfoReceivedAction
 @TESTAUTOAI-650
 
-Feature: WLM - 23 - Case - Info Received action
+Feature: WLM - 25 - Case - Info Received action
 
   Background:
     Given I open NetReveal Environment

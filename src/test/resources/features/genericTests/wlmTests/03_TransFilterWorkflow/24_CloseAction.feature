@@ -5,7 +5,7 @@
 @24_CloseAction
 @TESTAUTOAI-649
 
-Feature: WLM - 23 - Case - Close action
+Feature: WLM - 24 - Case - Close action
 
   Background:
     Given I open NetReveal Environment

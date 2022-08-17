@@ -27,6 +27,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement caseType;
 
+    @FindBy(xpath = "//select[contains(@id,'RISK')]")
+    private WebElement riskDropDown;
+
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -321,6 +324,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allCases.getDateFrom());
+                        break;
+                    case "Risk":
+                        waits.waitForElementVisibility(riskDropDown);
+                        selectElementByVisibleText(riskDropDown, allCases.getRisk());
                         break;
                     default:
                         break;
