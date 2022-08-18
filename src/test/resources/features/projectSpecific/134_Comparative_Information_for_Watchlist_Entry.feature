@@ -17,7 +17,7 @@ Feature: Project Specific - 134 - Comparative Information for Watchlist Entry se
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
-    And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
+    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
