@@ -219,6 +219,12 @@ public class GroupWorkStepDefs {
         allCasesPage.selectFirstAvailableCase();
     }
 
+    @When("I wait here for unlocking first case on All Cases Page")
+    public void iWaitHereForUnlockingFirstCaseOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.waitForFirstCaseToBeUnlocked();
+    }
+
     @When("^I select alert and choose icon link Alert to current Case \\(Mass Action\\)$")
     public void iSelectAlertAndChooseIconLinkAlertToCurrentCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -594,6 +600,19 @@ public class GroupWorkStepDefs {
     public void iSelectFirstAvailableCaseCheckboxOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstAvailableCaseCheckbox();
+    }
+
+    @When("I store first available Case ID on All Cases Page")
+    public void iStoreFirstAvailableCaseIdOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.storeCaseId();
+    }
+
+    @When("I search for stored Case ID on All Cases Page")
+    public void iSearchForStoredCaseIdOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillCaseIdField(allCasesPage.scenarioDataContainer.getValue("CASE_ID"));
+        allCasesPage.clickSearch();
     }
 
     @When("^I link Case to new Minor Group \\(mass action\\) on all Cases Page$")
