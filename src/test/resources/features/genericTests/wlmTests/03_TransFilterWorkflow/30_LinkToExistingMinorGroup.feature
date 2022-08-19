@@ -1,0 +1,43 @@
+#mvn clean verify -Dcucumber.filter.tags="@30_LinkToExistingMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+
+@Wlm
+@WlmAlerts
+@30_LinkToExistingMinorGroup
+@TESTAUTOAI-630
+
+Feature: WLM - 30 - Case - Link Case to existing Minor Group
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Link Case to existing Minor Group (mass action)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value                 |
+      | Type/Sub-Type | Transaction Filtering |
+      | Status        | Under Investigation   |
+      | Date From     | 01/05/2009            |
+    And I store first available Case ID on All Cases Page
+    And I select the first available case on All Cases Page
+    And I navigate to "Entities" tab on Case Details Page
+    And I navigate to "Minor Group" Tab in Entities Tab on Case Details Page
+    And I unlink all Minor Groups from the Case on Case Details Page
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I search for stored Case ID on All Cases Page
+    And I select first available Case checkbox on all Cases Page
+    And I link Case to existing Minor Group (mass action) on all Cases Page
+    And I select the first available case on All Cases Page
+    And I navigate to "Entities" tab on Case Details Page
+    And I navigate to "Minor Group" Tab in Entities Tab on Case Details Page
+    Then I assert that Existing Minor Group is linked to Case in Entities Tab on Case Details Page
+
+    Examples:
+      | user  |
+      | admin |
+
+
+
+

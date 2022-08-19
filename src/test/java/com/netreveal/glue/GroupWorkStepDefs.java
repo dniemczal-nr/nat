@@ -705,6 +705,12 @@ public class GroupWorkStepDefs {
         minorGroupDetailsPage.clickFirstUnlinkIcon();
     }
 
+    @When("I unlink all Minor Groups from the Case on Case Details Page")
+    public void iUnlinkAllMinorGroupsFromCaseOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAllUnlinkIcons();
+    }
+
     @Then("^I assert that Case is unliked from Minor Group in Cases Tab on Minor Group Details Page$")
     public void iAssertThatCaseIsUnlikedFromMinorGroupInCasesTabOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();

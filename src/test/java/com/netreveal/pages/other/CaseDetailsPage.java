@@ -40,6 +40,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class,'AssignedTo')]/input")
     private WebElement assignedTo;
 
+    @FindBy(xpath = "//a[contains(@id,'Unlink')]/img")
+    private WebElement unlinkIcon;
+
     @FindBy(xpath = "//img[@src='/netreveal/imgs/AssociatedPartyAdd.png']")
     private WebElement addAssociatedPartyHover;
 
@@ -717,6 +720,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } else {
             waits.waitForElementToBeClickableAndClick(typeSubTypeDropdownOptionToSelectAmlSa);
             scenarioDataContainer.putValue("typeSubType", typeSubTypeDropdownOptionToSelectAmlSa.getText());
+        }
+    }
+
+    public void clickAllUnlinkIcons() {
+        while (utils.isElementPresent(unlinkIcon)) {
+            waits.waitForElementToBeClickableAndClick(unlinkIcon);
         }
     }
 
