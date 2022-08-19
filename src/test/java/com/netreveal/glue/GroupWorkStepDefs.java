@@ -8,6 +8,7 @@ import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -1621,5 +1622,11 @@ public class GroupWorkStepDefs {
     public void iAssertThatUserIsAssignedCorrectlyOnTheAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.userIsAssignedCorrectly()).isTrue();
+    }
+
+    @And("I send Email Report on Email Report page")
+    public void iSendEmailReportOnEmailReportPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.sendGenericEmailReport();
     }
 }

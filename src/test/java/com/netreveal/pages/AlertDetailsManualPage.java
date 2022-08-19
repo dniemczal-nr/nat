@@ -599,6 +599,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id, 'RTAlertConfirmBlock')]")
     private WebElement confirmBlockKeyAction;
 
+    @FindBy(xpath = "//a[contains(@id, 'RTAlertRequestTxnInfo')]")
+    private WebElement requestTxnInfoKeyAction;
+
+    @FindBy(xpath = "//input[contains(@id, 'WLM_EmailToUser')]")
+    private WebElement emailTo;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'WLM_EmailMessage')]")
+    private WebElement emailBody;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -1907,6 +1916,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Confirm Block":
                 keyAction(confirmBlockKeyAction);
                 break;
+            case "Request Transaction Information":
+                WebElement keyActions = driver.findElement(By.xpath("//a[contains(@id, 'Assign_EimInt')]"));
+                Actions actions = new Actions(driver);
+                actions.moveToElement(keyActions).perform();
+                keyAction(requestTxnInfoKeyAction);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -2021,5 +2036,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         } else {
             return false;
         }
+    }
+
+    public void sendGenericEmailReport() {
+        waits.waitForElementToBeClickableAndClick(emailTo);
+        emailTo.sendKeys("test@baesystems.com");
+        waits.waitForElementToBeClickableAndClick(emailBody);
+        emailBody.sendKeys("Beast message");
+        waits.waitForElementToBeClickableAndClick(universalSaveButton);
     }
 }
