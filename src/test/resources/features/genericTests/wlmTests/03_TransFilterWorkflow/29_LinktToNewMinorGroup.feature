@@ -44,8 +44,7 @@ Feature: WLM - 29 - Case - Link Case to new Minor Group
       | Date From     | 01/05/2009            |
     And I select the first available case on All Cases Page
     And I click key action type: "Link to a New Minor Group" on Case Details Page
-    And I link Case to new Minor Group (single action) on Case Details Page 
-    And I wait here for: "5" seconds
+    And I link Case to new Minor Group (single action) on Case Details Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Minor Group" Tab in Entities Tab on Case Details Page
     Then I assert that new Minor Group is linked to Case in Entities Tab on Case Details Page
