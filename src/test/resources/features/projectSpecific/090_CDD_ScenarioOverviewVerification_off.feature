@@ -16,7 +16,7 @@ Feature: Project Specific - 090 - CDD Scenario Overview (Disable OOTB Risk Facto
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Scenario Manager"
-    And I click table header with text: "Status"
+    And I click element by text: "Status"
     And I click first link on table with class: "cs-flex-item-stretch"
     And I click button with label: "Overview"
     Then I see value: "Scenario Overview" in field: "cs-flex-col col-md-12"

@@ -5,6 +5,8 @@
 @NetRevealGenericPermissionsCdd
 @PRO_017_Cdd_PepType_Risk
 @screenshot
+@ignore
+  # simillar testcase in 021_CddInfo_PepType_Risk_BHFSGEP-854
 
 Feature: Project Specific - 017 - Pep Type Risk - Verify Pep Type Risk is configured correctly in the system
 
