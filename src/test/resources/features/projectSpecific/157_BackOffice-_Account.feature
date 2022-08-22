@@ -16,7 +16,7 @@ Feature: Project Specific - 157 - New Transaction table fields > Property ID - 1
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I click element by id: "menu-item_back_office_path"
-    And I do not see link with text: "Accounts"
+    Then I do not see link with text: "Accounts"
 
     Examples:
       | user  |

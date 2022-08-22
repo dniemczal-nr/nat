@@ -24,7 +24,7 @@ Feature: Project Specific - 156 - QC CDD workflow - "Recommend to Reject" and "C
     And I select the first not locked alert on All Alerts Page
     Then I see link with text: "<key actions>"
     And I see link with text: "<status action>"
-    And I click element by text: "<status action>"
+    When I click element by text: "<status action>"
     And I enter value: "test" to text field with ValueName: "COMMENT"
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in : "ab-notification success"
