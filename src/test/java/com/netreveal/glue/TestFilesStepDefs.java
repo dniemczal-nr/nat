@@ -12,6 +12,7 @@ public class TestFilesStepDefs {
 
     private AllAlertsPage allAlertsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private Utils utils = new Utils();
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
@@ -40,8 +41,16 @@ public class TestFilesStepDefs {
     }
 
     @When("I put test file {string} with Entity Type {} into a waiting folder")
-    public void iConnectToBatchServerAndPutTestFileWithEntityTypeIntoWaitingFolder(String fileName, EntityType entity) {
+    public void iPutTestFileWithEntityTypeIntoWaitingFolder(String fileName, EntityType entity) {
         String testFileLocalPath = testFilesSupplier.getEntityTypeTestFile(entity, fileName).getPath();
+        remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
+
+    @When("I put new created EntityType {} test file into a waiting folder")
+    public void iPutNewCreatedTestFileIntoWaitingFolder(EntityType entityType) {
+        String testFileLocalPath = testFilesSupplier.getEntityTypeTestFile(entityType,
+                utils.getVariable("NEW_TEST_FILE_NAME")).getPath();
         remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }
@@ -50,6 +59,12 @@ public class TestFilesStepDefs {
     public void iWaitSecondsForTestFileInAcquisitionDoneFolder(int seconds, String fileName) {
         remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 fileName, seconds);
+    }
+
+    @When("I wait {int} seconds for new created test file in Acquisition Done folder")
+    public void iWaitSecondsForNewCreatedTestFileInAcquisitionDoneFolder(int seconds) {
+        remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                utils.getVariable("NEW_TEST_FILE_NAME"), seconds);
     }
 
     @When("I remove test file {string} from Acquisition Done folder if exists")
@@ -61,16 +76,39 @@ public class TestFilesStepDefs {
         }
     }
 
+    @When("I remove new created test file from Acquisition Done folder if exists")
+    public void iRemoveNewCreatedTestFileFromAcquisitionDoneFolderIfExists() {
+        String fileName = utils.getVariable("NEW_TEST_FILE_NAME");
+        if (remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                fileName, 1)) {
+            remoteServerConnection.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                    fileName);
+        }
+    }
+
     @When("I get & store {string} column value from a test file {string} with EntityType {}")
-    public void iTakeColumnValueFromTestFile(String columnName, String fileName, EntityType entityType) {
+    public void iGetAndStoreColumnValueFromTestFileWithEntityType(String columnName, String fileName,
+                                                                  EntityType entityType) {
         utils.putVariable(columnName, testFilesSupplier.getColumnValueFromTestFile(entityType, fileName,
                 columnName));
     }
 
-    @When("I create test file {string} with EntityType {} with file {string} as an example")
-    public void iCreateTestFileWithEntityTypeWithFileAsExample(String outputFileName, EntityType entityType,
-                                                               String exampleFileName) {
-        testFilesSupplier.rebuildTestFile(entityType, exampleFileName, outputFileName);
+    @When("I get & store {string} column value from new created test file with EntityType {}")
+    public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, EntityType entityType) {
+        utils.putVariable(columnName, testFilesSupplier.getColumnValueFromTestFile(entityType,
+                utils.getVariable("NEW_TEST_FILE_NAME"), columnName));
+    }
+
+    @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
+    public void iCreateEntityTypeRandomTestFile(EntityType entityType) {
+        String outputFileName = testFilesSupplier.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
+        utils.putVariable("NEW_TEST_FILE_NAME", outputFileName);
+        testFilesSupplier.copyTestFileChangingSpecifiedColumnValue(entityType, entityType.getDefaultTestFileName(),
+                outputFileName, "CustomerSourceRefId",
+                testFilesSupplier.generateRandomCustomerId());
+        testFilesSupplier.copyTestFileChangingSpecifiedColumnValue(entityType, outputFileName,
+                outputFileName, "CustomerSourceUniqueId",
+                testFilesSupplier.generateRandomCustomerId());
     }
 
     @When("I search for an Alert related with stored {string} value in {int} attempts")
@@ -112,5 +150,26 @@ public class TestFilesStepDefs {
     public void iAssertThatAlertHasStatus(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.isCorrectStatusPresent(status);
+    }
+
+    @When("I check & store CURRENTDAY date in NetReveal DB")
+    public void iCheckCurrentDayDateInNetRevealDb() {
+        String sqlQuery = "select CURRENTDAY from calendar_state";
+        String currentDay = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(sqlQuery,
+                "CURRENTDAY").get(0);
+        System.out.println("CURRENTDAY: " + currentDay);
+        utils.putVariable("CURRENTDAY", currentDay);
+    }
+
+    @When("I put new date in endofday file on BATCH server")
+    public void iPutNewDateInEndofdayFileOnBatchServer() {
+        String filePath = Config.getBeastTestFilesFolderPath() + "/" + "endofday.txt";
+        testFilesSupplier.createNewFile(filePath, utils.getVariable("CURRENTDAY"));
+        remoteServerConnection.putFileInRemoteDirectory(filePath, Config.getAcquisitionFolderOnBatchServerPath());
+    }
+
+    @Then("I remove new created EntityType {} test file")
+    public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
+        testFilesSupplier.removeFileFromLocalDirectory(entityType, utils.getVariable("NEW_TEST_FILE_NAME"));
     }
 }

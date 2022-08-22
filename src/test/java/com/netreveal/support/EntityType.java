@@ -3,12 +3,12 @@ package com.netreveal.support;
 import com.util.Config;
 
 public enum EntityType {
-    TRANSACTION(Config.getBeastTransactionTestFilesPath(), "DEFAULT_TRANSACTIONS_00000000.txt",
+    TRANSACTION(Config.getBeastTransactionTestFilesPath(), "TRANSACTIONS_00000000.txt",
             Config.getBeastTransactionTestFilesPath() + "/filespec_TRANSACTIONS.xml"),
     ACCOUNT,
     CARD,
     DOCUMENT,
-    CUSTOMER(Config.getBeastCustomerTestFilesPath(), "CUSTOMERS_20160105.txt",
+    CUSTOMER(Config.getBeastCustomerTestFilesPath(), "CUSTOMERS_00000000.txt",
             Config.getBeastCustomerTestFilesPath() + "/filespec_CUSTOMERS.xml");
 
     private String defaultTestFilesPath;

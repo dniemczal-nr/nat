@@ -9,8 +9,8 @@ import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
-import java.util.List;
 import java.io.File;
+import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {

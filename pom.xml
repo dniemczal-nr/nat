@@ -118,6 +118,11 @@
             <artifactId>jsch</artifactId>
            <version>0.1.55</version>
         </dependency>
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc10</artifactId>
+            <version>19.15.0.0.1</version>
+        </dependency>
     </dependencies>
 
     <repositories>

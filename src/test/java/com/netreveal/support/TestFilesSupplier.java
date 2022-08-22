@@ -60,8 +60,8 @@ public class TestFilesSupplier {
         }
     }
 
-    public LinkedHashMap<String, String> mapColumnNamesFromSpecFileWithTestFileData(EntityType entityType,
-                                                                                    String fileName) {
+    public LinkedHashMap<String, String> mapSpecFileColumnNamesWithTestFileData(EntityType entityType,
+                                                                                String fileName) {
         LinkedHashMap<String, String> mappedData = new LinkedHashMap<>();
         NodeList specFileNodeList;
         specFileNodeList = readEntityTypeSpecFile(entityType);
@@ -76,15 +76,12 @@ public class TestFilesSupplier {
     }
 
     public String getColumnValueFromTestFile(EntityType entityType, String fileName, String columnName) {
-        return this.mapColumnNamesFromSpecFileWithTestFileData(entityType, fileName).get(columnName);
+        return this.mapSpecFileColumnNamesWithTestFileData(entityType, fileName).get(columnName);
     }
 
-    public void rebuildTestFile(EntityType entityType, String sourceFileName, String outputFileName) {
-        LinkedHashMap<String, String> mappedData = this.mapColumnNamesFromSpecFileWithTestFileData(entityType,
-                sourceFileName);
-        String fullPath = entityType.getDefaultTestFilesPath() + "/" + outputFileName;
+    public void buildTestFileFromMappedData(LinkedHashMap<String, String> mappedData, String outputFilePath) {
         try {
-            FileWriter myWriter = new FileWriter(fullPath);
+            FileWriter myWriter = new FileWriter(outputFilePath);
             Iterator<Map.Entry<String, String>> iterator = mappedData.entrySet().iterator();
             while (iterator.hasNext()) {
                 String value = iterator.next().getValue();
@@ -95,14 +92,72 @@ public class TestFilesSupplier {
                 }
             }
             myWriter.close();
-            System.out.println(fullPath + " - SUCCESSFULLY CREATED");
+            System.out.println(outputFilePath + " - SUCCESSFULLY CREATED");
         } catch (IOException e) {
             System.out.println("An error occurred.");
             e.printStackTrace();
         }
     }
 
+    public void copyTestFile(EntityType entityType, String sourceFileName, String outputFileName) {
+        LinkedHashMap<String, String> mappedData = this.mapSpecFileColumnNamesWithTestFileData(entityType,
+                sourceFileName);
+        String fullPath = entityType.getDefaultTestFilesPath() + "/" + outputFileName;
+        buildTestFileFromMappedData(mappedData, fullPath);
+    }
+
+    public void copyTestFileChangingSpecifiedColumnValue(EntityType entityType, String sourceFileName,
+                                                         String outputFileName, String columnName,
+                                                         String newValue) {
+        LinkedHashMap<String, String> mappedData = this.mapSpecFileColumnNamesWithTestFileData(entityType,
+                sourceFileName);
+        String fullPath = entityType.getDefaultTestFilesPath() + "/" + outputFileName;
+        mappedData.replace(columnName, newValue);
+        buildTestFileFromMappedData(mappedData, fullPath);
+    }
+
     public File getEntityTypeTestFile(EntityType entityType, String fileName) {
         return new File(entityType.getDefaultTestFilesPath() + "/" + fileName);
     }
+
+    public void renameTestFile(EntityType entityType, String sourceFileName, String newFileName) {
+        String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
+        String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
+        File file = new File(fullInputPath);
+        if (file.renameTo(new File(fullOutputPath))) {
+            System.out.println(fullInputPath + " RENAMED TO: " + fullOutputPath);
+        }
+    }
+
+    public void createNewFile(String outputFilePath, String content) {
+        try {
+            FileWriter myWriter = new FileWriter(outputFilePath);
+            myWriter.write(content);
+            myWriter.close();
+        } catch (IOException ex) {
+            throw new RuntimeException(ex.getMessage());
+        }
+    }
+
+    public String generateRandomCustomerId() {
+        int random = (int) (Math.random() * 1000000 + 1);
+        return "CUSTEST-" + random;
+    }
+
+    public String getNewTestFileName(EntityType entityType, String newDate) {
+        return entityType.getDefaultTestFileName().substring(0, entityType.getDefaultTestFileName()
+                .indexOf("_") + 1) + newDate + ".txt";
+    }
+
+    public void removeFileFromLocalDirectory(EntityType entityType, String fileName) {
+        String fullPath = entityType.getDefaultTestFilesPath() + "/" + fileName;
+        File fileToRemove = new File(fullPath);
+        if (fileToRemove.delete()) {
+            System.out.println(fileToRemove.getName() + " - SUCCESSFULLY DELETED");
+        } else {
+            System.out.println("Failed to delete the file.");
+        }
+    }
 }
+
+

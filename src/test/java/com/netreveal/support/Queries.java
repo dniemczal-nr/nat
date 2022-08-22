@@ -17,7 +17,7 @@ public class Queries {
         InputStream is = Queries.class.getClassLoader().getResourceAsStream("queries.properties");
 
         if (is == null) {
-            throw new SQLException("Unable to load property file: queries.propertie");
+            throw new SQLException("Unable to load property file: queries.properties");
         } else {
             props.load(is);
         }
