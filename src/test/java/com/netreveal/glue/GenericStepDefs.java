@@ -2292,4 +2292,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.name(fieldId)).sendKeys(utils.getOrConvertValue(value));
         iWaitForProcessingEnd();
     }
+
+    @When("I click on supplementary attributes : \"(.*)\"$")
+    public void iClickOnSupplementaryAttributes(String title) {
+        By elementXpath = By.xpath("(//table[contains(@class,'" + title + "')]//a)[3]");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+    }
 }
