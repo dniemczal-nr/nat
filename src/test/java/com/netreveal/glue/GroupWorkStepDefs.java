@@ -450,6 +450,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.navigateToWlmBatchTab(tabName);
     }
 
+    @When("^I navigate to \"(.*)\" tab on WLM SL Alert Details Page$")
+    public void iNavigateToTabOnWlmSlAlertDetailsPage(String tabName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.navigateToWlmSlTab(tabName);
+    }
+
     @When("^I create a new Task on Alert Details Page$")
     public void iCreateANewTaskOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1072,6 +1078,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.deleteFirstWlmBatchAttachedDocumentUsingTrashIcon();
     }
 
+    @When("^I delete first attached document using trash icon on WLM SL Alert Details Page$")
+    public void iDeleteFirstAttachedDocumentUsingTrashIconOnAlertWlmSlDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.deleteFirstWlmSlAttachedDocumentUsingTrashIcon();
+    }
+
     @Then("^I assert that remembered document is deleted on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1100,6 +1112,14 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("^I attach document on WLM SL Alert Details Page$")
+    public void iAttachDocumentOnWlmSlAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickWlmSlAttachFileButton();
+        alertDetailsManualPage.fillRequiredToAttachFileFields();
+        alertDetailsManualPage.clickSave();
+    }
+
     @Then("^I assert that remembered document is present on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1111,6 +1131,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentPresent()).isTrue();
     }
+
+    @Then("^I assert that remembered document is present on WLM SL Alert Details Page$")
+    public void iAssertThatRememberedDocumentIsPresentOnWlmSlAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedWlmSlDocumentPresent()).isTrue();
+    }
+
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) on All Cases Page$")
     public void iAssignCaseToUserMassActionOnAllCasesPage(String user) {
@@ -1266,6 +1293,12 @@ public class GroupWorkStepDefs {
     public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmBatchAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.attachWlmBatchDocumentIfThereIsNoAttachmentAdded();
+    }
+
+    @When("^I attach document if there is no attachment added on WLM SL Alert Details Page$")
+    public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmSlAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.attachWlmSlDocumentIfThereIsNoAttachmentAdded();
     }
 
     @When("^I link Customer if there is no Customer linked in Customers Tab on Alert Details Page$")
@@ -1486,6 +1519,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
     }
 
+    @When("I make sure that Alert Details information are visible on SL Alert Details Page")
+    public void iMakeSureThatAlertDetailsInformationAreVisibleOnSlAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatSlAlertDetailsAreDisplayed();
+    }
+
     @Then("I assert that Case with remembered Name is present on Alert Details Page")
     public void iAssertThatCaseWithRememberedNameIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1621,5 +1660,13 @@ public class GroupWorkStepDefs {
     public void iAssertThatUserIsAssignedCorrectlyOnTheAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.userIsAssignedCorrectly()).isTrue();
+    }
+
+    @When("I confirm by pressing exclude button")
+    public void iConfirmByPressingExcludeButton() {
+        alertDetailsManualPage.clickExcludeButton();
+        alertDetailsManualPage.fillRequiredToExcludeFields();
+        alertDetailsManualPage.clickUniversalNextButton();
+        alertDetailsManualPage.clickUniversalSaveButton();
     }
 }
