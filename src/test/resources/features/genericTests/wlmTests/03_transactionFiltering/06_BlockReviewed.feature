@@ -1,6 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@06_BlockReviewed" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-
 @WlmSa
 @WlmSaAlerts
 @06_BlockReviewed
