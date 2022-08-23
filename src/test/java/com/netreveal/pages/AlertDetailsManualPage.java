@@ -539,6 +539,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//tr[contains(@id, 'ListMatches')]/td/label[(contains(@for,'listrow'))]")
     private WebElement firstMatchingAlertCheckbox;
 
+    @FindBy(xpath = "//label[(contains(@for,'listRow'))][1]")
+    private WebElement firstSlMatchingAlertCheckbox;
+
     @FindBy(xpath = "//div[contains(text(), 'WRN5094 - Cannot Exclude')] | //div[@class='ab-notification warning']")
     private WebElement excludeErrorMessage;
 
@@ -881,7 +884,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void navigateToWlmSlTab(String tabName) {
-        String path = "//div[contains(@id,'WLM_AlertDetails')]//a[contains(@id,'" + tabName + "')]";
+        String path = "//div[contains(@id,'WLM_AlertDetails')]//a[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -916,6 +919,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectMatchingAlertCheckbox() {
         waits.waitForElementToBeClickable(firstMatchingAlertCheckbox);
         firstMatchingAlertCheckbox.click();
+    }
+
+    public void selectSlMatchingAlertCheckbox() {
+        waits.waitForElementToBeClickable(firstSlMatchingAlertCheckbox);
+        firstSlMatchingAlertCheckbox.click();
     }
 
     public void fillRequiredToCreateNewTaskFields() {
@@ -996,6 +1004,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickExcludeButton() {
         waits.waitForElementToBeClickableAndClick(exludeButton);
     }
+
     public void fillRequiredToAddNoteFields() {
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         commentNoteField.sendKeys(uniqueText);
@@ -1017,13 +1026,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickUniversalNextButton() {
-        waits.waitForElementToBeClickableAndClick(universalWlmBatchSaveButton);
+        waits.waitForElementToBeClickableAndClick(universalNextButton);
     }
 
     public boolean isCorrectNotePresent() {
         String path = "//td[contains(@class,'AlertNote')]/textarea[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(getHeader());
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isExclusionPresent() {
+        String value = scenarioDataContainer.getValue("sampleText");
+        System.out.println("Value: " + value);
+        String path = "//td[contains(@class,'AuditComment')]/textarea[contains(text(),'"
+                + value + "')]";
+        waits.waitForProcessingToFinish(processingTable);
         return utils.isElementPresent(By.xpath(path));
     }
 

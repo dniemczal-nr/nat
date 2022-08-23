@@ -569,6 +569,15 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectNotePresent()).isTrue();
     }
 
+    @Then("^I assert that Alert is Excluded on Alert Details Page$")
+    public void iAssertThatAlertIsExcludedOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        alertDetailsManualPage.navigateToWlmSlTab("Audit Log");
+        assertThat(alertDetailsManualPage.isExclusionPresent()).isTrue();
+
+    }
+
     @When("^I navigate to \"(.*)\" Tab in Subjects Tab on Alert Details Page$")
     public void iNavigateToTabInSubjectsTabOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1277,6 +1286,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectMatchingAlertCheckbox();
     }
 
+    @When("I select first matching Alert checkbox on SL Alert Details Page")
+    public void iSelectFirstMatchingAlertCheckboxOnSlAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectSlMatchingAlertCheckbox();
+    }
+
     @When("^I create a new Task is there is no Task added on Alert Details Page$")
     public void iCreateANewTaskIsThereIsNoTaskAddedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1662,8 +1677,8 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.userIsAssignedCorrectly()).isTrue();
     }
 
-    @When("I confirm by pressing exclude button")
-    public void iConfirmByPressingExcludeButton() {
+    @When("I confirm by pressing exclude button on Alert Details Page")
+    public void iConfirmByPressingExcludeButtonAlertDetailsPage() {
         alertDetailsManualPage.clickExcludeButton();
         alertDetailsManualPage.fillRequiredToExcludeFields();
         alertDetailsManualPage.clickUniversalNextButton();
