@@ -5,7 +5,7 @@
 @19_RemoveDocument
 @TESTAUTOAI-626
 
-Feature: WLM - 019 - Alert - Remove Document
+Feature: WLM - TF - 019 - Alert - Remove Document
 
   Background:
     Given I open NetReveal Environment

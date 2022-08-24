@@ -5,7 +5,7 @@
 @17_Exclude
 @TESTAUTOAI-624
 
-Feature: WLM - 017 - Alert - Exclude
+Feature: WLM - TF - 017 - Alert - Exclude
 
   Background:
     Given I open NetReveal Environment

@@ -5,7 +5,7 @@
 @21_AddNote
 @TESTAUTOAI-628
 
-Feature: WLM - 021 - Alert - Add Note
+Feature: WLM - TF - 021 - Alert - Add Note
 
   Background:
     Given I open NetReveal Environment

@@ -6,12 +6,12 @@
 @TESTAUTOAI-629
 @ignore
 
-Feature: WLM - 022 - Alert - Link Alert to a New case action
+Feature: WLM - TF - 022 - Alert - Link Alert to a New case action
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Specified user can link alert to current reopened case
+  Scenario Outline: Specified user can link alert to current reopened case
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -30,3 +30,7 @@ Feature: WLM - 022 - Alert - Link Alert to a New case action
       | Name        | NewCaseName        |
       | Description | NewCaseDescription |
     Then I assert that Workflow completion success message is visible on Confirmation page
+
+    Examples:
+      | user  |
+      | admin |

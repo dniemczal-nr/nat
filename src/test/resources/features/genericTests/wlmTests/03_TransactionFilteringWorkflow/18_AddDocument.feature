@@ -5,7 +5,7 @@
 @18_AddDocument
 @TESTAUTOAI-625
 
-Feature: TF - 018 - Alert - Add Document
+Feature: WLM - TF - 018 - Alert - Add Document
 
   Background:
     Given I open NetReveal Environment

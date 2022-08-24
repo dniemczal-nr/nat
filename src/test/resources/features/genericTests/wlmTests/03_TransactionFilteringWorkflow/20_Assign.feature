@@ -5,7 +5,7 @@
 @20_Assign
 @TESTAUTOAI-627
 
-Feature: WLM - 020 - Alert - Assign
+Feature: WLM - TF - 020 - Alert - Assign
 
   Background:
     Given I open NetReveal Environment
