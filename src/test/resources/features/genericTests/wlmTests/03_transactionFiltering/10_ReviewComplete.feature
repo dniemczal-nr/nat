@@ -4,7 +4,7 @@
 @WlmSaAlerts
 @10_ReviewComplete
 
-Feature: WLM - 10 - Transaction Filtering - Complete review of the alert
+Feature: WLM - TF - 10 - Complete review of the alert
 
   Background:
     Given I open NetReveal Environment

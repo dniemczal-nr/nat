@@ -4,7 +4,7 @@
 @WlmSaAlerts
 @09_RequestReview
 
-Feature: WLM - 09 - Transaction Filtering - Request review of the alert
+Feature: WLM - TF - 09 - Request review of the alert
 
   Background:
     Given I open NetReveal Environment

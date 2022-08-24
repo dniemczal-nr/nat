@@ -4,7 +4,7 @@
 @WlmSaAlerts
 @02_WlmDisproveAlert
 
-Feature: WLM - 002 - Alert - Disprove action
+Feature: WLM - S&P - 002 - Alert - Disprove action
 
   Background:
     Given I open NetReveal Environment

@@ -4,7 +4,7 @@
 @WlmSaAlerts
 @08_InformationRecieved
 
-Feature: WLM - 08 - Transaction Filtering - Transaction Information is received
+Feature: WLM - TF - 08 - Transaction Information is received
 
   Background:
     Given I open NetReveal Environment

@@ -608,6 +608,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//textarea[contains(@id, 'WLM_EmailMessage')]")
     private WebElement emailBody;
 
+    @FindBy(xpath = "")
+    private WebElement closeButtonKeyAction;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -1921,6 +1924,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 Actions actions = new Actions(driver);
                 actions.moveToElement(keyActions).perform();
                 keyAction(requestTxnInfoKeyAction);
+                break;
+            case "Close":
+                keyActions(closeButtonKeyAction);
                 break;
             default:
                 System.out.println("Action not found");

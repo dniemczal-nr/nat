@@ -5,7 +5,7 @@
 @09_ReopenAction
 @TESTAUTOAI-611
 
-Feature: WLM - 009 - Alert - Reopen Action from Confirmed status
+Feature: WLM - S&P - 009 - Alert - Reopen Action from Confirmed status
 
   Background:
     Given I open NetReveal Environment

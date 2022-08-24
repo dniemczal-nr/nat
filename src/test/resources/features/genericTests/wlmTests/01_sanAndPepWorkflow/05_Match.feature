@@ -5,7 +5,7 @@
 @05_Match
 @TESTAUTOAI-608
 
-Feature: WLM - 005 - Alert - Match Action
+Feature: WLM -  S&P - 005 - Alert - Match Action
 
   Background:
     Given I open NetReveal Environment

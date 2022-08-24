@@ -1624,7 +1624,7 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.userIsAssignedCorrectly()).isTrue();
     }
 
-    @And("I send Email Report on Email Report page")
+    @When("I send Email Report on Email Report page")
     public void iSendEmailReportOnEmailReportPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.sendGenericEmailReport();

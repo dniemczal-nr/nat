@@ -4,7 +4,7 @@
 @WlmSaAlerts
 @04_BlockAlert
 
-Feature: WLM - 04 - Transaction Filtering - Block the Alert for which block was requested
+Feature: WLM - TF - 04 - Block the Alert for which block was requested
 
   Background:
     Given I open NetReveal Environment

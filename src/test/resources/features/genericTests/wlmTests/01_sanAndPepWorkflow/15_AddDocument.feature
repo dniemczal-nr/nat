@@ -5,7 +5,7 @@
 @15_AddDocument
 @TESTAUTOAI-620
 
-Feature: WLM - 015 - Alert - Add Document
+Feature: WLM - S&P - 015 - Alert - Add Document
 
   Background:
     Given I open NetReveal Environment
