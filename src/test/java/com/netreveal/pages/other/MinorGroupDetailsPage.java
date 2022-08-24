@@ -128,6 +128,12 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
         waits.waitForElementToBeClickableAndClick(updateMinorGroupDetailsButton);
     }
 
+    public void clickAllUnlinkIcons() {
+        while (utils.isElementPresent(unlinkIcon)) {
+            waits.waitForElementToBeClickableAndClick(unlinkIcon);
+        }
+    }
+
     public boolean isTextEnteredDuringEditionPresent() {
         String updatedDescriptionFieldPath = "//textarea[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
@@ -185,6 +191,10 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
                 + scenarioDataContainer.getValue("caseId") + "')]";
         waits.waitForElementVisibility(previousButton);
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isAnyCaseLinkedToMinorGroup() {
+        return utils.isElementPresent(unlinkIcon);
     }
 
     public void clickFirstUnlinkIcon() {
