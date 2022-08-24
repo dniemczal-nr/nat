@@ -30,6 +30,3 @@ Feature: WLM - 01 - Alert - Generate an Alert from data provided by BatchBridge 
     Examples:
       | user  | entityType |
       | admin | CUSTOMER   |
-
-
-

@@ -5,7 +5,7 @@
 @28_CloseAction
 @TESTAUTOAI-654
 
-Feature: WLM - 28 - Case - Close action on Case with Case QA status
+Feature: WLM - TF - 28 - Case - Close action on Case with Case QA status
 
   Background:
     Given I open NetReveal Environment
@@ -31,6 +31,3 @@ Feature: WLM - 28 - Case - Close action on Case with Case QA status
       | user  | reason                 |
       | admin | Investigation Complete |
       | admin | Other                  |
-
-
-

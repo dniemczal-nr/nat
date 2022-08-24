@@ -5,7 +5,7 @@
 @23_RequestInfoAction
 @TESTAUTOAI-648
 
-Feature: WLM - 23 - Case - Request Info action
+Feature: WLM - TF - 23 - Case - Request Info action
 
   Background:
     Given I open NetReveal Environment
@@ -28,6 +28,3 @@ Feature: WLM - 23 - Case - Request Info action
     Examples:
       | user  |
       | admin |
-
-
-

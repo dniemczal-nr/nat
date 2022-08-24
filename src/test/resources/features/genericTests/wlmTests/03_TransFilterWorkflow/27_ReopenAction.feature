@@ -5,7 +5,7 @@
 @27_ReopenAction
 @TESTAUTOAI-653
 
-Feature: WLM - 27 - Case - Reopen action on Closed Case
+Feature: WLM - TF - 27 - Case - Reopen action on Closed Case
 
   Background:
     Given I open NetReveal Environment
@@ -37,7 +37,3 @@ Feature: WLM - 27 - Case - Reopen action on Closed Case
       | admin | Additional Information Received From Business     | Case QA | High   |
       | admin | Additional Alert                                  | Case QA | High   |
       | admin | Other                                             | Case QA | High   |
-
-
-
-

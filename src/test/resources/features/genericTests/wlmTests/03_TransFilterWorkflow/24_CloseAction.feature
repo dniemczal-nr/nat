@@ -5,7 +5,7 @@
 @24_CloseAction
 @TESTAUTOAI-649
 
-Feature: WLM - 24 - Case - Close action
+Feature: WLM - TF - 24 - Case - Close action
 
   Background:
     Given I open NetReveal Environment
@@ -41,6 +41,3 @@ Feature: WLM - 24 - Case - Close action
       | admin | Economic Justification              |
       | admin | Schema Identified                   |
       | admin | Other                               |
-
-
-
