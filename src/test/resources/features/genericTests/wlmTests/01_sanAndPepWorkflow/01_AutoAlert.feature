@@ -5,7 +5,7 @@
 @01_AutoAlert
 @TESTAUTOAI-603
 
-Feature: WLM - 01 - Alert - Generate an Alert from data provided by BatchBridge Data Acquisition
+Feature: WLM - S&P - 01 - Alert - Generate an Alert from data provided by BatchBridge Data Acquisition
 
   Background:
     Given I open NetReveal Environment

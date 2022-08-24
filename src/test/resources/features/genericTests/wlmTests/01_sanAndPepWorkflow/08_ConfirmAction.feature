@@ -5,7 +5,7 @@
 @08_ConfirmAction
 @TESTAUTOAI-610
 
-Feature: WLM - 008 - Alert - Confirm Action
+Feature: WLM - S&P - 008 - Alert - Confirm Action
 
   Background:
     Given I open NetReveal Environment

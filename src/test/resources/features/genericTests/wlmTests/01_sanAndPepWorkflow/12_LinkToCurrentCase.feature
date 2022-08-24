@@ -4,7 +4,7 @@
 @WlmSaAlerts
 @12_WlmLinkToCurrentCase
 
-Feature: WLM - 012 - Alert - Link an Alert to current Case action
+Feature: WLM - S&P - 012 - Alert - Link an Alert to current Case action
 
   Background:
     Given I open NetReveal Environment
