@@ -445,7 +445,6 @@ public class GroupWorkStepDefs {
         allAlertsPage.fillDateFromField("01/05/2009");
         allAlertsPage.openAdditionalAttributesSection();
         allAlertsPage.selectActiveIncative("Active");
-        allAlertsPage.selectAlertInStatus(status);
         allAlertsPage.clickSearch();
     }
 
