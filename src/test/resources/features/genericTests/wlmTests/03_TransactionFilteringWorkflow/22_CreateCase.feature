@@ -12,7 +12,7 @@ Feature: WLM - TF - 022 - Alert - Link Alert to a New case action
     Given I open NetReveal Environment
 
   Scenario Outline: Specified user can link alert to current reopened case
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "<user>""
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
