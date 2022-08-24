@@ -1888,12 +1888,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isCorrectAssignmentVisible(String user) {
-        String value = assignToUser.getAttribute("value");
-        if (value.equals("System User")) {
-            return true;
-        } else {
-            return false;
-        }
+        String assignmentPath = "//span[contains(@class,'AssignedTo')]//span[contains(text(),'" + user + "')]";
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(By.xpath(assignmentPath));
     }
 
     public void selectKeyActionAml(String action) {
