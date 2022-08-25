@@ -5,7 +5,7 @@
 @WlmTf
 @06_BlockReviewed
 
-Feature: WLM - TF - Alert - 06 - Block reviewed alert
+Feature: WLM - TF - 06 - Alert -Block reviewed alert
 
   Background:
     Given I open NetReveal Environment
