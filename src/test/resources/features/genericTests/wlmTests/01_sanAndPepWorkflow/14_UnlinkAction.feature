@@ -5,7 +5,7 @@
 @14_UnlinkAction
 @TESTAUTOAI-616
 
-Feature: WLM - 014 - Alert - Unlink Action
+Feature: WLM - S&P - 014 - Alert - Unlink Action
 
   Background:
     Given I open NetReveal Environment

@@ -5,7 +5,9 @@ import com.util.Config;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.Statement;
+import java.util.ArrayList;
 
 public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
     public static NetRevealDatabase initNetRevealDatabase() {
@@ -21,7 +23,7 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
         }
     }
 
-    public void executeSql(String[] a) {
+    public void executeSqlUpdateQuery(String[] a) {
         loadDbDriver();
         try {
             Connection connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
@@ -34,5 +36,23 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
         } catch (Exception e) {
             ErrHandler.handleErr(e);
         }
+    }
+
+    public ArrayList<String> getSingleColumnValuesExecutingSelectQuery(String query, String columnName) {
+        loadDbDriver();
+        ArrayList<String> resultList = new ArrayList<String>();
+        try {
+            Connection connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
+                    Config.getDBPassword());
+            Statement statement = connection.createStatement();
+            ResultSet result = statement.executeQuery(query);
+            while (result.next()) {
+                resultList.add(result.getString(columnName));
+            }
+            connection.close();
+        } catch (Exception e) {
+            ErrHandler.handleErr(e);
+        }
+        return resultList;
     }
 }

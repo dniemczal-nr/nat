@@ -5,7 +5,7 @@
 @11_LinkToExistingCaseAction
 @TESTAUTOAI-613
 
-Feature: WLM - 011 - Alert - Link To Existing Case action
+Feature: WLM - S&P - 011 - Alert - Link To Existing Case action
 
   Background:
     Given I open NetReveal Environment
@@ -31,5 +31,3 @@ Feature: WLM - 011 - Alert - Link To Existing Case action
       | admin | Suspected | Doubt Present        |
       | admin | Reopened  | Regrouping of Alerts |
       | admin | Reopened  | Doubt Present        |
-
-

@@ -4,7 +4,7 @@
 @WlmSaAlerts
 @13_WlmLinkAlertToNewCase
 
-Feature: WLM - 013 - Alert - Link Alert to a New case action
+Feature: WLM - S&P - 013 - Alert - Link Alert to a New case action
 
   Background:
     Given I open NetReveal Environment

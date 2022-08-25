@@ -219,6 +219,12 @@ public class GroupWorkStepDefs {
         allCasesPage.selectFirstAvailableCase();
     }
 
+    @When("I wait here for unlocking first case on All Cases Page")
+    public void iWaitHereForUnlockingFirstCaseOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.waitForFirstCaseToBeUnlocked();
+    }
+
     @When("^I select alert and choose icon link Alert to current Case \\(Mass Action\\)$")
     public void iSelectAlertAndChooseIconLinkAlertToCurrentCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -340,6 +346,12 @@ public class GroupWorkStepDefs {
     public void iSelectFirstAvailableMinorGroup() {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         allMinorGroupsPage.selectFirstAvailableMinorGroup();
+    }
+
+    @When("^I select first available Minor Group that has linked to at least one case$")
+    public void iSelectFirstAvailableMinorGroupThatHasLinkedToAtLeastOneCase() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectFirstAvailableMinorGroupNameThatHasCaseLinkedTo();
     }
 
     @When("^I select key action type: \"(.*)\" on Minor Groups Details Page$")
@@ -611,6 +623,19 @@ public class GroupWorkStepDefs {
         allCasesPage.selectFirstAvailableCaseCheckbox();
     }
 
+    @When("I store first available Case ID on All Cases Page")
+    public void iStoreFirstAvailableCaseIdOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.storeCaseId();
+    }
+
+    @When("I search for stored Case ID on All Cases Page")
+    public void iSearchForStoredCaseIdOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillCaseIdField(allCasesPage.scenarioDataContainer.getValue("CASE_ID"));
+        allCasesPage.clickSearch();
+    }
+
     @When("^I link Case to new Minor Group \\(mass action\\) on all Cases Page$")
     public void iLinkCaseToNewMinorGroupMassActionOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -701,10 +726,43 @@ public class GroupWorkStepDefs {
         minorGroupDetailsPage.clickFirstUnlinkIcon();
     }
 
+    @When("I unlink all Minor Groups from the Case on Case Details Page")
+    public void iUnlinkAllMinorGroupsFromCaseOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAllUnlinkIcons();
+    }
+
+    @When("I unlink all Cases from the Minor Group on Minor Group Details Page")
+    public void iUnlinkAllCasesFromMinorGroupOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = minorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.clickAllUnlinkIcons();
+    }
+
+    @When("I link another Case to this Minor Group on Minor Group Details Page")
+    public void iLinkAnotherCaseFromToThisMinorGroupOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = minorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.clickLinkAnotherCaseToThisMinorGroupButton();
+        minorGroupDetailsPage.fillSearchCaseIdField("*0*");
+        minorGroupDetailsPage.clickSearch();
+        minorGroupDetailsPage.selectFirstAvailableCase();
+    }
+
     @Then("^I assert that Case is unliked from Minor Group in Cases Tab on Minor Group Details Page$")
     public void iAssertThatCaseIsUnlikedFromMinorGroupInCasesTabOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         assertThat(minorGroupDetailsPage.isCaseLinkedToMinorGroup()).isFalse();
+    }
+
+    @Then("I assert that no Case is linked to the Minor Group on Minor Group Details Page")
+    public void iAssertThatNoCaseIsLinkedToMinorGroupOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.isAnyCaseLinkedToMinorGroup()).isFalse();
+    }
+
+    @Then("I assert that at least one Case is linked to the Minor Group on Minor Group Details Page")
+    public void iAssertThatAtListOneCaseIsLinkedToMinorGroupOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.isAnyCaseLinkedToMinorGroup()).isTrue();
     }
 
     @Then("^I assert that Card is linked to Case in Cards Tab on Case Details Page$")

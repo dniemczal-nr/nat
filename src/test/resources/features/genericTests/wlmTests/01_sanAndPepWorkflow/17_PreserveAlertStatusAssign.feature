@@ -4,7 +4,7 @@
 @WlmSaAlerts
 @17_WLM_PreserveStatusAssign
 
-Feature: WLM - 017 - Alert - Preserve Sanctions and PEP alert status - Assign user
+Feature: WLM - S&P - 017 - Alert - Preserve Sanctions and PEP alert status - Assign user
 
   Background:
     Given I open NetReveal Environment

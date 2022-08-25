@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.CaseDetails;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.NotFoundException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
@@ -38,6 +39,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//span[contains(@class,'AssignedTo')]/input")
     private WebElement assignedTo;
+
+    @FindBy(xpath = "//a[contains(@id,'Unlink')]/img")
+    private WebElement unlinkIcon;
 
     @FindBy(xpath = "//img[@src='/netreveal/imgs/AssociatedPartyAdd.png']")
     private WebElement addAssociatedPartyHover;
@@ -716,6 +720,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } else {
             waits.waitForElementToBeClickableAndClick(typeSubTypeDropdownOptionToSelectAmlSa);
             scenarioDataContainer.putValue("typeSubType", typeSubTypeDropdownOptionToSelectAmlSa.getText());
+        }
+    }
+
+    public void clickAllUnlinkIcons() {
+        while (utils.isElementPresent(unlinkIcon)) {
+            waits.waitForElementToBeClickableAndClick(unlinkIcon);
         }
     }
 
@@ -1620,15 +1630,37 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
 
-    public void iWaitRefreshAndCheckStatus(String statusName) throws InterruptedException {
+    public void iWaitRefreshAndCheckStatus(String statusName)  {
         String currentStatus;
-        for (int i = 0; i <= 10; i++) {
-            waits.waitForSeconds("10");
-            refreshButton.click();
-            currentStatus = keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
-            if (currentStatus.equals(statusName)) {
-                break;
+        try {
+            for (int i = 0; i <= 10; i++) {
+                waits.waitForSeconds("10");
+                refreshButton.click();
+                currentStatus = keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
+                if (currentStatus.equals(statusName)) {
+                    break;
+                }
             }
+        } catch (InterruptedException ex) {
+            throw new RuntimeException(ex.getMessage());
+        }
+    }
+
+    public void iWaitRefreshAndCheckStatusTenTimesForSeconds(String statusName, String seconds) {
+        String currentStatus;
+        try {
+            for (int i = 0; i <= 10; i++) {
+                waits.waitForSeconds(seconds);
+                refreshButton.click();
+                currentStatus = keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
+                if (currentStatus.equals(statusName)) {
+                    break;
+                } else if (i == 10) {
+                    throw new NotFoundException("FAIL - could not find expected status");
+                }
+            }
+        } catch (InterruptedException ex) {
+            throw new RuntimeException(ex.getMessage());
         }
     }
 }

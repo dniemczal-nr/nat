@@ -27,4 +27,18 @@ public class Constants {
 
     public static final String sProjectName = "ProjectName";
     public static final String sUserDataDefaultPassword = "userDataDefaultPassword";
+
+    public static final String sBatchServerUserName = "batchServerUserName";
+    public static final String sBatchServerHost = "batchServerHost";
+    public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
+    public static final String sBatchServerPort = "batchServerPort";
+    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition";
+    public static final String sAcquisitionWaitingFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition/"
+            + "waiting";
+    public static final String sAcquisitionDoneFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition/done";
+    public static final String sAcquisitionBadFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition/bad";
+
+    public static final String sBeastTestFilesPath = "./TestFiles/Watchlist/TestDataAcquisition";
+    public static final String sBeastTransactTestFilesPath = "./TestFiles/Watchlist/TestDataAcquisition/TRANSACTIONS";
+    public static final String sBeastCustomerTestFilesPath = "./TestFiles/Watchlist/TestDataAcquisition/CUSTOMERS";
 }

@@ -5,7 +5,7 @@
 @10_ReopenAction
 @TESTAUTOAI-612
 
-Feature: WLM - 010 - Alert - Reopen Action from Disproved status
+Feature: WLM - S&P - 010 - Alert - Reopen Action from Disproved status
 
   Background:
     Given I open NetReveal Environment
@@ -34,4 +34,3 @@ Feature: WLM - 010 - Alert - Reopen Action from Disproved status
       | admin | none         | Other                             |
       | admin | select       | Additional Investigation Required |
       | admin | select       | Other                             |
-

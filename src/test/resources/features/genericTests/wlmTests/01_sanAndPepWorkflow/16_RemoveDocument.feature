@@ -5,7 +5,7 @@
 @16_RemoveDocument
 @TESTAUTOAI-621
 
-Feature: WLM - 016 - Alert -Remove Document
+Feature: WLM - S&P - 016 - Alert -Remove Document
 
   Background:
     Given I open NetReveal Environment

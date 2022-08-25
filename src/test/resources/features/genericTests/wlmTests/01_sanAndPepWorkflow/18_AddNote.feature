@@ -5,7 +5,7 @@
 @18_AddNote
 @TESTAUTOAI-623
 
-Feature: WLM - 018 - Alert - Add Note
+Feature: WLM - S&P - 018 - Alert - Add Note
 
   Background:
     Given I open NetReveal Environment

@@ -4,7 +4,7 @@
 @WlmSaAlerts
 @03_WlmDisproveReopenedAlert
 
-Feature: WLM - 003 - Alert - Disprove Reopened Alert by outcome action
+Feature: WLM - S&P - 003 - Alert - Disprove Reopened Alert by outcome action
 
   Background:
     Given I open NetReveal Environment
