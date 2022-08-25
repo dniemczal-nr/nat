@@ -1205,7 +1205,6 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isRememberedWlmSlDocumentPresent()).isTrue();
     }
 
-
     @When("^I assign case to user \"(.*)\" \\(mass action\\) on All Cases Page$")
     public void iAssignCaseToUserMassActionOnAllCasesPage(String user) {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -1741,5 +1740,11 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.fillRequiredToExcludeFields();
         alertDetailsManualPage.clickUniversalNextButton();
         alertDetailsManualPage.clickUniversalSaveButton();
+    }
+
+    @When("I send Email Report on Email Report page")
+    public void iSendEmailReportOnEmailReportPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.sendGenericEmailReport();
     }
 }

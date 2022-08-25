@@ -608,6 +608,36 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_WLM_AlertDetails_AssignedTo')]/input")
     private WebElement assignToUser;
 
+    @FindBy(xpath = "//span[contains(@id, 'RTAlertRelease')]")
+    private WebElement releaseKeyActionButton;
+
+    @FindBy(xpath = "//span[contains(@id, 'RTAlertRequestBlock')]")
+    private WebElement requestBlockKeyAction;
+
+    @FindBy(xpath = "//span[contains(@id, 'RTAlertBlock')]")
+    private WebElement blockButtonKeyAction;
+
+    @FindBy(xpath = "//a[contains(@id, 'RTAlertRequestReview')]")
+    private WebElement requestReviewKeyAction;
+
+    @FindBy(xpath = "//a[contains(@id, 'RTAlertReviewComplete')]")
+    private WebElement reviewCompleteKeyAction;
+
+    @FindBy(xpath = "//a[contains(@id, 'RTAlertConfirmRelease')]")
+    private WebElement confirmReleaseKeyAction;
+
+    @FindBy(xpath = "//a[contains(@id, 'RTAlertConfirmBlock')]")
+    private WebElement confirmBlockKeyAction;
+
+    @FindBy(xpath = "//a[contains(@id, 'RTAlertRequestTxnInfo')]")
+    private WebElement requestTxnInfoKeyAction;
+
+    @FindBy(xpath = "//input[contains(@id, 'WLM_EmailToUser')]")
+    private WebElement emailTo;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'WLM_EmailMessage')]")
+    private WebElement emailBody;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -1966,6 +1996,33 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Close as Non Suspicious":
                 keyAction(closeAsNonSuspiciousKeyActionButton);
                 break;
+            case "Release":
+                keyAction(releaseKeyActionButton);
+                break;
+            case "Request Block":
+                keyAction(requestBlockKeyAction);
+                break;
+            case "Block":
+                keyAction(blockButtonKeyAction);
+                break;
+            case "Request Review":
+                keyAction(requestReviewKeyAction);
+                break;
+            case "Review Complete":
+                keyAction(reviewCompleteKeyAction);
+                break;
+            case "Confirm Release":
+                keyAction(confirmReleaseKeyAction);
+                break;
+            case "Confirm Block":
+                keyAction(confirmBlockKeyAction);
+                break;
+            case "Request Transaction Information":
+                WebElement keyActions = driver.findElement(By.xpath("//a[contains(@id, 'Assign_EimInt')]"));
+                Actions actions = new Actions(driver);
+                actions.moveToElement(keyActions).perform();
+                keyAction(requestTxnInfoKeyAction);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -2080,5 +2137,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         } else {
             return false;
         }
+    }
+
+    public void sendGenericEmailReport() {
+        waits.waitForElementToBeClickableAndClick(emailTo);
+        emailTo.sendKeys("test@baesystems.com");
+        waits.waitForElementToBeClickableAndClick(emailBody);
+        emailBody.sendKeys("Beast message");
+        waits.waitForElementToBeClickableAndClick(universalSaveButton);
     }
 }
