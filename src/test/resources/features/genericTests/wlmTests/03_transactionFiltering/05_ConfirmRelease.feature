@@ -4,7 +4,7 @@
 @WlmSaAlerts
 @05_ConfirmRelease
 
-Feature: WLM - TF - 05 - Confirm release of the alert
+Feature: WLM - TF - Alert - 05 - Confirm release of the alert
 
   Background:
     Given I open NetReveal Environment

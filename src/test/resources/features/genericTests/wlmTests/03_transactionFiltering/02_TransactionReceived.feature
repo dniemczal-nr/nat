@@ -4,7 +4,7 @@
 @WlmSaAlerts
 @02_TransactionFilteringReceived
 
-Feature: WLM - TF - 02 - Alert received action
+Feature: WLM - TF - Alert - 02 - Alert received key action
 
   Background:
     Given I open NetReveal Environment
