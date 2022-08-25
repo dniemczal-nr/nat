@@ -58,3 +58,18 @@ Feature: WLM - TF - 30 - Case - Link Case to existing Minor Group
     Examples:
       | user  |
       | admin |
+
+  Scenario Outline: Link Case to existing Minor Group (single action) from Minor Group Cases screen
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Minor Groups"
+    And I search all Minor Groups in status "New" on All Minor Groups Page
+    And I select first available Minor Group
+    And I navigate to "Cases" tab on Minor Group Details Page
+    And I unlink all Cases from the Minor Group on Minor Group Details Page
+    And I link another Case to this Minor Group on Minor Group Details Page
+    Then I assert that at least one Case is linked to the Minor Group on Minor Group Details Page
+
+    Examples:
+      | user  |
+      | admin |
