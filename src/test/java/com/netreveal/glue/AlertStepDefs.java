@@ -7,7 +7,6 @@ import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
 import static com.google.common.truth.Truth.assertThat;
 
 public class AlertStepDefs {

@@ -2,7 +2,7 @@
 @WlmAlerts
 @04_WlmReferAlertFromNewStatus
 
-Feature: WLM - 004 - Alert - Refer Alert
+Feature: WLM - S&P - 004 - Alert - Refer Alert
 
   Background:
     Given I open NetReveal Environment
@@ -12,9 +12,12 @@ Feature: WLM - 004 - Alert - Refer Alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "WLM" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select values: "New" from multi-choice list with name: "STATUS_ID"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value      |
+      | Type/Sub-Type   | WLM        |
+      | Date From       | 01/01/2000 |
+      | Active/Inactive | Active     |
+      | Status          | New        |
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Refer"
@@ -22,7 +25,7 @@ Feature: WLM - 004 - Alert - Refer Alert
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     Then I see warning containing message: "CFG-20009 - Workflow action completed."
+
     Examples:
       | user  |
       | admin |
-
