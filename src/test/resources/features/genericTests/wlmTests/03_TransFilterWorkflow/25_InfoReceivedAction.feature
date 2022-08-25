@@ -20,8 +20,8 @@ Feature: WLM - TF - 25 - Case - Info Received action
       | Status        | Awaiting Information  |
       | Date From     | 01/05/2009            |
     And I select the first not locked Case on All Cases Page
-    And I assert that Case status is "Awaiting Information" on Case Details Page
-    And I click key action type: "Info Received" on Case Details Page
+    Then I assert that Case status is "Awaiting Information" on Case Details Page
+    When I click key action type: "Info Received" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Under Investigation" on Case Details Page
 

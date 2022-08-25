@@ -21,8 +21,8 @@ Feature: WLM - TF - 28 - Case - Close action on Case with Case QA status
       | Date From     | 01/05/2009            |
       | Risk          | High                  |
     And I select the first not locked Case on All Cases Page
-    And I assert that Case status is "Case QA" on Case Details Page
-    And I click key action type: "Close" on Case Details Page
+    Then I assert that Case status is "Case QA" on Case Details Page
+    When I click key action type: "Close" on Case Details Page
     And I continue action choosing reason "<reason>" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Closed" on Case Details Page

@@ -1,12 +1,15 @@
 package com.netreveal.support;
 
 import com.jcraft.jsch.*;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.concurrent.TimeUnit;
 
 public class RemoteServerConnection {
 
-    private JSch jsch = new JSch();
+    private final JSch jsch = new JSch();
+    private static final Logger logger = LogManager.getLogger();
     private Session session = null;
     private ChannelSftp sftpChannel = null;
 
@@ -37,7 +40,7 @@ public class RemoteServerConnection {
         try {
             sftpChannel = (ChannelSftp) session.openChannel("sftp");
             sftpChannel.connect();
-            System.out.println("SFTP CHANNEL CONNECTED");
+            logger.info("Remote Server Connection: {}","SFTP CHANNEL CONNECTED");
         } catch (JSchException e) {
             throw new RuntimeException(e);
         }
@@ -52,16 +55,7 @@ public class RemoteServerConnection {
         try {
             sftpChannel.cd(remoteDirectoryPath);
             sftpChannel.put(sourceFilePath, remoteDirectoryPath);
-            System.out.println("Put file in a remote directory - SUCCESS");
-            /*
-            //USEFUL - checking contents of specified path:
-
-            Vector<ChannelSftp.LsEntry> entries = sftpChannel.ls("./");
-            System.out.println("Entries in this directory:");
-            for (ChannelSftp.LsEntry entry : entries) {
-                System.out.println(entry.getFilename());
-            }
-            */
+            logger.info("Remote Server Connection: {}","Put file in a remote directory - SUCCESS");
         } catch (SftpException e) {
             throw new RuntimeException(e.getMessage());
         }
@@ -79,7 +73,7 @@ public class RemoteServerConnection {
                 if (count == maxWaitTimeInSeconds) {
                     throw new RuntimeException(e.getMessage());
                 } else {
-                    System.out.println("Checking if the file: " + fullPath + " exists - attempt No: " + count);
+                    logger.info("Remote Server Connection: {}","Checking if the file: " + fullPath + " exists - attempt No: " + count);
                 }
                 try {
                     TimeUnit.SECONDS.sleep(1);
@@ -95,9 +89,9 @@ public class RemoteServerConnection {
         try {
             sftpChannel.cd(remoteDirectoryPath);
             String fileToRemovePath = remoteDirectoryPath + "/" + fileName;
-            System.out.println("File to be removed: " + fileToRemovePath);
+            logger.info("Remote Server Connection: {}","File to be removed: " + fileToRemovePath);
             sftpChannel.rm(fileToRemovePath);
-            System.out.println("Remove file from the remote directory - SUCCESS");
+            logger.info("Remote Server Connection: {}","Remove file from the remote directory - SUCCESS");
         } catch (SftpException e) {
             throw new RuntimeException(e.getMessage());
         }

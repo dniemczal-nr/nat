@@ -1662,6 +1662,5 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } catch (InterruptedException ex) {
             throw new RuntimeException(ex.getMessage());
         }
-
     }
 }

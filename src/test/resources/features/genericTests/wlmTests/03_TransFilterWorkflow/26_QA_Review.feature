@@ -21,8 +21,8 @@ Feature: WLM - TF - 26 - Case - QA Review automated action
       | Date From     | 01/05/2009            |
       | Risk          | High                  |
     And I select the first not locked Case on All Cases Page
-    And I assert that Case status is "Under Investigation" on Case Details Page
-    And I click key action type: "Close" on Case Details Page
+    Then I assert that Case status is "Under Investigation" on Case Details Page
+    When I click key action type: "Close" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     And I assert that Case status is "Closed" on Case Details Page
     Then I assert that QA review automated action have changed the Case status to Case QA on Case Details Page

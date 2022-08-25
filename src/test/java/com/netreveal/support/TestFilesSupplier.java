@@ -23,7 +23,7 @@ public class TestFilesSupplier {
 
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
         NodeList list = xmlRootElement.getElementsByTagName(tagName);
-        if (list != null && list.getLength() > 0) {
+        if (list.getLength() > 0) {
             return list;
         }
         return null;
@@ -35,10 +35,6 @@ public class TestFilesSupplier {
             DocumentBuilder builder = factory.newDocumentBuilder();
             Document document = builder.parse(new File(entityType.getSpecFilePath()));
             Element rootElement = document.getDocumentElement();
-            //NodeList nodeList = getXmlNodesListByTagName("rfrecordspec", rootElement);
-            /*for (int i = 0 ; i < nodeList.getLength() ; i++) {
-            System.out.println(nodeList.item(i).getAttributes().getNamedItem("fieldname").getNodeValue());
-            }*/
             return getXmlNodesListByTagName("rfrecordspec", rootElement);
         } catch (ParserConfigurationException | IOException | SAXException e) {
             throw new RuntimeException(e);
@@ -51,9 +47,6 @@ public class TestFilesSupplier {
         try {
             myReader = new Scanner(file);
             String firstRow = myReader.nextLine();
-            /*for (String s : firstRow.split("\\|", -1)) {
-            System.out.println(s);
-            }*/
             return firstRow.split("\\|", -1);
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);

@@ -5,9 +5,9 @@ import com.util.Config;
 public enum EntityType {
     TRANSACTION(Config.getBeastTransactionTestFilesPath(), "TRANSACTIONS_00000000.txt",
             Config.getBeastTransactionTestFilesPath() + "/filespec_TRANSACTIONS.xml"),
-    ACCOUNT,
-    CARD,
-    DOCUMENT,
+    ACCOUNT("","",""),
+    CARD("","",""),
+    DOCUMENT("","",""),
     CUSTOMER(Config.getBeastCustomerTestFilesPath(), "CUSTOMERS_00000000.txt",
             Config.getBeastCustomerTestFilesPath() + "/filespec_CUSTOMERS.xml");
 
@@ -27,14 +27,9 @@ public enum EntityType {
         return this.defaultTestFileName;
     }
 
-    EntityType() {
-    }
-
     EntityType(String defaultTestFilesPath, String defaultTestFileName, String specFilePath) {
         this.defaultTestFilesPath = defaultTestFilesPath;
         this.defaultTestFileName = defaultTestFileName;
         this.specFilePath = specFilePath;
     }
-
-
 }
