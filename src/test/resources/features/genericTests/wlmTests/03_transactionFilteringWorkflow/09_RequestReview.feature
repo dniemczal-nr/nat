@@ -5,7 +5,7 @@
 @WlmTf
 @09_RequestReview
 
-Feature: WLM - TF - 09 - Alert - Request review of the alert
+Feature: WLM - TF - 009 - Alert - Request review of the alert
 
   Background:
     Given I open NetReveal Environment

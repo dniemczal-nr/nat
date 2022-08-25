@@ -5,7 +5,7 @@
 @WlmTf
 @03_RequestBlock
 
-Feature: WLM - TF - 03 - Alert - Request Block action
+Feature: WLM - TF - 003 - Alert - Request Block action
 
   Background:
     Given I open NetReveal Environment

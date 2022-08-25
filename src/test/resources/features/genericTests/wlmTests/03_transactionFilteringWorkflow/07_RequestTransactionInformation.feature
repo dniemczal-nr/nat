@@ -5,7 +5,7 @@
 @WlmTf
 @07_RequestTransactionInformation
 
-Feature: WLM - TF - 07 - Alert - Request Transaction Information
+Feature: WLM - TF - 007 - Alert - Request Transaction Information
 
   Background:
     Given I open NetReveal Environment

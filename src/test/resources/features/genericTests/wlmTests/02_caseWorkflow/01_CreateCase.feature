@@ -4,7 +4,7 @@
 @WlmCases
 @01_WlmCreateCase
 
-Feature: WLM - Permissions - 01 - Case - Create Case
+Feature: WLM - Permissions - 001 - Case - Create Case
 
   Background:
     Given I open NetReveal Environment

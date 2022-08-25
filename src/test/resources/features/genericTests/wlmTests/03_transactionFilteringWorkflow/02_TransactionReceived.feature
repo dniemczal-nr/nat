@@ -5,7 +5,7 @@
 @WlmTf
 @02_TransactionFilteringReceived
 
-Feature: WLM - TF - 02 - Alert - Received key action
+Feature: WLM - TF - 002 - Alert - Received key action
 
   Background:
     Given I open NetReveal Environment

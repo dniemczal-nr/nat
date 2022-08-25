@@ -4,7 +4,7 @@
 @WlmCases
 @02_WlmRequestInfo
 
-Feature: WLM - Permissions - 02 - Case - Request Info
+Feature: WLM - Permissions - 002 - Case - Request Info
 
   Background:
     Given I open NetReveal Environment

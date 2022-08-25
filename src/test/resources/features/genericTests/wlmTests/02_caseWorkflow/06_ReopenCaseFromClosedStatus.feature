@@ -4,7 +4,7 @@
 @WlmCases
 @06_WlmReopenCaseFromClosedStatus
 
-Feature: WLM - Permissions - 06 - Case - Reopen case from Closed status
+Feature: WLM - Permissions - 006 - Case - Reopen case from Closed status
 
   Background:
     Given I open NetReveal Environment

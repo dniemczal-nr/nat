@@ -5,7 +5,7 @@
 @WlmTf
 @04_BlockAlert
 
-Feature: WLM - TF - 04 - Alert - Block the Alert for which block was requested
+Feature: WLM - TF - 004 - Alert - Block the Alert for which block was requested
 
   Background:
     Given I open NetReveal Environment
