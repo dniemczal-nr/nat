@@ -8,7 +8,6 @@ import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import io.cucumber.datatable.DataTable;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
