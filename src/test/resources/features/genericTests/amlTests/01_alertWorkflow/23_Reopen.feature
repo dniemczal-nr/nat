@@ -4,7 +4,6 @@
 @AmlSaAlerts
 @23_Reopen
 
-
 Feature: AML - 023 - Alert - Reopen an Alert
 
   Background:
