@@ -26,4 +26,4 @@ Feature: WLM - TF - 020 - Alert - Assign
 
     Examples:
       | user  |
-      | Admin |
+      | admin |
