@@ -6,7 +6,7 @@
 @29_LinkToNewMinorGroup
 @TESTAUTOAI-629
 
-Feature: WLM - TF - 29 - Case - Link Case to new Minor Group
+Feature: WLM - TF - 029 - Case - Link Case to new Minor Group
 
   Background:
     Given I open NetReveal Environment

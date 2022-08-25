@@ -6,7 +6,7 @@
 @30_LinkToExistingMinorGroup
 @TESTAUTOAI-630
 
-Feature: WLM - TF - 30 - Case - Link Case to existing Minor Group
+Feature: WLM - TF - 030 - Case - Link Case to existing Minor Group
 
   Background:
     Given I open NetReveal Environment
