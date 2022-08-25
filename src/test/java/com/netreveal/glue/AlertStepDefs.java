@@ -187,4 +187,10 @@ public class AlertStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectAssignmentPresent(user)).isTrue();
     }
+
+    @Then("I assert that Alert is assigned to user {string} on SL Alert Details Page")
+    public void iAssertThatAlertIsAssignedToUserOnSlAlertDetailsPage(String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isCorrectAssignmentVisible(user)).isTrue();
+    }
 }

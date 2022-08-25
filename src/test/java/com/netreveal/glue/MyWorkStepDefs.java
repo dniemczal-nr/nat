@@ -148,6 +148,15 @@ public class MyWorkStepDefs {
         createCasePage.fillCreateCaseFieldsWlm(simpleSupport.getCreateCase());
     }
 
+    @When("I create a new WLM case with following data and save")
+    public void iCreateANewWlmCaseWithFollowingDataDataAndSave(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.fillCreateCaseFieldsWlm(simpleSupport.getCreateCase());
+    }
+
     @When("^I am providing and submitting a search criteria on My Cases:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnMyCases(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -584,5 +593,14 @@ public class MyWorkStepDefs {
     public void iClickCreateCaseButtonOnMyCasesPage() {
         myCasesPage = MyCasesPage.initMyCasesPage();
         myCasesPage.clickCreateNewCaseButton();
+    }
+
+    @When("I create a new WLM case with following data and save:")
+    public void iCreateANewWlmCaseWithFollowingDataAndSave(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setCreateCaseList(list);
+        createCasePage = CreateCasePage.initCreateCasePage();
+        createCasePage.linkToNewCaseCreateWLM(simpleSupport.getCreateCase());
     }
 }

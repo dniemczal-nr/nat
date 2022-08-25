@@ -4,7 +4,7 @@
 @WlmCases
 @05_WlmPerformCaseQaReviewAction
 
-Feature: WLM - Permissions - 05 - Case - Perform case Qa Review action
+Feature: WLM - Permissions - 005 - Case - Perform case Qa Review action
 
   Background:
     Given I open NetReveal Environment

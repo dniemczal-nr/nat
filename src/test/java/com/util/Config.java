@@ -66,6 +66,34 @@ public class Config {
         return logoutURL;
     }
 
+    public static String getAcquisitionFolderOnBatchServerPath() {
+        return sAcquisitionFolderOnBatchServerPath;
+    }
+
+    public static String getAcquisitionWaitingFolderOnBatchServerPath() {
+        return sAcquisitionWaitingFolderOnBatchServerPath;
+    }
+
+    public static String getAcquisitionDoneFolderOnBatchServerPath() {
+        return sAcquisitionDoneFolderOnBatchServerPath;
+    }
+
+    public static String getAcquisitionBadFolderOnBatchServerPath() {
+        return sAcquisitionBadFolderOnBatchServerPath;
+    }
+
+    public static String getBeastTestFilesFolderPath() {
+        return sBeastTestFilesPath;
+    }
+
+    public static String getBeastTransactionTestFilesPath() {
+        return sBeastTransactTestFilesPath;
+    }
+
+    public static String getBeastCustomerTestFilesPath() {
+        return sBeastCustomerTestFilesPath;
+    }
+
     public static String getProjectName() {
         return getProperty(sProjectName, false);
     }
@@ -123,5 +151,21 @@ public class Config {
 
     public static String getUserDataDefaultPassword() {
         return getProperty(sUserDataDefaultPassword, false);
+    }
+
+    public static String getBatchServerUserName() {
+        return getProperty(sBatchServerUserName, false);
+    }
+
+    public static String getBatchServerHost() {
+        return getProperty(sBatchServerHost, false);
+    }
+
+    public static String getBatchServerPrivateKeyLocalPath() {
+        return getProperty(sBatchServerPrivateKeyLocalPath, false);
+    }
+
+    public static String getBatchServerPort() {
+        return getProperty(sBatchServerPort, false);
     }
 }

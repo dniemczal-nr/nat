@@ -33,6 +33,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
+    @FindBy(xpath = "//select[contains(@id,'RISK')]")
+    private WebElement riskDropDown;
+
     @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
 
@@ -41,6 +44,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//a[contains(@id,'SupplementaryAttributes')]")
     private WebElement supplementaryAttributesLabel;
+
+    @FindBy(xpath = "//a[contains(@id,'LinkedTo')]")
+    private WebElement linkedToLabel;
 
     @FindBy(xpath = "//input[contains(@id,'CreatedBetween__FROM')]")
     private WebElement dateFrom;
@@ -56,6 +62,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
     private WebElement activeFlag;
+
+    @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
+    private WebElement searchCaseIdInput;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement processingField;
@@ -77,6 +86,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
     private WebElement customerRiskRateFilterCell;
+
+    @FindBy(xpath = "//input[contains(@id, 'SearchCustomerId')]")
+    private WebElement mainCustomerId;
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
@@ -174,6 +186,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
 
+    @FindBy(xpath = "//a[contains (@id, 'WLM_OutcomeActionFrom')]")
+    private WebElement outcomeButton;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -220,16 +235,34 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
                         break;
+                    case "Active/Inactive":
+                        waits.waitForElementVisibility(activeFlag);
+                        utils.selectElementByVisibleText(activeFlag, allAlerts.getActiveInactive());
+                        break;
+                    case "Status":
+                        waits.waitForElementVisibility(alertStatus);
+                        utils.selectElementByVisibleText(alertStatus, allAlerts.getStatus());
+                        break;
                     case "Assigned to":
                         waits.waitForElementVisibility(assignedToField);
                         assignedToField.clear();
                         assignedToField.sendKeys(allAlerts.getAssignedTo());
+                        break;
+                    case "Main Customer Id":
+                        waits.waitForElementVisibility(mainCustomerId);
+                        mainCustomerId.clear();
+                        mainCustomerId.sendKeys(allAlerts.getAssignedTo());
                         break;
                     default:
                         break;
                 }
             }
         }
+    }
+
+    public void expandAllSearchFilters() {
+        expandLinkedToLabel();
+        expandSupplementaryAttributesLabel();
     }
 
     public void fillDateFromField(String date) {
@@ -240,6 +273,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillSearchAlertIdField(String id) {
         searchAlertId.clear();
         searchAlertId.sendKeys(id);
+    }
+
+    public void fillSearchMainCustomerIdField(String id) {
+        mainCustomerId.clear();
+        mainCustomerId.sendKeys(id);
+    }
+
+    public void fillActiveInactiveField(String activeInactive) {
+        waits.waitForElementVisibility(activeFlag);
+        utils.selectElementByVisibleText(activeFlag, activeInactive);
+    }
+
+    public void fillSubTypeField(String type) {
+        waits.waitForElementVisibility(typeSubTypeDropDown);
+        selectElementByVisibleText(typeSubTypeDropDown, type);
     }
 
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
@@ -302,7 +350,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectStatus(String status) {
-        String path = "//select[@id=\"EIM_AlertsSearch_ISP__STATUS_ID\"]/option[contains(text(),\'" + status + "\')]";
+        String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\'" + status + "\')]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.selectElementByVisibleText(activeFlag, "Active");
         if (!utils.isElementPresent(By.xpath(path))) {
@@ -367,6 +415,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private void expandSupplementaryAttributesLabel() {
         if (!activeFlag.isDisplayed()) {
             supplementaryAttributesLabel.click();
+        }
+    }
+
+    private void expandLinkedToLabel() {
+        if (!searchCaseIdInput.isDisplayed()) {
+            linkedToLabel.click();
         }
     }
 
@@ -447,6 +501,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 
+    public void selectFirstAvailableAlertWaitingForSeconds(int seconds) {
+        waits.waitForElementToBeClickable(firstAvailableAlert, seconds);
+        firstAvailableAlert.click();
+    }
+
     public void openFirstNotLockedAlert() {
         By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
                 + "'ALERT_IDENTIFIER')]/a)[1]");
@@ -461,8 +520,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectType(String type) {
-        String path = "//select[@id=\"EIM_AlertsSearch_ISP__DOMAIN_ID\"]"
-                + "/option[contains(text(),\"" + type + "\")]";
+        String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 

@@ -1,10 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.support.DatabaseConnection;
-import com.netreveal.support.Queries;
-import com.netreveal.support.Utils;
-import com.netreveal.support.Waits;
+import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -33,6 +30,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
     private Waits waits = new Waits();
+    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {
@@ -273,6 +272,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         } else {
             waits.waitForElementVisibility(By.name(listName));
             String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
+            Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
+            ddList.selectByVisibleText(utils.getOrConvertValue(value));
+            iWaitForProcessingEnd();
+        }
+    }
+
+    @When("I select value: {string} from WLM dropdown list with name: {string}")
+    public void iSelectValueFromWLMDropdownListWithName(String value, String listName) throws Throwable {
+        if (value.isEmpty()) {
+            iSelectFirstValueFromDropdownListWithName(listName);
+        } else {
+            waits.waitForElementVisibility(By.name(listName));
+            String xpath = String.format(String.valueOf(utils.getSectionById("WLM__ReasonCommentFlags__" + listName)));
             Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
             ddList.selectByVisibleText(utils.getOrConvertValue(value));
             iWaitForProcessingEnd();
@@ -1748,9 +1760,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(text);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(".//input[@name='" + sectionName + "']/ancestor::span | .//h3/a[text()='"
-                    + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='" + sectionName + "] | .//div[@class='"
-                    + sectionName + "'] | .//div[contains(@id,'" + sectionName + "')]")).getText()
+            if (!driver.findElement(By.xpath(".//input[@name='"
+                            + sectionName + "']/ancestor::span | .//h3/a[text()='"
+                            + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='"
+                            + sectionName + "] | .//div[@class='"
+                            + sectionName + "'] | .//div[contains(@id,'"
+                            + sectionName + "')]")).getText()
                     .contains(convertedValue)) {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute(text)).contains(convertedValue);
             }

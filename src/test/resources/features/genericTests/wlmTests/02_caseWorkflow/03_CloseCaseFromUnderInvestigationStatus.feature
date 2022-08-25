@@ -4,7 +4,7 @@
 @WlmCases
 @03_WlmCloseCaseFromUnderInvestigationStatus
 
-Feature: WLM - Permissions - 03 - Case - Close case from Under Investigation status
+Feature: WLM - Permissions - 003 - Case - Close case from Under Investigation status
 
   Background:
     Given I open NetReveal Environment
