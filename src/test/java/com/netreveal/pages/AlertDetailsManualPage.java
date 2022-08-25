@@ -605,7 +605,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_WLM_assignedToName')]/input")
     private WebElement assignToNameField;
 
-    @FindBy(xpath = "//span[contains(@class, 'fieldspan_WLM_AlertDetails_AssignedTo ')]/input")
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan_WLM_AlertDetails_AssignedTo')]/input")
     private WebElement assignToUser;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
