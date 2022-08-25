@@ -2,6 +2,7 @@
 
 #@Wlm
 #@WlmAlerts
+#WlmTf
 @21_CreateCase
 @TESTAUTOAI-629
 @ignore

@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@09_RequestReview" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WlmSa
-@WlmSaAlerts
+@Wlm
+@WlmAlerts
+@WlmTf
 @09_RequestReview
 
 Feature: WLM - TF - Alert - 09 - Request review of the alert

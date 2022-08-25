@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmTf
 @29_LinkToNewMinorGroup
 @TESTAUTOAI-629
 

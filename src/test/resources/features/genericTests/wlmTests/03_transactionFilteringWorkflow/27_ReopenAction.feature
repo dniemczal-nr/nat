@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmTf
 @27_ReopenAction
 @TESTAUTOAI-653
 

@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmTf
 @31_UnlinkFromMinorGroup
 @TESTAUTOAI-631
 

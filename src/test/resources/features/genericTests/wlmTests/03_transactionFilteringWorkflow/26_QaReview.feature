@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmTf
 @26_QA_Review
 @TESTAUTOAI-652
 
