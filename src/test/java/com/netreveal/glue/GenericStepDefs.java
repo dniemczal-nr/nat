@@ -1,10 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.support.DatabaseConnection;
-import com.netreveal.support.Queries;
-import com.netreveal.support.Utils;
-import com.netreveal.support.Waits;
+import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -33,6 +30,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
     private Waits waits = new Waits();
+    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {

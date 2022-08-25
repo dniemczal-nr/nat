@@ -41,10 +41,22 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
+    @When("I continue action choosing reason {string} on Case Details Page")
+    public void iContinueActionChoosingReasonOnCaseDetailsPage(String reason) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectReason(reason);
+    }
+
     @Then("^I assert that Case status is \"(.*)\" on Case Details Page$")
     public void iAssertThatCaseStatusIsOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @Then("I assert that QA review automated action have changed the Case status to Case QA on Case Details Page")
+    public void iAssertThatQAReviewAutomatedActionHaveChangedCaseStatusToCaseQAOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.iWaitRefreshAndCheckStatusTenTimesForSeconds("Case QA", "40");
     }
 
     @Then("^I am not able to select key action type: \"(.*)\" on Case Details Page$")
