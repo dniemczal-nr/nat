@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmSanAndPep
 @15_AddDocument
 @TESTAUTOAI-620
 

@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmSanAndPep
 @01_AutoAlert
 @TESTAUTOAI-603
 

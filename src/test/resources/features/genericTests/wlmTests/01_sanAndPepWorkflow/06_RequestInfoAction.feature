@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmSanAndPep
 @06_RequestInfoAction
 @TESTAUTOAI-608
 

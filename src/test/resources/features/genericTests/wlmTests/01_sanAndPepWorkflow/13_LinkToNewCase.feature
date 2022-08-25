@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@13_LinkAlertToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WlmSa
-@WlmSaAlerts
+@Wlm
+@WlmAlerts
+@WlmSanAndPep
 @13_WlmLinkAlertToNewCase
 
 Feature: WLM - S&P - 013 - Alert - Link Alert to a New case action

@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@07_RequestTransactionInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WlmSa
-@WlmSaAlerts
+@Wlm
+@WlmAlerts
+@WlmTf
 @08_InformationRecieved
 
 Feature: WLM - TF - Alert - 08 - Transaction Information is received

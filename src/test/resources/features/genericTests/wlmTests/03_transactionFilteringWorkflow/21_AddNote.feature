@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmTf
 @21_AddNote
 @TESTAUTOAI-628
 

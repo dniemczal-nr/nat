@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmSanAndPep
 @09_ReopenAction
 @TESTAUTOAI-611
 

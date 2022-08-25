@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@04_BlockAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WlmSa
-@WlmSaAlerts
+@Wlm
+@WlmAlerts
+@WlmTf
 @04_BlockAlert
 
 Feature: WLM - TF - Alert - 04 - Block the Alert for which block was requested

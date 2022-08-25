@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmTf
 @24_CloseAction
 @TESTAUTOAI-649
 

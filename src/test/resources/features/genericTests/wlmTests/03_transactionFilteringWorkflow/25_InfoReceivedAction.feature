@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmTf
 @25_InfoReceivedAction
 @TESTAUTOAI-650
 
