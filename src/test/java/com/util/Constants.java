@@ -39,6 +39,6 @@ public class Constants {
     public static final String sAcquisitionBadFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition/bad";
 
     public static final String sBeastTestFilesPath = "./beast/TestFiles/Watchlist/TestDataAcquisition";
-    public static final String sBeastTransactTestFilesPath = "./TestFiles/Watchlist/TestDataAcquisition/TRANSACTIONS";
-    public static final String sBeastCustomerTestFilesPath = "./TestFiles/Watchlist/TestDataAcquisition/CUSTOMERS";
+    public static final String sBeastTransactTestFilesPath = "./beast/TestFiles/Watchlist/TestDataAcquisition/TRANSACTIONS";
+    public static final String sBeastCustomerTestFilesPath = "./beast/TestFiles/Watchlist/TestDataAcquisition/CUSTOMERS";
 }
