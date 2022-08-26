@@ -5,8 +5,6 @@ import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 import org.testng.Assert;
 
 import java.io.IOException;
