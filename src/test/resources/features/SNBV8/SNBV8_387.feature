@@ -1,0 +1,22 @@
+@SNBV8
+@Sprint1
+
+Feature: WLM S&P Screen Changes
+  @SNBV8_387
+  Scenario: Listing Associated customer
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I am searching for all alerts on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I click button with label: "Subjects"
+    And I click on link with text: "Customers"
+    Then I see value: "CIF" in field: "DataTables_sort_wrapper"
+    And I do not see field: "ID"
+
