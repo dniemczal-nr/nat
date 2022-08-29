@@ -5,7 +5,7 @@
 @WlmTf
 @17_Exclude
 @TESTAUTOAI-624
-
+@JenkinsTest
 Feature: WLM - TF - 017 - Alert - Exclude
 
   Background:

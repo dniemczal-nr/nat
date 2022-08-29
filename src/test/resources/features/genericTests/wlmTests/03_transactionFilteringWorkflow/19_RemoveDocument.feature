@@ -5,7 +5,7 @@
 @WlmTf
 @19_RemoveDocument
 @TESTAUTOAI-626
-
+@JenkinsTest
 Feature: WLM - TF - 019 - Alert - Remove Document
 
   Background:

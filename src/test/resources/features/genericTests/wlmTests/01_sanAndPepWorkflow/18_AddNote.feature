@@ -5,7 +5,7 @@
 @WlmSanAndPep
 @18_AddNote
 @TESTAUTOAI-623
-
+@JenkinsTest
 Feature: WLM - S&P - 018 - Alert - Add Note
 
   Background:

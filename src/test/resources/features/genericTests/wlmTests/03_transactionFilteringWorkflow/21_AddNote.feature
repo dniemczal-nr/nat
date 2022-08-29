@@ -5,7 +5,7 @@
 @WlmTf
 @21_AddNote
 @TESTAUTOAI-628
-
+@JenkinsTest
 Feature: WLM - TF - 021 - Alert - Add Note
 
   Background:

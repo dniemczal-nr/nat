@@ -5,7 +5,7 @@
 @WlmTf
 @13_Unlink
 @TESTAUTOAI-629
-
+@JenkinsTest
 Feature: WLM - TF - 013 - Alert - Unlink Alert from case action
 
   Background:

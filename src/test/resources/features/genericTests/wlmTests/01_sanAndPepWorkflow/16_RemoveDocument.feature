@@ -5,7 +5,7 @@
 @WlmSanAndPep
 @16_RemoveDocument
 @TESTAUTOAI-621
-
+@JenkinsTest
 Feature: WLM - S&P - 016 - Alert -Remove Document
 
   Background:
