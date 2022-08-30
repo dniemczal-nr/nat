@@ -120,7 +120,6 @@ public class TestFilesStepDefs {
             case "CustomerSourceRefId":
                 allAlertsPage.fillDateFromField("01/05/2009");
                 allAlertsPage.fillSearchMainCustomerIdField(value);
-                allAlertsPage.expandAllSearchFilters();
                 allAlertsPage.fillSubTypeField("Sanctions & PEP");
                 break;
             default:

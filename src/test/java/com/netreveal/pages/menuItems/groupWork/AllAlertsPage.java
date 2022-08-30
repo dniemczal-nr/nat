@@ -415,12 +415,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     private void expandSupplementaryAttributesLabel() {
         if (!activeFlag.isDisplayed()) {
             supplementaryAttributesLabel.click();
+            System.out.println("AAAAAAAAAAAAAAA supp clicked");
         }
     }
 
     private void expandLinkedToLabel() {
         if (!searchCaseIdInput.isDisplayed()) {
             linkedToLabel.click();
+            System.out.println("AAAAAAAAAAAAAAA linked clicked");
         }
     }
 

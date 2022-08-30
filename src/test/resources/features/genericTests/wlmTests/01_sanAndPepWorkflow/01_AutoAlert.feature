@@ -24,6 +24,7 @@ Feature: WLM - S&P - 001 - Alert - Generate an Alert from data provided by Batch
     And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I wait here for: "5" seconds
     And I search for an Alert related with stored "CustomerSourceRefId" value in 30 attempts
     Then I assert that the alert has "New" status
     And I remove new created EntityType <entityType> test file
