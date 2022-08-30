@@ -16,8 +16,8 @@ Feature: Project Specific - 128 - ID&V Investigator 'Assign to me' actions is no
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I enter value: "<id>" to text field with Id: "EIM_AlertsSearch__EIM_SearchAlertId"
-    And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
+    And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
+    And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"

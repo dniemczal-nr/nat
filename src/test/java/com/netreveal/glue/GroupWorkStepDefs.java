@@ -439,6 +439,15 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am searching for all alerts with status \"(.*)\" on All Alerts Page$")
+    public void iAmSearchingForAllAlertsWithStatusOnAllAlertsPage(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.openAdditionalAttributesSection();
+        allAlertsPage.selectActiveIncative("Active");
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I navigate to \"(.*)\" tab on Alert Details Page$")
     public void iNavigateToTabOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
