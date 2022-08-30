@@ -63,7 +63,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
     private WebElement activeFlag;
 
-    @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
+    @FindBy(xpath = "//input[contains(@id, 'SearchCaseId')]")
     private WebElement searchCaseIdInput;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
@@ -414,15 +414,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     private void expandSupplementaryAttributesLabel() {
         if (!activeFlag.isDisplayed()) {
-            supplementaryAttributesLabel.click();
-            System.out.println("AAAAAAAAAAAAAAA supp clicked");
+            waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+            waits.waitForElementVisibility(activeFlag);
         }
     }
 
     private void expandLinkedToLabel() {
         if (!searchCaseIdInput.isDisplayed()) {
-            linkedToLabel.click();
-            System.out.println("AAAAAAAAAAAAAAA linked clicked");
+            waits.waitForElementToBeClickableAndClick(linkedToLabel);
+            waits.waitForElementVisibility(searchCaseIdInput);
         }
     }
 
