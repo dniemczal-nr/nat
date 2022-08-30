@@ -509,6 +509,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             if (utils.isElementPresent(By.xpath(path))) {
                 return true;
             }
+            waits.waitForProcessingToFinish(processingTable);
             driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")).click();
             Thread.sleep(3000);
             waits.waitForProcessingToFinish(processingTable);
@@ -549,6 +550,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 + alertId + "')]";
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
                 + alertId + "')]";
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(firstEntityRow);
         alertIdValue.click();
         boolean result = utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
