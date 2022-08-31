@@ -970,7 +970,7 @@ public class BackOfficeStepDefs {
     public void iLinkAccountToExistingCaseOnAccountsPageMassAction() {
         accountsPage = AccountsPage.initAccountsPage();
         accountsPage.clickLinkAccountToExistingCaseIcon();
-        accountsPage.findCaseById("%A%");
+        accountsPage.findCaseById("%0%");
         accountsPage.getFirstCaseName();
         accountsPage.selectFirstCase();
     }
@@ -979,7 +979,7 @@ public class BackOfficeStepDefs {
     public void iLinkAccountToExistingCaseOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         accountDetailPage.clickMainActionButtonWithOption("Link entity to existing case");
-        accountDetailPage.findCaseById("%A%");
+        accountDetailPage.findCaseById("%0%");
         accountDetailPage.getFirstCaseName();
         accountDetailPage.selectFirstCase();
     }

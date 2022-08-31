@@ -28,3 +28,19 @@ Feature: WLM - TF - 033 - Case - Link Account to Case
     Examples:
       | user  |
       | admin |
+
+  Scenario Outline: Link Customer to Existing Case from Customers Page (mass action)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Accounts"
+    And I search all account on Accounts Page
+    And I get first Account Id on Accounts Page
+    And I select first Account checkbox on Accounts Page
+    And I link Account to existing Case on Accounts Page (Mass Action)
+    And I navigate to "Entities" tab on Case Details Page
+    And I navigate to "Accounts" Tab in Entities Tab on Case Details Page
+    Then I assert that remembered Account is present on Case Details Page
+
+    Examples:
+      | user  |
+      | admin |
