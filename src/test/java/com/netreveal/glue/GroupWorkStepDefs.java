@@ -629,6 +629,12 @@ public class GroupWorkStepDefs {
         allCasesPage.storeCaseId();
     }
 
+    @When("^I store first available Case Name on All Cases Page$")
+    public void iGetFirstAvailableCaseNameOnCaseDetailsPage() {
+        allCasesPage = allCasesPage.initAllCasesPage();
+        allCasesPage.getAvailableCaseName("1");
+    }
+
     @When("I search for stored Case ID on All Cases Page")
     public void iSearchForStoredCaseIdOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();

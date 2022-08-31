@@ -44,15 +44,17 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
             + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
-    private WebElement firstAvailableCase;
+    private WebElement firstAvailableCaseName;
 
     @FindBy(xpath = "//input[contains(@id,'CreatedDate__FROM')]")
     private WebElement dateFrom;
 
-    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[2]")
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
+            + "td[contains(@class,'ROW_LOCK')]/img)]/a)[2]")
     private WebElement secondAvailableCase;
 
-    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[3]")
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
+            + "td[contains(@class,'ROW_LOCK')]/img)]/a)[3]")
     private WebElement thirdAvailableCase;
 
     @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
@@ -203,7 +205,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void selectFirstAvailableCase() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+        waits.waitForElementToBeClickableAndClick(firstAvailableCaseName);
     }
 
     public void waitForFirstCaseToBeUnlocked() {
@@ -223,7 +225,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void clickOnFirstCaseName() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+        waits.waitForElementToBeClickableAndClick(firstAvailableCaseName);
     }
 
     public void selectAssignment(String assignment) {
@@ -422,10 +424,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void getAvailableCaseName(String rowNumber) {
-        waits.waitForElementVisibility(firstAvailableCase);
+        waits.waitForElementVisibility(firstAvailableCaseName);
         switch (rowNumber) {
             case "1":
-                scenarioDataContainer.putValue("caseName", firstAvailableCase.getText());
+                scenarioDataContainer.putValue("caseName", firstAvailableCaseName.getText());
                 break;
             case "2":
                 scenarioDataContainer.putValue("caseName", secondAvailableCase.getText());
