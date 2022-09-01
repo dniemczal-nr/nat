@@ -546,13 +546,13 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+        waits.waitForElementVisibility(firstEntityRow);
+        waits.waitForProcessingToFinish(processingTable);
+        alertIdValue.click();
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + alertId + "')]";
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
                 + alertId + "')]";
-        waits.waitForProcessingToFinish(processingTable);
-        waits.waitForElementVisibility(firstEntityRow);
-        alertIdValue.click();
         boolean result = utils.isElementPresent(By.xpath(path)) || utils.isElementPresent(By.xpath(path2));
         alertIdValue.clear();
         waits.waitForProcessingToFinish(processingTable);
