@@ -16,7 +16,7 @@ Feature: WLM - TF - 055 - Case - Add Task to existing Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I select the first available case on All Cases Page
+    And I select the first not locked Case on All Cases Page
     And I navigate to "Tasks" tab on Case Details Page
     And I create a new Task on Case Details Page
     Then I assert that new Task is created on Case Details Page
