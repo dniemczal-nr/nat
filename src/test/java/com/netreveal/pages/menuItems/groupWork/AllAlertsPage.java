@@ -33,6 +33,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
+    @FindBy(xpath = "//select[contains(@id,'RISK')]")
+    private WebElement riskDropDown;
+
     @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
 
@@ -41,6 +44,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//a[contains(@id,'SupplementaryAttributes')]")
     private WebElement supplementaryAttributesLabel;
+
+    @FindBy(xpath = "//a[contains(@id,'LinkedTo')]")
+    private WebElement linkedToLabel;
 
     @FindBy(xpath = "//input[contains(@id,'CreatedBetween__FROM')]")
     private WebElement dateFrom;
@@ -56,6 +62,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
     private WebElement activeFlag;
+
+    @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
+    private WebElement searchCaseIdInput;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement processingField;
@@ -77,6 +86,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
     private WebElement customerRiskRateFilterCell;
+
+    @FindBy(xpath = "//input[contains(@id, 'SearchCustomerId')]")
+    private WebElement mainCustomerId;
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
@@ -236,11 +248,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         assignedToField.clear();
                         assignedToField.sendKeys(allAlerts.getAssignedTo());
                         break;
+                    case "Main Customer Id":
+                        waits.waitForElementVisibility(mainCustomerId);
+                        mainCustomerId.clear();
+                        mainCustomerId.sendKeys(allAlerts.getAssignedTo());
+                        break;
                     default:
                         break;
                 }
             }
         }
+    }
+
+    public void expandAllSearchFilters() {
+        expandLinkedToLabel();
+        expandSupplementaryAttributesLabel();
     }
 
     public void fillDateFromField(String date) {
@@ -251,6 +273,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillSearchAlertIdField(String id) {
         searchAlertId.clear();
         searchAlertId.sendKeys(id);
+    }
+
+    public void fillSearchMainCustomerIdField(String id) {
+        mainCustomerId.clear();
+        mainCustomerId.sendKeys(id);
+    }
+
+    public void fillActiveInactiveField(String activeInactive) {
+        waits.waitForElementVisibility(activeFlag);
+        utils.selectElementByVisibleText(activeFlag, activeInactive);
+    }
+
+    public void fillSubTypeField(String type) {
+        waits.waitForElementVisibility(typeSubTypeDropDown);
+        selectElementByVisibleText(typeSubTypeDropDown, type);
     }
 
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
@@ -381,6 +418,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    private void expandLinkedToLabel() {
+        if (!searchCaseIdInput.isDisplayed()) {
+            linkedToLabel.click();
+        }
+    }
+
     public void assignToMe() {
         waits.waitForElementToBeClickableAndClick(assignToMe);
     }
@@ -456,6 +499,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void selectFirstAvailableAlert() {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
+    }
+
+    public void selectFirstAvailableAlertWaitingForSeconds(int seconds) {
+        waits.waitForElementToBeClickable(firstAvailableAlert, seconds);
+        firstAvailableAlert.click();
     }
 
     public void openFirstNotLockedAlert() {

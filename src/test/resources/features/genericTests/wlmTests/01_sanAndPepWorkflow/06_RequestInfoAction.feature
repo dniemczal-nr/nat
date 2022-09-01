@@ -2,10 +2,11 @@
 
 @Wlm
 @WlmAlerts
+@WlmSanAndPep
 @06_RequestInfoAction
 @TESTAUTOAI-608
 
-Feature: WLM -  S&P - 006 - Alert - Request Info Action
+Feature: WLM - S&P - 006 - Alert - Request Info Action
 
   Background:
     Given I open NetReveal Environment

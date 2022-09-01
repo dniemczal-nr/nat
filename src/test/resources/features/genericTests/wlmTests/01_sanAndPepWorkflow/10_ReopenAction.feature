@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmSanAndPep
 @10_ReopenAction
 @TESTAUTOAI-612
 
@@ -34,4 +35,3 @@ Feature: WLM - S&P - 010 - Alert - Reopen Action from Disproved status
       | admin | none         | Other                             |
       | admin | select       | Additional Investigation Required |
       | admin | select       | Other                             |
-

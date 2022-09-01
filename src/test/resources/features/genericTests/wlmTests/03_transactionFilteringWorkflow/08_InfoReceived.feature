@@ -1,15 +1,16 @@
-#mvn clean verify -Dcucumber.filter.tags="@05_ConfirmRelease" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@07_RequestTransactionInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WlmSa
-@WlmSaAlerts
-@05_ConfirmRelease
+@Wlm
+@WlmAlerts
+@WlmTf
+@08_InformationReceived
 
-Feature: WLM - TF - Alert - 05 - Confirm release of the alert
+Feature: WLM - TF - Alert - 08 - Transaction Information is received
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can Confirm release of the reviewed alert (key action)
+  Scenario Outline: Check if specified user can receive information of the Alert (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -18,12 +19,13 @@ Feature: WLM - TF - Alert - 05 - Confirm release of the alert
       | Type/Sub-Type   | Transaction Filtering |
       | Date From       | 01/01/2000            |
       | Active/Inactive | Active                |
-      | Status          | Review Completed      |
+      | Status          | Pending                   |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Confirm Release" on WLM Alert Details Page
+    And I select key action "Information Received" on WLM Alert Details Page
+#    error message on NR page "report could not be generated"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
+    And I send Email Report on Email Report page
     Then I assert that Workflow completion success message is visible on Alert Details Page
-    And I assert that Alert status is "Released"
 
     Examples:
       | user  |

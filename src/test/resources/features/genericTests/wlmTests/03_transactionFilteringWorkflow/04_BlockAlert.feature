@@ -1,15 +1,16 @@
-#mvn clean verify -Dcucumber.filter.tags="@03_RequestBlock" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@04_BlockAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WlmSa
-@WlmSaAlerts
-@03_RequestBlock
+@Wlm
+@WlmAlerts
+@WlmTf
+@04_BlockAlert
 
-Feature: WLM - TF - Alert - 03 - Alert Request Block action
+Feature: WLM - TF - Alert - 04 - Block the Alert for which block was requested
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can Request Block on transaction (key action)
+  Scenario Outline: Check if specified user can Block transaction for which block was requested (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -18,9 +19,9 @@ Feature: WLM - TF - Alert - 03 - Alert Request Block action
       | Type/Sub-Type   | Transaction Filtering |
       | Date From       | 01/01/2000            |
       | Active/Inactive | Active                |
-      | Status          | New                   |
+      | Status          | Block Requested       |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Request Block" on WLM Alert Details Page
+    And I select key action "Block" on WLM Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 

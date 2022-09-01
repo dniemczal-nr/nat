@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmSanAndPep
 @03_OutcomeAction
 @TESTAUTOAI-607
 

@@ -1,15 +1,16 @@
-#mvn clean verify -Dcucumber.filter.tags="@10_ReviewComplete" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@02_transactionFilteringReceived" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WlmSa
-@WlmSaAlerts
-@10_ReviewComplete
+@Wlm
+@WlmAlerts
+@WlmTf
+@02_TransactionFilteringReceived
 
-Feature: WLM - TF - Alert - 10 - Complete review of the alert
+Feature: WLM - TF - Alert - 02 - Alert received key action
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can Complete review of the reviewed alert (key action)
+  Scenario Outline: Check if specified user can mark alert as received (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -18,9 +19,9 @@ Feature: WLM - TF - Alert - 10 - Complete review of the alert
       | Type/Sub-Type   | Transaction Filtering |
       | Date From       | 01/01/2000            |
       | Active/Inactive | Active                |
-      | Status          | Review Requested      |
+      | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Review Complete" on WLM Alert Details Page
+    And I select key action "Release" on WLM Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 

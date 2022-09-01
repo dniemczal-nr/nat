@@ -1,15 +1,16 @@
-#mvn clean verify -Dcucumber.filter.tags="@08_InformationReceived" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@06_BlockReviewed" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@WlmSa
-@WlmSaAlerts
-@08_InformationReceived
+@Wlm
+@WlmAlerts
+@WlmTf
+@06_BlockReviewed
 
-Feature: WLM - TF - Alert - 08 - Transaction Information is received
+Feature: WLM - TF - Alert - 06 - Block reviewed alert
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can receive information of the Alert (key action)
+  Scenario Outline: Check if specified user can Block reviewed Alert (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -18,12 +19,12 @@ Feature: WLM - TF - Alert - 08 - Transaction Information is received
       | Type/Sub-Type   | Transaction Filtering |
       | Date From       | 01/01/2000            |
       | Active/Inactive | Active                |
-      | Status          | Pending               |
+      | Status          | Review Completed      |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Information Received" on WLM Alert Details Page
+    And I select key action "Confirm Block" on WLM Alert Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
-    And I send Email Report on Email Report page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Blocked"
 
     Examples:
       | user  |

@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmAlerts
+@WlmSanAndPep
 @11_LinkToExistingCaseAction
 @TESTAUTOAI-613
 
@@ -31,5 +32,3 @@ Feature: WLM - S&P - 011 - Alert - Link To Existing Case action
       | admin | Suspected | Doubt Present        |
       | admin | Reopened  | Regrouping of Alerts |
       | admin | Reopened  | Doubt Present        |
-
-
