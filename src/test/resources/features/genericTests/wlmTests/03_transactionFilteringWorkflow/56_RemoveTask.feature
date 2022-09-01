@@ -21,7 +21,6 @@ Feature: WLM - TF - 056 - Case - Remove Task from existing Case
     And I add a Task if there is no Task added on Case Details Page
     And I delete first task using trash icon on Case Details Page
     Then I assert that task is deleted on Case Details Page
-    
 
     Examples:
       | user  |

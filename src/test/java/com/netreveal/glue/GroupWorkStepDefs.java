@@ -1173,8 +1173,9 @@ public class GroupWorkStepDefs {
 
     @Then("^I assert that remembered document is deleted on WLM Batch Alert Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentPresent()).isFalse();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        alertDetailsManualPage.navigateToWlmSlTab("Audit Log");
+        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentRemovedInAudit()).isTrue();
     }
 
     @When("^I attach document on Alert Details Page$")

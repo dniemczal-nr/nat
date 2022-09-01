@@ -20,7 +20,6 @@ Feature: WLM - TF - 055 - Case - Add Task to existing Case
     And I navigate to "Tasks" tab on Case Details Page
     And I create a new Task on Case Details Page
     Then I assert that new Task is created on Case Details Page
-    
 
     Examples:
       | user  |

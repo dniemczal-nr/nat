@@ -1040,7 +1040,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void clickAddNoteToAlertButton() {
-        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(addNoteToAlertButton);
     }
 
@@ -1934,6 +1933,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String assignmentPath = "//span[contains(@class,'AssignedTo')]//span[contains(text(),'" + user + "')]";
         waits.waitForProcessingToFinish(processingTable);
         return utils.isElementPresent(By.xpath(assignmentPath));
+    }
+
+    public boolean isRememberedWlmBatchDocumentRemovedInAudit() {
+        String path = "//tr[contains(@id,'AuditLogs')][1]//span[contains(text(),'Remove document')]";
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void selectKeyActionAml(String action) {
