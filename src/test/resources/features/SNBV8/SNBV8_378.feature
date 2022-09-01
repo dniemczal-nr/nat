@@ -1,8 +1,9 @@
 @SNBV8
 @Sprint1
-Feature:WLM S&P Screen Changes
-  @SNBV8_378
 
+Feature: SNBV8-378 WLM S&P Screen Changes
+
+  @SNBV8_378
   Scenario:Changing field text name section 3_2_2 My Open Alerts
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
