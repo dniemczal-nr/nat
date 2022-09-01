@@ -19,7 +19,3 @@ Feature: SNBV8-75 - WLM S&P Screen Changes
     And I click element by id: "WLM_AlertsSearchResultsWLM_MassActionWorkflowBatchWLM_MassActionWorkflows20_spanicon"
     And I click element by id: "WLM_MassActionWorkflowBatch_Popup__ACTION_CODE"
     Then I see value: "Assign" in dropdown list with name: "ACTION_CODE"
-
-
-
-
