@@ -272,6 +272,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
     private WebElement firstAvailableToSelectAccount;
 
+    @FindBy(xpath = "(//td[contains(@class,'SOURCE_TXN_NUM')]/a)[1]")
+    private WebElement firstAvailableTransaction;
+
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CARD')]/a)[1]")
     private WebElement firstCardNumberAvailableToSelect;
 
@@ -908,10 +911,21 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(linkAccountToCaseArrow);
     }
 
+    public void clickLinkTransactionToCaseArrow() {
+        waits.waitForElementToBeClickableAndClick(linkTransactionToCaseArrow);
+    }
+
     public void findAccountByName(String accountName) {
         waits.waitForElementVisibility(accountNameField);
         accountNameField.clear();
         accountNameField.sendKeys(accountName);
+        searchButton.click();
+    }
+
+    public void findTransactionById(String id) {
+        waits.waitForElementVisibility(transactionIdField);
+        accountNameField.clear();
+        accountNameField.sendKeys(id);
         searchButton.click();
     }
 
@@ -924,6 +938,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void selectFirstAvailableAccount() {
         waits.waitForElementVisibility(firstEntitiesRow);
         waits.waitForElementToBeClickableAndClick(firstAvailableToSelectAccount);
+    }
+
+    public void selectFirstAvailableTransaction() {
+        waits.waitForElementVisibility(firstEntitiesRow);
+        waits.waitForElementToBeClickableAndClick(firstAvailableTransaction);
     }
 
     public boolean isRememberedTransactionPresent() {

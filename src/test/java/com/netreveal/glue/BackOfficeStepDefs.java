@@ -1033,7 +1033,7 @@ public class BackOfficeStepDefs {
     public void iLinkTransactionToExistingCaseOnTransactionsPageMassAction() {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickLinkTransactionToExistingCaseIcon();
-        transactionsPage.findCaseById("%A%");
+        transactionsPage.findCaseById("%0%");
         transactionsPage.getFirstCaseName();
         transactionsPage.selectFirstCase();
     }

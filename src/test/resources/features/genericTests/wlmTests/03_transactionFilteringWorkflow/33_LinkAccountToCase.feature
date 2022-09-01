@@ -45,7 +45,7 @@ Feature: WLM - TF - 033 - Case - Link Account to Case
       | user  |
       | admin |
 
-  Scenario Outline: Link Accounnt to Current Case from Accounts Page (mass action)
+  Scenario Outline: Link Account to Current Case from Accounts Page (mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
