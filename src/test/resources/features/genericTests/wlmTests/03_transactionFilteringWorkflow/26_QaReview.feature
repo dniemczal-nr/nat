@@ -6,7 +6,7 @@
 @26_QA_Review
 @TESTAUTOAI-652
 
-Feature: WLM - TF - 26 - Case - QA Review automated action
+Feature: WLM - TF - 026 - Case - QA Review automated action
 
   Background:
     Given I open NetReveal Environment

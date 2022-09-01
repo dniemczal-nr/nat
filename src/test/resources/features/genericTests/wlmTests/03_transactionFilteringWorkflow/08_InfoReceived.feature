@@ -5,7 +5,7 @@
 @WlmTf
 @08_InformationReceived
 
-Feature: WLM - TF - Alert - 08 - Transaction Information is received
+Feature: WLM - TF - 008 - Alert - Transaction Information is received
 
   Background:
     Given I open NetReveal Environment

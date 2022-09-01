@@ -4,7 +4,7 @@
 @WlmCases
 @04_WlmInfoReceived
 
-Feature: WLM - Permissions - 04 - Case - Info Received
+Feature: WLM - Permissions - 004 - Case - Info Received
 
   Background:
     Given I open NetReveal Environment

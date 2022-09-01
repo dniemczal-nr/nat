@@ -6,7 +6,7 @@
 @31_UnlinkFromMinorGroup
 @TESTAUTOAI-631
 
-Feature: WLM - TF - 31 - Case - Unlink Case from Minor Group
+Feature: WLM - TF - 031 - Case - Unlink Case from Minor Group
 
   Background:
     Given I open NetReveal Environment

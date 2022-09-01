@@ -73,7 +73,8 @@ public class RemoteServerConnection {
                 if (count == maxWaitTimeInSeconds) {
                     throw new RuntimeException(e.getMessage());
                 } else {
-                    logger.info("Remote Server Connection: {}","Checking if the file: " + fullPath + " exists - attempt No: " + count);
+                    logger.info("Remote Server Connection: {}","Checking if the file: "
+                            + fullPath + " exists - attempt No: " + count);
                 }
                 try {
                     TimeUnit.SECONDS.sleep(1);
