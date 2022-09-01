@@ -1,7 +1,8 @@
 @SNBV8
 @Sprint1
 
-Feature: WLM S&P Screen Changes
+Feature: SNBV8-383 - WLM S&P Screen Changes
+
   @SNBV8_387
   Scenario: Listing Associated customer
     Given I open NetReveal Environment

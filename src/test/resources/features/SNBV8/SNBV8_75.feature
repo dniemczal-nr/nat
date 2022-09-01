@@ -1,7 +1,8 @@
 @SNBV8
 @Sprint1
 
-Feature: WLM S&P Screen Changes
+Feature: SNBV8-75 - WLM S&P Screen Changes
+
   @SNBV8_75
   Scenario: Hide Mass WLM S&P Alert Workflow Actions
     Given I open NetReveal Environment

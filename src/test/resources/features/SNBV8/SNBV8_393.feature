@@ -1,8 +1,8 @@
 @SNBV8
 @Sprint1
 @SNBV8_393
-Feature: WLM S&P Screen Changes
 
+Feature: SNBV8-393 - WLM S&P Screen Changes
 
   Background:
     Given I open NetReveal Environment
@@ -27,7 +27,6 @@ Feature: WLM S&P Screen Changes
   Scenario: Changing field text name Section 8.6 Viewing Associated Party Details-Personal
     And I select value: "Personal" from dropdown list with name: "PARTY_TYPE_CODE"
     And I click button with label: "Search"
-    #And I select first checkbox on Alert Details Page
     And I select the first available Associated Party on Associated Parties Page
     And I click element by id: "popup_null__EIM_AssocPartyTAXNumber__EIM_AssociatedPartyTax_Edit"
     Then I see value: "Client ID" in text field: "Client ID"
