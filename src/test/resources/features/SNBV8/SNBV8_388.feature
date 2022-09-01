@@ -1,26 +1,28 @@
 @SNBV8
 @Sprint1
-Feature: WLM
-    @SNBV8_388
-    Scenario: Changing field Text name: section 4.9.2 Linking/Unlinking Customers to/from Alerts
+
+Feature: SNBV8-388 - WLM S&P Screen Change
+
+  @SNBV8_388
+  Scenario: Changing field Text name: section 4.9.2 Linking/Unlinking Customers to/from Alerts
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu
-      And I open menu item: "Group Work->All Alerts"
-      And I click button with label: "Select View"
-      And I click on link with text: "Watch List Manager"
-      And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-      And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-      And I select value: "New" from dropdown list with name: "STATUS_ID"
-      And I enter value: "16/08/2022" to text field with Id: "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
-      And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
-      And I enter value: "% %" to text field with Id: "WLM_AlertsSearch__WLM_AlertsSearch_SubjectName"
-      And I click button with label: "Search"
-      And I select the first available alert on All Alerts Page
-      And I click button with label: "Subjects"
-      And I click on link with text: "Customers"
-      And I click icon button with hint: "Link Customer To Alert"
-      Then I do not see field: "Customer ID"
-      And I do not see field: "Sort Code"
-      And I see value: "Customer CIF" in field: "CustomerSourceRefID"
-      And I see value: "Branch Code" in field: "SortCode"
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I enter value: "16/08/2022" to text field with Id: "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
+    And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
+    And I enter value: "% %" to text field with Id: "WLM_AlertsSearch__WLM_AlertsSearch_SubjectName"
+    And I click button with label: "Search"
+    And I select the first available alert on All Alerts Page
+    And I click button with label: "Subjects"
+    And I click on link with text: "Customers"
+    And I click icon button with hint: "Link Customer To Alert"
+    Then I do not see field: "Customer ID"
+    And I do not see field: "Sort Code"
+    And I see value: "Customer CIF" in field: "CustomerSourceRefID"
+    And I see value: "Branch Code" in field: "SortCode"
