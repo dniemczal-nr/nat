@@ -1083,8 +1083,8 @@ public class BackOfficeStepDefs {
     @When("^I link Card to existing Case on Card Details Page$")
     public void iLinkCardToExistingCaseOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
-        cardDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        cardDetailsPage.findCaseById("%A%");
+        cardDetailsPage.clickMainActionButtonWithOption("Link selected cards(s) to an existing case");
+        cardDetailsPage.findCaseById("%0%");
         cardDetailsPage.getFirstCaseName();
         cardDetailsPage.selectFirstCase();
     }

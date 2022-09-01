@@ -4,7 +4,6 @@ import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
@@ -91,10 +90,6 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
     }
 
     public void clickMainActionButtonWithOption(String option) {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(mainActionHover)
-                .build()
-                .perform();
         String path = "//img[@alt='" + option + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
