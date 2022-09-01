@@ -24,7 +24,8 @@ Feature: WLM - 07 - Transaction Filtering - Request Transaction Information
     And I select key action "Request Transaction Information" on WLM Alert Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     And I send Email Report on Email Report page
-    Then I assert that Alert status is "Pending"
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is "Pending"
 
     Examples:
       | user  |

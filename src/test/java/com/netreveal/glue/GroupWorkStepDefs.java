@@ -1551,7 +1551,7 @@ public class GroupWorkStepDefs {
 
     @When("I continue linking to existing Case with {string} reason and "
             + "{string} on Alert Details Page")
-    public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason,String actionOnSave) {
+    public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason, String actionOnSave) {
         alertDetailsManualPage.selectReason(reason);
         alertDetailsManualPage.selectPepType("Domestic");
         alertDetailsManualPage.chooseCheckbox("On Sanctions List");
@@ -1627,5 +1627,17 @@ public class GroupWorkStepDefs {
     public void iSendEmailReportOnEmailReportPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.sendGenericEmailReport();
+    }
+
+    @When("I search for the Case with {string} Case status")
+    public void iSearchForTheCaseWithCaseStatus(String caseStatus) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.caseStatusSearch(caseStatus);
+    }
+
+    @When("I select Link to Current Case mass action icon on All Alerts Page")
+    public void iSelectLinkToCurrentCaseMassActionIcon() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
 }
