@@ -2,7 +2,7 @@
 @Sprint1
 @SNBV8_380
 
-Feature: WLM S&P Screen Changes
+Feature: SNBV8-380 - WLM S&P Screen Changes
 
   Background:
     Given I open NetReveal Environment
