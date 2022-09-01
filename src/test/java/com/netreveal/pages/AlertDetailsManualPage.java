@@ -119,6 +119,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//tr[contains(@id,'EIM_AlertTasksrow')])[1]")
     private WebElement firstTaskResultRow;
 
+    @FindBy(xpath = "(//tr[contains(@id,'CaseTaskrow')])[1]")
+    private WebElement firstCaseTaskResultRow;
+
     @FindBy(xpath = "//td[contains(@class,'nextLast')]/a[contains(text(),'1')]")
     private WebElement firstResultPage;
 
@@ -988,6 +991,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             }
         }
         return found;
+    }
+
+    public boolean isCorrectCaseTaskPresent() {
+        waits.waitForProcessingToFinish(processingTable);
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            return false;
+        }
+        By locator = By.xpath("//a[contains(text(),'" + scenarioDataContainer.getValue("taskDescription") + "')]");
+        return utils.isElementPresent(locator);
     }
 
     public void clickFirstTaskDescription() {

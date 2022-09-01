@@ -1,0 +1,28 @@
+#mvn clean verify -Dcucumber.filter.tags="@56_RemoveTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+
+@Wlm
+@WlmAlerts
+@WlmTf
+@56_RemoveTask
+@TESTAUTOAI-663
+@JenkinsTest
+
+Feature: WLM - TF - 056 - Case - Remove Task from existing Case
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Specified user can Remove Task from existing Case
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I select the first available case on All Cases Page
+    And I navigate to "Tasks" tab on Case Details Page
+    And I add a Task if there is no Task added on Case Details Page
+    And I delete first task using trash icon on Case Details Page
+    Then I assert that task is deleted on Case Details Page
+    
+
+    Examples:
+      | user  |
+      | admin |

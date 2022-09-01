@@ -483,6 +483,13 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isTrue();
     }
 
+    @Then("^I assert that new Task is created on Case Details Page$")
+    public void iAssertThatNewTaskIsCreatedOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectCaseTaskPresent()).isTrue();
+    }
+
     @When("^I access first Task by clicking Task description on Alert Details Page$")
     public void iAccessFirstTaskByClickingTaskDescriptionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -523,6 +530,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isFalse();
+    }
+
+    @Then("^I assert that task is deleted on Case Details Page$")
+    public void iAssertThatTaskIsDeletedOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectCaseTaskPresent()).isFalse();
     }
 
     @When("^I navigate to \"(.*)\" Tab in Content Tab on Alert Details Page$")
