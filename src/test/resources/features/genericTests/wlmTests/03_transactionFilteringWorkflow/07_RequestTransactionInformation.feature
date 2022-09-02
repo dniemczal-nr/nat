@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@07_RequestTransactionInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
-@Wlm
-@WlmAlerts
-@WlmTf
+#@Wlm
+#@WlmAlerts
+#@WlmTf
 @07_RequestTransactionInformation
+@Ignore
 
 Feature: WLM - TF - 007 - Alert - Request Transaction Information
 
