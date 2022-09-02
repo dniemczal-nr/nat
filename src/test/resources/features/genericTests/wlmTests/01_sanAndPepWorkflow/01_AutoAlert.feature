@@ -5,12 +5,11 @@
 @WlmSanAndPep
 @01_AutoAlert
 @TESTAUTOAI-603
-@Test13
 
 Feature: WLM - S&P - 001 - Alert - Generate an Alert from data provided by BatchBridge Data Acquisition
 
   Background:
-    Given I open NetReveal Environment
+    #Given I open NetReveal Environment
     And I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
 
