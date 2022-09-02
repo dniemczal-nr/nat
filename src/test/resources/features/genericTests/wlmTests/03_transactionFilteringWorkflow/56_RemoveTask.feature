@@ -5,7 +5,6 @@
 @WlmTf
 @56_RemoveTask
 @TESTAUTOAI-663
-@JenkinsTest
 
 Feature: WLM - TF - 056 - Case - Remove Task from existing Case
 

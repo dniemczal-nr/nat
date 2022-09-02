@@ -5,7 +5,7 @@
 @WlmTf
 @20_Assign
 @TESTAUTOAI-627
-@JenkinsTest
+
 Feature: WLM - TF - 020 - Alert - Assign
 
   Background:

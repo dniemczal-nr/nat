@@ -5,7 +5,7 @@
 @WlmSanAndPep
 @14_UnlinkAction
 @TESTAUTOAI-616
-@JenkinsTest
+
 Feature: WLM - S&P - 014 - Alert - Unlink Action
 
   Background:

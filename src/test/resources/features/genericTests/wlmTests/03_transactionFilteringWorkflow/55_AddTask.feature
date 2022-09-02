@@ -5,7 +5,6 @@
 @WlmTf
 @55_AddTask
 @TESTAUTOAI-662
-@JenkinsTest
 
 Feature: WLM - TF - 055 - Case - Add Task to existing Case
 

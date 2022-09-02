@@ -5,7 +5,7 @@
 @WlmTf
 @18_AddDocument
 @TESTAUTOAI-625
-@JenkinsTest
+
 Feature: WLM - TF - 018 - Alert - Add Document
 
   Background:

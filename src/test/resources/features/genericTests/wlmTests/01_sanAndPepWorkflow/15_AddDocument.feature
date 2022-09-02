@@ -5,7 +5,7 @@
 @WlmSanAndPep
 @15_AddDocument
 @TESTAUTOAI-620
-@JenkinsTest
+
 Feature: WLM - S&P - 015 - Alert - Add Document
 
   Background:
