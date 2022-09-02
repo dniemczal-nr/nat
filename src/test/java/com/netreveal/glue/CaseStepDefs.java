@@ -221,6 +221,12 @@ public class CaseStepDefs {
         caseDetailsPage.selectRememberedAccount();
     }
 
+    @When("^I click link Another Transaction to the Case in Transactions tab on Transactions Page$")
+    public void iLinkTransactionToCurrentCaseInTransactionsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkTransactionToCaseArrow();
+    }
+
     @When("^I link Account To current Case in Accounts tab on Case Details Page$")
     public void iLinkAccountToCurrentCaseInAccountsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
