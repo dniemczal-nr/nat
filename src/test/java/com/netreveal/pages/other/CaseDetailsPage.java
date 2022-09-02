@@ -1570,6 +1570,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
     }
 
+    public boolean isAnyUnlinkIconVisible() {
+        return utils.isElementPresent(unlinkIcon);
+    }
+
     public String getCaseReason() {
         waits.waitForElementVisibility(caseReason);
         return (caseReason.getText());

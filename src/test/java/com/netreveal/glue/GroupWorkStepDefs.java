@@ -762,13 +762,13 @@ public class GroupWorkStepDefs {
     @Then("I assert that no Case is linked to the Minor Group on Minor Group Details Page")
     public void iAssertThatNoCaseIsLinkedToMinorGroupOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
-        assertThat(minorGroupDetailsPage.isAnyCaseLinkedToMinorGroup()).isFalse();
+        assertThat(minorGroupDetailsPage.isAnyUnlinkIconVisible()).isFalse();
     }
 
     @Then("I assert that at least one Case is linked to the Minor Group on Minor Group Details Page")
     public void iAssertThatAtListOneCaseIsLinkedToMinorGroupOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
-        assertThat(minorGroupDetailsPage.isAnyCaseLinkedToMinorGroup()).isTrue();
+        assertThat(minorGroupDetailsPage.isAnyUnlinkIconVisible()).isTrue();
     }
 
     @Then("^I assert that Card is linked to Case in Cards Tab on Case Details Page$")
