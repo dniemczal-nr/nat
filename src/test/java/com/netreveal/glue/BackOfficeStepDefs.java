@@ -395,14 +395,14 @@ public class BackOfficeStepDefs {
         caseDetailsPage.selectFirstCase();
     }
 
-    @When("I unlink all Accounts from Case on Case Details Page")
+    @When("I unlink all listed entities from Case on Case Details Page")
     public void iUnlinkAllAccountsFromCaseOnCaseDetailsPage() {
         caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickAllUnlinkIcons();
     }
 
-    @Then("I assert that no account is linked to the Case on Case Details Page")
-    public void iAssertThatNoCaseIsLinkedToMinorGroupOnMinorGroupDetailsPage() {
+    @Then("I assert that no entity is linked to case on the current entity view on Case Details Page")
+    public void iAssertThatNoEntityIsLinkedToCaseOnCurrentEntityViewOnCaseDetailsPage() {
         caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAnyUnlinkIconVisible()).isFalse();
     }
