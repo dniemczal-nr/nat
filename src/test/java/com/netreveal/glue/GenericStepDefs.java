@@ -959,7 +959,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
                 + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
                 + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
-                + fieldName + "' and text()='" + value + "']  | .//div[@class='"
+                + fieldName + "' and text()='" + value + "'] | .//div[@class='"
                 + fieldName + "' and text()='" + value + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
