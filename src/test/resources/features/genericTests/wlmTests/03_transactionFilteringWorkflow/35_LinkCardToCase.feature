@@ -36,7 +36,7 @@ Feature: WLM - TF - 035 - Case - Link Card to Case
     And I search all Cards on Cards Page
     And I get first available Card Number on Cards Page
     And I select first available Card checkbox on Cards Page
-    And I link Card to existing Case on Card Details Page
+    And I link Card to existing Case on Cards Page (mass action)
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Cards" Tab in Entities Tab on Case Details Page
     Then I assert that Card is linked to Case in Cards Tab on Case Details Page

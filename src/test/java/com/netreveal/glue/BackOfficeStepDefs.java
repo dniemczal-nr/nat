@@ -8,6 +8,7 @@ import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.AccountDetailsPage;
 import com.netreveal.pages.other.AssociatedPartyDetailsPage;
 import com.netreveal.pages.other.CardDetailsPage;
+import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.CustomerDetailsPage;
 import com.netreveal.pages.other.EmployeeDetailsPage;
 import com.netreveal.pages.other.TransactionDetailsPage;
@@ -23,6 +24,7 @@ public class BackOfficeStepDefs {
     private AssociatedPartiesPage associatedPartiesPage;
     private CardDetailsPage cardDetailsPage;
     private CardsPage cardsPage;
+    private CaseDetailsPage caseDetailsPage;
     private CustomerDetailsPage customerDetailsPage;
     private CustomersPage customersPage;
     private EmployeeDetailsPage employeeDetailsPage;
@@ -388,6 +390,15 @@ public class BackOfficeStepDefs {
     public void iSelectFirstAvailableCardCheckboxOnCardsPage() {
         cardsPage = CardsPage.initCardsPage();
         cardsPage.selectFirstCheckbox();
+    }
+
+    @When("^I link Card to existing Case on Cards Page \\(mass action\\)$")
+    public void iLinkCardToExistingCaseOnCardsPage() {
+        cardsPage = CardsPage.initCardsPage();
+        cardsPage.clickLinkCardToExistingCaseMassActionButton();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.findCaseById("%0%");
+        caseDetailsPage.selectFirstCase();
     }
 
     @When("^I link Card to current Case \\(mass action\\) on Cards Page$")
@@ -1083,7 +1094,7 @@ public class BackOfficeStepDefs {
     @When("^I link Card to existing Case on Card Details Page$")
     public void iLinkCardToExistingCaseOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
-        cardDetailsPage.clickMainActionButtonWithOption("Link selected cards(s) to an existing case");
+        cardDetailsPage.clickMainActionButtonWithOption("Link entity to new case");
         cardDetailsPage.findCaseById("%0%");
         cardDetailsPage.getFirstCaseName();
         cardDetailsPage.selectFirstCase();
