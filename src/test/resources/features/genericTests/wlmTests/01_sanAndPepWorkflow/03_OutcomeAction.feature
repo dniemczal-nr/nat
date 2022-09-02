@@ -6,7 +6,7 @@
 @03_OutcomeAction
 @TESTAUTOAI-607
 
-Feature: WLM - S&P - 003 - Alert - set Alert as Disproved by Outcome action
+Feature: WLM - S&P - 003 - Alert - Set Alert as Disproved by Outcome action
 
   Background:
     Given I open NetReveal Environment

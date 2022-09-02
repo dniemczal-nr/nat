@@ -61,6 +61,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         utils.selectElementByVisibleText(orgUnit, createCase.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementToBeClickableAndClick(dueDate);
+        waits.waitForElementVisibility(todayButton);
         waits.waitForElementToBeClickableAndClick(todayButton);
         waits.waitForElementInvisibility(todayButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -73,6 +74,7 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         description.sendKeys(createCase.getDescription());
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementToBeClickableAndClick(dueDate);
+        waits.waitForElementVisibility(todayButton);
         waits.waitForElementToBeClickableAndClick(todayButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
