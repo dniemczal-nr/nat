@@ -31,5 +31,4 @@ Feature: Project Specific - 156 - QC CDD workflow - "Recommend to Reject" and "C
 
     Examples:
       | user         | id    | status action       | status              | key actions                      |
-      | cdd-test3-l5 | CDDR% | Close Reject        | Recommend to Reject | Recommend to Reject: Key Actions |
       | cdd-test3-l5 | CDDR% | Recommend to Reject | Under Investigation | Under Investigation: Key Actions |
