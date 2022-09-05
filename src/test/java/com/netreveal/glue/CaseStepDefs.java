@@ -456,6 +456,13 @@ public class CaseStepDefs {
         caseDetailsPage.linkAssociatedPartyIfThereIsNoAssociatedPartyLinked();
     }
 
+    @When("^I link Associated Party to current Case on Case Details Page$")
+    public void iLinkAssociatedPartyToCurrentCaseOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickPersonIconToLinkAssociatedParty();
+        caseDetailsPage.searchAndlinkAssociatedParty();
+    }
+
     @When("^I add a note on Case Details Page$")
     public void iAddANoteOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

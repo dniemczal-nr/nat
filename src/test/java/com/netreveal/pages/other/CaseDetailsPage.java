@@ -1233,6 +1233,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
     }
 
+    public void searchAndlinkAssociatedParty() {
+        waits.waitForElementVisibility(associatedPartyNameField);
+        associatedPartyNameField.clear();
+        associatedPartyNameField.sendKeys("%A%");
+        searchButton.click();
+        selectAssociatedParty();
+    }
+
     public void clickAddNoteButton() {
         waits.waitForElementToBeClickableAndClick(addNoteButton);
     }
