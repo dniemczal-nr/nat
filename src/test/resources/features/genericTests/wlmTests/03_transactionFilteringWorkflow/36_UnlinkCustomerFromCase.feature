@@ -11,7 +11,7 @@ Feature: WLM - TF - 036 - Case - Unlink Customer from Case
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Unlink Customer from Case on Entities->Accounts tab on Case Details Page
+  Scenario Outline: Unlink Customer from Case on Subject->Customers tab on Case Details Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
