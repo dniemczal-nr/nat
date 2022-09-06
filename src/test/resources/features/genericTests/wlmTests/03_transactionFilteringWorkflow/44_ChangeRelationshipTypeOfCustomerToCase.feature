@@ -5,6 +5,7 @@
 @WlmTf
 @44_ChangeRelationshipTypeOfCustomerToCase
 @TESTAUTOAI-643
+@JenkinsBG
 
 Feature: WLM - TF - 044 - Case - Change Relationship Type of Customer to Case
 

@@ -5,6 +5,7 @@
 @WlmTf
 @38_UnlinkTransactionFromCase
 @TESTAUTOAI-638
+@JenkinsBG
 
 Feature: WLM - TF - 038 - Case - Unlink Transaction from Case
 

@@ -348,10 +348,22 @@ public class CaseStepDefs {
         caseDetailsPage.selectRememberedAssociatedParty();
     }
 
+    @When("I Generate Correspondence using {string} template for selected Customer on Case Details Page")
+    public void iGenerateCorrespondenceUsingTemplateForSelectedCustomerOnCaseDetailsPage(String template) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.generateCorrespondence(template);
+    }
+
     @Then("^I assert that remembered Customer is not present on Case Details Page$")
     public void iAssertThatRememberedCustomerIsNotPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isRememberedCustomerPresent()).isFalse();
+    }
+
+    @Then("I assert that new Correspondence with {string} template is generated on Case Details Page")
+    public void iAssetThatNewCorrespondenceWithTemplateIsGeneratedOnCaseDetailsPage(String template) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCorrespondenceDisplayed(template)).isTrue();
     }
 
     @When("^I get first Customer name on Case Details Page$")

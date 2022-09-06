@@ -196,6 +196,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             + "[contains(text(),'Correspondent Banking')]")
     private WebElement typeSubTypeDropdownSelectedOptionAmlCb;
 
+    @FindBy(xpath = "//span[contains(@id, 'Correspondence')]/img")
+    private WebElement generateCorrespondenceButton;
+
     @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')]"
             + "[contains(text(),'Suspicious Activity')]")
     private WebElement typeSubTypeDropdownSelectedOptionAmlSa;
@@ -880,6 +883,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
+    public boolean isCorrespondenceDisplayed(String template) {
+        return utils.isElementPresent(By.xpath("//span[contains(text(),'" + template + "')]"));
+    }
+
     public void clickPersonIconToLinkCustomer() {
         waits.waitForElementToBeClickableAndClick(personIconLinkCustomer);
     }
@@ -1131,6 +1138,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickFirstUnlinkButton() {
         waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
+    }
+
+    public void generateCorrespondence(String template) {
+        waits.waitForElementToBeClickableAndClick(generateCorrespondenceButton);
+        By radioButtonPath = By.xpath("//input[@type='radio']/following-sibling::label[contains(text(), '"
+                + template + "')]");
+        waits.waitForElementToBeClickableAndClick(radioButtonPath);
+        waits.waitForElementToBeClickableAndClick(continueButton);
     }
 
     public void getFirstAccountId() {

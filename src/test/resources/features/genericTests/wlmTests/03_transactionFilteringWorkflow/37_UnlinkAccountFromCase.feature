@@ -5,6 +5,7 @@
 @WlmTf
 @37_UnlinkAccountFromCase
 @TESTAUTOAI-637
+@JenkinsBG
 
 Feature: WLM - TF - 037 - Case - Unlink Account from Case
 

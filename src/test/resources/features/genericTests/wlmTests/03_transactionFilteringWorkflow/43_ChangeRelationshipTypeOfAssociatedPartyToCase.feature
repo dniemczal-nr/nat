@@ -5,6 +5,7 @@
 @WlmTf
 @43_ChangeRelationshipTypeOfAssociatedPartyToCase
 @TESTAUTOAI-642
+@JenkinsBG
 
 Feature: WLM - TF - 043 - Case - Change Relationship Type Of Associated Party to Case
 
