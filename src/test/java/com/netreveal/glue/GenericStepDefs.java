@@ -2299,4 +2299,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath).click();
     }
+
+    @When("I \"(.*)\" link with title: \"(.*)\"$")
+    public void iLinkWithTitle(String title, String fieldText ) {
+        if (fieldText == "see") {
+            By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
+            waits.waitForElementVisibility(elementXpath);
+            driver.findElement(elementXpath);
+        }
+        if (fieldText == "donotsee") {
+            String xpath = "//a[contains(@title,'" + title + "')]";
+            driver.findElements(By.xpath(xpath)).isEmpty();
+        }
+    }
 }
