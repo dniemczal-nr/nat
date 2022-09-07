@@ -754,7 +754,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedTypeSubTypePresent() {
-        String path = "//span[contains(@class,'TypeSubType')][contains(text(),'"
+        String path = "//span[contains(@class,'TypeSubType')]/span[contains(text(),'"
                 + scenarioDataContainer.getValue("typeSubType") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }

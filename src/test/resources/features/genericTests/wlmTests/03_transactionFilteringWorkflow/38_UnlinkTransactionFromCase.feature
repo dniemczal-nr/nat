@@ -24,7 +24,7 @@ Feature: WLM - TF - 038 - Case - Unlink Transaction from Case
     And I select the first available case on All Cases Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Transactions" Tab in Entities Tab on Case Details Page
-    And I click ink Another Transaction to the Case in Transactions tab on Transactions Page
+    And I click link Another Transaction to the Case in Transactions tab on Transactions Page
     And I search all Transactions on Transactions Page
     And I get first available Transactions Id on Transactions Page
     And I select first available Transactions checkbox on Transactions Page
