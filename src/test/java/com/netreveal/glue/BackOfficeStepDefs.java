@@ -396,7 +396,7 @@ public class BackOfficeStepDefs {
     }
 
     @When("I unlink all listed entities from Case on Case Details Page")
-    public void iUnlinkAllAccountsFromCaseOnCaseDetailsPage() {
+    public void iUnlinkAllListedEntitiesFromCaseOnCaseDetailsPage() {
         caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickAllUnlinkIcons();
     }
