@@ -19,6 +19,7 @@ Feature: WLM - TF - 032 - Case - Link Customer to Case
       | field         | value                 |
       | Type/Sub-Type | Transaction Filtering |
       | Date From     | 01/05/2009            |
+      | Status        | Under Investigation   |
     And I select the first available case on All Cases Page
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     And I link Customer to current Case in Customers tab on Case Details Page

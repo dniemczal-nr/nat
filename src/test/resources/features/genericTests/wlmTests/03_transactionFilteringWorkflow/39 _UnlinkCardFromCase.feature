@@ -20,6 +20,7 @@ Feature: WLM - TF - 039 - Case - Unlink Card from Case
       | field         | value                 |
       | Type/Sub-Type | Transaction Filtering |
       | Date From     | 01/05/2009            |
+      | Status        | Under Investigation   |
     And I select the first available case on All Cases Page
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Cards" Tab in Entities Tab on Case Details Page
