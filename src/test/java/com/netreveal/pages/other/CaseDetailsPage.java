@@ -740,7 +740,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToAttachFileFields() {
-        String fileName = "BEAST.png";
+        String fileName = "BEAST.jpg";
         scenarioDataContainer.putValue("documentName", fileName);
         File file = new File("TestFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();

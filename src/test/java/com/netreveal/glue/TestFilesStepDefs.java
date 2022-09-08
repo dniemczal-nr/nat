@@ -163,13 +163,13 @@ public class TestFilesStepDefs {
 
     @When("I put new date in endofday file on BATCH server")
     public void iPutNewDateInEndofdayFileOnBatchServer() {
-        String filePath = Config.getBeastTestFilesFolderPath() + "/" + "endofday.txt";
-        testFilesSupplier.createNewFile(filePath, utils.getVariable("CURRENTDAY"));
+        String filePath = Config.getBeastTestFilesFolderPath();
+        testFilesSupplier.createNewFile(filePath,"endofday.txt", utils.getVariable("CURRENTDAY"));
         remoteServerConnection.putFileInRemoteDirectory(filePath, Config.getAcquisitionFolderOnBatchServerPath());
     }
 
     @Then("I remove new created EntityType {} test file")
     public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
-        testFilesSupplier.removeFileFromLocalDirectory(entityType, utils.getVariable("NEW_TEST_FILE_NAME"));
+        testFilesSupplier.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("NEW_TEST_FILE_NAME"));
     }
 }

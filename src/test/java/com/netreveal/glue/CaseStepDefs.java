@@ -3,6 +3,8 @@ package com.netreveal.glue;
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.TestFilesSupplier;
+import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -20,6 +22,7 @@ public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
+    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
@@ -735,5 +738,15 @@ public class CaseStepDefs {
     public void iWaitRefreshAndCheckStatus(String statusName) throws Throwable {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.iWaitRefreshAndCheckStatus(statusName);
+    }
+
+    @When("I create test file {string} in deafult test files directory")
+    public void iCreateTestFileInDefaultTestFilesDirectory(String fileName) {
+        testFilesSupplier.createNewFile(Config.getBeastTestFilesFolderPath(), fileName, "t");
+    }
+
+    @Then("I remove test file from default test files directory")
+    public void iRemoveTestFileFromDefaultTestFilesDirectory(String fileName) {
+        testFilesSupplier.removeFileFromLocalDirectory(Config.getBeastTestFilesFolderPath(), fileName);
     }
 }
