@@ -37,8 +37,8 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(xpath = "//div[contains(@id,'datepicker')]//button[contains(text(),'Today')]")
     private WebElement todayButton;
 
-    @FindBy(xpath = "(//div[contains(@id, 'datepicker')]//td[contains(@class, 'week')]//a[contains(text(),'1')])[1]")
-    private WebElement anyCalendarDayButton;
+    @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
+    private WebElement todayHighlightedCalendarDayButton;
 
     public void fillCreateCaseFieldsAml(CreateCase createCase) {
         waits.waitForElementVisibility(name);
@@ -64,8 +64,8 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         utils.selectElementByVisibleText(orgUnit, createCase.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementToBeClickableAndClick(dueDate);
-        waits.waitForElementToBeClickableAndClick(anyCalendarDayButton);
-        waits.waitForElementInvisibility(anyCalendarDayButton);
+        waits.waitForElementToBeClickableAndClick(todayHighlightedCalendarDayButton);
+        waits.waitForElementInvisibility(todayHighlightedCalendarDayButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 

@@ -1226,10 +1226,10 @@ public class GroupWorkStepDefs {
         assertThat(allCasesPage.isFirstPresentCaseAssignToUser(user)).isTrue();
     }
 
-    @When("^I select group \"(.*)\" to whom the Case will be assigned on Case Details Page$")
-    public void iSelectGroupToWhomTheCaseWillBeAssignedOnCaseDetailsPage(String user) {
+    @When("^I select user \"(.*)\" to whom the Case will be assigned on Case Details Page$")
+    public void iSelectUserToWhomTheCaseWillBeAssignedOnCaseDetailsPage(String user) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.selectGroupToWhomCaseWillBeAssigned(user);
+        caseDetailsPage.selectUserToWhomCaseWillBeAssigned(user);
     }
 
     @Then("^I assert that Case status is assigned to \"([^\"]*)\" on Case Details Page$")

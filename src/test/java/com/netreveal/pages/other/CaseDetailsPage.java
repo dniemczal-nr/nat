@@ -77,7 +77,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement previousNextButton;
 
     @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
-    private WebElement groupNameButton;
+    private WebElement userNameButton;
 
     @FindBy(xpath = "//span[contains(@id,'AttachFile')]/img")
     private WebElement attachFileButton;
@@ -228,7 +228,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement minorGroupNameField;
 
     @FindBy(xpath = "//input[contains(@id,'userName')]")
-    private WebElement groupNameField;
+    private WebElement userNameField;
 
     @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
     private WebElement documentNameField;
@@ -667,12 +667,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
     }
 
-    public void selectGroupToWhomCaseWillBeAssigned(String groupName) {
-        String name = "%" + groupName + "%";
-        groupNameField.clear();
-        groupNameField.sendKeys(name);
+    public void selectUserToWhomCaseWillBeAssigned(String userName) {
+        String name = "%" + userName + "%";
+        userNameField.clear();
+        userNameField.sendKeys(name);
         waits.waitForElementToBeClickableAndClick(searchButton);
-        waits.waitForElementToBeClickableAndClick(groupNameButton);
+        waits.waitForElementToBeClickableAndClick(userNameButton);
     }
 
     public boolean isCaseAssignToUser(String user) {
@@ -1376,9 +1376,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             default:
                 break;
         }
-        waits.waitForElementVisibility(groupNameField);
-        groupNameField.clear();
-        groupNameField.sendKeys("%" + user + "%");
+        waits.waitForElementVisibility(userNameField);
+        userNameField.clear();
+        userNameField.sendKeys("%" + user + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(firstGroupNameButton);
     }
