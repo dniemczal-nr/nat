@@ -805,6 +805,14 @@ public class GroupWorkStepDefs {
         minorGroupDetailsPage.selectFirstAvailableCase();
     }
 
+    @When("^I add a note on All Cases Page \\(mass action\\)$")
+    public void iAddANoteOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAddNoteButton();
+        caseDetailsPage.fillRequiredToAddNoteFields();
+        caseDetailsPage.clickSaveNote();
+    }
+
     @When("^I search Cases assigned to \"(.*)\" on Minor Group Details Page$")
     public void iSearchCasesAssignedToOnMinorGroupDetailsPage(String assignment) {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();

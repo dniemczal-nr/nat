@@ -52,7 +52,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//span[contains(text(),'Save') and contains(@id,'SummaryNote')]")
+    @FindBy(xpath = "//span[contains(text(),'Save') and contains(@id,'AddNotes')]")
     private WebElement saveNoteButton;
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
