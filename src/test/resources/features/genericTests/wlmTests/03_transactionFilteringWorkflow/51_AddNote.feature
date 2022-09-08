@@ -23,15 +23,9 @@ Feature: WLM - TF - 051 - Case - Add Note to The Case
       | Type/Sub-Type     | Transaction Filtering |
       | Organization Unit | Group                 |
     Then I see successfully created Case on case Details Page
-    When I click key action type: "Assign" on Case Details Page
-    And I select user "TF Supervisor" to whom the Case will be assigned on Case Details Page
-    And I continue action choosing reason "<reason>" on Case Details Page
-    And I enter the comment on Action Comment Section on Case Details Page
-    Then I assert that Case status is assigned to "TF Supervisor" on Case Details Page
+    When I add a note on Case Details Page
+    Then I assert that correct note is present on Case Details Page
 
     Examples:
-      | user  | reason                           |
-      | admin | Case Officer Absent              |
-      | admin | Case Officer Left                |
-      | admin | Case Officer return from absence |
-      | admin | Change in responsibility         |
+      | user  |
+      | admin |

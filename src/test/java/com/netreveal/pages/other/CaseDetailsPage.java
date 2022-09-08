@@ -52,6 +52,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//span[contains(text(),'Save') and contains(@id,'SummaryNote')]")
+    private WebElement saveNoteButton;
+
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -109,7 +112,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'MainActionButton')][contains(text(),'Link to Current Case')]")
     private WebElement mainActionButtonLinkToCurrentCase;
 
-    @FindBy(xpath = "//span[contains(@id,'AddNote')]/img[contains(@alt,'New Note')]")
+    @FindBy(xpath = "(//span[contains(@id,'AddNote')]/img[contains(@alt,'Add Note')])[1]")
     private WebElement addNoteButton;
 
     @FindBy(xpath = "(//td[contains(@class,'Results')]/a)[1]")
@@ -311,7 +314,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(@class,'CARD_NUMBER')]/a)[1]")
     private WebElement firstCardNumber;
 
-    @FindBy(xpath = "(//tr[contains(@id,'ContentNotes')])[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'SummaryNotes')])[1]")
     private WebElement firstNote;
 
     @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img")
@@ -606,6 +609,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void clickSaveNote() {
+        waits.waitForElementToBeClickableAndClick(saveNoteButton);
     }
 
     public void searchAlertInStatusUsingSubsearcher(String status) {

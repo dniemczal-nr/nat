@@ -483,7 +483,7 @@ public class CaseStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickAddNoteButton();
         caseDetailsPage.fillRequiredToAddNoteFields();
-        caseDetailsPage.clickSave();
+        caseDetailsPage.clickSaveNote();
     }
 
     @Then("^I assert that correct note is present on Case Details Page$")
