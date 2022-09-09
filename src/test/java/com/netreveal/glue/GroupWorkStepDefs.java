@@ -629,6 +629,15 @@ public class GroupWorkStepDefs {
         allCasesPage.storeCaseId();
     }
 
+    @When("^I send Notification to \"(.*)\" on All Cases Page$")
+    public void iSendNotificationToOnCaseDetailsPage(String user) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickSendNotificationIcon();
+        caseDetailsPage.selectUserToWhomNotificationWillBeSent(user);
+        caseDetailsPage.fillNotificationMessage();
+        caseDetailsPage.clickSend();
+    }
+
     @When("^I store first available Case Name on All Cases Page$")
     public void iGetFirstAvailableCaseNameOnCaseDetailsPage() {
         allCasesPage = allCasesPage.initAllCasesPage();

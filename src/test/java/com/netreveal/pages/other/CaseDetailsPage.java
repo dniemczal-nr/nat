@@ -116,7 +116,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement addNoteButton;
 
     @FindBy(xpath = "(//td[contains(@class,'Results')]/a)[1]")
-    private WebElement firstGroupNameButton;
+    private WebElement firstUserNameButton;
 
     @FindBy(xpath = "//span[contains(@id,'Send')]")
     private WebElement sendButton;
@@ -1387,7 +1387,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         userNameField.clear();
         userNameField.sendKeys("%" + user + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
-        waits.waitForElementToBeClickableAndClick(firstGroupNameButton);
+        waits.waitForElementToBeClickableAndClick(firstUserNameButton);
     }
 
     public void fillNotificationMessage() {
