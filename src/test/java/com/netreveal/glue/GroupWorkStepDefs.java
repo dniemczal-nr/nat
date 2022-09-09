@@ -617,6 +617,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.choosePersonalOptionOfNewAssociatedParty();
     }
 
+    @When("^I create new Personal Associated Party in Subject tab on Case Details Page$")
+    public void iCreateNewPersonalAssociatedPartyInSubjectTabOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickCreateNewAssociatedPartyArrowOnCase();
+        alertDetailsManualPage.choosePersonalOptionOfNewAssociatedPartyOnCase();
+    }
+
     @When("^I fill required fields and save to create a new Personal Associated Party on Alert Details Page$")
     public void iFillRequiredFieldsAndSaveToCreateANewPersonalAssociatedPartyOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();

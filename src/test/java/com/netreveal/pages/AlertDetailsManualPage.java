@@ -167,8 +167,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'CreateNewParty')]/span/img")
     private WebElement createNewAssociatedPartyArrow;
 
+    @FindBy(xpath = "//a[contains(@id,'CaseAssocParties_LinkNewParty')]/span/img")
+    private WebElement createNewAssociatedPartyArrowOnCase;
+
     @FindBy(xpath = "//span[contains(@id,'CreateNewParty')][contains(text(),'Personal')]")
     private WebElement personalOptionOfNewAssociatedParty;
+
+    @FindBy(xpath = "//span[contains(@id,'CreatePersonalEIM_CaseAssocParties')][contains(text(),'Personal')]")
+    private WebElement personalOptionOfNewAssociatedPartyOnCase;
 
     @FindBy(xpath = "//span[contains(text(),'New Associated Party')]")
     private WebElement newAssociatedPartyHeader;
@@ -917,12 +923,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void navigateToWlmTab(String tabName) {
-        String path = "//div[contains(@id,'WLM_Archived')]//a[contains(text(),'" + tabName + "')]";
+        String path = "//div[contains(@id,'WLM')]//a[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     public void navigateToWlmSlTab(String tabName) {
-        String path = "//div[contains(@id,'WLM_AlertDetails')]//a[contains(text(),'" + tabName + "')]";
+        String path = "//div[contains(@id,'WLM')]//a[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1097,12 +1103,25 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
+    public void navigateToSpecifiedTabInCaseSubjectsTab(String tabName) {
+        String path = "//a[contains(@id,'Alert')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
     public void clickCreateNewAssociatedPartyArrow() {
         waits.waitForElementToBeClickableAndClick(createNewAssociatedPartyArrow);
     }
 
+    public void clickCreateNewAssociatedPartyArrowOnCase() {
+        waits.waitForElementToBeClickableAndClick(createNewAssociatedPartyArrowOnCase);
+    }
+
     public void choosePersonalOptionOfNewAssociatedParty() {
         waits.waitForElementToBeClickableAndClick(personalOptionOfNewAssociatedParty);
+    }
+
+    public void choosePersonalOptionOfNewAssociatedPartyOnCase() {
+        waits.waitForElementToBeClickableAndClick(personalOptionOfNewAssociatedPartyOnCase);
     }
 
     public void fillRequiredToCreateAssociatedPartyField() {
@@ -1941,7 +1960,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedWlmBatchDocumentRemovedInAudit() {
-        String path = "//tr[contains(@id,'AuditLogs')][1]//span[contains(text(),'Remove document')]";
+        String path = "//tr[contains(@id,'AuditLog')][1]//span[contains(text(),'Remove document')]";
         waits.waitForProcessingToFinish(processingTable);
         return utils.isElementPresent(By.xpath(path));
     }
