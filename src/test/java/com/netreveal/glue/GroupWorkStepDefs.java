@@ -483,6 +483,13 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isTrue();
     }
 
+    @Then("^I assert that new Task is created on Case Details Page$")
+    public void iAssertThatNewTaskIsCreatedOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectCaseTaskPresent()).isTrue();
+    }
+
     @When("^I access first Task by clicking Task description on Alert Details Page$")
     public void iAccessFirstTaskByClickingTaskDescriptionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -523,6 +530,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isFalse();
+    }
+
+    @Then("^I assert that task is deleted on Case Details Page$")
+    public void iAssertThatTaskIsDeletedOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectCaseTaskPresent()).isFalse();
     }
 
     @When("^I navigate to \"(.*)\" Tab in Content Tab on Alert Details Page$")
@@ -1182,8 +1196,16 @@ public class GroupWorkStepDefs {
 
     @Then("^I assert that remembered document is deleted on WLM Batch Alert Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentPresent()).isFalse();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        alertDetailsManualPage.navigateToWlmTab("Audit Log");
+        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentRemovedInAudit()).isTrue();
+    }
+
+    @Then("^I assert that remembered document is deleted on WLM SL Alert Details Page$")
+    public void iAssertThatRememberedDocumentIsDeletedOnWlmSlAlertDetailsPage() {
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        alertDetailsManualPage.navigateToWlmSlTab("Audit Log");
+        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentRemovedInAudit()).isTrue();
     }
 
     @When("^I attach document on Alert Details Page$")
@@ -1686,7 +1708,7 @@ public class GroupWorkStepDefs {
 
     @When("I continue linking to existing Case with {string} reason and "
             + "{string} on Alert Details Page")
-    public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason,String actionOnSave) {
+    public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason, String actionOnSave) {
         alertDetailsManualPage.selectReason(reason);
         alertDetailsManualPage.selectPepType("Domestic");
         alertDetailsManualPage.chooseCheckbox("On Sanctions List");
@@ -1770,5 +1792,17 @@ public class GroupWorkStepDefs {
     public void iSendEmailReportOnEmailReportPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.sendGenericEmailReport();
+    }
+
+    @When("I search for the Case with {string} Case status")
+    public void iSearchForTheCaseWithCaseStatus(String caseStatus) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.caseStatusSearch(caseStatus);
+    }
+
+    @When("I select Link to Current Case mass action icon on All Alerts Page")
+    public void iSelectLinkToCurrentCaseMassActionIcon() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
 }
