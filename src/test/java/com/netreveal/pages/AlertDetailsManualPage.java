@@ -2000,6 +2000,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(linkToExistingCaseKeyActionButton);
                 break;
             case "Link to New Case":
+                WebElement keyActionsLinkNewCase =
+                        driver.findElement(By.xpath("//div[contains(@class, 'collapsibleButtonsOut')]"));
+                Actions actionLinkNewCase = new Actions(driver);
+                actionLinkNewCase.moveToElement(keyActionsLinkNewCase).perform();
                 keyAction(linkToNewCaseKeyActionButton);
                 break;
             case "Close as Suspicious":

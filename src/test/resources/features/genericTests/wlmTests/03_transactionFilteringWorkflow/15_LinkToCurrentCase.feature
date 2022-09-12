@@ -5,7 +5,7 @@
 @WlmTf
 @13_WlmTFLinkToCurrentCase
 
-Feature: WLM - TF - Alert - 13 - Link Alert to Current Case
+Feature: WLM - TF - 15 - Alert - Link Alert to Current Case
 
   Background:
     Given I open NetReveal Environment

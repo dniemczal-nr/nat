@@ -629,10 +629,23 @@ public class GroupWorkStepDefs {
         allCasesPage.storeCaseId();
     }
 
+    @When("I store the Alternative Case ID on Case Details Page")
+    public void iStoreTheAlternativeCaseIdOnCaseDeatialsPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.storeAltCaseId();
+    }
+
     @When("I search for stored Case ID on All Cases Page")
     public void iSearchForStoredCaseIdOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.fillCaseIdField(allCasesPage.scenarioDataContainer.getValue("CASE_ID"));
+        allCasesPage.clickSearch();
+    }
+
+    @When("I search for stored Alternative Case ID on All Cases Page")
+    public void iSearchForStoredAlternativeCaseIdOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillAlternativeCaseIdField(allCasesPage.scenarioDataContainer.getValue("altCaseID "));
         allCasesPage.clickSearch();
     }
 

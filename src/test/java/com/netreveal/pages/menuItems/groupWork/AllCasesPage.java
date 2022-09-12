@@ -147,6 +147,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
 
+    @FindBy(xpath = "//input[contains(@id, 'AlternateCaseId')]")
+    private WebElement altCaseIdField;
+
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
     }
@@ -239,6 +242,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void storeCaseId() {
         scenarioDataContainer.putValue("CASE_ID", firstAvailableCaseId.getText());
         System.out.println("Stored CASE ID: " + firstAvailableCaseId.getText());
+    }
+
+    public void storeAltCaseId() {
+        waits.waitForElementVisibility(altCaseIdField);
+        scenarioDataContainer.putValue("altCaseID", altCaseIdField.getText());
+        System.out.println("Stored altCaseID: " + altCaseIdField.getText());
     }
 
     public void clickLinkCaseToNewMinorGroupButton() {
@@ -475,6 +484,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void fillCaseIdField(String caseId) {
         caseIdField.clear();
         caseIdField.sendKeys(caseId);
+    }
+
+    public void fillAlternativeCaseIdField(String altCaseId) {
+        altCaseIdField.clear();
+        altCaseIdField.sendKeys(altCaseId);
     }
 
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {
