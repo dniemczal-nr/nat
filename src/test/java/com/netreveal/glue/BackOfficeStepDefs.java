@@ -5,13 +5,7 @@ import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
-import com.netreveal.pages.other.AccountDetailsPage;
-import com.netreveal.pages.other.AssociatedPartyDetailsPage;
-import com.netreveal.pages.other.CardDetailsPage;
-import com.netreveal.pages.other.CaseDetailsPage;
-import com.netreveal.pages.other.CustomerDetailsPage;
-import com.netreveal.pages.other.EmployeeDetailsPage;
-import com.netreveal.pages.other.TransactionDetailsPage;
+import com.netreveal.pages.other.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -399,6 +393,18 @@ public class BackOfficeStepDefs {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.findCaseById("%0%");
         caseDetailsPage.selectFirstCase();
+    }
+
+    @When("I unlink all listed entities from Case on Case Details Page")
+    public void iUnlinkAllListedEntitiesFromCaseOnCaseDetailsPage() {
+        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAllUnlinkIcons();
+    }
+
+    @Then("I assert that no entity is linked to case on the current entity view on Case Details Page")
+    public void iAssertThatNoEntityIsLinkedToCaseOnCurrentEntityViewOnCaseDetailsPage() {
+        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAnyUnlinkIconVisible()).isFalse();
     }
 
     @When("^I link Card to current Case \\(mass action\\) on Cards Page$")
