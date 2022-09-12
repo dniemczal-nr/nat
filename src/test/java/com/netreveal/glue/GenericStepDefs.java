@@ -2302,12 +2302,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("I \"(.*)\" link with title: \"(.*)\"$")
     public void iLinkWithTitle(String title, String fieldText ) {
-        if (fieldText == "see") {
+        if (fieldText.equals("see")) {
             By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
             waits.waitForElementVisibility(elementXpath);
             driver.findElement(elementXpath);
         }
-        if (fieldText == "donotsee") {
+        if (fieldText.equals("donotsee")) {
             String xpath = "//a[contains(@title,'" + title + "')]";
             driver.findElements(By.xpath(xpath)).isEmpty();
         }
