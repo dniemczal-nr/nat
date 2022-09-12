@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.myWork.myCases;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.CreateCase;
+import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -64,7 +65,15 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         utils.selectElementByVisibleText(orgUnit, createCase.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementToBeClickableAndClick(dueDate);
-        waits.waitForElementToBeClickableAndClick(todayHighlightedCalendarDayButton);
+        int i = 0;
+        while (i < 5) {
+            try {
+                waits.waitForElementToBeClickableAndClick(todayHighlightedCalendarDayButton);
+                i = 5;
+            } catch (ElementClickInterceptedException e) {
+                i++;
+            }
+        }
         waits.waitForElementInvisibility(todayHighlightedCalendarDayButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
