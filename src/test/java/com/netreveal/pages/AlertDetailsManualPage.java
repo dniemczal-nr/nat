@@ -119,6 +119,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//tr[contains(@id,'EIM_AlertTasksrow')])[1]")
     private WebElement firstTaskResultRow;
 
+    @FindBy(xpath = "(//tr[contains(@id,'CaseTaskrow')])[1]")
+    private WebElement firstCaseTaskResultRow;
+
     @FindBy(xpath = "//td[contains(@class,'nextLast')]/a[contains(text(),'1')]")
     private WebElement firstResultPage;
 
@@ -922,6 +925,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
+    public void navigateToWlmTab(String tabName) {
+        String path = "//div[contains(@id,'WLM_Archived')]//a[contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
     public void navigateToWlmSlTab(String tabName) {
         String path = "//div[contains(@id,'WLM_AlertDetails')]//a[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
@@ -997,6 +1005,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             }
         }
         return found;
+    }
+
+    public boolean isCorrectCaseTaskPresent() {
+        waits.waitForProcessingToFinish(processingTable);
+        if (utils.isElementPresent(noRowsFoundLabel)) {
+            return false;
+        }
+        By locator = By.xpath("//a[contains(text(),'" + scenarioDataContainer.getValue("taskDescription") + "')]");
+        return utils.isElementPresent(locator);
     }
 
     public void clickFirstTaskDescription() {
@@ -1930,6 +1947,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String assignmentPath = "//span[contains(@class,'AssignedTo')]//span[contains(text(),'" + user + "')]";
         waits.waitForProcessingToFinish(processingTable);
         return utils.isElementPresent(By.xpath(assignmentPath));
+    }
+
+    public boolean isRememberedWlmBatchDocumentRemovedInAudit() {
+        String path = "//tr[contains(@id,'AuditLogs')][1]//span[contains(text(),'Remove document')]";
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void selectKeyActionAml(String action) {

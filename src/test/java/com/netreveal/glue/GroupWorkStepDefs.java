@@ -483,6 +483,13 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isTrue();
     }
 
+    @Then("^I assert that new Task is created on Case Details Page$")
+    public void iAssertThatNewTaskIsCreatedOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectCaseTaskPresent()).isTrue();
+    }
+
     @When("^I access first Task by clicking Task description on Alert Details Page$")
     public void iAccessFirstTaskByClickingTaskDescriptionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -523,6 +530,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isFalse();
+    }
+
+    @Then("^I assert that task is deleted on Case Details Page$")
+    public void iAssertThatTaskIsDeletedOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectCaseTaskPresent()).isFalse();
     }
 
     @When("^I navigate to \"(.*)\" Tab in Content Tab on Alert Details Page$")
@@ -633,6 +647,21 @@ public class GroupWorkStepDefs {
     public void iStoreTheAlternativeCaseIdOnCaseDeatialsPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.storeAltCaseId();
+    }
+
+    @When("^I send Notification to \"(.*)\" on All Cases Page$")
+    public void iSendNotificationToOnCaseDetailsPage(String user) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickSendNotificationIcon();
+        caseDetailsPage.selectUserToWhomNotificationWillBeSent(user);
+        caseDetailsPage.fillNotificationMessage();
+        caseDetailsPage.clickSend();
+    }
+
+    @When("^I store first available Case Name on All Cases Page$")
+    public void iGetFirstAvailableCaseNameOnCaseDetailsPage() {
+        allCasesPage = allCasesPage.initAllCasesPage();
+        allCasesPage.getAvailableCaseName("1");
     }
 
     @When("I search for stored Case ID on All Cases Page")
@@ -769,13 +798,13 @@ public class GroupWorkStepDefs {
     @Then("I assert that no Case is linked to the Minor Group on Minor Group Details Page")
     public void iAssertThatNoCaseIsLinkedToMinorGroupOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
-        assertThat(minorGroupDetailsPage.isAnyCaseLinkedToMinorGroup()).isFalse();
+        assertThat(minorGroupDetailsPage.isAnyUnlinkIconVisible()).isFalse();
     }
 
     @Then("I assert that at least one Case is linked to the Minor Group on Minor Group Details Page")
     public void iAssertThatAtListOneCaseIsLinkedToMinorGroupOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
-        assertThat(minorGroupDetailsPage.isAnyCaseLinkedToMinorGroup()).isTrue();
+        assertThat(minorGroupDetailsPage.isAnyUnlinkIconVisible()).isTrue();
     }
 
     @Then("^I assert that Card is linked to Case in Cards Tab on Case Details Page$")
@@ -810,6 +839,14 @@ public class GroupWorkStepDefs {
         minorGroupDetailsPage.clickSearch();
         minorGroupDetailsPage.getFirstCaseId();
         minorGroupDetailsPage.selectFirstAvailableCase();
+    }
+
+    @When("^I add a note on All Cases Page \\(mass action\\)$")
+    public void iAddANoteOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAddNoteButton();
+        caseDetailsPage.fillRequiredToAddNoteFields();
+        caseDetailsPage.clickSaveNote();
     }
 
     @When("^I search Cases assigned to \"(.*)\" on Minor Group Details Page$")
@@ -1172,8 +1209,16 @@ public class GroupWorkStepDefs {
 
     @Then("^I assert that remembered document is deleted on WLM Batch Alert Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentPresent()).isFalse();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        alertDetailsManualPage.navigateToWlmTab("Audit Log");
+        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentRemovedInAudit()).isTrue();
+    }
+
+    @Then("^I assert that remembered document is deleted on WLM SL Alert Details Page$")
+    public void iAssertThatRememberedDocumentIsDeletedOnWlmSlAlertDetailsPage() {
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        alertDetailsManualPage.navigateToWlmSlTab("Audit Log");
+        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentRemovedInAudit()).isTrue();
     }
 
     @When("^I attach document on Alert Details Page$")
@@ -1218,11 +1263,12 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isRememberedWlmSlDocumentPresent()).isTrue();
     }
 
-    @When("^I assign case to user \"(.*)\" \\(mass action\\) on All Cases Page$")
-    public void iAssignCaseToUserMassActionOnAllCasesPage(String user) {
+    @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
+    public void iAssignCaseToUserMassActionOnAllCasesPage(String user, String reason) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickAssignIcon();
-        allCasesPage.selectGroupToWhomCaseWillBeAssigned(user);
+        allCasesPage.selectUserToWhomCaseWillBeAssigned(user);
+        allCasesPage.selectReason(reason);
         allCasesPage.fillCommentField();
         allCasesPage.clickSave();
     }
@@ -1233,10 +1279,10 @@ public class GroupWorkStepDefs {
         assertThat(allCasesPage.isFirstPresentCaseAssignToUser(user)).isTrue();
     }
 
-    @When("^I select group \"(.*)\" to whom the Case will be assigned on Case Details Page$")
-    public void iSelectGroupToWhomTheCaseWillBeAssignedOnCaseDetailsPage(String user) {
+    @When("^I select user \"(.*)\" to whom the Case will be assigned on Case Details Page$")
+    public void iSelectUserToWhomTheCaseWillBeAssignedOnCaseDetailsPage(String user) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.selectGroupToWhomCaseWillBeAssigned(user);
+        caseDetailsPage.selectUserToWhomCaseWillBeAssigned(user);
     }
 
     @Then("^I assert that Case status is assigned to \"([^\"]*)\" on Case Details Page$")

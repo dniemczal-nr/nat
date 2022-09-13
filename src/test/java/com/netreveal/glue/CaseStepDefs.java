@@ -3,6 +3,8 @@ package com.netreveal.glue;
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.TestFilesSupplier;
+import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -20,6 +22,7 @@ public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
+    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
@@ -227,6 +230,12 @@ public class CaseStepDefs {
         caseDetailsPage.selectRememberedAccount();
     }
 
+    @When("^I click link Another Transaction to the Case in Transactions tab on Transactions Page$")
+    public void iLinkTransactionToCurrentCaseInTransactionsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkTransactionToCaseArrow();
+    }
+
     @When("^I link Account To current Case in Accounts tab on Case Details Page$")
     public void iLinkAccountToCurrentCaseInAccountsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -348,10 +357,22 @@ public class CaseStepDefs {
         caseDetailsPage.selectRememberedAssociatedParty();
     }
 
+    @When("I Generate Correspondence using {string} template for selected Customer on Case Details Page")
+    public void iGenerateCorrespondenceUsingTemplateForSelectedCustomerOnCaseDetailsPage(String template) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.generateCorrespondence(template);
+    }
+
     @Then("^I assert that remembered Customer is not present on Case Details Page$")
     public void iAssertThatRememberedCustomerIsNotPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isRememberedCustomerPresent()).isFalse();
+    }
+
+    @Then("I assert that new Correspondence with {string} template is generated on Case Details Page")
+    public void iAssetThatNewCorrespondenceWithTemplateIsGeneratedOnCaseDetailsPage(String template) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCorrespondenceDisplayed(template)).isTrue();
     }
 
     @When("^I get first Customer name on Case Details Page$")
@@ -456,12 +477,19 @@ public class CaseStepDefs {
         caseDetailsPage.linkAssociatedPartyIfThereIsNoAssociatedPartyLinked();
     }
 
+    @When("^I link Associated Party to current Case on Case Details Page$")
+    public void iLinkAssociatedPartyToCurrentCaseOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickPersonIconToLinkAssociatedParty();
+        caseDetailsPage.searchAndlinkAssociatedParty();
+    }
+
     @When("^I add a note on Case Details Page$")
     public void iAddANoteOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickAddNoteButton();
         caseDetailsPage.fillRequiredToAddNoteFields();
-        caseDetailsPage.clickSave();
+        caseDetailsPage.clickSaveNote();
     }
 
     @Then("^I assert that correct note is present on Case Details Page$")
@@ -716,6 +744,16 @@ public class CaseStepDefs {
     public void iWaitRefreshAndCheckStatus(String statusName) throws Throwable {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.iWaitRefreshAndCheckStatus(statusName);
+    }
+
+    @When("I create test file {string} in deafult test files directory")
+    public void iCreateTestFileInDefaultTestFilesDirectory(String fileName) {
+        testFilesSupplier.createNewFile(Config.getBeastTestFilesFolderPath(), fileName, "t");
+    }
+
+    @Then("I remove test file from default test files directory")
+    public void iRemoveTestFileFromDefaultTestFilesDirectory(String fileName) {
+        testFilesSupplier.removeFileFromLocalDirectory(Config.getBeastTestFilesFolderPath(), fileName);
     }
 
     @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier with following data:")

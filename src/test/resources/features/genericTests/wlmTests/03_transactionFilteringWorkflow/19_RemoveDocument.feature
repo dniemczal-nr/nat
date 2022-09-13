@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="19_RemoveDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="19_RemoveDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
@@ -23,7 +23,7 @@ Feature: WLM - TF - 019 - Alert - Remove Document
     And I navigate to "Attached" tab on WLM SL Alert Details Page
     And I attach document if there is no attachment added on WLM SL Alert Details Page
     And I delete first attached document using trash icon on WLM SL Alert Details Page
-    Then I assert that remembered document is deleted on WLM Batch Alert Details Page
+    Then I assert that remembered document is deleted on WLM SL Alert Details Page
 
     Examples:
       | user  |

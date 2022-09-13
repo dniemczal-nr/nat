@@ -193,7 +193,7 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public boolean isAnyCaseLinkedToMinorGroup() {
+    public boolean isAnyUnlinkIconVisible() {
         return utils.isElementPresent(unlinkIcon);
     }
 

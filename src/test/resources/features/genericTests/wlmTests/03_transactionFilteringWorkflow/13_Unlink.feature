@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="13_Unlink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="13_Unlink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
@@ -11,7 +11,7 @@ Feature: WLM - TF - 013 - Alert - Unlink Alert from case action
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Specified user can link alert to current reopened case
+  Scenario Outline: Specified user can unlink alert to current reopened case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

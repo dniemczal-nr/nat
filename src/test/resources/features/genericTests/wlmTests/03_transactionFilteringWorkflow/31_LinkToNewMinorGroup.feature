@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@29_LinkToNewMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@31_LinkToNewMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@29_LinkToNewMinorGroup
+@31_LinkToNewMinorGroup
 @TESTAUTOAI-629
 
-Feature: WLM - TF - 029 - Case - Link Case to new Minor Group
+Feature: WLM - TF - 031 - Case - Link Case to new Minor Group
 
   Background:
     Given I open NetReveal Environment

@@ -44,15 +44,17 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
             + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
-    private WebElement firstAvailableCase;
+    private WebElement firstAvailableCaseName;
 
     @FindBy(xpath = "//input[contains(@id,'CreatedDate__FROM')]")
     private WebElement dateFrom;
 
-    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[2]")
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
+            + "td[contains(@class,'ROW_LOCK')]/img)]/a)[2]")
     private WebElement secondAvailableCase;
 
-    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[3]")
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
+            + "td[contains(@class,'ROW_LOCK')]/img)]/a)[3]")
     private WebElement thirdAvailableCase;
 
     @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
@@ -112,10 +114,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement sendEmailIcon;
 
     @FindBy(xpath = "//input[contains(@id,'userName')]")
-    private WebElement groupNameField;
+    private WebElement userNameField;
 
     @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
-    private WebElement groupNameButton;
+    private WebElement userNameButton;
 
     @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentFields;
@@ -146,6 +148,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
+    private WebElement reasonDropdown;
 
     @FindBy(xpath = "//input[contains(@id, 'AlternateCaseId')]")
     private WebElement altCaseIdField;
@@ -206,7 +211,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void selectFirstAvailableCase() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+        waits.waitForElementToBeClickableAndClick(firstAvailableCaseName);
     }
 
     public void waitForFirstCaseToBeUnlocked() {
@@ -226,7 +231,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void clickOnFirstCaseName() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+        waits.waitForElementToBeClickableAndClick(firstAvailableCaseName);
     }
 
     public void selectAssignment(String assignment) {
@@ -401,12 +406,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(assignIcon);
     }
 
-    public void selectGroupToWhomCaseWillBeAssigned(String groupName) {
-        String name = "%" + groupName + "%";
-        groupNameField.clear();
-        groupNameField.sendKeys(name);
+    public void selectUserToWhomCaseWillBeAssigned(String userName) {
+        String name = "%" + userName + "%";
+        userNameField.clear();
+        userNameField.sendKeys(name);
         waits.waitForElementToBeClickableAndClick(searchButton);
-        waits.waitForElementToBeClickableAndClick(groupNameButton);
+        waits.waitForElementToBeClickableAndClick(userNameButton);
     }
 
     public void fillCommentField() {
@@ -431,10 +436,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void getAvailableCaseName(String rowNumber) {
-        waits.waitForElementVisibility(firstAvailableCase);
+        waits.waitForElementVisibility(firstAvailableCaseName);
         switch (rowNumber) {
             case "1":
-                scenarioDataContainer.putValue("caseName", firstAvailableCase.getText());
+                scenarioDataContainer.putValue("caseName", firstAvailableCaseName.getText());
                 break;
             case "2":
                 scenarioDataContainer.putValue("caseName", secondAvailableCase.getText());
@@ -484,6 +489,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void fillCaseIdField(String caseId) {
         caseIdField.clear();
         caseIdField.sendKeys(caseId);
+    }
+
+    public void selectReason(String reason) {
+        waits.waitForElementToBeClickableAndClick(reasonDropdown);
+        String reasonOptionPath = "//select[contains(@name,'REASON_CODE')]/option[contains(text(),'" + reason + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
     }
 
     public void fillAlternativeCaseIdField(String altCaseId) {
