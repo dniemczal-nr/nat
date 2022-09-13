@@ -71,7 +71,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         name.sendKeys(createCase.getName());
         waits.waitForElementVisibility(description);
         description.sendKeys(createCase.getDescription());
+        waits.waitForElementVisibility(continueButton);
         waits.waitForElementToBeClickableAndClick(continueButton);
+        waits.waitForElementVisibility(dueDate);
         waits.waitForElementToBeClickableAndClick(dueDate);
         waits.waitForElementVisibility(todayButton);
         waits.waitForElementToBeClickableAndClick(todayButton);
