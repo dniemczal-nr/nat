@@ -14,7 +14,6 @@ import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
 
-
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
         return new CaseDetailsPage().get();
@@ -536,7 +535,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         String altCaseID = alternativeCaseIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("altCaseId", altCaseID);
     }
-
 
     public boolean isAppropriateLinkedAlertStatusPresent(String status) {
         int row = 1;
@@ -1682,7 +1680,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void saveCaseDetails() {
         waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
     }
-
 
     public boolean checkCaseDetailsFields(CaseDetails caseDetails) {
         boolean check = true;
