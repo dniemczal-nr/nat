@@ -4,7 +4,6 @@
 @WlmAlerts
 @WlmTf
 @02_TransactionFilteringReceived
-@WB_test
 
 Feature: WLM - TF - 002 - Alert - Received key action
 

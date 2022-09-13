@@ -5,7 +5,6 @@
 #@WlmTf
 @07_RequestTransactionInformation
 @Ignore
-@WB_test
 
 Feature: WLM - TF - 007 - Alert - Request Transaction Information
 
