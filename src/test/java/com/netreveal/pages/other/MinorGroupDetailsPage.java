@@ -219,7 +219,6 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     }
 
     public boolean isAnyUnlinkIconVisible() {
-        waits.waitForElementToBeClickable(unlinkIcon);
         return utils.isElementPresent(unlinkIcon);
     }
 
