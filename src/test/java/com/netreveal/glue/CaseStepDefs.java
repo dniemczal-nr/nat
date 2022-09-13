@@ -735,7 +735,7 @@ public class CaseStepDefs {
     }
 
     @When("^I wait, refresh and check status with name: \"([^\"]*)\"$")
-    public void iWaitRefreshAndCheckStatus(String statusName) throws Throwable {
+    public void iWaitRefreshAndCheckStatus(String statusName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.iWaitRefreshAndCheckStatus(statusName);
     }

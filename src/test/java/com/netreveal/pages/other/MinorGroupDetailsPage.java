@@ -19,6 +19,12 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     @FindBy(xpath = "//span[contains(@id,'AssignMinorGroupSingle')]")
     private WebElement assignKeyAction;
 
+    @FindBy(xpath = "//a[contains(@title,'Refresh')]")
+    private WebElement refreshButton;
+
+    @FindBy(xpath = "//td[contains(@class,'ROW_LOCK')]/img")
+    private WebElement lockIcon;
+
     @FindBy(xpath = "//span[contains(@id,'ReopenMinorgroup')]")
     private WebElement reopenKeyAction;
 
@@ -63,6 +69,10 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstSelectCaseName;
+
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
+            + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
+    private WebElement firstAvailableCaseName;
 
     @FindBy(xpath = "//div[contains(@id,'Cases_interactiveListTable')]/a[contains(@class,'previous')]")
     private WebElement previousButton;
@@ -193,7 +203,23 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
         return utils.isElementPresent(By.xpath(path));
     }
 
+    public void iWaitForCaseToBeUnlocked()  {
+        try {
+            for (int i = 0; i <= 10; i++) {
+                waits.waitForSeconds("10");
+                refreshButton.click();
+
+                if (!utils.isElementPresent(lockIcon)) {
+                    break;
+                }
+            }
+        } catch (InterruptedException ex) {
+            throw new RuntimeException(ex.getMessage());
+        }
+    }
+
     public boolean isAnyUnlinkIconVisible() {
+        waits.waitForElementToBeClickable(unlinkIcon);
         return utils.isElementPresent(unlinkIcon);
     }
 
