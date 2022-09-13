@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@27_ReopenAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@29_ReopenAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@27_ReopenAction
+@29_ReopenAction
 @TESTAUTOAI-653
 
-Feature: WLM - TF - 027 - Case - Reopen action on Closed Case
+Feature: WLM - TF - 029 - Case - Reopen action on Closed Case
 
   Background:
     Given I open NetReveal Environment

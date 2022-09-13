@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@30_LinkToExistingMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@32_LinkToExistingMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@30_LinkToExistingMinorGroup
+@32_LinkToExistingMinorGroup
 @TESTAUTOAI-630
 
-Feature: WLM - TF - 030 - Case - Link Case to existing Minor Group
+Feature: WLM - TF - 032 - Case - Link Case to existing Minor Group
 
   Background:
     Given I open NetReveal Environment

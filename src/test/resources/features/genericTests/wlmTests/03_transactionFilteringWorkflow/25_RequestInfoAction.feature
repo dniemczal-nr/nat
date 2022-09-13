@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@23_RequestInfoAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@25_RequestInfoAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@23_RequestInfoAction
+@25_RequestInfoAction
 @TESTAUTOAI-648
 
-Feature: WLM - TF - 023 - Case - Request Info action
+Feature: WLM - TF - 025 - Case - Request Info action
 
   Background:
     Given I open NetReveal Environment

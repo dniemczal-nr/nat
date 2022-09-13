@@ -5,7 +5,6 @@
 @WlmTf
 @53_SendNotification
 @TESTAUTOAI-659
-@JenkinsBG
 
 Feature: WLM - TF - 053 - Case - Send Notification
 

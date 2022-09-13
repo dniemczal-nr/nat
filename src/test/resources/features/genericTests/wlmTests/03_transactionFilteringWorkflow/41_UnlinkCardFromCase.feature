@@ -1,13 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@39_UnlinkCardFromCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@41_UnlinkCardFromCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@39_UnlinkCardFromCase
+@41_UnlinkCardFromCase
 @TESTAUTOAI-680
-@JenkinsBG
 
-Feature: WLM - TF - 039 - Case - Unlink Card from Case
+Feature: WLM - TF - 041 - Case - Unlink Card from Case
 
   Background:
     Given I open NetReveal Environment

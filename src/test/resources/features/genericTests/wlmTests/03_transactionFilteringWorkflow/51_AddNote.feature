@@ -5,7 +5,6 @@
 @WlmTf
 @51_AddNote
 @TESTAUTOAI-657
-@JenkinsBG
 
 Feature: WLM - TF - 051 - Case - Add Note to The Case
 

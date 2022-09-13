@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@35_LinkCardToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@37_LinkCardToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@35_LinkCardToCase
+@37_LinkCardToCase
 @TESTAUTOAI-635
 
-Feature: WLM - TF - 035 - Case - Link Card to Case
+Feature: WLM - TF - 037 - Case - Link Card to Case
 
   Background:
     Given I open NetReveal Environment
