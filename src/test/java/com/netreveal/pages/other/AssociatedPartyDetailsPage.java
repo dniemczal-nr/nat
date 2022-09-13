@@ -29,7 +29,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     private WebElement chargedOffenceField;
 
     @FindBy(xpath = "//input[contains(@id,'AssocPartyOccupation')]")
-    private WebElement chargedOOccupationField;
+    private WebElement chargedOccupationField;
 
     @FindBy(xpath = "//span[contains(@id,'AssociatedInformation')][contains(text(),'Save')]")
     private WebElement saveInformationButton;
@@ -383,10 +383,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void updateOccupationField() {
-        waits.waitForElementVisibility(chargedOOccupationField);
-        chargedOOccupationField.clear();
+        waits.waitForElementVisibility(chargedOccupationField);
+        chargedOccupationField.clear();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-        chargedOOccupationField.sendKeys(uniqueText);
+        chargedOccupationField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
@@ -443,7 +443,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public boolean isCorrectAssociatedPartyOccupationPresent() {
         String path = "//input[contains(@Value,'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        System.out.println(path);
         waits.waitForElementToBeClickable(associatedPartySummary);
         return utils.isElementPresent(By.xpath(path));
     }

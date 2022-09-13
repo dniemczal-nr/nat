@@ -485,6 +485,12 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.isRememberedCasePresent()).isFalse();
     }
 
+    @Then("^I assert that remembered Linked Case is not present on Case Details Page$")
+    public void iAssertThatRememberedLinkedCaseIsNotPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedLinkedCasePresent()).isFalse();
+    }
+
     @When("^I search remembered Case using filter cell on Case Details Page$")
     public void iSearchRememberedCaseUsingFilterCellOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

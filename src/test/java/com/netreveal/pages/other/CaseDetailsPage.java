@@ -368,7 +368,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//a[contains(text(),'Current Alerts')]")
     private WebElement currentAlertsTab;
 
-    @FindBy(xpath = "//td[contains(@class,'filterCell')]/input[contains(@id,'CaseName')]")
+    @FindBy(xpath = "//td[contains(@class,'filterCell')]/input[contains(@id,'caseName')]")
     private WebElement caseNameFilterCell;
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[1]")
@@ -1101,7 +1101,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void selectRememberedAssociatedParty() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("associatedPartyName") + "')]";
+                + scenarioDataContainer.getValue("associatedPartyName") + "']";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1111,6 +1111,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickFirstUnlinkButton() {
+        String caseId = scenarioDataContainer.getValue("caseName");
+        String xpath = "//td[contains(text(),'" + caseId + "')]/..//img";
         waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
     }
 
@@ -1271,6 +1273,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             }
             return utils.isElementPresent(By.xpath(path));
         }
+    }
+
+    public boolean isRememberedLinkedCasePresent() {
+        String caseId = scenarioDataContainer.getValue("caseName");
+        String path = "//td[contains(text(),'" + caseId + "')]/..//img";
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void searchRememberedCaseUsingFilterCell() {
