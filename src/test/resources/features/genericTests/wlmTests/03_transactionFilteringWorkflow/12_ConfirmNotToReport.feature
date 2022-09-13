@@ -4,6 +4,7 @@
 @WlmSaAlerts
 @WlmTf
 @12_ConfirmNotToReport
+@WB_test
 
 Feature: WLM - TF - 12 - Alert - Confirm not to report the blocked alert
 

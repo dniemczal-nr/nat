@@ -4,6 +4,7 @@
 @WlmSaAlerts
 @WlmTf
 @13_WlmTFLinkToCurrentCase
+@WB_test
 
 Feature: WLM - TF - 15 - Alert - Link Alert to Current Case
 

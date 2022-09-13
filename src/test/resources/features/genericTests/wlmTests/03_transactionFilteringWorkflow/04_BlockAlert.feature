@@ -4,6 +4,7 @@
 @WlmAlerts
 @WlmTf
 @04_BlockAlert
+@WB_test
 
 Feature: WLM - TF - 004 - Alert - Block the Alert for which block was requested
 

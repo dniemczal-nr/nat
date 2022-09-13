@@ -4,6 +4,7 @@
 @WlmAlerts
 @WlmTf
 @47_EditCaseInformation
+@WB_test
 
 Feature: WLM - TF - 047 - Case - Edit Case information
 

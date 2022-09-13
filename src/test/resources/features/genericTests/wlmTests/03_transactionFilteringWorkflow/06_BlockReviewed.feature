@@ -4,6 +4,7 @@
 @WlmAlerts
 @WlmTf
 @06_BlockReviewed
+@WB_test
 
 Feature: WLM - TF - 006 - Alert -Block reviewed alert
 

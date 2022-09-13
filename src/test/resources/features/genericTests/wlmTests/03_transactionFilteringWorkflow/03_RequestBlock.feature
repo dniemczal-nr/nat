@@ -4,6 +4,7 @@
 @WlmAlerts
 @WlmTf
 @03_RequestBlock
+@WB_test
 
 Feature: WLM - TF - 003 - Alert - Request Block action
 
