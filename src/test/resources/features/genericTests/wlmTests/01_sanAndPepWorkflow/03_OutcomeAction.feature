@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@03_OutcomeAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@03_OutcomeAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
@@ -6,7 +6,7 @@
 @03_OutcomeAction
 @TESTAUTOAI-607
 
-Feature: WLM - S&P - 003 - Alert - set Alert as Disproved by Outcome action
+Feature: WLM - S&P - 003 - Alert - Set Alert as Disproved by Outcome action
 
   Background:
     Given I open NetReveal Environment

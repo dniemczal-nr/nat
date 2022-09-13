@@ -1,17 +1,17 @@
-#mvn clean verify -Dcucumber.filter.tags="@26_QA_Review" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@25_RequestInfoAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@26_QA_Review
-@TESTAUTOAI-652
+@25_RequestInfoAction
+@TESTAUTOAI-648
 
-Feature: WLM - TF - 026 - Case - QA Review automated action
+Feature: WLM - TF - 025 - Case - Request Info action
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Perform close action on the Case and check QA Review automated action result
+  Scenario Outline: Perform Request Info action on Case with Under Investigation status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -20,13 +20,11 @@ Feature: WLM - TF - 026 - Case - QA Review automated action
       | Type/Sub-Type | Transaction Filtering |
       | Status        | Under Investigation   |
       | Date From     | 01/05/2009            |
-      | Risk          | High                  |
     And I select the first not locked Case on All Cases Page
     Then I assert that Case status is "Under Investigation" on Case Details Page
-    When I click key action type: "Close" on Case Details Page
+    When I click key action type: "Request Info" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
-    And I assert that Case status is "Closed" on Case Details Page
-    Then I assert that QA review automated action have changed the Case status to Case QA on Case Details Page
+    Then I assert that Case status is "Awaiting Information" on Case Details Page
 
     Examples:
       | user  |

@@ -26,6 +26,9 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
     @FindBy(xpath = "//span[contains(@id,'CardsLinkToCurrentCase')]/img")
     private WebElement linkCardToCurrentCaseMassActionButton;
 
+    @FindBy(xpath = "//span[contains(@id,'LinkToCase')]/img")
+    private WebElement linkCardToExistingCaseMassActionButton;
+
     @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")
     private WebElement mainActionButtonArrow;
 
@@ -92,6 +95,10 @@ public class CardsPage extends CommonNetRevealPage<CardsPage> {
                 .perform();
         String path = "//img[@alt=\"Link entity to current case\"]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickLinkCardToExistingCaseMassActionButton() {
+        waits.waitForElementToBeClickableAndClick(linkCardToExistingCaseMassActionButton);
     }
 
     public void clickLinkAccountToNewAlertIcon() {

@@ -52,6 +52,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//span[contains(text(),'Save') and contains(@id,'AddNotes')]")
+    private WebElement saveNoteButton;
+
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -77,7 +80,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement previousNextButton;
 
     @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
-    private WebElement groupNameButton;
+    private WebElement userNameButton;
 
     @FindBy(xpath = "//span[contains(@id,'AttachFile')]/img")
     private WebElement attachFileButton;
@@ -109,11 +112,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'MainActionButton')][contains(text(),'Link to Current Case')]")
     private WebElement mainActionButtonLinkToCurrentCase;
 
-    @FindBy(xpath = "//span[contains(@id,'AddNote')]/img[contains(@alt,'New Note')]")
+    @FindBy(xpath = "(//span[contains(@id,'AddNote')]/img[contains(@alt,'Add Note')])[1]")
     private WebElement addNoteButton;
 
     @FindBy(xpath = "(//td[contains(@class,'Results')]/a)[1]")
-    private WebElement firstGroupNameButton;
+    private WebElement firstUserNameButton;
 
     @FindBy(xpath = "//span[contains(@id,'Send')]")
     private WebElement sendButton;
@@ -196,6 +199,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             + "[contains(text(),'Correspondent Banking')]")
     private WebElement typeSubTypeDropdownSelectedOptionAmlCb;
 
+    @FindBy(xpath = "//span[contains(@id, 'Correspondence')]/img")
+    private WebElement generateCorrespondenceButton;
+
     @FindBy(xpath = "//select[contains(@name,'DOMAIN_ID')]/option[contains(@selected,'selected')]"
             + "[contains(text(),'Suspicious Activity')]")
     private WebElement typeSubTypeDropdownSelectedOptionAmlSa;
@@ -225,7 +231,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement minorGroupNameField;
 
     @FindBy(xpath = "//input[contains(@id,'userName')]")
-    private WebElement groupNameField;
+    private WebElement userNameField;
 
     @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
     private WebElement documentNameField;
@@ -272,6 +278,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
     private WebElement firstAvailableToSelectAccount;
 
+    @FindBy(xpath = "(//td[contains(@class,'SOURCE_TXN_NUM')]/a)[1]")
+    private WebElement firstAvailableTransaction;
+
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CARD')]/a)[1]")
     private WebElement firstCardNumberAvailableToSelect;
 
@@ -305,7 +314,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(@class,'CARD_NUMBER')]/a)[1]")
     private WebElement firstCardNumber;
 
-    @FindBy(xpath = "(//tr[contains(@id,'ContentNotes')])[1]")
+    @FindBy(xpath = "(//tr[contains(@id,'SummaryNotes')])[1]")
     private WebElement firstNote;
 
     @FindBy(xpath = "//span[contains(@id,'LinkToExistingCase')]/img")
@@ -602,6 +611,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
+    public void clickSaveNote() {
+        waits.waitForElementToBeClickableAndClick(saveNoteButton);
+    }
+
     public void searchAlertInStatusUsingSubsearcher(String status) {
         waits.waitForElementVisibility(previousNextButton);
         waits.waitForElementVisibility(statusSubsearcher);
@@ -661,12 +674,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         }
     }
 
-    public void selectGroupToWhomCaseWillBeAssigned(String groupName) {
-        String name = "%" + groupName + "%";
-        groupNameField.clear();
-        groupNameField.sendKeys(name);
+    public void selectUserToWhomCaseWillBeAssigned(String userName) {
+        String name = "%" + userName + "%";
+        userNameField.clear();
+        userNameField.sendKeys(name);
         waits.waitForElementToBeClickableAndClick(searchButton);
-        waits.waitForElementToBeClickableAndClick(groupNameButton);
+        waits.waitForElementToBeClickableAndClick(userNameButton);
     }
 
     public boolean isCaseAssignToUser(String user) {
@@ -734,7 +747,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToAttachFileFields() {
-        String fileName = "BEAST.png";
+        String fileName = "BEAST.jpg";
         scenarioDataContainer.putValue("documentName", fileName);
         File file = new File("TestFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
@@ -748,7 +761,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedTypeSubTypePresent() {
-        String path = "//span[contains(@class,'TypeSubType')][contains(text(),'"
+        String path = "//span[contains(@class,'TypeSubType')]/span[contains(text(),'"
                 + scenarioDataContainer.getValue("typeSubType") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
@@ -877,6 +890,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
+    public boolean isCorrespondenceDisplayed(String template) {
+        return utils.isElementPresent(By.xpath("//span[contains(text(),'" + template + "')]"));
+    }
+
     public void clickPersonIconToLinkCustomer() {
         waits.waitForElementToBeClickableAndClick(personIconLinkCustomer);
     }
@@ -908,10 +925,21 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(linkAccountToCaseArrow);
     }
 
+    public void clickLinkTransactionToCaseArrow() {
+        waits.waitForElementToBeClickableAndClick(linkTransactionToCaseArrow);
+    }
+
     public void findAccountByName(String accountName) {
         waits.waitForElementVisibility(accountNameField);
         accountNameField.clear();
         accountNameField.sendKeys(accountName);
+        searchButton.click();
+    }
+
+    public void findTransactionById(String id) {
+        waits.waitForElementVisibility(transactionIdField);
+        accountNameField.clear();
+        accountNameField.sendKeys(id);
         searchButton.click();
     }
 
@@ -924,6 +952,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void selectFirstAvailableAccount() {
         waits.waitForElementVisibility(firstEntitiesRow);
         waits.waitForElementToBeClickableAndClick(firstAvailableToSelectAccount);
+    }
+
+    public void selectFirstAvailableTransaction() {
+        waits.waitForElementVisibility(firstEntitiesRow);
+        waits.waitForElementToBeClickableAndClick(firstAvailableTransaction);
     }
 
     public boolean isRememberedTransactionPresent() {
@@ -1116,6 +1149,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
     }
 
+    public void generateCorrespondence(String template) {
+        waits.waitForElementToBeClickableAndClick(generateCorrespondenceButton);
+        By radioButtonPath = By.xpath("//input[@type='radio']/following-sibling::label[contains(text(), '"
+                + template + "')]");
+        waits.waitForElementToBeClickableAndClick(radioButtonPath);
+        waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
     public void getFirstAccountId() {
         waits.waitForElementVisibility(firstAvailableToSelectAccount);
         scenarioDataContainer.putValue("accountId", firstAvailableToSelectAccount.getText());
@@ -1214,6 +1255,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementToBeClickableAndClick(subjectsTab);
             waits.waitForElementToBeClickableAndClick(otherAssociatedPartiesTab);
         }
+    }
+
+    public void searchAndlinkAssociatedParty() {
+        waits.waitForElementVisibility(associatedPartyNameField);
+        associatedPartyNameField.clear();
+        associatedPartyNameField.sendKeys("%A%");
+        searchButton.click();
+        selectAssociatedParty();
     }
 
     public void clickAddNoteButton() {
@@ -1342,11 +1391,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             default:
                 break;
         }
-        waits.waitForElementVisibility(groupNameField);
-        groupNameField.clear();
-        groupNameField.sendKeys("%" + user + "%");
+        waits.waitForElementVisibility(userNameField);
+        userNameField.clear();
+        userNameField.sendKeys("%" + user + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
-        waits.waitForElementToBeClickableAndClick(firstGroupNameButton);
+        waits.waitForElementToBeClickableAndClick(firstUserNameButton);
     }
 
     public void fillNotificationMessage() {
@@ -1557,6 +1606,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(reasonDropdown);
         String reasonOptionPath = "//select[contains(@name,'REASON_CODE')]/option[contains(text(),'" + reason + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
+    }
+
+    public boolean isAnyUnlinkIconVisible() {
+        return utils.isElementPresent(unlinkIcon);
     }
 
     public String getCaseReason() {

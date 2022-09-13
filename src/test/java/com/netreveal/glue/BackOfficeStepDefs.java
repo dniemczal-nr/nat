@@ -5,12 +5,7 @@ import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
-import com.netreveal.pages.other.AccountDetailsPage;
-import com.netreveal.pages.other.AssociatedPartyDetailsPage;
-import com.netreveal.pages.other.CardDetailsPage;
-import com.netreveal.pages.other.CustomerDetailsPage;
-import com.netreveal.pages.other.EmployeeDetailsPage;
-import com.netreveal.pages.other.TransactionDetailsPage;
+import com.netreveal.pages.other.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -23,6 +18,7 @@ public class BackOfficeStepDefs {
     private AssociatedPartiesPage associatedPartiesPage;
     private CardDetailsPage cardDetailsPage;
     private CardsPage cardsPage;
+    private CaseDetailsPage caseDetailsPage;
     private CustomerDetailsPage customerDetailsPage;
     private CustomersPage customersPage;
     private EmployeeDetailsPage employeeDetailsPage;
@@ -388,6 +384,27 @@ public class BackOfficeStepDefs {
     public void iSelectFirstAvailableCardCheckboxOnCardsPage() {
         cardsPage = CardsPage.initCardsPage();
         cardsPage.selectFirstCheckbox();
+    }
+
+    @When("^I link Card to existing Case on Cards Page \\(mass action\\)$")
+    public void iLinkCardToExistingCaseOnCardsPage() {
+        cardsPage = CardsPage.initCardsPage();
+        cardsPage.clickLinkCardToExistingCaseMassActionButton();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.findCaseById("%0%");
+        caseDetailsPage.selectFirstCase();
+    }
+
+    @When("I unlink all listed entities from Case on Case Details Page")
+    public void iUnlinkAllListedEntitiesFromCaseOnCaseDetailsPage() {
+        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAllUnlinkIcons();
+    }
+
+    @Then("I assert that no entity is linked to case on the current entity view on Case Details Page")
+    public void iAssertThatNoEntityIsLinkedToCaseOnCurrentEntityViewOnCaseDetailsPage() {
+        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAnyUnlinkIconVisible()).isFalse();
     }
 
     @When("^I link Card to current Case \\(mass action\\) on Cards Page$")
@@ -983,7 +1000,7 @@ public class BackOfficeStepDefs {
     public void iLinkAccountToExistingCaseOnAccountsPageMassAction() {
         accountsPage = AccountsPage.initAccountsPage();
         accountsPage.clickLinkAccountToExistingCaseIcon();
-        accountsPage.findCaseById("%A%");
+        accountsPage.findCaseById("%0%");
         accountsPage.getFirstCaseName();
         accountsPage.selectFirstCase();
     }
@@ -992,7 +1009,7 @@ public class BackOfficeStepDefs {
     public void iLinkAccountToExistingCaseOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         accountDetailPage.clickMainActionButtonWithOption("Link entity to existing case");
-        accountDetailPage.findCaseById("%A%");
+        accountDetailPage.findCaseById("%0%");
         accountDetailPage.getFirstCaseName();
         accountDetailPage.selectFirstCase();
     }
@@ -1046,7 +1063,7 @@ public class BackOfficeStepDefs {
     public void iLinkTransactionToExistingCaseOnTransactionsPageMassAction() {
         transactionsPage = TransactionsPage.initTransactionsPage();
         transactionsPage.clickLinkTransactionToExistingCaseIcon();
-        transactionsPage.findCaseById("%A%");
+        transactionsPage.findCaseById("%0%");
         transactionsPage.getFirstCaseName();
         transactionsPage.selectFirstCase();
     }
@@ -1096,8 +1113,8 @@ public class BackOfficeStepDefs {
     @When("^I link Card to existing Case on Card Details Page$")
     public void iLinkCardToExistingCaseOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
-        cardDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        cardDetailsPage.findCaseById("%A%");
+        cardDetailsPage.clickMainActionButtonWithOption("Link entity to new case");
+        cardDetailsPage.findCaseById("%0%");
         cardDetailsPage.getFirstCaseName();
         cardDetailsPage.selectFirstCase();
     }

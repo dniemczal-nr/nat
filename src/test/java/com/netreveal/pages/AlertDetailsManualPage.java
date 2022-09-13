@@ -440,7 +440,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Unlink')]")
     private WebElement unlinkKeyActionButton;
 
-    @FindBy(xpath = "//span[contains(text(),'Link to Current Case')]")
+    @FindBy(xpath = "//span[contains(text(),'Current Case')]")
     private WebElement linkToCurrentCaseKeyActionButton;
 
     @FindBy(xpath = "//span[contains(text(),'Link to Existing Case')]")
@@ -646,6 +646,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//textarea[contains(@id, 'WLM_EmailMessage')]")
     private WebElement emailBody;
+
+    @FindBy(xpath = "//span[contains(@id, 'NotToReport')]")
+    private WebElement confirmNotToReportKeyAction;
+
+    @FindBy(xpath = "//select[contains(@name, 'STATUS_ID')]")
+    private WebElement caseStatusField;
+
+    @FindBy(xpath = "//option[contains(@value, '1016')]")
+    private WebElement underInvestigationCaseStatus;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2024,6 +2033,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(unlinkKeyActionButton);
                 break;
             case "Link to Current Case":
+                WebElement keyActionsLink = driver.findElement(By.xpath("//span[contains(text(),'Current Case')]"));
+                Actions actionLink = new Actions(driver);
+                actionLink.moveToElement(keyActionsLink).perform();
                 keyAction(linkToCurrentCaseKeyActionButton);
                 break;
             case "Link to Existing Case":
@@ -2064,6 +2076,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 Actions actions = new Actions(driver);
                 actions.moveToElement(keyActions).perform();
                 keyAction(requestTxnInfoKeyAction);
+                break;
+            case "Confirm not to report":
+                keyAction(confirmNotToReportKeyAction);
                 break;
             default:
                 System.out.println("Action not found");
@@ -2187,5 +2202,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(emailBody);
         emailBody.sendKeys("Beast message");
         waits.waitForElementToBeClickableAndClick(universalSaveButton);
+    }
+
+    public void caseStatusSearch(String field) {
+        switch (field) {
+            case "Under investigation":
+                waits.waitForElementToBeClickableAndClick(caseStatusField);
+                waits.waitForElementToBeClickableAndClick(underInvestigationCaseStatus);
+                waits.waitForElementToBeClickableAndClick(searchButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
     }
 }

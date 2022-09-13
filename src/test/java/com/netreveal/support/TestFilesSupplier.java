@@ -122,9 +122,10 @@ public class TestFilesSupplier {
         }
     }
 
-    public void createNewFile(String outputFilePath, String content) {
+    public void createNewFile(String outputFilePath, String outputFileName, String content) {
+        String fullPath = outputFilePath + "/" + outputFileName;
         try {
-            FileWriter myWriter = new FileWriter(outputFilePath);
+            FileWriter myWriter = new FileWriter(fullPath);
             myWriter.write(content);
             myWriter.close();
         } catch (IOException ex) {
@@ -142,8 +143,18 @@ public class TestFilesSupplier {
                 .indexOf("_") + 1) + newDate + ".txt";
     }
 
-    public void removeFileFromLocalDirectory(EntityType entityType, String fileName) {
+    public void removeEntityTypeFileFromLocalDirectory(EntityType entityType, String fileName) {
         String fullPath = entityType.getDefaultTestFilesPath() + "/" + fileName;
+        File fileToRemove = new File(fullPath);
+        if (fileToRemove.delete()) {
+            System.out.println(fileToRemove.getName() + " - SUCCESSFULLY DELETED");
+        } else {
+            System.out.println("Failed to delete the file.");
+        }
+    }
+
+    public void removeFileFromLocalDirectory(String localPath, String fileName) {
+        String fullPath = localPath + "/" + fileName;
         File fileToRemove = new File(fullPath);
         if (fileToRemove.delete()) {
             System.out.println(fileToRemove.getName() + " - SUCCESSFULLY DELETED");

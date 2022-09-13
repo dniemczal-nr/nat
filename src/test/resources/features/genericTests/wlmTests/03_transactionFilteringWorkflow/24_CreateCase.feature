@@ -1,13 +1,13 @@
-#mvn clean verify -Dcucumber.filter.tags="21_CreateCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="24_CreateCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 #@Wlm
 #@WlmAlerts
 #WlmTf
-@21_CreateCase
+@24_CreateCase
 @TESTAUTOAI-629
 @ignore
 
-Feature: WLM - TF - 022 - Alert - Link Alert to a New case action
+Feature: WLM - TF - 024 - Alert - Link Alert to a New case action
 
   Background:
     Given I open NetReveal Environment
