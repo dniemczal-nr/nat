@@ -4,7 +4,6 @@
 @WlmSaAlerts
 @WlmTf
 @16_WlmTFLinkToNewCase
-@WB_test
 
 Feature: WLM - TF - 16 - Alert - Link Alert to New Case
 

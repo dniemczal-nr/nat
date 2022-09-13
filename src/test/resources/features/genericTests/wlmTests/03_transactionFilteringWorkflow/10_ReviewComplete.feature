@@ -4,8 +4,6 @@
 @WlmAlerts
 @WlmTf
 @10_ReviewComplete
-@WB_test
-
 
 Feature: WLM - TF - 010 - Alert - Complete review of the alert
 

@@ -6,7 +6,6 @@
 @11_Closed
 @Ignore
 
-
 Feature: WLM - TF - Alert - 11 - Close the alert
 
   Background:
