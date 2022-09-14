@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@54_LinkToAnotherCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@54_LinkToAnotherCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl
 
 @Wlm
 @WlmAlerts
@@ -11,7 +11,7 @@ Feature: WLM - TF - 054 - Case - Link Case to Another Case
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Specified user can Remove Task from existing Case
+  Scenario Outline: Specified user can Link Case to Another Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
