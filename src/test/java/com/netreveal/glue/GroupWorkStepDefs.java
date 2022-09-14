@@ -817,6 +817,12 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
+    @When("^I wait for case to be unlocked on Minor Group Details Page")
+    public void iWaitForCaseToBeUnlockedOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.iWaitForCaseToBeUnlocked();
+    }
+
     @When("^I link Case assigned to \"(.*)\" to Existing Minor Group \\(single action\\) on Minor Group Details Page$")
     public void iLinkCaseAssignedToToExistingMinorGroupSingleActionOnMinorGroupDetailsPage(String assignment) {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();

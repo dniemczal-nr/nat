@@ -1686,7 +1686,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void iWaitRefreshAndCheckStatus(String statusName)  {
         String currentStatus;
         try {
-            for (int i = 0; i <= 10; i++) {
+            for (int i = 0; i <= 5; i++) {
                 waits.waitForSeconds("10");
                 refreshButton.click();
                 currentStatus = keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
@@ -1702,7 +1702,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void iWaitRefreshAndCheckStatusTenTimesForSeconds(String statusName, String seconds) {
         String currentStatus;
         try {
-            for (int i = 0; i <= 10; i++) {
+            for (int i = 0; i <= 5; i++) {
                 waits.waitForSeconds(seconds);
                 refreshButton.click();
                 currentStatus = keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));

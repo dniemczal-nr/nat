@@ -213,7 +213,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void waitForFirstCaseToBeUnlocked() {
         try {
-            for (int i = 0; i <= 10; i++) {
+            for (int i = 0; i <= 5; i++) {
                 if (!utils.isElementPresent(lockIcon)) {
                     break;
                 } else if (i == 10) {
