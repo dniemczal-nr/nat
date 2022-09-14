@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmCases
+@WlmSanAndPep
 @07_WlmReopenCaseFromCaseQaStatus
 
 Feature: WLM - Permissions - 007 - Case - Reopen case from Case Qa status

@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmCases
+@WlmSanAndPep
 @04_WlmInfoReceived
 
 Feature: WLM - Permissions - 004 - Case - Info Received

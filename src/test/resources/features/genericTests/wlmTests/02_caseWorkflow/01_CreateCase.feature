@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmCases
+@WlmSanAndPep
 @01_WlmCreateCase
 
 Feature: WLM - Permissions - 001 - Case - Create Case

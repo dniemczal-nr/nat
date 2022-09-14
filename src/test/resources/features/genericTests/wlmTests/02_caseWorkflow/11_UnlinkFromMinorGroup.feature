@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmCases
+@WlmSanAndPep
 @11_UnlinkFromMinorGroup
 @TESTAUTOAI-688
 

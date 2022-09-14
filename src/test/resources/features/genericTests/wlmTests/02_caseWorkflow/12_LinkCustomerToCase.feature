@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmCases
+@WlmSanAndPep
 @12_LinkCustomerToCase
 @TESTAUTOAI-689
 

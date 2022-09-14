@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmCases
+@WlmSanAndPep
 @06_WlmReopenCaseFromClosedStatus
 
 Feature: WLM - Permissions - 006 - Case - Reopen case from Closed status

@@ -2,6 +2,7 @@
 
 @Wlm
 @WlmCases
+@WlmSanAndPep
 @03_WlmCloseCaseFromUnderInvestigationStatus
 
 Feature: WLM - Permissions - 003 - Case - Close case from Under Investigation status
