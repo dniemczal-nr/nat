@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@38_UnlinkTransactionFromCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@40_UnlinkTransactionFromCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@38_UnlinkTransactionFromCase
+@40_UnlinkTransactionFromCase
 @TESTAUTOAI-638
 
-Feature: WLM - TF - 038 - Case - Unlink Transaction from Case
+Feature: WLM - TF - 040 - Case - Unlink Transaction from Case
 
   Background:
     Given I open NetReveal Environment

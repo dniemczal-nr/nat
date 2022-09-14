@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@24_CloseAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@26_CloseAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@24_CloseAction
+@26_CloseAction
 @TESTAUTOAI-649
 
-Feature: WLM - TF - 024 - Case - Close action
+Feature: WLM - TF - 026 - Case - Close action
 
   Background:
     Given I open NetReveal Environment

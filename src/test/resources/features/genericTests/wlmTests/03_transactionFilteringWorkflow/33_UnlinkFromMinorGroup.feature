@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@31_UnlinkFromMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@33_UnlinkFromMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@31_UnlinkFromMinorGroup
+@33_UnlinkFromMinorGroup
 @TESTAUTOAI-631
 
-Feature: WLM - TF - 031 - Case - Unlink Case from Minor Group
+Feature: WLM - TF - 033 - Case - Unlink Case from Minor Group
 
   Background:
     Given I open NetReveal Environment

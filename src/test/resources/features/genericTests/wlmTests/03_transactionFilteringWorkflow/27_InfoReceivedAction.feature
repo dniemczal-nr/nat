@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@25_InfoReceivedAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@27_InfoReceivedAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@25_InfoReceivedAction
+@27_InfoReceivedAction
 @TESTAUTOAI-650
 
-Feature: WLM - TF - 025 - Case - Info Received action
+Feature: WLM - TF - 027 - Case - Info Received action
 
   Background:
     Given I open NetReveal Environment

@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@37_UnlinkAccountFromCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@39_UnlinkAccountFromCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@37_UnlinkAccountFromCase
+@39_UnlinkAccountFromCase
 @TESTAUTOAI-637
 
-Feature: WLM - TF - 037 - Case - Unlink Account from Case
+Feature: WLM - TF - 039 - Case - Unlink Account from Case
 
   Background:
     Given I open NetReveal Environment

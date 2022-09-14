@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@34_LinkTransactionToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@36_LinkTransactionToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@34_LinkTransactionToCase
+@36_LinkTransactionToCase
 @TESTAUTOAI-634
 
-Feature: WLM - TF - 034 - Case - Link Transaction to Case
+Feature: WLM - TF - 036 - Case - Link Transaction to Case
 
   Background:
     Given I open NetReveal Environment

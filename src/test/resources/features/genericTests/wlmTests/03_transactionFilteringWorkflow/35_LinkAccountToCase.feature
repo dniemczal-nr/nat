@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@33_LinkAccountToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@35_LinkAccountToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@33_LinkAccountToCase
+@35_LinkAccountToCase
 @TESTAUTOAI-633
 
-Feature: WLM - TF - 033 - Case - Link Account to Case
+Feature: WLM - TF - 035 - Case - Link Account to Case
 
   Background:
     Given I open NetReveal Environment
