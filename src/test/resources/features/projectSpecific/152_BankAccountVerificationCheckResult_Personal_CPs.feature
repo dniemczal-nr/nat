@@ -25,4 +25,4 @@ Feature: Project Specific - 152 - New "Bank Account Verification Check Result" f
     Examples:
       | user  | customerType | category        |
       | admin | Personal     |                 |
-      | admin |              | Connected Party |
+      | admin | Personal     | Connected Party |
