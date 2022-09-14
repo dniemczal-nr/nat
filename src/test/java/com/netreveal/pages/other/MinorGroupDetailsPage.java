@@ -205,10 +205,9 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
 
     public void iWaitForCaseToBeUnlocked()  {
         try {
-            for (int i = 0; i <= 10; i++) {
+            for (int i = 0; i <= 5; i++) {
                 waits.waitForSeconds("10");
                 refreshButton.click();
-
                 if (!utils.isElementPresent(lockIcon)) {
                     break;
                 }
