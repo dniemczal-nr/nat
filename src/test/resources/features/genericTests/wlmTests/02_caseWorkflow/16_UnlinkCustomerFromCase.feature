@@ -6,7 +6,7 @@
 @16_UnlinkCustomerFromCase
 @TESTAUTOAI-693
 
-Feature: WLM - TF - 016 - Case - Unlink Customer from Case
+Feature: WLM - S&P - 016 - Case - Unlink Customer from Case
 
   Background:
     Given I open NetReveal Environment

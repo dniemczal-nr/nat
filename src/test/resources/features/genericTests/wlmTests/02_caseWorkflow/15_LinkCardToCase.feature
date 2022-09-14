@@ -6,7 +6,7 @@
 @15_LinkCardToCase
 @TESTAUTOAI-692
 
-Feature: WLM - TF - 015 - Case - Link Card to Case
+Feature: WLM - S&P - 015 - Case - Link Card to Case
 
   Background:
     Given I open NetReveal Environment
