@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@16_WlmTFLinkToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@16_WlmTFLinkToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @WlmSa
 @WlmSaAlerts
@@ -47,7 +47,7 @@ Feature: WLM - TF - 16 - Alert - Link Alert to New Case
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to New Case" on WLM Alert Details Page
     And I enter the comment on Action Comment Section on Case Details Page
-    And I create a new WLM case with following data and save:
+    And I create a new WLM case and fill the Case Details Pages with following data and save:
       | field       | value              |
       | Name        | NewCaseName        |
       | Description | NewCaseDescription |
@@ -71,7 +71,7 @@ Feature: WLM - TF - 16 - Alert - Link Alert to New Case
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to New Case" on WLM Alert Details Page
     And I enter the comment on Action Comment Section on Case Details Page
-    And I create a new WLM case with following data and save:
+    And I create a new WLM case and fill the Case Details Pages with following data and save:
       | field       | value              |
       | Name        | NewCaseName        |
       | Description | NewCaseDescription |

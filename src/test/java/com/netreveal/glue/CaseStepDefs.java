@@ -756,8 +756,9 @@ public class CaseStepDefs {
         testFilesSupplier.removeFileFromLocalDirectory(Config.getBeastTestFilesFolderPath(), fileName);
     }
 
-    @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier on the Case Details Page with following data:")
-    public void iEditAndSaveCaseNameDescriptionRiskOrgUnitAndAlternativeIdentifier(DataTable dataTable) {
+    @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier "
+            + "on the Case Details Page with following data:")
+    public void iEditAndSaveCaseNameDescRiskOrgUnitAndAltIdOnTheCaseDetailsPageWithData(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setEditCaseDetailsList(list);

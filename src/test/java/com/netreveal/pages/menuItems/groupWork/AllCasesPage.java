@@ -252,7 +252,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void storeAltCaseId() {
         waits.waitForElementVisibility(altCaseIdField);
         scenarioDataContainer.putValue("altCaseID", altCaseIdField.getText());
-        System.out.println("Stored altCaseID: " + altCaseIdField.getText());
     }
 
     public void clickLinkCaseToNewMinorGroupButton() {
