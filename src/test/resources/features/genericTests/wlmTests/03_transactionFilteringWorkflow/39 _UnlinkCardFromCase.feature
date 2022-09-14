@@ -5,7 +5,6 @@
 @WlmTf
 @39_UnlinkCardFromCase
 @TESTAUTOAI-680
-@JenkinsBG
 
 Feature: WLM - TF - 039 - Case - Unlink Card from Case
 

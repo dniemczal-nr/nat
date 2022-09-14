@@ -50,8 +50,9 @@ Feature: WLM - TF - 032 - Case - Link Customer to Case
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field     | value      |
-      | Date From | 01/05/2009 |
+      | field         | value                 |
+      | Date From     | 01/05/2009            |
+      | Type/Sub-Type | Transaction Filtering |
     And I store first available Case Name on All Cases Page
     And I select the first available case on All Cases Page
     And I am on Main Menu
@@ -68,7 +69,7 @@ Feature: WLM - TF - 032 - Case - Link Customer to Case
       | user  |
       | admin |
 
-    Scenario Outline: Link Customer to New Case from Customers Page (mass action)
+  Scenario Outline: Link Customer to New Case from Customers Page (mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"

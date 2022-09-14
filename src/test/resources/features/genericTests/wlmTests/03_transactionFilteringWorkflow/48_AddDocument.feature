@@ -5,7 +5,6 @@
 @WlmTf
 @48_AddDocument
 @TESTAUTOAI-651
-@JenkinsBG
 
 Feature: WLM - TF - 048 - Case - Add Document to Case
 

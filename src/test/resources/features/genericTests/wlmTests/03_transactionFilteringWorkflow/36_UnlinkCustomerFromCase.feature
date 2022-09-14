@@ -5,7 +5,6 @@
 @WlmTf
 @36_UnlinkCustomerFromCase
 @TESTAUTOAI-636
-@JenkinsBG
 
 Feature: WLM - TF - 036 - Case - Unlink Customer from Case
 

@@ -5,7 +5,6 @@
 @WlmTf
 @49_RemoveDocument
 @TESTAUTOAI-655
-@JenkinsBG
 
 Feature: WLM - TF - 049 - Case - Remove Document from Case
 

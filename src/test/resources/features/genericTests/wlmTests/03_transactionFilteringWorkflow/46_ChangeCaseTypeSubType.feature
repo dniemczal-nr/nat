@@ -5,7 +5,6 @@
 @WlmTf
 @46_ChangeCaseTypeSubType
 @TESTAUTOAI-645
-@JenkinsBG
 
 Feature: WLM - TF - 046 - Case - Change Case Type/Sub-type
 

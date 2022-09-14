@@ -5,7 +5,6 @@
 @WlmTf
 @50_Assign
 @TESTAUTOAI-656
-@JenkinsBG
 
 Feature: WLM - TF - 050 - Case - Assign the Case to a NetReveal user
 

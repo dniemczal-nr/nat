@@ -4,7 +4,6 @@
 @WlmCases
 @10_LinkToExistingMinorGroup
 @TESTAUTOAI-687
-@JenkinsBG
 
 Feature: WLM - S&P - 010 - Case - Link Case to existing Minor Group
 

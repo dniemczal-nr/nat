@@ -4,7 +4,6 @@
 @WlmCases
 @11_UnlinkFromMinorGroup
 @TESTAUTOAI-688
-@JenkinsBG
 
 Feature: WLM - S&P - 011 - Case - Unlink Case from Minor Group
 

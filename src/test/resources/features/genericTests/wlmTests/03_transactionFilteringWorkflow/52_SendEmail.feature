@@ -5,7 +5,6 @@
 @WlmTf
 @52_SendEmail
 @TESTAUTOAI-658
-@JenkinsBG
 
 Feature: WLM - TF - 052 - Case - Send Email
 

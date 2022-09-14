@@ -5,7 +5,6 @@
 @WlmTf
 @45_GenerateCorrespondence
 @TESTAUTOAI-644
-@JenkinsBG
 
 Feature: WLM - TF - 044 - Case - Generate Correspondence
 
