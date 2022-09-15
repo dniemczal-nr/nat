@@ -5,7 +5,6 @@
  @WlmSanAndPep
  @22_CloseCase
  @TESTAUTOAI-681
- @Test-587
 
  Feature: WLM - TF - 022 - Case - Close Case with linked transaction
 

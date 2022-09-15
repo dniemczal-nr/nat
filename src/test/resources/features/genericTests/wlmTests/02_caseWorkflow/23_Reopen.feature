@@ -5,7 +5,6 @@
  @WlmSanAndPep
  @23_ReopenCase
  @TESTAUTOAI-682
- @Test-587
 
  Feature: WLM - TF - 023 - Case - Reopen Closed Case with linked transactions
 
