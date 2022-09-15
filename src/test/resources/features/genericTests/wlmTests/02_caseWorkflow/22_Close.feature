@@ -7,7 +7,7 @@
  @TESTAUTOAI-681
  @Test-587
 
- Feature: WLM - S&P - 022 - Case - Close Linked Case
+ Feature: WLM - TF - 022 - Case - Close Case with linked transaction
 
    Background:
      Given I open NetReveal Environment

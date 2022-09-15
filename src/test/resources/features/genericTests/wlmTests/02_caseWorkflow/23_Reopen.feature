@@ -7,7 +7,7 @@
  @TESTAUTOAI-682
  @Test-587
 
- Feature: WLM - S&P - 022 - Case - Reopen Closed Case with linked transactions
+ Feature: WLM - TF - 023 - Case - Reopen Closed Case with linked transactions
 
    Background:
      Given I open NetReveal Environment
