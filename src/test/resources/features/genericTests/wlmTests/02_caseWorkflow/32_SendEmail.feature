@@ -6,7 +6,7 @@
 @32_SendEmail
 @TESTAUTOAI-709
 
-Feature: WLM - TF - 032 - Case - Send Email
+Feature: WLM - S&P - 032 - Case - Send Email
 
   Background:
     Given I open NetReveal Environment
