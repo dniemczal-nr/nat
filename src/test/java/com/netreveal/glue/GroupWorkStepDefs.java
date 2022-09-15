@@ -1306,6 +1306,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is deleted on Case Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isThereSuccessLabel()).isTrue();
         assertThat(caseDetailsPage.isRememberedDocumentPresent()).isFalse();
     }
 

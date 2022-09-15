@@ -489,6 +489,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return successLabel.getText().matches(successLabelCorrect);
     }
 
+    public boolean isThereSuccessLabel() {
+        waits.waitForElementVisibility(getHeader());
+        String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
+        return successLabel.getText().contains(succesLabelCorrect);
+    }
+
     public String getAssignedToValue() {
         return assignedTo.getAttribute("value");
     }
@@ -641,6 +647,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("alertId") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
+
 
     public void selectFirstAvailableAlertInRelatedAlertTab() {
         waits.waitForElementToBeClickableAndClick(firstAlert);
@@ -1530,6 +1537,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
             fillRequiredToAttachFileFields();
+            clickSave();
         }
     }
 
