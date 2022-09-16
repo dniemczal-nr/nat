@@ -11,7 +11,6 @@ Feature: SNBV8-685 - Base Platform Configuration -Menu Items
   Scenario Outline: Add new role - Operations Supervisor - Checking Menu Items
     When I am on Main Menu
     Then I open menu item: "<page>"
-    And I wait here for: "2" seconds
 
     Examples:
       | page                                                                      |

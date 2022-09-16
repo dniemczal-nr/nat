@@ -17,7 +17,7 @@ Feature: SNBV8-685 - Base Platform Configuration -WFA
 
   @SNBV8_685_WFA1
   Scenario: Add new role - Operations Supervisor - Match Requested - Escalate to sanctions--Real Time
-    And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
+    When I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -35,7 +35,7 @@ Feature: SNBV8-685 - Base Platform Configuration -WFA
 
   @SNBV8_685_WFA2
   Scenario: Add new role - Operations Supervisor - Match Requested - Investigation Required --Real Time
-    And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
+    When I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -69,11 +69,11 @@ Feature: SNBV8-685 - Base Platform Configuration -WFA
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
     And I click button with label: "Save"
-    And I see page with title: "Search Alerts - WLM View"
+    Then I see page with title: "Search Alerts - WLM View"
 
   @SNBV8_685_WFA4
   Scenario: Add new role - Operations Supervisor - Close Requested - Investigation Required--Real Time
-    And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
+    When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -92,7 +92,7 @@ Feature: SNBV8-685 - Base Platform Configuration -WFA
 
   @SNBV8_685_WFA5
   Scenario: Add new role - Operations Supervisor - Close Requested - Close without Exclusion--Real Time
-    And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
+    When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -111,7 +111,7 @@ Feature: SNBV8-685 - Base Platform Configuration -WFA
 
   @SNBV8_685_WFA6
   Scenario: Add new role - Operations Supervisor - Match Requested - Escalate to sanctions--Single Lookup
-    And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
+    When I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -129,7 +129,7 @@ Feature: SNBV8-685 - Base Platform Configuration -WFA
 
   @SNBV8_685_WFA7
   Scenario: Add new role - Operations Supervisor - Match Requested - Investigation Required --Single Lookup
-    And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
+    When I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -149,7 +149,7 @@ Feature: SNBV8-685 - Base Platform Configuration -WFA
 
   @SNBV8_685_WFA8
   Scenario: Add new role - Operations Supervisor - Close Requested - Escalate to sanctions--Single Lookup
-    And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
+    When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -163,11 +163,11 @@ Feature: SNBV8-685 - Base Platform Configuration -WFA
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
     And I click button with label: "Save"
-    And I see page with title: "Search Alerts - WLM View"
+    Then I see page with title: "Search Alerts - WLM View"
 
   @SNBV8_685_WFA9
   Scenario: Add new role - Operations Supervisor - Close Requested - Investigation Required--Single Lookup
-    And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
+    When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -186,7 +186,7 @@ Feature: SNBV8-685 - Base Platform Configuration -WFA
 
   @SNBV8_685_WFA10
   Scenario: Add new role - Operations Supervisor - Close Requested - Close without Exclusion--Single Lookup
-    And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
+    When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
