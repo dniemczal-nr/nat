@@ -15,11 +15,11 @@ Feature: WLM - Permissions - 005 - Case - Perform case Qa Review action
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field         | value                 |
-      | Type/Sub-Type | Transaction Filtering |
-      | Status        | Under Investigation   |
-      | Date From     | 01/05/2009            |
-      | Risk          | High                  |
+      | field         | value               |
+      | Type/Sub-Type | Sanctions & PEP     |
+      | Status        | Under Investigation |
+      | Date From     | 01/05/2009          |
+      | Risk          | High                |
     And I select the first not locked Case on All Cases Page
     Then I assert that Case status is "Under Investigation" on Case Details Page
     When I click key action type: "Close" on Case Details Page

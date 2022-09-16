@@ -25,6 +25,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//a[contains(@id,'back')]")
     private WebElement backButton;
 
+    @FindBy(xpath = "//a[contains(text(), 'Key Actions')]")
+    private WebElement statusLabel;
+
     @FindBy(xpath = "//a[contains(@title,'Refresh')]")
     private WebElement refreshButton;
 
@@ -502,7 +505,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isCorrectStatusPresent(String status) {
-        String path = "//a[contains(@id,'CaseKeyAction')][contains(text(),'" + status + "')]";
+        String path = "//a[contains(@id,'KeyAction')][contains(text(),'" + status + "')]";
+        waits.waitForElementVisibility(statusLabel);
         return utils.isElementPresent(By.xpath(path));
     }
 
