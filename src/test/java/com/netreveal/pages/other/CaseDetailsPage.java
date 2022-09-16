@@ -1686,8 +1686,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void iWaitRefreshAndCheckStatus(String statusName)  {
         String currentStatus;
         try {
-            for (int i = 0; i <= 5; i++) {
-                waits.waitForSeconds("10");
+            for (int i = 0; i <= 6; i++) {
+                waits.waitForSeconds("40");
                 refreshButton.click();
                 currentStatus = keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
                 if (currentStatus.equals(statusName)) {
@@ -1702,13 +1702,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void iWaitRefreshAndCheckStatusTenTimesForSeconds(String statusName, String seconds) {
         String currentStatus;
         try {
-            for (int i = 0; i <= 5; i++) {
+            for (int i = 0; i <= 6; i++) {
                 waits.waitForSeconds(seconds);
                 refreshButton.click();
                 currentStatus = keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
                 if (currentStatus.equals(statusName)) {
                     break;
-                } else if (i == 10) {
+                } else if (i == 6) {
                     throw new NotFoundException("FAIL - could not find expected status");
                 }
             }
