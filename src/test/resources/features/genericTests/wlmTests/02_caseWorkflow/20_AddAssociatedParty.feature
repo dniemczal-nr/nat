@@ -5,12 +5,12 @@
 @20_AddAssociatedParty
 @TESTAUTOAI-697
 
-Feature: WLM - Permissions  - 029 - Case - Remove Document
+Feature: WLM - Permissions  - 020 - Case - Add Associated Party
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Remove Document to Case action
+  Scenario Outline: Specified user can add Associated Party to Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
