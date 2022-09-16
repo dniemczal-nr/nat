@@ -21,7 +21,7 @@ Feature: WLM - S&P - 033 - Case - Send Notification
       | Description       | Beast Create Case |
       | Type/Sub-Type     | Sanctions & PEP   |
       | Organization Unit | Group             |
-    Then I see successfully created Case on case Details Page
+    Then I see successfully created Case on Case Details Page
     When I navigate to "Content" tab on Case Details Page
     And I navigate to "Commentary" Tab in Content Tab on Case Details Page
     And I send Notification to "System User" on Case Details Page

@@ -59,7 +59,7 @@ public class CaseStepDefs {
     @Then("I assert that QA review automated action have changed the Case status to Case QA on Case Details Page")
     public void iAssertThatQAReviewAutomatedActionHaveChangedCaseStatusToCaseQAOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.iWaitRefreshAndCheckStatusTenTimesForSeconds("Case QA", "40");
+        caseDetailsPage.iWaitRefreshAndCheckStatusTenTimesForSeconds("Case QA", "10");
     }
 
     @Then("^I am not able to select key action type: \"(.*)\" on Case Details Page$")
