@@ -3,6 +3,7 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.AllCases;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NotFoundException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -26,6 +27,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement caseType;
+
+    @FindBy(xpath = "(//td[contains(@class,'STATUS')])[1]")
+    private WebElement firstCaseStatus;
 
     @FindBy(xpath = "//select[contains(@id,'RISK')]")
     private WebElement riskDropDown;
@@ -242,12 +246,35 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void storeCaseId() {
-        scenarioDataContainer.putValue("CASE_ID", firstAvailableCaseId.getText());
+        scenarioDataContainer.putValue("caseId", firstAvailableCaseId.getText());
         System.out.println("Stored CASE ID: " + firstAvailableCaseId.getText());
     }
 
     public void clickLinkCaseToNewMinorGroupButton() {
         waits.waitForElementToBeClickableAndClick(linkCaseToNewMinorGroupButton);
+    }
+
+    public void clickClearButton() {
+        waits.waitForElementToBeClickableAndClick(clearButton);
+    }
+
+    public void iWaitRefreshAndCheckStatusTenTimesForSeconds(String statusName, String seconds) {
+        String currentStatus;
+        try {
+            for (int i = 0; i <= 10; i++) {
+                searchButton.click();
+                currentStatus = firstCaseStatus.getText();
+                if (currentStatus.equals(statusName)) {
+                    break;
+                } else if (i == 10) {
+                    throw new NotFoundException("FAIL - could not find expected status");
+                }
+                System.out.println("Refresh no: " + i);
+                waits.waitForSeconds(seconds);
+            }
+        } catch (InterruptedException ex) {
+            throw new RuntimeException(ex.getMessage());
+        }
     }
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
