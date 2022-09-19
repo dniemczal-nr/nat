@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@28_QA_Review
+@28_QaReview
 @TESTAUTOAI-652
 
 Feature: WLM - TF - 028 - Case - QA Review automated action
