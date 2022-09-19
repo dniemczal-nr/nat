@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@36_AddTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
 
 @Wlm
-@WlmAlerts
+@WlmCases
 @WlmTf
 @36_AddTask
 @TESTAUTOAI-713

@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@34_LinkToAnotherCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl
 
 @Wlm
-@WlmAlerts
+@WlmCases
 @WlmTf
 @34_LinkToAnotherCase
 @TESTAUTOAI-711
