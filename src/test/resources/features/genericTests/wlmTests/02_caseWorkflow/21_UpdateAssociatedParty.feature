@@ -16,7 +16,7 @@ Feature: WLM - Permissions  - 021 - Case - Update Associated Party
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value                 |
-      | Type/Sub-Type | Transaction Filtering |
+      | Type/Sub-Type | WLM                   |
       | Date From     | 01/05/2009            |
     And I select the first not locked Case on All Cases Page
     And I navigate to "Subjects" tab on Case Details Page
