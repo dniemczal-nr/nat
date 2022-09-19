@@ -28,13 +28,23 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Ops Investigator Test User"
-    And I click button with label: "Save"
+    And I enter value: "SNBV8 686 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                                             | DROPDOWN FIELD NAME  |
+      | Alert ready for treatment                         | REASON_CODE          |
+      | Other                                             | REASON_CODE          |
+      | Reassign in absence                               | REASON_CODE          |
+    When I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     And I click button with label: "Request Info"
-    And I click button with label: "Save"
+    And I enter value: "SNBV8 686 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                  | DROPDOWN FIELD NAME  |
+      | Information Required   | REASON_CODE          |
+    When I click button with label: "Save"
     Then I assert that Alert status is "Awaiting Information" on Alert Details Page
     And I wait here for: "3" seconds
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -42,7 +52,11 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     When I click button with label: "Info Received"
-    And I click button with label: "Save"
+    And I enter value: "SNBV8 686 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                  | DROPDOWN FIELD NAME  |
+      | Information Required   | REASON_CODE          |
+    When I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
     And I wait here for: "3" seconds
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -61,12 +75,18 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Ops Investigator Test User"
-    And I click button with label: "Save"
+    And I enter value: "SNBV8 686 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                                             | DROPDOWN FIELD NAME  |
+      | Alert ready for treatment                         | REASON_CODE          |
+      | Other                                             | REASON_CODE          |
+      | Reassign in absence                               | REASON_CODE          |
+    When I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
+    Then I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    And I click button with label: "Request to Match"
+    When I click button with label: "Request to Match"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     And I wait here for: "3" seconds
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -85,16 +105,26 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Ops Investigator Test User"
-    And I click button with label: "Save"
+    And I enter value: "SNBV8 686 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                                             | DROPDOWN FIELD NAME  |
+      | Alert ready for treatment                         | REASON_CODE          |
+      | Other                                             | REASON_CODE          |
+      | Reassign in absence                               | REASON_CODE          |
+    When I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
+    Then I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    And I click button with label: "Request to Close"
+    When I click button with label: "Request to Close"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Operations Supervisor Test User"
-    And I click button with label: "Save"
+    And I enter value: "SNBV8 686 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                    | DROPDOWN FIELD NAME  |
+      | Investigation Needed     | REASON_CODE          |
+    When I click button with label: "Save"
     Then I assert that Alert status is "Close Requested" on Alert Details Page
     And I wait here for: "3" seconds
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -113,13 +143,23 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Ops Investigator Test User"
-    And I click button with label: "Save"
+    And I enter value: "SNBV8 686 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                                             | DROPDOWN FIELD NAME  |
+      | Alert ready for treatment                         | REASON_CODE          |
+      | Other                                             | REASON_CODE          |
+      | Reassign in absence                               | REASON_CODE          |
+    When I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
+    Then I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    And I click button with label: "Request Info"
-    And I click button with label: "Save"
+    When I click button with label: "Request Info"
+    And I enter value: "SNBV8 686 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                  | DROPDOWN FIELD NAME  |
+      | Information Required   | REASON_CODE          |
+    When I click button with label: "Save"
     Then I assert that Alert status is "Awaiting Information" on Alert Details Page
     And I wait here for: "3" seconds
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -127,7 +167,11 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     When I click button with label: "Info Received"
-    And I click button with label: "Save"
+    And I enter value: "SNBV8 686 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                  | DROPDOWN FIELD NAME  |
+      | Information Required   | REASON_CODE          |
+    When I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
     And I wait here for: "3" seconds
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -146,12 +190,18 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Ops Investigator Test User"
-    And I click button with label: "Save"
+    And I enter value: "SNBV8 686 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                                             | DROPDOWN FIELD NAME  |
+      | Alert ready for treatment                         | REASON_CODE          |
+      | Other                                             | REASON_CODE          |
+      | Reassign in absence                               | REASON_CODE          |
+    When I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
+    Then I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    And I click button with label: "Request to Match"
+    When I click button with label: "Request to Match"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     And I wait here for: "3" seconds
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -170,16 +220,26 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Ops Investigator Test User"
-    And I click button with label: "Save"
+    And I enter value: "SNBV8 686 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                                             | DROPDOWN FIELD NAME  |
+      | Alert ready for treatment                         | REASON_CODE          |
+      | Other                                             | REASON_CODE          |
+      | Reassign in absence                               | REASON_CODE          |
+    When I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
+    Then I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    And I click button with label: "Request to Close"
+    When I click button with label: "Request to Close"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "SNB Operations Supervisor Test User"
-    And I click button with label: "Save"
+    And I enter value: "SNBV8 686 assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    Then I see following values in dropdown field
+      | VALUE                  | DROPDOWN FIELD NAME  |
+      | Investigation Needed   | REASON_CODE          |
+    When I click button with label: "Save"
     Then I assert that Alert status is "Close Requested" on Alert Details Page
     And I wait here for: "3" seconds
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
