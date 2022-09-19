@@ -30,7 +30,7 @@ Feature: WLM - TF - 028 - Case - QA Review automated action
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I search for stored Case ID on All Cases Page
-    And I assert that QA review automated action have changed the Case status to Case QA on All Cases Page
+    Then I assert that QA review automated action have changed the Case status to Case QA on All Cases Page
 
     Examples:
       | user  |
