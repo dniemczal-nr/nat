@@ -1,11 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@27_EditCaseInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
-@WlmAlerts
+@WlmCases
 @WlmTf
 @27_EditCaseInformation
 @TESTAUTOAI-704
-@WB_test
 
 
 Feature: WLM - TF - 027 - Case - Edit Case and preserve Case Status
