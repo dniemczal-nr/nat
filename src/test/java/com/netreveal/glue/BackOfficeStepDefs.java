@@ -554,7 +554,8 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Associated Party Occupation is updated on Associated Party Details Page$")
-    public void iAssertThatAssociatedPartyOccupationIsUpdatedOnAssociatedPartyDetailsPage() {
+    public void iAssertThatAssociatedPartyOccupationIsUpdatedOnAssociatedPartyDetailsPage()
+            throws InterruptedException {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isCorrectAssociatedPartyOccupationPresent()).isTrue();
     }

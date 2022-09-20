@@ -440,11 +440,12 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public boolean isCorrectAssociatedPartyOccupationPresent() {
+    public boolean isCorrectAssociatedPartyOccupationPresent() throws InterruptedException {
         String path = "//input[contains(@Value,'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         System.out.println(path);
-        waits.waitForProcessingToFinish(processingTable);
+        System.out.println(scenarioDataContainer.getValue("sampleText") );
+        waits.waitForSeconds("5");
         return utils.isElementPresent(By.xpath(path));
     }
 
