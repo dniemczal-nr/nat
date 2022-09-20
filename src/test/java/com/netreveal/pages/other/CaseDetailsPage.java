@@ -1735,10 +1735,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isCorrectAssociatedPartyOccupationPresent() {
         String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
-        System.out.println(path);
-        System.out.println(scenarioDataContainer.getValue("sampleText") );
-        System.out.println(utils.isElementPresent(By.xpath(path)));
-        System.out.println((driver.findElements(By.xpath(path))));
-        return utils.isElementPresent(driver.findElement(By.xpath(path)));
+        return utils.isElementPresent(By.xpath(path));
     }
 }
