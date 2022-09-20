@@ -441,8 +441,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isCorrectAssociatedPartyOccupationPresent() throws InterruptedException {
-        String path = "//input[contains(@Value,'"
-                + scenarioDataContainer.getValue("sampleText") + "')]";
+        String path = "//input[contains(@Value,'BEAST')]";
         System.out.println(path);
         System.out.println(scenarioDataContainer.getValue("sampleText") );
         clickRefreshButton();
