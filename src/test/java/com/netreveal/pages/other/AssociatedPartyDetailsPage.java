@@ -440,17 +440,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public boolean isCorrectAssociatedPartyOccupationPresent() throws InterruptedException {
-        String path = "//input[contains(@Value,'BEAST')]";
-        System.out.println(path);
-        System.out.println(scenarioDataContainer.getValue("sampleText") );
-        clickRefreshButton();
-        System.out.println(utils.isElementPresent(By.xpath(path)));
-        System.out.println((driver.findElements(By.xpath(path))));
-        System.out.println(driver.findElement(By.xpath("//")));
-        return utils.isElementPresent(driver.findElement(By.xpath(path)));
-    }
-
     public void clickAttachNewToAssociatedPartyNoteButton() {
         waits.waitForElementToBeClickableAndClick(attachNewToAssociatedPartyNoteButton);
     }
