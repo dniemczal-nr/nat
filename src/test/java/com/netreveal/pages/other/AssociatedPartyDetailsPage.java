@@ -447,6 +447,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         clickRefreshButton();
         System.out.println(utils.isElementPresent(By.xpath(path)));
         System.out.println((driver.findElements(By.xpath(path))));
+        System.out.println(driver.findElement(By.xpath("//")));
         return utils.isElementPresent(driver.findElement(By.xpath(path)));
     }
 

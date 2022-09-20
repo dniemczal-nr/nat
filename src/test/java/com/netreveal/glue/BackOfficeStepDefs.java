@@ -474,11 +474,14 @@ public class BackOfficeStepDefs {
     }
 
     @When("^I update Associated Information about Occupation Details on Associated Party Details Page$")
-    public void iUpdateAssociatedInformationAboutOccupationDetailsOnAssociatedPartyDetailsPage() {
+    public void iUpdateAssociatedInformationAboutOccupationDetailsOnAssociatedPartyDetailsPage()
+            throws InterruptedException {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.updateOccupationField();
         associatedPartyDetailsPage.clickSaveAssociatedPartyInformationButton();
         associatedPartyDetailsPage.clickRefreshButton();
+        assertThat(associatedPartyDetailsPage.isCorrectAssociatedPartyOccupationPresent()).isTrue();
+
     }
 
     @When("^I get data from Charged Offence Field on Associated Party Details Page$")
