@@ -152,6 +152,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
     private WebElement reasonDropdown;
 
+    @FindBy(xpath = "//input[contains(@id, 'AlternateCaseId')]")
+    private WebElement altCaseIdField;
+
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
     }
@@ -213,7 +216,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void waitForFirstCaseToBeUnlocked() {
         try {
-            for (int i = 0; i <= 10; i++) {
+            for (int i = 0; i <= 5; i++) {
                 if (!utils.isElementPresent(lockIcon)) {
                     break;
                 } else if (i == 10) {
@@ -244,6 +247,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void storeCaseId() {
         scenarioDataContainer.putValue("CASE_ID", firstAvailableCaseId.getText());
         System.out.println("Stored CASE ID: " + firstAvailableCaseId.getText());
+    }
+
+    public void storeAltCaseId() {
+        waits.waitForElementVisibility(altCaseIdField);
+        scenarioDataContainer.putValue("altCaseID", altCaseIdField.getText());
     }
 
     public void clickLinkCaseToNewMinorGroupButton() {
@@ -486,6 +494,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(reasonDropdown);
         String reasonOptionPath = "//select[contains(@name,'REASON_CODE')]/option[contains(text(),'" + reason + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
+    }
+
+    public void fillAlternativeCaseIdField(String altCaseId) {
+        altCaseIdField.clear();
+        altCaseIdField.sendKeys(altCaseId);
     }
 
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {

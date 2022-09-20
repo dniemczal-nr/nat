@@ -650,6 +650,12 @@ public class GroupWorkStepDefs {
         allCasesPage.storeCaseId();
     }
 
+    @When("I store the Alternative Case ID on Case Details Page")
+    public void iStoreTheAlternativeCaseIdOnCaseDeatialsPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.storeAltCaseId();
+    }
+
     @When("^I send Notification to \"(.*)\" on All Cases Page$")
     public void iSendNotificationToOnCaseDetailsPage(String user) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -669,6 +675,13 @@ public class GroupWorkStepDefs {
     public void iSearchForStoredCaseIdOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.fillCaseIdField(allCasesPage.scenarioDataContainer.getValue("CASE_ID"));
+        allCasesPage.clickSearch();
+    }
+
+    @When("I search for stored Alternative Case ID on All Cases Page")
+    public void iSearchForStoredAlternativeCaseIdOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillAlternativeCaseIdField(allCasesPage.scenarioDataContainer.getValue("altCaseID "));
         allCasesPage.clickSearch();
     }
 
@@ -822,6 +835,12 @@ public class GroupWorkStepDefs {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.fillAllCasesFields(simpleSupport.getAllCases(), list);
         allCasesPage.clickSearch();
+    }
+
+    @When("^I wait for case to be unlocked on Minor Group Details Page")
+    public void iWaitForCaseToBeUnlockedOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.iWaitForCaseToBeUnlocked();
     }
 
     @When("^I link Case assigned to \"(.*)\" to Existing Minor Group \\(single action\\) on Minor Group Details Page$")

@@ -51,8 +51,9 @@ Feature: WLM - TF - 037 - Case - Link Card to Case
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field     | value      |
-      | Date From | 01/05/2009 |
+      | field         | value                 |
+      | Date From     | 01/05/2009            |
+      | Type/Sub-Type | Transaction Filtering |
     And I store first available Case Name on All Cases Page
     And I select the first available case on All Cases Page
     And I am on Main Menu

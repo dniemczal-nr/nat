@@ -595,7 +595,7 @@ public class MyWorkStepDefs {
         myCasesPage.clickCreateNewCaseButton();
     }
 
-    @When("I create a new WLM case with following data and save:")
+    @When("I create a new WLM case and fill the Case Details Pages with following data and save:")
     public void iCreateANewWlmCaseWithFollowingDataAndSave(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
