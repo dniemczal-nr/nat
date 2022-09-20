@@ -25,7 +25,6 @@ Feature: WLM - Permissions  - 021 - Case - Update Associated Party
     And I update Associated Information about Occupation Details on Associated Party Details Page
     Then I assert that Associated Party Occupation is updated on Associated Party Details Page
 
-
     Examples:
       | user  |
       | admin |

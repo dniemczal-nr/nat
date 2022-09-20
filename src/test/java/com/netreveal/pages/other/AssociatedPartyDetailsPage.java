@@ -444,6 +444,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String path = "//input[contains(@Value,'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         System.out.println(path);
+        waits.waitForProcessingToFinish(processingTable);
         return utils.isElementPresent(By.xpath(path));
     }
 
