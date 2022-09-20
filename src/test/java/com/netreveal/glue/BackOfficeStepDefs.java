@@ -478,6 +478,7 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.updateOccupationField();
         associatedPartyDetailsPage.clickSaveAssociatedPartyInformationButton();
+        associatedPartyDetailsPage.clickRefreshButton();
     }
 
     @When("^I get data from Charged Offence Field on Associated Party Details Page$")
