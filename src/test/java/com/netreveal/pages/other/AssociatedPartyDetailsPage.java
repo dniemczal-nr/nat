@@ -443,6 +443,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public boolean isCorrectAssociatedPartyOccupationPresent() {
         String path = "//input[contains(@Value,'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        System.out.println(path);
         return utils.isElementPresent(By.xpath(path));
     }
 
