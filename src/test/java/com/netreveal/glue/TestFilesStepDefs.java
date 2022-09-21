@@ -165,7 +165,8 @@ public class TestFilesStepDefs {
     public void iPutNewDateInEndofdayFileOnBatchServer() {
         String filePath = Config.getBeastTestFilesFolderPath();
         testFilesSupplier.createNewFile(filePath,"endofday.txt", utils.getVariable("CURRENTDAY"));
-        remoteServerConnection.putFileInRemoteDirectory(filePath, Config.getAcquisitionFolderOnBatchServerPath());
+        remoteServerConnection.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
     }
 
     @Then("I remove new created EntityType {} test file")
