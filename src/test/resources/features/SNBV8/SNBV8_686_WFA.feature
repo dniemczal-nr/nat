@@ -173,8 +173,8 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
       | Information Required   | REASON_CODE          |
     When I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
-    And I wait here for: "3" seconds
-    When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
+    When I wait here for: "3" seconds
+    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Ops Investigator Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
