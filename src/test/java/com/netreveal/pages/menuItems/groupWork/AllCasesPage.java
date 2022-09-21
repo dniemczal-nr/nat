@@ -269,7 +269,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                 } else if (i == 10) {
                     throw new NotFoundException("FAIL - could not find expected status");
                 }
-                System.out.println("Refresh no: " + i);
                 waits.waitForSeconds(seconds);
             }
         } catch (InterruptedException ex) {

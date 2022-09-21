@@ -140,7 +140,7 @@ public class GroupWorkStepDefs {
     }
 
     @Then("I assert that QA review automated action have changed the Case status to Case QA on All Cases Page")
-    public void iAssertThatQAReviewAutomatedActionHaveChangedCaseStatusToCaseQAOnCaseDetailsPage() {
+    public void iAssertThatQaReviewAutomatedActionHaveChangedTheCaseStatusToCaseQaOnAllCasesPage() {
         allCasesPage = allCasesPage.initAllCasesPage();
         allCasesPage.iWaitRefreshAndCheckStatusTenTimesForSeconds("Case QA", "10");
     }
