@@ -6,7 +6,7 @@
 @42_DeleteAssociatedParty
 @TESTAUTOAI-663
 
-Feature: WLM - TF - 042 - Case - Delete Associated Party
+Feature: WLM - TF - 044 - Case - Delete Associated Party
 
   Background:
     Given I open NetReveal Environment

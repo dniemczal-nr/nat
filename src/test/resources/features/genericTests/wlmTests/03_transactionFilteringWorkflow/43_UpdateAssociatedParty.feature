@@ -6,7 +6,7 @@
 @41_UpdateAssociatedParty
 @TESTAUTOAI-663
 
-Feature: WLM - TF - 040 - Case - Update Associated Party
+Feature: WLM - TF - 043 - Case - Update Associated Party
 
   Background:
     Given I open NetReveal Environment

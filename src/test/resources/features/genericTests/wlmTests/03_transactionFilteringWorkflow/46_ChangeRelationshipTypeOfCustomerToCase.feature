@@ -6,7 +6,7 @@
 @44_ChangeRelationshipTypeOfCustomerToCase
 @TESTAUTOAI-643
 
-Feature: WLM - TF - 044 - Case - Change Relationship Type of Customer to Case
+Feature: WLM - TF - 046 - Case - Change Relationship Type of Customer to Case
 
   Background:
     Given I open NetReveal Environment

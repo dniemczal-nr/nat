@@ -6,7 +6,7 @@
 @54_LinkToAnotherCase
 @TESTAUTOAI-663
 
-Feature: WLM - TF - 054 - Case - Link Case to Another Case
+Feature: WLM - TF - 056 - Case - Link Case to Another Case
 
   Background:
     Given I open NetReveal Environment

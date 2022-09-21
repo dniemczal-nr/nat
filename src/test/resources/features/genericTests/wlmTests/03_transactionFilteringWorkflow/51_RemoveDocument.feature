@@ -6,7 +6,7 @@
 @49_RemoveDocument
 @TESTAUTOAI-655
 
-Feature: WLM - TF - 049 - Case - Remove Document from Case
+Feature: WLM - TF - 051 - Case - Remove Document from Case
 
   Background:
     Given I open NetReveal Environment

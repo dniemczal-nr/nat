@@ -435,7 +435,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public boolean isCorrectAssociatedPartyNamePresent() {
         String path = "//span[contains(@class,'AssocPartyName')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        System.out.println(path);
         waits.waitForElementToBeClickable(associatedPartySummary);
         return utils.isElementPresent(By.xpath(path));
     }

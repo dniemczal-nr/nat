@@ -6,7 +6,7 @@
 @56_RemoveTask
 @TESTAUTOAI-663
 
-Feature: WLM - TF - 056 - Case - Remove Task from existing Case
+Feature: WLM - TF - 059 - Case - Remove Task from existing Case
 
   Background:
     Given I open NetReveal Environment

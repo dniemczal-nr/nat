@@ -6,7 +6,7 @@
 @34_LinkToAnotherCase
 @TESTAUTOAI-711
 
-Feature: WLM - Permissions - 054 - Case - Link Case to Another Case
+Feature: WLM - Permissions - 34 - Case - Link Case to Another Case
 
   Background:
     Given I open NetReveal Environment

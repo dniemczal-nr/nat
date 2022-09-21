@@ -6,7 +6,7 @@
 @55_UnlinkFromAnotherCase
 @TESTAUTOAI-663
 
-Feature: WLM - TF - 054 - Case - Unlink Case from Another Case
+Feature: WLM - TF - 057 - Case - Unlink Case from Another Case
 
   Background:
     Given I open NetReveal Environment

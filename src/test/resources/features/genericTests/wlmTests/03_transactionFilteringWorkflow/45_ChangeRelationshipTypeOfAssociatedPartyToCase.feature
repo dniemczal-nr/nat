@@ -6,7 +6,7 @@
 @43_ChangeRelationshipTypeOfAssociatedPartyToCase
 @TESTAUTOAI-642
 
-Feature: WLM - TF - 043 - Case - Change Relationship Type Of Associated Party to Case
+Feature: WLM - TF - 044 - Case - Change Relationship Type Of Associated Party to Case
 
   Background:
     Given I open NetReveal Environment

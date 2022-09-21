@@ -6,7 +6,7 @@
 @48_AddDocument
 @TESTAUTOAI-651
 
-Feature: WLM - TF - 048 - Case - Add Document to Case
+Feature: WLM - TF - 050 - Case - Add Document to Case
 
   Background:
     Given I open NetReveal Environment

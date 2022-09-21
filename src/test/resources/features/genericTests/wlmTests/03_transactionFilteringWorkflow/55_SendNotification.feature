@@ -6,7 +6,7 @@
 @53_SendNotification
 @TESTAUTOAI-659
 
-Feature: WLM - TF - 053 - Case - Send Notification
+Feature: WLM - TF - 055 - Case - Send Notification
 
   Background:
     Given I open NetReveal Environment

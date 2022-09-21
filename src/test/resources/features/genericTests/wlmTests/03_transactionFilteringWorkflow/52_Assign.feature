@@ -6,7 +6,7 @@
 @50_Assign
 @TESTAUTOAI-656
 
-Feature: WLM - TF - 050 - Case - Assign the Case to a NetReveal user
+Feature: WLM - TF - 052 - Case - Assign the Case to a NetReveal user
 
   Background:
     Given I open NetReveal Environment

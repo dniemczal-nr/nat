@@ -6,7 +6,7 @@
 @46_ChangeCaseTypeSubType
 @TESTAUTOAI-645
 
-Feature: WLM - TF - 046 - Case - Change Case Type/Sub-type
+Feature: WLM - TF - 048 - Case - Change Case Type/Sub-type
 
   Background:
     Given I open NetReveal Environment

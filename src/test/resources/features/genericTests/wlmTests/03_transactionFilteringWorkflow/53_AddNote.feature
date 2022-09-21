@@ -6,7 +6,7 @@
 @51_AddNote
 @TESTAUTOAI-657
 
-Feature: WLM - TF - 051 - Case - Add Note to The Case
+Feature: WLM - TF - 053 - Case - Add Note to The Case
 
   Background:
     Given I open NetReveal Environment

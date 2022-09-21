@@ -6,7 +6,7 @@
 @40_AddAssociatedParty
 @TESTAUTOAI-663
 
-Feature: WLM - TF - 040 - Case - Add Associated Party
+Feature: WLM - TF - 042 - Case - Add Associated Party
 
   Background:
     Given I open NetReveal Environment
