@@ -73,7 +73,7 @@ Feature: SNBV8-685 - Base Platform Configuration -WFA
 
   @SNBV8_685_WFA3
   Scenario: Add new role - Operations Supervisor - Close Requested - Escalate to sanctions--Real Time
-    And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
+    When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
