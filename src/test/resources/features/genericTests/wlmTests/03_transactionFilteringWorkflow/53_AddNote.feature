@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@51_AddNote
+@53_AddNote
 @TESTAUTOAI-657
 
 Feature: WLM - TF - 053 - Case - Add Note to The Case

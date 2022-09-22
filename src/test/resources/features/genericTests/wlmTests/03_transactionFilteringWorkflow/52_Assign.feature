@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@50_Assign
+@52_Assign
 @TESTAUTOAI-656
 
 Feature: WLM - TF - 052 - Case - Assign the Case to a NetReveal user

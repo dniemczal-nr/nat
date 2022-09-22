@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@42_DeleteAssociatedParty
+@44_DeleteAssociatedParty
 @TESTAUTOAI-663
 
 Feature: WLM - TF - 044 - Case - Delete Associated Party

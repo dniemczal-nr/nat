@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@48_AddDocument
+@50_AddDocument
 @TESTAUTOAI-651
 
 Feature: WLM - TF - 050 - Case - Add Document to Case

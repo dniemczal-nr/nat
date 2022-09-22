@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@43_ChangeRelationshipTypeOfAssociatedPartyToCase
+@45_ChangeRelationshipTypeOfAssociatedPartyToCase
 @TESTAUTOAI-642
 
 Feature: WLM - TF - 045 - Case - Change Relationship Type Of Associated Party to Case

@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@55_AddTask
+@58_AddTask
 @TESTAUTOAI-662
 
 Feature: WLM - TF - 058 - Case - Add Task to existing Case

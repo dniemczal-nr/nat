@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@52_SendEmail
+@56_SendEmail
 @TESTAUTOAI-658
 
 Feature: WLM - TF - 054 - Case - Send Email

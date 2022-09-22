@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@46_ChangeCaseTypeSubType
+@48_ChangeCaseTypeSubType
 @TESTAUTOAI-645
 
 Feature: WLM - TF - 048 - Case - Change Case Type/Sub-type

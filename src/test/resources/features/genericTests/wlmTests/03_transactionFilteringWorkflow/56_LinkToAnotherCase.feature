@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@54_LinkToAnotherCase
+@56_LinkToAnotherCase
 @TESTAUTOAI-663
 
 Feature: WLM - TF - 056 - Case - Link Case to Another Case

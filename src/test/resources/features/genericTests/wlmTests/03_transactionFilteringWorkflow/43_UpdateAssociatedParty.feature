@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@41_UpdateAssociatedParty
+@43_UpdateAssociatedParty
 @TESTAUTOAI-663
 
 Feature: WLM - TF - 043 - Case - Update Associated Party

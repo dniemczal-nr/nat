@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@40_AddAssociatedParty
+@42_AddAssociatedParty
 @TESTAUTOAI-663
 
 Feature: WLM - TF - 042 - Case - Add Associated Party

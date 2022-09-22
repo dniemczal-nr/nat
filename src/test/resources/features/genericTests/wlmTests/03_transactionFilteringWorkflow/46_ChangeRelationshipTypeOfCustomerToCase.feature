@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@44_ChangeRelationshipTypeOfCustomerToCase
+@46_ChangeRelationshipTypeOfCustomerToCase
 @TESTAUTOAI-643
 
 Feature: WLM - TF - 046 - Case - Change Relationship Type of Customer to Case

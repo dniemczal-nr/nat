@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@49_RemoveDocument
+@51_RemoveDocument
 @TESTAUTOAI-655
 
 Feature: WLM - TF - 051 - Case - Remove Document from Case

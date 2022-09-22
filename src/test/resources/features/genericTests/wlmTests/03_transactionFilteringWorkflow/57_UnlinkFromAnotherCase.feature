@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@55_UnlinkFromAnotherCase
+@57_UnlinkFromAnotherCase
 @TESTAUTOAI-663
 
 Feature: WLM - TF - 057 - Case - Unlink Case from Another Case

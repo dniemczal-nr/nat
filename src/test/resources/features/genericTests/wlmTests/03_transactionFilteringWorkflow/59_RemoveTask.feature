@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@56_RemoveTask
+@59_RemoveTask
 @TESTAUTOAI-663
 
 Feature: WLM - TF - 059 - Case - Remove Task from existing Case

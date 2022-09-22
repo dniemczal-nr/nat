@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@47_EditCaseInformation
+@49_EditCaseInformation
 
 Feature: WLM - TF - 049 - Case - Edit Case information
 

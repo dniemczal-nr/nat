@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@45_GenerateCorrespondence
+@47_GenerateCorrespondence
 @TESTAUTOAI-644
 
 Feature: WLM - TF - 047 - Case - Generate Correspondence
