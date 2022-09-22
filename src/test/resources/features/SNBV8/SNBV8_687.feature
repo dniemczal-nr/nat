@@ -11,7 +11,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Checking Menu Items
   Scenario Outline: Add new role - Sanctions Investigator - Checking Menu Items
     When I am on Main Menu
     And I open menu item: "<oimenuitem>"
-    And I wait here for: "3" seconds
+    And I wait here for: "1" seconds
     Then I assert that the title of the page contains: "<title>"
 
     Examples:
