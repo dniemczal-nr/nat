@@ -25,7 +25,6 @@ Feature: WLM - Permissions  - 022 - Case - Delete Associated Party
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Associated Party is not present on Case Details Page
 
-
     Examples:
       | user  |
       | admin |

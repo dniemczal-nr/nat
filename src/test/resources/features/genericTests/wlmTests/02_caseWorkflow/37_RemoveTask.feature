@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@37_RemoveTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@37_RemoveTask" -Dbrowser=chrome -Dmaximise=true
 
 @Wlm
 @WlmCases
