@@ -1,11 +1,11 @@
-# NetReveal BEAST - BAE Systems [![Build Status](http://10.222.21.94:8080/job/NetRevealEIMTestOnDemandJob/badge/icon)](http://10.222.21.94:8080/job/NetRevealEIMTestOnDemandJob/)
+# NetReveal BEAST - BAE Systems [![Build Status](http://beast.qa.ui.1.fs.caws.local:9090/job/BEAST-Sanity-NRv8.4/badge/icon)](http://beast.qa.ui.1.fs.caws.local:9090/job/BEAST-Sanity-NRv8.4)
 
 ## Introduction
 
 NetReveal BEAST
-This is alpha version of NetReveal BEAST 3.0. Please report bugs here and we will fix them as soon as possible.
+This is alpha version of NetReveal BEAST 4.0. Please report bugs to BEAST Team and we will fix them as soon as possible.
 
-The project unifies previously created BAE Systems AI Technologies for Test Automation.
+The project unifies previously created NetReveal Technologies for Test Automation.
 
 [BEAST Confluence Page](https://engineering/confluence/display/TESTAUTOAI)
 
