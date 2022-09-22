@@ -6,7 +6,6 @@
 @27_EditCaseInformation
 @TESTAUTOAI-704
 
-
 Feature: WLM - TF - 027 - Case - Edit Case and preserve Case Status
 
   Background:
@@ -30,8 +29,6 @@ Feature: WLM - TF - 027 - Case - Edit Case and preserve Case Status
     And I click on Audit button on Case Details Page
     Then I assert that Case status is "Under Investigation" on Case Details Page
     And I assert that case edition record is present in the Audit Log on Case Log page
-
-#    case status assertion before-after
 
     Examples:
       | user  |

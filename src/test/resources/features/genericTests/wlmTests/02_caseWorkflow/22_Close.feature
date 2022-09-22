@@ -22,7 +22,7 @@
        | Active/Inactive | Active                |
        | Status          | Linked                |
      And I select the first not locked alert on All Alerts Page
-     And I am select the Alert Details subpage on the Alert Details page
+     And I select the Alert Details subpage on the Alert Details page
      And I select the Case ID on the Alert Details subpage
      And I select key action "Close" on WLM Details Page
      And I enter the comment on Action Comment Section on Case Details Page

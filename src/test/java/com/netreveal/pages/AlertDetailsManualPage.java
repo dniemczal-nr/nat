@@ -654,7 +654,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement alertDetailsSubpage;
 
     @FindBy(xpath = "//span[contains(@class, 'WLM_AlertDetails_CaseID')]/a")
-    private WebElement caseIDOnAlertDetailsPage;
+    private WebElement caseIdOnAlertDetailsPage;
 
     @FindBy(xpath = "//a[contains(@id, 'CloseCase')]")
     private WebElement closeCaseButton;
@@ -2225,9 +2225,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(alertDetailsSubpage);
     }
 
-    public void selectCaseIDOnAlertDetailsPage() {
-        waits.waitForElementVisibility(caseIDOnAlertDetailsPage);
-        waits.waitForElementToBeClickableAndClick(caseIDOnAlertDetailsPage);
+    public void selectCaseIdOnAlertDetailsPage() {
+        waits.waitForElementVisibility(caseIdOnAlertDetailsPage);
+        waits.waitForElementToBeClickableAndClick(caseIdOnAlertDetailsPage);
     }
 
     public boolean isAlertStatusCorrect(String status) {

@@ -1825,16 +1825,16 @@ public class GroupWorkStepDefs {
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
 
-    @When("I am select the Alert Details subpage on the Alert Details page")
-    public void iAmSelectTheAlertDetailsSubpageOnTheAlertDetailsPage() {
+    @When("I select the Alert Details subpage on the Alert Details page")
+    public void iSelectTheAlertDetailsSubpageOnTheAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectAlertDetailsSubpage();
     }
 
     @When("I select the Case ID on the Alert Details subpage")
-    public void iSelectTheCaseIDOnTheAlertDetailsSubpage() {
+    public void iSelectTheCaseIdOnTheAlertDetailsSubpage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectCaseIDOnAlertDetailsPage();
+        alertDetailsManualPage.selectCaseIdOnAlertDetailsPage();
     }
 
     @When("I assert that linked Alerts status is {string}")
