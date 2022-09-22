@@ -213,8 +213,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 .replace("\r", "\\r")
                 + "';", element);
 
-        WebElement textbox = driver.findElement(By.xpath(xpath));
-        textbox.sendKeys(Keys.ENTER);
+        driver.findElement(By.xpath(xpath)).sendKeys(Keys.ENTER);
         iWaitForProcessingEnd();
     }
 
