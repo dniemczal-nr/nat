@@ -1,4 +1,4 @@
-# NetReveal BEAST - BAE Systems [![Build Status](http://beast.qa.ui.1.fs.caws.local:9090/buildStatus/icon?job=BEAST-Sanity-NRv8.4)](http://beast.qa.ui.1.fs.caws.local:9090/job/BEAST-Sanity-NRv8.4/)
+# NetReveal BEAST - BAE Systems [Build Status](http://beast.qa.ui.1.fs.caws.local:9090/buildStatus/icon?job=BEAST-Sanity-NRv8.4 "http://beast.qa.ui.1.fs.caws.local:9090/job/BEAST-Sanity-NRv8.4/")
 
 ## Introduction
 
