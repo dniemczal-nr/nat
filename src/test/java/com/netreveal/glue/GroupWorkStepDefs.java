@@ -1837,8 +1837,8 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectCaseIdOnAlertDetailsPage();
     }
 
-    @When("I assert that linked Alerts status is {string}")
-    public void iAssertThatLinkedAlertsStatusIs(String status) {
+    @When("I assert that linked Alerts status is {string} on Alert Details Page")
+    public void iAssertThatLinkedAlertsStatusIsOnAlertDetailsPage(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isAlertStatusCorrect(status)).isTrue();
     }
