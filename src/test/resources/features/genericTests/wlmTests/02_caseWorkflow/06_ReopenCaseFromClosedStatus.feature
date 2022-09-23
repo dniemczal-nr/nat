@@ -44,7 +44,7 @@ Feature: WLM - Permissions - 006 - Case - Reopen case from Closed status
     And I wait for end of the processing
     Then I assert that Alert with remembered id is present on Case Details Page
     When I select remembered Alert on Case Details Page
-    Then I assert that Alert status is exactly "<any>" on Alert Details Page
+    Then I assert that Alert status is exactly "Linked" on Alert Details Page
 
     Examples:
       | user  |
