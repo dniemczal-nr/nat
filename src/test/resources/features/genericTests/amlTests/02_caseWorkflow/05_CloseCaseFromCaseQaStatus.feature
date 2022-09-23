@@ -40,7 +40,7 @@ Feature: AML - Permissions - 05 - Case - Close case from Case Qa status
       | Other                  | REASON_CODE         |
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Closed" on Case Details Page
-    
+
     Examples:
       | user  |
       | admin |

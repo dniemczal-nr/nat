@@ -1689,7 +1689,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void iWaitRefreshAndCheckStatus(String statusName)  {
         String currentStatus;
         try {
-            for (int i = 0; i <= 8; i++) {
+            for (int i = 0; i <= 6; i++) {
                 refreshButton.click();
                 currentStatus = keyActionText.getText().substring(0, keyActionText.getText().indexOf(":"));
                 if (currentStatus.equals(statusName)) {

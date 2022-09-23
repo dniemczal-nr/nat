@@ -261,12 +261,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void iWaitRefreshAndCheckStatusTenTimesForSeconds(String statusName, String seconds) {
         String currentStatus;
         try {
-            for (int i = 0; i <= 10; i++) {
+            for (int i = 0; i <= 9; i++) {
                 searchButton.click();
                 currentStatus = firstCaseStatus.getText();
                 if (currentStatus.equals(statusName)) {
                     break;
-                } else if (i == 10) {
+                } else if (i == 9) {
                     throw new NotFoundException("FAIL - could not find expected status");
                 }
                 waits.waitForSeconds(seconds);
