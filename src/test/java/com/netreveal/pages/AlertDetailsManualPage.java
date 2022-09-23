@@ -797,7 +797,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isExactStatusPresent(String status) {
-        String path = "//span[contains(@class, 'AlertDetails_Status')]/span[text()='" + status + "']";
+        String path = "//a[starts-with(text(), '" + status + ":') and contains(@id,'KeyAction')]";
         return utils.isElementPresent(By.xpath(path));
     }
 

@@ -56,12 +56,6 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.isCorrectStatusPresent(status)).isTrue();
     }
 
-    @Then("I assert that QA review automated action have changed the Case status to Case QA on Case Details Page")
-    public void iAssertThatQAReviewAutomatedActionHaveChangedCaseStatusToCaseQAOnCaseDetailsPage() {
-        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.iWaitRefreshAndCheckStatusTenTimesForSeconds("Case QA", "40");
-    }
-
     @Then("^I am not able to select key action type: \"(.*)\" on Case Details Page$")
     public void andINotAbleToSelectKeyActionTypeOnCaseDetailsPage(String action) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

@@ -139,6 +139,12 @@ public class GroupWorkStepDefs {
         allCasesPage.selectFirstNotLockedCase();
     }
 
+    @Then("I assert that QA review automated action have changed the Case status to Case QA on All Cases Page")
+    public void iAssertThatQaReviewAutomatedActionHaveChangedTheCaseStatusToCaseQaOnAllCasesPage() {
+        allCasesPage = allCasesPage.initAllCasesPage();
+        allCasesPage.iWaitRefreshAndCheckStatusTenTimesForSeconds("Case QA", "7");
+    }
+
     @Then("^I assert that Case with correct ID is displayed on All Cases Page$")
     public void iAmSearchingCaseWithCorrectIDIsDisplayedOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
@@ -674,7 +680,8 @@ public class GroupWorkStepDefs {
     @When("I search for stored Case ID on All Cases Page")
     public void iSearchForStoredCaseIdOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.fillCaseIdField(allCasesPage.scenarioDataContainer.getValue("CASE_ID"));
+        allCasesPage.clickClearButton();
+        allCasesPage.fillCaseIdField(allCasesPage.scenarioDataContainer.getValue("caseId"));
         allCasesPage.clickSearch();
     }
 

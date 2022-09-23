@@ -20,6 +20,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement domainType;
 
+    @FindBy(xpath = "//select[contains(@name,'CASE_RISK')]")
+    private WebElement riskDropdown;
+
     @FindBy(xpath = "//select[contains(@id,'ORGANIZATION_UNIT')]")
     private WebElement orgUnit;
 
@@ -65,6 +68,8 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         utils.selectElementByVisibleText(orgUnit, createCase.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementToBeClickableAndClick(dueDate);
+        waits.waitForElementVisibility(riskDropdown);
+        utils.selectElementByVisibleText(riskDropdown, "High");
         int i = 0;
         while (i < 5) {
             try {
