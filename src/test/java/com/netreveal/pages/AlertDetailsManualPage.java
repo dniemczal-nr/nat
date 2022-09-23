@@ -656,6 +656,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//option[contains(@value, '1016')]")
     private WebElement underInvestigationCaseStatus;
 
+    @FindBy(xpath = "//a[contains(text(),'Alert Details')]")
+    private WebElement alertDetailsSubpage;
+
+    @FindBy(xpath = "//span[contains(@class, 'WLM_AlertDetails_CaseID')]/a")
+    private WebElement caseIdOnAlertDetailsPage;
+
+    @FindBy(xpath = "//a[contains(@id, 'CloseCase')]")
+    private WebElement closeCaseButton;
+
+    @FindBy(xpath = "//span[contains(@id, 'ReOpen')]")
+    private WebElement reopenCaseButton;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -2084,6 +2096,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Confirm not to report":
                 keyAction(confirmNotToReportKeyAction);
                 break;
+            case "Close":
+                keyAction(closeCaseButton);
+                break;
+            case "Reopen":
+                keyAction(reopenCaseButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -2219,5 +2237,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 System.out.println("Action not found");
                 break;
         }
+    }
+
+    public void selectAlertDetailsSubpage() {
+        waits.waitForElementVisibility(alertDetailsSubpage);
+        waits.waitForElementToBeClickableAndClick(alertDetailsSubpage);
+    }
+
+    public void selectCaseIdOnAlertDetailsPage() {
+        waits.waitForElementVisibility(caseIdOnAlertDetailsPage);
+        waits.waitForElementToBeClickableAndClick(caseIdOnAlertDetailsPage);
+    }
+
+    public boolean isAlertStatusCorrect(String status) {
+        String path = "//td[contains(text(),'" + status + "')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 }

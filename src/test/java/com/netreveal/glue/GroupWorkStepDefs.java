@@ -1839,4 +1839,22 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
     }
+
+    @When("I select the Alert Details subpage on the Alert Details page")
+    public void iSelectTheAlertDetailsSubpageOnTheAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectAlertDetailsSubpage();
+    }
+
+    @When("I select the Case ID on the Alert Details subpage")
+    public void iSelectTheCaseIdOnTheAlertDetailsSubpage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectCaseIdOnAlertDetailsPage();
+    }
+
+    @When("I assert that linked Alerts status is {string} on Alert Details Page")
+    public void iAssertThatLinkedAlertsStatusIsOnAlertDetailsPage(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isAlertStatusCorrect(status)).isTrue();
+    }
 }
