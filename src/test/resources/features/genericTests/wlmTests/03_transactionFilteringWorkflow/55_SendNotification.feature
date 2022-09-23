@@ -3,7 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
-@53_SendNotification
+@55_SendNotification
 @TESTAUTOAI-659
 
 Feature: WLM - TF - 055 - Case - Send Notification
