@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@49_RemoveDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@51_RemoveDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@49_RemoveDocument
+@51_RemoveDocument
 @TESTAUTOAI-655
 
-Feature: WLM - TF - 049 - Case - Remove Document from Case
+Feature: WLM - TF - 051 - Case - Remove Document from Case
 
   Background:
     Given I open NetReveal Environment

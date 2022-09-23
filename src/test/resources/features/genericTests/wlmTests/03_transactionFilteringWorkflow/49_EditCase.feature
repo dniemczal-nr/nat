@@ -1,11 +1,11 @@
-#mvn clean verify -Dcucumber.filter.tags="@47_EditCaseInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@49_EditCaseInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@47_EditCaseInformation
+@49_EditCaseInformation
 
-Feature: WLM - TF - 047 - Case - Edit Case information
+Feature: WLM - TF - 049 - Case - Edit Case information
 
   Background:
     Given I open NetReveal Environment

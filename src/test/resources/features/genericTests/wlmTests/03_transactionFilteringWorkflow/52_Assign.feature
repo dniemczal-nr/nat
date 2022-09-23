@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@50_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@52_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@50_Assign
+@52_Assign
 @TESTAUTOAI-656
 
-Feature: WLM - TF - 050 - Case - Assign the Case to a NetReveal user
+Feature: WLM - TF - 052 - Case - Assign the Case to a NetReveal user
 
   Background:
     Given I open NetReveal Environment

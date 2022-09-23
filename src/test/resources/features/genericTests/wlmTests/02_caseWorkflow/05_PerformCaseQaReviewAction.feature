@@ -2,7 +2,6 @@
 
 @Wlm
 @WlmCases
-@WlmSanAndPep
 @05_WlmPerformCaseQaReviewAction
 
 Feature: WLM - Permissions - 005 - Case - Perform case Qa Review action

@@ -473,6 +473,14 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.clickSaveInformationButton();
     }
 
+    @When("^I update Associated Information about Occupation Details on Associated Party Details Page$")
+    public void iUpdateAssociatedInformationAboutOccupationDetailsOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.updateOccupationField();
+        associatedPartyDetailsPage.clickSaveAssociatedPartyInformationButton();
+        associatedPartyDetailsPage.clickBackButton();
+    }
+
     @When("^I get data from Charged Offence Field on Associated Party Details Page$")
     public void iGetDataFromChargedOffenceFieldOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
@@ -544,6 +552,12 @@ public class BackOfficeStepDefs {
     public void iAssertThatAssociatedPartyIsUpdatedOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isCorrectAssociatedPartyNamePresent()).isTrue();
+    }
+
+    @Then("^I assert that remembered Associated Party Occupation is changed on Case Details Page$")
+    public void iAssertThatRememberedAssociatedPartyOccupationIsChangedOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCorrectAssociatedPartyOccupationPresent()).isTrue();
     }
 
     @When("^I add note on Associated Party Details Page$")

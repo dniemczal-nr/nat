@@ -380,7 +380,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//a[contains(text(),'Current Alerts')]")
     private WebElement currentAlertsTab;
 
-    @FindBy(xpath = "//td[contains(@class,'filterCell')]/input[contains(@id,'CaseName')]")
+    @FindBy(xpath = "//td[contains(@class,'filterCell')]/input[contains(@id,'caseName')]")
     private WebElement caseNameFilterCell;
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[1]")
@@ -493,6 +493,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
+    }
+
+    public boolean isThereSuccessLabel() {
+        waits.waitForElementVisibility(getHeader());
+        String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
+        return successLabel.getText().contains(succesLabelCorrect);
     }
 
     public String getAssignedToValue() {
@@ -1155,6 +1161,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickFirstUnlinkButton() {
+        String caseId = scenarioDataContainer.getValue("caseName");
+        String xpath = "//td[contains(text(),'" + caseId + "')]/..//img";
         waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
     }
 
@@ -1331,6 +1339,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             }
             return utils.isElementPresent(By.xpath(path));
         }
+    }
+
+    public boolean isRememberedLinkedCasePresent() {
+        String caseId = scenarioDataContainer.getValue("caseName");
+        String path = "//td[contains(text(),'" + caseId + "')]/..//img";
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void searchRememberedCaseUsingFilterCell() {
@@ -1533,6 +1547,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
             fillRequiredToAttachFileFields();
+            clickSave();
         }
     }
 
@@ -1758,6 +1773,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } catch (InterruptedException ex) {
             throw new RuntimeException(ex.getMessage());
         }
+    }
+
+    public boolean isCorrectAssociatedPartyOccupationPresent() {
+        String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public boolean editRecordIsPresent() {
