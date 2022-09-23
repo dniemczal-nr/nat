@@ -13,11 +13,11 @@ Feature: WLM - S&P - 004 - Alert - Refer Alert
     And I open menu item: "Group Work->All Alerts"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value      |
-      | Type/Sub-Type   | WLM        |
-      | Date From       | 01/01/2000 |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value           |
+      | Type/Sub-Type   | Sanctions & PEP |
+      | Date From       | 01/01/2000      |
+      | Active/Inactive | Active          |
+      | Status          | New             |
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
     And I select key action type: "Refer"
