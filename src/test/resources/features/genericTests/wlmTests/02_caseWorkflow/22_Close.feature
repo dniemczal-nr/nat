@@ -27,7 +27,7 @@
      And I select key action "Close" on WLM Details Page
      And I enter the comment on Action Comment Section on Case Details Page
      Then I assert that Workflow completion success message is visible on Alert Details Page
-     And I assert that linked Alerts status is "Linked Closed" on Alert Details Page
+     And I assert that Alert status is exactly "Linked Closed" on Alert Details Page
 
      Examples:
        | user  |
