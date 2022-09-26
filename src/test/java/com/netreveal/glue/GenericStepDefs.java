@@ -972,6 +972,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("^I see the key action value: \"([^\"]*)\"$")
+    public void iSeeTheKeyActionValue(String value) throws Throwable {
+        String xpath = ".//span[contains(.,'" + value + "')]";
+        WebElement element = driver.findElement(By.xpath((xpath)));
+        waits.waitForElementToBeClickable(element);
+        new Actions(driver)
+                .moveToElement(element)
+                .pause(3000)
+                .build()
+                .perform();
+        assertThat(element.isDisplayed());
+        iWaitForProcessingEnd();
+    }
+
     @Then("^I do not see field: \"([^\"]*)\"$")
     public void iDoNotSeeFieldWithGivenName(String fieldName) throws Throwable {
         iDoNotSeeFieldWithGivenName(fieldName, "");
