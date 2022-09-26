@@ -1,16 +1,16 @@
-#mvn clean verify -Dcucumber.filter.tags="@02_transactionFilteringReceived" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@02_Release" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@02_TransactionFilteringReceived
+@02_Release
 
-Feature: WLM - TF - 002 - Alert - Received key action
+Feature: WLM - TF - 002 - Alert - Release key action
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can mark alert as received (key action)
+  Scenario Outline: Check if specified user can perform Release action (key action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -22,8 +22,9 @@ Feature: WLM - TF - 002 - Alert - Received key action
       | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Release" on WLM Alert Details Page
-    And I enter the comment on Action Comment Section on Alert Details Page
+    And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that Alert status is exactly "Released" on Alert Details Page
 
     Examples:
       | user  |
