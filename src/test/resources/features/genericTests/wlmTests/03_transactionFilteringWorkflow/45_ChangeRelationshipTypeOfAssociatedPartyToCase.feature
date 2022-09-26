@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@43_ChangeRelationshipTypeOfAssociatedPartyToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true"
+#mvn clean verify -Dcucumber.filter.tags="@45_ChangeRelationshipTypeOfAssociatedPartyToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true"
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@43_ChangeRelationshipTypeOfAssociatedPartyToCase
+@45_ChangeRelationshipTypeOfAssociatedPartyToCase
 @TESTAUTOAI-642
 
-Feature: WLM - TF - 043 - Case - Change Relationship Type Of Associated Party to Case
+Feature: WLM - TF - 045 - Case - Change Relationship Type Of Associated Party to Case
 
   Background:
     Given I open NetReveal Environment

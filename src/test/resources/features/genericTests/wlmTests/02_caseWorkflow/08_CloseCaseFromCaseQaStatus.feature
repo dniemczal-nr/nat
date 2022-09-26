@@ -2,7 +2,6 @@
 
 @Wlm
 @WlmCases
-@WlmSanAndPep
 @08_WlmCloseCaseFromCaseQaStatus
 
 Feature: WLM - Permissions - 008 - Case - Close case from Case Qa status

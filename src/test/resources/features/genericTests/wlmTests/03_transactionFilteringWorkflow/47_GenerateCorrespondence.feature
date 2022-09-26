@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@45_GenerateCorrespondence" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@47_GenerateCorrespondence" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@45_GenerateCorrespondence
+@47_GenerateCorrespondence
 @TESTAUTOAI-644
 
-Feature: WLM - TF - 044 - Case - Generate Correspondence
+Feature: WLM - TF - 047 - Case - Generate Correspondence
 
   Background:
     Given I open NetReveal Environment

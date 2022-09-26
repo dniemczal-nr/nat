@@ -28,7 +28,13 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//input[contains(@id,'ArrestDetails_ChargeOffence')]")
     private WebElement chargedOffenceField;
 
+    @FindBy(xpath = "//input[contains(@id,'AssocPartyOccupation')]")
+    private WebElement chargedOccupationField;
+
     @FindBy(xpath = "//span[contains(@id,'AssociatedInformation')][contains(text(),'Save')]")
+    private WebElement saveInformationButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AssociatedPartyDetails')][contains(text(),'Save')]")
     private WebElement saveAssociatedInformationButton;
 
     @FindBy(xpath = "//span[contains(text(),'Edit Arrest Details')]")
@@ -353,6 +359,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void clickSaveInformationButton() {
+        waits.waitForElementToBeClickableAndClick(saveInformationButton);
+    }
+
+    public void clickSaveAssociatedPartyInformationButton() {
         waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
     }
 
@@ -369,6 +379,14 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         chargedOffenceField.clear();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         chargedOffenceField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public void updateOccupationField() {
+        waits.waitForElementVisibility(chargedOccupationField);
+        chargedOccupationField.clear();
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        chargedOccupationField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
@@ -417,7 +435,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public boolean isCorrectAssociatedPartyNamePresent() {
         String path = "//span[contains(@class,'AssocPartyName')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        System.out.println(path);
         waits.waitForElementToBeClickable(associatedPartySummary);
         return utils.isElementPresent(By.xpath(path));
     }

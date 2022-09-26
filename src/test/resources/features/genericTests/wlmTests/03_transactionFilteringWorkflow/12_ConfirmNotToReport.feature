@@ -1,11 +1,11 @@
-#mvn clean verify -Dcucumber.filter.tags="@12_ConfirmNotToReport" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@12_ConfirmNotToReport" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @WlmSa
 @WlmSaAlerts
 @WlmTf
 @12_ConfirmNotToReport
 
-Feature: WLM - TF - Alert - 12 - Confirm not to report the blocked alert
+Feature: WLM - TF - 12 - Alert - Confirm not to report the blocked alert
 
   Background:
     Given I open NetReveal Environment

@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@46_ChangeCaseTypeSubType" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@48_ChangeCaseTypeSubType" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@46_ChangeCaseTypeSubType
+@48_ChangeCaseTypeSubType
 @TESTAUTOAI-645
 
-Feature: WLM - TF - 046 - Case - Change Case Type/Sub-type
+Feature: WLM - TF - 048 - Case - Change Case Type/Sub-type
 
   Background:
     Given I open NetReveal Environment

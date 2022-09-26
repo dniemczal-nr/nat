@@ -51,6 +51,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//input[contains(@name,'CURRENT_CASE_IDENTIFIER')]")
     private WebElement caseIdentifier;
 
+    @FindBy(xpath = "//input[contains(@id, 'AlternativeId')]")
+    private WebElement alternativeCaseIdentifier;
+
     @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement saveButton;
 
@@ -60,7 +63,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "//span[contains(@id,'CaseSummary_Update')]")
+    @FindBy(xpath = "//span[contains(@id,'CaseSummary_Update')] | //span[contains(@id, 'UPDATE')]")
     private WebElement updateCaseDetailsButton;
 
     @FindBy(xpath = "//span[contains(@id,'GoToAlertDetails')]/img")
@@ -379,7 +382,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//a[contains(text(),'Current Alerts')]")
     private WebElement currentAlertsTab;
 
-    @FindBy(xpath = "//td[contains(@class,'filterCell')]/input[contains(@id,'CaseName')]")
+    @FindBy(xpath = "//td[contains(@class,'filterCell')]/input[contains(@id,'caseName')]")
     private WebElement caseNameFilterCell;
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[1]")
@@ -486,9 +489,18 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             + "/following-sibling::span/span[contains(@class,'text-field')]")
     private WebElement casePriority;
 
+    @FindBy(xpath = "//td[contains(text(),'Edit Case')]")
+    private WebElement editCaseActionRecord;
+
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
+    }
+
+    public boolean isThereSuccessLabel() {
+        waits.waitForElementVisibility(getHeader());
+        String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
+        return successLabel.getText().contains(succesLabelCorrect);
     }
 
     public String getAssignedToValue() {
@@ -526,6 +538,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(getHeader());
         String caseId = caseIdentifier.getAttribute("value");
         scenarioDataContainer.putValue("caseId", caseId);
+    }
+
+    public void getAlternativeCaseIdFromMainContent() {
+        String altCaseID = alternativeCaseIdentifier.getAttribute("value");
+        scenarioDataContainer.putValue("altCaseId", altCaseID);
     }
 
     public boolean isAppropriateLinkedAlertStatusPresent(String status) {
@@ -1147,6 +1164,8 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickFirstUnlinkButton() {
+        String caseId = scenarioDataContainer.getValue("caseName");
+        String xpath = "//td[contains(text(),'" + caseId + "')]/..//img";
         waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
     }
 
@@ -1323,6 +1342,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             }
             return utils.isElementPresent(By.xpath(path));
         }
+    }
+
+    public boolean isRememberedLinkedCasePresent() {
+        String caseId = scenarioDataContainer.getValue("caseName");
+        String path = "//td[contains(text(),'" + caseId + "')]/..//img";
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void searchRememberedCaseUsingFilterCell() {
@@ -1525,6 +1550,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
             fillRequiredToAttachFileFields();
+            clickSave();
         }
     }
 
@@ -1641,6 +1667,38 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
     }
 
+    public void editCaseDetailsOrgUnitAndRisks(CaseDetails caseDetails) {
+        waits.waitForElementVisibility(orgUnitDropdown);
+        utils.selectElementByVisibleText(orgUnitDropdown, caseDetails.getOrgUnit());
+        waits.waitForElementVisibility(riskDropdown);
+        utils.selectElementByVisibleText(riskDropdown, caseDetails.getRisk());
+    }
+
+    public void editUniqueCaseName(CaseDetails caseDetails) {
+        String timestamp = String.valueOf(System.currentTimeMillis() / 100000);
+        waits.waitForElementVisibility(createCaseNameField);
+        createCaseNameField.clear();
+        createCaseNameField.sendKeys(caseDetails.getName() + timestamp);
+    }
+
+    public void editUniqueDescription(CaseDetails caseDetails) {
+        String timestamp = String.valueOf(System.currentTimeMillis() / 100000);
+        waits.waitForElementVisibility(caseDescriptionField);
+        caseDescriptionField.clear();
+        caseDescriptionField.sendKeys(caseDetails.getDescription() + timestamp);
+    }
+
+    public void setUniqueAlternativeCaseIdentifier() {
+        String timestamp = String.valueOf(System.currentTimeMillis() / 100000);
+        waits.waitForElementVisibility(alternativeIdentifier);
+        alternativeIdentifier.clear();
+        alternativeIdentifier.sendKeys("AltID " + timestamp);
+    }
+
+    public void saveCaseDetails() {
+        waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
+    }
+
     public boolean checkCaseDetailsFields(CaseDetails caseDetails) {
         boolean check = true;
         waits.waitForElementVisibility(createCaseNameField);
@@ -1686,7 +1744,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
 
-    public void iWaitRefreshAndCheckStatus(String statusName)  {
+    public void iWaitRefreshAndCheckStatus(String statusName) {
         String currentStatus;
         try {
             for (int i = 0; i <= 6; i++) {
@@ -1700,5 +1758,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         } catch (InterruptedException ex) {
             throw new RuntimeException(ex.getMessage());
         }
+    }
+
+    public boolean isCorrectAssociatedPartyOccupationPresent() {
+        String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean editRecordIsPresent() {
+        return utils.isElementPresent(editCaseActionRecord);
     }
 }

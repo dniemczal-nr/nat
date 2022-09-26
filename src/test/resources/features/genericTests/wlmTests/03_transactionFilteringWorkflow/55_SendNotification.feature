@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@53_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@55_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@53_SendNotification
+@55_SendNotification
 @TESTAUTOAI-659
 
-Feature: WLM - TF - 053 - Case - Send Notification
+Feature: WLM - TF - 055 - Case - Send Notification
 
   Background:
     Given I open NetReveal Environment

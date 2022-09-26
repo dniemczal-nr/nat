@@ -1,12 +1,12 @@
-#mvn clean verify -Dcucumber.filter.tags="@48_AddDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@50_AddDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
 @WlmAlerts
 @WlmTf
-@48_AddDocument
+@50_AddDocument
 @TESTAUTOAI-651
 
-Feature: WLM - TF - 048 - Case - Add Document to Case
+Feature: WLM - TF - 050 - Case - Add Document to Case
 
   Background:
     Given I open NetReveal Environment

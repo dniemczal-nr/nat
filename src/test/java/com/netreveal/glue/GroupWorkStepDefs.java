@@ -623,6 +623,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.choosePersonalOptionOfNewAssociatedParty();
     }
 
+    @When("^I create new Personal Associated Party in Subject tab on Case Details Page$")
+    public void iCreateNewPersonalAssociatedPartyInSubjectTabOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickCreateNewAssociatedPartyArrowOnCase();
+        alertDetailsManualPage.choosePersonalOptionOfNewAssociatedPartyOnCase();
+    }
+
     @When("^I fill required fields and save to create a new Personal Associated Party on Alert Details Page$")
     public void iFillRequiredFieldsAndSaveToCreateANewPersonalAssociatedPartyOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -649,6 +656,12 @@ public class GroupWorkStepDefs {
         allCasesPage.storeCaseId();
     }
 
+    @When("I store the Alternative Case ID on Case Details Page")
+    public void iStoreTheAlternativeCaseIdOnCaseDeatialsPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.storeAltCaseId();
+    }
+
     @When("^I send Notification to \"(.*)\" on All Cases Page$")
     public void iSendNotificationToOnCaseDetailsPage(String user) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -669,6 +682,13 @@ public class GroupWorkStepDefs {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickClearButton();
         allCasesPage.fillCaseIdField(allCasesPage.scenarioDataContainer.getValue("caseId"));
+        allCasesPage.clickSearch();
+    }
+
+    @When("I search for stored Alternative Case ID on All Cases Page")
+    public void iSearchForStoredAlternativeCaseIdOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillAlternativeCaseIdField(allCasesPage.scenarioDataContainer.getValue("altCaseID "));
         allCasesPage.clickSearch();
     }
 
@@ -1312,6 +1332,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is deleted on Case Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isThereSuccessLabel()).isTrue();
         assertThat(caseDetailsPage.isRememberedDocumentPresent()).isFalse();
     }
 
@@ -1817,5 +1838,23 @@ public class GroupWorkStepDefs {
     public void iSelectLinkToCurrentCaseMassActionIcon() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseLinkAlertToCurentCaseIcon();
+    }
+
+    @When("I select the Alert Details subpage on the Alert Details page")
+    public void iSelectTheAlertDetailsSubpageOnTheAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectAlertDetailsSubpage();
+    }
+
+    @When("I select the Case ID on the Alert Details subpage")
+    public void iSelectTheCaseIdOnTheAlertDetailsSubpage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectCaseIdOnAlertDetailsPage();
+    }
+
+    @When("I assert that linked Alerts status is {string} on Alert Details Page")
+    public void iAssertThatLinkedAlertsStatusIsOnAlertDetailsPage(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isAlertStatusCorrect(status)).isTrue();
     }
 }

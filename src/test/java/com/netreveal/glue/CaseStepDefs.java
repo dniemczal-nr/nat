@@ -68,6 +68,12 @@ public class CaseStepDefs {
         caseDetailsPage.getCaseIdFromMainContent();
     }
 
+    @When("I am getting Alternative Case ID from main content on Case Details page")
+    public void iAmGettingAlternativeCaseIdFromMainContentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getAlternativeCaseIdFromMainContent();
+    }
+
     @Then("^I check if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab on Case Details "
             + "Page$")
     public void iCheckIfCaseHasAppropriateAlertWithCorrectStatusInCurrentAlertsTabOnCaseDetailsPage(String status) {
@@ -507,6 +513,12 @@ public class CaseStepDefs {
         assertThat(caseDetailsPage.isRememberedCasePresent()).isFalse();
     }
 
+    @Then("^I assert that remembered Linked Case is not present on Case Details Page$")
+    public void iAssertThatRememberedLinkedCaseIsNotPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedLinkedCasePresent()).isFalse();
+    }
+
     @When("^I search remembered Case using filter cell on Case Details Page$")
     public void iSearchRememberedCaseUsingFilterCellOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -742,5 +754,25 @@ public class CaseStepDefs {
     @Then("I remove test file from default test files directory")
     public void iRemoveTestFileFromDefaultTestFilesDirectory(String fileName) {
         testFilesSupplier.removeFileFromLocalDirectory(Config.getBeastTestFilesFolderPath(), fileName);
+    }
+
+    @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier "
+            + "on the Case Details Page with following data:")
+    public void iEditAndSaveCaseNameDescRiskOrgUnitAndAltIdOnTheCaseDetailsPageWithData(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEditCaseDetailsList(list);
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.editCaseDetailsOrgUnitAndRisks(simpleSupport.getCaseDetails());
+        caseDetailsPage.editUniqueCaseName(simpleSupport.getCaseDetails());
+        caseDetailsPage.editUniqueDescription(simpleSupport.getCaseDetails());
+        caseDetailsPage.setUniqueAlternativeCaseIdentifier();
+        caseDetailsPage.saveCaseDetails();
+    }
+
+    @When("I assert that case edition record is present in the Audit Log on Case Log page")
+    public void iAssertThatCaseEditionRecordIsPresentInTheAuditLogOnCaseLogPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.editRecordIsPresent()).isTrue();
     }
 }

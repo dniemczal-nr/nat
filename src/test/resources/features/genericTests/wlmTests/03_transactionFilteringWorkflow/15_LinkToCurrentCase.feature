@@ -1,11 +1,11 @@
-#mvn clean verify -Dcucumber.filter.tags="@13_WlmTFLinkToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@15_WlmTFLinkToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @WlmSa
 @WlmSaAlerts
 @WlmTf
-@13_WlmTFLinkToCurrentCase
+@15_WlmTFLinkToCurrentCase
 
-Feature: WLM - TF - Alert - 13 - Link Alert to Current Case
+Feature: WLM - TF - 15 - Alert - Link Alert to Current Case
 
   Background:
     Given I open NetReveal Environment
