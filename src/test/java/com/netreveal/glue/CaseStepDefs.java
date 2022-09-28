@@ -705,7 +705,6 @@ public class CaseStepDefs {
                 hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
 
-
     @When("^I wait, refresh and check status with name: \"([^\"]*)\"$")
     public void iWaitRefreshAndCheckStatus(String statusName) throws Throwable {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
