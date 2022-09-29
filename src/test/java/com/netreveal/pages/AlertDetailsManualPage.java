@@ -2083,6 +2083,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(linkToExistingCaseKeyActionButton);
                 break;
             case "Link to New Case":
+                Actions actionLinkNewCase = new Actions(driver);
+                actionLinkNewCase.moveToElement(firstAction).perform();
                 keyAction(linkToNewCaseKeyActionButton);
                 break;
             case "Close as Suspicious":
