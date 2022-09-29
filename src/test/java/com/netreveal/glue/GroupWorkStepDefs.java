@@ -1785,7 +1785,6 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.chooseCheckbox(checkboxName);
     }
 
-
     @When("I continue closing as non suspicious action with action on save {string} on Alert Details Page")
     public void iContinueClosingAsNonSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();

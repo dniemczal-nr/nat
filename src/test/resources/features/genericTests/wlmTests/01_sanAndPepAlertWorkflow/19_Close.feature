@@ -24,7 +24,7 @@
      And I select the first not locked alert on All Alerts Page
      And I select key action "Match" on Alert Details Page
      Then I assert that Alert status is exactly "Suspected" on Alert Details Page
-     When I select key action "Link to New Case" on Alert Details Page
+     When I select key action "Link to New Case" on WLM Alert Details Page
      And I continue linking to new S&P Case with action on save "Stay on this alert" on Alert Details Page
      Then I assert that first current linked S&P alert has status "Linked" on Case Details Page
      When I click key action type: "Close" on Case Details Page
