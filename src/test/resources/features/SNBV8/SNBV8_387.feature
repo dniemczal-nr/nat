@@ -1,7 +1,7 @@
 @SNBV8
 @Sprint1
 
-Feature: SNBV8-383 - WLM S&P Screen Changes
+Feature: SNBV8-387 - WLM S&P Screen Changes
 
   @SNBV8_387
   Scenario: Listing Associated customer
@@ -20,4 +20,3 @@ Feature: SNBV8-383 - WLM S&P Screen Changes
     And I click on link with text: "Customers"
     Then I see value: "CIF" in field: "DataTables_sort_wrapper"
     And I do not see field: "ID"
-

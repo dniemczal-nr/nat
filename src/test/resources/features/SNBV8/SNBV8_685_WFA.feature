@@ -11,7 +11,7 @@ Feature: SNBV8-685 - Base Platform Configuration -WFA
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
-    And I enter value: "16/08/2022" to text field with Id: "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
+    And I enter value: "01/09/2022" to text field with Id: "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
 
