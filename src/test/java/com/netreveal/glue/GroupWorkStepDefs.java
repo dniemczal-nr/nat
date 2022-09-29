@@ -1766,6 +1766,26 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I continue linking to new S&P Case with action on save {string} on Alert Details Page")
+    public void iContinueLinkingToNewSpCaseWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.chooseCheckbox("On Sanctions List");
+        alertDetailsManualPage.clickSave();
+        alertDetailsManualPage.fillCaseNameField();
+        alertDetailsManualPage.fillDescription();
+        alertDetailsManualPage.clickContinue();
+        alertDetailsManualPage.fillDueDateWithTodayDate();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I choose {string} checkbox on Alert Details Page")
+    public void iChooseCheckboxOnAlertDetailsPage(String checkboxName) {
+        alertDetailsManualPage.chooseCheckbox(checkboxName);
+    }
+
+
     @When("I continue closing as non suspicious action with action on save {string} on Alert Details Page")
     public void iContinueClosingAsNonSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();

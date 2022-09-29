@@ -1,6 +1,7 @@
 package com.netreveal.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -20,6 +21,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
     private WebElement alertStatus;
+
+    @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
+    private WebElement todayHighlightedCalendarDayButton;
 
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
@@ -419,7 +423,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "label/[contains(text(),'Score')]")
     private WebElement slAlertScoreTabSelected;
 
-    @FindBy(xpath = "//a[contains(@id,'AlertManagement')][contains(@id,'tab')]")
+    @FindBy(xpath = "//a[contains(text(),'Alert Management') and contains(@id,'tab')]")
     private WebElement alertManagementTab;
 
     @FindBy(xpath = "//a[contains(@id,'AlertDetails')][contains(text(),'Alert Details')]")
@@ -431,22 +435,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlert')][contains(@id,'tab')]")
     private WebElement wmlAlertManagementTab;
 
-    @FindBy(xpath = "//span[contains(text(),'Assign')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
     private WebElement assignKeyActionButton;
 
-    @FindBy(xpath = "//span[contains(text(),'Reopen')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Reopen')]")
     private WebElement reopenKeyActionButton;
 
-    @FindBy(xpath = "//span[contains(text(),'Unlink')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Unlink')]")
     private WebElement unlinkKeyActionButton;
 
-    @FindBy(xpath = "//span[contains(text(),'Current Case')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Current Case')]")
     private WebElement linkToCurrentCaseKeyActionButton;
 
-    @FindBy(xpath = "//span[contains(text(),'Link to Existing Case')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Link to Existing Case')]")
     private WebElement linkToExistingCaseKeyActionButton;
 
-    @FindBy(xpath = "//span[contains(text(),'Link to New Case')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Link to New Case')]")
     private WebElement linkToNewCaseKeyActionButton;
 
     @FindBy(xpath = "//span[contains(text(),'Close as Non Suspicious')]")
@@ -464,7 +468,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Confirm')]")
     private WebElement confirmKeyActionButton;
 
-    @FindBy(xpath = "//span[contains(text(),'Close as  Suspicious')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close as Suspicious')]")
     private WebElement closeAsSuspiciousKeyActionButton;
 
     @FindBy(xpath = "//label[contains(text(),'Get next alert')]")
@@ -491,10 +495,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstAvailableToSelectCase;
 
-    @FindBy(xpath = "//span[contains(text(),'Match')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Match')]")
     private WebElement matchKeyActionButton;
 
-    @FindBy(xpath = "//span[contains(text(),'Refer')]")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Refer')]")
     private WebElement referKeyActionButton;
 
     @FindBy(xpath = "//a[contains (@id, 'WLM_OutcomeActionFrom')]")
@@ -908,6 +912,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(updateAlertDetailsButton);
     }
 
+    public void fillDescription() {
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.clear();
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
     public boolean isTextEnteredDuringEditionPresent() {
         String updatedDescriptionFieldPath = "//textarea[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
@@ -998,6 +1010,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
         taskDueDateTime.sendKeys(utils.getSampleDate());
+    }
+
+    public void fillDueDateWithTodayDate() {
+        waits.waitForElementToBeClickableAndClick(dueDateField);
+        int i = 0;
+        while (i < 5) {
+            try {
+                waits.waitForElementToBeClickableAndClick(todayHighlightedCalendarDayButton);
+                i = 5;
+            } catch (ElementClickInterceptedException e) {
+                i++;
+            }
+        }
+        waits.waitForElementInvisibility(todayHighlightedCalendarDayButton);
     }
 
     public boolean isCorrectTaskPresent() {
@@ -2011,6 +2037,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Close as Non Suspicious":
                 keyAction(closeAsNonSuspiciousKeyActionButton);
+                break;
+            case "Match":
+                keyAction(matchKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
