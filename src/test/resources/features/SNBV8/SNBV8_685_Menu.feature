@@ -43,7 +43,7 @@ Feature: SNBV8-685 - Base Platform Configuration -Menu Items
       | Dashboards->Sanction & PEP MIS Alerts                     | Sanction & PEP MIS                  |
       | Administration->Queuing and Routing->Manage Queues        | Manage Queues                       |
       | Administration->Queuing and Routing->Manage Subscribers   | Manage Subscribers                  |
-      | Administration->Queuing and Routing->Reload Configuration | Reload Configuration                |
+      | Administration->Queuing and Routing->Reload Configuration |                                     |
       | Administration->Queuing and Routing->Manage Expressions   | Manage Expressions                  |
       | Administration->Queuing and Routing->Import Configuration | Import Workflow Rules Configuration |
       | Administration->Queuing and Routing->Export Configuration | Export Configuration                |
