@@ -3,7 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@PRO_182_DetectionScenario_AllAlerts_Alertssectioninaccessible_WLMSupervisorGroup
+@PRO_182_DetectionScenario_AllAlerts_AlertsSectioninAccessible_WLMSupervisorGroup
 @BHFSGEP-5639
 @screenshot
 
