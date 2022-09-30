@@ -30,7 +30,9 @@ Feature: Project Specific - 177 - QC CDD workflow - Detection Scenario - High Va
     And I see link with text: "Alerts"
     When I click on link with text: "Alerts"
     Then I see link with text: "All Alerts"
-    When I click on link with text: "A20220922349016"
+    When I clear field Alert Identifier
+    And I clear and enter with alertid: "A20220922349016"
+    And I click on link with text: "A20220922349016"
     Then I see link with text: "Detections 247.0"
     And I see link with text: "Alerts"
     And I see text: "DS01 High Value Single Transaction" in : " REASON_NAME"
