@@ -30,7 +30,7 @@ Feature: Project Specific - 184 - Detection Scenario - High Frequency Credit Car
     And I see links with text: "Customer 5615"
     When I click on link with text: "Alerts"
     Then I see text: "AML - Suspicious Activity" in : " DOMAIN_CODE"
-    And I clear field Alert Identifier
+    When I clear field Alert Identifier
     And I clear and enter with alertid: "A20220912339851"
     And I click on link with text: "A20220912339851"
     And I enter value: "DS06 High Frequency Credit Card" to filter field: "AlertDetDetailsScenarioName_filterCell_0"
