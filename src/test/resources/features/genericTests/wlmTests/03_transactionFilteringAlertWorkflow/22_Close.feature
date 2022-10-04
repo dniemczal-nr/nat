@@ -1,17 +1,17 @@
- #mvn clean verify -Dcucumber.filter.tags=" @23_ReopenCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+ #mvn clean verify -Dcucumber.filter.tags=" @22_CloseCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
  @Wlm
  @WlmCases
  @WlmSanAndPep
- @23_ReopenCase
- @TESTAUTOAI-682
+ @22_CloseCase
+ @TESTAUTOAI-681
 
- Feature: WLM - TF - 023 - Case - Reopen Closed Case with linked transactions
+ Feature: WLM - TF - 022 - Alert - Close Case with linked transaction
 
    Background:
      Given I open NetReveal Environment
 
-   Scenario Outline: Reopen Closed case with linked alerts
+   Scenario Outline: Close Case with linked alerts
      When I log into NetReveal as "<user>"
      And I am on Main Menu
      And I open menu item: "Group Work->All Alerts"
@@ -19,16 +19,15 @@
        | field           | value                 |
        | Type/Sub-Type   | Transaction Filtering |
        | Date From       | 01/01/2000            |
-       | Active/Inactive | Inactive              |
-       | Status          | Linked Closed         |
+       | Active/Inactive | Active                |
+       | Status          | Linked                |
      And I select the first not locked alert on All Alerts Page
      And I select the Alert Details subpage on the Alert Details page
      And I select the Case ID on the Alert Details subpage
-     And I select key action "Reopen" on WLM Details Page
+     And I select key action "Close" on WLM Details Page
      And I enter the comment on Action Comment Section on Case Details Page
      Then I assert that Workflow completion success message is visible on Alert Details Page
-     And I assert that Alert status is exactly "Linked" on Alert Details Page
-
+     And I assert that Alert status is exactly "Linked Closed" on Alert Details Page
 
      Examples:
        | user  |

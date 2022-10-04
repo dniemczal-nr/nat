@@ -5,7 +5,7 @@
 @WlmSanAndPep
 @07_WlmReopenCaseFromCaseQaStatus
 
-Feature: WLM - Permissions - 007 - Case - Reopen case from Case Qa status
+Feature: WLM - S&P - 007 - Case - Reopen case from Case Qa status
 
   Background:
     Given I open NetReveal Environment

@@ -6,7 +6,7 @@
 @21_UpdateAssociatedParty
 @TESTAUTOAI-698
 
-Feature: WLM - Permissions  - 021 - Case - Update Associated Party
+Feature: WLM - S&P - 021 - Case - Update Associated Party
 
   Background:
     Given I open NetReveal Environment

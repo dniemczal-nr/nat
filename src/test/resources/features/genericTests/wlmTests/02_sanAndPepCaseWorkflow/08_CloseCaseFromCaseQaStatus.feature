@@ -5,7 +5,7 @@
 @WlmSanAndPep
 @08_WlmCloseCaseFromCaseQaStatus
 
-Feature: WLM - Permissions - 008 - Case - Close case from Case Qa status
+Feature: WLM - S&P - 008 - Case - Close case from Case Qa status
 
   Background:
     Given I open NetReveal Environment

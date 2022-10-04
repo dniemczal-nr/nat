@@ -6,7 +6,7 @@
 @22_DeleteAssociatedParty
 @TESTAUTOAI-698
 
-Feature: WLM - Permissions  - 022 - Case - Delete Associated Party
+Feature: WLM - S&P - 022 - Case - Delete Associated Party
 
   Background:
     Given I open NetReveal Environment

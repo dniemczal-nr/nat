@@ -6,7 +6,7 @@
 @28_AddDocument
 @TESTAUTOAI-705
 
-Feature: WLM - Permissions  - 028 - Case - Add Document
+Feature: WLM - S&P - 028 - Case - Add Document
 
   Background:
     Given I open NetReveal Environment

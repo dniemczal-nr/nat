@@ -5,7 +5,7 @@
 @WlmSanAndPep
 @04_WlmInfoReceived
 
-Feature: WLM - Permissions - 004 - Case - Info Received
+Feature: WLM - S&P - 004 - Case - Info Received
 
   Background:
     Given I open NetReveal Environment

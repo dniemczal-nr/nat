@@ -5,7 +5,7 @@
 @WlmSanAndPep
 @05_WlmPerformCaseQaReviewAction
 
-Feature: WLM - Permissions - 005 - Case - Perform case Qa Review action
+Feature: WLM - S&P - 005 - Case - Perform case Qa Review action
 
   Background:
     Given I open NetReveal Environment

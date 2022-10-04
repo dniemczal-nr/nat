@@ -6,7 +6,7 @@
 @25_GenerateCorrespondence
 @TESTAUTOAI-702
 
-Feature: WLM - S&P - 044 - Case - Generate Correspondence
+Feature: WLM - S&P - 025 - Case - Generate Correspondence
 
   Background:
     Given I open NetReveal Environment

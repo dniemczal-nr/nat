@@ -5,7 +5,7 @@
 @WlmSanAndPep
 @01_WlmCreateCase
 
-Feature: WLM - Permissions - 001 - Case - Create Case
+Feature: WLM - S&P - 001 - Case - Create Case
 
   Background:
     Given I open NetReveal Environment

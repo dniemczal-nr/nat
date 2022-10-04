@@ -6,7 +6,7 @@
 @20_AddAssociatedParty
 @TESTAUTOAI-697
 
-Feature: WLM - Permissions  - 020 - Case - Add Associated Party
+Feature: WLM - S&P - 020 - Case - Add Associated Party
 
   Background:
     Given I open NetReveal Environment

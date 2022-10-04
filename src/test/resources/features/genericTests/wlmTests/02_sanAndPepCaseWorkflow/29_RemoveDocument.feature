@@ -6,7 +6,7 @@
 @29_RemoveDocument
 @TESTAUTOAI-706
 
-Feature: WLM - Permissions  - 029 - Case - Remove Document
+Feature: WLM - S&P - 029 - Case - Remove Document
 
   Background:
     Given I open NetReveal Environment
