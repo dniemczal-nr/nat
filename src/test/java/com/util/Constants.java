@@ -7,13 +7,8 @@ public class Constants {
     public static final String appPortKey = "application.port";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
-<<<<<<< HEAD
     public static final String sDefaultAppHostname = "10.222.74.16";
     public static final String sDefaultAppPort = "9090";
-=======
-    public static final String sDefaultAppHostname = "10.222.30.106";
-    public static final String sDefaultAppPort = "8080";
->>>>>>> 86e6454782a2ecf0a8d5f097e6160538dfad0554
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 

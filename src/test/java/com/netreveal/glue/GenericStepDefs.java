@@ -2063,7 +2063,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
     }
 
-<<<<<<< HEAD
     @When("I click table header with text: \"([^\"]*)\"$")
     public void iClickTableHeaderWithText(String tableHeaderClass) {
         By elementXpath = By.xpath("(//th[contains(@class, '"
@@ -2336,8 +2335,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             driver.findElements(By.xpath(xpath)).isEmpty();
         }
     }
-}
-=======
+
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {
         String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
@@ -2350,5 +2348,3 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 }
-
->>>>>>> 86e6454782a2ecf0a8d5f097e6160538dfad0554
