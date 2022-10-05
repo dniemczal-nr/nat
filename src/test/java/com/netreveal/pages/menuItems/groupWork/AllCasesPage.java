@@ -3,6 +3,7 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.AllCases;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NotFoundException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -25,7 +26,17 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement caseStatus;
 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+<<<<<<< HEAD
     private WebElement typeSubtypeSelect;
+=======
+    private WebElement caseType;
+
+    @FindBy(xpath = "(//td[contains(@class,'STATUS')])[1]")
+    private WebElement firstCaseStatus;
+
+    @FindBy(xpath = "//select[contains(@id,'RISK')]")
+    private WebElement riskDropDown;
+>>>>>>> 86e6454782a2ecf0a8d5f097e6160538dfad0554
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
@@ -39,24 +50,40 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[contains(text(),'Assign to me')]")
     private WebElement assignToMe;
 
-    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::td[@class=' ROW_LOCK']/img)]/a)[1]")
-    private WebElement firstAvailableCase;
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
+            + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
+    private WebElement firstAvailableCaseName;
 
-    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[2]")
+    @FindBy(xpath = "//input[contains(@id,'CreatedDate__FROM')]")
+    private WebElement dateFrom;
+
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
+            + "td[contains(@class,'ROW_LOCK')]/img)]/a)[2]")
     private WebElement secondAvailableCase;
 
-    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[3]")
+    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
+            + "td[contains(@class,'ROW_LOCK')]/img)]/a)[3]")
     private WebElement thirdAvailableCase;
 
     @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
     private WebElement assignToTextArea;
 
     @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
-            + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
+            + "[not(following-sibling::td[contains(@class,'ROW_LOCK')]/img)])[1]")
     private WebElement firstAvailableCheckbox;
+
+    @FindBy(xpath = "(//td[contains(@class,'CASE_IDENTIFIER')]"
+            + "[not(preceding-sibling::td[contains(@class,'ROW_LOCK')]/img)])[1]")
+    private WebElement firstAvailableCaseId;
+
+    @FindBy(xpath = "//td[contains(@class,'ROW_LOCK')]/img")
+    private WebElement lockIcon;
 
     @FindBy(xpath = "//span[contains(@id,'AddToMinorGroup')]/img")
     private WebElement linkCaseToNewMinorGroupButton;
+
+    @FindBy(xpath = "//input[contains(@id,'CaseIdentifier')]")
+    private WebElement caseIdField;
 
     @FindBy(xpath = "//input[contains(@id,'CreateMinorGroupDetails_Name')]")
     private WebElement minorGroupNameField;
@@ -98,10 +125,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement sendEmailIcon;
 
     @FindBy(xpath = "//input[contains(@id,'userName')]")
-    private WebElement groupNameField;
+    private WebElement userNameField;
 
     @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
-    private WebElement groupNameButton;
+    private WebElement userNameButton;
 
     @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentFields;
@@ -133,6 +160,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
 
+    @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
+    private WebElement reasonDropdown;
+
+    @FindBy(xpath = "//input[contains(@id, 'AlternateCaseId')]")
+    private WebElement altCaseIdField;
+
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
     }
@@ -143,6 +176,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         utils.selectElementByVisibleText(caseStatus, status);
     }
 
+<<<<<<< HEAD
     public void selectTypeSubtype(String typeSubtype) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + typeSubtype + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
@@ -152,6 +186,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void fillCaseName(String caseNameValue) {
         caseName.clear();
         caseName.sendKeys(caseNameValue);
+=======
+    public void selectType(String type) {
+        String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
+        waits.waitForElementToBeClickable(By.xpath(path));
+        utils.selectElementByVisibleText(caseType, type);
+>>>>>>> 86e6454782a2ecf0a8d5f097e6160538dfad0554
     }
 
     public void clickSearch() {
@@ -194,11 +234,27 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void selectFirstAvailableCase() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+        waits.waitForElementToBeClickableAndClick(firstAvailableCaseName);
+    }
+
+    public void waitForFirstCaseToBeUnlocked() {
+        try {
+            for (int i = 0; i <= 5; i++) {
+                if (!utils.isElementPresent(lockIcon)) {
+                    break;
+                } else if (i == 10) {
+                    throw new Exception("Case is still locked.");
+                }
+                waits.waitForSeconds("10");
+                searchButton.click();
+            }
+        } catch (Exception ex) {
+            throw new RuntimeException(ex.getMessage());
+        }
     }
 
     public void clickOnFirstCaseName() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableCase);
+        waits.waitForElementToBeClickableAndClick(firstAvailableCaseName);
     }
 
     public void selectAssignment(String assignment) {
@@ -211,8 +267,40 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         firstAvailableCheckbox.click();
     }
 
+    public void storeCaseId() {
+        scenarioDataContainer.putValue("caseId", firstAvailableCaseId.getText());
+        System.out.println("Stored CASE ID: " + firstAvailableCaseId.getText());
+    }
+
+    public void storeAltCaseId() {
+        waits.waitForElementVisibility(altCaseIdField);
+        scenarioDataContainer.putValue("altCaseID", altCaseIdField.getText());
+    }
+
     public void clickLinkCaseToNewMinorGroupButton() {
         waits.waitForElementToBeClickableAndClick(linkCaseToNewMinorGroupButton);
+    }
+
+    public void clickClearButton() {
+        waits.waitForElementToBeClickableAndClick(clearButton);
+    }
+
+    public void iWaitRefreshAndCheckStatusTenTimesForSeconds(String statusName, String seconds) {
+        String currentStatus;
+        try {
+            for (int i = 0; i <= 9; i++) {
+                searchButton.click();
+                currentStatus = firstCaseStatus.getText();
+                if (currentStatus.equals(statusName)) {
+                    break;
+                } else if (i == 9) {
+                    throw new NotFoundException("FAIL - could not find expected status");
+                }
+                waits.waitForSeconds(seconds);
+            }
+        } catch (InterruptedException ex) {
+            throw new RuntimeException(ex.getMessage());
+        }
     }
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
@@ -322,6 +410,15 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                         assignedToField.clear();
                         assignedToField.sendKeys(allCases.getAssignedTo());
                         break;
+                    case "Date From":
+                        waits.waitForElementVisibility(dateFrom);
+                        dateFrom.clear();
+                        dateFrom.sendKeys(allCases.getDateFrom());
+                        break;
+                    case "Risk":
+                        waits.waitForElementVisibility(riskDropDown);
+                        selectElementByVisibleText(riskDropDown, allCases.getRisk());
+                        break;
                     default:
                         break;
                 }
@@ -353,12 +450,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(assignIcon);
     }
 
-    public void selectGroupToWhomCaseWillBeAssigned(String groupName) {
-        String name = "%" + groupName + "%";
-        groupNameField.clear();
-        groupNameField.sendKeys(name);
+    public void selectUserToWhomCaseWillBeAssigned(String userName) {
+        String name = "%" + userName + "%";
+        userNameField.clear();
+        userNameField.sendKeys(name);
         waits.waitForElementToBeClickableAndClick(searchButton);
-        waits.waitForElementToBeClickableAndClick(groupNameButton);
+        waits.waitForElementToBeClickableAndClick(userNameButton);
     }
 
     public void fillCommentField() {
@@ -383,10 +480,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void getAvailableCaseName(String rowNumber) {
-        waits.waitForElementVisibility(firstAvailableCase);
+        waits.waitForElementVisibility(firstAvailableCaseName);
         switch (rowNumber) {
             case "1":
-                scenarioDataContainer.putValue("caseName", firstAvailableCase.getText());
+                scenarioDataContainer.putValue("caseName", firstAvailableCaseName.getText());
                 break;
             case "2":
                 scenarioDataContainer.putValue("caseName", secondAvailableCase.getText());
@@ -426,5 +523,36 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public boolean isLabelPresent(String label) {
         String path = "//div[contains(@class,'success')][contains(text(),'" + label + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void fillDateFromField(String date) {
+        dateFrom.clear();
+        dateFrom.sendKeys(date);
+    }
+
+    public void fillCaseIdField(String caseId) {
+        caseIdField.clear();
+        caseIdField.sendKeys(caseId);
+    }
+
+    public void selectReason(String reason) {
+        waits.waitForElementToBeClickableAndClick(reasonDropdown);
+        String reasonOptionPath = "//select[contains(@name,'REASON_CODE')]/option[contains(text(),'" + reason + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
+    }
+
+    public void fillAlternativeCaseIdField(String altCaseId) {
+        altCaseIdField.clear();
+        altCaseIdField.sendKeys(altCaseId);
+    }
+
+    public void iOpenSectionWithTextIfItIsNotOpened(String text) {
+        String expanded = "//a[contains(@class,'expanded')]/following-sibling::span[contains(text(),'" + text + "')]";
+        boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
+        if (isSectionOpened) {
+            String collapsed = "//a[contains(@class,'collapsed') and "
+                    + "following-sibling::span[contains(text(),'" + text + "')]]";
+            driver.findElement(By.xpath(collapsed)).click();
+        }
     }
 }

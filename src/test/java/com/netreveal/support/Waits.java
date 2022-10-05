@@ -86,6 +86,11 @@ public class Waits extends BasePage<Waits> {
                 .until(ExpectedConditions.textToBePresentInElement(locator, text));
     }
 
+    public void waitForSeconds(String time) throws InterruptedException {
+        //noinspection IntegerMultiplicationImplicitCastToLong
+        Thread.sleep(1000 * Integer.parseInt(time));
+    }
+
     public void waitForProcessingToFinish(WebElement processingField) {
         try {
             waitForElementVisibility(processingField, 5);

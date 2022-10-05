@@ -22,6 +22,9 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     @FindBy(xpath = "//input[contains(@id,'SearchCaseIncludeName')]")
     private WebElement caseName;
 
+    @FindBy(xpath = "//img[contains(@alt,'Create New Case')]")
+    private WebElement createNewCaseButton;
+
     public void clickSearch() {
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
@@ -29,5 +32,9 @@ public class MyCasesPage extends CommonNetRevealPage<MyCasesPage> {
     public void fillMyAlertsFields(MyCases myCases) {
         waits.waitForElementVisibility(createdBetweenFrom);
         createdBetweenFrom.sendKeys(myCases.getCreateBetweenFrom());
+    }
+
+    public void clickCreateNewCaseButton() {
+        waits.waitForElementToBeClickableAndClick(createNewCaseButton);
     }
 }

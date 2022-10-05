@@ -1,0 +1,176 @@
+package com.netreveal.glue;
+
+import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.support.*;
+import com.util.Config;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class TestFilesStepDefs {
+
+    private AllAlertsPage allAlertsPage;
+    private AlertDetailsManualPage alertDetailsManualPage;
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+    private Utils utils = new Utils();
+    private Waits waits = new Waits();
+    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
+
+
+    @Given("I set connection with BATCH server")
+    public void iSetConnectionWithBatchServer() {
+        remoteServerConnection.setConnection(Config.getBatchServerUserName(), Config.getBatchServerHost(),
+                Integer.parseInt(Config.getBatchServerPort()), Config.getBatchServerPrivateKeyLocalPath());
+    }
+
+    @Given("I set SFTP Channel connection with BATCH server")
+    public void iSetSftpChannelToBatchServer() {
+        remoteServerConnection.setSftpChannelConnection();
+    }
+
+    @Then("I disconnect from BATCH server")
+    public void iDisconnectFromBatchServer() {
+        remoteServerConnection.disconnectSession();
+    }
+
+    @Then("I disconnect SFTP Channel from BATCH server")
+    public void iDisconnectSftpChannelFromBatchServer() {
+        remoteServerConnection.disconnectSftpChannel();
+    }
+
+    @When("I put test file {string} with Entity Type {} into a waiting folder")
+    public void iPutTestFileWithEntityTypeIntoWaitingFolder(String fileName, EntityType entity) {
+        String testFileLocalPath = testFilesSupplier.getEntityTypeTestFile(entity, fileName).getPath();
+        remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
+
+    @When("I put new created EntityType {} test file into a waiting folder")
+    public void iPutNewCreatedTestFileIntoWaitingFolder(EntityType entityType) {
+        String testFileLocalPath = testFilesSupplier.getEntityTypeTestFile(entityType,
+                utils.getVariable("NEW_TEST_FILE_NAME")).getPath();
+        remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
+
+    @When("I wait {int} seconds for a test file {string} in Acquisition Done folder")
+    public void iWaitSecondsForTestFileInAcquisitionDoneFolder(int seconds, String fileName) {
+        remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                fileName, seconds);
+    }
+
+    @When("I wait {int} seconds for new created test file in Acquisition Done folder")
+    public void iWaitSecondsForNewCreatedTestFileInAcquisitionDoneFolder(int seconds) {
+        remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                utils.getVariable("NEW_TEST_FILE_NAME"), seconds);
+    }
+
+    @When("I remove test file {string} from Acquisition Done folder if exists")
+    public void iRemoveTestFileFromAcquisitionDoneFolderIfExists(String fileName) {
+        if (remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                fileName, 1)) {
+            remoteServerConnection.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                    fileName);
+        }
+    }
+
+    @When("I remove new created test file from Acquisition Done folder if exists")
+    public void iRemoveNewCreatedTestFileFromAcquisitionDoneFolderIfExists() {
+        String fileName = utils.getVariable("NEW_TEST_FILE_NAME");
+        if (remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                fileName, 1)) {
+            remoteServerConnection.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                    fileName);
+        }
+    }
+
+    @When("I get & store {string} column value from a test file {string} with EntityType {}")
+    public void iGetAndStoreColumnValueFromTestFileWithEntityType(String columnName, String fileName,
+                                                                  EntityType entityType) {
+        utils.putVariable(columnName, testFilesSupplier.getColumnValueFromTestFile(entityType, fileName,
+                columnName));
+    }
+
+    @When("I get & store {string} column value from new created test file with EntityType {}")
+    public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, EntityType entityType) {
+        utils.putVariable(columnName, testFilesSupplier.getColumnValueFromTestFile(entityType,
+                utils.getVariable("NEW_TEST_FILE_NAME"), columnName));
+    }
+
+    @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
+    public void iCreateEntityTypeRandomTestFile(EntityType entityType) {
+        String outputFileName = testFilesSupplier.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
+        utils.putVariable("NEW_TEST_FILE_NAME", outputFileName);
+        testFilesSupplier.copyTestFileChangingSpecifiedColumnValue(entityType, entityType.getDefaultTestFileName(),
+                outputFileName, "CustomerSourceRefId",
+                testFilesSupplier.generateRandomCustomerId());
+        testFilesSupplier.copyTestFileChangingSpecifiedColumnValue(entityType, outputFileName,
+                outputFileName, "CustomerSourceUniqueId",
+                testFilesSupplier.generateRandomCustomerId());
+    }
+
+    @When("I search for an Alert related with stored {string} value in {int} attempts")
+    public void iSearchForAnAlertRelatedWithStoredValueInAttempts(String storedValue, int attempts) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.expandAllSearchFilters();
+        String value = utils.getVariable(storedValue);
+        switch (storedValue) {
+            case "CustomerSourceRefId":
+                allAlertsPage.fillDateFromField("01/05/2009");
+                allAlertsPage.fillSearchMainCustomerIdField(value);
+                allAlertsPage.fillSubTypeField("Sanctions & PEP");
+                break;
+            default:
+                break;
+        }
+        for (int count = 0; count <= attempts; count++) {
+            try {
+                allAlertsPage.clickSearch();
+                allAlertsPage.selectFirstAvailableAlertWaitingForSeconds(0);
+                count = attempts + 1;
+            } catch (RuntimeException e) {
+                if (count == attempts) {
+                    throw new RuntimeException(e.getMessage());
+                } else {
+                    System.out.println("Searching an alert: - attempt No: " + count);
+                }
+            }
+        }
+    }
+
+    @Then("I assert that I can click searched alert")
+    public void iAssertThatICanClickSearchedAlert() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.openFirstNotLockedAlert();
+    }
+
+    @Then("I assert that the alert has {string} status")
+    public void iAssertThatAlertHasStatus(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.isCorrectStatusPresent(status);
+    }
+
+    @When("I check & store CURRENTDAY date in NetReveal DB")
+    public void iCheckCurrentDayDateInNetRevealDb() {
+        String sqlQuery = "select CURRENTDAY from calendar_state";
+        String currentDay = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(sqlQuery,
+                "CURRENTDAY").get(0);
+        System.out.println("CURRENTDAY: " + currentDay);
+        utils.putVariable("CURRENTDAY", currentDay);
+    }
+
+    @When("I put new date in endofday file on BATCH server")
+    public void iPutNewDateInEndofdayFileOnBatchServer() {
+        String filePath = Config.getBeastTestFilesFolderPath();
+        testFilesSupplier.createNewFile(filePath,"endofday.txt", utils.getVariable("CURRENTDAY"));
+        remoteServerConnection.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
+    }
+
+    @Then("I remove new created EntityType {} test file")
+    public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
+        testFilesSupplier.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("NEW_TEST_FILE_NAME"));
+    }
+}

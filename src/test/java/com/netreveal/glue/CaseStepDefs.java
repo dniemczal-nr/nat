@@ -1,13 +1,28 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
+import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.TestFilesSupplier;
+import com.util.Config;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 import static com.google.common.truth.Truth.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.core.IsCollectionContaining.hasItem;
+import static org.hamcrest.core.IsCollectionContaining.hasItems;
 
 public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
+    private SimpleSupport simpleSupport;
+    private CaseAuditLogPage caseAuditLogPage;
+    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
@@ -29,6 +44,12 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
+    @When("I continue action choosing reason {string} on Case Details Page")
+    public void iContinueActionChoosingReasonOnCaseDetailsPage(String reason) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectReason(reason);
+    }
+
     @Then("^I assert that Case status is \"(.*)\" on Case Details Page$")
     public void iAssertThatCaseStatusIsOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -45,6 +66,12 @@ public class CaseStepDefs {
     public void iAmGettingCaseIdFromMainContentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.getCaseIdFromMainContent();
+    }
+
+    @When("I am getting Alternative Case ID from main content on Case Details page")
+    public void iAmGettingAlternativeCaseIdFromMainContentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.getAlternativeCaseIdFromMainContent();
     }
 
     @Then("^I check if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab on Case Details "
@@ -197,6 +224,12 @@ public class CaseStepDefs {
         caseDetailsPage.selectRememberedAccount();
     }
 
+    @When("^I click link Another Transaction to the Case in Transactions tab on Transactions Page$")
+    public void iLinkTransactionToCurrentCaseInTransactionsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkTransactionToCaseArrow();
+    }
+
     @When("^I link Account To current Case in Accounts tab on Case Details Page$")
     public void iLinkAccountToCurrentCaseInAccountsTabOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -318,10 +351,22 @@ public class CaseStepDefs {
         caseDetailsPage.selectRememberedAssociatedParty();
     }
 
+    @When("I Generate Correspondence using {string} template for selected Customer on Case Details Page")
+    public void iGenerateCorrespondenceUsingTemplateForSelectedCustomerOnCaseDetailsPage(String template) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.generateCorrespondence(template);
+    }
+
     @Then("^I assert that remembered Customer is not present on Case Details Page$")
     public void iAssertThatRememberedCustomerIsNotPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isRememberedCustomerPresent()).isFalse();
+    }
+
+    @Then("I assert that new Correspondence with {string} template is generated on Case Details Page")
+    public void iAssetThatNewCorrespondenceWithTemplateIsGeneratedOnCaseDetailsPage(String template) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCorrespondenceDisplayed(template)).isTrue();
     }
 
     @When("^I get first Customer name on Case Details Page$")
@@ -426,12 +471,19 @@ public class CaseStepDefs {
         caseDetailsPage.linkAssociatedPartyIfThereIsNoAssociatedPartyLinked();
     }
 
+    @When("^I link Associated Party to current Case on Case Details Page$")
+    public void iLinkAssociatedPartyToCurrentCaseOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickPersonIconToLinkAssociatedParty();
+        caseDetailsPage.searchAndlinkAssociatedParty();
+    }
+
     @When("^I add a note on Case Details Page$")
     public void iAddANoteOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickAddNoteButton();
         caseDetailsPage.fillRequiredToAddNoteFields();
-        caseDetailsPage.clickSave();
+        caseDetailsPage.clickSaveNote();
     }
 
     @Then("^I assert that correct note is present on Case Details Page$")
@@ -465,6 +517,12 @@ public class CaseStepDefs {
     public void iAssertThatRememberedCaseIsNotPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isRememberedCasePresent()).isFalse();
+    }
+
+    @Then("^I assert that remembered Linked Case is not present on Case Details Page$")
+    public void iAssertThatRememberedLinkedCaseIsNotPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedLinkedCasePresent()).isFalse();
     }
 
     @When("^I search remembered Case using filter cell on Case Details Page$")
@@ -590,5 +648,137 @@ public class CaseStepDefs {
     public void iAttachDocumentIfThereIsNoDocumentsAttachedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.attachDocumentIfThereIsNoDocumentsAdded();
+    }
+
+    @When("I search remembered Alert ID using subsearcher on Case Details Page")
+    public void iSearchRememberedAlertIdUsingSubsearcherOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.searchRememberedAlertIdUsingSubsearcher();
+    }
+
+    @When("I select remembered Alert on Case Details Page")
+    public void iSelectRememberedAlertOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectRememberedAlert();
+    }
+
+    @When("I search remembered Associated Party Name using subsearcher on Case Details Page")
+    public void iSearchRememberedAssociatedPartyNameUsingSubsearcherOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.searchRememberedAssociatedPartyNameUsingSubsearcher();
+    }
+
+    @Then("I assert that Alert with remembered id is present on Case Details Page")
+    public void iAssertThatAlertWithRememberedIdIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedAlertIdPresent()).isTrue();
+    }
+
+    @When("I link Alert to current Case in Current Alerts tab on Case Details Page")
+    public void iLinkAlertToCurrentCaseInCurrentAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkAlertToCaseButton();
+        caseDetailsPage.fillSearchAlertIdField("%A%");
+        caseDetailsPage.clickSearch();
+        caseDetailsPage.selectFirstNotLockedAlert();
+        caseDetailsPage.selectReason("Doubt Present");
+        caseDetailsPage.fillCommentField();
+        caseDetailsPage.clickSave();
+    }
+
+    @Then("I assert that Case Reason value is: \"(.*)\"$")
+    public void iAssertThatCaseReasonValueIs(String caseReasonValue) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.openCaseManagementSection();
+        assertThat(caseDetailsPage.getCaseReason()).contains(caseReasonValue);
+    }
+
+    @Then("I assert that WLM Case Reason value is: \"(.*)\"$")
+    public void iAssertThatWlmCaseReasonValueIs(String caseReasonValue) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getCaseReason()).contains(caseReasonValue);
+    }
+
+    @Then("I assert that Case Priority value is: \"(.*)\"$")
+    public void iAssertThatCasePriorityValueIs(String casePriorityValue) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.getCasePriority()).contains(casePriorityValue);
+    }
+
+    @Then("^I edit case details with following data and update:$")
+    public void iEditCaseDetailsWithFollowingDataAndUpdate(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEditCaseDetailsList(list);
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillCaseDetailsFields(simpleSupport.getCaseDetails());
+    }
+
+    @Then("I assert that case details have following data:")
+    public void iAssertThatCaseDetailsHaveFollowingData(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEditCaseDetailsList(list);
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.checkCaseDetailsFields(simpleSupport.getCaseDetails())).isTrue();
+    }
+
+    @When("I click on Audit button on Case Details Page")
+    public void iClickOnAuditButtonOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAuditButton();
+    }
+
+    @When("I select date from on Case Audit Page")
+    public void iSelectDateFromOnCaseAuditPage() {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+        caseAuditLogPage.searchTodayDateFromDateFromField();
+    }
+
+    @Then("^I assert that following keys and values are present in audit log entries on Case Audit Log page:$")
+    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnCaseAuditLogPage(DataTable dataTable) {
+        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
+
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        List<Map<String, String>> auditLogEntries = caseAuditLogPage.getAuditLogEntries();
+
+        assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
+                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
+    }
+
+    @When("^I wait, refresh and check status with name: \"([^\"]*)\"$")
+    public void iWaitRefreshAndCheckStatus(String statusName) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.iWaitRefreshAndCheckStatus(statusName);
+    }
+
+    @When("I create test file {string} in deafult test files directory")
+    public void iCreateTestFileInDefaultTestFilesDirectory(String fileName) {
+        testFilesSupplier.createNewFile(Config.getBeastTestFilesFolderPath(), fileName, "t");
+    }
+
+    @Then("I remove test file from default test files directory")
+    public void iRemoveTestFileFromDefaultTestFilesDirectory(String fileName) {
+        testFilesSupplier.removeFileFromLocalDirectory(Config.getBeastTestFilesFolderPath(), fileName);
+    }
+
+    @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier "
+            + "on the Case Details Page with following data:")
+    public void iEditAndSaveCaseNameDescRiskOrgUnitAndAltIdOnTheCaseDetailsPageWithData(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEditCaseDetailsList(list);
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.editCaseDetailsOrgUnitAndRisks(simpleSupport.getCaseDetails());
+        caseDetailsPage.editUniqueCaseName(simpleSupport.getCaseDetails());
+        caseDetailsPage.editUniqueDescription(simpleSupport.getCaseDetails());
+        caseDetailsPage.setUniqueAlternativeCaseIdentifier();
+        caseDetailsPage.saveCaseDetails();
+    }
+
+    @When("I assert that case edition record is present in the Audit Log on Case Log page")
+    public void iAssertThatCaseEditionRecordIsPresentInTheAuditLogOnCaseLogPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.editRecordIsPresent()).isTrue();
     }
 }
