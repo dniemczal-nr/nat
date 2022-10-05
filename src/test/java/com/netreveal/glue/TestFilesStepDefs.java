@@ -26,7 +26,7 @@ public class TestFilesStepDefs {
     }
 
     @Given("I set SFTP Channel connection with BATCH server")
-    public void iSetSftpChannelToBatchServer() {
+    public void iSetSftpChannelConnectionWithBatchServer() {
         remoteServerConnection.setSftpChannelConnection();
     }
 
@@ -100,7 +100,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
-    public void iCreateEntityTypeRandomTestFile(EntityType entityType) {
+    public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
         String outputFileName = testFilesSupplier.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
         utils.putVariable("NEW_TEST_FILE_NAME", outputFileName);
         testFilesSupplier.copyTestFileChangingSpecifiedColumnValue(entityType, entityType.getDefaultTestFileName(),

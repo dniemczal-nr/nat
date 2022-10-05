@@ -281,7 +281,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("I select value: {string} from WLM dropdown list with name: {string}")
-    public void iSelectValueFromWLMDropdownListWithName(String value, String listName) throws Throwable {
+    public void iSelectValueFromWlmDropdownListWithName(String value, String listName) throws Throwable {
         if (value.isEmpty()) {
             iSelectFirstValueFromDropdownListWithName(listName);
         } else {
@@ -1291,14 +1291,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see warning containing message: \"([^\"]*)\"$")
-    public void iSeeWarningMessageWithText(String warningMessage) {
+    public void iSeeWarningContainingMessage(String warningMessage) {
         String xpath = ".//div[@class='warning'] | .//span[@class='validationError']";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(warningMessage);
     }
 
     @Then("^I see success containing message: \"([^\"]*)\"$")
-    public void iSeeSuccessMessageWithText(String successMessage) {
+    public void iSeeSuccessContainingMessage(String successMessage) {
         String xpath = ".//div[contains(@class,'success')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(successMessage);

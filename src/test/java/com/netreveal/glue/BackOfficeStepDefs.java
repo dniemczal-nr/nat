@@ -429,7 +429,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("I assert that no entity is linked to case on the current entity view on Case Details Page")
-    public void iAssertThatNoEntityIsLinkedToCaseOnCurrentEntityViewOnCaseDetailsPage() {
+    public void iAssertThatNoEntityIsLinkedToCaseOnTheCurrentEntityViewOnCaseDetailsPage() {
         caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAnyUnlinkIconVisible()).isFalse();
     }
@@ -1144,8 +1144,8 @@ public class BackOfficeStepDefs {
     @When("^I link Card to existing Case on Card Details Page$")
     public void iLinkCardToExistingCaseOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
-        cardDetailsPage.clickMainActionButtonWithOption("Link entity to new case");
-        cardDetailsPage.findCaseById("%0%");
+        cardDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
+        cardDetailsPage.findCaseById("%A%");
         cardDetailsPage.getFirstCaseName();
         cardDetailsPage.selectFirstCase();
     }

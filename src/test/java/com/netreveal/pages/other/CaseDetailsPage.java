@@ -117,11 +117,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@id,'MainActionButton')][contains(text(),'Link to Current Case')]")
     private WebElement mainActionButtonLinkToCurrentCase;
 
-<<<<<<< HEAD
-    @FindBy(xpath = "//span[contains(@id,'AddNote')]/img[contains(@alt,'Add Note')]")
-=======
     @FindBy(xpath = "(//span[contains(@id,'AddNote')]/img[contains(@alt,'Add Note')])[1]")
->>>>>>> 86e6454782a2ecf0a8d5f097e6160538dfad0554
     private WebElement addNoteButton;
 
     @FindBy(xpath = "(//td[contains(@class,'Results')]/a)[1]")
@@ -443,7 +439,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
 
-    @FindBy(xpath = "//h3/a[@id='EIM_CaseKeyActiontab']")
+    @FindBy(xpath = "//h3/a[contains(@id, 'CaseKeyActiontab')]")
     private WebElement keyActionText;
 
     @FindBy(xpath = "//input[contains(@title,'Alert Identifier')]")

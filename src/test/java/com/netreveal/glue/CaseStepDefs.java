@@ -225,7 +225,7 @@ public class CaseStepDefs {
     }
 
     @When("^I click link Another Transaction to the Case in Transactions tab on Transactions Page$")
-    public void iLinkTransactionToCurrentCaseInTransactionsTabOnCaseDetailsPage() {
+    public void iLinkAnotherTransactionToTheCaseInTransactionsTabOnTransactionsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickLinkTransactionToCaseArrow();
     }

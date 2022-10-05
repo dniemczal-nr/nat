@@ -43,7 +43,7 @@ public class SshStepDefs {
      * @throws IOException exception
      */
     @Given("^I send ssh command: \"([^\"]*)\" and store response as: \"([^\"]*)\"$")
-    public void iSendSshCommandAndSaveResponse(String command, String responseName) throws Throwable, IOException {
+    public void iSendSshCommandAndStoreResponseAs(String command, String responseName) throws Throwable, IOException {
         String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
         utils.putVariable(responseName, response);
     }
@@ -56,7 +56,7 @@ public class SshStepDefs {
      * @throws IOException exception
      */
     @Given("^I check MQ queue: \"([^\"]*)\" and store messages amount as queue name")
-    public void iCheckMQQueueWithNameAndSaveMessagesAmount(String queueName) throws Throwable, IOException {
+    public void iCheckMqQueueWithNameAndStoreMessagesAmountAsQueue(String queueName) throws Throwable, IOException {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
         String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
@@ -72,7 +72,7 @@ public class SshStepDefs {
      * @throws IOException exception
      */
     @Given("^I check MQ queue: \"([^\"]*)\" and check if messages amount equal: \"([^\"]*)\"")
-    public void iCheckMQQueueAndComapreMessagesAmount(String queueName, String messagesAmount)
+    public void iCheckMqQueueAndCheckIfMessagesAmountEqual(String queueName, String messagesAmount)
             throws Throwable, IOException {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
@@ -89,7 +89,7 @@ public class SshStepDefs {
      * @throws IOException exception
      */
     @Given("^I clear MQ queue: \"([^\"]*)\"")
-    public void iClearMQQueue(String queueName) throws Throwable, IOException {
+    public void iClearMqQueue(String queueName) throws Throwable, IOException {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
         remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
