@@ -1391,6 +1391,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.xpath(xpath)).click();
     }
 
+    @When("^I click first link in field title: \"([^\"]*)\"")
+    public void iClickFirstLinkInFieldTitle(String fieldTitle) {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_TITLE"), fieldTitle);
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+    }
+
     @When("^I click popup field by id: \"([^\"]*)\"")
     public void iClickPopUpFieldById(String fieldId) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_ID"), fieldId);
