@@ -27,11 +27,16 @@ Feature: Project Specific - 188 - Transactions sent with CUSTOMER_SOURCE_UNIQUE_
     And I click element by id: "Search"
     And I click on link with text: "List View"
     Then I see links with text: "QA3_BHFS_5366_B0003"
-    And I click on link with text: "QA3_BHFS_5366_B0003"
+    When I click on link with text: "QA3_BHFS_5366_B0003"
     And I am on Main Menu
     And I open menu item: "Back Office->Transactions"
     And I enter value: "<transaction id>" to text field with ValueName: "SOURCE_TXN_NUM"
     And I enter value: "01/09/2012" to text field: "TRANSACTION_DATE_FROM"
+    And I click element by id: "Search"
+    And I select the first available Transaction on Transactions Page
+    And I am on Main Menu
+    And I open menu item: "Back Office->Transactions"
+    And I enter value: "QA3_BHFS_5366%" to text field with ValueName: "PROPERTY_ID"
     And I click element by id: "Search"
     And I select the first available Transaction on Transactions Page
 
