@@ -802,13 +802,13 @@ public class GroupWorkStepDefs {
     }
 
     @When("I unlink all Minor Groups from the Case on Case Details Page")
-    public void iUnlinkAllMinorGroupsFromCaseOnCaseDetailsPage() {
+    public void iUnlinkAllMinorGroupsFromTheCaseOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickAllUnlinkIcons();
     }
 
     @When("I unlink all Cases from the Minor Group on Minor Group Details Page")
-    public void iUnlinkAllCasesFromMinorGroupOnMinorGroupDetailsPage() {
+    public void iUnlinkAllCasesFromTheMinorGroupOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = minorGroupDetailsPage.initMinorGroupDetailsPage();
         minorGroupDetailsPage.clickAllUnlinkIcons();
     }
@@ -829,13 +829,13 @@ public class GroupWorkStepDefs {
     }
 
     @Then("I assert that no Case is linked to the Minor Group on Minor Group Details Page")
-    public void iAssertThatNoCaseIsLinkedToMinorGroupOnMinorGroupDetailsPage() {
+    public void iAssertThatNoCaseIsLinkedToTheMinorGroupOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         assertThat(minorGroupDetailsPage.isAnyUnlinkIconVisible()).isFalse();
     }
 
     @Then("I assert that at least one Case is linked to the Minor Group on Minor Group Details Page")
-    public void iAssertThatAtListOneCaseIsLinkedToMinorGroupOnMinorGroupDetailsPage() {
+    public void iAssertThatAtListOneCaseIsLinkedToTheMinorGroupOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         assertThat(minorGroupDetailsPage.isAnyUnlinkIconVisible()).isTrue();
     }
