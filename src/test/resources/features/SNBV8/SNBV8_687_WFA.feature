@@ -1,3 +1,5 @@
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8_687b" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_687
 @SNBV8_687b
@@ -16,11 +18,12 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - WFA
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
 
   @SNBV8_687_WFA1
-  Scenario Outline: Add new role - Sanctions Investigator | WFA: Request To Match | Real Time
+  Scenario Outline: Add new role - Sanctions Investigator | WFA: Request To Match
     When I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I hove over element with title: "Ops Investigation Required (Match Requested)"
     And I click button with label: "Assign"
@@ -52,7 +55,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - WFA
       | Single Lookup    |
 
   @SNBV8_687_WFA2
-  Scenario Outline: Add new role - Sanctions Investigator | WFA: Ops Investigation Required(Match Requested) | Real Time
+  Scenario Outline: Add new role - Sanctions Investigator | WFA: Ops Investigation Required(Match Requested)
     When I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
@@ -94,7 +97,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - WFA
       | Single Lookup    |
 
   @SNBV8_687_WFA3
-  Scenario Outline: Add new role - Sanctions Investigator | WFA: Ops Investigation Required(Close Requested) | Real Time
+  Scenario Outline: Add new role - Sanctions Investigator | WFA: Ops Investigation Required(Close Requested)
     When I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
@@ -136,11 +139,12 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - WFA
       | Single Lookup    |
 
   @SNBV8_687_WFA4_WFA5_WFA6
-  Scenario Outline: Add new role - Sanctions Investigator | WFA: Request Info | WFA: Info Received | WFA: Request to Close | Real Time
+  Scenario Outline: Add new role - Sanctions Investigator | WFA: Request Info | WFA: Info Received | WFA: Request to Close
     When I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I hove over element with title: "Ops Investigation Required (Match Requested)"
     And I click button with label: "Assign"
@@ -204,7 +208,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - WFA
       | Single Lookup    |
 
   @SNBV8_687_WFA7_WFA8_WFA9
-  Scenario Outline: Add new role - Sanctions Investigator | WFA: Request Info | WFA: Info Received | WFA: Request to Match | Real Time
+  Scenario Outline: Add new role - Sanctions Investigator | WFA: Request Info | WFA: Info Received | WFA: Request to Match
     When I select value: "Reopened" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
@@ -262,7 +266,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - WFA
       | Single Lookup    |
 
   @SNBV8_687_WFA10
-  Scenario Outline: Add new role - Sanctions Investigator | WFA: Request to Close | Real Time
+  Scenario Outline: Add new role - Sanctions Investigator | WFA: Request to Close
     When I select value: "Reopened" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
