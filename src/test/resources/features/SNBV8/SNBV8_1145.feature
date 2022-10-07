@@ -22,5 +22,5 @@ Feature: SNBV8-1145 - Connected Party does not get screened - Alerting for conne
     Then I see value: "Assemble and View Alert Information" in text field: "EIM_AssembleViewAlertInformationtab"
 
     Examples:
-      | CustomerId        | users |
-      | AUTO-SNBV8-001145 | admin |
+      | users | CustomerId        |
+      | admin | AUTO-SNBV8-001145 |

@@ -17,5 +17,5 @@ Feature: SNBV8-1144 - LinkType Does not get validated - Customer with Invalid Li
     Then I see value: "No records found" in field: "dataTables_empty"
 
     Examples:
-      | CustomerId        | users |
-      | AUTO-SNBV8-001144 | admin |
+      | users | CustomerId        |
+      | admin | AUTO-SNBV8-001144 |
