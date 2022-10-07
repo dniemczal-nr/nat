@@ -5,13 +5,7 @@ import com.netreveal.pages.menuItems.backOffice.CardsPage;
 import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
-import com.netreveal.pages.other.AccountDetailsPage;
-import com.netreveal.pages.other.AssociatedPartyDetailsPage;
-import com.netreveal.pages.other.CardDetailsPage;
-import com.netreveal.pages.other.CaseDetailsPage;
-import com.netreveal.pages.other.CustomerDetailsPage;
-import com.netreveal.pages.other.EmployeeDetailsPage;
-import com.netreveal.pages.other.TransactionDetailsPage;
+import com.netreveal.pages.other.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -401,6 +395,18 @@ public class BackOfficeStepDefs {
         caseDetailsPage.selectFirstCase();
     }
 
+    @When("I unlink all listed entities from Case on Case Details Page")
+    public void iUnlinkAllListedEntitiesFromCaseOnCaseDetailsPage() {
+        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAllUnlinkIcons();
+    }
+
+    @Then("I assert that no entity is linked to case on the current entity view on Case Details Page")
+    public void iAssertThatNoEntityIsLinkedToCaseOnCurrentEntityViewOnCaseDetailsPage() {
+        caseDetailsPage = caseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAnyUnlinkIconVisible()).isFalse();
+    }
+
     @When("^I link Card to current Case \\(mass action\\) on Cards Page$")
     public void iLinkCardToCurrentCaseMassActionOnCardsPage() {
         cardsPage = CardsPage.initCardsPage();
@@ -465,6 +471,14 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.updateRequiredFields();
         associatedPartyDetailsPage.clickSaveInformationButton();
+    }
+
+    @When("^I update Associated Information about Occupation Details on Associated Party Details Page$")
+    public void iUpdateAssociatedInformationAboutOccupationDetailsOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.updateOccupationField();
+        associatedPartyDetailsPage.clickSaveAssociatedPartyInformationButton();
+        associatedPartyDetailsPage.clickBackButton();
     }
 
     @When("^I get data from Charged Offence Field on Associated Party Details Page$")
@@ -538,6 +552,12 @@ public class BackOfficeStepDefs {
     public void iAssertThatAssociatedPartyIsUpdatedOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isCorrectAssociatedPartyNamePresent()).isTrue();
+    }
+
+    @Then("^I assert that remembered Associated Party Occupation is changed on Case Details Page$")
+    public void iAssertThatRememberedAssociatedPartyOccupationIsChangedOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isCorrectAssociatedPartyOccupationPresent()).isTrue();
     }
 
     @When("^I add note on Associated Party Details Page$")

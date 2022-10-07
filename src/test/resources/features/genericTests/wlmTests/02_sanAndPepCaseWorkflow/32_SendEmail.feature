@@ -1,0 +1,54 @@
+#mvn clean verify -Dcucumber.filter.tags="@32_SendEmail" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@Wlm
+@WlmCases
+@WlmSanAndPep
+@32_SendEmail
+@TESTAUTOAI-709
+
+Feature: WLM - S&P - 032 - Case - Send Email
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Case - Send Email on Case Details Page
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new WLM case with following data and save
+      | field             | value             |
+      | Name              | Create Case Test  |
+      | Description       | Beast Create Case |
+      | Type/Sub-Type     | Sanctions & PEP   |
+      | Organization Unit | Group             |
+    Then I see successfully created Case on case Details Page
+    When I navigate to "Content" tab on Case Details Page
+    And I navigate to "Email" Tab in Content Tab on Case Details Page
+    And I send Email to "user@baesystems.com" on on Case Details Page
+    Then I assert that remembered email is present on Case Details Page
+
+    Examples:
+      | user  |
+      | admin |
+
+  Scenario Outline: Case - Send Email on All Cases Page (mass action)
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value               |
+      | Type/Sub-Type | Sanctions & PEP     |
+      | Status        | Under Investigation |
+      | Date From     | 01/05/2009          |
+    And I store first available Case ID on All Cases Page
+    And I select first available Case checkbox on all Cases Page
+    And I send Email to "user@baesystems.com" on all Cases Page
+    And I search for stored Case ID on All Cases Page
+    And I select the first available case on All Cases Page
+    And I navigate to "Content" tab on Case Details Page
+    And I navigate to "Email" Tab in Content Tab on Case Details Page
+    Then I assert that remembered email is present on Case Details Page
+
+    Examples:
+      | user  |
+      | admin |
