@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_035_LinkTransactionToCurrentAlert
 
 Feature: Permissions - 035 - Alert - Link Transaction To Current Alert
@@ -29,3 +30,5 @@ Feature: Permissions - 035 - Alert - Link Transaction To Current Alert
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

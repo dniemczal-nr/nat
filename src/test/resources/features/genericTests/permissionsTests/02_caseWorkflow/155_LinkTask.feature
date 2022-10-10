@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_155_LinkTask
 @ignore
 
@@ -27,3 +28,7 @@ Feature: Permissions - 155 - Case - Link Task
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

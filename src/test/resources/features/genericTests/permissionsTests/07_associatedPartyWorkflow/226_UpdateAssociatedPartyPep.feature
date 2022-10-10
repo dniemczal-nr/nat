@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_226_UpdateAssociatedPartyPep
 
 Feature: Permissions - 226 - Associated Party - Update Associated Party PEP
@@ -22,3 +23,7 @@ Feature: Permissions - 226 - Associated Party - Update Associated Party PEP
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

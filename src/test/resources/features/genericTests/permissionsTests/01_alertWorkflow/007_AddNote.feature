@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_007_AddNote
 
 Feature: Permissions - 007 - Alert - Add Note
@@ -23,3 +24,5 @@ Feature: Permissions - 007 - Alert - Add Note
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

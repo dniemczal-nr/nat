@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_142_UnlinkAssociatedParty
 
 Feature: Permissions - 142 - Case - Unlink an Associated Party
@@ -24,3 +25,5 @@ Feature: Permissions - 142 - Case - Unlink an Associated Party
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

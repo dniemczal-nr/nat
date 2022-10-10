@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_150_SendNotification
 
 Feature: Permissions - 150 - Case - Send Notification
@@ -20,5 +21,9 @@ Feature: Permissions - 150 - Case - Send Notification
     Then I assert that Notification is present on Case Details Page
 
     Examples:
-      | user  | massActionUser |
-      | admin | System User    |
+      | user                    | massActionUser |
+      | admin                   | System User    |
+      | test-wlminvestigator    | System User    |
+      | test-wlmsupervisor      | System User    |
+      | test-cddinvestigator    | System User    |
+      | test-cddsupervisor      | System User    |

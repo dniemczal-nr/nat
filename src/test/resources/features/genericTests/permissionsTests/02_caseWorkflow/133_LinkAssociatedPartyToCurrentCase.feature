@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_133_LinkAssociatedPartyToCurrentCase
 
 Feature: Permissions - 133 - Case - Link Associated Party To Current Case
@@ -31,3 +32,7 @@ Feature: Permissions - 133 - Case - Link Associated Party To Current Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

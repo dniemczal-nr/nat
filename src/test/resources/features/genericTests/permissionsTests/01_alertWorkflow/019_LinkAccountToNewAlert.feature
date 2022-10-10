@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_019_LinkAccountsToNewAlert
 
 Feature: Permissions - 019 - Alert - Link Account(s) To New Alert
@@ -27,3 +28,5 @@ Feature: Permissions - 019 - Alert - Link Account(s) To New Alert
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

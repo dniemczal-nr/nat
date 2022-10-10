@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_087_LinkCustomerToCurrentCase
 
 Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
@@ -31,3 +32,7 @@ Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

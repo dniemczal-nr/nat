@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_197_AddNote
 
 Feature: Permissions - 197 - Customer - Add Note
@@ -23,3 +24,7 @@ Feature: Permissions - 197 - Customer - Add Note
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_092_LinkAccountToNewCase
 
 Feature: Permissions - 092 - Case - Link Account(s) To New Case
@@ -27,3 +28,5 @@ Feature: Permissions - 092 - Case - Link Account(s) To New Case
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

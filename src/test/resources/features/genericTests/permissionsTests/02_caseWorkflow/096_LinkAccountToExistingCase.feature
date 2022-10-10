@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_096_LinkAccountToExistingCase
 @ignore
 
@@ -30,3 +31,7 @@ Feature: Permissions - 096 - Case - Link Account(s) To Existing Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
+@All
 @GEN_180_SendNotification
 
 Feature:  Permissions - 180 - Notifications - Send
@@ -20,5 +21,9 @@ Feature:  Permissions - 180 - Notifications - Send
     Then I assert that Notification is sent on Inbox Notification Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | System User |
+      | user                 | actionUser           |
+      | admin                | System User          |
+      | test-wlminvestigator | test wlminvestigator |
+      | test-wlmsupervisor   | test wlmsupervisor   |
+      | test-cddinvestigator | test cddinvestigator |
+      | test-cddsupervisor   | test cddsupervisor   |

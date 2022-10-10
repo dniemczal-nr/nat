@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_153_UnlinkCase
 @ignore
 
@@ -28,3 +29,7 @@ Feature: Permissions - 153 - Case - Unink Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

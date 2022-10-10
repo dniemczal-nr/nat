@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_216_AttachDocument
 
 Feature: Permissions - 216 - Associated Party - Attach Document
@@ -23,3 +24,7 @@ Feature: Permissions - 216 - Associated Party - Attach Document
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
+@All
 @GEN_181_ReadNotification
 
 Feature:  Permissions - 181 - Notifications - Read
@@ -20,3 +21,7 @@ Feature:  Permissions - 181 - Notifications - Read
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

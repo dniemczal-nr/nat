@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_144_ChangeRelationshipTypeOfCustomerToCase
 
 Feature: Permissions - 144 - Case - Change relationship type of Customer to Case
@@ -24,3 +25,7 @@ Feature: Permissions - 144 - Case - Change relationship type of Customer to Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

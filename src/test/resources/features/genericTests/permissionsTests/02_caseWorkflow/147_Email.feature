@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_147_Email
 
 Feature: Permissions - 147 - Case - Email
@@ -24,3 +25,7 @@ Feature: Permissions - 147 - Case - Email
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

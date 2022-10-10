@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_140_UnlinkEmployee
 @ignore
 
@@ -27,3 +28,5 @@ Feature: Permissions - 140 - Case - Unlink an Employee
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

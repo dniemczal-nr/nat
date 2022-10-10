@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
+@All
 @GEN_170_ReopenMinorGroup
 
 Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
@@ -21,3 +22,7 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

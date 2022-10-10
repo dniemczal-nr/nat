@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_227_UpdateAssociatedPartyPepType
 
 Feature: Permissions - 227 - Associated Party - Update Associated Party PEP Type
@@ -23,3 +24,7 @@ Feature: Permissions - 227 - Associated Party - Update Associated Party PEP Type
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

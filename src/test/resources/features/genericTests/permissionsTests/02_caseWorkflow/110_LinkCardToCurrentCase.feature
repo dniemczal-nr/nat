@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_110_LinkCardToCurrentCase
 
 Feature:  Permissions - 110 - Case - Link Card to Current Case
@@ -27,3 +28,7 @@ Feature:  Permissions - 110 - Case - Link Card to Current Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

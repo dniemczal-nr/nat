@@ -2,7 +2,6 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
@@ -73,8 +72,11 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//input[contains(@id,'Alert_Score')]")
+    @FindBy(xpath = "//input[contains(@name,'ALERT_SCORE')]")
     private WebElement scoreField;
+
+    @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
+    private WebElement dueDate;
 
     @FindBy(xpath = "(//span[contains(@class,'AssociatedPartySummary_SummaryFor')])[2]")
     private WebElement associatedPartySummary;
@@ -331,6 +333,12 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//div[contains(@class, 'dataTables_processing')]")
     private WebElement processingField;
 
+    @FindBy(xpath = "//input[contains(@name, 'DUE_DATE')]")
+    private WebElement dueDateField;
+
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    private WebElement workflowActionCompletedLabel;
+
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
         return new AssociatedPartyDetailsPage().get();
     }
@@ -356,6 +364,12 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         chargedOffenceField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public void fillDueDateField() {
+        waits.waitForElementVisibility(dueDateField);
+        dueDateField.clear();
+        dueDateField.sendKeys(utils.getSampleDueDate());
     }
 
     public void clickSaveInformationButton() {
@@ -474,6 +488,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         descriptionField.sendKeys(uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        dueDate.sendKeys(utils.getSampleDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -502,8 +517,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void clickLinkAssociatedPartyToNewCaseButton() {
         waits.waitForElementToBeClickable(linkAssociatedPartyToNewCaseButton);
-        JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].click();", linkAssociatedPartyToNewCaseButton);
+        waits.waitForElementToBeClickableAndClick(linkAssociatedPartyToNewCaseButton);
     }
 
     public void fillRequiredToCreateNewCaseFields() {
@@ -512,6 +526,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        clickContinue();
+        dueDate.sendKeys(utils.getSampleDueDate());
+        clickSave();
     }
 
     public void clickContinue() {
@@ -631,6 +648,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String path = "//td[contains(@class,'docName')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("documentName") + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isWorkflowActionCompletedLabelPresent() {
+        return utils.isElementPresent(workflowActionCompletedLabel);
     }
 
     public void attachDocumentIfThereIsNoAttachmentAdded() {

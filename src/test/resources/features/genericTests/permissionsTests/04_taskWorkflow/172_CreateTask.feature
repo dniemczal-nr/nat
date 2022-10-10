@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@All
 @GEN_172_CreateTask
 @ignore
 
@@ -30,3 +31,7 @@ Feature:  Permissions - 172 - Tasks - Create Task
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

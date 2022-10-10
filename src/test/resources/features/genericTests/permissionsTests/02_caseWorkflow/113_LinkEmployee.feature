@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_113_LinkAnEmployee
 
 Feature:  Permissions - 113 - Case - Link An Employee
@@ -26,3 +27,5 @@ Feature:  Permissions - 113 - Case - Link An Employee
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

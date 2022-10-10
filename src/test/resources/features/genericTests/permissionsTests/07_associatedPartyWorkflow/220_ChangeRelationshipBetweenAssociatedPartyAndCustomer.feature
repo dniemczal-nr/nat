@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_220_ChangeRelationshipBetweenAssociatedPartyAndCustomer
 
 Feature: Permissions - 220 - Associated Party - Change Relationship between Associated Party and Customer
@@ -23,3 +24,7 @@ Feature: Permissions - 220 - Associated Party - Change Relationship between Asso
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_200_UnlinkAssociatedCustomer
 
 Feature: Permissions - 200 - Customer - Unlink Associated Customer
@@ -25,3 +26,7 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

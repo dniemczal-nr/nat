@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_003_LinkTask
 
 Feature: Permissions - 003 - Alert - Link Task
@@ -25,3 +26,5 @@ Feature: Permissions - 003 - Alert - Link Task
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

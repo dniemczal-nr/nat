@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_109_LinkCardsToCurrentCase
 
 Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
@@ -27,3 +28,7 @@ Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

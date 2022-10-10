@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_198_LinkToAnotherCustomer
 
 Feature: Permissions - 198 - Customer - Link To Another Customer
@@ -23,3 +24,7 @@ Feature: Permissions - 198 - Customer - Link To Another Customer
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

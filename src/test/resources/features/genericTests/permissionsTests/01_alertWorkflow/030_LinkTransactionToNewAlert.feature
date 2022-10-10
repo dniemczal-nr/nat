@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_030_LinkTransactionsToNewAlert
 
 Feature: Permissions - 030 - Alert - Link Transaction(s) To New Alert
@@ -28,3 +29,5 @@ Feature: Permissions - 030 - Alert - Link Transaction(s) To New Alert
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

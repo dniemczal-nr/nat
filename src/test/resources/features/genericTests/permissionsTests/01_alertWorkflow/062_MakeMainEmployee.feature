@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_062_MakeMainEmployee
 @ignore
 
@@ -31,3 +32,5 @@ Feature: Permissions - 062 - Alert - Make Main Employee
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |

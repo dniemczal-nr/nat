@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_115_LinkAnEmployeeToNewCase
 @ignore
 
@@ -30,3 +31,5 @@ Feature:  Permissions - 115 - Case - Link An Employee to New Case
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
+@All
 @GEN_167_AssignMinorGroup
 
 Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
@@ -20,5 +21,8 @@ Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action
     Then I assert that Minor Group is assigned to "<actionUser>" on Minor Group Details Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | System User |
+      | user                 | actionUser  |
+      | admin                | System User |
+      | test-wlminvestigator | System User |
+      | test-wlmsupervisor   | System User |
+      | test-cddsupervisor   | System User |

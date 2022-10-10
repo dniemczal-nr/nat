@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@All
 @GEN_173_CreateAndDelegateTask
 @ignore
 
@@ -34,5 +35,8 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
     Then I assert that Task is delegated to "<actionUser>" on Delegated Task Overdue Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | AML Investigator |
+      | user                 | actionUser       |
+      | admin                | AML Investigator |
+      | test-wlminvestigator | AML Investigator |
+      | test-wlmsupervisor   | AML Investigator |
+      | test-cddsupervisor   | AML Investigator |

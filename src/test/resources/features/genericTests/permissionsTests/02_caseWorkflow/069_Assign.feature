@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_069_Assign
 
 Feature:  Permissions - 069 - Case - Assign (Mass Action)
@@ -18,5 +19,9 @@ Feature:  Permissions - 069 - Case - Assign (Mass Action)
     Then I assert that first Case is assigned to "<massActionUser>" on All Cases Page
 
     Examples:
-      | user  | massActionUser |
-      | admin | System User    |
+      | user                 | massActionUser |
+      | admin                | System User    |
+      | test-wlminvestigator | System User    |
+      | test-wlmsupervisor   | System User    |
+      | test-cddinvestigator | System User    |
+      | test-cddsupervisor   | System User    |

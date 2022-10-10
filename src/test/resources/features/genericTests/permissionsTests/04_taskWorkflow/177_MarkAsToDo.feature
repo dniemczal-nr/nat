@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@All
 @GEN_177_MarkTaskAsToDo
 
 Feature:  Permissions - 177 - Tasks - Mark as To Do
@@ -30,3 +31,7 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

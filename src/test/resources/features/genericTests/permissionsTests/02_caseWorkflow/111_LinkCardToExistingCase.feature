@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_111_LinkCardToExistingCase
 
 Feature: Permissions - 111 - Case - Link Card(s) To Existing Case
@@ -27,3 +28,7 @@ Feature: Permissions - 111 - Case - Link Card(s) To Existing Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

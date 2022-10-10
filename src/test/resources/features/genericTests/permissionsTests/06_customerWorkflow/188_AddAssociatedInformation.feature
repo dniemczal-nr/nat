@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_188_AddAssociatedInformation
 
 Feature: Permissions - 188 - Customer - Add Associated Information
@@ -22,3 +23,7 @@ Feature: Permissions - 188 - Customer - Add Associated Information
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

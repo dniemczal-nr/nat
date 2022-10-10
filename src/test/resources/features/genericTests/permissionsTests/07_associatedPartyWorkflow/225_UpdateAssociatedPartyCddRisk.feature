@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_225_UpdateAssociatedPartyCddRisk
 
 Feature: Permissions - 225 - Associated Party - Update Associated Party CDD Risk
@@ -22,3 +23,7 @@ Feature: Permissions - 225 - Associated Party - Update Associated Party CDD Risk
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

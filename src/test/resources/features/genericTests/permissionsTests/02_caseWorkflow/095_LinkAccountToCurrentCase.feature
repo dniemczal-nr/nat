@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_095_LinkAnAccountToCurrentCase
 
 Feature: Permissions - 095 - Case - Link An Account To Current Case
@@ -31,3 +32,7 @@ Feature: Permissions - 095 - Case - Link An Account To Current Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

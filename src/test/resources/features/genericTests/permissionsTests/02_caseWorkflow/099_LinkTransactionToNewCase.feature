@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_099_LinkTransactionToNewCase
 
 Feature: Permissions - 099 - Case - Link Transaction(s) To New Case
@@ -27,3 +28,5 @@ Feature: Permissions - 099 - Case - Link Transaction(s) To New Case
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

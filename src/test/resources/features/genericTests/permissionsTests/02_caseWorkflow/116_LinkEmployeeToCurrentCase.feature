@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_116_LinkEmployeeToCurrentCase
 @ignore
 
@@ -35,3 +36,7 @@ Feature:  Permissions - 116 - Case - Link Employee(s) to Current Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

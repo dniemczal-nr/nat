@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_190_DeleteAssociatedInformation
 
 Feature: Permissions - 190 - Customer - Delete Associated Information
@@ -25,3 +26,7 @@ Feature: Permissions - 190 - Customer - Delete Associated Information
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

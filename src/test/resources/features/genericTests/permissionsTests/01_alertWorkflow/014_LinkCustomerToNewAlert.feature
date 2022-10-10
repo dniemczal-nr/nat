@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_014_LinkCustomerToNewAlert
 
 Feature: Permissions - 014 - Alert - Link Customer To New Alert
@@ -28,3 +29,5 @@ Feature: Permissions - 014 - Alert - Link Customer To New Alert
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

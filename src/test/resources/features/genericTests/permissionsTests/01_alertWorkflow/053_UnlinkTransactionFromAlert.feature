@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_053_UnlinkTransactionFromAlert
 
 Feature: Permissions - 053 - Alert - Unlink Transaction from Alert
@@ -25,3 +26,5 @@ Feature: Permissions - 053 - Alert - Unlink Transaction from Alert
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_214_UpdateAssociatedParty
 
 Feature: Permissions - 214 - Associated Party - Update Associated Party
@@ -22,3 +23,7 @@ Feature: Permissions - 214 - Associated Party - Update Associated Party
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

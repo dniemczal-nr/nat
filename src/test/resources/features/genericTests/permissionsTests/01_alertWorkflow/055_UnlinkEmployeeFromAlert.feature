@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_055_UnlinkEmployeeFromAlert
 @ignore
 
@@ -28,3 +29,5 @@ Feature: Permissions - 055 - Alert - Unlink Employee from Alert
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

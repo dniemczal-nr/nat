@@ -26,7 +26,7 @@ public class TestFilesStepDefs {
     }
 
     @Given("I set SFTP Channel connection with BATCH server")
-    public void iSetSftpChannelToBatchServer() {
+    public void iSetSftpChannelConnectionWithBatchServer() {
         remoteServerConnection.setSftpChannelConnection();
     }
 
@@ -56,7 +56,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I wait {int} seconds for a test file {string} in Acquisition Done folder")
-    public void iWaitSecondsForTestFileInAcquisitionDoneFolder(int seconds, String fileName) {
+    public void iWaitSecondsForATestFileInAcquisitionDoneFolder(int seconds, String fileName) {
         remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 fileName, seconds);
     }
@@ -87,7 +87,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I get & store {string} column value from a test file {string} with EntityType {}")
-    public void iGetAndStoreColumnValueFromTestFileWithEntityType(String columnName, String fileName,
+    public void iGetAndStoreColumnValueFromATestFileWithEntityType(String columnName, String fileName,
                                                                   EntityType entityType) {
         utils.putVariable(columnName, testFilesSupplier.getColumnValueFromTestFile(entityType, fileName,
                 columnName));
@@ -100,7 +100,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
-    public void iCreateEntityTypeRandomTestFile(EntityType entityType) {
+    public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
         String outputFileName = testFilesSupplier.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
         utils.putVariable("NEW_TEST_FILE_NAME", outputFileName);
         testFilesSupplier.copyTestFileChangingSpecifiedColumnValue(entityType, entityType.getDefaultTestFileName(),
@@ -153,7 +153,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I check & store CURRENTDAY date in NetReveal DB")
-    public void iCheckCurrentDayDateInNetRevealDb() {
+    public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
         String sqlQuery = "select CURRENTDAY from calendar_state";
         String currentDay = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(sqlQuery,
                 "CURRENTDAY").get(0);

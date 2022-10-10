@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_196_ChangeRelationshipTypeOfCustomerToAssociatedParty
 
 Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to Associated Party
@@ -24,3 +25,7 @@ Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to 
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

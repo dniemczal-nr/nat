@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_070_Assign
 
 Feature:  Permissions - 070 - Case - Assign (Single Action)
@@ -20,5 +21,7 @@ Feature:  Permissions - 070 - Case - Assign (Single Action)
     Then I assert that Case status is assigned to "<actionUser>" on Case Details Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | System User |
+      | user               | actionUser  |
+      | admin              | System User |
+      | test-wlmsupervisor | System User |
+      | test-cddsupervisor | System User |

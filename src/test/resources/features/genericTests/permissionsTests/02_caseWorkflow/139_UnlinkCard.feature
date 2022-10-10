@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_139_UnlinkCard
 
 Feature: Permissions - 139 - Case - Unlink a Card
@@ -24,3 +25,5 @@ Feature: Permissions - 139 - Case - Unlink a Card
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

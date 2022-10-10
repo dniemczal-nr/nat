@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_028_LinkCardsToCurrentAlert
 
 Feature: Permissions - 028 - Alert - Link Card(s) To Current Alert
@@ -32,3 +33,5 @@ Feature: Permissions - 028 - Alert - Link Card(s) To Current Alert
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

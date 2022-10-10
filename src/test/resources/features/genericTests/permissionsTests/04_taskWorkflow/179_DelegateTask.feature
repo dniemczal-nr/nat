@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@All
 @GEN_179_DelegateTask
 @ignore
 
@@ -34,5 +35,6 @@ Feature:  Permissions - 179 - Tasks - Delegate
     Then I assert that Overdue task is delegate to "<actionUser>" on Overdue Tasks Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | AML Investigator |
+      | user               | actionUser       |
+      | admin              | AML Investigator |
+      | test-cddsupervisor | AML Investigator |

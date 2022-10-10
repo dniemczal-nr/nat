@@ -26,6 +26,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement caseStatus;
 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    private WebElement typeSubtypeSelect;
     private WebElement caseType;
 
     @FindBy(xpath = "(//td[contains(@class,'STATUS')])[1]")
@@ -114,6 +115,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//span[contains(@id,'Assign')]/img")
     private WebElement assignIcon;
 
+    @FindBy(xpath = "//span/input[contains(@id, 'CaseName')]")
+    private WebElement caseName;
+
     @FindBy(xpath = "//span[contains(@id,'SendEmail')]/img")
     private WebElement sendEmailIcon;
 
@@ -167,6 +171,17 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\"" + status + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
         utils.selectElementByVisibleText(caseStatus, status);
+    }
+
+    public void selectTypeSubtype(String typeSubtype) {
+        String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + typeSubtype + "\")]";
+        waits.waitForElementToBeClickable(By.xpath(path));
+        utils.selectElementByVisibleText(typeSubtypeSelect, typeSubtype);
+    }
+
+    public void fillCaseName(String caseNameValue) {
+        caseName.clear();
+        caseName.sendKeys(caseNameValue);
     }
 
     public void selectType(String type) {

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_054_UnlinkCardFromAlert
 
 Feature: Permissions - 054 - Alert - Unlink Card from Alert
@@ -25,3 +26,5 @@ Feature: Permissions - 054 - Alert - Unlink Card from Alert
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

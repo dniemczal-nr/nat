@@ -247,7 +247,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefID')]")
     private WebElement customerIdField;
 
-    @FindBy(xpath = "//input[contains(@id,'CaseName')]")
+    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
     private WebElement caseNameField;
 
     @FindBy(xpath = "//input[contains(@name,'ACCOUNT_NAME')]")
@@ -439,7 +439,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
 
-    @FindBy(xpath = "//h3/a[@id='EIM_CaseKeyActiontab']")
+    @FindBy(xpath = "//h3/a[contains(@id, 'CaseKeyActiontab')]")
     private WebElement keyActionText;
 
     @FindBy(xpath = "//input[contains(@title,'Alert Identifier')]")
@@ -825,6 +825,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isRememberedAssociatedPartyPresent() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(associatedPartySection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
@@ -838,13 +839,20 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return utils.isElementPresent(By.xpath(path));
             } else {
                 while (isNextPagePresent) {
+                    waits.waitForProcessingToFinish(processingTable);
+                    try {
+                        Thread.sleep(2000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
                     if (utils.isElementPresent(By.xpath(path))) {
                         return utils.isElementPresent(By.xpath(path));
                     }
                     if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
-                        nextPageButton.click();
                         try {
+                            nextPageButton.click();
                             Thread.sleep(2000);
+                            waits.waitForProcessingToFinish(processingTable);
                         } catch (InterruptedException e) {
                             e.printStackTrace();
                         }
@@ -1326,12 +1334,63 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return utils.isElementPresent(By.xpath(path));
             } else {
                 while (isNextPagePresent) {
+                    try {
+                        Thread.sleep(2000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
                     if (utils.isElementPresent(By.xpath(path))) {
                         return utils.isElementPresent(By.xpath(path));
                     }
                     if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
                         nextPageButton.click();
                         try {
+                            Thread.sleep(2000);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                    isNextPagePresent = utils.isElementPresent(nextPageButton);
+                }
+            }
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
+    public boolean isRememberedCaseNamePresent() {
+        int i = 2;
+        Boolean found = false;
+        waits.waitForElementVisibility(casesSection);
+        waits.waitForProcessingToFinish(processingTable);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String caseName = scenarioDataContainer.getValue("caseName");
+            System.out.println(caseName);
+            if (caseName.length() > 25) {
+                caseName = caseName.substring(0, 24);
+            }
+            waits.waitForElementVisibility(firstEntitiesRow);
+            String path = "//td[contains(@class,'ASSOC_CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
+            System.out.println(path);
+            boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
+            if (!isNextPagePresent) {
+                return utils.isElementPresent(By.xpath(path));
+            } else {
+                while (isNextPagePresent) {
+                    try {
+                        waits.waitForProcessingToFinish(processingTable);
+                        Thread.sleep(2000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    if (utils.isElementPresent(By.xpath(path))) {
+                        return utils.isElementPresent(By.xpath(path));
+                    }
+                    if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
+                        nextPageButton.click();
+                        try {
+                            waits.waitForProcessingToFinish(processingTable);
                             Thread.sleep(2000);
                         } catch (InterruptedException e) {
                             e.printStackTrace();

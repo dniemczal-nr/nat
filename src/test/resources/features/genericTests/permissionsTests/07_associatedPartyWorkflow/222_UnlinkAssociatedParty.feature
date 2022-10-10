@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_222_UnlinkAssociatedParty
 
 Feature: Permissions - 222 - Associated Party - Unlink Associated Party
@@ -25,3 +26,7 @@ Feature: Permissions - 222 - Associated Party - Unlink Associated Party
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

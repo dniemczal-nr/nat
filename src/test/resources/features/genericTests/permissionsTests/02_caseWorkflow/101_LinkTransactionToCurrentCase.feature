@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_101_LinkTransactionToCurrentCase
 
 Feature: Permissions - 101 - Case - Link Transaction(s) To Current Case
@@ -31,3 +32,7 @@ Feature: Permissions - 101 - Case - Link Transaction(s) To Current Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

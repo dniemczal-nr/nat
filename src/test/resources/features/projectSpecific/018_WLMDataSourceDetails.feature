@@ -1,7 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@PRO_018_WLMDataSourceDetails" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@PRO_cc" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCdd
+@NetRevealProjectSpecific
+@All
+@NetRevealProjectSpecificCdd
 @PRO_018_WLMDataSourceDetails
 @screenshot
 

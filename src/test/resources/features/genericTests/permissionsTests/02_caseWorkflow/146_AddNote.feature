@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_146_AddNote
 
 Feature: Permissions - 146 - Case - Add Note
@@ -22,3 +23,7 @@ Feature: Permissions - 146 - Case - Add Note
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

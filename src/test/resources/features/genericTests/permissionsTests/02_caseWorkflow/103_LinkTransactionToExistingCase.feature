@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_103_LinkTransactionToExistingCase
 @ignore
 
@@ -30,3 +31,7 @@ Feature: Permissions - 103 - Case - Link Transaction(s) To Existing Case
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

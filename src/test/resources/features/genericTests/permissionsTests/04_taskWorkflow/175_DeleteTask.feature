@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@All
 @GEN_175_DeleteTask
 
 Feature:  Permissions - 175 - Tasks - Delete Task
@@ -33,3 +34,7 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

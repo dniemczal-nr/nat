@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_091_LinkAnAccount
 
 Feature: Permissions - 091 - Case - Link An Account
@@ -27,3 +28,7 @@ Feature: Permissions - 091 - Case - Link An Account
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

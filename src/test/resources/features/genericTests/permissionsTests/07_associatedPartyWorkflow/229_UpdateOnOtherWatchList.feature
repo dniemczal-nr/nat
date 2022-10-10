@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_229_UpdateOnOtherWatchList
 
 Feature: Permissions - 229 - Associated Party - Update On Other Watch List
@@ -22,3 +23,7 @@ Feature: Permissions - 229 - Associated Party - Update On Other Watch List
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

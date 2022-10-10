@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_017_LinkCustomersToCurrentAlert
 
 Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
@@ -13,7 +14,7 @@ Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts on All Alerts Page
+    And I am searching for all alerts with status "Active" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I am on Main Menu
@@ -25,10 +26,9 @@ Feature: Permissions - 017 - Alert - Link Customer(s) To Current Alert
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Alert Details Page
     Then I assert that remembered Customer is present on Alert Details Page
-    When I select remembered Customer on Alert Details Page
-    And I navigate to "Alerts" tab on Customer Details Page
-    Then I assert that Alert with remembered id is present on Customer Details Page
 
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

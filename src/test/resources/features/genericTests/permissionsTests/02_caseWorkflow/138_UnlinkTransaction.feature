@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_138_UnlinkTransaction
 
 Feature: Permissions - 138 - Case - Unlink a Transaction
@@ -24,3 +25,5 @@ Feature: Permissions - 138 - Case - Unlink a Transaction
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

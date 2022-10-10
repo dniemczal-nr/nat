@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_198_UpdateAssociatedInformation
 
 Feature: Permissions - 189 - Customer - Update Associated Information
@@ -23,3 +24,7 @@ Feature: Permissions - 189 - Customer - Update Associated Information
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

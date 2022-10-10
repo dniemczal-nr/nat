@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_106_LinkCardToNewCase
 
 Feature:  Permissions - 106 - Case - Link Card to New Case
@@ -29,3 +30,5 @@ Feature:  Permissions - 106 - Case - Link Card to New Case
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_213_CreateAssociatedParty
 
 Feature: Permissions - 213 - Associated Party - Create Associated Party
@@ -21,3 +22,7 @@ Feature: Permissions - 213 - Associated Party - Create Associated Party
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_020_LinkAccountToNewAlert
 
 Feature: Permissions - 020 - Alert - Link Account To New Alert
@@ -28,3 +29,5 @@ Feature: Permissions - 020 - Alert - Link Account To New Alert
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

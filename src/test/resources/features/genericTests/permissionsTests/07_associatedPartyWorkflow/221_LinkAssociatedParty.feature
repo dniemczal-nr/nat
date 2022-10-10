@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_221_LinkAssociatedParty
 
 Feature: Permissions - 221 - Associated Party - Link Associated Party
@@ -23,3 +24,7 @@ Feature: Permissions - 221 - Associated Party - Link Associated Party
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

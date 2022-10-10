@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_024_LinkAccountToCurrentAlert
 @ignore
 
@@ -30,3 +31,5 @@ Feature: Permissions - 024 - Alert - Link Account To Current Alert
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

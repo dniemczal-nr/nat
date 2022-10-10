@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_192_CreateAssociatedInformation
 
 Feature: Permissions - 192 - Customer - Create Associated Party
@@ -24,3 +25,7 @@ Feature: Permissions - 192 - Customer - Create Associated Party
     Examples:
       | user  |
       | admin |
+      | test-wlminvestigator |
+      | test-wlmsupervisor |
+      | test-cddinvestigator |
+      | test-cddsupervisor |

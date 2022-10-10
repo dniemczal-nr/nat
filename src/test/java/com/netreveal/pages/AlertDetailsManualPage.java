@@ -416,7 +416,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//li/h3/a[contains(text(),'Alert Score')]")
     private WebElement alertScoreTabSelected;
 
-    @FindBy(xpath = "label/[contains(text(),'Score')]")
+    @FindBy(xpath = "//label/[contains(text(),'Score')]")
     private WebElement slAlertScoreTabSelected;
 
     @FindBy(xpath = "//a[contains(@id,'AlertManagement')][contains(@id,'tab')]")
@@ -679,6 +679,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isThereStatus(String status) {
+        waits.waitForProcessingToFinish(processingTable);
         return alertStatus.getText().contains(status);
     }
 
@@ -1062,6 +1063,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstTaskCheckbox);
     }
 
+    public void selectFirstAvailableAndSortTask() {
+        waits.waitForElementToBeClickableAndClick(By.xpath("//th[contains(@class, 'Source')]"));
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(firstTaskCheckbox);
+    }
+
+
     public void clickTrashIcon() {
         waits.waitForElementToBeClickableAndClick(trashIcon);
     }
@@ -1156,10 +1164,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(submitButton);
     }
 
-    public boolean isAssociatedPartyContainsDataEnteredDuringCreating() {
+    public boolean isAssociatedPartyContainsDataEnteredDuringCreating() throws InterruptedException {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(endOfAssoPartyTable);
+
+        boolean isNextPagePresent = utils.isElementPresent(
+                driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+        while (isNextPagePresent) {
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+            driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
+            Thread.sleep(3000);
+
+            isNextPagePresent = utils.isElementPresent(
+                    driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+        }
+
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -1655,7 +1677,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void deleteFirstAttachedDocumentUsingTrashIcon() {
+        waits.waitForElementVisibility(firstDeleteTrashIcon);
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
+        waits.waitForProcessingToFinish(processingTable);
+        if (utils.isElementPresent(firstDeleteTrashIcon)) {
+            waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
+            waits.waitForProcessingToFinish(processingTable);
+        }
     }
 
     public void deleteFirstWlmBatchAttachedDocumentUsingTrashIcon() {
@@ -1668,6 +1696,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isRememberedDocumentPresent() {
         waits.waitForElementVisibility(alertStatus);
+        waits.waitForProcessingToFinish(processingTable);
         By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("documentName") + "')]");
         return utils.isElementPresent(locator);

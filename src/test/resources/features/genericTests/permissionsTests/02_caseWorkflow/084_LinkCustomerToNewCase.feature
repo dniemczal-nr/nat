@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_084_LinkACustomerToNewCase
 
 Feature: Permissions - 084 - Case - Link Customer To New Case
@@ -27,3 +28,5 @@ Feature: Permissions - 084 - Case - Link Customer To New Case
     Examples:
       | user  |
       | admin |
+      | test-cddinvestigator |
+      | test-cddsupervisor |
