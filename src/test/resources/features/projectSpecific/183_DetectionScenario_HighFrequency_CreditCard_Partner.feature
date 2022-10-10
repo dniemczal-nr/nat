@@ -29,6 +29,7 @@ Feature: Project Specific - 183 - Detection Scenario - High Frequency Credit Car
     Then I see links with text: "Trx of Customer 5615"
     And I see links with text: "Customer 5615"
     When I click on link with text: "Alerts"
+    And I clear field Alert Identifier
     Then I see text: "AML - Suspicious Activity" in : " DOMAIN_CODE"
     When I clear field Alert Identifier
     And I clear and enter with alertid: "A20220909336832"
