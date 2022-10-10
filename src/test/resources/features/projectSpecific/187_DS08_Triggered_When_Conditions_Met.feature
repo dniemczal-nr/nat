@@ -21,6 +21,7 @@ Feature: Project Specific - 187 - DS08 triggered when 3 conditions are met
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     And I click on link with text: "Alerts"
+    And I clear field Alert Identifier
     Then I see text: "AML - Suspicious Activity" in : " DOMAIN_CODE"
     When I clear field Alert Identifier
     And I clear and enter with alertid: "A20220915343905"
