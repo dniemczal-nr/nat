@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>3.0.0-ALPHA</version>
+    <version>4.0.0-ALPHA</version>
     <name>NetReveal BEAST</name>
     <description>NetReveal BEAST</description>
 
@@ -112,6 +112,16 @@
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
             <version>2.6</version>
+        </dependency>
+        <dependency>
+            <groupId>com.jcraft</groupId>
+            <artifactId>jsch</artifactId>
+           <version>0.1.55</version>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc10</artifactId>
+            <version>19.15.0.0.1</version>
         </dependency>
     </dependencies>
 

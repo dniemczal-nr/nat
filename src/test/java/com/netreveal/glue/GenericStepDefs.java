@@ -1,10 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.support.DatabaseConnection;
-import com.netreveal.support.Queries;
-import com.netreveal.support.Utils;
-import com.netreveal.support.Waits;
+import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -35,6 +32,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
     private Waits waits = new Waits();
+    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {
@@ -275,6 +274,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         } else {
             waits.waitForElementVisibility(By.name(listName));
             String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
+            Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
+            ddList.selectByVisibleText(utils.getOrConvertValue(value));
+            iWaitForProcessingEnd();
+        }
+    }
+
+    @When("I select value: {string} from WLM dropdown list with name: {string}")
+    public void iSelectValueFromWlmDropdownListWithName(String value, String listName) throws Throwable {
+        if (value.isEmpty()) {
+            iSelectFirstValueFromDropdownListWithName(listName);
+        } else {
+            waits.waitForElementVisibility(By.name(listName));
+            String xpath = String.format(String.valueOf(utils.getSectionById("WLM__ReasonCommentFlags__" + listName)));
             Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
             ddList.selectByVisibleText(utils.getOrConvertValue(value));
             iWaitForProcessingEnd();
@@ -676,7 +688,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         assertThat(row.findElement(By.xpath(String.format(
-                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
+                        utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
                 .getAttribute("style")).contains("rgb(255, 117, 130)");
     }
 
@@ -691,7 +703,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         // rgb(176, 255, 176) - green background
         assertThat(row.findElement(By.xpath(String.format(
-                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
+                        utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
                 .getAttribute("style")).contains("rgb(176, 255, 176)");
     }
 
@@ -1088,7 +1100,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
     public void iSeeValueInDropdownListWithName(String value, String dropdownName) {
-        Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
+        Select select = new Select(driver.findElement(
+                By.xpath(".//select[@name='" + dropdownName + "' and option[contains(text(),'" + value + "')]]")));
         WebElement option = select.getFirstSelectedOption();
         String defaultItem = option.getText();
     }
@@ -1278,10 +1291,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see warning containing message: \"([^\"]*)\"$")
-    public void iSeeWarningMessageWithText(String warningMessage) {
+    public void iSeeWarningContainingMessage(String warningMessage) {
         String xpath = ".//div[@class='warning'] | .//span[@class='validationError']";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(warningMessage);
+    }
+
+    @Then("^I see success containing message: \"([^\"]*)\"$")
+    public void iSeeSuccessContainingMessage(String successMessage) {
+        String xpath = ".//div[contains(@class,'success')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(successMessage);
     }
 
     @When("^I wait here for: \"([^\"]*)\" seconds$")
@@ -1749,9 +1769,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(text);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(".//input[@name='" + sectionName + "']/ancestor::span | .//h3/a[text()='"
-                    + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='" + sectionName + "] | .//div[@class='"
-                    + sectionName + "'] | .//div[contains(@id,'" + sectionName + "')]")).getText()
+            if (!driver.findElement(By.xpath(".//input[@name='"
+                            + sectionName + "']/ancestor::span | .//h3/a[text()='"
+                            + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='"
+                            + sectionName + "] | .//div[@class='"
+                            + sectionName + "'] | .//div[contains(@id,'"
+                            + sectionName + "')]")).getText()
                     .contains(convertedValue)) {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute(text)).contains(convertedValue);
             }
@@ -2310,6 +2333,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (fieldText.equals("donotsee")) {
             String xpath = "//a[contains(@title,'" + title + "')]";
             driver.findElements(By.xpath(xpath)).isEmpty();
+        }
+    }
+
+    @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
+    public void iOpenSectionWithTextIfItIsNotOpened(String text) {
+        String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
+                        + text.replaceAll("\\s+","") + "')]";
+        boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
+        if (isSectionOpened) {
+            String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
+                    + text.replaceAll("\\s+","") + "')]";
+            driver.findElement(By.xpath(collapsed)).click();
         }
     }
 }
