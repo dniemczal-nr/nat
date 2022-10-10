@@ -202,6 +202,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter value: \"([^\"]*)\" to filter select field with title: \"([^\"]*)\"$")
+    public void iEnterValueToFilterSelectFieldWithTitle(String value, String shortFieldName) throws Throwable {
+        String xpath = ".//input[contains(@title,'" + shortFieldName + "')]";
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                + "';", element);
+
+        driver.findElement(By.xpath(xpath)).sendKeys(Keys.ENTER);
+        iWaitForProcessingEnd();
+    }
+
     @When("^I press ENTER in field: \"([^\"]*)\"$")
     public void iPressENTER(String fieldName) {
         String xpath = ".//input[contains(@id,'" + fieldName + "') and @placeholder='Type a value'] | "
@@ -958,6 +972,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
                 + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
                 + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
+                + fieldName + "' and text()='" + value + "'] | .//div[@class='"
                 + fieldName + "' and text()='" + value + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
@@ -967,6 +982,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
             }
         }
+        iWaitForProcessingEnd();
+    }
+
+    @Then("^I see the key action value: \"([^\"]*)\"$")
+    public void iSeeTheKeyActionValue(String value) throws Throwable {
+        String xpath = ".//span[contains(.,'" + value + "')]";
+        WebElement element = driver.findElement(By.xpath((xpath)));
+        waits.waitForElementToBeClickable(element);
+        new Actions(driver)
+                .moveToElement(element)
+                .pause(3000)
+                .build()
+                .perform();
+        assertThat(element.isDisplayed());
         iWaitForProcessingEnd();
     }
 
@@ -1357,6 +1386,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click first link in field id: \"([^\"]*)\"")
     public void iClickFirstLinkInFieldId(String fieldId) {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_ID"), fieldId);
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+    }
+
+    @When("^I click popup field by id: \"([^\"]*)\"")
+    public void iClickPopUpFieldById(String fieldId) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_ID"), fieldId);
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
