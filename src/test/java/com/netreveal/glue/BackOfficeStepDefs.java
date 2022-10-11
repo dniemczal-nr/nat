@@ -25,10 +25,10 @@ public class BackOfficeStepDefs {
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
 
-    @When("^I am searching for all customers$")
-    public void iAmSearchingForAllCustomers() {
+    @When("^I am searching for all customers on Customers Page$")
+    public void iAmSearchingForAllCustomersOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();
-        customersPage.findCustomerById("C%");
+        customersPage.findCustomerById("%C%");
     }
 
     @When("^I select the first available Customer on Customers Page$")
@@ -88,6 +88,13 @@ public class BackOfficeStepDefs {
     public void iSelectTheFirstAvailableAccountOnAccountsPage() {
         accountsPage = AccountsPage.initAccountsPage();
         accountsPage.selectFirstAvailableAccount();
+    }
+
+    @When("I submit customer for rescore with {string} reason on Customer Details Page")
+    public void iSubmitCustomerForRescoreWithReasonOnCustomerDetailsPage(String reason) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.rescoreCustomerCddRiskWithReason(reason);
+        customerDetailsPage.waitForActionSuccess();
     }
 
     @When("^I navigate to \"(.*)\" tab on Account Details Page$")
@@ -1533,6 +1540,12 @@ public class BackOfficeStepDefs {
     public void iAssertThatRememberedAssociatedPartyIsNotPresentOnAssociatedPartiesPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartiesPage.isRememberedAssociatedPartyPresent()).isFalse();
+    }
+
+    @Then("I assert that remembered comment is present on Audit Log list on Customer Details Page")
+    public void iAssertThatRememberedCommentIsPresentOnAuditLogListOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isCommentValuePresentOnPage()).isTrue();
     }
 
     @When("I get Case Name on Case Details Page")
