@@ -18,7 +18,7 @@ Feature: NetReveal Menu Items test for Admin
 #      | My Work->Home                                                             |                                                     |
       | My Work->My Alerts->My Active Alerts                                      | My Alerts                                           |
       | My Work->My Alerts->Create Alert                                          | Create Alert                                        |
-#      | My Work->Get Next Alert                                                   |                                                     |
+      | My Work->Get Next Alert                                                   |                                                     |
       | My Work->Get Next TF Alert                                                |                                                     |
       | My Work->My Cases->My Active Cases                                        | My Cases                                            |
       | My Work->My Cases->Create Case                                            | Create Case                                         |
