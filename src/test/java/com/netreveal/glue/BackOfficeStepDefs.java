@@ -97,6 +97,13 @@ public class BackOfficeStepDefs {
         customerDetailsPage.waitForActionSuccess();
     }
 
+    @When("I adjust the CDD Risk level for Customer with {string} reason on Customer Details Page")
+    public void iAdjustTheCddRiskLevelForCustomerWithReasonOnCustomerDetailsPage(String reason) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.adjustCustomerCddRiskWithReason(reason);
+        customerDetailsPage.waitForActionSuccess();
+    }
+
     @When("^I navigate to \"(.*)\" tab on Account Details Page$")
     public void iNavigateToTabOnAccountDetailsPage(String tab) {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();

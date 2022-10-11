@@ -139,9 +139,7 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     }
 
     public void clickAllUnlinkIcons() {
-        while (utils.isElementPresent(unlinkIcon)) {
-            waits.waitForElementToBeClickableAndClick(unlinkIcon);
-        }
+        utils.clickElementUntilIsPresented(unlinkIcon);
     }
 
     public boolean isTextEnteredDuringEditionPresent() {

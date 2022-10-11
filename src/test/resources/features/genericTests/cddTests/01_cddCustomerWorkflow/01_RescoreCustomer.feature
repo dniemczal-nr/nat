@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags=" @20_Reopen" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=" @01_RescoreCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Cdd
 @CddCustomers
@@ -26,4 +26,3 @@ Feature: CDD - 001 - Customer - Rescore Customer Action
       | admin | Rescore required              |
       | admin | Customer data modified        |
       | admin | Match added to exclusion list |
-

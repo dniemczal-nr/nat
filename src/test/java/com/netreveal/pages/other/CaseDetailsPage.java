@@ -760,9 +760,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickAllUnlinkIcons() {
-        while (utils.isElementPresent(unlinkIcon)) {
-            waits.waitForElementToBeClickableAndClick(unlinkIcon);
-        }
+        utils.clickElementUntilIsPresented(unlinkIcon);
     }
 
     public void clickAttachFileButton() {

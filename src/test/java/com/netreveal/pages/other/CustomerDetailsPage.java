@@ -28,11 +28,26 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'Rescore')]")
     private WebElement rescoreButton;
 
+    @FindBy(xpath = "//span[contains(@id,'AdjustRisk')]")
+    private WebElement adjustRiskButton;
+
+    @FindBy(xpath = "//input[contains(@id,'ExternalInformationScore')]")
+    private WebElement externalInfoScoreContributionField;
+
     @FindBy(xpath = "//span[contains(@class,'CDD')]//textarea[contains(@id,'Rescore')]")
     private WebElement cddRescoringCommentFiled;
 
+    @FindBy(xpath = "//span[contains(@class,'CDD')]//textarea[contains(@id,'Risk')]")
+    private WebElement cddRiskAdjustmentCommentFiled;
+
     @FindBy(xpath = "//span[contains(@class, 'CDD')]//select[contains(@id,'REASON')]")
     private WebElement cddRescoringReasonDropdown;
+
+    @FindBy(xpath = "//div[contains(@id, 'RiskAdjustmentReason')]/div[contains(@id, 'RiskAdjustmentReason')]")
+    private WebElement cddRiskAdjustmentReasonDropdown;
+
+    @FindBy(xpath = "(//a[contains(@class,'close')])[1]")
+    private WebElement cddRiskAdjustmentReasonChoiceCloseButton;
 
     @FindBy(xpath = "//span[contains(@class,'CustomerNotes')]//label[contains(@class,'checkbox')]")
     private WebElement cddRescoringAddCustomerNotesCheckbox;
@@ -733,6 +748,18 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         cddRescoringCommentFiled.sendKeys(commentValue);
         waits.waitForElementToBeClickableAndClick(cddRescoringAddCustomerNotesCheckbox);
         cddRescoringSubmitButton.click();
+    }
+
+    public void adjustCustomerCddRiskWithReason(String reason) {
+        waits.waitForElementToBeClickableAndClick(adjustRiskButton);
+        externalInfoScoreContributionField.clear();
+        externalInfoScoreContributionField.sendKeys("150");
+        utils.clickElementUntilIsPresented(cddRiskAdjustmentReasonChoiceCloseButton);
+        utils.chooseElementFromTokenizedDropdown(cddRiskAdjustmentReasonDropdown, reason);
+        String commentValue = utils.getTextWithUniqueTimestamp("BEAST rescoring comment");
+        scenarioDataContainer.putValue("beastComment", commentValue);
+        cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
+        saveButton.click();
     }
 
     public boolean isCommentValuePresentOnPage() {
