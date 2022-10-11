@@ -1251,6 +1251,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
+    @Then("^I do not see any value: \"([^\"]*)\" in column name: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    public void iDoNotSeeValueInColumnNameInRowInSection(String valueName, String columnName, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        WebElement column = waits.getElementWithWaitForElementVisibility(By.xpath(".//th[@scope='col' and contains(.,'"
+                + columnName + "')] | .//th[contains(.,'" + columnName + "')]"));
+
+        int columnNo = section.findElements(By.xpath(".//th[@scope='col' and contains(.,'"
+                + columnName + "')]/preceding-sibling::th | .//th[contains(.,'"
+                + columnName + "')]/preceding-sibling::th")).size() + 1;
+        for (WebElement currentRow : column.findElements(By.xpath("./../following-sibling::tr"))) {
+            String text = currentRow.findElement(By.xpath(".//td[" + columnNo + "]")).getText();
+            assertThat(text.trim()).doesNotContain(valueName);
+        }
+    }
+
     @Then("^I do not see any value in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
     public void iDoNotSeeValueInFieldInRowInSection(String fieldName, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
