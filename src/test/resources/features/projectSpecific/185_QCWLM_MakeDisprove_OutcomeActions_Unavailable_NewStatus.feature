@@ -7,7 +7,7 @@
 @BHFSGEP-4966
 @screenshot
 
-Feature: Project Specific - 185 -QC WLM Alert workflow - make Disprove, Outcome actions unavailable from New status to ensure 4-Eye review
+Feature: Project Specific - 185 - QC WLM Alert workflow - make Disprove, Outcome actions unavailable from New status to ensure 4-Eye review
 
   Background:
     Given I open NetReveal Environment
