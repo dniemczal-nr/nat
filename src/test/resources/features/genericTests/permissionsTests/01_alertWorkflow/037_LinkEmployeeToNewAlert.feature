@@ -32,5 +32,3 @@ Feature: Permissions - 037 - Alert - Link Employee To New Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

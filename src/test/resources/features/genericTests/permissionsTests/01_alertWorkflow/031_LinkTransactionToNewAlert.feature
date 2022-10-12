@@ -30,5 +30,3 @@ Feature: Permissions - 031 - Alert - Link Transaction To New Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

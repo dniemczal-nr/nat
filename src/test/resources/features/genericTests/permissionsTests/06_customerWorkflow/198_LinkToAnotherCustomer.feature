@@ -24,7 +24,3 @@ Feature: Permissions - 198 - Customer - Link To Another Customer
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

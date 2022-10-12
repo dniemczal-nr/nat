@@ -28,5 +28,3 @@ Feature: Permissions - 140 - Case - Unlink an Employee
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

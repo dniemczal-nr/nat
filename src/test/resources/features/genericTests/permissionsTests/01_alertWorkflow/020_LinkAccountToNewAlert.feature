@@ -29,5 +29,3 @@ Feature: Permissions - 020 - Alert - Link Account To New Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

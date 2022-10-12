@@ -27,7 +27,3 @@ Feature: Permissions - 191 - Customer - Copy Associated Information
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

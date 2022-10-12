@@ -25,5 +25,3 @@ Feature: Permissions - 004 - Alert - Remove Task
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

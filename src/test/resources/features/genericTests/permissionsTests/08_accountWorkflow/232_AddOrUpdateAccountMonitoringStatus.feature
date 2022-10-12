@@ -23,5 +23,3 @@ Feature: Permissions - 232 - Account - Add or Update Account Monitoring Status
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

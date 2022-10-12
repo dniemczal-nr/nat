@@ -23,5 +23,3 @@ Feature: Permissions - 231 - Account - Add or Update Account Exemption Status
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

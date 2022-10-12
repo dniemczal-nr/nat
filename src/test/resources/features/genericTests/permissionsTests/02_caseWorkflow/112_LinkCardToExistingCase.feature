@@ -32,7 +32,3 @@ Feature: Permissions - 112 - Case - Link Card To Existing Case
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

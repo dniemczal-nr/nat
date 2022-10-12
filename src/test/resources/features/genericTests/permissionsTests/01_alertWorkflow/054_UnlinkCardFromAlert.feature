@@ -26,5 +26,3 @@ Feature: Permissions - 054 - Alert - Unlink Card from Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

@@ -23,10 +23,5 @@ Feature:  Permissions - 076 - Case - Link to a Existing Minor Group
     Then I assert that Existing Minor Group is linked to Case in Entities Tab on Case Details Page
 
     Examples:
-      | user                 | type                      |
-      | admin                |                           |
-      | test-wlminvestigator |                           |
-      | test-wlmsupervisor   |                           |
-      | test-cddinvestigator |                           |
-      | test-cddsupervisor   |                           |
-      | test-cddwlmuser      | CDD - Customer Acceptance |
+      | user  | type |
+      | admin |      |

@@ -28,7 +28,3 @@ Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

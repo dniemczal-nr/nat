@@ -23,7 +23,3 @@ Feature: Permissions - 229 - Associated Party - Update On Other Watch List
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

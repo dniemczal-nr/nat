@@ -31,7 +31,3 @@ Feature: Permissions - 097 - Case - Link Account To Existing Case
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

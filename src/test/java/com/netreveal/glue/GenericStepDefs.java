@@ -2072,7 +2072,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("I click first link on table with class: \"([^\"]*)\"$")
-    public void iClicklinkTableHeaderWithText(String tableDivClass) {
+    public void iClickFirstLinkOnTableWithClass(String tableDivClass) {
         By elementXpath = By.xpath("(//div[contains(@class, '"
                 + tableDivClass + "')]//table//a)[1]");
         waits.waitForElementToBeClickableAndClick(elementXpath);
@@ -2114,7 +2114,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("I click first link on table with id: \"([^\"]*)\"$")
-    public void iClickfirstlinkTableWithId(String tableId) {
+    public void iClickFirstLinkOnTableWithId(String tableId) {
         By elementXpath = By.xpath("(//table[@id= '"
                 + tableId + "']//a)[1] | //tr[contains(@id,'" + tableId + "')]/td[3]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
@@ -2156,8 +2156,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
-    @When("^I click on select check box in row: \"(.*)\" in table id: \"(.*)\"$")
-    public void iClickOnSelectRowCheckBoXInRowInTableId(String rowNumber, String tableId) throws Throwable {
+    @When("^I click on select checkbox in row: \"(.*)\" in table id: \"(.*)\"$")
+    public void iClickOnSelectCheckboxInRowInTableId(String rowNumber, String tableId) throws Throwable {
         String xpath = ".//table[@id='" + tableId + "']/tbody/tr[" + rowNumber + "]";
         WebElement tablepath = driver.findElement(By.xpath(xpath));
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
@@ -2169,7 +2169,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
-    @When("^I select multiple available checkbox on all Alerts Page$")
+    @When("^I select multiple available checkbox on All Alerts Page$")
     public void iSelectMultipleAvailableCheckboxOnAllAlertsPage() {
         String xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
                 + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]";
@@ -2190,7 +2190,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I select today date for field: \"(.*)\"$")
-    public void iSelectTodayDateInField(String fieldName) throws Throwable {
+    public void iSelectTodayDateForField(String fieldName) throws Throwable {
         iWaitForProcessingEnd();
         iClickButtonWithLabel("Today");
     }
@@ -2202,15 +2202,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.xpath(xpath)).click();
     }
 
-    @When("^I assert that due date available in audit log$")
-    public void iAsserThatDueDateAvailableInAuditLog() {
+    @When("^I assert that due date available in Audit Log$")
+    public void iAssertThatDueDateAvailableInAuditLog() {
         String xpath = "//*/tbody/tr/td[@class='ACTION_DATE sorting_1']";
         waits.waitForElementVisibility(By.xpath(xpath));
         List<WebElement> datetext = driver.findElements(By.xpath(xpath));
         DateFormat dateformat = new SimpleDateFormat("MM/dd/yyyy");
         Date date = new Date();
         String date1 = dateformat.format(date);
-        System.out.println(date1);
         for (WebElement d : datetext) {
             if (d.getText().contains(date1)) {
                 assertThat(d.getText().contains(date1)).isTrue();
@@ -2260,7 +2259,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see values: \"([^\"]*)\" in field: \"([^\"]*)\"$")
-    public void iSeeValuesInFieldWithLabel(String value, String fieldName) throws Throwable {
+    public void iSeeValuesInField(String value, String fieldName) throws Throwable {
         String xpath = ".//td[@class='"
                 + fieldName + "' and text()='" + value + "'] | .//td[contains(text(),'" + value + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -2282,7 +2281,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I clear field Alert Identifier$")
-    public void iClearFieldAlertidentifier() throws Throwable {
+    public void iClearFieldAlertIdentifier() throws Throwable {
         By elementXpath = By.xpath("//input[@title='Alert Identifier']");
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath).click();
@@ -2293,7 +2292,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I click on Alert button on Summary Page$")
-    public void iClickOnSummaryAlert() throws Throwable {
+    public void iClickOnAlertButtonOnSummaryPage() throws Throwable {
         By elementXpath =
                 By.xpath("(//div[contains(concat('',normalize-space(@id),' '),'outerSectionAMLCUST')]//a)[2]");
         waits.waitForElementToBeClickableAndClick(elementXpath);
@@ -2301,7 +2300,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I enter double quotes value: \"(.*)\" to text field with Id : \"(.*)\"$")
-    public void iEnterDoubleQuoteValueToTextFieldWithId(String value, String fieldId) throws Throwable {
+    public void iEnterDoubleQuotesValueToTextFieldWithId(String value, String fieldId) throws Throwable {
         waits.waitForElementVisibility(By.id(fieldId));
         driver.findElement(By.id(fieldId)).clear();
         driver.findElement(By.id(fieldId)).sendKeys("\"" + value + "\"");

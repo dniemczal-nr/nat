@@ -24,5 +24,3 @@ Feature: Permissions - 007 - Alert - Add Note
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

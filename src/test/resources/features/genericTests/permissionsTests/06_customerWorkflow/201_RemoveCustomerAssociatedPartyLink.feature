@@ -28,7 +28,3 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

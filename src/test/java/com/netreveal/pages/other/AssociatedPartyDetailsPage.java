@@ -2,6 +2,7 @@ package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
@@ -511,13 +512,13 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
-        System.out.println(path);
         return utils.isElementPresent(By.xpath(path));
     }
 
     public void clickLinkAssociatedPartyToNewCaseButton() {
         waits.waitForElementToBeClickable(linkAssociatedPartyToNewCaseButton);
-        waits.waitForElementToBeClickableAndClick(linkAssociatedPartyToNewCaseButton);
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", linkAssociatedPartyToNewCaseButton);
     }
 
     public void fillRequiredToCreateNewCaseFields() {
@@ -541,15 +542,12 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public boolean isRememberedCaseNamePresent() {
         String caseName = scenarioDataContainer.getValue("caseName");
-        System.out.println(caseName);
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
             String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + displayedCaseName + "')]";
-            System.out.println(path);
             return utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + caseName + "')]";
-            System.out.println(path);
             return utils.isElementPresent(By.xpath(path));
         }
     }

@@ -19,5 +19,3 @@ Feature: Permissions - 001 - Alert - Create Alert
     Examples:
       | user                 | status              |
       | admin                | Confirmed           |
-      | test-cddinvestigator | Under Investigation |
-      | test-cddsupervisor   | Under Investigation |

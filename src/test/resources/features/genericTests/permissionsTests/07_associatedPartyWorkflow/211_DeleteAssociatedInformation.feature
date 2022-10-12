@@ -26,7 +26,3 @@ Feature: Permissions - 211 - Associated Party - Delete Associated Information
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

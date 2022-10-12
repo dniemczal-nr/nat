@@ -1322,13 +1322,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             return false;
         } else {
             String caseName = scenarioDataContainer.getValue("caseName");
-            System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
             waits.waitForElementVisibility(firstEntitiesRow);
             String path = "//td[contains(@class,'CASE_IDENTIFIER')][contains(text(),'" + caseName + "')]";
-            System.out.println(path);
             boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
             if (!isNextPagePresent) {
                 return utils.isElementPresent(By.xpath(path));
@@ -1366,13 +1364,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             return false;
         } else {
             String caseName = scenarioDataContainer.getValue("caseName");
-            System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
             waits.waitForElementVisibility(firstEntitiesRow);
             String path = "//td[contains(@class,'ASSOC_CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-            System.out.println(path);
             boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
             if (!isNextPagePresent) {
                 return utils.isElementPresent(By.xpath(path));
@@ -1543,7 +1539,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             return false;
         } else {
             String caseName = scenarioDataContainer.getValue("caseName");
-            System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }

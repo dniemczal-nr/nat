@@ -32,7 +32,3 @@ Feature: Permissions - 095 - Case - Link An Account To Current Case
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

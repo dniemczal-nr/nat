@@ -24,7 +24,3 @@ Feature: Permissions - 221 - Associated Party - Link Associated Party
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

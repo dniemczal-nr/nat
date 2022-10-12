@@ -25,7 +25,3 @@ Feature: Permissions - 156 - Case - Remove Task
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

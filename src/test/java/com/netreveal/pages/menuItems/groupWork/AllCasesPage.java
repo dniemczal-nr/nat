@@ -26,7 +26,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement caseStatus;
 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
-    private WebElement typeSubtypeSelect;
+    private WebElement typeSubTypeSelect;
     private WebElement caseType;
 
     @FindBy(xpath = "(//td[contains(@class,'STATUS')])[1]")
@@ -176,7 +176,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void selectTypeSubtype(String typeSubtype) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + typeSubtype + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
-        utils.selectElementByVisibleText(typeSubtypeSelect, typeSubtype);
+        utils.selectElementByVisibleText(typeSubTypeSelect, typeSubtype);
     }
 
     public void fillCaseName(String caseNameValue) {
@@ -265,7 +265,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void storeCaseId() {
         scenarioDataContainer.putValue("caseId", firstAvailableCaseId.getText());
-        System.out.println("Stored CASE ID: " + firstAvailableCaseId.getText());
     }
 
     public void storeAltCaseId() {

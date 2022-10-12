@@ -144,7 +144,6 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         for (Map<String, String> aList : list) {
             String menuItem = aList.get("menuItem");
             String status = aList.get("status");
-            System.out.println("checking that: " + menuItem + " is: " + status);
             if (status.toLowerCase().equals("visible")) {
                 if (!isMenuItemPresent(menuItem)) {
                     return false;

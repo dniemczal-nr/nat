@@ -37,6 +37,3 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
     Examples:
       | user                 | actionUser       |
       | admin                | AML Investigator |
-      | test-wlminvestigator | AML Investigator |
-      | test-wlmsupervisor   | AML Investigator |
-      | test-cddsupervisor   | AML Investigator |

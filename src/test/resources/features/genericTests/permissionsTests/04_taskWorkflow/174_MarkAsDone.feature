@@ -31,7 +31,3 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

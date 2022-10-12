@@ -30,5 +30,3 @@ Feature: Permissions - 128 - Case - Link An Associated Party
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

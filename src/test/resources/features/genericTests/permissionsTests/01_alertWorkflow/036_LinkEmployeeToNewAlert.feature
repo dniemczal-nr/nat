@@ -32,5 +32,3 @@ Feature: Permissions - 036 - Alert - Link Employee(s) To New Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

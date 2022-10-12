@@ -29,5 +29,3 @@ Feature: Permissions - 055 - Alert - Unlink Employee from Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

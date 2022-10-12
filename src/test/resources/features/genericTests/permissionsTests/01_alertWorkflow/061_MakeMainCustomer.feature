@@ -31,5 +31,3 @@ Feature: Permissions - 061 - Alert - Make Main Customer
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |

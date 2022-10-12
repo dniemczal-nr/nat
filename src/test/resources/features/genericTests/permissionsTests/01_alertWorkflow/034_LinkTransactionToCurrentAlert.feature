@@ -34,5 +34,3 @@ Feature: Permissions - 034 - Alert - Link Transaction(s) To Current Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

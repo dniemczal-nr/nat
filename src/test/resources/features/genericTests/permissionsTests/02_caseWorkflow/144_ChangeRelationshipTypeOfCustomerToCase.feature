@@ -25,7 +25,3 @@ Feature: Permissions - 144 - Case - Change relationship type of Customer to Case
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

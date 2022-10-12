@@ -1625,7 +1625,7 @@ public class GroupWorkStepDefs {
     }
 
     @Then("I select and submit Reason, PEP-type, select Checkboxes and leave a Comment on Action Comment Page")
-    public void iSelectAndSubmitReasonPepTypeCheckboxesAndCommentOnActionCommentPage() {
+    public void iSelectAndSubmitReasonPepTypeSelectCheckboxesAndCommentOnActionCommentPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectTheReason();
         alertDetailsManualPage.selectThePEPType();

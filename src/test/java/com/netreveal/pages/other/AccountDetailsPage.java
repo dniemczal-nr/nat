@@ -180,7 +180,6 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
             isNextPagePresent = utils.isElementPresent(driver.findElement(
                     By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
                             + "[not(contains(@class,'disabled'))]")));
-            System.out.println(isNextPagePresent);
         }
         return utils.isElementPresent(By.xpath(path));
     }
@@ -201,18 +200,15 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
         String caseName = scenarioDataContainer.getValue("caseName");
-        System.out.println(caseName);
         boolean found;
         boolean nextPagePresent = utils.isElementPresent(goToNextPage);
         while (nextPagePresent) {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
-                System.out.println(path);
                 found = utils.isElementPresent(By.xpath(path));
             } else {
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-                System.out.println(path);
                 found = utils.isElementPresent(By.xpath(path));
             }
             if (found) {
@@ -225,11 +221,9 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
             String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
-            System.out.println(path);
             found = utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-            System.out.println(path);
             found = utils.isElementPresent(By.xpath(path));
         }
         return found;

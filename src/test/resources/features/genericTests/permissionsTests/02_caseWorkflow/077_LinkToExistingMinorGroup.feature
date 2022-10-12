@@ -23,8 +23,3 @@ Feature:  Permissions - 077 - Case - Link to a Existing Minor Group
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
-      | test-cddwlmuser |

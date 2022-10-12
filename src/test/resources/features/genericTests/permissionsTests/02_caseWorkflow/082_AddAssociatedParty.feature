@@ -31,7 +31,3 @@ Feature: Permissions - 082 - Case - Add Associated Party
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

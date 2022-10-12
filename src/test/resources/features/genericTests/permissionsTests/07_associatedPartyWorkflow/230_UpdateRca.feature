@@ -26,7 +26,3 @@ Feature: Permissions - 230 - Associated Party - Update RCA
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

@@ -29,9 +29,5 @@ Feature: Permissions - 089 - Case - Link Customer(s) To Existing Case
     Then I assert that Case Details with remembered Name is present on Customer Details Page
 
     Examples:
-      | user                 |
-      | admin                |
-      | test-wlminvestigator |
-      | test-wlmsupervisor   |
-      | test-cddinvestigator |
-      | test-cddsupervisor   |
+      | user  |
+      | admin |

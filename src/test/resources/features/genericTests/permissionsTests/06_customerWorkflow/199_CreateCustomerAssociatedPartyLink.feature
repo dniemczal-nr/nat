@@ -24,7 +24,3 @@ Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
     Examples:
       | user                 |
       | admin                |
-      | test-wlminvestigator |
-      | test-wlmsupervisor   |
-      | test-cddinvestigator |
-      | test-cddsupervisor   |

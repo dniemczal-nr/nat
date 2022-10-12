@@ -62,8 +62,7 @@ public class DelegatedDailyViewPage extends CommonNetRevealPage<DelegatedDailyVi
             return utils.isElementPresent(By.xpath(path));
         } else {
             while (isNextPagePresent) {
-                System.out.println(path);
-                System.out.println(utils.isElementPresent(By.xpath(path)));
+                utils.isElementPresent(By.xpath(path));
                 if (utils.isElementPresent(By.xpath(path))) {
                     return utils.isElementPresent(By.xpath(path));
                 }

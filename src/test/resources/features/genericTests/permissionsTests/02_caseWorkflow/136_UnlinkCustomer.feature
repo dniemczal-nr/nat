@@ -24,5 +24,3 @@ Feature: Permissions - 136 - Case - Unlink a Customer
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

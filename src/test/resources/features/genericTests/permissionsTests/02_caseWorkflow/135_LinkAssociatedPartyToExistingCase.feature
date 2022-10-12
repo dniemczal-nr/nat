@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_135_LinkAssociatedPartyToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#Functionality Not working as intednded
+#Functionality Not working as intended
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
@@ -31,7 +31,3 @@ Feature: Permissions - 135 - Case - Link Associated Party To Existing Case
     Examples:
       | user  |
       | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

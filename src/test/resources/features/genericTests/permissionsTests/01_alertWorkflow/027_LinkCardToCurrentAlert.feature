@@ -33,5 +33,3 @@ Feature: Permissions - 027 - Alert - Link Card To Current Alert
     Examples:
       | user  |
       | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |

@@ -25,5 +25,3 @@ Feature: Permissions - 008 - Alert - Create Associated Party
     Examples:
       | user                 |
       | admin                |
-      | test-cddinvestigator |
-      | test-cddsupervisor   |

@@ -892,7 +892,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 user = "admin lastname";
                 break;
             default:
-                System.out.println("Action not found");
                 user = "error";
                 break;
         }
@@ -1120,7 +1119,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isExclusionPresent() {
         String value = scenarioDataContainer.getValue("sampleText");
-        System.out.println("Value: " + value);
         String path = "//td[contains(@class,'AuditComment')]/textarea[contains(text(),'"
                 + value + "')]";
         waits.waitForProcessingToFinish(processingTable);
