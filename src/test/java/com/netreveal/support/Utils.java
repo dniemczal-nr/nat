@@ -364,13 +364,7 @@ public class Utils extends BasePage<Utils> {
         Iterator<WebElement> iterator = elementsToChoose.iterator();
         while (iterator.hasNext()) {
             WebElement webElement  = iterator.next();
-            String text = "";
-            try {
-                text = webElement.getText();
-            } catch (org.openqa.selenium.StaleElementReferenceException ex) {
-                text = webElement.getText();
-            }
-            if (text.equals(value)) {
+            if (webElement.getText().equals(value)) {
                 webElement.click();
                 break;
             }
