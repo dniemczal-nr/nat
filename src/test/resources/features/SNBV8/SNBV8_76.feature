@@ -1,0 +1,89 @@
+@SNBV8
+@SNBV8_76
+
+Feature: SNBV8-76 - CONF: Rename existing workflow statuses
+
+  Background:
+    Given I open NetReveal Environment
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I click button with label: "Select View"
+    And I click on link with text: "Watch List Manager"
+    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
+    And I enter value: "16/08/2020" to text field with Id: "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
+
+  @SNBV8_76_a
+  Scenario Outline: CONF: Rename existing workflow statuses
+    When I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
+    Then I see following values in dropdown field
+      | VALUE                        | DROPDOWN FIELD NAME |
+      | Close Requested              | STATUS_ID           |
+      | Match Requested              | STATUS_ID           |
+    And I enter value: "Close Requested" to filter select field with title: "Status"
+    And I enter value: "Match Requested" to filter select field with title: "Status"
+    Then I do not see any value: "Referred " in column name: "Status" in section: "Matching Alerts"
+    And I do not see any value: "Suspected " in column name: "Status" in section: "Matching Alerts"
+    When I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
+    Then I see following values in dropdown field
+      | VALUE                        | DROPDOWN FIELD NAME |
+      | Closed                       | STATUS_ID           |
+      | Matched                      | STATUS_ID           |
+    And I enter value: "Closed" to filter select field with title: "Status"
+    And I enter value: "Matched" to filter select field with title: "Status"
+    Then I do not see any value: "Confirmed " in column name: "Status" in section: "Matching Alerts"
+    And I do not see any value: "Disproved " in column name: "Status" in section: "Matching Alerts"
+    And I enter value: "New" to filter select field with title: "Status"
+    When I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I click button with label: "Search"
+    And I select the first not locked alert on All Alerts Page
+    And I click element by id: "WLM__uAlertAssign_EimInt"
+    And I enter value: "sys*" to text field with Id: "SNB_EIM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"
+    And I select value: "System Administration Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I click on link with text: "System User"
+    And I click button with label: "Save"
+    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
+    Then I assert that Alert status is "New" on Alert Details Page
+    When I click element by id: "WLM__uMatchSingleAlert(New)_EimInt"
+    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
+    Then I assert that Alert status is "Match Requested" on Alert Details Page
+    When I click element by id: "WLM__uCloseAlert(Suspected)_EimInt"
+    And I click radio button with label: "Stay on this alert"
+    And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
+    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
+    Then I assert that Alert status is "Matched" on Alert Details Page
+    When I click element by id: "WLM__uAlertReopen_EimInt"
+    And I click button with label: "Save"
+    Then I assert that Alert status is "Reopened" on Alert Details Page
+    When I click element by id: "WLM__uReferSingleAlert(Reopened)_EimInt"
+    And I enter value: "sys*" to text field with Id: "SNB_EIM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"
+    And I select value: "System Administration Group" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I click on link with text: "System User"
+    And I click button with label: "Save"
+    Then I assert that Alert status is "Close Requested" on Alert Details Page
+    When I click element by id: "SNB_WLM__uCloseWithoutExclusion"
+    And I wait here for: "5" seconds
+    And I click button with label: "Save"
+    Then I assert that Alert status is "Closed" on Alert Details Page
+    When I click element by id: "WLM__uSPReOpen(Disproved)"
+    And I click button with label: "Save"
+    When I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
+    And I wait here for: "5" seconds
+    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+      | Status       | Close Requested     |
+    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+      | Status       | Match Requested     |
+    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+      | Status       | Matched             |
+    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+      | Status       | Closed             |
+
+    Examples:
+      | Source        |
+      | Real Time     |
+      | Single Lookup |
