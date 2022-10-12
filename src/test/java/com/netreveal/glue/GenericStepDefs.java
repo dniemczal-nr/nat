@@ -830,6 +830,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I see icon button with hint: \"([^\"]*)\"$")
+    public void iSeeIconButtonWithHint(String hint) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_ICON_BUTTON"), hint);
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).isDisplayed();
+        iWaitForProcessingEnd();
+    }
+
     @When("^I click arrow icon button with hint: \"([^\"]*)\"$")
     public void iClickArrowIconButtonWithHint(String hint) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ARROW_BUTTON_HINT"), hint);

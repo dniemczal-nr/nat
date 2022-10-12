@@ -1,5 +1,8 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_1143a -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_1143
+@SNBV8_1143a
 
 Feature: SNBV8-1143 - Verifying Data Source Dropdown List
 
