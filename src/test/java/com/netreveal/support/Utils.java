@@ -361,17 +361,17 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickable(By.xpath(resultChildPath));
         List<WebElement> elementsToChoose = driver
                 .findElements(By.xpath(resultChildPath));
-        Iterator<WebElement> it = elementsToChoose.iterator();
-        while (it.hasNext()) {
-            WebElement wb  = it.next();
+        Iterator<WebElement> iterator = elementsToChoose.iterator();
+        while (iterator.hasNext()) {
+            WebElement webElement  = iterator.next();
             String text = "";
             try {
-                text = wb.getText();
+                text = webElement.getText();
             } catch (org.openqa.selenium.StaleElementReferenceException ex) {
-                text = wb.getText();
+                text = webElement.getText();
             }
             if (text.equals(value)) {
-                wb.click();
+                webElement.click();
                 break;
             }
         }

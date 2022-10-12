@@ -70,7 +70,7 @@ public class Waits extends BasePage<Waits> {
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
 
-    public boolean waitForElementToBeClickableForSeconds(WebElement locator, int timeout) {
+    public boolean isElementClickableUntilTimeout(WebElement locator, int timeout) {
         try {
             new WebDriverWait(driver, timeout)
                     .until(ExpectedConditions.elementToBeClickable(locator));

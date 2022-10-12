@@ -45,7 +45,7 @@ public class CaseStepDefs {
     }
 
     @Then("I assert that first current linked S&P alert has status {string} on Case Details Page")
-    public void iAssertThatCurrentLinkedSpAlertHasStatusOnCaseDetailsPage(String status) {
+    public void iAssertThatFirstCurrentLinkedSpAlertHasStatusOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status));
     }
