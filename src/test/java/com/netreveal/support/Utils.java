@@ -355,6 +355,28 @@ public class Utils extends BasePage<Utils> {
         dropdown.selectByVisibleText(value);
     }
 
+    public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
+        waits.waitForElementToBeClickableAndClick(dropdownElement);
+        String resultChildPath = "//ul[contains(@class,'result')]/li";
+        waits.waitForElementToBeClickable(By.xpath(resultChildPath));
+        List<WebElement> elementsToChoose = driver
+                .findElements(By.xpath(resultChildPath));
+        Iterator<WebElement> iterator = elementsToChoose.iterator();
+        while (iterator.hasNext()) {
+            WebElement webElement  = iterator.next();
+            if (webElement.getText().equals(value)) {
+                webElement.click();
+                break;
+            }
+        }
+    }
+
+    public void clickElementUntilIsPresented(WebElement webElement) {
+        while (isElementPresent(webElement)) {
+            waits.waitForElementToBeClickableAndClick(webElement);
+        }
+    }
+
     private List<Integer> splitDate(String date) {
         String[] splitDate = date.split("/");
         List<Integer> list = new ArrayList<>();

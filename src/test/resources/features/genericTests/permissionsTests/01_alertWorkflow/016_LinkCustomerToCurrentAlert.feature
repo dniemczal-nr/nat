@@ -18,7 +18,7 @@ Feature: Permissions - 016 - Alert - Link Customer To Current Alert
     And I am getting Alert ID from main content on Alert Details Page
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     And I link Customer to current Alert on Customer Details Page

@@ -25,6 +25,36 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(text(),'Add Arrest Details')]")
     private WebElement addArrestDetailsHeader;
 
+    @FindBy(xpath = "//span[contains(@id,'Rescore')]")
+    private WebElement rescoreButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AdjustRisk')]")
+    private WebElement adjustRiskButton;
+
+    @FindBy(xpath = "//input[contains(@id,'ExternalInformationScore')]")
+    private WebElement externalInfoScoreContributionField;
+
+    @FindBy(xpath = "//span[contains(@class,'CDD')]//textarea[contains(@id,'Rescore')]")
+    private WebElement cddRescoringCommentFiled;
+
+    @FindBy(xpath = "//span[contains(@class,'CDD')]//textarea[contains(@id,'Risk')]")
+    private WebElement cddRiskAdjustmentCommentFiled;
+
+    @FindBy(xpath = "//span[contains(@class, 'CDD')]//select[contains(@id,'REASON')]")
+    private WebElement cddRescoringReasonDropdown;
+
+    @FindBy(xpath = "//div[contains(@id, 'RiskAdjustmentReason')]/div[contains(@id, 'RiskAdjustmentReason')]")
+    private WebElement cddRiskAdjustmentReasonDropdown;
+
+    @FindBy(xpath = "(//a[contains(@class,'close')])[1]")
+    private WebElement cddRiskAdjustmentReasonChoiceCloseButton;
+
+    @FindBy(xpath = "//span[contains(@class,'CustomerNotes')]//label[contains(@class,'checkbox')]")
+    private WebElement cddRescoringAddCustomerNotesCheckbox;
+
+    @FindBy(xpath = "//div[contains(@id, 'CDD')]//a[contains(@title,'Submit')]")
+    private WebElement cddRescoringSubmitButton;
+
     @FindBy(xpath = "//input[contains(@id,'ArrestDetails_DateCharged')]")
     private WebElement dateChargedField;
 
@@ -200,6 +230,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
 
+    @FindBy(xpath = "//a[contains(@class,'disabled')]//span[contains(text(),'Next Page')]")
+    private WebElement disabledNextPageButton;
+
     public void accessAssociatedInformationTab() {
         waits.waitForElementToBeClickableAndClick(associatedInformationTab);
     }
@@ -281,7 +314,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void navigateToTab(String tabName) {
-        String path = "//a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
+        String path = "//li/a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
         waits.waitForElementVisibility(getHeader());
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
@@ -296,6 +329,11 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 .build()
                 .perform();
         waits.waitForElementToBeClickableAndClick(personalOptionOfNewAssociatedParty);
+    }
+
+    public void waitForActionSuccess() {
+        String path = "//p[contains(text(), 'Workflow action completed')]";
+        waits.waitForElementVisibility(By.xpath(path));
     }
 
     public void fillRequiredField() {
@@ -700,5 +738,45 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         Thread currentThread = Thread.currentThread();
         String caseName = caseNameField.getAttribute("value");
         scenarioDataContainer.putValue("caseName" + currentThread.getId(), caseName);
+    }
+
+    public void rescoreCustomerCddRiskWithReason(String reason) {
+        waits.waitForElementToBeClickableAndClick(rescoreButton);
+        utils.selectElementByVisibleText(cddRescoringReasonDropdown, reason);
+        String commentValue = utils.getTextWithUniqueTimestamp("BEAST rescoring comment");
+        scenarioDataContainer.putValue("beastComment", commentValue);
+        cddRescoringCommentFiled.sendKeys(commentValue);
+        waits.waitForElementToBeClickableAndClick(cddRescoringAddCustomerNotesCheckbox);
+        cddRescoringSubmitButton.click();
+    }
+
+    public void adjustCustomerCddRiskWithReason(String reason) {
+        waits.waitForElementToBeClickableAndClick(adjustRiskButton);
+        externalInfoScoreContributionField.clear();
+        externalInfoScoreContributionField.sendKeys("150");
+        utils.clickElementUntilIsPresented(cddRiskAdjustmentReasonChoiceCloseButton);
+        utils.chooseElementFromTokenizedDropdown(cddRiskAdjustmentReasonDropdown, reason);
+        String commentValue = utils.getTextWithUniqueTimestamp("BEAST rescoring comment");
+        scenarioDataContainer.putValue("beastComment", commentValue);
+        cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
+        saveButton.click();
+    }
+
+    public boolean isCommentValuePresentOnPage() {
+        String commentXpath = "//*[contains(text(),'" + scenarioDataContainer.getValue("beastComment") + "')]";
+        boolean isPresent = utils.isElementPresent(By.xpath(commentXpath));
+        while (!isPresent && goToNextPageIfExists()) {
+            waits.waitForElementVisibility(getHeader());
+            isPresent = utils.isElementPresent(By.xpath(commentXpath));
+        }
+        return isPresent;
+    }
+
+    public boolean goToNextPageIfExists() {
+        boolean disableNextPageButtonNotExists = !utils.isElementPresent(disabledNextPageButton);
+        if (disableNextPageButtonNotExists) {
+            nextPageButton.click();
+        }
+        return disableNextPageButtonNotExists;
     }
 }

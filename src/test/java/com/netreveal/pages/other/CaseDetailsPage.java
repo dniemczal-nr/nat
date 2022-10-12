@@ -30,6 +30,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//a[contains(@title,'Refresh')]")
     private WebElement refreshButton;
 
+    @FindBy(xpath = "(//td[contains(@class,'STATUS_RESOURCE')])[1]")
+    private WebElement firstCurrentAlertStatus;
+
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFoundLabel;
 
@@ -757,9 +760,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickAllUnlinkIcons() {
-        while (utils.isElementPresent(unlinkIcon)) {
-            waits.waitForElementToBeClickableAndClick(unlinkIcon);
-        }
+        utils.clickElementUntilIsPresented(unlinkIcon);
     }
 
     public void clickAttachFileButton() {
@@ -1767,5 +1768,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean editRecordIsPresent() {
         return utils.isElementPresent(editCaseActionRecord);
+    }
+
+    public boolean isFirstCurrentAlertStatusCorrect(String status) {
+        return firstCurrentAlertStatus.getText().equals(status);
     }
 }

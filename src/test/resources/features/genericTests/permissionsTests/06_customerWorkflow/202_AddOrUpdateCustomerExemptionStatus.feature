@@ -13,7 +13,7 @@ Feature: Permissions - 202 - Customer - Add or Update Customer Exemption Status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "Exemptions" tab on Customer Details Page
     And I fill required fields and save to update Customer Exemption status on Customer Details Page

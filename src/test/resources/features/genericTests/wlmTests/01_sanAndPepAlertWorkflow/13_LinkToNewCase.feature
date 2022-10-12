@@ -24,7 +24,7 @@ Feature: WLM - S&P - 013 - Alert - Link Alert to a New case action
     Then I assert that Alert status is "Reopened" on Alert Details Page
     When I select key action "Link to New Case" on WLM Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
-    And I create a new WLM case with following data and save:
+    And I create a new WLM case with following data and save
       | field      | value              |
       | Name       | NewCaseName        |
       | Description | NewCaseDescription |
