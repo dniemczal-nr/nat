@@ -3,6 +3,7 @@ package com.netreveal.support;
 import com.frameworkium.core.ui.pages.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -67,6 +68,17 @@ public class Waits extends BasePage<Waits> {
     public void waitForElementToBeClickable(By locator, int timeout) {
         new WebDriverWait(driver, timeout)
                 .until(ExpectedConditions.elementToBeClickable(locator));
+    }
+
+    public boolean isElementClickableUntilTimeout(WebElement locator, int timeout) {
+        try {
+            new WebDriverWait(driver, timeout)
+                    .until(ExpectedConditions.elementToBeClickable(locator));
+            return true;
+        } catch (TimeoutException e) {
+            logger.info("Waiting for element to be clickable - TIMEOUT");
+            return false;
+        }
     }
 
     public void waitForElementToBeClickableAndClick(WebElement locator) {

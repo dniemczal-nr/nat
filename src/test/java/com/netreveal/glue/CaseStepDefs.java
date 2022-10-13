@@ -44,6 +44,12 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
+    @Then("I assert that first current linked S&P alert has status {string} on Case Details Page")
+    public void iAssertThatFirstCurrentLinkedSpAlertHasStatusOnCaseDetailsPage(String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status));
+    }
+
     @When("I continue action choosing reason {string} on Case Details Page")
     public void iContinueActionChoosingReasonOnCaseDetailsPage(String reason) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
@@ -225,7 +231,7 @@ public class CaseStepDefs {
     }
 
     @When("^I click link Another Transaction to the Case in Transactions tab on Transactions Page$")
-    public void iLinkTransactionToCurrentCaseInTransactionsTabOnCaseDetailsPage() {
+    public void iClickLinkAnotherTransactionToTheCaseInTransactionsTabOnTransactionsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickLinkTransactionToCaseArrow();
     }
@@ -505,6 +511,12 @@ public class CaseStepDefs {
     public void iAssertThatRememberedCaseIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isRememberedCasePresent()).isTrue();
+    }
+
+    @Then("^I assert that remembered Case Name is present on Case Details Page$")
+    public void iAssertThatRememberedCaseNameIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isRememberedCaseNamePresent()).isTrue();
     }
 
     @Then("^I assert that remembered Case is not present on Case Details Page$")

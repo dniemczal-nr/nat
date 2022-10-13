@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_133_LinkAssociatedPartyToCurrentCase
 
 Feature: Permissions - 133 - Case - Link Associated Party To Current Case

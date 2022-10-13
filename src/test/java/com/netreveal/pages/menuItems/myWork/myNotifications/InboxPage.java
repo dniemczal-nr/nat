@@ -13,6 +13,9 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     @FindBy(xpath = "//a[contains(@id,'MarkUnreadCurrentNotification')]")
     private WebElement markNotificationAsUnreadButton;
 
+    @FindBy(xpath = "//a[contains(@title, 'Go To Next Page')]")
+    private WebElement goToNextPage;
+
     public static InboxPage initInboxPage() {
         return new InboxPage().get();
     }
@@ -20,6 +23,20 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
     public boolean isNotificationPresent() {
         String path = "//td[contains(@class,'FirstLineOfNotification')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        boolean isNextPagePresent = utils.isElementPresent(goToNextPage);
+        while (isNextPagePresent) {
+            if (utils.isElementPresent(By.xpath(path))) {
+                return true;
+            }
+            goToNextPage.click();
+            try {
+                Thread.sleep(3000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+
+            isNextPagePresent = utils.isElementPresent(goToNextPage);
+        }
         return utils.isElementPresent(By.xpath(path));
     }
 

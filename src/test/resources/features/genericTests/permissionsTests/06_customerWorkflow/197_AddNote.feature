@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_197_AddNote
 
 Feature: Permissions - 197 - Customer - Add Note
@@ -13,7 +14,7 @@ Feature: Permissions - 197 - Customer - Add Note
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "Content" tab on Customer Details Page
     And I navigate to "Notes" tab in Content tab on Customer Details Page

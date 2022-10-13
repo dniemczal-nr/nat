@@ -139,18 +139,15 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
         String caseName = scenarioDataContainer.getValue("caseName");
-        System.out.println(caseName);
         boolean found = false;
         boolean nextPagePresent = utils.isElementPresent(goToNextPage);
         while (nextPagePresent) {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
-                System.out.println(path);
                 found = utils.isElementPresent(By.xpath(path));
             } else {
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-                System.out.println(path);
                 found = utils.isElementPresent(By.xpath(path));
             }
             if (found) {
@@ -163,11 +160,9 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
             String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
-            System.out.println(path);
             found = utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-            System.out.println(path);
             found = utils.isElementPresent(By.xpath(path));
         }
         return found;

@@ -130,7 +130,6 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     public void createNewWeeklyTask() {
         String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
         String output = today.substring(0, 1).toUpperCase() + today.substring(1);
-        System.out.println(output);
         String newTaskButton = "//span[contains(@id,'TaskCreateNew')][contains(@id,'" + output + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(newTaskButton));
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
@@ -142,12 +141,10 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     public boolean isNewTaskPresent() throws InterruptedException {
         String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
         String output = today.substring(0, 1).toUpperCase() + today.substring(1);
-        System.out.println(output);
         String todayNextButton = "//form[contains(@onsubmit,'" + output + "')]//span[contains(@class,'chevron-right')]";
         String path = "//td[contains(@class,'Task')]//a[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         boolean isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
-        System.out.println(path);
         if (!isNextPagePresent) {
             return utils.isElementPresent(By.xpath(path));
         } else {

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_085_LinkACustomerToNewCase
 
 Feature: Permissions - 085 - Case - Link Customer(s) To New Case
@@ -13,7 +14,7 @@ Feature: Permissions - 085 - Case - Link Customer(s) To New Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To new Case on Customers Page (Mass Action)

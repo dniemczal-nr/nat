@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_010_SendEmail
 
 Feature: Permissions - 010 - Alert - Send Email

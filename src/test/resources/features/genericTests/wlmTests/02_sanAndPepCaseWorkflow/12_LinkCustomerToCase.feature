@@ -33,7 +33,7 @@ Feature: WLM - S&P - 012 - Case - Link Customer to Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To existing Case on Customers Page (Mass Action)
@@ -57,7 +57,7 @@ Feature: WLM - S&P - 012 - Case - Link Customer to Case
     And I select the first available case on All Cases Page
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To current Case on Customers Page (Mass Action)
@@ -73,7 +73,7 @@ Feature: WLM - S&P - 012 - Case - Link Customer to Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To new Case on Customers Page (Mass Action)

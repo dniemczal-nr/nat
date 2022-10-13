@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_150_SendNotification
 
 Feature: Permissions - 150 - Case - Send Notification

@@ -54,7 +54,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
     private WebElement assignedToField;
 
-    @FindBy(xpath = "//input[contains(@id,'SearchAlertId')]")
+    @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
 
     @FindBy(xpath = "//span[contains(text(),'+/- Columns')]")
@@ -360,6 +360,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.selectElementByVisibleText(alertStatus, status);
     }
 
+    public void selectActiveIncative(String status) {
+        String path = "//select[@id=\"EIM_AlertsSearch__ACTIVE_FLAG\"]/option[contains(text(),\'" + status + "\')]";
+        waits.waitForElementToBeClickable(activeFlag);
+        utils.selectElementByVisibleText(activeFlag, status);
+    }
+
+    public void selectAlertInStatus(String status) {
+        String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\'" + status + "\')]";
+        waits.waitForElementToBeClickable(alertStatus);
+        utils.selectElementByVisibleText(alertStatus, status);
+    }
+
     public void openAdditionalAttributesSection() {
         if (!activeFlag.isDisplayed()) {
             supplementaryAttributesLabel.click();
@@ -511,7 +523,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void openFirstNotLockedAlert() {
         By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
                 + "'ALERT_IDENTIFIER')]/a)[1]");
-        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'AlertsSearchResults')]//tbody//tr[not(child::td"
+        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
                 + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
 
         waits.waitForElementToBeClickable(firstAlert);

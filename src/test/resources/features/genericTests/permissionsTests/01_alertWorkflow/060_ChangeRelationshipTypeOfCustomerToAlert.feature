@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_060_ChangeRelationshipTypeOfCustomerToAlert
 
 Feature: Permissions - 060 - Alert - Change relationship type of Customer to Alert
@@ -13,7 +14,7 @@ Feature: Permissions - 060 - Alert - Change relationship type of Customer to Ale
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts on All Alerts Page
+    And I am searching for all alerts with status "Active" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Alert Details Page

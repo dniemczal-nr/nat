@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
+@All
 @GEN_181_ReadNotification
 
 Feature:  Permissions - 181 - Notifications - Read

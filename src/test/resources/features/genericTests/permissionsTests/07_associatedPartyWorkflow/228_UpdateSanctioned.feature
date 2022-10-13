@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_228_UpdateSanctioned
 
 Feature: Permissions - 228 - Associated Party - Update Sanctioned

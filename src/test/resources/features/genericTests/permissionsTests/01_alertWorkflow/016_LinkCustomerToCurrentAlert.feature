@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_016_LinkCustomerToCurrentAlert
 
 Feature: Permissions - 016 - Alert - Link Customer To Current Alert
@@ -13,12 +14,12 @@ Feature: Permissions - 016 - Alert - Link Customer To Current Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts on All Alerts Page
+    And I am searching for all alerts with status "Active" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     And I link Customer to current Alert on Customer Details Page
