@@ -84,8 +84,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
             return utils.isElementPresent(By.xpath(path));
         } else {
             while (isNextPagePresent) {
-                System.out.println(path);
-                System.out.println(utils.isElementPresent(By.xpath(path)));
+                utils.isElementPresent(By.xpath(path));
                 if (utils.isElementPresent(By.xpath(path))) {
                     return utils.isElementPresent(By.xpath(path));
                 }
@@ -162,7 +161,6 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     public boolean isTaskDescriptionContainsTextEnteredDuringUpdating() {
         String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        System.out.println(path);
         return utils.isElementPresent(By.xpath(path));
     }
 

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_191_CopyAssociatedInformation
 
 Feature: Permissions - 191 - Customer - Copy Associated Information

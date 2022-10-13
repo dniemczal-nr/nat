@@ -19,6 +19,8 @@ import java.io.File;
 import java.io.FileReader;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
@@ -279,7 +281,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("I select value: {string} from WLM dropdown list with name: {string}")
-    public void iSelectValueFromWLMDropdownListWithName(String value, String listName) throws Throwable {
+    public void iSelectValueFromWlmDropdownListWithName(String value, String listName) throws Throwable {
         if (value.isEmpty()) {
             iSelectFirstValueFromDropdownListWithName(listName);
         } else {
@@ -563,7 +565,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I do not see button with label: \"([^\"]*)\"$")
     public void iDoNotSeeButtonWithLabel(String label) throws Throwable {
         String xpath = ".//input[@value='" + label + "'] | .//button[text()='" + label + "'] | .//a[@title='"
-                + label + "']/span[text()='" + label + "']";
+                + label + "']/span[text()='" + label + "'] | .//span[text()='" + label + "']";
         if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
             throw new Exception(label + " was found while it should not be available.");
         }
@@ -958,7 +960,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
                 + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
                 + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
-                + fieldName + "' and text()='" + value + "']";
+                + fieldName + "' and text()='" + value + "'] | .//div[@class='"
+                + fieldName + "']//span[text()='" + value + "'] | .//div[@class='"
+                + fieldName + "']//span[contains(text(),'" + value + "')] | .//div[@class='"
+                + fieldName + "' and text()='" + value + "'] | .//div[@class='"
+                + fieldName + "']//a[contains(text(),'" + value + "')] | .//div[@class='"
+                + fieldName + "']//b[contains(text(),'" + value + "')] | .//tbody//tr/td[@class='"
+                + fieldName + "']//a[contains(text(),'" + value + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
@@ -1005,7 +1013,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
                 + fieldName + "'] | .//span[contains(@class,'" + fieldName + "')] | .//span/textarea[contains(@name,'"
                 + fieldName + "')] | .//div/a[@class='" + fieldName + "'] | .//div/a[@class='"
-                + fieldName + "' and text()='" + value + "']";
+                + fieldName + "' and text()='" + value + "'] | .//div/a[@class='"
+                + fieldName + "']/span[text()='" + value + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         section.findElements(By.xpath(xpath));
     }
@@ -1282,14 +1291,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see warning containing message: \"([^\"]*)\"$")
-    public void iSeeWarningMessageWithText(String warningMessage) {
+    public void iSeeWarningContainingMessage(String warningMessage) {
         String xpath = ".//div[@class='warning'] | .//span[@class='validationError']";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(warningMessage);
     }
 
     @Then("^I see success containing message: \"([^\"]*)\"$")
-    public void iSeeSuccessMessageWithText(String successMessage) {
+    public void iSeeSuccessContainingMessage(String successMessage) {
         String xpath = ".//div[contains(@class,'success')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(successMessage);
@@ -2054,6 +2063,278 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
     }
 
+    @When("I click table header with text: \"([^\"]*)\"$")
+    public void iClickTableHeaderWithText(String tableHeaderClass) {
+        By elementXpath = By.xpath("(//th[contains(@class, '"
+                + tableHeaderClass.toLowerCase() + "')]/span)[1]");
+        waits.waitForElementVisibility(elementXpath);
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("I click first link on table with class: \"([^\"]*)\"$")
+    public void iClickFirstLinkOnTableWithClass(String tableDivClass) {
+        By elementXpath = By.xpath("(//div[contains(@class, '"
+                + tableDivClass + "')]//table//a)[1]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("^I see link with text: \"([^\"]*)\"$")
+    public void iSeeLinkWithText(String linkText) throws Throwable {
+        try {
+            try {
+                driver.findElement(By.linkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElement(By.linkText(utils.getOrConvertValue(linkText)));
+            }
+        } catch (Exception e) {
+            try {
+                driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @When("I see toggle header with status: \"([^\"]*)\"$")
+    public void iSeeToggleHeaderWithStatus(String statusHeaderClass) {
+        By elementXpath = By.xpath("//table//label//input[@aria-checked='" + statusHeaderClass + "']");
+        waits.waitForElementVisibility(elementXpath);
+    }
+
+    @When("I see time header with text$")
+    public void iSeeTimeHeaderWithText() {
+        String xpath = "(.//table//td[@class='cell_EIMBHFS_NoteCreationDate_1']//span)[1]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        String pageDatetime = driver.findElement(By.xpath(xpath)).getText();
+        String elementXpath = "(//table//td[@class='cell_EIMBHFS_Note_1']//textarea)[1]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        String noteTitletime = driver.findElement(By.xpath(elementXpath)).getText();
+        noteTitletime.contains(pageDatetime);
+    }
+
+    @When("I click first link on table with id: \"([^\"]*)\"$")
+    public void iClickFirstLinkOnTableWithId(String tableId) {
+        By elementXpath = By.xpath("(//table[@id= '"
+                + tableId + "']//a)[1] | //tr[contains(@id,'" + tableId + "')]/td[3]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
+    @When("^I click on link navigate to Page$")
+    public void iClickOnLinkNavigateToPage() throws Throwable {
+        By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a | //table/tbody/tr[2]/td[1]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I select assign to \"(.*)\" whom the alert will be assigned to from table$")
+    public void iSelectAssignToWhomTheAlertWillBeAssignedToFromTable(String assignName) {
+        boolean found = false;
+        String path = "(//td[contains(concat('',normalize-space(@class),' '),'ASSIGNED_TO')]/a)";
+        int rowCount = driver.findElements(By.xpath(path)).size();
+        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
+                + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ASSIGNED_TO sorting_1')]/a)[1]");
+        for (int row = 1; row < rowCount; row++) {
+            String path2 = " " + path + "[" + row + "]";
+
+            WebElement assigntopath = driver.findElement(By.xpath(path2));
+            found = utils.isElementPresent(By.xpath(path2));
+            if (found) {
+                waits.waitForElementToBeClickableAndClick(assigntopath);
+                break;
+            }
+            break;
+        }
+    }
+
+    @When("^I see text: \"(.*)\" in : \"(.*)\"$")
+    public void iSeeTextIn(String text, String sectionName) throws Throwable {
+        String xpath = ".//table/tbody//tr"
+                + "/td[@class='" + sectionName + "' and text()='" + text + "'] |"
+                + "//table/tbody/tr[1]/td[4] | //span/label[contains(text(),'" + text + "')] |"
+                + "//tr/td/span[text()= '" + text + "']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I click on select checkbox in row: \"(.*)\" in table id: \"(.*)\"$")
+    public void iClickOnSelectCheckboxInRowInTableId(String rowNumber, String tableId) throws Throwable {
+        String xpath = ".//table[@id='" + tableId + "']/tbody/tr[" + rowNumber + "]";
+        WebElement tablepath = driver.findElement(By.xpath(xpath));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
+    }
+
+    @When("^I see notification text: \"(.*)\" in : \"(.*)\"$")
+    public void iSeeNotificationTextIn(String text, String sectionName) throws Throwable {
+        String xpath = ".//div[contains(@class,'" + sectionName + "')][contains(text(),'" + text + "')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I select multiple available checkbox on All Alerts Page$")
+    public void iSelectMultipleAvailableCheckboxOnAllAlertsPage() {
+        String xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
+                + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+        String xpath2 = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
+                + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]";
+        waits.waitForElementVisibility(By.xpath(xpath2));
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath2));
+    }
+
+    @When("^I click element by text: \"(.*)\"$")
+    public void iClickElementByText(String elementText) throws Throwable {
+        String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I select today date for field: \"(.*)\"$")
+    public void iSelectTodayDateForField(String fieldName) throws Throwable {
+        iWaitForProcessingEnd();
+        iClickButtonWithLabel("Today");
+    }
+
+    @When("^I select the first available link on customer All Alerts Page$")
+    public void iSelectTheFirstAvailableLinkOnCustomerAllAlertsPage() {
+        String xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+    }
+
+    @When("^I assert that due date available in Audit Log$")
+    public void iAssertThatDueDateAvailableInAuditLog() {
+        String xpath = "//*/tbody/tr/td[@class='ACTION_DATE sorting_1']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        List<WebElement> datetext = driver.findElements(By.xpath(xpath));
+        DateFormat dateformat = new SimpleDateFormat("MM/dd/yyyy");
+        Date date = new Date();
+        String date1 = dateformat.format(date);
+        for (WebElement d : datetext) {
+            if (d.getText().contains(date1)) {
+                assertThat(d.getText().contains(date1)).isTrue();
+            }
+        }
+    }
+
+    @When("^I see links with text: \"([^\"]*)\"$")
+    public void iSeeLinksWithText(String linkText) throws Throwable {
+        try {
+            try {
+                driver.findElements(By.linkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElements(By.linkText(utils.getOrConvertValue(linkText)));
+            }
+        } catch (Exception e) {
+            try {
+                driver.findElements(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            } catch (StaleElementReferenceException ex) {
+                driver.findElements(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            }
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I do not see link with text: \"([^\"]*)\"$")
+    public void iDoNotSeeLinkWithText(String text) throws Throwable {
+        String xpath = ".//a[text()='" + text + "']";
+        if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
+            throw new Exception(text + " was found while it should not be available.");
+        }
+        iWaitForProcessingEnd();
+    }
+
+    @When("I see links with title: \"(.*)\"$")
+    public void iSeeLinksWithTitle(String title) {
+        By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElements(elementXpath);
+    }
+
+    @When("I see link with title: \"(.*)\"$")
+    public void iSeeLinkWithTitle(String title) {
+        By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath);
+    }
+
+    @Then("^I see values: \"([^\"]*)\" in field: \"([^\"]*)\"$")
+    public void iSeeValuesInField(String value, String fieldName) throws Throwable {
+        String xpath = ".//td[@class='"
+                + fieldName + "' and text()='" + value + "'] | .//td[contains(text(),'" + value + "')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        String convertedValue = utils.getOrConvertValue(value);
+        assertThat(driver.findElements(By.xpath(xpath)).contains(convertedValue));
+        iWaitForProcessingEnd();
+    }
+
+    @When("I clear and enter with alertid: \"(.*)\"$")
+    public void iClearAndEnterWithAlertid(String alertid) throws Throwable {
+        By elementXpath = By.xpath("//input[@title='Alert Identifier']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+        String all = Keys.chord(Keys.CONTROL, "a");
+        driver.findElement(elementXpath).sendKeys(all);
+        driver.findElement(elementXpath).clear();
+        driver.findElement(elementXpath).sendKeys(alertid);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I clear field Alert Identifier$")
+    public void iClearFieldAlertIdentifier() throws Throwable {
+        By elementXpath = By.xpath("//input[@title='Alert Identifier']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+        String all = Keys.chord(Keys.CONTROL, "a");
+        driver.findElement(elementXpath).sendKeys(all);
+        driver.findElement(elementXpath).clear();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on Alert button on Summary Page$")
+    public void iClickOnAlertButtonOnSummaryPage() throws Throwable {
+        By elementXpath =
+                By.xpath("(//div[contains(concat('',normalize-space(@id),' '),'outerSectionAMLCUST')]//a)[2]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter double quotes value: \"(.*)\" to text field with Id : \"(.*)\"$")
+    public void iEnterDoubleQuotesValueToTextFieldWithId(String value, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        driver.findElement(By.id(fieldId)).sendKeys("\"" + value + "\"");
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter value: \"([^\"]*)\" to text field with ValueName: \"([^\"]*)\"$")
+    public void iEnterValueToTextFieldWithValueName(String value, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.name(fieldId));
+        driver.findElement(By.name(fieldId)).clear();
+        driver.findElement(By.name(fieldId)).sendKeys(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
+
+    @When("I click on supplementary attributes : \"(.*)\"$")
+    public void iClickOnSupplementaryAttributes(String title) {
+        By elementXpath = By.xpath("(//table[contains(@class,'" + title + "')]//a)[3]");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+    }
+
+    @When("I \"(.*)\" link with title: \"(.*)\"$")
+    public void iLinkWithTitle(String title, String fieldText ) {
+        if (fieldText.equals("see")) {
+            By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
+            waits.waitForElementVisibility(elementXpath);
+            driver.findElement(elementXpath);
+        }
+        if (fieldText.equals("donotsee")) {
+            String xpath = "//a[contains(@title,'" + title + "')]";
+            driver.findElements(By.xpath(xpath)).isEmpty();
+        }
+    }
+
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {
         String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
@@ -2066,4 +2347,3 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 }
-

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_199_CreateCustomerAssociatedPartyLink
 
 Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
@@ -21,5 +22,5 @@ Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
     Then I assert that selected Associated Party is linked to Customer on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |

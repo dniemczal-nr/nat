@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_116_LinkEmployeeToCurrentCase
 @ignore
 

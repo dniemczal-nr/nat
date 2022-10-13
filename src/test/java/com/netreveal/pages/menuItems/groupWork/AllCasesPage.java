@@ -26,7 +26,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement caseStatus;
 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
-    private WebElement caseType;
+    private WebElement typeSubTypeSelect;
 
     @FindBy(xpath = "(//td[contains(@class,'STATUS')])[1]")
     private WebElement firstCaseStatus;
@@ -114,6 +114,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//span[contains(@id,'Assign')]/img")
     private WebElement assignIcon;
 
+    @FindBy(xpath = "//span/input[contains(@id, 'CaseName')]")
+    private WebElement caseName;
+
     @FindBy(xpath = "//span[contains(@id,'SendEmail')]/img")
     private WebElement sendEmailIcon;
 
@@ -169,10 +172,21 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         utils.selectElementByVisibleText(caseStatus, status);
     }
 
+    public void selectTypeSubtype(String typeSubtype) {
+        String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + typeSubtype + "\")]";
+        waits.waitForElementToBeClickable(By.xpath(path));
+        utils.selectElementByVisibleText(typeSubTypeSelect, typeSubtype);
+    }
+
+    public void fillCaseName(String caseNameValue) {
+        caseName.clear();
+        caseName.sendKeys(caseNameValue);
+    }
+
     public void selectType(String type) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
-        utils.selectElementByVisibleText(caseType, type);
+        utils.selectElementByVisibleText(typeSubTypeSelect, type);
     }
 
     public void clickSearch() {
@@ -250,7 +264,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void storeCaseId() {
         scenarioDataContainer.putValue("caseId", firstAvailableCaseId.getText());
-        System.out.println("Stored CASE ID: " + firstAvailableCaseId.getText());
     }
 
     public void storeAltCaseId() {

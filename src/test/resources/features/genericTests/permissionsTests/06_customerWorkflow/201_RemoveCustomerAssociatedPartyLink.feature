@@ -1,7 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_201_RemoveCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#not in the scope
+
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_201_RemoveCustomerAssociatedPartyLink
 
 Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link

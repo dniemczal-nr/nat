@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_089_LinkCustomerToExistingCase
 @ignore
 
@@ -25,7 +26,7 @@ Feature: Permissions - 089 - Case - Link Customer(s) To Existing Case
     Then I assert that remembered Customer is present on Case Details Page
     When I select remembered Customer on Case Details Page
     And I navigate to "Cases" tab on Customer Details Page
-    Then I assert that Case with remembered Name is present on Customer Details Page
+    Then I assert that Case Details with remembered Name is present on Customer Details Page
 
     Examples:
       | user  |

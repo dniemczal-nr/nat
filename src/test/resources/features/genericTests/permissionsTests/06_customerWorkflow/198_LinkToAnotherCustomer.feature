@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_198_LinkToAnotherCustomer
 
 Feature: Permissions - 198 - Customer - Link To Another Customer

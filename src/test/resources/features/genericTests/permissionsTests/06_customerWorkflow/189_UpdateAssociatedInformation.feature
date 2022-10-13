@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_198_UpdateAssociatedInformation
 
 Feature: Permissions - 189 - Customer - Update Associated Information

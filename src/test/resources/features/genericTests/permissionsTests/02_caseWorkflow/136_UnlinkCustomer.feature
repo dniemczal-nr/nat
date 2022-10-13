@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_136_UnlinkCustomer
 
 Feature: Permissions - 136 - Case - Unlink a Customer

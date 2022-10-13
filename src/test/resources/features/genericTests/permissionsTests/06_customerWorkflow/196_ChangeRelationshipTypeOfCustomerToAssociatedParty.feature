@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_196_ChangeRelationshipTypeOfCustomerToAssociatedParty
 
 Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to Associated Party

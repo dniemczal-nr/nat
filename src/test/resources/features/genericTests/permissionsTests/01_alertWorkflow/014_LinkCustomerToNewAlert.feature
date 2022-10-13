@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_014_LinkCustomerToNewAlert
 
 Feature: Permissions - 014 - Alert - Link Customer To New Alert

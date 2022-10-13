@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_076_LinkCaseToExistingMinorGroup
 
 Feature:  Permissions - 076 - Case - Link to a Existing Minor Group
@@ -13,6 +14,7 @@ Feature:  Permissions - 076 - Case - Link to a Existing Minor Group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I search for all Cases in Type/Sub-Type "<type>" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I click key action type: "Link to an Existing Minor Group" on Case Details Page
     And I link Case to Existing Minor Group (single action) on Case Details Page
@@ -21,5 +23,5 @@ Feature:  Permissions - 076 - Case - Link to a Existing Minor Group
     Then I assert that Existing Minor Group is linked to Case in Entities Tab on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user  | type |
+      | admin |      |

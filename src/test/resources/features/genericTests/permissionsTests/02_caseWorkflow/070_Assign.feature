@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_070_Assign
 
 Feature:  Permissions - 070 - Case - Assign (Single Action)

@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_069_Assign
 
 Feature:  Permissions - 069 - Case - Assign (Mass Action)

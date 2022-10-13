@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_202_AddOrUpdateCustomerExemptionStatus
 
 Feature: Permissions - 202 - Customer - Add or Update Customer Exemption Status

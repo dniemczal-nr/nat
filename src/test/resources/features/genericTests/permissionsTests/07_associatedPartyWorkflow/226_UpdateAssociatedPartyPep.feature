@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
+@All
 @GEN_226_UpdateAssociatedPartyPep
 
 Feature: Permissions - 226 - Associated Party - Update Associated Party PEP

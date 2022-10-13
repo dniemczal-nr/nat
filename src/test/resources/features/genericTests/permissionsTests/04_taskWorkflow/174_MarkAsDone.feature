@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
+@All
 @GEN_174_MarkTaskAsDone
 
 Feature:  Permissions - 174 - Tasks - Mark as Done
