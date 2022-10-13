@@ -446,7 +446,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-
             isNextPagePresent = utils.isElementPresent(
                     driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
         }
