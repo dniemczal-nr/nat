@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.myWork.myCases;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.CreateCase;
+import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -18,6 +19,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement domainType;
+
+    @FindBy(xpath = "//select[contains(@name,'CASE_RISK')]")
+    private WebElement riskDropdown;
 
     @FindBy(xpath = "//select[contains(@id,'ORGANIZATION_UNIT')]")
     private WebElement orgUnit;
@@ -36,6 +40,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
 
     @FindBy(xpath = "//div[contains(@id,'datepicker')]//button[contains(text(),'Today')]")
     private WebElement todayButton;
+
+    @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
+    private WebElement todayHighlightedCalendarDayButton;
 
     public void fillCreateCaseFieldsAml(CreateCase createCase) {
         waits.waitForElementVisibility(name);
@@ -61,9 +68,18 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         utils.selectElementByVisibleText(orgUnit, createCase.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementToBeClickableAndClick(dueDate);
-        waits.waitForElementVisibility(todayButton);
-        waits.waitForElementToBeClickableAndClick(todayButton);
-        waits.waitForElementInvisibility(todayButton);
+        waits.waitForElementVisibility(riskDropdown);
+        utils.selectElementByVisibleText(riskDropdown, "High");
+        int i = 0;
+        while (i < 5) {
+            try {
+                waits.waitForElementToBeClickableAndClick(todayHighlightedCalendarDayButton);
+                i = 5;
+            } catch (ElementClickInterceptedException e) {
+                i++;
+            }
+        }
+        waits.waitForElementInvisibility(todayHighlightedCalendarDayButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -72,7 +88,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         name.sendKeys(createCase.getName());
         waits.waitForElementVisibility(description);
         description.sendKeys(createCase.getDescription());
+        waits.waitForElementVisibility(continueButton);
         waits.waitForElementToBeClickableAndClick(continueButton);
+        waits.waitForElementVisibility(dueDate);
         waits.waitForElementToBeClickableAndClick(dueDate);
         waits.waitForElementVisibility(todayButton);
         waits.waitForElementToBeClickableAndClick(todayButton);

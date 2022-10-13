@@ -167,8 +167,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'CreateNewParty')]/span/img")
     private WebElement createNewAssociatedPartyArrow;
 
+    @FindBy(xpath = "//a[contains(@id,'CaseAssocParties_LinkNewParty')]/span/img")
+    private WebElement createNewAssociatedPartyArrowOnCase;
+
     @FindBy(xpath = "//span[contains(@id,'CreateNewParty')][contains(text(),'Personal')]")
     private WebElement personalOptionOfNewAssociatedParty;
+
+    @FindBy(xpath = "//span[contains(@id,'CreatePersonalEIM_CaseAssocParties')][contains(text(),'Personal')]")
+    private WebElement personalOptionOfNewAssociatedPartyOnCase;
 
     @FindBy(xpath = "//span[contains(text(),'New Associated Party')]")
     private WebElement newAssociatedPartyHeader;
@@ -650,6 +656,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//option[contains(@value, '1016')]")
     private WebElement underInvestigationCaseStatus;
 
+    @FindBy(xpath = "//a[contains(text(),'Alert Details')]")
+    private WebElement alertDetailsSubpage;
+
+    @FindBy(xpath = "//span[contains(@class, 'WLM_AlertDetails_CaseID')]/a")
+    private WebElement caseIdOnAlertDetailsPage;
+
+    @FindBy(xpath = "//a[contains(@id, 'CloseCase')]")
+    private WebElement closeCaseButton;
+
+    @FindBy(xpath = "//span[contains(@id, 'ReOpen')]")
+    private WebElement reopenCaseButton;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -791,7 +809,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isExactStatusPresent(String status) {
-        String path = "//span[contains(@class, 'AlertDetails_Status')]/span[text()='" + status + "']";
+        String path = "//a[starts-with(text(), '" + status + ":') and contains(@id,'KeyAction')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -926,12 +944,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void navigateToWlmTab(String tabName) {
-        String path = "//div[contains(@id,'WLM_Archived')]//a[contains(text(),'" + tabName + "')]";
+        String path = "//div[contains(@id,'WLM')]//a[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
     public void navigateToWlmSlTab(String tabName) {
-        String path = "//div[contains(@id,'WLM_AlertDetails')]//a[contains(text(),'" + tabName + "')]";
+        String path = "//div[contains(@id,'WLM')]//a[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1106,12 +1124,25 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
+    public void navigateToSpecifiedTabInCaseSubjectsTab(String tabName) {
+        String path = "//a[contains(@id,'Alert')][contains(text(),'" + tabName + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
     public void clickCreateNewAssociatedPartyArrow() {
         waits.waitForElementToBeClickableAndClick(createNewAssociatedPartyArrow);
     }
 
+    public void clickCreateNewAssociatedPartyArrowOnCase() {
+        waits.waitForElementToBeClickableAndClick(createNewAssociatedPartyArrowOnCase);
+    }
+
     public void choosePersonalOptionOfNewAssociatedParty() {
         waits.waitForElementToBeClickableAndClick(personalOptionOfNewAssociatedParty);
+    }
+
+    public void choosePersonalOptionOfNewAssociatedPartyOnCase() {
+        waits.waitForElementToBeClickableAndClick(personalOptionOfNewAssociatedPartyOnCase);
     }
 
     public void fillRequiredToCreateAssociatedPartyField() {
@@ -1950,7 +1981,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isRememberedWlmBatchDocumentRemovedInAudit() {
-        String path = "//tr[contains(@id,'AuditLogs')][1]//span[contains(text(),'Remove document')]";
+        String path = "//tr[contains(@id,'AuditLog')][1]//span[contains(text(),'Remove document')]";
         waits.waitForProcessingToFinish(processingTable);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -2023,6 +2054,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(linkToExistingCaseKeyActionButton);
                 break;
             case "Link to New Case":
+                WebElement keyActionsLinkNewCase =
+                        driver.findElement(By.xpath("//div[contains(@class, 'collapsibleButtonsOut')]"));
+                Actions actionLinkNewCase = new Actions(driver);
+                actionLinkNewCase.moveToElement(keyActionsLinkNewCase).perform();
                 keyAction(linkToNewCaseKeyActionButton);
                 break;
             case "Close as Suspicious":
@@ -2060,6 +2095,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Confirm not to report":
                 keyAction(confirmNotToReportKeyAction);
+                break;
+            case "Close":
+                keyAction(closeCaseButton);
+                break;
+            case "Reopen":
+                keyAction(reopenCaseButton);
                 break;
             default:
                 System.out.println("Action not found");
@@ -2196,5 +2237,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 System.out.println("Action not found");
                 break;
         }
+    }
+
+    public void selectAlertDetailsSubpage() {
+        waits.waitForElementVisibility(alertDetailsSubpage);
+        waits.waitForElementToBeClickableAndClick(alertDetailsSubpage);
+    }
+
+    public void selectCaseIdOnAlertDetailsPage() {
+        waits.waitForElementVisibility(caseIdOnAlertDetailsPage);
+        waits.waitForElementToBeClickableAndClick(caseIdOnAlertDetailsPage);
+    }
+
+    public boolean isAlertStatusCorrect(String status) {
+        String path = "//td[contains(text(),'" + status + "')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 }

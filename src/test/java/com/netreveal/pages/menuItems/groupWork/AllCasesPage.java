@@ -3,6 +3,7 @@ package com.netreveal.pages.menuItems.groupWork;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.AllCases;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NotFoundException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
@@ -26,6 +27,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement caseType;
+
+    @FindBy(xpath = "(//td[contains(@class,'STATUS')])[1]")
+    private WebElement firstCaseStatus;
 
     @FindBy(xpath = "//select[contains(@id,'RISK')]")
     private WebElement riskDropDown;
@@ -114,10 +118,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement sendEmailIcon;
 
     @FindBy(xpath = "//input[contains(@id,'userName')]")
-    private WebElement groupNameField;
+    private WebElement userNameField;
 
     @FindBy(xpath = "//td[contains(@class,'UserNameResults')]/a")
-    private WebElement groupNameButton;
+    private WebElement userNameButton;
 
     @FindBy(xpath = "//textarea[contains(@id,'Comment')]")
     private WebElement commentFields;
@@ -148,6 +152,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
+
+    @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
+    private WebElement reasonDropdown;
+
+    @FindBy(xpath = "//input[contains(@id, 'AlternateCaseId')]")
+    private WebElement altCaseIdField;
 
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
@@ -210,7 +220,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void waitForFirstCaseToBeUnlocked() {
         try {
-            for (int i = 0; i <= 10; i++) {
+            for (int i = 0; i <= 5; i++) {
                 if (!utils.isElementPresent(lockIcon)) {
                     break;
                 } else if (i == 10) {
@@ -239,12 +249,39 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void storeCaseId() {
-        scenarioDataContainer.putValue("CASE_ID", firstAvailableCaseId.getText());
+        scenarioDataContainer.putValue("caseId", firstAvailableCaseId.getText());
         System.out.println("Stored CASE ID: " + firstAvailableCaseId.getText());
+    }
+
+    public void storeAltCaseId() {
+        waits.waitForElementVisibility(altCaseIdField);
+        scenarioDataContainer.putValue("altCaseID", altCaseIdField.getText());
     }
 
     public void clickLinkCaseToNewMinorGroupButton() {
         waits.waitForElementToBeClickableAndClick(linkCaseToNewMinorGroupButton);
+    }
+
+    public void clickClearButton() {
+        waits.waitForElementToBeClickableAndClick(clearButton);
+    }
+
+    public void iWaitRefreshAndCheckStatusTenTimesForSeconds(String statusName, String seconds) {
+        String currentStatus;
+        try {
+            for (int i = 0; i <= 9; i++) {
+                searchButton.click();
+                currentStatus = firstCaseStatus.getText();
+                if (currentStatus.equals(statusName)) {
+                    break;
+                } else if (i == 9) {
+                    throw new NotFoundException("FAIL - could not find expected status");
+                }
+                waits.waitForSeconds(seconds);
+            }
+        } catch (InterruptedException ex) {
+            throw new RuntimeException(ex.getMessage());
+        }
     }
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
@@ -394,12 +431,12 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementToBeClickableAndClick(assignIcon);
     }
 
-    public void selectGroupToWhomCaseWillBeAssigned(String groupName) {
-        String name = "%" + groupName + "%";
-        groupNameField.clear();
-        groupNameField.sendKeys(name);
+    public void selectUserToWhomCaseWillBeAssigned(String userName) {
+        String name = "%" + userName + "%";
+        userNameField.clear();
+        userNameField.sendKeys(name);
         waits.waitForElementToBeClickableAndClick(searchButton);
-        waits.waitForElementToBeClickableAndClick(groupNameButton);
+        waits.waitForElementToBeClickableAndClick(userNameButton);
     }
 
     public void fillCommentField() {
@@ -477,6 +514,17 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void fillCaseIdField(String caseId) {
         caseIdField.clear();
         caseIdField.sendKeys(caseId);
+    }
+
+    public void selectReason(String reason) {
+        waits.waitForElementToBeClickableAndClick(reasonDropdown);
+        String reasonOptionPath = "//select[contains(@name,'REASON_CODE')]/option[contains(text(),'" + reason + "')]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(reasonOptionPath));
+    }
+
+    public void fillAlternativeCaseIdField(String altCaseId) {
+        altCaseIdField.clear();
+        altCaseIdField.sendKeys(altCaseId);
     }
 
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {

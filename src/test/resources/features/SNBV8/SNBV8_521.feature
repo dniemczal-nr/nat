@@ -1,7 +1,7 @@
 @SNBV8
 @SNBV8_521
 
-Feature: SNBV8-521 - WLM S&P Screen Changes
+Feature: SNBV8-521 - WLM S&P Screen Changes - Verifying Subject Details Section
 
   Background:
     Given I open NetReveal Environment
@@ -15,7 +15,7 @@ Feature: SNBV8-521 - WLM S&P Screen Changes
     And I select value: "<Customer>" from dropdown list with name: "CUSTOMER_TYPE_CODE"
     And I click button with label: "Search"
     And I click element by id: "popup_EIM_ListCustomersMatchingrow0__EIM_CustomerActiveAlerts__EIM_Customers_ActiveAlertsonCustomers"
-    And I click first link in field id: "Alert Identifier"
+    And I click first link in field title: "Alert Identifier"
     Then I see value: "Subject CIF" in field: "pairLeft captionspan_EIM_AlertSubjectDetailsSubjectID"
     And I see value: "Client ID" in field: "pairLeft captionspan_EIM_AlertSubjectDetailsTaxNumber"
     And I do not see field: "Subject ID"
