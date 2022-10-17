@@ -32,7 +32,7 @@ Feature: Project Specific - 193 - Partner risk rating manual override (CDD Manua
     Then I see link with text: "Score Contributions"
     And I do not see link with text: "Adjust Risk"
     When I click on link with text: "CDD Score History"
-    And I do not see link with text: "Adjust Risk"
+    Then I do not see link with text: "Adjust Risk"
 
     Examples:
       | user         | customerType | customer category | id  |
