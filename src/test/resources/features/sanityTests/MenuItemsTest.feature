@@ -109,7 +109,7 @@ Feature: NetReveal Menu Items test for Admin
       | Administration->Operations->Tracing Parameters                            | Tracing Parameters                                  |
       | Administration->Operations->Database Release History                      | Database Release History                            |
       | Administration->Operations->Login Notices                                 | Login Notices                                       |
-      | Administration->Batch Process Monitor                                     | Batch Processes                               |
+      | Administration->Batch Process Monitor                                     | Batch Processes                                     |
       | Administration->Queuing and Routing->Manage Queues                        | Manage Queues                                       |
       | Administration->Queuing and Routing->Manage Subscribers                   | Manage Subscribers                                  |
       | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                                        |
@@ -135,10 +135,10 @@ Feature: NetReveal Menu Items test for Admin
       | Application Builder->Procedures                                           | Procedures List                                     |
       | Application Builder->Application Triggers                                 | Application Triggers                                |
 
-      | Workflow Configurator->Workflows                                          | Workflow List                               |
+      | Workflow Configurator->Workflows                                          | Workflow List                                       |
       | Workflow Configurator->Import Workflows                                   | Workflow Import/Export                              |
-      | Workflow Configurator->Export Workflows                                   | Workflow Export                               |
-      | Workflow Configurator->Merge Workflows                                    | Workflow Merge                               |
+      | Workflow Configurator->Export Workflows                                   | Workflow Export                                     |
+      | Workflow Configurator->Merge Workflows                                    | Workflow Merge                                      |
       | Workflow Configurator->Reload Workflows                                   |                                                     |
       | Workflow Configurator->Consistency Checking Tools                         | Consistency Checking Tools                          |
 
@@ -149,7 +149,7 @@ Feature: NetReveal Menu Items test for Admin
 #      | Watchlist Manager->Lists->Accuity                                         | Accuity List Manager    |
       | Watchlist Manager->Administration->Data Source Manager                    | DataSource Manager                                  |
       | Watchlist Manager->Administration->Data Source Checks                     | Detection Check Manager                             |
-      | Watchlist Manager->Administration->Data Labels                            | Data Label Manager                                   |
+      | Watchlist Manager->Administration->Data Labels                            | Data Label Manager                                  |
       | Watchlist Manager->Administration->Export WLM config                      | Export WLM Configuration                            |
       | Watchlist Manager->Administration->Import WLM config                      | Import WLM Configuration                            |
       | Watchlist Manager->Administration->Check Reason Manager                   | Check Reason Manager                                |

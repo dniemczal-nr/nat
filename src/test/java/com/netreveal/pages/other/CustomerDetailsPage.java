@@ -570,10 +570,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isRememberedAlertIdPresent() {
-        String alertId = scenarioDataContainer.getValue("alertId");
         waits.waitForProcessingToFinish(processingTable);
         alertIdValue.click();
         alertIdValue.clear();
+        String alertId = scenarioDataContainer.getValue("alertId");
         alertIdValue.sendKeys(alertId);
         waits.waitForProcessingToFinish(processingTable);
         try {
