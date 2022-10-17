@@ -625,7 +625,6 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         alertDetailsManualPage.navigateToWlmSlTab("Audit Log");
         assertThat(alertDetailsManualPage.isExclusionPresent()).isTrue();
-
     }
 
     @When("^I navigate to \"(.*)\" Tab in Subjects Tab on Alert Details Page$")

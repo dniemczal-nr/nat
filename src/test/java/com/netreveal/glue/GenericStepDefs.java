@@ -1313,6 +1313,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @Then("^I do not see any value: \"([^\"]*)\" in column name: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    public void iDoNotSeeValueInColumnNameInRowInSection(String valueName, String columnName, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        WebElement column = waits.getElementWithWaitForElementVisibility(By.xpath(".//th[@scope='col' and contains(.,'"
+                + columnName + "')] | .//th[contains(.,'" + columnName + "')]"));
+
+        int columnNo = section.findElements(By.xpath(".//th[@scope='col' and contains(.,'"
+                + columnName + "')]/preceding-sibling::th | .//th[contains(.,'"
+                + columnName + "')]/preceding-sibling::th")).size() + 1;
+        for (WebElement currentRow : column.findElements(By.xpath("./../following-sibling::tr"))) {
+            String text = currentRow.findElement(By.xpath(".//td[" + columnNo + "]")).getText();
+            assertThat(text.trim()).doesNotContain(valueName);
+        }
+    }
+
+
     @Then("^I see any value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iSeeAnyValueInFieldInRowInSection(String fieldName, String rowNumber, String sectionName)
             throws Throwable {
@@ -2255,15 +2271,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I assert that due date available in Audit Log$")
     public void iAssertThatDueDateAvailableInAuditLog() {
-        String xpath = "//*/tbody/tr/td[@class='ACTION_DATE sorting_1']";
+        String xpath = "//tbody/tr/td[@class='ACTION_DATE sorting_1']";
         waits.waitForElementVisibility(By.xpath(xpath));
         List<WebElement> datetext = driver.findElements(By.xpath(xpath));
         DateFormat dateformat = new SimpleDateFormat("MM/dd/yyyy");
         Date date = new Date();
         String date1 = dateformat.format(date);
-        for (WebElement d : datetext) {
-            if (d.getText().contains(date1)) {
-                assertThat(d.getText().contains(date1)).isTrue();
+        for (WebElement dt : datetext) {
+            if (dt.getText().contains(date1)) {
+                assertThat(dt.getText().contains(date1)).isTrue();
             }
         }
     }
