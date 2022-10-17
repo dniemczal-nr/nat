@@ -1,7 +1,7 @@
 @SNBV8
 @SNBV8_76
 
-Feature: SNBV8-76 - CONF: Rename existing workflow statuses
+Feature: SNBV8-76 - Rename existing workflow statuses
 
   Background:
     Given I open NetReveal Environment

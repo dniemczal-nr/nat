@@ -116,6 +116,15 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
+    @When("^I search for all Cases in Type/Sub-Type \"(.*)\" on All Cases Page$")
+    public void iSearchForAllCasesInTypeSubTypeOnAllCasesPage(String typeSubtype) {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillCaseName("%e%");
+        allCasesPage.openSupplementaryAttributesSection();
+        allCasesPage.selectTypeSubtype(typeSubtype);
+        allCasesPage.clickSearch();
+    }
+
     @When("^I am clicking on Assign To Me text to assign Case on All Cases Page")
     public void iAmClickingOnAssignToMeTextToAssignCaseOnAllCasesPage() {
         allCasesPage.assignToMeCase();
@@ -137,6 +146,12 @@ public class GroupWorkStepDefs {
     public void iSelectTheFirstNotLockedCaseOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstNotLockedCase();
+    }
+
+    @Then("I assert that QA review automated action have changed the Case status to Case QA on All Cases Page")
+    public void iAssertThatQaReviewAutomatedActionHaveChangedTheCaseStatusToCaseQaOnAllCasesPage() {
+        allCasesPage = allCasesPage.initAllCasesPage();
+        allCasesPage.iWaitRefreshAndCheckStatusTenTimesForSeconds("Case QA", "7");
     }
 
     @Then("^I assert that Case with correct ID is displayed on All Cases Page$")
@@ -217,6 +232,12 @@ public class GroupWorkStepDefs {
     public void iSelectTheFirstAvailableCaseOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstAvailableCase();
+    }
+
+    @When("I wait here for unlocking first case on All Cases Page")
+    public void iWaitHereForUnlockingFirstCaseOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.waitForFirstCaseToBeUnlocked();
     }
 
     @When("^I select alert and choose icon link Alert to current Case \\(Mass Action\\)$")
@@ -342,6 +363,12 @@ public class GroupWorkStepDefs {
         allMinorGroupsPage.selectFirstAvailableMinorGroup();
     }
 
+    @When("^I select first available Minor Group that has linked to at least one case$")
+    public void iSelectFirstAvailableMinorGroupThatHasLinkedToAtLeastOneCase() {
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.selectFirstAvailableMinorGroupNameThatHasCaseLinkedTo();
+    }
+
     @When("^I select key action type: \"(.*)\" on Minor Groups Details Page$")
     public void iSelectKeyActionTypeOnMinorGroupsDetailsPage(String action) {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
@@ -438,6 +465,15 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am searching for all alerts with status \"(.*)\" on All Alerts Page$")
+    public void iAmSearchingForAllAlertsWithStatusOnAllAlertsPage(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.openAdditionalAttributesSection();
+        allAlertsPage.selectActiveIncative("Active");
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I navigate to \"(.*)\" tab on Alert Details Page$")
     public void iNavigateToTabOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -448,6 +484,12 @@ public class GroupWorkStepDefs {
     public void iNavigateToTabOnWlmBatchAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.navigateToWlmBatchTab(tabName);
+    }
+
+    @When("^I navigate to \"(.*)\" tab on WLM SL Alert Details Page$")
+    public void iNavigateToTabOnWlmSlAlertDetailsPage(String tabName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.navigateToWlmSlTab(tabName);
     }
 
     @When("^I create a new Task on Alert Details Page$")
@@ -463,6 +505,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isTrue();
+    }
+
+    @Then("^I assert that new Task is created on Case Details Page$")
+    public void iAssertThatNewTaskIsCreatedOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectCaseTaskPresent()).isTrue();
     }
 
     @When("^I access first Task by clicking Task description on Alert Details Page$")
@@ -496,7 +545,7 @@ public class GroupWorkStepDefs {
     @When("^I delete first task using trash icon on Alert Details Page$")
     public void iDeleteFirstTaskUsingTrashIconOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectFirstAvailableTask();
+        alertDetailsManualPage.selectFirstAvailableAndSortTask();
         alertDetailsManualPage.clickTrashIcon();
     }
 
@@ -505,6 +554,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isFalse();
+    }
+
+    @Then("^I assert that task is deleted on Case Details Page$")
+    public void iAssertThatTaskIsDeletedOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isCorrectCaseTaskPresent()).isFalse();
     }
 
     @When("^I navigate to \"(.*)\" Tab in Content Tab on Alert Details Page$")
@@ -563,6 +619,14 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectNotePresent()).isTrue();
     }
 
+    @Then("^I assert that Alert is Excluded on Alert Details Page$")
+    public void iAssertThatAlertIsExcludedOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        alertDetailsManualPage.navigateToWlmSlTab("Audit Log");
+        assertThat(alertDetailsManualPage.isExclusionPresent()).isTrue();
+    }
+
     @When("^I navigate to \"(.*)\" Tab in Subjects Tab on Alert Details Page$")
     public void iNavigateToTabInSubjectsTabOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -576,6 +640,13 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.choosePersonalOptionOfNewAssociatedParty();
     }
 
+    @When("^I create new Personal Associated Party in Subject tab on Case Details Page$")
+    public void iCreateNewPersonalAssociatedPartyInSubjectTabOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickCreateNewAssociatedPartyArrowOnCase();
+        alertDetailsManualPage.choosePersonalOptionOfNewAssociatedPartyOnCase();
+    }
+
     @When("^I fill required fields and save to create a new Personal Associated Party on Alert Details Page$")
     public void iFillRequiredFieldsAndSaveToCreateANewPersonalAssociatedPartyOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -584,7 +655,8 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I assert that Associated Party is created and contains data entered during creation on Alert Details Page$")
-    public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnAlertDetailsPage() {
+    public void iAssertThatAssociatedPartyIsCreatedAndContainsDataEnteredDuringCreationOnAlertDetailsPage()
+            throws InterruptedException {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isAssociatedPartyContainsDataEnteredDuringCreating()).isTrue();
@@ -594,6 +666,48 @@ public class GroupWorkStepDefs {
     public void iSelectFirstAvailableCaseCheckboxOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstAvailableCaseCheckbox();
+    }
+
+    @When("I store first available Case ID on All Cases Page")
+    public void iStoreFirstAvailableCaseIdOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.storeCaseId();
+    }
+
+    @When("I store the Alternative Case ID on Case Details Page")
+    public void iStoreTheAlternativeCaseIdOnCaseDeatialsPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.storeAltCaseId();
+    }
+
+    @When("^I send Notification to \"(.*)\" on All Cases Page$")
+    public void iSendNotificationToOnAllCasesPage(String user) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickSendNotificationIcon();
+        caseDetailsPage.selectUserToWhomNotificationWillBeSent(user);
+        caseDetailsPage.fillNotificationMessage();
+        caseDetailsPage.clickSend();
+    }
+
+    @When("^I store first available Case Name on All Cases Page$")
+    public void iStoreFirstAvailableCaseNameOnAllDetailsPage() {
+        allCasesPage = allCasesPage.initAllCasesPage();
+        allCasesPage.getAvailableCaseName("1");
+    }
+
+    @When("I search for stored Case ID on All Cases Page")
+    public void iSearchForStoredCaseIdOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickClearButton();
+        allCasesPage.fillCaseIdField(allCasesPage.scenarioDataContainer.getValue("caseId"));
+        allCasesPage.clickSearch();
+    }
+
+    @When("I search for stored Alternative Case ID on All Cases Page")
+    public void iSearchForStoredAlternativeCaseIdOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.fillAlternativeCaseIdField(allCasesPage.scenarioDataContainer.getValue("altCaseID "));
+        allCasesPage.clickSearch();
     }
 
     @When("^I link Case to new Minor Group \\(mass action\\) on all Cases Page$")
@@ -686,10 +800,43 @@ public class GroupWorkStepDefs {
         minorGroupDetailsPage.clickFirstUnlinkIcon();
     }
 
+    @When("I unlink all Minor Groups from the Case on Case Details Page")
+    public void iUnlinkAllMinorGroupsFromTheCaseOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAllUnlinkIcons();
+    }
+
+    @When("I unlink all Cases from the Minor Group on Minor Group Details Page")
+    public void iUnlinkAllCasesFromTheMinorGroupOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = minorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.clickAllUnlinkIcons();
+    }
+
+    @When("I link another Case to this Minor Group on Minor Group Details Page")
+    public void iLinkAnotherCaseToThisMinorGroupOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = minorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.clickLinkAnotherCaseToThisMinorGroupButton();
+        minorGroupDetailsPage.fillSearchCaseIdField("*0*");
+        minorGroupDetailsPage.clickSearch();
+        minorGroupDetailsPage.selectFirstAvailableCase();
+    }
+
     @Then("^I assert that Case is unliked from Minor Group in Cases Tab on Minor Group Details Page$")
     public void iAssertThatCaseIsUnlikedFromMinorGroupInCasesTabOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
         assertThat(minorGroupDetailsPage.isCaseLinkedToMinorGroup()).isFalse();
+    }
+
+    @Then("I assert that no Case is linked to the Minor Group on Minor Group Details Page")
+    public void iAssertThatNoCaseIsLinkedToTheMinorGroupOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.isAnyUnlinkIconVisible()).isFalse();
+    }
+
+    @Then("I assert that at least one Case is linked to the Minor Group on Minor Group Details Page")
+    public void iAssertThatAtListOneCaseIsLinkedToTheMinorGroupOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        assertThat(minorGroupDetailsPage.isAnyUnlinkIconVisible()).isTrue();
     }
 
     @Then("^I assert that Card is linked to Case in Cards Tab on Case Details Page$")
@@ -715,6 +862,12 @@ public class GroupWorkStepDefs {
         allCasesPage.clickSearch();
     }
 
+    @When("^I wait for case to be unlocked on Minor Group Details Page")
+    public void iWaitForCaseToBeUnlockedOnMinorGroupDetailsPage() {
+        minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
+        minorGroupDetailsPage.iWaitForCaseToBeUnlocked();
+    }
+
     @When("^I link Case assigned to \"(.*)\" to Existing Minor Group \\(single action\\) on Minor Group Details Page$")
     public void iLinkCaseAssignedToToExistingMinorGroupSingleActionOnMinorGroupDetailsPage(String assignment) {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
@@ -724,6 +877,14 @@ public class GroupWorkStepDefs {
         minorGroupDetailsPage.clickSearch();
         minorGroupDetailsPage.getFirstCaseId();
         minorGroupDetailsPage.selectFirstAvailableCase();
+    }
+
+    @When("^I add a note on All Cases Page \\(mass action\\)$")
+    public void iAddANoteOnAllCasesPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickAddNoteButton();
+        caseDetailsPage.fillRequiredToAddNoteFields();
+        caseDetailsPage.clickSaveNote();
     }
 
     @When("^I search Cases assigned to \"(.*)\" on Minor Group Details Page$")
@@ -1067,21 +1228,36 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I delete first attached document using trash icon on WLM Batch Alert Details Page$")
-    public void iDeleteFirstAttachedDocumentUsingTrashIconOnAlertWlmBatchDetailsPage() {
+    public void iDeleteFirstAttachedDocumentUsingTrashIconOnWlmBatchAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.deleteFirstWlmBatchAttachedDocumentUsingTrashIcon();
+    }
+
+    @When("^I delete first attached document using trash icon on WLM SL Alert Details Page$")
+    public void iDeleteFirstAttachedDocumentUsingTrashIconOnWlmSlAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.deleteFirstWlmSlAttachedDocumentUsingTrashIcon();
     }
 
     @Then("^I assert that remembered document is deleted on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isFalse();
     }
 
     @Then("^I assert that remembered document is deleted on WLM Batch Alert Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentPresent()).isFalse();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        alertDetailsManualPage.navigateToWlmTab("Audit Log");
+        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentRemovedInAudit()).isTrue();
+    }
+
+    @Then("^I assert that remembered document is deleted on WLM SL Alert Details Page$")
+    public void iAssertThatRememberedDocumentIsDeletedOnWlmSlAlertDetailsPage() {
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        alertDetailsManualPage.navigateToWlmSlTab("Audit Log");
+        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentRemovedInAudit()).isTrue();
     }
 
     @When("^I attach document on Alert Details Page$")
@@ -1100,6 +1276,14 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("^I attach document on WLM SL Alert Details Page$")
+    public void iAttachDocumentOnWlmSlAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickWlmSlAttachFileButton();
+        alertDetailsManualPage.fillRequiredToAttachFileFields();
+        alertDetailsManualPage.clickSave();
+    }
+
     @Then("^I assert that remembered document is present on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1112,11 +1296,18 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentPresent()).isTrue();
     }
 
-    @When("^I assign case to user \"(.*)\" \\(mass action\\) on All Cases Page$")
-    public void iAssignCaseToUserMassActionOnAllCasesPage(String user) {
+    @Then("^I assert that remembered document is present on WLM SL Alert Details Page$")
+    public void iAssertThatRememberedDocumentIsPresentOnWlmSlAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isRememberedWlmSlDocumentPresent()).isTrue();
+    }
+
+    @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
+    public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String user, String reason) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickAssignIcon();
-        allCasesPage.selectGroupToWhomCaseWillBeAssigned(user);
+        allCasesPage.selectUserToWhomCaseWillBeAssigned(user);
+        allCasesPage.selectReason(reason);
         allCasesPage.fillCommentField();
         allCasesPage.clickSave();
     }
@@ -1127,10 +1318,10 @@ public class GroupWorkStepDefs {
         assertThat(allCasesPage.isFirstPresentCaseAssignToUser(user)).isTrue();
     }
 
-    @When("^I select group \"(.*)\" to whom the Case will be assigned on Case Details Page$")
-    public void iSelectGroupToWhomTheCaseWillBeAssignedOnCaseDetailsPage(String user) {
+    @When("^I select user \"(.*)\" to whom the Case will be assigned on Case Details Page$")
+    public void iSelectUserToWhomTheCaseWillBeAssignedOnCaseDetailsPage(String user) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.selectGroupToWhomCaseWillBeAssigned(user);
+        caseDetailsPage.selectUserToWhomCaseWillBeAssigned(user);
     }
 
     @Then("^I assert that Case status is assigned to \"([^\"]*)\" on Case Details Page$")
@@ -1160,6 +1351,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is deleted on Case Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isThereSuccessLabel()).isTrue();
         assertThat(caseDetailsPage.isRememberedDocumentPresent()).isFalse();
     }
 
@@ -1250,6 +1442,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectMatchingAlertCheckbox();
     }
 
+    @When("I select first matching Alert checkbox on SL Alert Details Page")
+    public void iSelectFirstMatchingAlertCheckboxOnSlAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectSlMatchingAlertCheckbox();
+    }
+
     @When("^I create a new Task is there is no Task added on Alert Details Page$")
     public void iCreateANewTaskIsThereIsNoTaskAddedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1266,6 +1464,12 @@ public class GroupWorkStepDefs {
     public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmBatchAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.attachWlmBatchDocumentIfThereIsNoAttachmentAdded();
+    }
+
+    @When("^I attach document if there is no attachment added on WLM SL Alert Details Page$")
+    public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmSlAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.attachWlmSlDocumentIfThereIsNoAttachmentAdded();
     }
 
     @When("^I link Customer if there is no Customer linked in Customers Tab on Alert Details Page$")
@@ -1419,8 +1623,8 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isExactStatusPresent(status)).isTrue();
     }
 
-    @Then("I select and submit Reason, PEP-type, select Checkboxes and leave a Comment in the Action Comment page")
-    public void iSelectAndSubmitReasonPepTypeCheckboxesAndComment() {
+    @Then("I select and submit Reason, PEP-type, select Checkboxes and leave a Comment on Action Comment Page")
+    public void iSelectAndSubmitReasonPepTypeSelectCheckboxesAndCommentOnActionCommentPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectTheReason();
         alertDetailsManualPage.selectThePEPType();
@@ -1430,21 +1634,21 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I get Alert ID from main content on Alert Details Page$")
-    public void iGetAlertIDFromMainContentOnAlertDetailsPage() {
+    public void iGetAlertIdFromMainContentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
     @When("I get Alert ID from main content on WLM Alert Details Page")
-    public void iGetAlertIDFromMainContentOnWlmAlertDetailsTab() {
+    public void iGetAlertIdFromMainContentOnWlmAlertDetailsTab() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatWlmAlertDetailsAreDisplayed();
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
     @When("I select key action {string} on WLM Details Page")
-    public void iSelectKeyActionOnWLMDetailsPage(String keyAction) {
+    public void iSelectKeyActionOnWlmDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectKeyActionWlm(keyAction);
     }
@@ -1484,6 +1688,12 @@ public class GroupWorkStepDefs {
     public void iMakeSureThatAlertDetailsInformationAreVisibleOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+    }
+
+    @When("I make sure that Alert Details information are visible on SL Alert Details Page")
+    public void iMakeSureThatAlertDetailsInformationAreVisibleOnSlAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatSlAlertDetailsAreDisplayed();
     }
 
     @Then("I assert that Case with remembered Name is present on Alert Details Page")
@@ -1551,7 +1761,7 @@ public class GroupWorkStepDefs {
 
     @When("I continue linking to existing Case with {string} reason and "
             + "{string} on Alert Details Page")
-    public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason,String actionOnSave) {
+    public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason, String actionOnSave) {
         alertDetailsManualPage.selectReason(reason);
         alertDetailsManualPage.selectPepType("Domestic");
         alertDetailsManualPage.chooseCheckbox("On Sanctions List");
@@ -1575,6 +1785,25 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I continue linking to new S&P Case with action on save {string} on Alert Details Page")
+    public void iContinueLinkingToNewSpCaseWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.chooseCheckbox("On Sanctions List");
+        alertDetailsManualPage.clickSave();
+        alertDetailsManualPage.fillCaseNameField();
+        alertDetailsManualPage.fillDescription();
+        alertDetailsManualPage.clickContinue();
+        alertDetailsManualPage.fillDueDateWithTodayDate();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I choose {string} checkbox on Alert Details Page")
+    public void iChooseCheckboxOnAlertDetailsPage(String checkboxName) {
+        alertDetailsManualPage.chooseCheckbox(checkboxName);
+    }
+
     @When("I continue closing as non suspicious action with action on save {string} on Alert Details Page")
     public void iContinueClosingAsNonSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1593,13 +1822,8 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
-    @When("I continue closing as suspicious action with action on save {string} on Alert Details Page")
-    public void iContinueClosingAsSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String arg0) {
-        //To implement - ISP don't have such action
-    }
-
     @When("I search for all user in the WLM Investigation Group on the User Search page")
-    public void iSearchForAllUserInTheWLMInvestigationGroupOnTheUserSearchPage() {
+    public void iSearchForAllUserInTheWlmInvestigationGroupOnTheUserSearchPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectWmlInvestigationGroup();
         alertDetailsManualPage.clickSearch();
@@ -1621,5 +1845,49 @@ public class GroupWorkStepDefs {
     public void iAssertThatUserIsAssignedCorrectlyOnTheAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.userIsAssignedCorrectly()).isTrue();
+    }
+
+    @When("I confirm by pressing exclude button on Alert Details Page")
+    public void iConfirmByPressingExcludeButtonAlertDetailsPage() {
+        alertDetailsManualPage.clickExcludeButton();
+        alertDetailsManualPage.fillRequiredToExcludeFields();
+        alertDetailsManualPage.clickUniversalNextButton();
+        alertDetailsManualPage.clickUniversalSaveButton();
+    }
+
+    @When("I send Email Report on Email Report page")
+    public void iSendEmailReportOnEmailReportPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.sendGenericEmailReport();
+    }
+
+    @When("I search for the Case with {string} Case status")
+    public void iSearchForTheCaseWithCaseStatus(String caseStatus) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.caseStatusSearch(caseStatus);
+    }
+
+    @When("I select Link to Current Case mass action icon on All Alerts Page")
+    public void iSelectLinkToCurrentCaseMassActionIconOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseLinkAlertToCurentCaseIcon();
+    }
+
+    @When("I select the Alert Details subpage on the Alert Details page")
+    public void iSelectTheAlertDetailsSubpageOnTheAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectAlertDetailsSubpage();
+    }
+
+    @When("I select the Case ID on the Alert Details subpage")
+    public void iSelectTheCaseIdOnTheAlertDetailsSubpage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectCaseIdOnAlertDetailsPage();
+    }
+
+    @When("I assert that linked Alerts status is {string} on Alert Details Page")
+    public void iAssertThatLinkedAlertsStatusIsOnAlertDetailsPage(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isAlertStatusCorrect(status)).isTrue();
     }
 }

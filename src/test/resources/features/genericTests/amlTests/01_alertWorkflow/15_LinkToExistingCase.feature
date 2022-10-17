@@ -1,6 +1,6 @@
-#mvn clean verify -Dcucumber.filter.tags="@15_LinkToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@15_LinkToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-  #todo-not fully ready yet
+  #todo
 
 @AmlSa
 @AmlSaAlerts

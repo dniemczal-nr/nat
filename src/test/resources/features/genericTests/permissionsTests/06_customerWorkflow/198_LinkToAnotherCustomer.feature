@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_198_LinkToAnotherCustomer
 
 Feature: Permissions - 198 - Customer - Link To Another Customer
@@ -13,7 +14,7 @@ Feature: Permissions - 198 - Customer - Link To Another Customer
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Customers" tab in Subject tab on Customer Details Page

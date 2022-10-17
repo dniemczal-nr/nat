@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_084_LinkACustomerToNewCase
 
 Feature: Permissions - 084 - Case - Link Customer To New Case
@@ -13,7 +14,7 @@ Feature: Permissions - 084 - Case - Link Customer To New Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "Cases" tab on Customer Details Page

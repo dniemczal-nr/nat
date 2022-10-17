@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
+@All
 @GEN_169_EditMinorGroup
 
 Feature: Permissions - 169 - Minor Groups - Edit Minor Group

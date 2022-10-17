@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_154_AddTask
 
 Feature: Permissions - 154 - Case - Add Task

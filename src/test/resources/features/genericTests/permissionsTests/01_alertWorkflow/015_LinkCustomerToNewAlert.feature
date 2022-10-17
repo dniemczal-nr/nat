@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_015_LinkCustomerToNewAlert
 
 Feature: Permissions - 015 - Alert - Link Customer To New Alert
@@ -13,7 +14,7 @@ Feature: Permissions - 015 - Alert - Link Customer To New Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     And I link Customer to new Alert on Customer Details Page

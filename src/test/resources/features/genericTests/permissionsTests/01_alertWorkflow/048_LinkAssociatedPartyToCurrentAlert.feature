@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
+@All
 @GEN_048_LinkAssociatedPartyToCurrentAlert
 @ignore
 
@@ -16,7 +17,7 @@ Feature: Permissions - 048 - Alert - Link Associated Party To Current Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts on All Alerts Page
+    And I am searching for all alerts with status "Active" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
@@ -28,9 +29,6 @@ Feature: Permissions - 048 - Alert - Link Associated Party To Current Alert
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Alert Details Page
     Then I assert that remembered Associated Party is present on Alert Details Page
-    When I select remembered Associated Party on Alert Details Page
-    And I navigate to "Alerts" tab on Associated Party Details Page
-    Then I assert that Alert with remembered id is present on Associated Party Details Page
 
     Examples:
       | user  |

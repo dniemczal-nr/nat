@@ -4,6 +4,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_145_ChangeRelationshipTypeOfEmployeeToCase
 @ignore
 

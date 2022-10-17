@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
+@All
 @GEN_167_AssignMinorGroup
 
 Feature: Permissions - 167 - Minor Groups - Assign Minor Group Single Action

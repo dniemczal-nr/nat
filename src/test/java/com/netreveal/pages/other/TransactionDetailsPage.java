@@ -126,7 +126,6 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
             String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                     + scenarioDataContainer.getValue("caseName") + "')]";
             waits.waitForElementVisibility(firstEntityRow);
-            System.out.println(path);
             found = utils.isElementPresent(By.xpath(path));
 
             if (found) {
@@ -140,7 +139,6 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
         String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                 + scenarioDataContainer.getValue("caseName") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
-        System.out.println(path);
         found = utils.isElementPresent(By.xpath(path));
         return found;
     }

@@ -1,8 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_195_ChangeRelationshipTypeOfCustomerToCustomer" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_195_ChangeRelationshipTypeOfCustomerToCustomer
+@ignore
 
 
 Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to Customer
@@ -14,7 +16,7 @@ Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Customers" tab in Subject tab on Customer Details Page

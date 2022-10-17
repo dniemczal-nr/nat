@@ -1,7 +1,7 @@
 @SNBV8
 @SNBV8_86
 
-Feature: SNBV8-86  - CONF: Rename existing Workflow actions
+Feature: SNBV8-86 - CONF: Rename existing Workflow actions
 
   Background:
     Given I open NetReveal Environment

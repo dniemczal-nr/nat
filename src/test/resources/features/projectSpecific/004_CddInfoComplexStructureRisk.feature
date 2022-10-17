@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@PRO_004_CddInfoComplexStructureRisk" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
-@NetRevealGenericPermissionsCdd
+@NetRevealProjectSpecific
+@All
+@NetRevealProjectSpecificCdd
 @PRO_004_CddInfoComplexStructureRisk
 @screenshot
 

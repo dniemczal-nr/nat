@@ -83,7 +83,7 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
             map.put("Reason", driver.findElement(By.xpath(
                     "(//td[contains(@class, 'WLM_reason')])[" + i + "]")).getText());
 
-            map.put("Status", driver.findElement(By.xpath(
+            map.put("", driver.findElement(By.xpath(
                     "(//td[contains(@class, 'WLM_StatusName')])[" + i + "]")).getText());
 
             listOfMaps.add(map);

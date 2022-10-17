@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
+@All
 @GEN_148_Email
 
 Feature: Permissions - 148 - Case - Email

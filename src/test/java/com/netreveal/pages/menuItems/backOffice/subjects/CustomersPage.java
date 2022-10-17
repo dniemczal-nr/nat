@@ -34,8 +34,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//input[contains(@id,'Score')]")
+    @FindBy(xpath = "//input[contains(@name,'SCORE')]")
     private WebElement scoreField;
+
+    @FindBy(xpath = "//input[contains(@name,'DUE_DATE')]")
+    private WebElement dueDate;
 
     @FindBy(xpath = "//a[contains(@id,'back')]/img")
     private WebElement goBackButton;
@@ -91,11 +94,75 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
+    @FindBy(xpath = "//select[contains(@name,'CUSTOMER_TYPE_CODE')]")
+    private WebElement customerTypeSelect;
+
+    @FindBy(xpath = "//select[contains(@name,'PARTNER_TYPE')]")
+    private WebElement partnerTypeSelect;
+
+    @FindBy(xpath = "//select[contains(@name,'ORGUNIT_ID')]")
+    private WebElement organizationUnitSelect;
+
+    @FindBy(xpath = "//a[contains(@id,'CustAttributes')]")
+    private WebElement supplementaryAttributesLabel;
+
+    @FindBy(xpath = "//select[contains(@name,'CUSTOMER_CATEGORY_CODE')]")
+    private WebElement customerCategorySelect;
+
     public void findCustomerById(String customerId) {
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
         searchButton.click();
+    }
+
+    public void findCustomerByIdAndType(String customerId, String customerType, String customerCategoryType) {
+        waits.waitForElementVisibility(customerIdField);
+        expandSupplementaryAttributesLabel();
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        utils.selectElementByVisibleText(customerTypeSelect, customerType);
+        utils.selectElementByVisibleText(customerCategorySelect, customerCategoryType);
+        searchButton.click();
+    }
+
+    public void findCustomerByIdAndPartnerTypeAndCategory(String customerId, String customerType, String partnerType,
+                                                          String customerCategoryType) {
+        waits.waitForElementVisibility(customerIdField);
+        expandSupplementaryAttributesLabel();
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        utils.selectElementByVisibleText(customerTypeSelect, customerType);
+        utils.selectElementByVisibleText(partnerTypeSelect, partnerType);
+        utils.selectElementByVisibleText(customerCategorySelect, customerCategoryType);
+        searchButton.click();
+    }
+
+    public void findCustomerByIdAndTypeAndUnit(String customerId, String customerType, String partnerType,
+                                               String organizationUnit) {
+        waits.waitForElementVisibility(customerIdField);
+        expandSupplementaryAttributesLabel();
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        utils.selectElementByVisibleText(customerTypeSelect, customerType);
+        utils.selectElementByVisibleText(partnerTypeSelect, partnerType);
+        utils.selectElementByVisibleText(organizationUnitSelect, organizationUnit);
+        searchButton.click();
+    }
+
+    public void findCustomerByPartnerType(String customerId, String partnerType) {
+        waits.waitForElementVisibility(customerIdField);
+        expandSupplementaryAttributesLabel();
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        utils.selectElementByVisibleText(partnerTypeSelect, partnerType);
+        searchButton.click();
+    }
+
+    private void expandSupplementaryAttributesLabel() {
+        if (!customerCategorySelect.isDisplayed()) {
+            supplementaryAttributesLabel.click();
+        }
     }
 
     public void accessFirstAvailableCustomer() {
@@ -195,6 +262,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        dueDate.sendKeys(utils.getSampleDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -212,6 +280,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        clickContinue();
+        dueDate.sendKeys(utils.getSampleDueDate());
+        clickSave();
     }
 
     public void clickSave() {
@@ -245,5 +316,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void selectFirstCase() {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
+    }
+
+    public void getSecondCaseName() {
+        waits.waitForElementVisibility(caseNameField);
+        String caseName = caseNameField.getAttribute("value");
+        scenarioDataContainer.putValue("caseNameDetails", caseName);
     }
 }

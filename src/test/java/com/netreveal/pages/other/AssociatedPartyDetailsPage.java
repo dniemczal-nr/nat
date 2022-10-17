@@ -28,7 +28,13 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//input[contains(@id,'ArrestDetails_ChargeOffence')]")
     private WebElement chargedOffenceField;
 
+    @FindBy(xpath = "//input[contains(@id,'AssocPartyOccupation')]")
+    private WebElement chargedOccupationField;
+
     @FindBy(xpath = "//span[contains(@id,'AssociatedInformation')][contains(text(),'Save')]")
+    private WebElement saveInformationButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AssociatedPartyDetails')][contains(text(),'Save')]")
     private WebElement saveAssociatedInformationButton;
 
     @FindBy(xpath = "//span[contains(text(),'Edit Arrest Details')]")
@@ -67,7 +73,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//input[contains(@id,'Alert_Score')]")
+    @FindBy(xpath = "//input[contains(@name,'ALERT_SCORE')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "(//span[contains(@class,'AssociatedPartySummary_SummaryFor')])[2]")
@@ -325,6 +331,12 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//div[contains(@class, 'dataTables_processing')]")
     private WebElement processingField;
 
+    @FindBy(xpath = "//input[contains(@name, 'DUE_DATE')]")
+    private WebElement dueDateField;
+
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    private WebElement workflowActionCompletedLabel;
+
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
         return new AssociatedPartyDetailsPage().get();
     }
@@ -352,7 +364,17 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
+    public void fillDueDateField() {
+        waits.waitForElementVisibility(dueDateField);
+        dueDateField.clear();
+        dueDateField.sendKeys(utils.getSampleDueDate());
+    }
+
     public void clickSaveInformationButton() {
+        waits.waitForElementToBeClickableAndClick(saveInformationButton);
+    }
+
+    public void clickSaveAssociatedPartyInformationButton() {
         waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
     }
 
@@ -369,6 +391,14 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         chargedOffenceField.clear();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         chargedOffenceField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+    }
+
+    public void updateOccupationField() {
+        waits.waitForElementVisibility(chargedOccupationField);
+        chargedOccupationField.clear();
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        chargedOccupationField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
@@ -417,7 +447,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public boolean isCorrectAssociatedPartyNamePresent() {
         String path = "//span[contains(@class,'AssocPartyName')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        System.out.println(path);
         waits.waitForElementToBeClickable(associatedPartySummary);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -457,6 +486,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         descriptionField.sendKeys(uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        dueDateField.sendKeys(utils.getSampleDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -479,7 +509,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
-        System.out.println(path);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -495,6 +524,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        clickContinue();
+        dueDateField.sendKeys(utils.getSampleDueDate());
+        clickSave();
     }
 
     public void clickContinue() {
@@ -507,15 +539,12 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public boolean isRememberedCaseNamePresent() {
         String caseName = scenarioDataContainer.getValue("caseName");
-        System.out.println(caseName);
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
             String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + displayedCaseName + "')]";
-            System.out.println(path);
             return utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + caseName + "')]";
-            System.out.println(path);
             return utils.isElementPresent(By.xpath(path));
         }
     }
@@ -614,6 +643,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String path = "//td[contains(@class,'docName')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("documentName") + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isWorkflowActionCompletedLabelPresent() {
+        return utils.isElementPresent(workflowActionCompletedLabel);
     }
 
     public void attachDocumentIfThereIsNoAttachmentAdded() {

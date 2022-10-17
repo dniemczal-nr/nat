@@ -1,7 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_201_RemoveCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#not in the scope
+
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
+@All
 @GEN_201_RemoveCustomerAssociatedPartyLink
 
 Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
@@ -13,7 +16,7 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Associated Parties" tab in Subject tab on Customer Details Page

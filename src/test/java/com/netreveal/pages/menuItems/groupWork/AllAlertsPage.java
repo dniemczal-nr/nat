@@ -33,6 +33,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
     private WebElement typeSubTypeDropDown;
 
+    @FindBy(xpath = "//select[contains(@id,'RISK')]")
+    private WebElement riskDropDown;
+
     @FindBy(xpath = "//select[contains(@id,'SOURCE_SYSTEM')]")
     private WebElement alertSourceDropDown;
 
@@ -42,13 +45,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@id,'SupplementaryAttributes')]")
     private WebElement supplementaryAttributesLabel;
 
+    @FindBy(xpath = "//a[contains(@id,'LinkedTo')]")
+    private WebElement linkedToLabel;
+
     @FindBy(xpath = "//input[contains(@id,'CreatedBetween__FROM')]")
     private WebElement dateFrom;
 
     @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
     private WebElement assignedToField;
 
-    @FindBy(xpath = "//input[contains(@id,'SearchAlertId')]")
+    @FindBy(xpath = "//input[contains(@id,'Search_AlertID') or contains(@id, 'SearchAlertId')]")
     private WebElement searchAlertId;
 
     @FindBy(xpath = "//span[contains(text(),'+/- Columns')]")
@@ -56,6 +62,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
     private WebElement activeFlag;
+
+    @FindBy(xpath = "//input[contains(@id, 'SearchCaseId')]")
+    private WebElement searchCaseIdInput;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement processingField;
@@ -77,6 +86,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
     private WebElement customerRiskRateFilterCell;
+
+    @FindBy(xpath = "//input[contains(@id, 'SearchCustomerId')]")
+    private WebElement mainCustomerId;
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
@@ -236,11 +248,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         assignedToField.clear();
                         assignedToField.sendKeys(allAlerts.getAssignedTo());
                         break;
+                    case "Main Customer Id":
+                        waits.waitForElementVisibility(mainCustomerId);
+                        mainCustomerId.clear();
+                        mainCustomerId.sendKeys(allAlerts.getAssignedTo());
+                        break;
                     default:
                         break;
                 }
             }
         }
+    }
+
+    public void expandAllSearchFilters() {
+        expandLinkedToLabel();
+        expandSupplementaryAttributesLabel();
     }
 
     public void fillDateFromField(String date) {
@@ -251,6 +273,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillSearchAlertIdField(String id) {
         searchAlertId.clear();
         searchAlertId.sendKeys(id);
+    }
+
+    public void fillSearchMainCustomerIdField(String id) {
+        mainCustomerId.clear();
+        mainCustomerId.sendKeys(id);
+    }
+
+    public void fillActiveInactiveField(String activeInactive) {
+        waits.waitForElementVisibility(activeFlag);
+        utils.selectElementByVisibleText(activeFlag, activeInactive);
+    }
+
+    public void fillSubTypeField(String type) {
+        waits.waitForElementVisibility(typeSubTypeDropDown);
+        selectElementByVisibleText(typeSubTypeDropDown, type);
     }
 
     public void clickColumnIfNotSelectedOnPlusMinusDropdown(String column) {
@@ -323,6 +360,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         utils.selectElementByVisibleText(alertStatus, status);
     }
 
+    public void selectActiveIncative(String status) {
+        String path = "//select[@id=\"EIM_AlertsSearch__ACTIVE_FLAG\"]/option[contains(text(),\'" + status + "\')]";
+        waits.waitForElementToBeClickable(activeFlag);
+        utils.selectElementByVisibleText(activeFlag, status);
+    }
+
+    public void selectAlertInStatus(String status) {
+        String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\'" + status + "\')]";
+        waits.waitForElementToBeClickable(alertStatus);
+        utils.selectElementByVisibleText(alertStatus, status);
+    }
+
     public void openAdditionalAttributesSection() {
         if (!activeFlag.isDisplayed()) {
             supplementaryAttributesLabel.click();
@@ -377,7 +426,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     private void expandSupplementaryAttributesLabel() {
         if (!activeFlag.isDisplayed()) {
-            supplementaryAttributesLabel.click();
+            waits.waitForElementToBeClickableAndClick(supplementaryAttributesLabel);
+            waits.waitForElementVisibility(activeFlag);
+        }
+    }
+
+    private void expandLinkedToLabel() {
+        if (!searchCaseIdInput.isDisplayed()) {
+            waits.waitForElementToBeClickableAndClick(linkedToLabel);
+            waits.waitForElementVisibility(searchCaseIdInput);
         }
     }
 
@@ -458,10 +515,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(firstAvailableAlert);
     }
 
+    public void selectFirstAvailableAlertWaitingForSeconds(int seconds) {
+        waits.waitForElementToBeClickable(firstAvailableAlert, seconds);
+        firstAvailableAlert.click();
+    }
+
     public void openFirstNotLockedAlert() {
         By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
                 + "'ALERT_IDENTIFIER')]/a)[1]");
-        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'AlertsSearchResults')]//tbody//tr[not(child::td"
+        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
                 + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
 
         waits.waitForElementToBeClickable(firstAlert);

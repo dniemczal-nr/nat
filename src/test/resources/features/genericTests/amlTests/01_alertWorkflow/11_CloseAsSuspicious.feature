@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@11_CloseAsSuspicious" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dwebdriver.chrome.driver="C:/WebDrivers/chromedriver89.exe"
+#mvn clean verify -Dcucumber.filter.tags="@11_CloseAsSuspicious" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
 @AmlSaAlerts
@@ -22,7 +22,6 @@ Feature: AML - 011 - Alert - Close an Alert as suspicious
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
     And I select key action "Close as Suspicious" on Alert Details Page
-    And I continue closing as suspicious action with action on save "" on Alert Details Page
     Then I assert that Alert status is "Closed Suspicious" on Alert Details Page
 
     Examples:
