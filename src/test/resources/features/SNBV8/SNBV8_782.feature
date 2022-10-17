@@ -1,0 +1,23 @@
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8_782" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@SNBV8
+@SNBV8_782
+
+Feature: SNBV8-782 - All of WLM Lists selected customer will have alerting subject records in Alerting Subject
+
+  Scenario Outline: All of WLM Lists selected customer will have alerting subject records in Alerting Subject
+    Given I open NetReveal Environment
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->Alerting Subjects"
+    And I enter value: "<CustName>" to text field with Id: "EIM_AlertingSubjects_interactiveListTable_EIM_AlertingSubjects_Name_filterCell_0"
+    And I wait here for: "1" seconds
+    Then I see value: "<CustName>" in field: " SUBJECT_NAME"
+
+    Examples:
+      | users | CustName       |
+      | admin | Jack Davidson  |
+      | admin | David Alexson  |
+      | admin | John White     |
+      | admin | Tamara FROLOVA |
+      | admin | John BILLANY   |
