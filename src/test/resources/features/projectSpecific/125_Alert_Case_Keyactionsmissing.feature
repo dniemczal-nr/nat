@@ -17,7 +17,7 @@ Feature: Project Specific - 125 - Alert/Case Key actions missing
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I enter value: "<id>" to text field with Id: "EIM_SearchCase_1__EIM_SearchCaseIdentifier_4"
-    And I am searching for all Cases in status "<status id>" on All Cases Page
+    And I click element by id: "EIM_SearchOtherAttributes"
     And I select value: "<domain id>" from dropdown list with name: "DOMAIN_ID"
     And I select the first not locked Case on All Cases Page
     Then I see link with text: "<key actions>"

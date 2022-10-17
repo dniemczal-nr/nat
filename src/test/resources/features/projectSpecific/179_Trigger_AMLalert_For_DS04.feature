@@ -29,5 +29,5 @@ Feature: Project Specific - 179 - Trigger an AML alert for DS04
     Then I see text: "DS04-Property monthly refund - High Risk country" in : " REASON_NAME"
 
     Examples:
-      | user  | id                     | alert id        |
-      | admin | ACN-CUST-TM_V01-00012% | A20220805309360 |
+      | user  | id                    | alert id        |
+      | admin | ACN-CUST-TM_V01-00012 | A20220805309360 |
