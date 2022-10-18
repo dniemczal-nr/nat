@@ -290,7 +290,7 @@ public class Queries {
 
     public void waitForCustomerWithSourceUniqueIdFromCustomersTable(String customerId) {
         await()
-                .atMost(5, TimeUnit.MINUTES)
+                .atMost(2, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
                 .until(() -> getNumberOfCustomersWithSourceUniqueIdFromCustomersTable(customerId) > 0);
@@ -316,7 +316,7 @@ public class Queries {
 
     public void waitForAccountWithSourceUniqueIdFromAccountsTable(String accountId) {
         await()
-                .atMost(5, TimeUnit.MINUTES)
+                .atMost(2, TimeUnit.MINUTES)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(5, TimeUnit.MINUTES)
                 .until(() -> getNumberOfAccountsWithSourceUniqueIdFromCustomersTable(accountId) > 0);
