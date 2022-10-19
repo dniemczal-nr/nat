@@ -2350,14 +2350,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I select first checkbox on Outcome And Reason for SAN and PEP$")
     public void iSelectFirstCheckboxOnOutcomeReason() throws Throwable {
-        String xpath = "(//table//tr/td//label[contains(@class,'checkbox')])[2]";
+        String xpath = "(//tr[contains(@id,'SimplyOutcomeAndReason')]/td/label[(contains(@class,'checkbox'))])[1]";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
 
     @When("^I select multiple checkbox on Outcome And Reason for SAN and PEP$")
     public void iSelectMultipleCheckboxOnOutcomeReason() throws Throwable {
-        String xpath = "(//table//tr/td//label[contains(@class,'checkbox')])[1]";
+        String xpath = "//table[contains(@id,'SimplyOutcomeAndReason')]//th/label[(contains(@class,'checkbox'))]";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
