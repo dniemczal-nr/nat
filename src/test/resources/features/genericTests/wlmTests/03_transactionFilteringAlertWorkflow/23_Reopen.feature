@@ -2,7 +2,7 @@
 
  @Wlm
  @WlmCases
- @WlmSanAndPep
+ @WlmTf
  @23_ReopenCase
  @TESTAUTOAI-682
 
