@@ -31,10 +31,10 @@ Feature: Project Specific - 154 - QC CDD Alert - updates to Assign workflow acti
     And I click on link navigate to Page
     And I select value: "Recommend to Reject - Alert to be referred for further investigation" from dropdown list with name: "REASON_CODE"
     And I click element by id: "Save"
-    Then I see notification text: "There were validation errors" in : "ab-notification error"
+    Then I see notification text: "There were validation errors" in: "ab-notification error"
     When I enter value: "test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
     And I click element by id: "Save"
-    Then I see notification text: "Workflow action completed" in : "ab-notification success"
+    Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click icon button with hint: "Alert Audit Log"
     Then I see text: "Assign" in : " ACTION_RESOURCE_KEY"
     And I see text: "<performed by>" in : " PERFORMED_BY"

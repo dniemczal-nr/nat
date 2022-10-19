@@ -2163,7 +2163,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
     }
 
-    @When("^I see notification text: \"(.*)\" in : \"(.*)\"$")
+    @When("^I see notification text: \"(.*)\" in: \"(.*)\"$")
     public void iSeeNotificationTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//div[contains(@class,'" + sectionName + "')][contains(text(),'" + text + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));

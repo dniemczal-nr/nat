@@ -26,7 +26,7 @@ Feature: Project Specific - 164 - Recommend to Reject and Close Reject test
     Then I see link with text: "<key actions>"
     And I see link with text: "<status action>"
     When I click element by text: "<status action>"
-    Then I see notification text: "Cannot perform this action" in : "ab-notification warning"
+    Then I see notification text: "Cannot perform this action" in: "ab-notification warning"
 
     Examples:
       | user         | id    | status action | status              | key actions                      |

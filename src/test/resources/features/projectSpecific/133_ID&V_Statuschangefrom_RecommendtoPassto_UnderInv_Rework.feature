@@ -26,7 +26,7 @@ Feature: Project Specific - 133 - Status change from Recommend to Pass/Fail to U
     And I select value: "Additional Investigation Required" from dropdown list with name: "REASON_CODE"
     And I enter value: "test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
     And I click element by id: "Save"
-    Then I see notification text: "Workflow action completed" in : "ab-notification success"
+    Then I see notification text: "Workflow action completed" in: "ab-notification success"
 
     Examples:
       | user  | id           | keyactions                     | reworkid                      |
