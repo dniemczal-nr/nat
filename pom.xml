@@ -21,7 +21,7 @@
     <properties>
         <!-- Versions need to match those in Frameworkium-core -->
         <aspectj.version>1.9.4</aspectj.version>
-        <allure.version>2.13.6</allure.version>
+        <allure.version>2.19.0</allure.version>
         <cucumber.version>6.8.0</cucumber.version>
         <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
         <threads>1</threads>
