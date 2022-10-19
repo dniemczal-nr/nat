@@ -74,14 +74,14 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click button with label: "Save"
     When I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
     And I wait here for: "5" seconds
-    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
-      | Status       | Close Requested     |
-    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
-      | Status       | Match Requested     |
-    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
-      | Status       | Matched             |
-    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
-      | Status       | Closed             |
+#    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+#      | Status       | Close Requested     |
+#    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+#      | Status       | Match Requested     |
+#    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+#      | Status       | Matched             |
+#    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+#      | Status       | Closed             |
 
     Examples:
       | Source        |
