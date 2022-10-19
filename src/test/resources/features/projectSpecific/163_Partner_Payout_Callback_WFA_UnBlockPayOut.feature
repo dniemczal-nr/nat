@@ -33,8 +33,8 @@ Feature: Project Specific - 163 - Partner payout callback - WFA Un-Block Pay-Out
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     And I see value: "Unblock Requested" in field: "pairRight fieldspan_EIMBHFS_BlockUnblockStatus "
     When I click on link with text: "Audit Log"
-    Then I see text: "Unblock Payout - Other" in : " REASON_RESOURCE_KEY"
-    And I see text: "Un-Block Pay-Out" in : " ACTION_RESOURCE_KEY"
+    Then I see text: "Unblock Payout - Other" in: " REASON_RESOURCE_KEY"
+    And I see text: "Un-Block Pay-Out" in: " ACTION_RESOURCE_KEY"
     When I click on link with text: "Summary"
     And I click on link with text: "Partner"
     And I click element by text: "Un-Block Pay-Out"
@@ -44,8 +44,8 @@ Feature: Project Specific - 163 - Partner payout callback - WFA Un-Block Pay-Out
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     And I see value: "Unblock Requested" in field: "pairRight fieldspan_EIMBHFS_BlockUnblockStatus "
     When I click on link with text: "Audit Log"
-    Then I see text: "Unblock Payout - Investigation Complete" in : " REASON_RESOURCE_KEY"
-    And I see text: "Un-Block Pay-Out" in : " ACTION_RESOURCE_KEY"
+    Then I see text: "Unblock Payout - Investigation Complete" in: " REASON_RESOURCE_KEY"
+    And I see text: "Un-Block Pay-Out" in: " ACTION_RESOURCE_KEY"
 
     Examples:
       | user         | customerType | customer category |

@@ -38,10 +38,10 @@ Feature: Project Specific - 167 - Recommend to Fail - 'Fail - customer to resubm
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click icon button with hint: "Alert Audit Log"
-    Then I see text: "Recommend to Fail" in : " ACTION_RESOURCE_KEY"
-    And I see text: "<value>" in : " FROM_STATUS_RESOURCE_KEY"
-    And I see text: "Recommend to Fail" in : " TO_STATUS_RESOURCE_KEY"
-    And I see text: "Fail-customer to resubmit both ID&V and POA" in : " REASON_RESOURCE_KEY"
+    Then I see text: "Recommend to Fail" in: " ACTION_RESOURCE_KEY"
+    And I see text: "<value>" in: " FROM_STATUS_RESOURCE_KEY"
+    And I see text: "Recommend to Fail" in: " TO_STATUS_RESOURCE_KEY"
+    And I see text: "Fail-customer to resubmit both ID&V and POA" in: " REASON_RESOURCE_KEY"
 
     Examples:
       | user  | id | value               | text                             | assignid                  |

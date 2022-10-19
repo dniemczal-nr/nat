@@ -24,11 +24,11 @@ Feature: Project Specific - 132 - QA2-8.3: "CFG-81002 unable to determine the ro
     And I clear and enter with alertid: "R"
     Then I see links with title: "Alert Identifier"
     When I click on link with text: "Open CDD/KYC Alerts"
-    And I see text: "CDD - Customer Acceptance" in : " DOMAIN_CODE"
+    And I see text: "CDD - Customer Acceptance" in: " DOMAIN_CODE"
     Then I see links with title: "Alert Identifier"
     When I click on link with text: "Open WLM Alerts"
     Then I see links with title: "Alert Identifier"
-    And I see text: "Sanctions & PEP" in : " DOMAIN_CODE"
+    And I see text: "Sanctions & PEP" in: " DOMAIN_CODE"
 
     Examples:
       | user  | screen | id        |

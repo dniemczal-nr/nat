@@ -23,10 +23,10 @@ Feature: Project Specific - 190 - Detection Scenario - Large Deposits Into A New
     And I click on link with text: "Alerts"
     And I clear field Alert Identifier
     And I clear and enter with alertid: "A20220921348996"
-    Then I see text: "AML - Suspicious Activity" in : " DOMAIN_CODE"
+    Then I see text: "AML - Suspicious Activity" in: " DOMAIN_CODE"
     When I click on link with text: "A20220921348996"
     And I enter value: "DS02 Large deposits into a new account" to filter field: "AlertDetDetailsScenarioName_filterCell_0"
-    Then I see text: "DS02 Large deposits into a new account" in : " REASON_NAME"
+    Then I see text: "DS02 Large deposits into a new account" in: " REASON_NAME"
 
     Examples:
       | user  | id                  |

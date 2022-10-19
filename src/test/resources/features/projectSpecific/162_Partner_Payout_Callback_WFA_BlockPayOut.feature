@@ -34,9 +34,9 @@ Feature: Project Specific - 162 - Partner payout callback - WFA Block Pay-Out
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     And I see value: "Block Requested" in field: "pairRight fieldspan_EIMBHFS_BlockUnblockStatus "
     When I click on link with text: "Audit Log"
-    Then I see text: "Block Payout - Other" in : " REASON_RESOURCE_KEY"
-    And I see text: "Block Pay-Out" in : " ACTION_RESOURCE_KEY"
-    And I see text: "test" in : " COMMENT_TEXT"
+    Then I see text: "Block Payout - Other" in: " REASON_RESOURCE_KEY"
+    And I see text: "Block Pay-Out" in: " ACTION_RESOURCE_KEY"
+    And I see text: "test" in: " COMMENT_TEXT"
     When I click on link with text: "Summary"
     And I click on link with text: "Partner"
     And I click element by text: "Block Pay-Out"
@@ -46,8 +46,8 @@ Feature: Project Specific - 162 - Partner payout callback - WFA Block Pay-Out
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     And I see value: "Block Requested" in field: "pairRight fieldspan_EIMBHFS_BlockUnblockStatus "
     When I click on link with text: "Audit Log"
-    Then I see text: "Block Payout - EDD Required" in : " REASON_RESOURCE_KEY"
-    And I see text: "Block Pay-Out" in : " ACTION_RESOURCE_KEY"
+    Then I see text: "Block Payout - EDD Required" in: " REASON_RESOURCE_KEY"
+    And I see text: "Block Pay-Out" in: " ACTION_RESOURCE_KEY"
 
     Examples:
       | user         | customerType | customer category |

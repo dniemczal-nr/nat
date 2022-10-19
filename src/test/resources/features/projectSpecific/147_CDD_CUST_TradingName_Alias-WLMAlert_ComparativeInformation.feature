@@ -25,7 +25,7 @@ Feature: Project Specific - 147 - CDD_CUST_TradingName/Alias-WLMAlert_Comparativ
     And I click on link in row: "1" in field " ALERT_IDENTIFIER" in section id: "EIMBHFS_CustomerAlerts_AllAlerts_interactiveListTable_wrapper"
     Then I see link with text: "Assemble and View Alert Information"
     And I see link with text: "Comparative Information for Watchlist Entry ID"
-    And I see text: "Trading Name/Alias" in : "cell_WLMBHFS_EntityFields_v47"
+    And I see text: "Trading Name/Alias" in: "cell_WLMBHFS_EntityFields_v47"
 
     Examples:
       | user  | id                |

@@ -23,10 +23,10 @@ Feature: Project Specific - 187 - DS08 triggered when 3 conditions are met
     And I click on link with text: "Alerts"
     And I clear field Alert Identifier
     And I clear and enter with alertid: "A20220915343905"
-    Then I see text: "AML - Suspicious Activity" in : " DOMAIN_CODE"
+    Then I see text: "AML - Suspicious Activity" in: " DOMAIN_CODE"
     When I click on link with text: "A20220915343905"
     And I enter value: "DS08-Refund Ratio" to filter field: "AlertDetDetailsScenarioName_filterCell_0"
-    Then I see text: "DS08-Refund Ratio" in : " REASON_NAME"
+    Then I see text: "DS08-Refund Ratio" in: " REASON_NAME"
 
     Examples:
       | user  | id                       |

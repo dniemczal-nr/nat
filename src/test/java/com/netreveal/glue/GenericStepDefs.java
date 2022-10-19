@@ -2147,7 +2147,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^I see text: \"(.*)\" in : \"(.*)\"$")
+    @When("^I see text: \"(.*)\" in: \"(.*)\"$")
     public void iSeeTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//table/tbody//tr"
                 + "/td[@class='" + sectionName + "' and text()='" + text + "'] |"
@@ -2300,7 +2300,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I enter double quotes value: \"(.*)\" to text field with Id : \"(.*)\"$")
+    @When("^I enter double quotes value: \"(.*)\" to text field with Id: \"(.*)\"$")
     public void iEnterDoubleQuoteValueToTextFieldWithId(String value, String fieldId) throws Throwable {
         waits.waitForElementVisibility(By.id(fieldId));
         driver.findElement(By.id(fieldId)).clear();

@@ -30,10 +30,10 @@ Feature: Project Specific - 105 - ID&V Workflows: Status change from New to Unde
     And I click element by id: "back"
     When I select assign to "Assign to me" whom the alert will be assigned to from table
     And I click icon button with hint: "Alert Audit Log"
-    Then I see text: "Assign To Me" in : " ACTION_RESOURCE_KEY"
-    And I see text: "<performed by>" in : " PERFORMED_BY"
-    And I see text: "New" in : " FROM_STATUS_RESOURCE_KEY"
-    And I see text: "Under Investigation" in : " TO_STATUS_RESOURCE_KEY"
+    Then I see text: "Assign To Me" in: " ACTION_RESOURCE_KEY"
+    And I see text: "<performed by>" in: " PERFORMED_BY"
+    And I see text: "New" in: " FROM_STATUS_RESOURCE_KEY"
+    And I see text: "Under Investigation" in: " TO_STATUS_RESOURCE_KEY"
 
     Examples:
       | user               | id | performed by       |

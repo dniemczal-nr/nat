@@ -20,7 +20,7 @@ Feature: Project Specific - 144 - CDD_CUST_Summary_Alias -Personal
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     Then I see value: "<partnerType>" in field: "ab-value ab-read-only ab-text-field"
-    And I see text: "Alias" in : "pairLeft captionspan_EIMBHFS_Alias_CP"
+    And I see text: "Alias" in: "pairLeft captionspan_EIMBHFS_Alias_CP"
 
     Examples:
       | user  | customerType | partnerType | customerCategory |

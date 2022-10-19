@@ -33,10 +33,10 @@ Feature: Project Specific - 111 - ID&V Workflows: Status change from Recommend t
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click icon button with hint: "Alert Audit Log"
-    Then I see text: "Recommend to Pass" in : " ACTION_RESOURCE_KEY"
-    And I see text: "<performed by>" in : " PERFORMED_BY"
-    And I see text: "Under Investigation" in : " FROM_STATUS_RESOURCE_KEY"
-    And I see text: "Recommend to Pass" in : " TO_STATUS_RESOURCE_KEY"
+    Then I see text: "Recommend to Pass" in: " ACTION_RESOURCE_KEY"
+    And I see text: "<performed by>" in: " PERFORMED_BY"
+    And I see text: "Under Investigation" in: " FROM_STATUS_RESOURCE_KEY"
+    And I see text: "Recommend to Pass" in: " TO_STATUS_RESOURCE_KEY"
 
 
     Examples:

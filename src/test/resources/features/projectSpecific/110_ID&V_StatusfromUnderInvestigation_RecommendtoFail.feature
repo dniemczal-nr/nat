@@ -37,10 +37,10 @@ Feature: Project Specific - 110 - ID&V Workflows: Status change from Under Inves
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click icon button with hint: "Alert Audit Log"
-    Then I see text: "Recommend to Fail" in : " ACTION_RESOURCE_KEY"
-    And I see text: "<performed by>" in : " PERFORMED_BY"
-    And I see text: "Under Investigation" in : " FROM_STATUS_RESOURCE_KEY"
-    And I see text: "Recommend to Fail" in : " TO_STATUS_RESOURCE_KEY"
+    Then I see text: "Recommend to Fail" in: " ACTION_RESOURCE_KEY"
+    And I see text: "<performed by>" in: " PERFORMED_BY"
+    And I see text: "Under Investigation" in: " FROM_STATUS_RESOURCE_KEY"
+    And I see text: "Recommend to Fail" in: " TO_STATUS_RESOURCE_KEY"
 
     Examples:
       | user               | id | performed by       |

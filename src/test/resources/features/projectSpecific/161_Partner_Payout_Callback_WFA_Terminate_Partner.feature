@@ -30,8 +30,8 @@ Feature: Project Specific - 161 - Partner payout callback - WFA Terminate Partne
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     And I see value: "Partner Termination Requested" in field: "pairRight fieldspan_EIMBHFS_BlockUnblockStatus "
     When I click on link with text: "Audit Log"
-    Then I see text: "Terminate Partner - Outside BHFS risk appetite" in : " REASON_RESOURCE_KEY"
-    And I see text: "Terminate Partner" in : " ACTION_RESOURCE_KEY"
+    Then I see text: "Terminate Partner - Outside BHFS risk appetite" in: " REASON_RESOURCE_KEY"
+    And I see text: "Terminate Partner" in: " ACTION_RESOURCE_KEY"
     When I click on link with text: "Summary"
     And I click on link with text: "Partner"
     And I click element by text: "Terminate Partner"
@@ -41,8 +41,8 @@ Feature: Project Specific - 161 - Partner payout callback - WFA Terminate Partne
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     And I see value: "Partner Termination Requested" in field: "pairRight fieldspan_EIMBHFS_BlockUnblockStatus "
     When I click on link with text: "Audit Log"
-    Then I see text: "Terminate Partner - Outside BHFS risk appetite" in : " REASON_RESOURCE_KEY"
-    And I see text: "Terminate Partner" in : " ACTION_RESOURCE_KEY"
+    Then I see text: "Terminate Partner - Outside BHFS risk appetite" in: " REASON_RESOURCE_KEY"
+    And I see text: "Terminate Partner" in: " ACTION_RESOURCE_KEY"
 
     Examples:
       | user         | customerType | customer category |

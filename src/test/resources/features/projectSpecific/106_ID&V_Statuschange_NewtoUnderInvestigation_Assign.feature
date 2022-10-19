@@ -41,11 +41,11 @@ Feature: Project Specific - 106 - ID&V Workflows: Status change from New to Unde
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     Then I see link with text: "Under Investigation: Key Actions"
     When I click icon button with hint: "Alert Audit Log"
-    Then I see text: "Assign" in : " ACTION_RESOURCE_KEY"
-    And I see text: "<performed by>" in : " PERFORMED_BY"
-    And I see text: "New" in : " FROM_STATUS_RESOURCE_KEY"
-    And I see text: "Under Investigation" in : " TO_STATUS_RESOURCE_KEY"
-    And I see text: "Alert Ready For Treatment" in : " REASON_RESOURCE_KEY"
+    Then I see text: "Assign" in: " ACTION_RESOURCE_KEY"
+    And I see text: "<performed by>" in: " PERFORMED_BY"
+    And I see text: "New" in: " FROM_STATUS_RESOURCE_KEY"
+    And I see text: "Under Investigation" in: " TO_STATUS_RESOURCE_KEY"
+    And I see text: "Alert Ready For Treatment" in: " REASON_RESOURCE_KEY"
 
     Examples:
       | user               | id | performed by       | search             |

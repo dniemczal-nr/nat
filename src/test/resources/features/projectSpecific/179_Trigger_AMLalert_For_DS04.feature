@@ -26,7 +26,7 @@ Feature: Project Specific - 179 - Trigger an AML alert for DS04
     And I click first link on table with id: "309360"
     Then I see link with text: "Detections 42.0"
     When I enter value: "DS04" to filter field: "SMAlertDetDetailsScenarioName_filterCell_0"
-    Then I see text: "DS04-Property monthly refund - High Risk country" in : " REASON_NAME"
+    Then I see text: "DS04-Property monthly refund - High Risk country" in: " REASON_NAME"
 
     Examples:
       | user  | id                    | alert id        |

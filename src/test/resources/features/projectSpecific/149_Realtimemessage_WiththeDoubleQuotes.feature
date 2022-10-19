@@ -16,7 +16,7 @@ Feature: Project Specific - 149 - Real time message having one field( e.g.: Cust
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I enter double quotes value: "<name>" to text field with Id : "EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerName_7"
+    And I enter double quotes value: "<name>" to text field with Id: "EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerName_7"
     And I click element by id: "Search"
     And I get first Customer Name on Customers Page
     Then I see link with text: "<name>"

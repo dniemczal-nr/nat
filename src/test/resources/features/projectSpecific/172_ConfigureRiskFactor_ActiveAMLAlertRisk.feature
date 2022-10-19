@@ -27,8 +27,8 @@ Feature: Project Specific - 172 - Configure Risk Factor - Active AML Alert Risk
     And I click element with label: "Submit"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click element with label: "[Alt+R] Refresh"
-    Then I see text: "Active AML Alert" in : "cell_CDD_ContributionCheckName_1"
-    And I see text: "<value>" in : "cell_CDD_ContributionScore_1"
+    Then I see text: "Active AML Alert" in: "cell_CDD_ContributionCheckName_1"
+    And I see text: "<value>" in: "cell_CDD_ContributionScore_1"
     When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers with type "<cType>" and category "Connected Party"
@@ -41,8 +41,8 @@ Feature: Project Specific - 172 - Configure Risk Factor - Active AML Alert Risk
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click element with label: "[Alt+R] Refresh"
     And I click element with label: "[Alt+R] Refresh"
-    Then I see text: "Active AML Alert" in : "cell_CDD_ContributionCheckName_1"
-    And I see text: "0" in : "cell_CDD_ContributionScore_1"
+    Then I see text: "Active AML Alert" in: "cell_CDD_ContributionCheckName_1"
+    And I see text: "0" in: "cell_CDD_ContributionScore_1"
 
     Examples:
       | user  | cType | value | status   |

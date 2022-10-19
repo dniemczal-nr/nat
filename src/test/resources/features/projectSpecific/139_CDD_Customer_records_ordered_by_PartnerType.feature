@@ -18,7 +18,7 @@ Feature: Project Specific - 139 - CDD_Customer_records_ordered_by_PartnerType(As
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers with type "<customerType>" and type "<partnerType>" and unit "<organizationUnit>"
     And I get first Customer Name on Customers Page
-    Then I see text: "<partnerType>" in : " BKG_PARTNER_TYPE"
+    Then I see text: "<partnerType>" in: " BKG_PARTNER_TYPE"
 
     Examples:
       | user  | customerType | partnerType | organizationUnit |
