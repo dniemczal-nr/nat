@@ -61,14 +61,14 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions
     And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
     Then I see the key action value: "Reopen"
     When I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
-#    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
-#      | Action | Request to Match |
-#    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
-#      | Action | Match |
-#    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
-#      | Action | Request to Close |
-#    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
-#      | Action | Close |
+    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+      | Action | Request to Match |
+    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+      | Action | Match |
+    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+      | Action | Request to Close |
+    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+      | Action | Close |
 
     Examples:
       | Source        |

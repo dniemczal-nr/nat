@@ -12,7 +12,7 @@ Feature: SNBV8-1145 - Connected Party does not get screened - Alerting for conne
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I enter value: "<CustomerId>" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I enter value: "<customerId>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I navigate to "Alerts" tab on Customer Details Page
@@ -22,5 +22,5 @@ Feature: SNBV8-1145 - Connected Party does not get screened - Alerting for conne
     Then I see value: "Assemble and View Alert Information" in text field: "EIM_AssembleViewAlertInformationtab"
 
     Examples:
-      | users | CustomerId        |
+      | users | customerId        |
       | admin | AUTO-SNBV8-001145 |
