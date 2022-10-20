@@ -19,7 +19,7 @@ Feature: Project Specific - 158 - Check system parameter in the UI
     And I enter value: "<search text>" to text field with ValueName: "PARAMETER_KEY"
     And I click element by id: "Submit"
     Then I see link with text: "Value"
-    And I see text: "1800" in : "Value"
+    And I see text: "1800" in: "Value"
 
     Examples:
       | user  | search text                         |

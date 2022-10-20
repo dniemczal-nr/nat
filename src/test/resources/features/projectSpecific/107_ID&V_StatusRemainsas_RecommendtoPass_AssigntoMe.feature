@@ -28,11 +28,11 @@ Feature: Project Specific - 107 - ID&V Workflows: Status Remains as 'Recommend t
     And I see value: "Assign To Me" in field: "textbutton left" in section name: "Recommend to Pass: Key Actions"
     When I click element by id: "back"
     And I select assign to "Assign to me" whom the alert will be assigned to from table
-    Then I see notification text: "Workflow action completed" in : "ab-notification success"
+    Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click icon button with hint: "Alert Audit Log"
-    Then I see text: "Assign To Me" in : " ACTION_RESOURCE_KEY"
-    And I see text: "<performed by>" in : " PERFORMED_BY"
-    And I see text: "Recommend to Pass" in : " TO_STATUS_RESOURCE_KEY"
+    Then I see text: "Assign To Me" in: " ACTION_RESOURCE_KEY"
+    And I see text: "<performed by>" in: " PERFORMED_BY"
+    And I see text: "Recommend to Pass" in: " TO_STATUS_RESOURCE_KEY"
 
     Examples:
       | user               | id | performed by       |

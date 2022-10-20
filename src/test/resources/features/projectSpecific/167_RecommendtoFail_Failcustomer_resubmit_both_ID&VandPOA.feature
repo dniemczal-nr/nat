@@ -33,15 +33,15 @@ Feature: Project Specific - 167 - Recommend to Fail - 'Fail - customer to resubm
     And I select value: "Fail-customer to resubmit ID&V" from dropdown list with name: "REASON_CODE"
     And I select value: "Fail-customer to resubmit both ID&V and POA" from dropdown list with name: "REASON_CODE"
     And I click element by id: "Save"
-    Then I see notification text: "There were validation errors" in : "ab-notification error"
+    Then I see notification text: "There were validation errors" in: "ab-notification error"
     And I enter value: "test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
     And I click element by id: "Save"
-    Then I see notification text: "Workflow action completed" in : "ab-notification success"
+    Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click icon button with hint: "Alert Audit Log"
-    Then I see text: "Recommend to Fail" in : " ACTION_RESOURCE_KEY"
-    And I see text: "<value>" in : " FROM_STATUS_RESOURCE_KEY"
-    And I see text: "Recommend to Fail" in : " TO_STATUS_RESOURCE_KEY"
-    And I see text: "Fail-customer to resubmit both ID&V and POA" in : " REASON_RESOURCE_KEY"
+    Then I see text: "Recommend to Fail" in: " ACTION_RESOURCE_KEY"
+    And I see text: "<value>" in: " FROM_STATUS_RESOURCE_KEY"
+    And I see text: "Recommend to Fail" in: " TO_STATUS_RESOURCE_KEY"
+    And I see text: "Fail-customer to resubmit both ID&V and POA" in: " REASON_RESOURCE_KEY"
 
     Examples:
       | user  | id | value               | text                             | assignid                  |

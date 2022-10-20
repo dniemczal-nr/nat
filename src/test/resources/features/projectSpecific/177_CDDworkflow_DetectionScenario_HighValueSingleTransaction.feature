@@ -22,7 +22,7 @@ Feature: Project Specific - 177 - QC CDD workflow - Detection Scenario - High Va
     Then I see link with text: "Transaction Summary"
     When I click on link with text: "Alerts"
     Then I see link with text: "Alerts List"
-    And I see text: "No records found" in : "dataTables_empty"
+    And I see text: "No records found" in: "dataTables_empty"
     When I click element by id: "back"
     Then I see link with text: "Transaction Summary"
     When I click first link on table with class: "tabArea standard"
@@ -35,7 +35,7 @@ Feature: Project Specific - 177 - QC CDD workflow - Detection Scenario - High Va
     And I click on link with text: "A20220922349016"
     Then I see link with text: "Detections 247.0"
     And I see link with text: "Alerts"
-    And I see text: "DS01 High Value Single Transaction" in : " REASON_NAME"
+    And I see text: "DS01 High Value Single Transaction" in: " REASON_NAME"
 
     Examples:
       | user  | id                     |

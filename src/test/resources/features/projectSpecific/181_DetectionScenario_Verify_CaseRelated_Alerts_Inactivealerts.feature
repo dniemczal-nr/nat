@@ -23,16 +23,16 @@ Feature: Project Specific - 181 - QC CDD workflow - Detection Scenario - Verify 
     And I see link with text: "Related Alerts"
     When I click on link with text: "Related Alerts"
     And I clear and enter with alertid: "<cid>"
-    Then I see text: "<cstatus>" in : " STATUS_RESOURCE_KEY"
+    Then I see text: "<cstatus>" in: " STATUS_RESOURCE_KEY"
     When I clear and enter with alertid: "<wid>"
-    Then I see text: "<wstatus>" in : "STATUS_RESOURCE_KEY"
+    Then I see text: "<wstatus>" in: "STATUS_RESOURCE_KEY"
     When I hove over element with title: "Alerts, Accounts, Cards and Transactions"
     And I click element by text: "Related Alerts"
     And I clear field Alert Identifier
     And I clear and enter with alertid: "<cid>"
-    Then I see text: "<cstatus>" in : " STATUS_RESOURCE_KEY"
+    Then I see text: "<cstatus>" in: " STATUS_RESOURCE_KEY"
     When I clear and enter with alertid: "<wid>"
-    Then I see text: "<wstatus>" in : "STATUS_RESOURCE_KEY"
+    Then I see text: "<wstatus>" in: "STATUS_RESOURCE_KEY"
 
     Examples:
       | user  | cname    | cid                   | cstatus           | wid                   | wstatus |

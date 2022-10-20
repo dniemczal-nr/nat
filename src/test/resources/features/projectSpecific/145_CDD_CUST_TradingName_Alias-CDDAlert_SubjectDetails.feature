@@ -24,7 +24,7 @@ Feature: Project Specific - 145 - CDD_CUST_TradingName/Alias-CDDAlert_-Subject D
     And I enter value: "CDD" to text field with Id: "EIMBHFS_CustomerAlerts_AllAlerts_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
     And I click on link in row: "1" in field " ALERT_IDENTIFIER" in section id: "EIMBHFS_CustomerAlerts_AllAlerts_interactiveListTable_wrapper"
     Then I see link with text: "Assemble and View Alert Information"
-    And I see text: "Trading Name/Alias" in : "pairLeft captionspan_CDDBHFS_TradingNameAlias"
+    And I see text: "Trading Name/Alias" in: "pairLeft captionspan_CDDBHFS_TradingNameAlias"
 
     Examples:
       | user  | id                |

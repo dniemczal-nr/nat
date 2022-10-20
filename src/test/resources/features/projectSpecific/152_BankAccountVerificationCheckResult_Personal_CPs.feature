@@ -20,7 +20,7 @@ Feature: Project Specific - 152 - New "Bank Account Verification Check Result" f
     And I am searching for all customers with type "<customerType>" and category "<category>"
     And I select the first available Customer on Customers Page
     And I click on link with text: "ID&V"
-    Then I see text: "Bank Account Verification Check Result" in : "EIMBHFS_CustIDV"
+    Then I see text: "Bank Account Verification Check Result" in: "EIMBHFS_CustIDV"
 
     Examples:
       | user  | customerType | category        |

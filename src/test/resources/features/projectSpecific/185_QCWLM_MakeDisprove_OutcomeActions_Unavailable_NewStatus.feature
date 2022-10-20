@@ -30,7 +30,7 @@ Feature: Project Specific - 185 - QC WLM Alert workflow - make Disprove, Outcome
     When I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
     And I select value: "Match Disproved and Excluded" from dropdown list with name: "REASON_CODE"
     And I click element by id: "WLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10"
-    Then I see notification text: "You have selected Alerts with incorrect Status to Exclude" in : "ab-notification warning"
+    Then I see notification text: "You have selected Alerts with incorrect Status to Exclude" in: "ab-notification warning"
     When I select the first not locked alert on All Alerts Page
     Then I see link with text: "New: Key Actions"
     And I do not see link with text: "Disprove"
@@ -42,7 +42,7 @@ Feature: Project Specific - 185 - QC WLM Alert workflow - make Disprove, Outcome
     And I click on link navigate to Page
     And I select value: "Investigation Needed" from dropdown list with name: "REASON_CODE"
     And I click element by id: "Save"
-    Then I see notification text: "Workflow action completed." in : "ab-notification success"
+    Then I see notification text: "Workflow action completed." in: "ab-notification success"
     And I see link with text: "Referred: Key Actions"
     And I see link with text: "Request Info"
     And I see link with text: "Disprove"
@@ -61,7 +61,7 @@ Feature: Project Specific - 185 - QC WLM Alert workflow - make Disprove, Outcome
     And I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
     And I select value: "Match Disproved and Excluded" from dropdown list with name: "REASON_CODE"
     And I click element by id: "WLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10"
-    Then I see notification text: "Workflow action completed." in : "ab-notification success"
+    Then I see notification text: "Workflow action completed." in: "ab-notification success"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I click element by text: "View: Watch List Manager"

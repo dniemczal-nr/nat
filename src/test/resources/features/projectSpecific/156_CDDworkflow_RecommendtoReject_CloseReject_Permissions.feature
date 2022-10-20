@@ -27,7 +27,7 @@ Feature: Project Specific - 156 - QC CDD workflow - "Recommend to Reject" and "C
     When I click element by text: "<status action>"
     And I enter value: "test" to text field with ValueName: "COMMENT"
     And I click element by id: "Save"
-    Then I see notification text: "Workflow action completed" in : "ab-notification success"
+    Then I see notification text: "Workflow action completed" in: "ab-notification success"
 
     Examples:
       | user         | id    | status action       | status              | key actions                      |

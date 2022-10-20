@@ -2147,7 +2147,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    @When("^I see text: \"(.*)\" in : \"(.*)\"$")
+    @When("^I see text: \"(.*)\" in: \"(.*)\"$")
     public void iSeeTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//table/tbody//tr"
                 + "/td[@class='" + sectionName + "' and text()='" + text + "'] |"
@@ -2163,7 +2163,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
     }
 
-    @When("^I see notification text: \"(.*)\" in : \"(.*)\"$")
+    @When("^I see notification text: \"(.*)\" in: \"(.*)\"$")
     public void iSeeNotificationTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//div[contains(@class,'" + sectionName + "')][contains(text(),'" + text + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -2300,7 +2300,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I enter double quotes value: \"(.*)\" to text field with Id : \"(.*)\"$")
+    @When("^I enter double quotes value: \"(.*)\" to text field with Id: \"(.*)\"$")
     public void iEnterDoubleQuoteValueToTextFieldWithId(String value, String fieldId) throws Throwable {
         waits.waitForElementVisibility(By.id(fieldId));
         driver.findElement(By.id(fieldId)).clear();
@@ -2346,5 +2346,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                     + text.replaceAll("\\s+","") + "')]";
             driver.findElement(By.xpath(collapsed)).click();
         }
+    }
+
+    @When("^I select first checkbox on Outcome And Reason for SAN and PEP$")
+    public void iSelectFirstCheckboxOnOutcomeReason() throws Throwable {
+        String xpath = "(//tr[contains(@id,'SimplyOutcomeAndReason')]/td/label[(contains(@class,'checkbox'))])[1]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+    }
+
+    @When("^I select multiple checkbox on Outcome And Reason for SAN and PEP$")
+    public void iSelectMultipleCheckboxOnOutcomeReason() throws Throwable {
+        String xpath = "//table[contains(@id,'SimplyOutcomeAndReason')]//th/label[(contains(@class,'checkbox'))]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
     }
 }

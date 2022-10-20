@@ -20,8 +20,8 @@ Feature: Project Specific - 098 - Rename Customer ID, Brand fields on P/C Custom
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     And I click on link with text: "<screen>"
-    Then I see text: "<id>" in : "<screen>"
-    And I see text: "Brand On-boarding Date" in : "Company Profile"
+    Then I see text: "<id>" in: "<screen>"
+    And I see text: "Brand On-boarding Date" in: "Company Profile"
     When I click on link with text: "Subjects"
     Then I see link with text: "Customers and Subjects"
 

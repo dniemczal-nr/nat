@@ -20,7 +20,7 @@ Feature: Project Specific - 143 - CDD_CUST_Summary_TradingName - Corporate
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     Then I see value: "<partnerType>" in field: "ab-value ab-read-only ab-text-field"
-    And I see text: "Trading Name" in : "pairLeft captionspan_EIMBHFS_Trading_Name"
+    And I see text: "Trading Name" in: "pairLeft captionspan_EIMBHFS_Trading_Name"
 
     Examples:
       | user  | customerType | partnerType | organizationUnit |

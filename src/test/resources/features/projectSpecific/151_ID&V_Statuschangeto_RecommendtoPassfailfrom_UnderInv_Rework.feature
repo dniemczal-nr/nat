@@ -25,7 +25,7 @@ Feature: Project Specific - 151 - Status change to Recommend to Pass/Fail from U
     When I click element by id: "<statusid>"
     And I enter value: "test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
     And I click element by id: "Save"
-    Then I see notification text: "Workflow action completed" in : "ab-notification success"
+    Then I see notification text: "Workflow action completed" in: "ab-notification success"
 
     Examples:
       | user  | id           | keyactions                       | statusid                       |

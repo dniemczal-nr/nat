@@ -28,15 +28,15 @@ Feature: Project Specific - 111 - ID&V Workflows: Status change from Recommend t
     When I click element by id: "BHFSIDV__uClosePassFromRecommendToPass"
     And I select value: "Documents accepted-not disqualifying applicant from on-boarding" from dropdown list with name: "REASON_CODE"
     And I click element by id: "Save"
-    Then I see notification text: "There were validation errors" in : "ab-notification error"
+    Then I see notification text: "There were validation errors" in: "ab-notification error"
     And I enter value: "test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
     And I click element by id: "Save"
-    Then I see notification text: "Workflow action completed" in : "ab-notification success"
+    Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click icon button with hint: "Alert Audit Log"
-    Then I see text: "Recommend to Pass" in : " ACTION_RESOURCE_KEY"
-    And I see text: "<performed by>" in : " PERFORMED_BY"
-    And I see text: "Under Investigation" in : " FROM_STATUS_RESOURCE_KEY"
-    And I see text: "Recommend to Pass" in : " TO_STATUS_RESOURCE_KEY"
+    Then I see text: "Recommend to Pass" in: " ACTION_RESOURCE_KEY"
+    And I see text: "<performed by>" in: " PERFORMED_BY"
+    And I see text: "Under Investigation" in: " FROM_STATUS_RESOURCE_KEY"
+    And I see text: "Recommend to Pass" in: " TO_STATUS_RESOURCE_KEY"
 
 
     Examples:
