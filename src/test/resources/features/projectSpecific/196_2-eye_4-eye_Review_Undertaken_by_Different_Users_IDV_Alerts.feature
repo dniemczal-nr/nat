@@ -29,7 +29,7 @@ Feature: Project Specific - 196 - 2-eye and 4-eye review must be undertaken by d
     And I click element by id: "<key actions>"
     And I enter value: "<comment>" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
     And I click element by id: "Save"
-    Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
+    Then I see notification text: "Workflow action completed" in: "ab-notification success"
 
     Examples:
       | user               | id | status id         | performed by | key actions                            | comment   |
