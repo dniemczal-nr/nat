@@ -2152,7 +2152,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//table/tbody//tr"
                 + "/td[@class='" + sectionName + "' and text()='" + text + "'] |"
                 + "//table/tbody/tr[1]/td[4] | //span/label[contains(text(),'" + text + "')] |"
-                + "//tr/td/span[text()= '" + text + "']";
+                + "//tr/td/span[text()= '" + text + "'] | .//span[contains(@class,'"
+                + sectionName + "')]//span[text()='" + text + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
