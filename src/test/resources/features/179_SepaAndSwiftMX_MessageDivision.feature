@@ -1,6 +1,6 @@
-#mvn clean verify -Dtags="@170" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@179" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@170
+@179
 @NetReveal
 @SWIFT
 @Transformers
@@ -11,7 +11,7 @@ Feature: 179 Generation of multiple Alerts by single SWIFT message
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
 
-  @179
+  @179-1
   @Positive
   @MQ
   @SWIFT
