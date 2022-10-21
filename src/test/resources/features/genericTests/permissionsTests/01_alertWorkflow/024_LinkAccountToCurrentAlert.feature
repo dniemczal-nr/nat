@@ -2,7 +2,7 @@
 
 #Not working as intended
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
 @GEN_024_LinkAccountToCurrentAlert

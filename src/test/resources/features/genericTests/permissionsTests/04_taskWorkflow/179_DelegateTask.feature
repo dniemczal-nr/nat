@@ -2,7 +2,7 @@
 
   #Sort by newest not working - (creating workaround for weekly view will take long time - TODO )
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
 @GEN_179_DelegateTask
