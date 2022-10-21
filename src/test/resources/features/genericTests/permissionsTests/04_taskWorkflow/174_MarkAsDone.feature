@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_174_MarkTaskAsDone" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
 @GEN_174_MarkTaskAsDone
@@ -29,5 +29,8 @@ Feature:  Permissions - 174 - Tasks - Mark as Done
     Then I assert that task is deleted on Overdue Task Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

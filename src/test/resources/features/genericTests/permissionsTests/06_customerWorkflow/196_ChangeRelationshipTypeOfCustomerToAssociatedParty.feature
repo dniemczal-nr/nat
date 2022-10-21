@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_196_ChangeRelationshipTypeOfCustomerToAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
 @GEN_196_ChangeRelationshipTypeOfCustomerToAssociatedParty
@@ -23,5 +23,8 @@ Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to 
     Then I assert that first relationship type of customer to associated party is changed on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

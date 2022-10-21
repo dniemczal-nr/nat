@@ -2,7 +2,7 @@
 
 # There's no Associated Party from "External" source
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
 @GEN_230_UpdateRca
@@ -24,5 +24,8 @@ Feature: Permissions - 230 - Associated Party - Update RCA
     Then I assert that remembered RCA factor is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

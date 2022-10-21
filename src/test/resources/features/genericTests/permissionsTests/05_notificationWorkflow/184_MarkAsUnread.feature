@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_184_MarkNotificationAsUnread" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
 @All
 @GEN_184_MarkNotificationAsUnread
@@ -19,5 +19,8 @@ Feature:  Permissions - 184 - Notifications - Mark As Unread
     Then I assert that first Notification is in "Unread" status on Inbox Notification Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

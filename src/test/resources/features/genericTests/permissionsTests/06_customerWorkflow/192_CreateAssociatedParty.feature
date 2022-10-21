@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_192_CreateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
 @GEN_192_CreateAssociatedInformation
@@ -23,5 +23,8 @@ Feature: Permissions - 192 - Customer - Create Associated Party
     Then I assert that Associated Party is created and contains data entered during creation on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

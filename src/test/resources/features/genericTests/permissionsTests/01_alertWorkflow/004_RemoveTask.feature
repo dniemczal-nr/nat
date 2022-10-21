@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_004_RemoveTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
 @GEN_004_RemoveTask
@@ -23,5 +23,9 @@ Feature: Permissions - 004 - Alert - Remove Task
     Then I assert that task is deleted on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | admin             |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

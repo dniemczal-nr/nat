@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_199_CreateCustomerAssociatedPartyLink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
 @GEN_199_CreateCustomerAssociatedPartyLink
@@ -22,5 +22,8 @@ Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
     Then I assert that selected Associated Party is linked to Customer on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

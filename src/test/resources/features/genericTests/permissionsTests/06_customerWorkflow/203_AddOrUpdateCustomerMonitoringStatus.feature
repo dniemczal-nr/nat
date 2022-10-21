@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_203_AddOrUpdateCustomerMonitoringStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
 @GEN_203_AddOrUpdateCustomerMonitoringStatus
@@ -21,5 +21,8 @@ Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
     Then I assert that Customer Monitoring status contains text entered during adding or updating on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

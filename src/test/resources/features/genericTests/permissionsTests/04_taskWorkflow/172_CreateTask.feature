@@ -2,7 +2,7 @@
 
 #Sort by newest not working - (creating workaround for weekly view will take long time - TODO )
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
 @GEN_172_CreateTask
@@ -29,5 +29,8 @@ Feature:  Permissions - 172 - Tasks - Create Task
     Then I assert that new Overdue Task is created on Overdue Tasks Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

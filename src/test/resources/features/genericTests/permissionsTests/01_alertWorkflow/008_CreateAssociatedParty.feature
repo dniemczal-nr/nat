@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_008_CreateAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
 @GEN_008_CreateAssociatedParty
@@ -23,5 +23,9 @@ Feature: Permissions - 008 - Alert - Create Associated Party
     Then I assert that Associated Party is created and contains data entered during creation on Alert Details Page
 
     Examples:
-      | user                 |
-      | admin                |
+      | user              |
+      | admin             |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

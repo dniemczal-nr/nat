@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_198_UpdateAssociatedInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
 @GEN_198_UpdateAssociatedInformation
@@ -22,5 +22,8 @@ Feature: Permissions - 189 - Customer - Update Associated Information
     Then I assert that correct Associated Information about Arrest Details is present on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

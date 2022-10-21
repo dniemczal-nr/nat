@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_180_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
 @All
 @GEN_180_SendNotification
@@ -21,5 +21,8 @@ Feature:  Permissions - 180 - Notifications - Send
     Then I assert that Notification is sent on Inbox Notification Page
 
     Examples:
-      | user                 | actionUser           |
-      | admin                | System User          |
+      | user              | actionUser  |
+      | opssupervisor     | System User |
+      | opsinvestigator   | System User |
+      | sanctsupervisor   | System User |
+      | sanctinvestigator | System User |

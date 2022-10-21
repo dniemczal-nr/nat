@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_009_SendEmail" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
 @GEN_009_SendEmail
@@ -23,5 +23,9 @@ Feature: Permissions - 009 - Alert - Send Email
     Then I assert that remembered email is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | admin             |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

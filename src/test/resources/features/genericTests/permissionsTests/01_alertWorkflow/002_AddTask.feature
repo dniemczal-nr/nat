@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_002_AddTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
 @GEN_002_AddTask
@@ -21,5 +21,9 @@ Feature: Permissions - 002 - Alert - Add Task
     Then I assert that selected Task is linked on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | admin             |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

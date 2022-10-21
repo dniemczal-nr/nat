@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_051_UnlinkCustomerFromAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
 @GEN_051_UnlinkCustomerFromAlert
@@ -24,5 +24,9 @@ Feature: Permissions - 051 - Alert - Unlink Customer from Alert
     Then I assert that remembered Customer is not present in Customers Tab on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | admin             |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_177_MarkTaskAsToDo" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
 @GEN_177_MarkTaskAsToDo
@@ -29,5 +29,8 @@ Feature:  Permissions - 177 - Tasks - Mark as To Do
     Then I assert that first Overdue Task is marked as "To Do" on Overdue Tasks Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

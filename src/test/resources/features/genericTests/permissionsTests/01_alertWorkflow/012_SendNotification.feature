@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_012_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
 @GEN_012_SendNotification
@@ -36,5 +36,9 @@ Feature: Permissions - 012 - Alert - Send Notification
     Then I assert that Notification is sent on Sent Items Notification Page
 
     Examples:
-      | user                 | sendNotifyUser       | massActionUser |
-      | admin                | admin                | System User    |
+      | user              | sendNotifyUser | massActionUser |
+      | admin             | System User    | System User    |
+      | opssupervisor     | System User    | System User    |
+      | opsinvestigator   | System User    | System User    |
+      | sanctinvestigator | System User    | System User    |
+      | sanctsupervisor   | System User    | System User    |

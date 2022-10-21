@@ -2,7 +2,7 @@
 
   #Sort by newest not working - (creating workaround for weekly view will take long time - TODO )
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
 @GEN_179_DelegateTask
@@ -35,5 +35,8 @@ Feature:  Permissions - 179 - Tasks - Delegate
     Then I assert that Overdue task is delegate to "<actionUser>" on Overdue Tasks Page
 
     Examples:
-      | user               | actionUser       |
-      | admin              | AML Investigator |
+      | user              | actionUser       |
+      | opssupervisor     | AML Investigator |
+      | opsinvestigator   | AML Investigator |
+      | sanctsupervisor   | AML Investigator |
+      | sanctinvestigator | AML Investigator |

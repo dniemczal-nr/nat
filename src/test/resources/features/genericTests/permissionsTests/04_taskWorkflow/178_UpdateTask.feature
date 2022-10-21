@@ -2,7 +2,7 @@
 
     #Sort by newest not working - (creating workaround for weekly view will take long time - TODO )
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
 @GEN_178_UpdateTask
@@ -35,5 +35,8 @@ Feature:  Permissions - 178 - Tasks - Update
     Then I assert that first Overdue task description contains text entered during updating on Overdue Tasks Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | System User |
+      | user              | actionUser  |
+      | opssupervisor     | System User |
+      | opsinvestigator   | System User |
+      | sanctsupervisor   | System User |
+      | sanctinvestigator | System User |

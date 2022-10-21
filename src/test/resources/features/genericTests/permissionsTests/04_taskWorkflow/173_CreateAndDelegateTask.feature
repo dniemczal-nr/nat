@@ -2,7 +2,7 @@
 
   #Sort by newest not working - (creating workaround for weekly view will take long time - TODO )
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
 @GEN_173_CreateAndDelegateTask
@@ -35,5 +35,6 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
     Then I assert that Task is delegated to "<actionUser>" on Delegated Task Overdue Page
 
     Examples:
-      | user                 | actionUser       |
-      | admin                | AML Investigator |
+      | user              | actionUser       |
+      | opssupervisor     | AML Investigator |
+      | sanctsupervisor   | AML Investigator |

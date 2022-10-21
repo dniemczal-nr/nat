@@ -2,7 +2,7 @@
 
 #functionality not working as intended
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
 @GEN_048_LinkAssociatedPartyToCurrentAlert
@@ -31,5 +31,9 @@ Feature: Permissions - 048 - Alert - Link Associated Party To Current Alert
     Then I assert that remembered Associated Party is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | admin             |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |
