@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@SNBV8_1014_b" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8_1014b" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBV8
 @SNBV8_1014
-@SNBV8_1014_b
+@SNBV8_1014b
 
 Feature: SNBV8-1014 - WLM List - Role Domain configuration - Alerts
 

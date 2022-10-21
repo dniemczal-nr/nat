@@ -1,11 +1,14 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.other.AllMatchesPage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.hamcrest.MatcherAssert;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
@@ -25,6 +28,9 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import static org.hamcrest.core.IsCollectionContaining.hasItem;
+import static org.hamcrest.core.IsCollectionContaining.hasItems;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -35,6 +41,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
+    private AllMatchesPage allMatchesPage;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -2390,7 +2397,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("I \"(.*)\" link with title: \"(.*)\"$")
-    public void iLinkWithTitle(String title, String fieldText ) {
+    public void iLinkWithTitle(String title, String fieldText) {
         if (fieldText.equals("see")) {
             By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
             waits.waitForElementVisibility(elementXpath);
@@ -2405,12 +2412,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {
         String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
-                        + text.replaceAll("\\s+","") + "')]";
+                + text.replaceAll("\\s+", "") + "')]";
         boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
         if (isSectionOpened) {
             String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
-                    + text.replaceAll("\\s+","") + "')]";
+                    + text.replaceAll("\\s+", "") + "')]";
             driver.findElement(By.xpath(collapsed)).click();
         }
+    }
+
+    @Then("^I assert that following keys and values are present in all matches entries on Alert Details page:$")
+    public void iAssertThatFollowingKeysAndValuesArePresentInAllMatchesEntriesOnAlertDetailsPage(DataTable dataTable) {
+        allMatchesPage = AllMatchesPage.initAllMatchesPage();
+
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        List<Map<String, String>> allMatchesEntries = allMatchesPage.getAllMatchesEntries();
+
+        MatcherAssert.assertThat(allMatchesEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
+                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
 }

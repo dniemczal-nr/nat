@@ -1,3 +1,5 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_76 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_76
 
@@ -48,7 +50,8 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "New" on Alert Details Page
-    When I click element by id: "WLM__uMatchSingleAlert(New)_EimInt"
+    And I hove over Key Actions button
+    And I click button with label: "Request to Match"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     When I click element by id: "WLM__uCloseAlert(Suspected)_EimInt"

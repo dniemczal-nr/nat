@@ -1,8 +1,10 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_77_WFA11 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_77
 @SNBV8_77_WFA11
 
-Feature: SNBV8-77 SNB Workflow Actions
+Feature: SNBV8-77 SNB Workflow Actions - Feedback Received
 
   Background:
     Given I open NetReveal Environment

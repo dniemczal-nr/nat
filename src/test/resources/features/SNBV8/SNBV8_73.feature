@@ -1,13 +1,15 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_73 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_73
 
-Feature: SNBV8-73 - WLM S&P Screen Changes
+Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unified National Number
 
   Background:
     Given I open NetReveal Environment
 
   @SNBV8_73a
-  Scenario: CONF: Rename Registration Number to Unified National Number | Alerting subjects
+  Scenario: CONF: Rename Registration Number to Unified National Number - Alerting subjects
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
@@ -16,7 +18,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes
     And I do not see field: "Registration Number"
 
   @SNBV8_73b
-  Scenario: CONF: Rename Registration Number to Unified National Number | Subject Summary
+  Scenario: CONF: Rename Registration Number to Unified National Number - Subject Summary
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
@@ -26,7 +28,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes
     And I do not see field: "Registration Number"
 
   @SNBV8_73c
-  Scenario: CONF: Rename Registration Number to Unified National Number | Listing Associated Parties
+  Scenario: CONF: Rename Registration Number to Unified National Number - Listing Associated Parties
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
@@ -36,19 +38,19 @@ Feature: SNBV8-73 - WLM S&P Screen Changes
     And I do not see field: "Registration Number"
 
   @SNBV8_73d
-  Scenario: CONF: Rename Registration Number to Unified National Number | Adding Associated Parties (Corporate)
+  Scenario: CONF: Rename Registration Number to Unified National Number - Adding Associated Parties (Corporate)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I enter value: "% %" to text field with Id: "EIM_SearchAssociatedParties__EIM_SearchAssociatedPartyName"
     And I click button with label: "Search"
-    And I hove over element with title: "button.EIM_AssociatedParty_CreateAssociatedParty.tooltip"
+    And I click element by id: "EIM_ListAssociatedPartiesMatchingEIM_AssociatedParty_CreateAssociatedParty2"
     And I click element by id: "EIM_ListAssociatedPartiesMatchingEIM_AssociatedParty_AddCorporateEIM_AssociatedParty_CreateAssociatedParty2_spanicon"
     Then I see value: "Unified National Number" in field: "pairLeft captionspan_EIM_CreateAssociatedParty_RegistrationNo"
     And I do not see field: "Registration Number"
 
   @SNBV8_73e
-  Scenario: CONF: Rename Registration Number to Unified National Number | Associated Party Details: Associated Party Summary
+  Scenario: CONF: Rename Registration Number to Unified National Number - Associated Party Details: Associated Party Summary
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
@@ -60,7 +62,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes
     And I do not see field: "Registration Number"
 
   @SNBV8_73f
-  Scenario: CONF: Rename Registration Number to Unified National Number | Viewing Customer Details
+  Scenario: CONF: Rename Registration Number to Unified National Number - Viewing Customer Details
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
@@ -72,7 +74,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes
     And I do not see field: "Registration Number"
 
   @SNBV8_73g
-  Scenario: CONF: Rename Registration Number to Unified National Number | Customer Details: Subject
+  Scenario: CONF: Rename Registration Number to Unified National Number - Customer Details: Subject
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
@@ -81,11 +83,15 @@ Feature: SNBV8-73 - WLM S&P Screen Changes
     And I select the first available Customer on Customers Page
     And I click element by id: "EIM_CustAssocSubjectsHeadSubjectstab"
     And I navigate to "Other Associated Parties" tab in Subject tab on Customer Details Page
+    And I wait here for: "2" seconds
+    And I click icon button with hint: "Select to hide or show columns"
+    And I wait here for: "2" seconds
+    And I click element by id: "ToolTables_EIM_CustomerOtherAssociatedParties_interactiveListTable_33"
     Then I see value: "Unified National Number" in field: "DataTables_sort_wrapper"
     And I do not see field: "Registration Number"
 
   @SNBV8_73h
-  Scenario: CONF: Rename Registration Number to Unified National Number | S&P Alert Details > Subject Details section
+  Scenario: CONF: Rename Registration Number to Unified National Number - S&P Alert Details > Subject Details section
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -102,7 +108,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes
     And I do not see field: "Registration Number"
 
   @SNBV8_73i
-  Scenario: CONF: Rename Registration Number to Unified National Number | View Watchperson and Customer Details > Subject Details section
+  Scenario: CONF: Rename Registration Number to Unified National Number - View Watchperson and Customer Details > Subject Details section
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

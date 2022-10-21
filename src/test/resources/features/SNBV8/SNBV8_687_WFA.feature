@@ -4,7 +4,7 @@
 @SNBV8_687
 @SNBV8_687b
 
-Feature: SNBV8-687 - WLM S&P Screen Changes - WFA
+Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
 
   Background:
     Given I open NetReveal Environment

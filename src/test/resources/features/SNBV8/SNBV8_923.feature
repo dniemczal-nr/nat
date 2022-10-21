@@ -1,7 +1,9 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_923 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_923
 
-Feature: SNBV8-923 - SNB_WLM_RT_Phase1_Candidate_1
+Feature: SNBV8-923 - Generating Adhoc lookup alert for SNB Users
 
   Background:
     Given I open NetReveal Environment

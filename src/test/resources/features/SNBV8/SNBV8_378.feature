@@ -1,9 +1,10 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_378 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
-@Sprint1
+@SNBV8_378
 
-Feature: SNBV8-378 WLM S&P Screen Changes
+Feature: SNBV8-378 WLM S&P Screen Changes - My Open Alerts
 
-  @SNBV8_378
   Scenario: Changing field text name section 3_2_2 My Open Alerts
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"

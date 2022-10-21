@@ -1,11 +1,13 @@
-@SNBV8
+#clean verify -Dcucumber.filter.tags=@SNBV8_903 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-Feature: SNBV8-903 - SNB_WLM_RT_Phase1_Candidate_1
+@SNBV8
+@SNBV8_903
+
+Feature: SNBV8-903 - Validating All Matches on Alert Details screen for All Users
 
   Background:
     Given I open NetReveal Environment
 
-  @SNBV8_903
   Scenario Outline: All Matches on Alert Details screen is empty for All Users
     When I log into NetReveal as "<users>"
     And I am on Main Menu
