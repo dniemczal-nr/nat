@@ -14,13 +14,13 @@ Feature: SNBV8-392 - WLM S&P Screen Changes
     And I hove over element with title: "button.EIM_AssociatedParty_CreateAssociatedParty.tooltip"
 
   @SNBV8_392a
-  Scenario: Changing field text name Section 8.2 Listing all Associated Parties | Personal
+  Scenario: Changing field text name Section 8.2 Listing all Associated Parties / Personal
     And I click element by id: "EIM_ListAssociatedPartiesMatchingEIM_AssociatedParty_AddPersonalEIM_AssociatedParty_CreateAssociatedParty1_spanicon"
     Then I see value: "Client ID" in text field: "pairLeft captionspan_EIM_CreateAssociatedParty_TAX_Number"
     And I do not see field: "Tax Number"
 
   @SNBV8_392b
-  Scenario: Changing field text name Section 8.2 Listing all Associated Parties | Corporate
+  Scenario: Changing field text name Section 8.2 Listing all Associated Parties / Corporate
     And I click element by id: "EIM_ListAssociatedPartiesMatchingEIM_AssociatedParty_AddCorporateEIM_AssociatedParty_CreateAssociatedParty2_spanicon"
     Then I see value: "Client ID" in field: "pairLeft captionspan_EIM_CreateAssociatedParty_TAX_Number"
     And I do not see field: "Tax Number"

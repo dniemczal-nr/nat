@@ -4,7 +4,6 @@
 @SNBV8_1143
 @SNBV8_1143b
 
-
 Feature: SNBV8-1143 Verifying Fields on All Alert Screen
 
   Scenario: Verifying Fields on Screen

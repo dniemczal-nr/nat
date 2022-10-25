@@ -18,7 +18,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
 
   @SNBV8_688_WFA1
-  Scenario Outline: WFA: Investigation Required | Close Requested
+  Scenario Outline: WFA - Investigation Required / Close Requested
     When I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
@@ -60,7 +60,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Single Lookup |
 
   @SNBV8_688_WFA2
-  Scenario Outline: WFA: Close and WFA: Reopen | Close Requested
+  Scenario Outline: WFA - Close and WFA - Reopen / Close Requested
     When I select value: "<Source2>" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
@@ -109,7 +109,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Single Lookup |
 
   @SNBV8_688_WFA2_MM
-  Scenario Outline: WFA: Close and WFA: Reopen | Close Requested
+  Scenario Outline: WFA - Close and WFA - Reopen / Close Requested
     When I select value: "<SourceM>" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
@@ -164,7 +164,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Single Lookup |
 
   @SNBV8_688_WFA3
-  Scenario Outline: WFA: Investigation Required | Match Requested
+  Scenario Outline: WFA - Investigation Required / Match Requested
     When I select value: "<Source3>" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
@@ -207,7 +207,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Single Lookup |
 
   @SNBV8_688_WFA4
-  Scenario Outline: WFA: Match and WFA: Reopen | Match Requested
+  Scenario Outline: WFA - Match and WFA - Reopen / Match Requested
     When I select value: "<Source4>" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
@@ -264,7 +264,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Single Lookup |
 
   @SNBV8_688_WFA5
-  Scenario Outline: WFA: Report and WFA: Feedback Received | Match Requested
+  Scenario Outline: WFA - Report and WFA - Feedback Received / Match Requested
     When I select value: "<Source5>" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
@@ -319,7 +319,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Single Lookup |
 
   @SNBV8_688_WFA6
-  Scenario Outline: WFA: Report and WFA: Reopen | Match Requested
+  Scenario Outline: WFA - Report and WFA - Reopen / Match Requested
     When I select value: "<Source6>" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"

@@ -18,7 +18,7 @@ Feature: SNBV8-77 SNB Workflow Actions
     And I select value: "Operations WLM" from dropdown list with name: "DOMAIN_ID"
 
   @SNBV8_77_WFA11a
-  Scenario: WFA: Feedback Received | Real Time
+  Scenario: WFA - Feedback Received / Real Time
     When I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -51,7 +51,7 @@ Feature: SNBV8-77 SNB Workflow Actions
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
 
   @SNBV8_77_WFA11b
-  Scenario: WFA: Feedback Received | Single Lookup
+  Scenario: WFA - Feedback Received / Single Lookup
     When I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page

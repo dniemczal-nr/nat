@@ -1,7 +1,7 @@
 @SNBV8
 @SNBV8_86
 
-Feature: SNBV8-86 - CONF: Rename existing Workflow actions
+Feature: SNBV8-86 - CONF - Rename existing Workflow actions
 
   Background:
     Given I open NetReveal Environment
@@ -16,7 +16,7 @@ Feature: SNBV8-86 - CONF: Rename existing Workflow actions
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "SSU" from dropdown list with name: "DOMAIN_ID"
 
- Scenario Outline: CONF: Rename existing Workflow actions
+ Scenario Outline: CONF - Rename existing Workflow actions
     When I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
