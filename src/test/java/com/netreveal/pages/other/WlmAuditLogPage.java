@@ -10,9 +10,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class AllMatchesPage extends CommonNetRevealPage<AllMatchesPage> {
-    public static AllMatchesPage initAllMatchesPage() {
-        return new AllMatchesPage().get();
+public class WlmAuditLogPage extends CommonNetRevealPage<WlmAuditLogPage> {
+    public static WlmAuditLogPage initAllMatchesPage() {
+        return new WlmAuditLogPage().get();
     }
 
     @FindBy(xpath = "//input[contains(@name,'ACTION_DATE_FROM')]")
@@ -21,8 +21,11 @@ public class AllMatchesPage extends CommonNetRevealPage<AllMatchesPage> {
     @FindBy(xpath = "//div[contains(@id,'datepicker')]//button[contains(text(),'Today')]")
     private WebElement todayButton;
 
-    @FindBy(id = "Search_spanicon")
+    @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
+
+    @FindBy(xpath = "//table[contains(@id,'ListMatches_Limited')]/tbody/tr[contains(@id,'ListMatches_Limited')]")
+    private List<WebElement> allMatchesTable;
 
     public void searchTodayDateFromDateFromField() {
         waits.waitForElementToBeClickableAndClick(dateFromField);
@@ -31,13 +34,10 @@ public class AllMatchesPage extends CommonNetRevealPage<AllMatchesPage> {
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
-    public List<Map<String,String>> getAllMatchesEntries() {
-        By allMatchesXpath = By.xpath("//table[contains(@id,'ListMatches_Limited_EimInt_v')]"
-                + "/tbody/tr[contains(@id,'ListMatches_Limited_EimInt_v')]");
-        List<WebElement> allMatchesRows = driver.findElements(allMatchesXpath);
+    public List<Map<String,String>> getWlmAuditLogMatchesEntries() {
         List<Map<String, String>> listOfMaps = new ArrayList<>();
 
-        for (int i = 1; i <= allMatchesRows.size(); i++) {
+        for (int i = 1; i <= allMatchesTable.size(); i++) {
             Map<String, String> map = new HashMap<>();
 
             map.put("Watchlist", driver.findElement(By.xpath(

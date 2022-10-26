@@ -5,7 +5,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
