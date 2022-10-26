@@ -8,7 +8,7 @@ Feature: SNBV8-810 - WLM S&P Screen Changes - Listing Customers
   Background:
     Given I open NetReveal Environment
 
-  Scenario: Changing field text name: section 12.2.1 Listing Customers
+  Scenario: Changing field text name - section 12.2.1 Listing Customers
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"

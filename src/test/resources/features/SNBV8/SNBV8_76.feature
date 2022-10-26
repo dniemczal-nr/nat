@@ -18,7 +18,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I enter value: "16/08/2020" to text field with Id: "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
 
   @SNBV8_76_a
-  Scenario Outline: CONF: Rename existing workflow statuses
+  Scenario Outline: CONF - Rename existing workflow statuses
     When I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     Then I see following values in dropdown field
       | VALUE                        | DROPDOWN FIELD NAME |

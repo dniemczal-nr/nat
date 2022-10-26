@@ -18,7 +18,7 @@ Feature: SNBV8-77 SNB Workflow Actions - Investigation Required
     And I select value: "Operations WLM" from dropdown list with name: "DOMAIN_ID"
 
   @SNBV8_77_2a
-  Scenario: WFA - Investigation Required - Match Requested |Real Time
+  Scenario: WFA - Investigation Required - Match Requested / Real Time
     When I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
@@ -55,7 +55,7 @@ Feature: SNBV8-77 SNB Workflow Actions - Investigation Required
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
 
   @SNBV8_77_2b
-  Scenario: WFA - Investigation Required - Match Requested | Single Lookup
+  Scenario: WFA - Investigation Required - Match Requested / Single Lookup
     When I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
@@ -92,7 +92,7 @@ Feature: SNBV8-77 SNB Workflow Actions - Investigation Required
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
 
   @SNBV8_77_2a1
-  Scenario: WFA: Investigation Required (Close Requested) | Real Time
+  Scenario: WFA - Investigation Required (Close Requested) / Real Time
     When I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
@@ -129,7 +129,7 @@ Feature: SNBV8-77 SNB Workflow Actions - Investigation Required
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
 
   @SNBV8_77_2b1
-  Scenario: WFA: Investigation Required (Close Requested) |Single Lookup
+  Scenario: WFA - Investigation Required (Close Requested) / Single Lookup
     When I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"

@@ -9,7 +9,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     Given I open NetReveal Environment
 
   @SNBV8_73a
-  Scenario: CONF: Rename Registration Number to Unified National Number - Alerting subjects
+  Scenario: CONF - Rename Registration Number to Unified National Number / Alerting subjects
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
@@ -18,7 +18,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I do not see field: "Registration Number"
 
   @SNBV8_73b
-  Scenario: CONF: Rename Registration Number to Unified National Number - Subject Summary
+  Scenario: CONF - Rename Registration Number to Unified National Number / Subject Summary
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
@@ -28,7 +28,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I do not see field: "Registration Number"
 
   @SNBV8_73c
-  Scenario: CONF: Rename Registration Number to Unified National Number - Listing Associated Parties
+  Scenario: CONF - Rename Registration Number to Unified National Number / Listing Associated Parties
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
@@ -38,7 +38,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I do not see field: "Registration Number"
 
   @SNBV8_73d
-  Scenario: CONF: Rename Registration Number to Unified National Number - Adding Associated Parties (Corporate)
+  Scenario: CONF - Rename Registration Number to Unified National Number / Adding Associated Parties (Corporate)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
@@ -50,7 +50,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I do not see field: "Registration Number"
 
   @SNBV8_73e
-  Scenario: CONF: Rename Registration Number to Unified National Number - Associated Party Details: Associated Party Summary
+  Scenario: CONF - Rename Registration Number to Unified National Number / Associated Party Details - Associated Party Summary
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
@@ -62,7 +62,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I do not see field: "Registration Number"
 
   @SNBV8_73f
-  Scenario: CONF: Rename Registration Number to Unified National Number - Viewing Customer Details
+  Scenario: CONF - Rename Registration Number to Unified National Number / Viewing Customer Details
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
@@ -74,7 +74,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I do not see field: "Registration Number"
 
   @SNBV8_73g
-  Scenario: CONF: Rename Registration Number to Unified National Number - Customer Details: Subject
+  Scenario: CONF - Rename Registration Number to Unified National Number / Customer Details - Subject
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
@@ -91,7 +91,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I do not see field: "Registration Number"
 
   @SNBV8_73h
-  Scenario: CONF: Rename Registration Number to Unified National Number - S&P Alert Details > Subject Details section
+  Scenario: CONF - Rename Registration Number to Unified National Number / S&P Alert Details > Subject Details section
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -108,7 +108,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I do not see field: "Registration Number"
 
   @SNBV8_73i
-  Scenario: CONF: Rename Registration Number to Unified National Number - View Watchperson and Customer Details > Subject Details section
+  Scenario: CONF - Rename Registration Number to Unified National Number / View Watchperson and Customer Details > Subject Details section
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

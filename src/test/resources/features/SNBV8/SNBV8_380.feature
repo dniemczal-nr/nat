@@ -12,7 +12,7 @@ Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section | Result s
     And I open menu item: "Group Work->All Alerts"
 
   @SNBV8_380a
-  Scenario: Changing field text name: section 4.3 Listing All Alerts | Watch List Manager
+  Scenario: Changing field text name - section 4.3 Listing All Alerts / Watch List Manager
     When I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
@@ -32,7 +32,7 @@ Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section | Result s
     Then I see value: "Main Customer CIF" in field: "pairLeft captionspan_EIM_AlertListOtherDetails_MainCustId"
 
   @SNBV8_380b
-  Scenario: Changing field text name: section 4.3 Listing All Alerts | Generic
+  Scenario: Changing field text name - section 4.3 Listing All Alerts / Generic
     When I click button with label: "Select View"
     And I click on link with text: "Generic"
     And I click element by id: "EIM_SearchLinkedTo"

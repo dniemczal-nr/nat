@@ -19,7 +19,7 @@ Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Match Requested)
     And I select value: "Operations WLM" from dropdown list with name: "DOMAIN_ID"
 
   @SNBV8_77_34a
-  Scenario: WFA:Escalate to Sanctions (Match Requested) and Ops Investigation Required (Match Requested) - Real Time Alerts
+  Scenario: WFA - Escalate to Sanctions (Match Requested) and Ops Investigation Required (Match Requested) - Real Time Alerts
     When I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -90,7 +90,7 @@ Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Match Requested)
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
 
   @SNBV8_77_34b
-  Scenario: WFA:Escalate to Sanctions (Match Requested) and Ops Investigation Required (Match Requested) - Single Lookup Alerts
+  Scenario: WFA - Escalate to Sanctions (Match Requested) and Ops Investigation Required (Match Requested) - Single Lookup Alerts
     When I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
