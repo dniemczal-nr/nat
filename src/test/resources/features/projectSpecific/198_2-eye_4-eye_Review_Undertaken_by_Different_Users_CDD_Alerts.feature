@@ -16,7 +16,6 @@ Feature: Project Specific - 198 - 2-eye and 4-eye review must be undertaken by d
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - ODD" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
@@ -32,6 +31,6 @@ Feature: Project Specific - 198 - 2-eye and 4-eye review must be undertaken by d
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
 
     Examples:
-      | user               | id | status id           | key actions                 | comment     |
-      | test-cddsupervisor |    | Recommend to Accept | CDD__uCloseAcceptFromAccept | CloseAccept |
-      | test-cddsupervisor |    | Recommend to Reject | CDD__uCloseAcceptFromReject | Close       |
+      | user               | status id           | key actions                 | comment     |
+      | test-cddsupervisor | Recommend to Accept | CDD__uCloseAcceptFromAccept | CloseAccept |
+      | test-cddsupervisor | Recommend to Reject | CDD__uCloseAcceptFromReject | Close       |
