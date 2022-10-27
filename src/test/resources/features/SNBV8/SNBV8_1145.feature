@@ -3,7 +3,7 @@
 @SNBV8
 @SNBV8_1145
 
-Feature: SNBV8-1145 - Connected Party does not get screened - Alerting for connected parties is working
+Feature: SNBV8-1145 - Alerting for connected parties
 
   Background:
     Given I open NetReveal Environment
@@ -22,5 +22,5 @@ Feature: SNBV8-1145 - Connected Party does not get screened - Alerting for conne
     Then I see value: "Assemble and View Alert Information" in text field: "EIM_AssembleViewAlertInformationtab"
 
     Examples:
-      | users | customerId        |
-      | admin | AUTO-SNBV8-001145 |
+      | users | customerId            |
+      | admin | CUSTCPQA-SNBV8-114501 |

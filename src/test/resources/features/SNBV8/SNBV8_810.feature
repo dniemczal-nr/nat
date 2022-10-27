@@ -1,7 +1,9 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_810 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_810
 
-Feature: SNBV8-810 - WLM S&P Screen Changes
+Feature: SNBV8-810 - WLM S&P Screen Changes - Listing Customers
 
   Background:
     Given I open NetReveal Environment

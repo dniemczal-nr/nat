@@ -1,7 +1,9 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_73 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_73
 
-Feature: SNBV8-73 - WLM S&P Screen Changes
+Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unified National Number
 
   Background:
     Given I open NetReveal Environment
@@ -42,7 +44,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I enter value: "% %" to text field with Id: "EIM_SearchAssociatedParties__EIM_SearchAssociatedPartyName"
     And I click button with label: "Search"
-    And I hove over element with title: "button.EIM_AssociatedParty_CreateAssociatedParty.tooltip"
+    And I click element by id: "EIM_ListAssociatedPartiesMatchingEIM_AssociatedParty_CreateAssociatedParty2"
     And I click element by id: "EIM_ListAssociatedPartiesMatchingEIM_AssociatedParty_AddCorporateEIM_AssociatedParty_CreateAssociatedParty2_spanicon"
     Then I see value: "Unified National Number" in field: "pairLeft captionspan_EIM_CreateAssociatedParty_RegistrationNo"
     And I do not see field: "Registration Number"
@@ -81,6 +83,10 @@ Feature: SNBV8-73 - WLM S&P Screen Changes
     And I select the first available Customer on Customers Page
     And I click element by id: "EIM_CustAssocSubjectsHeadSubjectstab"
     And I navigate to "Other Associated Parties" tab in Subject tab on Customer Details Page
+    And I wait here for: "2" seconds
+    And I click icon button with hint: "Select to hide or show columns"
+    And I wait here for: "2" seconds
+    And I click element by id: "ToolTables_EIM_CustomerOtherAssociatedParties_interactiveListTable_33"
     Then I see value: "Unified National Number" in field: "DataTables_sort_wrapper"
     And I do not see field: "Registration Number"
 

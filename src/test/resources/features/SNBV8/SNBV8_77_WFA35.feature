@@ -1,8 +1,10 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_77_35 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_77
 @SNBV8_77_35
 
-Feature: SNBV8-77 SNB Workflow Actions
+Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Close Requested) and Ops Investigation Required (Close Requested)
 
   Background:
     Given I open NetReveal Environment
@@ -11,7 +13,6 @@ Feature: SNBV8-77 SNB Workflow Actions
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
-    And I enter value: "01/09/2022" to text field with Id: "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"

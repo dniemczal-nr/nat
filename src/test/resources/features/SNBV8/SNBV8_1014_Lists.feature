@@ -1,8 +1,8 @@
-#mvn clean verify -Dcucumber.filter.tags="@SNBV8_1014_a" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8_1014a" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBV8
 @SNBV8_1014
-@SNBV8_1014_a
+@SNBV8_1014a
 
 Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
 
@@ -16,7 +16,7 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I enter value: "Subject Worldcheck Exclusion list" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
-    Then I see value: "Subject Worldcheck Exclusion list" in field: " LIST_DEFINITION_NAME"
+    Then I see value: "Subject Worldcheck Exclusion list" in field: "LIST_DEFINITION_NAME sorting_1"
     When I click on link with text: "Subject Worldcheck Exclusion list"
     And I click button with label: "Export List"
     Then I assert that the title of the page contains: "Standard List Manager - Export"
@@ -27,7 +27,7 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I enter value: "WC APPLICABLE SANCTIONS GROUP" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
-    Then I see value: "WC APPLICABLE SANCTIONS GROUP" in field: " LIST_DEFINITION_NAME"
+    Then I see value: "WC APPLICABLE SANCTIONS GROUP" in field: "LIST_DEFINITION_NAME sorting_1"
     When I click on link with text: "WC APPLICABLE SANCTIONS GROUP"
     And I click button with label: "List Auditing"
     Then I assert that the title of the page contains: "WorldCheck List Auditing"
@@ -35,7 +35,7 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
     And I enter value: "WC NON APPLICABLE SANCTIONS GROUP" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
-    Then I see value: "WC NON APPLICABLE SANCTIONS GROUP" in field: " LIST_DEFINITION_NAME"
+    Then I see value: "WC NON APPLICABLE SANCTIONS GROUP" in field: "LIST_DEFINITION_NAME sorting_1"
     When I click on link with text: "WC NON APPLICABLE SANCTIONS GROUP"
     And I click button with label: "List Auditing"
     Then I assert that the title of the page contains: "WorldCheck List Auditing"

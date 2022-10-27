@@ -1,7 +1,9 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_86 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_86
 
-Feature: SNBV8-86 - CONF - Rename existing Workflow actions
+Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key actions Request to Match / Request to Close / Match / Close
 
   Background:
     Given I open NetReveal Environment

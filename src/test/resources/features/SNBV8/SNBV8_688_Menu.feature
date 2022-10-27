@@ -1,3 +1,5 @@
+#mvn clean verify -Dcucumber.filter.tags="@SNBV8_688a" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_688
 @SNBV8_688a

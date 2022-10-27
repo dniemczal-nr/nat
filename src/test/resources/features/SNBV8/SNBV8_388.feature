@@ -1,9 +1,10 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_388 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
-@Sprint1
+@SNBV8_388
 
-Feature: SNBV8-388 - WLM S&P Screen Change
+Feature: SNBV8-388 - WLM S&P Screen Changes - Linking Unlinking Customers to and from Alerts
 
-  @SNBV8_388
   Scenario: Changing field Text name - section 4.9.2 Linking/Unlinking Customers to/from Alerts
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
@@ -14,9 +15,8 @@ Feature: SNBV8-388 - WLM S&P Screen Change
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I enter value: "16/08/2022" to text field with Id: "WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
     And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
-    And I enter value: "% %" to text field with Id: "WLM_AlertsSearch__WLM_AlertsSearch_SubjectName"
+    And I enter value: "% %" to text field with Id: "SNB_WLM_AlertsSearch__WLM_AlertsSearch_SubjectName"
     And I click button with label: "Search"
     And I select the first available alert on All Alerts Page
     And I click button with label: "Subjects"

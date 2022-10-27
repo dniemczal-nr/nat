@@ -3,7 +3,7 @@
 @SNBV8
 @SNBV8_1144
 
-Feature: SNBV8-1144 - LinkType Does not get validated - Customer with Invalid Link Type is rejected and not found in UI search
+Feature: SNBV8-1144 - Validating Rejected Customer with Invalid Link Type in UI
 
   Background:
     Given I open NetReveal Environment
@@ -17,5 +17,5 @@ Feature: SNBV8-1144 - LinkType Does not get validated - Customer with Invalid Li
     Then I see value: "No records found" in field: "dataTables_empty"
 
     Examples:
-      | users | CustomerId        |
-      | admin | AUTO-SNBV8-001144 |
+      | users | CustomerId            |
+      | admin | CUSTCPQA-SNBV8-114401 |
