@@ -9,7 +9,7 @@ Feature: SNBV8-154  Alert distribution - Alert Rollup validation when matches fo
     Given I open NetReveal Environment
 
   @SNBV8_154a
-  Scenario Outline: Alert distribution - Alert Rollup - One Alert Two Matches - SSU - SAMA - AML - Sanction - WC Non Applicable, AML - WC Non Applicable, Sanctions
+  Scenario Outline: Alert distribution - Alert Rollup - One Alert Two Matches - SSU - SAMA - AML - Sanction
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
@@ -21,9 +21,9 @@ Feature: SNBV8-154  Alert distribution - Alert Rollup validation when matches fo
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
     Then I see value: "Showing 1 to 1 records" in text field: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
     When I click on link in row: "1" in field "ALERT_IDENTIFIER sorting_1" in section id: "EIM_CustomerAlerts_AllAlerts"
-    Then I assert that following keys and values are present in all matches entries on Alert Details page:
+    Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
       | Watchlist | <Watchlist1> |
-    And I assert that following keys and values are present in all matches entries on Alert Details page:
+    And I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
       | Watchlist | <Watchlist2> |
 
     Examples:
@@ -48,11 +48,11 @@ Feature: SNBV8-154  Alert distribution - Alert Rollup validation when matches fo
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
     Then I see value: "Showing 1 to 1 records" in text field: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
     When I click on link in row: "1" in field "ALERT_IDENTIFIER sorting_1" in section id: "EIM_CustomerAlerts_AllAlerts"
-    Then I assert that following keys and values are present in all matches entries on Alert Details page:
+    Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page::
       | Watchlist | <Watchlist1> |
-    And I assert that following keys and values are present in all matches entries on Alert Details page:
+    And I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
       | Watchlist | <Watchlist2> |
-    And I assert that following keys and values are present in all matches entries on Alert Details page:
+    And I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
       | Watchlist | <Watchlist3> |
 
     Examples:
@@ -73,11 +73,11 @@ Feature: SNBV8-154  Alert distribution - Alert Rollup validation when matches fo
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
     Then I see value: "Showing 2 to 2 records" in text field: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
     When I click on link in row: "1" in field "ALERT_IDENTIFIER sorting_1" in section id: "EIM_CustomerAlerts_AllAlerts"
-    Then I assert that following keys and values are present in all matches entries on Alert Details page:
+    Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
       | Watchlist | <Watchlist1> |
     When I click element by id: "back"
     And I click on link in row: "2" in field "ALERT_IDENTIFIER sorting_1" in section id: "EIM_CustomerAlerts_AllAlerts"
-    Then I assert that following keys and values are present in all matches entries on Alert Details page:
+    Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
       | Watchlist | <Watchlist2> |
 
     Examples:

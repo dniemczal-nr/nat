@@ -766,7 +766,6 @@ public class CaseStepDefs {
                 hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
 
-
     @Then("^I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:$")
     public void iAssertThatFollowingKeysAndValuesArePresentInAllMatchesEntriesOnAlertAuditLogPage(DataTable dataTable) {
         wlmAuditLogPage = WlmAuditLogPage.initAllMatchesPage();

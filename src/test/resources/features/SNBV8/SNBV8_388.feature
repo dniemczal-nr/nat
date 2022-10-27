@@ -5,7 +5,7 @@
 
 Feature: SNBV8-388 - WLM S&P Screen Changes - Linking Unlinking Customers to and from Alerts
 
-  Scenario: Changing field Text name: section 4.9.2 Linking/Unlinking Customers to/from Alerts
+  Scenario: Changing field Text name - section 4.9.2 Linking/Unlinking Customers to/from Alerts
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu

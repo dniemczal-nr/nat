@@ -22,15 +22,15 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Assign"
-    Then I enter value: "sys*" to text field: "USER_NAME"
+    And I enter value: "sys*" to text field: "USER_NAME"
     And I select value: "System Administration Group" from dropdown list with name: "GROUP_ID"
-    When I click element by id: "Search"
+    And I click element by id: "Search"
     And I click on link with text: "System User"
     And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
-    And I hove over Key Actions button
-    When I click button with label: "Request to Match"
+    When I hove over Key Actions button
+    And I click button with label: "Request to Match"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
 
     Examples:

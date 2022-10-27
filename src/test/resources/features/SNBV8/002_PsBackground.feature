@@ -21,13 +21,13 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
-    When I click button with label: "Assign"
+    And I click button with label: "Assign"
     And I enter value: "sys*" to text field: "USER_NAME"
     And I select value: "System Administration Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
     And I click on link with text: "System User"
     And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    When I click button with label: "Save"
+    And I click button with label: "Save"
     And I click button with label: "Request to Match"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     When I click button with label: "Escalate To Sanctions"
@@ -56,7 +56,7 @@ Feature: SNB Workflow Actions - Sanctions WLM
     Then I see value: "Alert ready for treatment" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
-    And I enter value: "Test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "Test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
 
     Examples:

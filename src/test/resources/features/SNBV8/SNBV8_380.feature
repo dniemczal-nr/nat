@@ -3,7 +3,7 @@
 @SNBV8
 @SNBV8_380
 
-Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section | Result section | Popup section
+Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section / Result section / Popup section
 
   Background:
     Given I open NetReveal Environment
