@@ -2390,26 +2390,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("I \"(.*)\" link with title: \"(.*)\"$")
-    public void iLinkWithTitle(String title, String fieldText ) {
-        if (fieldText.equals("see")) {
+    public void iSeeDontSeeLinkWithTitle(String visibility, String title) {
+        if (visibility.equals("see")) {
             By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
             waits.waitForElementVisibility(elementXpath);
             driver.findElement(elementXpath);
         }
-        if (fieldText.equals("donotsee")) {
-            String xpath = "//a[contains(@title,'" + title + "')]";
-            driver.findElements(By.xpath(xpath)).isEmpty();
+        if (visibility.equals("donotsee")) {
+            By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
+            driver.findElements(elementXpath).isEmpty();
         }
     }
 
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {
         String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
-                        + text.replaceAll("\\s+","") + "')]";
+                + text.replaceAll("\\s+", "") + "')]";
         boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
         if (isSectionOpened) {
             String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
-                    + text.replaceAll("\\s+","") + "')]";
+                    + text.replaceAll("\\s+", "") + "')]";
             driver.findElement(By.xpath(collapsed)).click();
         }
     }

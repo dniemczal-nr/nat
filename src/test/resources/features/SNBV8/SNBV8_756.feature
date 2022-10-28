@@ -1,3 +1,5 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_756 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_756
 
@@ -10,7 +12,7 @@ Feature: SNBV8-756 - Detection Check Clean Up
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Data Source Checks"
-    And I click element by id: "correlation.SYSWLMAP__DCMgr_DataSources_Name.SYSWLMAP_DCMgr_DataSourcesrow2"
+    And I click element by id: "correlation.SYSWLMAP__DCMgr_DataSources_Name.SYSWLMAP_DCMgr_DataSourcesrow0"
     And I enter value: "Delta Subject Name against DJ Applicable Sanctions" to text field with Id: "SYSWLMAP__DCMgr_Checks_interactiveListTable_SYSWLMAP__DCMgr_Checks_Name_filterCell_0"
     Then I see value: "No records found" in field: "dataTables_empty"
     When I enter value: "Delta Subject Name against DJ Non Applicable Sanctions" to text field with Id: "SYSWLMAP__DCMgr_Checks_interactiveListTable_SYSWLMAP__DCMgr_Checks_Name_filterCell_0"

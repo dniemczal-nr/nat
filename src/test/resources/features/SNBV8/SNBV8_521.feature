@@ -1,3 +1,5 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_521 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_521
 
@@ -10,7 +12,7 @@ Feature: SNBV8-521 - WLM S&P Screen Changes - Verifying Subject Details Section
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I enter value: "%a%" to text field: "CUSTOMER_NAME"
+    And I enter value: "<Name>" to text field: "CUSTOMER_NAME"
     And I click element by id: "EIM_OtherCustAttributesPartition"
     And I select value: "<Customer>" from dropdown list with name: "CUSTOMER_TYPE_CODE"
     And I click button with label: "Search"
@@ -29,6 +31,6 @@ Feature: SNBV8-521 - WLM S&P Screen Changes - Verifying Subject Details Section
     And I do not see field: "Registration Number"
 
     Examples:
-      | Customer  |
-      | Corporate |
-      | Personal  |
+      | Customer  | Name              |
+      | Corporate | Sanctqa Corpalert |
+      | Personal  | Sanctqa Persalert |

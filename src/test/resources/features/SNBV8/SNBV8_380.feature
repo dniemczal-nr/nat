@@ -1,8 +1,9 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_380 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
-@Sprint1
 @SNBV8_380
 
-Feature: SNBV8-380 - WLM S&P Screen Changes
+Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section / Result section / Popup section
 
   Background:
     Given I open NetReveal Environment
@@ -11,22 +12,27 @@ Feature: SNBV8-380 - WLM S&P Screen Changes
     And I open menu item: "Group Work->All Alerts"
 
   @SNBV8_380a
-  Scenario: Changing field text name: section 4.3 Listing All Alerts | Watch List Manager
+  Scenario: Changing field text name - section 4.3 Listing All Alerts / Watch List Manager
     When I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
     And I click button with label: "Search"
     Then I see value: "Subject CIF" in field: "pairLeft captionspan_WLM_AlertsSearch_SubjectID"
     And I do not see field: "Subject ID"
-    And I see value: "Subject CIF" in field: "DataTables_sort_wrapper"
+    When I click icon button with hint: "Select to hide or show columns"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_38"
+    And I wait here for: "5" seconds
+    And I click icon button with hint: "Select to hide or show columns"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_18"
+    Then I see value: "Subject CIF" in field: "DataTables_sort_wrapper"
     And I do not see field: "Subject ID"
     And I see value: "Customer CIF" in field: "DataTables_sort_wrapper"
     And I do not see field: "Customer ID"
-    When I click element by id: "popup_WLM_AlertsSearchResultsrow0__EIM_AlertMoreDetails__EIM_AlertListOtherDetails"
+    When I click icon button with hint: "Other Details"
     Then I see value: "Main Customer CIF" in field: "pairLeft captionspan_EIM_AlertListOtherDetails_MainCustId"
 
   @SNBV8_380b
-  Scenario: Changing field text name: section 4.3 Listing All Alerts | Generic
+  Scenario: Changing field text name - section 4.3 Listing All Alerts / Generic
     When I click button with label: "Select View"
     And I click on link with text: "Generic"
     And I click element by id: "EIM_SearchLinkedTo"

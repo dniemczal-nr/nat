@@ -1,8 +1,9 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_393 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
-@Sprint1
 @SNBV8_393
 
-Feature: SNBV8-393 - WLM S&P Screen Changes
+Feature: SNBV8-393 - WLM S&P Screen Changes - Viewing Associated Party Details
 
   Background:
     Given I open NetReveal Environment

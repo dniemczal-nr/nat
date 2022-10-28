@@ -2,12 +2,14 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
+import com.netreveal.pages.other.WlmAuditLogPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.TestFilesSupplier;
 import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.hamcrest.MatcherAssert;
 
 import java.util.List;
 import java.util.Map;
@@ -22,6 +24,7 @@ public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
+    private WlmAuditLogPage wlmAuditLogPage;
     private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
 
     @Then("^I see successfully created Case on case Details Page$")
@@ -760,6 +763,17 @@ public class CaseStepDefs {
         List<Map<String, String>> auditLogEntries = caseAuditLogPage.getAlertAuditLogEntries();
 
         assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
+                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
+    }
+
+    @Then("^I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:$")
+    public void iAssertThatFollowingKeysAndValuesArePresentInAllMatchesEntriesOnAlertAuditLogPage(DataTable dataTable) {
+        wlmAuditLogPage = WlmAuditLogPage.initAllMatchesPage();
+
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        List<Map<String, String>> wlmAuditLogMatchesEntries = wlmAuditLogPage.getWlmAuditLogMatchesEntries();
+
+        MatcherAssert.assertThat(wlmAuditLogMatchesEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
                 hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
 

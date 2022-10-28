@@ -1,8 +1,10 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_77_68 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_77
 @SNBV8_77_68
 
-Feature: SNBV8-77 SNB Workflow Actions
+Feature: SNBV8-77 SNB Workflow Actions - Request Info (from New) and  Info Received
 
   Background:
     Given I open NetReveal Environment
@@ -11,14 +13,13 @@ Feature: SNBV8-77 SNB Workflow Actions
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
-    And I enter value: "01/09/2022" to text field: "CREATION_TIMESTAMP_FROM"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "Operations WLM" from dropdown list with name: "DOMAIN_ID"
 
   @SNBV8_77_68a
-  Scenario: WFA Request Info (from New) and  Info Received | Real Time
+  Scenario: WFA Request Info (from New) and Info Received / Real Time
     When I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I wait here for: "3" seconds
     And I click button with label: "Search"
@@ -65,7 +66,7 @@ Feature: SNBV8-77 SNB Workflow Actions
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
 
   @SNBV8_77_68b
-  Scenario: WFA Request Info (from New) and  Info Received | Single Lookup
+  Scenario: WFA Request Info (from New) and  Info Received / Single Lookup
     When I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I wait here for: "3" seconds
     And I click button with label: "Search"
