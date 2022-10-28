@@ -1787,7 +1787,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void attachDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
-            File file = new File("TestFiles/attachments/BEAST.png");
+            File file = new File("TestFiles/attachments/BEAST.jpg");
             String absolutePath = file.getAbsolutePath();
             WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
             ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
