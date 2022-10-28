@@ -2,7 +2,7 @@
 
 #Functionality Not working as intended
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
 @GEN_135_LinkAssociatedPartyToExistingCase

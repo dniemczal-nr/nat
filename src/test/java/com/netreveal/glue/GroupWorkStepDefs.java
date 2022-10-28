@@ -530,7 +530,7 @@ public class GroupWorkStepDefs {
     public void iLinkAnotherAlertToTaskOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickLinkAnotherAlertToTaskButton();
-        alertDetailsManualPage.fillSearchAlertIdField("A%");
+        alertDetailsManualPage.fillSearchAlertIdField("%0%");
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.getFirstSelectAlertId();
         alertDetailsManualPage.selectFirstAlertAvailableToSelect();

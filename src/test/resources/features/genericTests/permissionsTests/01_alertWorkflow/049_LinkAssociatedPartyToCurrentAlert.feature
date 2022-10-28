@@ -31,5 +31,9 @@ Feature: Permissions - 049 - Alert - Link Associated Party(s) To Current Alert
     Then I assert that remembered Associated Party is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | admin             |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

@@ -21,5 +21,8 @@ Feature: Permissions - 214 - Associated Party - Update Associated Party
     Then I assert that Associated Party is updated on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

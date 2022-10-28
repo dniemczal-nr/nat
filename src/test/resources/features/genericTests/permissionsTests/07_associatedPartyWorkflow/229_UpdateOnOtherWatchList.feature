@@ -21,5 +21,8 @@ Feature: Permissions - 229 - Associated Party - Update On Other Watch List
     Then I assert that remembered On Other Watch List factor is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

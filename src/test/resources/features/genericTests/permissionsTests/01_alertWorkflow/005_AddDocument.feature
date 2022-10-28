@@ -22,5 +22,9 @@ Feature: Permissions - 005 - Alert - Add Document
     Then I assert that remembered document is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | admin             |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |
