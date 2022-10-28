@@ -1,9 +1,10 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_387 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
-@Sprint1
+@SNBV8_387
 
-Feature: SNBV8-387 - WLM S&P Screen Changes
+Feature: SNBV8-387 - WLM S&P Screen Changes - Listing Associated Subjects
 
-  @SNBV8_387
   Scenario: Listing Associated customer
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"

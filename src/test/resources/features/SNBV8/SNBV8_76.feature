@@ -1,3 +1,5 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_76 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_76
 
@@ -5,7 +7,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    And I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
@@ -16,7 +18,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I enter value: "16/08/2020" to text field with Id: "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
 
   @SNBV8_76_a
-  Scenario Outline: CONF: Rename existing workflow statuses
+  Scenario Outline: CONF - Rename existing workflow statuses
     When I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     Then I see following values in dropdown field
       | VALUE                        | DROPDOWN FIELD NAME |
@@ -48,7 +50,8 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click button with label: "Save"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "New" on Alert Details Page
-    When I click element by id: "WLM__uMatchSingleAlert(New)_EimInt"
+    When I hove over Key Actions button
+    And I click button with label: "Request to Match"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     When I click element by id: "WLM__uCloseAlert(Suspected)_EimInt"
@@ -72,7 +75,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     Then I assert that Alert status is "Closed" on Alert Details Page
     When I click element by id: "WLM__uSPReOpen(Disproved)"
     And I click button with label: "Save"
-    When I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
+    And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
     And I wait here for: "5" seconds
     Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
       | Status       | Close Requested     |

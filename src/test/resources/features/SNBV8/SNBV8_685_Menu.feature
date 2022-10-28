@@ -1,13 +1,15 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_685a -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_685
+@SNBV8_685a
 
-Feature: SNBV8-685 - Base Platform Configuration -Menu Items
+Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor Menu Items
 
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "opssupervisor"
 
-  @SNBV8_685a
   Scenario Outline: Add new role - Operations Supervisor - Checking Menu Items
     When I am on Main Menu
     And I open menu item: "<page>"

@@ -1,8 +1,10 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_77_WFA7810 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_77
 @SNBV8_77_WFA7810
 
-Feature: SNBV8-77 SNB Workflow Actions
+Feature: SNBV8-77 SNB Workflow Actions - Reopen (from Reported) | WFA: Request Info (from Reopened)
 
   Background:
     Given I open NetReveal Environment
@@ -18,7 +20,7 @@ Feature: SNBV8-77 SNB Workflow Actions
     And I select value: "Operations WLM" from dropdown list with name: "DOMAIN_ID"
 
   @SNBV8_77_WFA7810a
-  Scenario: WFA: Reopen (from Reported) | WFA: Request Info (from Reopened) | Info Received | Real Time
+  Scenario: WFA - Reopen (from Reported) / WFA - Request Info (from Reopened) / Info Received / Real Time
     When I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -74,7 +76,7 @@ Feature: SNBV8-77 SNB Workflow Actions
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
 
   @SNBV8_77_WFA7810b
-  Scenario: WFA: Reopen (from Reported) | WFA: Request Info (from Reopened) | Info Received | Single Lookup
+  Scenario: WFA - Reopen (from Reported) / WFA - Request Info (from Reopened) / Info Received / Single Lookup
     When I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page

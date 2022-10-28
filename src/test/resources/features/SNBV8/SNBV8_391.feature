@@ -1,12 +1,13 @@
-@SNBV8
-@Sprint1
+#clean verify -Dcucumber.filter.tags=@SNBV8_391 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-Feature: SNBV8-391 - WLM S&P Screen Changes
+@SNBV8
+@SNBV8_391
+
+Feature: SNBV8-391 - WLM S&P Screen Changes - Listing all Associated Parties
 
   Background:
     Given I open NetReveal Environment
 
-  @SNBV8_391
   Scenario: Changing field text name Section 8.2 Listing all Associated Parties
     When I log into NetReveal as "admin"
     And I am on Main Menu

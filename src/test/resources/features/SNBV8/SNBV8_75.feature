@@ -1,7 +1,9 @@
+#clean verify -Dcucumber.filter.tags=@SNBV8_75 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
 @SNBV8
 @SNBV8_75
 
-  Feature: SNBV8-75 - WLM S&P Screen Changes
+  Feature: SNBV8-75 - WLM S&P Screen Changes - Hide Mass WLM S&P Alert Workflow Actions
 
   Scenario: Hide Mass WLM S&P Alert Workflow Actions
     When I open NetReveal Environment
