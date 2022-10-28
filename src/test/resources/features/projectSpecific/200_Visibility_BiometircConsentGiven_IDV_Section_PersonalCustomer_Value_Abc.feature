@@ -24,7 +24,7 @@ Feature: Project Specific - 200 - Visibility of 'Biometirc Consent Given' in IDV
     Then I see text: "No records found" in: "dataTables_empty"
 
     Examples:
-      | user  | customerType | customer category | id    |
-      | admin | Personal     | IDV-Review        | %ABC% | 
+      | user  | id    | customerType | customer category |
+      | admin | %ABC% | Personal     | IDV-Review        |
 
 

@@ -33,7 +33,7 @@ Feature: Project Specific - 201 - Field is not filled in the ID&V alert details 
     And I see value: "<consent given>" in field: "pairRight fieldspan_CDDBHFS_IDV_BioConsent "
 
     Examples:
-      | user  | customerType | customer category | id    | consent given |
-      | admin | Corporate    | IDV-Review        | %IDV% |               |
-      | admin | Corporate    | IDV-Review        | %No%  |               |
-      | admin | Corporate    | IDV-Review        | %Na%  |               |
+      | user  | id    | customerType | customer category | consent given |
+      | admin | %IDV% | Corporate    | IDV-Review        |               |
+      | admin | %No%  | Corporate    | IDV-Review        |               |
+      | admin | %Na%  | Corporate    | IDV-Review        |               |
