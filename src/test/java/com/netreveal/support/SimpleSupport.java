@@ -144,6 +144,12 @@ public class SimpleSupport {
         }
     }
 
+    public void setAllAlertsDateToday() {
+        allAlerts = new AllAlerts();
+        String currentDate = getDateString(dateToday());
+        allAlerts.setValues("Created Between (From)", currentDate);
+    }
+
     public MyCases getMyCases() {
         return myCases;
     }

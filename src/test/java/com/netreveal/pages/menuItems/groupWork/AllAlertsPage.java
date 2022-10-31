@@ -162,6 +162,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
     private WebElement orgUnitTextField;
 
+    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Message ID\")]")
+    private WebElement messIdTextField;
+
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
     private WebElement showHideColumnsButton;
 
@@ -721,8 +724,28 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public void rememberedAlertsCount() {
+        String alertsCount = alertsTable.findElement(By.xpath("//div[contains(@class, '"
+                + "dataTables_info')]")).getText();
+        scenarioDataContainer.putValue(alertsSiteCount, alertsCount);
+    }
+
+    public boolean checkAlertsCount() throws Exception {
+        String alertsCount = scenarioDataContainer.getValue(alertsSiteCount);
+        if (alertsCount != alertsTable.findElement(By.xpath("//div[contains(@class, '"
+                + "dataTables_info')]")).getText()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public void filterAlertsByOrgUnit(String orgUnit) {
         utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    public void filterAlertsByMessId(String messId) {
+        utils.filterSearchResults(orgUnitTextField, messId);
     }
 
     private boolean doAlertsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
