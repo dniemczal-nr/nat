@@ -16,7 +16,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTask_listTable')]/tbody//label)[1]")
+    @FindBy(xpath = "(//table[contains(@id,'EIM_ListTask_listTable')]/tbody//label/parent::td)[1]")
     private WebElement firstTaskCheckbox;
 
     @FindBy(xpath = "//span[contains(@id,'DeleteTask')]")
@@ -199,7 +199,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
             waits.waitForElementToBeClickableAndClick(saveButton);
         } else {
             for (int i = 3; i < 14; i++) {
-                String userPath = "//table/tbody/tr[" + i + "]/td[6][contains(text(),'" + user + "')]";
+                String userPath = "//table/tbody/tr[" + i + "]/td[6]/span[contains(text(),'" + user + "')]";
                 waits.waitForElementVisibility(listOfTaskSection);
                 if (utils.isElementPresent(By.xpath(userPath))) {
                     break;
