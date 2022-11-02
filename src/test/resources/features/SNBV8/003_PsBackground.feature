@@ -36,15 +36,15 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Then I assert that Alert status is "Match Requested" on Alert Details Page
 
     Examples:
-      | view              | domain         | source        | suppl                                     |
-      | Watch List Manager| Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
-      | Watch List Manager| Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
-      | Generic           | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
-      | Generic           | Operations WLM | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
-      | Watch List Manager| Sanctions WLM  | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
-      | Watch List Manager| Sanctions WLM  | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
-      | Generic           | Sanctions WLM  | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
-      | Generic           | Sanctions WLM  | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | view               | domain         | source        | suppl                                     |
+      | Watch List Manager | Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | Sanctions WLM  | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Sanctions WLM  | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Sanctions WLM  | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Sanctions WLM  | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
 
   @QAWFA_2
   Scenario Outline: Switching Alerts from Status New to Close Requested of domains OPS_SANC_WLM and WLM&GenericView
@@ -77,15 +77,19 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Then I assert that Alert status is "Close Requested" on Alert Details Page
 
     Examples:
-      | view              | domain         | source        | suppl                                     |
-      | Watch List Manager| Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
-      | Watch List Manager| Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
-      | Generic           | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
-      | Generic           | Operations WLM | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
-      | Watch List Manager| Sanctions WLM  | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
-      | Watch List Manager| Sanctions WLM  | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
-      | Generic           | Sanctions WLM  | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
-      | Generic           | Sanctions WLM  | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | view               | domain         | source        | suppl                                     |
+      | Watch List Manager | Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | Sanctions WLM  | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Sanctions WLM  | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Sanctions WLM  | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Sanctions WLM  | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | SSU WLM        | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | SSU WLM        | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | SSU WLM        | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | SSU WLM        | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
 
   @QAWFA_3
   Scenario Outline: Switching Alerts from Status New to Reported of domains OPS_WLM and GenericView
@@ -142,13 +146,11 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    And I click button with label: "collapsibleButtons full"
     And I hove over Key Actions button
+    And I wait here for: "5" seconds
     And I select key action type: "Request to Match"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     When I click button with label: "Match"
-    And I click radio button with label: "Stay on this alert"
-    And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     Then I assert that Alert status is "Matched" on Alert Details Page
     When I hove over Key Actions button
     And I click button with label: "Reopen"
@@ -156,6 +158,6 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Then I assert that Alert status is "Reopened" on Alert Details Page
 
     Examples:
-      | view              | flag   | domain         | source        |
-      | Watch List Manager| Active | Sanctions WLM  | Real Time     |
-      | Watch List Manager| Active | Sanctions WLM  | Single Lookup |
+      | view               | flag   | domain        | source        |
+      | Watch List Manager | Active | Sanctions WLM | Real Time     |
+      | Watch List Manager | Active | Sanctions WLM | Single Lookup |
