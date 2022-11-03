@@ -22,6 +22,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Match Requested)
   Scenario: WFA - Escalate to Sanctions (Match Requested) and Ops Investigation Required (Match Requested) - Real Time Alerts
     When I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I enter value: "Sys*" to text field: "USER_NAME"
@@ -93,6 +95,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Match Requested)
   Scenario: WFA - Escalate to Sanctions (Match Requested) and Ops Investigation Required (Match Requested) - Single Lookup Alerts
     When I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I enter value: "Sys*" to text field: "USER_NAME"

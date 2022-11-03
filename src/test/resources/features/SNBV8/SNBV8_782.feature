@@ -10,9 +10,12 @@ Feature: SNBV8-782 - All of WLM Lists selected customer will have alerting subje
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
+    And I wait here for: "2" seconds
+    And I click element by id: "ToolTables_EIM_AlertingSubjects_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIM_AlertingSubjects_interactiveListTable_4"
     And I enter value: "<customerName>" to text field with Id: "EIM_AlertingSubjects_interactiveListTable_EIM_AlertingSubjects_Name_filterCell_0"
     And I wait here for: "1" seconds
-    Then I see value: "<customerName>" in field: "SUBJECT_NAME"
+    Then I see value: "<customerName>" in field: " SUBJECT_NAME"
 
     Examples:
       | users | customerName   |

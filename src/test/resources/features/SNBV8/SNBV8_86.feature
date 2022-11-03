@@ -12,15 +12,16 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
-    And I enter value: "01/09/2022" to text field with Id: "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "SSU" from dropdown list with name: "DOMAIN_ID"
 
- Scenario Outline: CONF - Rename existing Workflow actions
+  Scenario Outline: CONF - Rename existing Workflow actions
     When I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click element by id: "WLM_KeyActions_SanctionsAndPEPtab"
     Then I see the key action value: "Request to Match"

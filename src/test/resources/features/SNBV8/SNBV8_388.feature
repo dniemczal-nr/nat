@@ -18,6 +18,8 @@ Feature: SNBV8-388 - WLM S&P Screen Changes - Linking Unlinking Customers to and
     And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
     And I enter value: "% %" to text field with Id: "SNB_WLM_AlertsSearch__WLM_AlertsSearch_SubjectName"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first available alert on All Alerts Page
     And I click button with label: "Subjects"
     And I click on link with text: "Customers"

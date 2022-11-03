@@ -13,7 +13,6 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Generic"
-    And I enter value: "01/08/2022" to text field with Id: "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM"
     And I click element by id: "EIM__AllAlerts_SupplementaryAttributes"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
 
@@ -23,9 +22,11 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
-    And I hove over element with title: "Ops Investigation Required (Match Requested)"
+    And I hove over Key Actions button
     And I click button with label: "Assign"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
@@ -41,7 +42,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I hove over element with title: "Ops Investigation Required (Match Requested)"
+    And I hove over Key Actions button
     When I run action: "Request to Match"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Match Requested"
@@ -60,9 +61,11 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
-    And I hove over element with title: "Ops Investigation Required (Match Requested)"
+    And I hove over Key Actions button
     And I click button with label: "Assign"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
@@ -102,9 +105,11 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
-    And I hove over element with title: "Ops Investigation Required (Match Requested)"
+    And I hove over Key Actions button
     And I click button with label: "Assign"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
@@ -144,9 +149,11 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
-    And I hove over element with title: "Ops Investigation Required (Match Requested)"
+    And I hove over Key Actions button
     And I click button with label: "Assign"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
@@ -162,7 +169,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I hove over element with title: "Ops Investigation Required (Match Requested)"
+    And I hove over Key Actions button
     When I click button with label: "Request Info"
     Then I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME  |
@@ -174,7 +181,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I hove over element with title: "Assign"
+    And I hove over Key Actions button
     When I click button with label: "Info Received"
     Then I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME  |
@@ -186,7 +193,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I hove over element with title: "Ops Investigation Required (Match Requested)"
+    And I hove over Key Actions button
     When I click element by id: "WLM__uReferSingleAlert(New)_EimInt_spanicon"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
@@ -212,6 +219,8 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     When I select value: "Reopened" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
@@ -228,7 +237,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I hove over element with title: "Assign"
+    And I hove over Key Actions button
     When I click button with label: "Request Info"
     Then I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME  |
@@ -240,7 +249,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I hove over element with title: "Assign"
+   And I hove over Key Actions button
     When I click button with label: "Info Received"
     Then I see following values in dropdown field
       | VALUE                                             | DROPDOWN FIELD NAME  |
@@ -252,7 +261,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I hove over element with title: "Assign"
+    And I hove over Key Actions button
     When I run action: "Request to Match"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Match Requested"
@@ -270,6 +279,8 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     When I select value: "Reopened" from dropdown list with name: "STATUS_ID"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
@@ -286,7 +297,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    And I hove over element with title: "Assign"
+    And I hove over Key Actions button
     When I click element by id: "WLM__uReferSingleAlert(Reopened)_EimInt_spanicon"
     And I select value: "Sanctions Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"

@@ -23,6 +23,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Reopen (from Reported) | WFA: Request I
   Scenario: WFA - Reopen (from Reported) / WFA - Request Info (from Reopened) / Info Received / Real Time
     When I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I enter value: "system *" to text field with Id: "SNB_EIM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"
@@ -79,6 +81,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Reopen (from Reported) | WFA: Request I
   Scenario: WFA - Reopen (from Reported) / WFA - Request Info (from Reopened) / Info Received / Single Lookup
     When I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I enter value: "system *" to text field with Id: "SNB_EIM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"

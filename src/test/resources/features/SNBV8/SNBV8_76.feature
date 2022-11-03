@@ -15,7 +15,6 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
-    And I enter value: "16/08/2020" to text field with Id: "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
 
   @SNBV8_76_a
   Scenario Outline: CONF - Rename existing workflow statuses
@@ -41,6 +40,8 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     When I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click element by id: "WLM__uAlertAssign_EimInt"
     And I enter value: "sys*" to text field with Id: "SNB_EIM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"

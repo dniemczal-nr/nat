@@ -31,7 +31,7 @@ Feature: SNBV8-154  Alert distribution - Alert Rollup validation when matches fo
       | admin | CUSTQA-SNBV8-154001 | SSU Internal List                 | SSU Internal List       |
       | admin | CUSTQA-SNBV8-154002 | SAMA Internal List                | SAMA Internal List      |
       | admin | CUSTQA-SNBV8-154003 | AML Internal List                 | AML Internal List       |
-      | admin | CUSTQA-SNBV8-154004 | Sanctions Interal List            | Sanctions Internal List |
+      | admin | CUSTQA-SNBV8-154004 | Sanctions Internal List           | Sanctions Internal List |
       | admin | CUSTQA-SNBV8-154009 | WC NON APPLICABLE SANCTIONS GROUP | AML Internal List       |
       | admin | CUSTQA-SNBV8-154010 | WC NON APPLICABLE SANCTIONS GROUP | Sanctions Internal List |
 
