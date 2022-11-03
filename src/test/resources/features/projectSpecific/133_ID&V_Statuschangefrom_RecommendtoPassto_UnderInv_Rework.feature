@@ -30,5 +30,5 @@ Feature: Project Specific - 133 - Status change from Recommend to Pass/Fail to U
 
     Examples:
       | user  | id           | keyactions                     | reworkid                      |
-      | admin | CDDIDV239557 | Recommend to Pass: Key Actions | BHFSIDV__uReworkAlertFromPass |
-      | admin | CDDIDV239558 | Recommend to Fail: Key Actions | BHFSIDV__uReworkAlertFromFail |
+      | admin | CDDIDV249656 | Recommend to Pass: Key Actions | BHFSIDV__uReworkAlertFromPass |
+      | admin | CDDIDV96288  | Recommend to Fail: Key Actions | BHFSIDV__uReworkAlertFromFail |

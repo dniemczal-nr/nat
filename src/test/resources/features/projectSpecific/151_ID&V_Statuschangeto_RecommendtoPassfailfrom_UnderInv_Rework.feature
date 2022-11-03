@@ -29,5 +29,5 @@ Feature: Project Specific - 151 - Status change to Recommend to Pass/Fail from U
 
     Examples:
       | user  | id           | keyactions                       | statusid                       |
-      | admin | CDDIDV239557 | Under Investigation: Key Actions | BHFSIDV__uRecommentAlertToPass |
-      | admin | CDDIDV239558 | Under Investigation: Key Actions | BHFSIDV__uRecommendToFail      |
+      | admin | CDDIDV249656 | Under Investigation: Key Actions | BHFSIDV__uRecommentAlertToPass |
+      | admin | CDDIDV96288  | Under Investigation: Key Actions | BHFSIDV__uRecommendToFail      |
