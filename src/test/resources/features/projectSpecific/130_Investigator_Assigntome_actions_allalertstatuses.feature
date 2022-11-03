@@ -36,5 +36,5 @@ Feature: Project Specific - 130 - ID&V Investigator 'Assign to me' actions can b
     And I see link with text: "Assign to me"
 
     Examples:
-      | user                 | id           |
-      | test-cddinvestigator | CDDIDV239558 |
+      | user                 | id          |
+      | test-cddinvestigator | CDDIDV96288 |
