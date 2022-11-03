@@ -35,5 +35,8 @@ Feature:  Permissions - 178 - Tasks - Update
     Then I assert that first Overdue task description contains text entered during updating on Overdue Tasks Page
 
     Examples:
-      | user  | actionUser  |
-      | admin | System User |
+      | user              | actionUser                            |
+      | opssupervisor     | SNB Operations Supervisor Test User   |
+      | opsinvestigator   | SNB Ops Investigator Test User        |
+      | sanctsupervisor   | SNB Sanctions Supervisor Test User    |
+      | sanctinvestigator | SNB Sanctions Investigator Test Users |

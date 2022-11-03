@@ -23,7 +23,8 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "(//td[contains(@class,'Task_overdueUrlLink')]/a)[1]")
     private WebElement firstTaskDescription;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_OverdueTasks_listTable')]/tbody//label)[1]")
+    @FindBy(xpath = "(//table[contains(@id,'EIM_OverdueTasks_listTable')]/tbody//label/parent::td)[1]")
+
     private WebElement firstTaskCheckbox;
 
     @FindBy(xpath = "//span[contains(@id,'Task_Delete')]/img")
@@ -35,7 +36,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "//span[contains(@id,'Task_ToDo')]")
     private WebElement markAsToDoHyperlink;
 
-    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     @FindBy(xpath = "(//td[contains(@class,'overdueUrlLink')]/a)[1]")
