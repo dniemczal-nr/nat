@@ -357,7 +357,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public void fillRequiredFields() {
         waits.waitForElementVisibility(addArrestDetailsHeader);
         waits.waitForElementVisibility(dateChargedField);
-        dateChargedField.sendKeys(utils.getSampleDate());
+        dateChargedField.sendKeys(utils.getSampleDateTime());
         waits.waitForElementVisibility(chargedOffenceField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         chargedOffenceField.sendKeys(uniqueText);
@@ -584,7 +584,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             waits.waitForElementToBeClickableAndClick(arrestDetailsOption);
             waits.waitForElementVisibility(addArrestDetailsHeader);
             waits.waitForElementVisibility(dateChargedField);
-            dateChargedField.sendKeys(utils.getSampleDate());
+            dateChargedField.sendKeys(utils.getSampleDateTime());
             waits.waitForElementVisibility(chargedOffenceField);
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             chargedOffenceField.sendKeys(uniqueText);

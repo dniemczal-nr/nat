@@ -6,7 +6,6 @@
 @GEN_195_ChangeRelationshipTypeOfCustomerToCustomer
 @ignore
 
-
 Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to Customer
 
   Background:

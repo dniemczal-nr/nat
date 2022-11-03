@@ -1009,7 +1009,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         taskDescriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
-        taskDueDateTime.sendKeys(utils.getSampleDate());
+        taskDueDateTime.sendKeys(utils.getSampleDateTime());
     }
 
     public void fillDueDateWithTodayDate() {
@@ -1779,7 +1779,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             taskDescriptionField.sendKeys(uniqueText);
             waits.waitForElementVisibility(taskDueDateTime);
-            taskDueDateTime.sendKeys(utils.getSampleDate());
+            taskDueDateTime.sendKeys(utils.getSampleDateTime());
             waits.waitForElementToBeClickableAndClick(saveButton);
         }
     }
