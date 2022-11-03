@@ -101,6 +101,8 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click element by id: "WLM_SubjectAlertDetails_Section_EimInt_v47tab"
     And I click element by id: "popup_null__EIM_AlertSubjectDetailsTaxNumber__EIM_CustomerTaxNumbersRO"
@@ -118,6 +120,8 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I wait here for: "5" seconds
     And I click element with label: "Detailed"

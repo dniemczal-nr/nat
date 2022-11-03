@@ -13,7 +13,6 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
-    And I enter value: "01/09/2022" to text field with Id: "SNB_WLM_AlertsSearch__WLM_AlertsSearch_CreatedBetween__FROM"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
 
@@ -22,6 +21,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     When I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
@@ -49,6 +50,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     When I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
@@ -78,6 +81,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
@@ -105,6 +110,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
@@ -133,6 +140,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Real Time" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
@@ -160,6 +169,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     When I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
@@ -187,6 +198,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     When I select value: "Match Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
@@ -216,6 +229,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
@@ -243,6 +258,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
@@ -271,6 +288,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     When I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
     And I select value: "Single Lookup" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"

@@ -11,7 +11,11 @@ Feature: SNBV8-438 - WLM S&P Screen Changes - Alerting subjects
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
     And I wait here for: "3" seconds
+    And I click element by id: "ToolTables_EIM_AlertingSubjects_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIM_AlertingSubjects_interactiveListTable_4"
     And I enter value: "<customerName>" to text field with Id: "EIM_AlertingSubjects_interactiveListTable_EIM_AlertingSubjects_Name_filterCell_0"
+    And I click icon button with hint: "Select to hide or show columns"
+    And I click element by id: "ToolTables_EIM_AlertingSubjects_interactiveListTable_17"
     And I click element by id: "popup_EIM_AlertingSubjectsrow0__EIM_AlertingSubjects_BORelationships__EIM_RelationshipsAlertingSubject"
     Then I see header with name: "Subject CIF" in field: "cell_EIM_BO_Subject_ID_v48"
     When I click button with label: "ui-dialog-titlebar-close"
@@ -24,5 +28,5 @@ Feature: SNBV8-438 - WLM S&P Screen Changes - Alerting subjects
     And I see value: "Unified National Number" in field: "EIM_CustomerTaxNumRO_RegistrationNumber"
 
     Examples:
-      | user  | customerName     |
-      | admin | Yevgeniy LEBEDEV |
+      | user  | customerName           |
+      | admin | Custcpqa Validlinktype |

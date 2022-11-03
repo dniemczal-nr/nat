@@ -16,6 +16,9 @@ Feature: SNBV8-387 - WLM S&P Screen Changes - Listing Associated Subjects
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
+    And I wait here for: "3" seconds
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Subjects"
     And I click on link with text: "Customers"

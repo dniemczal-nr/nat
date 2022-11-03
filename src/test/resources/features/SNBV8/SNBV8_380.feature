@@ -17,6 +17,8 @@ Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section / Result s
     And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_LinkedTo_Static"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     Then I see value: "Subject CIF" in field: "pairLeft captionspan_WLM_AlertsSearch_SubjectID"
     And I do not see field: "Subject ID"
     When I click icon button with hint: "Select to hide or show columns"
@@ -28,6 +30,7 @@ Feature: SNBV8-380 - WLM S&P Screen Changes - Search criteria section / Result s
     And I do not see field: "Subject ID"
     And I see value: "Customer CIF" in field: "DataTables_sort_wrapper"
     And I do not see field: "Customer ID"
+    And I wait here for: "5" seconds
     When I click icon button with hint: "Other Details"
     Then I see value: "Main Customer CIF" in field: "pairLeft captionspan_EIM_AlertListOtherDetails_MainCustId"
 

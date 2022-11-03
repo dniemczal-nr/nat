@@ -15,6 +15,8 @@
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
+    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select first checkbox on Alert Details Page
     And I hove over element with title: "Key Actions"
     And I click element by id: "SNB_WLM_AlertsSearchResultsWLM_MassActionWorkflowBatchWLM_MassActionWorkflows20_spanicon"
