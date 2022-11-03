@@ -32,5 +32,8 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     Then I assert that task is deleted on Overdue Task Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

@@ -22,7 +22,9 @@ Feature: Permissions - 215 - Associated Party - Add Note
     And I add note on Associated Party Details Page
     Then I assert that note is created on Associated Party Details Page
 
-
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

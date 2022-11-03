@@ -2,7 +2,7 @@
 
 #No employee
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
 @GEN_117_LinkAnEmployeeToCurrentCase

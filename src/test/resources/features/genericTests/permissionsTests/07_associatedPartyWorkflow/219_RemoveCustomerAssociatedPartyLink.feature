@@ -24,5 +24,8 @@ Feature: Permissions - 219 - Associated Party - Remove Customer/Associated Party
     Then I assert that remembered Customer is not present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

@@ -21,5 +21,8 @@ Feature:  Permissions - 180 - Notifications - Send
     Then I assert that Notification is sent on Inbox Notification Page
 
     Examples:
-      | user                 | actionUser           |
-      | admin                | System User          |
+      | user              | actionUser  |
+      | opssupervisor     | System User |
+      | opsinvestigator   | System User |
+      | sanctsupervisor   | System User |
+      | sanctinvestigator | System User |

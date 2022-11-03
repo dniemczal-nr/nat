@@ -19,5 +19,8 @@ Feature:  Permissions - 181 - Notifications - Read
     Then I assert that Notification can be read on Inbox Notification Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@NetRevealGenericPermissions" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
 @GEN_027_LinkCardToCurrentAlert

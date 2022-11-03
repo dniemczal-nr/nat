@@ -21,5 +21,8 @@ Feature: Permissions - 226 - Associated Party - Update Associated Party PEP
     Then I assert that remembered PEP factor is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

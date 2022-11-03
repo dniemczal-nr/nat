@@ -25,5 +25,8 @@ Feature: Permissions - 191 - Customer - Copy Associated Information
     Then I assert that there is one more Arrest Details Associated Information after copy on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

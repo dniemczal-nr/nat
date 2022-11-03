@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@GEN_001_CreateAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetRevealGenericPermissions
+#@NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
 @GEN_001_CreateAlert
@@ -16,6 +16,7 @@ Feature: Permissions - 001 - Alert - Create Alert
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I fill description: "An alert description" and score: "1"
     Then I see successfully created or assigned Manual Alert with alert ID, status: "<status>" and description on Manual Alert Details screen
+
     Examples:
       | user                 | status              |
       | admin                | Confirmed           |

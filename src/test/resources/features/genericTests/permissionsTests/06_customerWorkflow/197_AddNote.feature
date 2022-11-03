@@ -22,5 +22,8 @@ Feature: Permissions - 197 - Customer - Add Note
     Then I assert that note is added and contains appropriate information
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

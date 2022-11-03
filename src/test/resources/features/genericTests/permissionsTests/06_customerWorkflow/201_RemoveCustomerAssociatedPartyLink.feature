@@ -2,7 +2,7 @@
 
 #not in the scope
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
 @GEN_201_RemoveCustomerAssociatedPartyLink
@@ -26,5 +26,8 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
     Then I assert that selected Associated Party is unlinked on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |

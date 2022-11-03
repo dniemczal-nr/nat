@@ -22,5 +22,8 @@ Feature: Permissions - 221 - Associated Party - Link Associated Party
     Then I assert that remembered Associated Party is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user              |
+      | opssupervisor     |
+      | opsinvestigator   |
+      | sanctsupervisor   |
+      | sanctinvestigator |
