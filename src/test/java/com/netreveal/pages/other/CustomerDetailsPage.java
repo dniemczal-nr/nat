@@ -100,7 +100,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id,'CustomerAssociatedParty_LastName')]")
     private WebElement associatedPartyLastNameField;
 
-    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     @FindBy(xpath = "(//a[contains(@id,'Association')]/img)[1]")
@@ -128,7 +128,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//select[contains(@id,'LINKED')]/option[contains(text(),'Business')]")
     private WebElement businessRelationshipType;
 
-    @FindBy(xpath = "//td[contains(@class,'RELATED_AS')][contains(text(),'Business')]")
+    @FindBy(xpath = "//td[contains(@class,'LINKED_AS')][contains(text(),'Business')]")
     private WebElement businessRelationshipTypeOfCustomerToCustomer;
 
     @FindBy(xpath = "//td[contains(@class,'RELATED_AS')][contains(text(),'Business')]")
@@ -501,7 +501,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredFieldsToUpdateCustomerExemptionStatus() {
         waits.waitForElementVisibility(getHeader());
-        newExpiryDateField.sendKeys(utils.getSampleDate());
+        newExpiryDateField.sendKeys(utils.getSampleDateTime());
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         commentField.clear();
         commentField.sendKeys(uniqueText);
@@ -521,7 +521,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredFieldsToUpdateCustomerMonitoringStatus() {
         waits.waitForElementVisibility(getHeader());
-        newExpiryDateField.sendKeys(utils.getSampleDate());
+        newExpiryDateField.sendKeys(utils.getSampleDateTime());
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         commentField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
