@@ -584,7 +584,6 @@ public class BackOfficeStepDefs {
     @When("^I update Associated Party Name on Associated Party Details Page$")
     public void iUpdateAssociatedPartyNameOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickEditNameButton();
         associatedPartyDetailsPage.editName();
         associatedPartyDetailsPage.clickUpdate();
     }
@@ -1348,9 +1347,15 @@ public class BackOfficeStepDefs {
     public void iLinkAnotherCustomerToAssociatedPartyOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickLinkAnotherCustomerButton();
-        associatedPartyDetailsPage.findCustomerById("%C%");
+        associatedPartyDetailsPage.findCustomerById("%A%");
         associatedPartyDetailsPage.getFirstAvailableCustomerName();
         associatedPartyDetailsPage.selectFirstAvailableCustomer();
+    }
+
+    @When("I unlink all listed entities from the Associated Party on Associated Party Details Page")
+    public void iUnlinkAllMinorGroupsFromTheCaseOnCaseDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickAllUnlinkIcons();
     }
 
     @Then("^I assert that remembered Customer is present on Associated Party Details Page$")
@@ -1368,7 +1373,7 @@ public class BackOfficeStepDefs {
     @When("^I link Customer if there is no Customer linked on Associated Party Details Page$")
     public void iLinkCustomerIfThereIsNoCustomerLinkedOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.linkCustomerIfThereIsNoCustomerLinked("%C%");
+        associatedPartyDetailsPage.linkCustomerIfThereIsNoCustomerLinked("%A%");
     }
 
     @When("^I get first Customer name on Associated Party Details Page$")
@@ -1404,6 +1409,12 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.findAssociatedPartyByName("%A%");
         associatedPartyDetailsPage.getFirstAvailableToSelectAssociatedPartyName();
         associatedPartyDetailsPage.selectFirstAvailableAssociatedParty();
+    }
+
+    @Then("I assert that Workflow completion success message is visible on Associated Party Details Page")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnAlertDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
     }
 
     @Then("^I assert that remembered Associated Party is present on Associated Party Details Page$")
