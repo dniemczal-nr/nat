@@ -74,4 +74,3 @@ Feature: Project Specific - 206 - 2-eye and 4-eye review must be undertaken by d
     Examples:
       | user  | id | status id |
       | admin | W% | New       |
-
