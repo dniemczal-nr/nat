@@ -22,6 +22,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(text(),'Add Arrest Details')]")
     private WebElement addArrestDetailsHeader;
 
+    @FindBy(xpath = "//a[contains(@id,'Unlink')]/img")
+    private WebElement unlinkIcon;
+
     @FindBy(xpath = "//input[contains(@id,'ArrestDetails_DateCharged')]")
     private WebElement dateChargedField;
 
@@ -34,7 +37,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'AssociatedInformation')][contains(text(),'Save')]")
     private WebElement saveInformationButton;
 
-    @FindBy(xpath = "//span[contains(@id,'AssociatedPartyDetails')][contains(text(),'Save')]")
+    @FindBy(xpath = "//span[contains(@id,'Associated') and contains(@id,'Save')]")
     private WebElement saveAssociatedInformationButton;
 
     @FindBy(xpath = "//span[contains(text(),'Edit Arrest Details')]")
@@ -48,9 +51,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//input[contains(@id,'AssocPartyLastName')]")
     private WebElement nameField;
-
-    @FindBy(xpath = "//span[contains(@id,'AssocPartyName_Save')]")
-    private WebElement updateButton;
 
     @FindBy(xpath = "//span[contains(@id,'ContentNotes')]/img")
     private WebElement attachNewToAssociatedPartyNoteButton;
@@ -127,7 +127,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "(//img[contains(@alt,'Remove Document')])[1]")
     private WebElement firstDeleteTrashIcon;
 
-    @FindBy(xpath = "//img[contains(@alt,'Link another customer')]")
+    @FindBy(xpath = "//img[contains(@alt,'Link another customer')]//ancestor::a[contains(@type,'button')]")
     private WebElement linkAnotherCustomerButton;
 
     @FindBy(xpath = "//input[contains(@id,'CustomerSourceRefID')]")
@@ -334,7 +334,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//input[contains(@name, 'DUE_DATE')]")
     private WebElement dueDateField;
 
-    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
@@ -357,7 +357,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public void fillRequiredFields() {
         waits.waitForElementVisibility(addArrestDetailsHeader);
         waits.waitForElementVisibility(dateChargedField);
-        dateChargedField.sendKeys(utils.getSampleDateTime());
+        dateChargedField.sendKeys(utils.getSampleDate());
         waits.waitForElementVisibility(chargedOffenceField);
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         chargedOffenceField.sendKeys(uniqueText);
@@ -440,7 +440,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void clickUpdate() {
-        waits.waitForElementToBeClickableAndClick(updateButton);
+        waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
         waits.waitForElementInvisibility(By.xpath("//input[contains(@id,'AssocPartyLastName')]"));
     }
 
@@ -453,6 +453,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void clickAttachNewToAssociatedPartyNoteButton() {
         waits.waitForElementToBeClickableAndClick(attachNewToAssociatedPartyNoteButton);
+    }
+
+    public void clickAllUnlinkIcons() {
+        utils.clickElementUntilIsPresented(unlinkIcon);
     }
 
     public void fillRequiredToAddNoteField() {
@@ -584,7 +588,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             waits.waitForElementToBeClickableAndClick(arrestDetailsOption);
             waits.waitForElementVisibility(addArrestDetailsHeader);
             waits.waitForElementVisibility(dateChargedField);
-            dateChargedField.sendKeys(utils.getSampleDateTime());
+            dateChargedField.sendKeys(utils.getSampleDate());
             waits.waitForElementVisibility(chargedOffenceField);
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             chargedOffenceField.sendKeys(uniqueText);
@@ -691,8 +695,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
-            String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
-                    + scenarioDataContainer.getValue("customerName") + "')]";
+            String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),\""
+                    + scenarioDataContainer.getValue("customerName") + "\")]";
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }

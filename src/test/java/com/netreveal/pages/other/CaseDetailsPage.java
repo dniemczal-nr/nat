@@ -1502,7 +1502,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("taskDescription", uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
-        taskDueDateTime.sendKeys(utils.getSampleDateTime());
+        taskDueDateTime.sendKeys(utils.getSampleDate());
     }
 
     public boolean isTaskPresent() {
@@ -1559,7 +1559,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementVisibility(taskDueDateTime);
-            taskDueDateTime.sendKeys(utils.getSampleDateTime());
+            taskDueDateTime.sendKeys(utils.getSampleDate());
             waits.waitForElementToBeClickableAndClick(saveButton);
         }
     }
