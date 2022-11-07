@@ -1353,7 +1353,7 @@ public class BackOfficeStepDefs {
     }
 
     @When("I unlink all listed entities from the Associated Party on Associated Party Details Page")
-    public void iUnlinkAllMinorGroupsFromTheCaseOnCaseDetailsPage() {
+    public void iUnlinkAllListedEntitiesFromTheAssociatedPartyOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickAllUnlinkIcons();
     }
@@ -1412,7 +1412,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("I assert that Workflow completion success message is visible on Associated Party Details Page")
-    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnAlertDetailsPage() {
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isWorkflowActionCompletedLabelPresent()).isTrue();
     }
