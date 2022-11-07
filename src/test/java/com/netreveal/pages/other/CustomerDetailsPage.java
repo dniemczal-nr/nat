@@ -470,7 +470,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public boolean isSelectedAssociatedPartyLinked() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("assoPartyName").substring(0) + "')]";
+                + scenarioDataContainer.getValue("assoPartyName") + "')]";
         waits.waitForElementVisibility(endOfAssoPartyTable);
         boolean isNextPagePresent = utils.isElementPresent(
                 driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
