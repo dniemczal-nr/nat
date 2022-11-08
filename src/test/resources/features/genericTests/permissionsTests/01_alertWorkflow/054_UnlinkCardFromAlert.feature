@@ -14,7 +14,7 @@ Feature: Permissions - 054 - Alert - Unlink Card from Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts on All Alerts Page
+    And I am searching for alerts in status "Active", and type "<type>" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Entities" tab on Alert Details Page
     And I navigate to "Cards" Tab in Entities Tab on Alert Details Page
@@ -24,7 +24,7 @@ Feature: Permissions - 054 - Alert - Unlink Card from Alert
     Then I assert that remembered Card is not present in Cards Tab on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+      | user                 | type |
+      | admin                |      |
+      | test-cddinvestigator | CDD  |
+      | test-cddsupervisor   | CDD  |

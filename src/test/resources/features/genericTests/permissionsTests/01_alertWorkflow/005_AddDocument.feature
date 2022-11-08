@@ -14,7 +14,7 @@ Feature: Permissions - 005 - Alert - Add Document
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts with status "Active" on All Alerts Page
+    And I am searching for alerts in status "Active", and type "<type>" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Content" tab on Alert Details Page
     And I navigate to "Attached Files" Tab in Content Tab on Alert Details Page
@@ -22,7 +22,7 @@ Feature: Permissions - 005 - Alert - Add Document
     Then I assert that remembered document is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+      | user                 | type |
+      | admin                |      |
+      | test-cddinvestigator | CDD  |
+      | test-cddsupervisor   | CDD  |

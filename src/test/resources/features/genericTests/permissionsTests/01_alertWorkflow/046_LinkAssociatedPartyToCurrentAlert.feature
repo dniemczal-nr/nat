@@ -14,7 +14,7 @@ Feature: Permissions - 046 - Alert - Link Associated Party To Current Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts with status "Active" on All Alerts Page
+    And I am searching for alerts in status "Active", and type "<type>" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
@@ -25,7 +25,7 @@ Feature: Permissions - 046 - Alert - Link Associated Party To Current Alert
     Then I assert that remembered Associated Party is present on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+      | user                 | type |
+      | admin                |      |
+      | test-cddinvestigator | CDD  |
+      | test-cddsupervisor   | CDD  |
