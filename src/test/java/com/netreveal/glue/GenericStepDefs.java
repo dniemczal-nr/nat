@@ -2363,4 +2363,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
     }
+
+    @When("^I click on search my alert button to min and max$")
+    public void iClickOnSearchMyAlertButtonToMinAndMax() throws Throwable {
+        String xpath = "//span[contains(@class,'minMaxButton')]";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+    }
+
+    @When("^I clear field in my alert with id: \"(.*)\"$")
+    public void iClearStatusFieldInMyAlert(String id) throws Throwable {
+        By elementXpath = By.xpath("//div[@id='" + id + "']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+        Actions action = new Actions(driver);
+        action.sendKeys(Keys.BACK_SPACE).perform();
+        iWaitForProcessingEnd();
+    }
 }
