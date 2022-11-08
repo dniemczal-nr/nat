@@ -16,7 +16,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
-    @FindBy(xpath = "//div[contains(@class,'success')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]/p")
     private WebElement successLabel;
 
     @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
@@ -678,7 +678,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isThereSuccessLabel() {
         waits.waitForElementVisibility(getHeader());
-        String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
+        String succesLabelCorrect = "Workflow action completed.";
         return successLabel.getText().contains(succesLabelCorrect);
     }
 
