@@ -188,14 +188,22 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedAlert();
     }
 
+    @When("^I am searching for alerts with type \"(.*)\" on All Alerts Page$")
+    public void iAmSearchingForAllAlertsWithTypeOnAllAlertsPage(String type) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.expandAllCollapsedElementsOnPage();
+        allAlertsPage.selectType(type);
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
     public void iAmSearchingForAllAlertsInStatusAndTypeOnAllAlertsPage(String status, String type) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillDateFromField("01/05/2009");
-        allAlertsPage.fillSearchAlertIdField("A%");
-        allAlertsPage.openAdditionalAttributesSection();
+        allAlertsPage.expandAllCollapsedElementsOnPage();
         allAlertsPage.selectType(type);
-        allAlertsPage.selectStatus(status);
+        allAlertsPage.selectActiveIncative(status);
         allAlertsPage.clickSearch();
     }
 

@@ -31,7 +31,7 @@ Feature: Permissions - 047 - Alert - Link Associated Party To New Alert
     Then I assert that Alert with remembered id is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

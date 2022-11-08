@@ -28,7 +28,7 @@ Feature: Permissions - 031 - Alert - Link Transaction To New Alert
     Then I assert that remembered alert description is present on Transaction Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

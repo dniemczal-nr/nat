@@ -268,6 +268,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void fillDateFromField(String date) {
         dateFrom.clear();
         dateFrom.sendKeys(date);
+        getHeader().click();
     }
 
     public void fillSearchAlertIdField(String id) {

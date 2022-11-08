@@ -26,7 +26,7 @@ Feature: Permissions - 019 - Alert - Link Account(s) To New Alert
     Then I assert that remembered alert description is present on Account Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

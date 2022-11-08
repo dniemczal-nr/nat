@@ -26,7 +26,7 @@ Feature: Permissions - 025 - Alert - Link Card(s) To New Alert
     Then I assert that remembered alert description is present on Card Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |
