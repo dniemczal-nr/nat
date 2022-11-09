@@ -425,6 +425,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void copyArrestDetailsAssociatedInformation() {
+        chargedOffenceField.sendKeys(" copied");
         waits.waitForElementToBeClickableAndClick(copyButton);
     }
 
