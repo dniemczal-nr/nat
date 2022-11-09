@@ -16,7 +16,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
-    @FindBy(xpath = "//div[contains(@class,'success')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]/p")
     private WebElement successLabel;
 
     @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
@@ -678,7 +678,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isThereSuccessLabel() {
         waits.waitForElementVisibility(getHeader());
-        String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
+        String succesLabelCorrect = "Workflow action completed.";
         return successLabel.getText().contains(succesLabelCorrect);
     }
 
@@ -1009,7 +1009,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         taskDescriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
-        taskDueDateTime.sendKeys(utils.getSampleDateTime());
+        taskDueDateTime.sendKeys(utils.getSampleDueDate());
     }
 
     public void fillDueDateWithTodayDate() {
@@ -1779,7 +1779,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             taskDescriptionField.sendKeys(uniqueText);
             waits.waitForElementVisibility(taskDueDateTime);
-            taskDueDateTime.sendKeys(utils.getSampleDateTime());
+            taskDueDateTime.sendKeys(utils.getSampleDate());
             waits.waitForElementToBeClickableAndClick(saveButton);
         }
     }

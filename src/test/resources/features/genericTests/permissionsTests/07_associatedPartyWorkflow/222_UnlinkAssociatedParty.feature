@@ -21,6 +21,7 @@ Feature: Permissions - 222 - Associated Party - Unlink Associated Party
     And I link Associated Party if there is no Associated Party linked on Associated Party Details Page
     And I get first Associated Party name on Associated Party Details Page
     And I remove first link in Subjects tab on Associated Party Details Page
+    And I assert that Workflow completion success message is visible on Associated Party Details Page
     Then I assert that remembered Associated Party is not present on Associated Party Details Page
 
     Examples:

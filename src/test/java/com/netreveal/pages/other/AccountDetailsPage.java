@@ -82,7 +82,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void overwriteTheExemptionsData() {
         newExpiryDateTextFieldExemptions.clear();
-        newExpiryDateTextFieldExemptions.sendKeys(utils.getSampleDateTime());
+        newExpiryDateTextFieldExemptions.sendKeys(utils.getSampleDate());
         commentsTextFieldExemptions.clear();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         commentsTextFieldExemptions.sendKeys(uniqueText);
@@ -101,7 +101,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void overwriteTheMonitorsData() {
         newExpiryDateTextFieldMonitors.clear();
-        newExpiryDateTextFieldMonitors.sendKeys(utils.getSampleDateTime());
+        newExpiryDateTextFieldMonitors.sendKeys(utils.getSampleDate());
         commentsTextFieldMonitors.clear();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         commentsTextFieldMonitors.sendKeys(uniqueText);

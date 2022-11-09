@@ -470,24 +470,13 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public boolean isSelectedAssociatedPartyLinked() {
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("assoPartyName").substring(0, 15) + "')]";
-        waits.waitForElementVisibility(endOfAssoPartyTable);
-        boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
-        while (isNextPagePresent) {
-            if (utils.isElementPresent(By.xpath(path))) {
-                return true;
-            }
-            driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
-            try {
-                Thread.sleep(3000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-            isNextPagePresent = utils.isElementPresent(
-                    driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
+                + scenarioDataContainer.getValue("assoPartyName") + "')]";
+        boolean isPresent = utils.isElementPresent(By.xpath(path));
+        while (!isPresent && goToNextPageIfExists()) {
+            waits.waitForElementVisibility(getHeader());
+            isPresent = utils.isElementPresent(By.xpath(path));
         }
-        return utils.isElementPresent(By.xpath(path));
+        return isPresent;
     }
 
     public void clickUnlinkButton() {
@@ -501,7 +490,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredFieldsToUpdateCustomerExemptionStatus() {
         waits.waitForElementVisibility(getHeader());
-        newExpiryDateField.sendKeys(utils.getSampleDateTime());
+        newExpiryDateField.sendKeys(utils.getSampleDate());
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         commentField.clear();
         commentField.sendKeys(uniqueText);
@@ -521,14 +510,14 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredFieldsToUpdateCustomerMonitoringStatus() {
         waits.waitForElementVisibility(getHeader());
-        newExpiryDateField.sendKeys(utils.getSampleDateTime());
+        newExpiryDateField.sendKeys(utils.getSampleDate());
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         commentField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public boolean isCustomerMonitoringStatusContainsTextEnteredDuringAddingOrUpdating() {
-        String path = "//textarea[contains(@name,'ACTION_COMMENTS')][contains(text(),'"
+        String path = "//textarea[contains(@id,'Comments')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(customersCurrentMonitorsSection);
         return utils.isElementPresent(By.xpath(path));
