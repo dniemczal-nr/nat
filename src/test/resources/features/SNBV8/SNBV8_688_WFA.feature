@@ -70,6 +70,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    And I enter value: "1" to text field with Id: "SNB_WLM_AlertsSearchResults_interactiveListTable_WLM_NumberOfMatchesSearch_filterCell_1"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I enter value: "SNB*" to text field: "USER_NAME"

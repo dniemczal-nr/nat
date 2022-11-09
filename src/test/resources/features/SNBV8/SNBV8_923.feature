@@ -24,8 +24,8 @@ Feature: SNBV8-923 - Generating Adhoc lookup alert for SNB Users
     Then I see value: "<values>" in field: "platformHighlighted"
 
     Examples:
-      | users              | values                 |
-      | opsinvestigator    | Charlotte SCHUETT      |
-      | opssupervisor      | Kevin Todd RUSHLO      |
-      | sanctinvestigator  | Guillermo ALTAMIRANO   |
-      | sanctsupervisor    | Francine BALGAT        |
+      | users             | values                            |
+      | opsinvestigator   | Jonathan Nathaniel MOYO           |
+      | opssupervisor     | Paula Vasilyevich Turner          |
+      | sanctinvestigator | Abdul Jalil Haqqani WALI MOHAMMAD |
+      | sanctsupervisor   | HAMAS                             |

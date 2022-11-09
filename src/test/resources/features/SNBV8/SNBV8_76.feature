@@ -43,7 +43,8 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I select the first not locked alert on All Alerts Page
-    And I click element by id: "WLM__uAlertAssign_EimInt"
+    And I hove over Key Actions button
+    And I click button with label: "Assign"
     And I enter value: "sys*" to text field with Id: "SNB_EIM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"
     And I select value: "System Administration Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
@@ -55,7 +56,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click button with label: "Request to Match"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
-    When I click element by id: "WLM__uCloseAlert(Suspected)_EimInt"
+    When I click button with label: "Match"
     And I click radio button with label: "Stay on this alert"
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
