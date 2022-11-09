@@ -73,7 +73,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Close Requested)
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    When I click button with label: "Assign"
+    When I hove over Key Actions button
+    And I click button with label: "Assign"
     And I enter value: "Sys*" to text field: "USER_NAME"
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
@@ -155,7 +156,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Close Requested)
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    When I click button with label: "Assign"
+    When I hove over Key Actions button
+    And I click button with label: "Assign"
     And I enter value: "Sys*" to text field: "USER_NAME"
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"

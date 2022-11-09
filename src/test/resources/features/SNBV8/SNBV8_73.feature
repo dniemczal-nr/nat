@@ -66,7 +66,7 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I enter value: "% %" to text field with Id: "EIM_SearchCustomer__EIM_SearchCustomerName_7"
+    And I enter value: "%e%" to text field with Id: "EIM_SearchCustomer__EIM_SearchCustomerName_7"
     And I click button with label: "Search"
     And I select the first available Customer on Customers Page
     And I click element by id: "popup_null__EIM_CustomerTaxNumber_RO__EIM_CustomerTaxNumbersRO"
@@ -84,6 +84,8 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     And I click element by id: "EIM_CustAssocSubjectsHeadSubjectstab"
     And I navigate to "Other Associated Parties" tab in Subject tab on Customer Details Page
     And I wait here for: "2" seconds
+    And I click element by id: "ToolTables_EIM_CustomerOtherAssociatedParties_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIM_CustomerOtherAssociatedParties_interactiveListTable_4"
     And I click icon button with hint: "Select to hide or show columns"
     And I wait here for: "2" seconds
     And I click element by id: "ToolTables_EIM_CustomerOtherAssociatedParties_interactiveListTable_33"
