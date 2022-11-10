@@ -110,7 +110,7 @@ public class GroupWorkStepDefs {
     public void iAmSearchingForAllCasesInStatusAndTypeOnAllCasesPage(String status, String type) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.fillDateFromField("01/05/2009");
-        allCasesPage.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
+        allCasesPage.expandAllCollapsedElementsOnPage();
         allCasesPage.selectType(type);
         allCasesPage.selectStatus(status);
         allCasesPage.clickSearch();
@@ -120,7 +120,7 @@ public class GroupWorkStepDefs {
     public void iSearchForAllCasesInTypeSubTypeOnAllCasesPage(String typeSubtype) {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.fillCaseName("%e%");
-        allCasesPage.openSupplementaryAttributesSection();
+        allCasesPage.expandAllCollapsedElementsOnPage();
         allCasesPage.selectTypeSubtype(typeSubtype);
         allCasesPage.clickSearch();
     }

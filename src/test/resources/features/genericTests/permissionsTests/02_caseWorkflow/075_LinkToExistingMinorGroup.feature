@@ -14,7 +14,7 @@ Feature:  Permissions - 075 - Case - Link to a Existing Minor Group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I search for all Cases in Type/Sub-Type "<type>" on All Cases Page
+    And I am searching for all Cases in status "<status>" and type "<type>" on All Cases Page
     And I select first available Case checkbox on all Cases Page
     And I link Case to existing Minor Group (mass action) on all Cases Page
     And I select the first not locked Case on All Cases Page
@@ -23,10 +23,10 @@ Feature:  Permissions - 075 - Case - Link to a Existing Minor Group
     Then I assert that Existing Minor Group is linked to Case in Entities Tab on Case Details Page
 
     Examples:
-      | user                 | type                      |
-      | admin                |                           |
-      | test-wlminvestigator |                           |
-      | test-wlmsupervisor   |                           |
-      | test-cddinvestigator |                           |
-      | test-cddsupervisor   |                           |
-      | test-cddwlmuser      | CDD - Customer Acceptance |
+      | user                 | status              | type                      |
+      | admin                |                     |                           |
+      | test-wlminvestigator | Under Investigation |                           |
+      | test-wlmsupervisor   |                     |                           |
+      | test-cddinvestigator |                     |                           |
+      | test-cddsupervisor   |                     |                           |
+      | test-cddwlmuser      |                     | CDD - Customer Acceptance |

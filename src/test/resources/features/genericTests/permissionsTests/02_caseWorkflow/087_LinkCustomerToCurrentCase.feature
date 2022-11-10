@@ -14,6 +14,7 @@ Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am searching for all Cases in status "<status>" and type "<type>" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I am getting Case Name on Case Details Page
     And I am on Main Menu
@@ -30,9 +31,9 @@ Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
     Then I assert that Case with remembered Name is present on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+      | user                 | status              | type                      |
+      | admin                |                     |                           |
+      | test-wlminvestigator | Under Investigation |                           |
+      | test-wlmsupervisor   |                     |                           |
+      | test-cddinvestigator |                     |                           |
+      | test-cddsupervisor   |                     |                           |

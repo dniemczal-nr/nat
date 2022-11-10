@@ -14,6 +14,7 @@ Feature: Permissions - 143 - Case - Change relationship type of Associated Party
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am searching for all Cases in status "<status>" and type "<type>" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
@@ -23,9 +24,9 @@ Feature: Permissions - 143 - Case - Change relationship type of Associated Party
     Then I assert that remembered relationship type is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
-      | test-wlminvestigator |
-      | test-wlmsupervisor |
-      | test-cddinvestigator |
-      | test-cddsupervisor |
+      | user                 | status              | type                      |
+      | admin                |                     |                           |
+      | test-wlminvestigator | Under Investigation |                           |
+      | test-wlmsupervisor   |                     |                           |
+      | test-cddinvestigator |                     |                           |
+      | test-cddsupervisor   |                     |                           |

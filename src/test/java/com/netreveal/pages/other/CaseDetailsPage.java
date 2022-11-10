@@ -1307,7 +1307,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         String path = "//td[contains(@class,'Note')]/textarea[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstNote);
-        return utils.isElementPresent(By.xpath(path));
+        return utils.isElementPresent(successLabel);
     }
 
     public void clickLinkCaseToCaseArrow() {
