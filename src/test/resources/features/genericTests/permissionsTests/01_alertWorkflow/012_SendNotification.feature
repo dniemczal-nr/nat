@@ -36,8 +36,8 @@ Feature: Permissions - 012 - Alert - Send Notification
     Then I assert that Notification is sent on Sent Items Notification Page
 
     Examples:
-      | user                 | sendNotifyUser       | massActionUser |
-      | admin                | admin                | System User    |
-      | test-cddinvestigator | test cddinvestigator | System User    |
-      | test-cddsupervisor   | test cddsupervisor   | System User    |
+      | user                 | type | sendNotifyUser       | massActionUser |
+      | admin                |      | admin                | System User    |
+      | test-cddinvestigator | CDD  | test cddinvestigator | System User    |
+      | test-cddsupervisor   | CDD  | test cddsupervisor   | System User    |
 

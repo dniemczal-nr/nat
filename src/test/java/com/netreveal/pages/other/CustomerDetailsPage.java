@@ -502,6 +502,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(endOfInteractiveTable);
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
+        Thread.sleep(3000);
         boolean isNextPagePresent = utils.isElementPresent(
                 driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
         while (isNextPagePresent) {
@@ -542,7 +543,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         alertIdValue.sendKeys(alertId);
         waits.waitForProcessingToFinish(processingTable);
         try {
-            Thread.sleep(2000);
+            Thread.sleep(3000);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
