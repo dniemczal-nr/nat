@@ -2393,7 +2393,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I enter value: \"(.*)\" to text field with title: \"(.*)\"$")
-    public void iEnterValueToTextFieldWithtitle(String value, String title) throws Throwable {
+    public void iEnterValueToTextFieldWithTitle(String value, String title) throws Throwable {
         By elementXpath = By.xpath("//input[@title='" + title + "']");
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath).clear();
