@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@140-1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@142-1" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @142
 @NetReveal
@@ -6,7 +6,7 @@
 @Transformers
 @WLM
 
-Feature: 140 SWIFT Transformers
+Feature: 142 Send MX Messages With Signature
   Background:
     Given I open NetReveal Environment
 
