@@ -2380,4 +2380,24 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         action.sendKeys(Keys.BACK_SPACE).perform();
         iWaitForProcessingEnd();
     }
+
+    @When("^I clear field with title: \"(.*)\"$")
+    public void iClearFieldWithTitle(String title) throws Throwable {
+        By elementXpath = By.xpath("//input[@title='" + title + "']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+        String all = Keys.chord(Keys.CONTROL, "a");
+        driver.findElement(elementXpath).sendKeys(all);
+        driver.findElement(elementXpath).clear();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter value: \"(.*)\" to text field with title: \"(.*)\"$")
+    public void iEnterValueToTextFieldWithTitle(String value, String title) throws Throwable {
+        By elementXpath = By.xpath("//input[@title='" + title + "']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).clear();
+        driver.findElement(elementXpath).sendKeys(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
 }
