@@ -425,7 +425,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void copyArrestDetailsAssociatedInformation() {
-        chargedOffenceField.sendKeys(" copied");
         waits.waitForElementToBeClickableAndClick(copyButton);
     }
 
@@ -434,6 +433,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void editName() {
+        clickEditNameButton();
         nameField.clear();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         nameField.sendKeys(uniqueText);

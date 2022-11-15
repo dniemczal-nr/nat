@@ -22,6 +22,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'AddArrestDetailItem')]")
     private WebElement arrestDetailsOption;
 
+    @FindBy(xpath = "//a[contains(@id,'Unlink')]/img")
+    private WebElement unlinkIcon;
+
     @FindBy(xpath = "//span[contains(text(),'Add Arrest Details')]")
     private WebElement addArrestDetailsHeader;
 
@@ -73,7 +76,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(@id,'Relationships')][contains(text(),'Save')]")
     private WebElement saveRelationshipStatusButton;
 
-    @FindBy(xpath = "//a[contains(@id,'EditAssociatedInformationArrestDetails')]/img")
+    @FindBy(xpath = "(//a[contains(@id,'EditAssociatedInformationArrestDetails')]/img)[1]")
     private WebElement arrestDetailsEditingSectionButton;
 
     @FindBy(xpath = "//span[contains(@id,'DeleteAssociatedInformation')]")
@@ -280,6 +283,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void navigateToArrestDetailsEditingSection(Integer number) {
         String path = "(//a[contains(@id,'EditAssociatedInformationArrestDetails')]/img)[" + number + "]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void clickAllUnlinkIcons() {
+        utils.clickElementUntilIsPresented(unlinkIcon);
     }
 
     public void updateRequiredFields() {

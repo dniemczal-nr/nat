@@ -1274,6 +1274,12 @@ public class BackOfficeStepDefs {
         customerDetailsPage.linkAnotherAssociatedPartyIfThereIsNoAssociatedPartyLinked("%A%");
     }
 
+    @When("I unlink all listed entities from the Associated Party on Customer Details Page")
+    public void iUnlinkAllListedEntitiesFromTheAssociatedPartyOnCustomerDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickAllUnlinkIcons();
+    }
+
     @When("^I add Associated Information about Arrest Details if there is no added on Associated Party Details Page$")
     public void iAddAssociatedInformationAboutArrestDetailsIfThereIsNoAddedOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
@@ -1519,7 +1525,7 @@ public class BackOfficeStepDefs {
     @When("^I search Associated Party from \"(.*)\" source and category \"(.*)\" on Associated Parties Page$")
     public void iSearchAssociatedPartyFromSourceAndCategoryOnAssociatedPartiesPage(String source, String category) {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
-        associatedPartiesPage.fillSearchAssociatedPartyNameField("%C%");
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
         associatedPartiesPage.openSupplementaryAttributesSection();
         associatedPartiesPage.fillSourceAssociatedPartyField(source);
         associatedPartiesPage.selectCategory(category);
