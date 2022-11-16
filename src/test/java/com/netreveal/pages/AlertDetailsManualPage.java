@@ -678,8 +678,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isThereSuccessLabel() {
         waits.waitForElementVisibility(getHeader());
-        String succesLabelCorrect = "Workflow action completed.";
-        return successLabel.getText().contains(succesLabelCorrect);
+        String successLabelCorrect = "Workflow action completed.";
+        return successLabel.getText().contains(successLabelCorrect);
     }
 
     public boolean isThereStatus(String status) {
@@ -1759,7 +1759,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToAttachFileFields() {
-        String fileName = "BEAST.png";
+        String fileName = "BEAST.jpg";
         scenarioDataContainer.putValue("documentName", fileName);
         File file = new File("TestFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
