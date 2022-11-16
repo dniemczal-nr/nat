@@ -1119,6 +1119,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.getFirstAvailableCustomerNameInCustomersTab();
     }
 
+    @When("^I get first available Customer Name that has Unlink icon in Customers Tab on Alert Details Page$")
+    public void iGetFirstAvailableCustomerNameThatHasUnlinkIconInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getFirstAvailableCustomerNameThatHasUnlinkIconInCustomersTab();
+    }
+
     @Then("^I assert that remembered Customer is not present in Customers Tab on Alert Details Page$")
     public void iAssertThatRememberedCustomerIsNotPresentInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1476,6 +1482,18 @@ public class GroupWorkStepDefs {
     public void iLinkCustomerIfThereIsNoCustomerLinkedInCustomersTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.linkCustomerIfThereIsNoCustomerLinked("%C%");
+    }
+
+    @When("^I link Customer in Customers Tab on Alert Details Page$")
+    public void iLinkCustomerInCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.linkCustomer("%C%");
+    }
+
+    @When("I unlink all listed entities from Customers Tab on Alert Details Page")
+    public void iUnlinkAllListedEntitiesFromCustomersTabOnAlertDetailsPage() {
+        alertDetailsManualPage = alertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAllUnlinkIcons();
     }
 
     @When("^I link Customer if there is less than two Customers linked in Customers Tab on Alert Details Page$")
