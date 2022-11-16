@@ -187,7 +187,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void selectType(String type) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
-        utils.selectElementByVisibleText(caseType, type);
+        utils.selectElementByVisibleText(typeSubTypeDropDown, type);
     }
 
     public void clickSearch() {
