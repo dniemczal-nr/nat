@@ -71,9 +71,10 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
       | Action | Request to Close |
     And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
-      | Action | Close |
+      | Action | Outcome and Reason Mass |
 
     Examples:
       | Source        |
       | Real Time     |
       | Single Lookup |
+      | Batch         |

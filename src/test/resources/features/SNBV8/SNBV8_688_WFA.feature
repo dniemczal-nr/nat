@@ -13,7 +13,6 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
-    And I enter value: "30/08/2022" to text field: "CREATION_TIMESTAMP_FROM"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
 
@@ -60,6 +59,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Source        |
       | Real Time     |
       | Single Lookup |
+      | Batch         |
 
   @SNBV8_688_WFA2
   Scenario Outline: WFA - Close and WFA - Reopen / Close Requested
@@ -112,6 +112,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Source2       |
       | Real Time     |
       | Single Lookup |
+      | Batch         |
 
   @SNBV8_688_WFA2_MM
   Scenario Outline: WFA - Close and WFA - Reopen / Close Requested
@@ -141,11 +142,9 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     And I select all checkboxes in All Matches tab on Alert Details Page
-    And I select first matching Alert checkbox on Alert Details Page
     When I click element by id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47WLM_OutcomeActionFromAllMatches15"
     And I click radio button with label: "WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__1"
     And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5_spanicon"
-    And I click button with label: "Close"
     And I wait here for: "3" seconds
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Closed" on Alert Details Page
@@ -169,6 +168,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | SourceM       |
       | Real Time     |
       | Single Lookup |
+      | Batch         |
 
   @SNBV8_688_WFA3
   Scenario Outline: WFA - Investigation Required / Match Requested
@@ -214,6 +214,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Source3       |
       | Real Time     |
       | Single Lookup |
+      | Batch         |
 
   @SNBV8_688_WFA4
   Scenario Outline: WFA - Match and WFA - Reopen / Match Requested
@@ -244,8 +245,8 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     When I click button with label: "Match"
     Then I see following values in dropdown field
-      | VALUE                             | DROPDOWN FIELD NAME |
-      | Other                             | REASON_CODE         |
+      | VALUE | DROPDOWN FIELD NAME |
+      | Other | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonCommentFlags__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
@@ -273,6 +274,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Source4       |
       | Real Time     |
       | Single Lookup |
+      | Batch         |
 
   @SNBV8_688_WFA5
   Scenario Outline: WFA - Report and WFA - Feedback Received / Match Requested
@@ -302,8 +304,8 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     When I click button with label: "Report"
     Then I see following values in dropdown field
-      | VALUE                             | DROPDOWN FIELD NAME |
-      | Other                             | REASON_CODE         |
+      | VALUE | DROPDOWN FIELD NAME |
+      | Other | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonCommentFlags__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
@@ -330,6 +332,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Source5       |
       | Real Time     |
       | Single Lookup |
+      | Batch         |
 
   @SNBV8_688_WFA6
   Scenario Outline: WFA - Report and WFA - Reopen / Match Requested
@@ -359,8 +362,8 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
     When I click button with label: "Report"
     Then I see following values in dropdown field
-      | VALUE                             | DROPDOWN FIELD NAME |
-      | Other                             | REASON_CODE         |
+      | VALUE | DROPDOWN FIELD NAME |
+      | Other | REASON_CODE         |
     When I enter value: "test" to text field with Id: "WLM__ReasonCommentFlags__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
     And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
@@ -388,3 +391,4 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
       | Source6       |
       | Real Time     |
       | Single Lookup |
+      | Batch         |

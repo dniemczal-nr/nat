@@ -71,3 +71,9 @@ Feature: SNB Workflow Actions - Sanctions WLM
       | Operations WLM | Single Lookup |
       | Operations WLM | Real Time     |
       | Operations WLM | Real Time     |
+      | Operations WLM | Batch         |
+      | Operations WLM | Batch         |
+      | Operations WLM | Batch         |
+      | Operations WLM | Batch         |
+      | Operations WLM | Batch         |
+      | Operations WLM | Batch         |

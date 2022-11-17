@@ -25,6 +25,8 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     Then I assert that the title of the page contains: "WLM List Auditing"
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
+    And I click icon button with hint: "Select to change a view or reset view to default"
+    And I click element with label: "Reset to Default View"
     And I enter value: "WC APPLICABLE SANCTIONS GROUP" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
     Then I see value: "WC APPLICABLE SANCTIONS GROUP" in field: "LIST_DEFINITION_NAME sorting_1"
@@ -100,6 +102,8 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     Then I assert that the title of the page contains: "WLM List Auditing"
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
+    And I click icon button with hint: "Select to change a view or reset view to default"
+    And I click element with label: "Reset to Default View"
     And I enter value: "WC APPLICABLE SANCTIONS GROUP" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
     Then I see value: "WC APPLICABLE SANCTIONS GROUP" in field: "LIST_DEFINITION_NAME sorting_1"
@@ -155,6 +159,8 @@ Feature: SNBV8-1014 - WLM List - Role Domain configuration - Lists
     Then I assert that the title of the page contains: "WLM List Auditing"
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Worldcheck"
+    And I click icon button with hint: "Select to change a view or reset view to default"
+    And I click element with label: "Reset to Default View"
     And I enter value: "WC APPLICABLE SANCTIONS GROUP" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
     And I wait here for: "1" seconds
     Then I see value: "WC APPLICABLE SANCTIONS GROUP" in field: "LIST_DEFINITION_NAME sorting_1"
