@@ -25,6 +25,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
     private WebElement todayHighlightedCalendarDayButton;
 
+    @FindBy(xpath = "//a[contains(@id,'Unlink')]/img")
+    private WebElement unlinkIcon;
+
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
@@ -234,6 +237,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstAlertEntitiesRow;
 
+    @FindBy(xpath = "(//a[contains(@id,'Unlink')]/img//ancestor::tr[contains(@role,'row')])[1]")
+    private WebElement firstAlertEntitiesRowAssociatedWithUnlinkIcon;
+
     @FindBy(xpath = "//span[contains(@id,'LinkCardToAlert')]/img")
     private WebElement linkCardToAlertArrow;
 
@@ -305,6 +311,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
+
+    @FindBy(xpath = "(//a[contains(@id,'Unlink')]/img//ancestor::td[contains(@class,'UNLINK')]"
+            + "//preceding-sibling::td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
+    private WebElement firstCustomerNameAssociatedWithUnlinkButton;
 
     @FindBy(xpath = "(//td[contains(@class,'LINK_TYPE')])[1]")
     private WebElement firstLinkedType;
@@ -678,8 +688,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isThereSuccessLabel() {
         waits.waitForElementVisibility(getHeader());
-        String succesLabelCorrect = "Workflow action completed.";
-        return successLabel.getText().contains(succesLabelCorrect);
+        String successLabelCorrect = "Workflow action completed.";
+        return successLabel.getText().contains(successLabelCorrect);
     }
 
     public boolean isThereStatus(String status) {
@@ -1604,6 +1614,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("customerName", firstCustomerName.getText());
     }
 
+    public void getFirstAvailableCustomerNameThatHasUnlinkIconInCustomersTab() {
+        waits.waitForElementVisibility(firstAlertEntitiesRowAssociatedWithUnlinkIcon);
+        scenarioDataContainer.putValue("customerName", firstCustomerNameAssociatedWithUnlinkButton.getText());
+    }
+
     public void getFirstAvailableAccountIdInAccountsTab() {
         waits.waitForElementVisibility(firstAlertEntitiesRow);
         scenarioDataContainer.putValue("accountId", firstAvailableToSelectAccount.getText());
@@ -1759,7 +1774,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToAttachFileFields() {
-        String fileName = "BEAST.png";
+        String fileName = "BEAST.jpg";
         scenarioDataContainer.putValue("documentName", fileName);
         File file = new File("TestFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
@@ -1832,6 +1847,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             searchButton.click();
             waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
         }
+    }
+
+    public void linkCustomer(String customerId) {
+        waits.waitForElementVisibility(customersSection);
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("scroll(250, 0)");
+        waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
+        waits.waitForElementVisibility(customerIdField);
+        customerIdField.clear();
+        customerIdField.sendKeys(customerId);
+        searchButton.click();
+        waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
     }
 
     public void linkCustomerIfThereIsLessThanTwoCustomerLinked(String customerId) {
@@ -2305,5 +2332,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isAlertStatusCorrect(String status) {
         String path = "//td[contains(text(),'" + status + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickAllUnlinkIcons() {
+        utils.clickElementUntilIsPresented(unlinkIcon);
     }
 }

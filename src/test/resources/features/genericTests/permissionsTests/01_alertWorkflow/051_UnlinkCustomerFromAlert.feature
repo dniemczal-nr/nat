@@ -18,9 +18,10 @@ Feature: Permissions - 051 - Alert - Unlink Customer from Alert
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Subjects" tab on Alert Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Alert Details Page
-    And I link Customer if there is no Customer linked in Customers Tab on Alert Details Page
-    And I get first available Customer Name in Customers Tab on Alert Details Page
-    And I unlink first available record on Alert Details Page
+    And I unlink all listed entities from Customers Tab on Alert Details Page
+    And I link Customer in Customers Tab on Alert Details Page
+    And I get first available Customer Name that has Unlink icon in Customers Tab on Alert Details Page
+    And I unlink all listed entities from Customers Tab on Alert Details Page
     Then I assert that remembered Customer is not present in Customers Tab on Alert Details Page
 
     Examples:

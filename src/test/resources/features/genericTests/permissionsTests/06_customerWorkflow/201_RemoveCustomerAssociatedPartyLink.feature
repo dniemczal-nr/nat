@@ -20,6 +20,7 @@ Feature: Permissions - 201 - Customer - Remove Customer Associated Party Link
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Associated Parties" tab in Subject tab on Customer Details Page
+    And I unlink all listed entities from the Associated Party on Customer Details Page
     And I link Associated Party if there is no Associated Party linked on Customer Details Page
     And I get first available Associated Party Name on Customer Details Page
     And I unlink first available record on Customer Details Page

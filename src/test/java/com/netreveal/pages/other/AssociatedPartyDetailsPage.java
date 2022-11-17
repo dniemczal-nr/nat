@@ -433,6 +433,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void editName() {
+        clickEditNameButton();
         nameField.clear();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         nameField.sendKeys(uniqueText);
