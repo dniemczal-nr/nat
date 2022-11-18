@@ -9,9 +9,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
+import java.text.SimpleDateFormat;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
@@ -194,6 +194,34 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//td[contains(@class,'REASON_CONFIRMED_FLAG')][not(a)]")
     private WebElement reviewCompletedLabel;
+
+    @FindBy(xpath = "//input[contains(@id, \"WLM_AlertsSearch_CreatedBetween__FROM\")]")
+    private WebElement dateInput;
+
+    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][1]/td[6]/span/b")
+    private WebElement firstDebetorName;
+
+    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][2]/td[6]/span/b")
+    private WebElement secondDebetorName;
+
+    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][1]/td[18]")
+    private WebElement firstMessageId;
+
+    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][2]/td[18]")
+    private WebElement secondMessageId;
+
+    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][1]/td[16]")
+    private WebElement firstDataSource;
+
+    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][2]/td[16]")
+    private WebElement secondDateSource;
+
+    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][1]/td[5]")
+    private WebElement firstMessageType;
+
+    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][2]/td[5]")
+    private WebElement secondMessageType;
+
 
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
@@ -891,4 +919,67 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             utils.waitForTableProcessingToFinish();
         }
     }
+
+    public void searchAlertCreatedToday() {
+        Date currentDate = new Date();
+        SimpleDateFormat currentFormatDate = new SimpleDateFormat("dd/MM/yyyy");
+        String formatDate = currentFormatDate.format(currentDate);
+        waits.waitForElementToBeClickableAndClick(dateInput);
+        dateInput.clear();
+        dateInput.sendKeys(formatDate);
+        searchButton.click();
+    }
+
+    public boolean checkMultipleSearchResults() {
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        List<WebElement> alertCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, \"row\")]"));
+        int visibleAlerts = alertCount.size();
+        if (visibleAlerts < 2) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    public boolean compareAlertAtribute() {
+        String messageId1 = firstMessageId.getText();
+        String messageId2 = secondMessageId.getText();
+        String messageType1 = firstMessageType.getText();
+        String messageType2 = secondMessageType.getText();
+        String debetorName1 = firstDebetorName.getText();
+        String debetorName2 = secondDebetorName.getText();
+        String dataSource1 = firstDataSource.getText();
+        String dataSource2 = secondDateSource.getText();
+        if (messageId1 == messageId2) {
+            return true;
+        } else if (messageType1 == messageType2) {
+            return true;
+        } else if (dataSource1 == dataSource2) {
+            return true;
+        } else if (debetorName1 == debetorName2) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public int countInitSearchResults() {
+        List<WebElement> alertResults =
+                driver.findElements(By.xpath("//table[contains(@id, 'WLM_AlertsSearchResults_interactive')]/tbody/tr"));
+        int initAlertResultCount = alertResults.size();
+        return initAlertResultCount;
+    }
+
+    public boolean countElementsWithID(String id) {
+        List<WebElement> elementWithId = driver.findElements(By.xpath("//td[contains(text(),\"" + id + "\")]"));
+        int presentElelmentsWithId = elementWithId.size();
+        if (presentElelmentsWithId < 2) {
+            return false;
+        } else if (presentElelmentsWithId == 2) {
+            return true;
+        } else {
+            return true;
+        }
+    }
 }
+

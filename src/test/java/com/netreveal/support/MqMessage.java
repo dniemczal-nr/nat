@@ -10,6 +10,10 @@ public class MqMessage {
         return jmsBody;
     }
 
+    public void setBody(String jmsBody) {
+        this.jmsBody = jmsBody;
+    }
+
     public MqMessage(String jmsBody) {
         this.jmsBody = jmsBody;
     }

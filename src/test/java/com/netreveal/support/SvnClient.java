@@ -138,13 +138,14 @@ public class SvnClient {
             Map fileProperties = new HashMap();
             Collection entries = repository.getDir("", -1, null, (Collection) null);
             for (String name : filenames) {
-                mqMessages.add(new MqMessage(getFileContentFromSvn(entries,
-                        fileProperties, repository, name + ".xml")));
+                MqMessage content =
+                        new MqMessage(getFileContentFromSvn(entries, fileProperties, repository, name + ".xml"));
+                mqMessages.add(content);
             }
         } catch (SVNException | IOException e) {
             e.printStackTrace();
         }
-        System.out.println(mqMessages);
+        System.out.println(mqMessages.get(0).toString());
         return mqMessages;
     }
 

@@ -7,6 +7,7 @@
 @WLM
 
 Feature: 179 Generation of multiple Alerts by single SWIFT message
+
   Background:
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
@@ -17,9 +18,10 @@ Feature: 179 Generation of multiple Alerts by single SWIFT message
   @SWIFT
   @REFMTMT6426
   Scenario: Swift MX message generates two WLM Alerts with one message
-    Given I have a real time SWIFT message named "testmultisepa_pacs003_i#" with IDs:
+    Given I have a real time SWIFT message named "SWIFT_MX_mltpl_alert_msg_i#" with IDs:
       | 4 |
     Then I am sending the real time SWIFT messages to MQ server
-    And I download Norkom.log file from RT to "temp/SwiftTransformedMessages.log"
-    When Transformed messages are stored in "temp/SwiftTransformedMessages.log" file
-    Then Messages are parsed into a list
+    When I go to the All Alerts page
+    And I search for the the alert created today on All Alerts page
+    Then I check that search result contains multiple alerts on All Alerts page
+    Then I count the messages with "SWIFT-mx_mltp_alert_4" ID on All Alerts Page

@@ -53,6 +53,15 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
     private WebElement statusOfWorkflowAction;
 
+    @FindBy(xpath = "//button[contains(@id, 'dd-trigger')]")
+    private WebElement mainMenu;
+
+    @FindBy(xpath = "//a[contains(@id, 'menu-item.group_work.path')]")
+    private WebElement groupWorkLink;
+
+    @FindBy(xpath = "//a[contains(@id, 'menu-item.all_alerts.path')]")
+    private WebElement allAlertLink;
+
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
@@ -198,5 +207,12 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
                 + "[contains(@class, 'iconButtonDropdown')]//span[text() = '" + option + "']/parent::a"));
         return webElement.getAttribute("onclick") != null
                 && !webElement.getAttribute("class").contains("disabled");
+    }
+
+    public void goToAllAlertsPage() {
+        waits.waitForElementToBeClickableAndClick(mainMenu);
+        waits.waitForElementToBeClickableAndClick(groupWorkLink);
+        waits.waitForElementVisibility(allAlertLink);
+        waits.waitForElementToBeClickableAndClick(allAlertLink);
     }
 }

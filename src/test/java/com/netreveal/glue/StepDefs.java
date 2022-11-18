@@ -43,6 +43,7 @@ import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.ReportBuilder;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -3717,7 +3718,7 @@ public class StepDefs {
     @Given("^SEPA message with id \"(.*)\" was sent and have created an alert within \"(.*)\" seconds with prefix set "
             + "\"(.*)\"$")
     public void sepaMessageWithIdWasSentAndHaveCreatedAnAlertWithinSecondsWithPrefixSet(String txnId, int timeout,
-                                                                           String prefixSensitive) {
+                                                                                        String prefixSensitive) {
         await().atMost(timeout, TimeUnit.SECONDS)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
@@ -4610,7 +4611,7 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         Map<String, String> actualHighlightedMatches = alertDetailsWlmSepaPage.getHighlightedParsedFieldsAsMap();
         Map<String, String> expectedFieldsAsMap = Arrays.stream(dataTable.asList(String.class).get(0)
-                .split(",(?=\\w+=)"))
+                        .split(",(?=\\w+=)"))
                 .map(s -> s.split("=", 2))
                 .collect(Collectors.toMap(s -> s[0], s -> s[1]));
         SoftAssert sa = new SoftAssert();
@@ -6435,7 +6436,8 @@ public class StepDefs {
     }
 
     @Then("^I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:$")
-    public void iAssertThatOutcomeDropdownContainsFollowingOptionsOnWlmSwiftAlertDetailsScreen(DataTable dataTable) {
+    public void iAssertThatOutcomeDropdownContainsFollowingOptionsOnWlmSwiftAlertDetailsScreen(DataTable dataTable)
+    {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         List<String> expectedOptions = dataTable.asList(String.class);
         for (String expectedOption : expectedOptions) {
@@ -6509,6 +6511,7 @@ public class StepDefs {
         Utils utils = new Utils();
         SvnClient svnClient = new SvnClient();
         List<MqMessage> list = svnClient.getAtMessagesFromFileFromSvn(norkomlogUtils.getMessagesFilesNames());
+        System.out.println(norkomlogUtils.getMessagesFilesNames());
         utils.putMsgsInQueue(getMqRtQueueName(), list);
     }
 
@@ -6535,5 +6538,45 @@ public class StepDefs {
     public void followingDataIsStoredInDataSourceFieldsOfMessage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         assertThat(norkomlogUtils.checkTransformationOfMessage(list)).isTrue();
+    }
+
+    @When("^I go to the All Alerts page$")
+    public void iGoToTheAllAlertsPage() {
+        commonNetRevealPage.goToAllAlertsPage();
+    }
+
+    @When("^I search for the the alert created today on All Alerts page$")
+    public void iSearchForTheTheAlertCreatedTodayOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchAlertCreatedToday();
+    }
+
+    @Then("^I check that search result contains multiple alerts on All Alerts page$")
+    public void iCheckThatSearchResultContainsMultipleAlerts() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkMultipleSearchResults()).isTrue();
+    }
+
+    @And("^I select the Complete SWIFT message tab$")
+    public void iSelectTheCompleteSWIFTMessageTab() {
+        alertDetailsPage.selectCompleteSwiftMessageTab();
+    }
+
+    @Then("^I compare listed alert's attributes on All Alerts page$")
+    public void iCompareListedAlertSAttributesOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.compareAlertAtribute();
+    }
+
+    @When("^I count the search result for wlm alerts on All Alert Page$")
+    public void iCountTheSearchResultForWlmAlertsOnAllAlertPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.countInitSearchResults();
+    }
+
+    @Then("^I count the messages with \"(.*)\" ID on All Alerts Page$")
+    public void iCompareTheMessageIDToStringID(String id) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.countElementsWithID(id);
     }
 }
