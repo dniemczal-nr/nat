@@ -16,6 +16,7 @@ Feature: Project Specific - 124 - Alert/Case Key actions missing
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I make sure that select view is set to "Generic" on All Alerts Page
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I click on supplementary attributes : "ab-section-divider"
     And I select value: "<domain id>" from dropdown list with name: "DOMAIN_ID"

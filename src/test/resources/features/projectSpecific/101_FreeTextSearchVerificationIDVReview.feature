@@ -19,6 +19,7 @@ Feature: Project Specific - 101 - New domain 'CDD - IDV' for ID&V alerts
     Then I see link with text: "CDD - IDV"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I make sure that select view is set to "Generic" on All Alerts Page
     And I click on supplementary attributes : "ab-section-divider"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I am searching for all alerts on All Alerts Page

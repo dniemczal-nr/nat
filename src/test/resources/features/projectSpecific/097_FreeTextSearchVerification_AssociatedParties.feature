@@ -16,7 +16,7 @@ Feature: Project Specific - 097 - Free Text Search Verification - Associated Par
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I click element by id: "search-button"
-    And I enter value: "*" to text field with Id: "ftsSearchInput"
+    And I enter double quotes value: "Associated Party" to text field with Id: "ftsSearchInput"
     And I click element by id: "search-submit-button"
     Then I see value: "Associated Party" in field: "ab-value ab-control ab-text-field"
 

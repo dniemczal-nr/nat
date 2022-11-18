@@ -16,6 +16,7 @@ Feature: Project Specific - 153 - Alert Summary> Content> Notes button is not na
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I make sure that select view is set to "Generic" on All Alerts Page
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I click on supplementary attributes : "ab-section-divider"
     And I select value: "CDD" from dropdown list with name: "DOMAIN_ID"
