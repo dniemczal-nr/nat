@@ -159,10 +159,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//td[contains(@class,'ASSIGNED_TO')][1]")
     private WebElement firstMatchingAlertsAssignedTo;
 
-    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    @FindBy(xpath = "//input[contains(@class, 'ui-widget') and contains(@title, 'Organization Unit')]")
     private WebElement orgUnitTextField;
 
-    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Message ID\")]")
+
+    @FindBy(xpath = "//input[contains(@class, 'ui-widget') and contains(@title, 'Message ID')]")
     private WebElement messIdTextField;
 
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
@@ -725,12 +726,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void rememberedAlertsCount() {
+        waitProcessingToFinish();
         String alertsCount = alertsTable.findElement(By.xpath("//div[contains(@class, '"
                 + "dataTables_info')]")).getText();
         scenarioDataContainer.putValue(alertsSiteCount, alertsCount);
     }
 
     public boolean checkAlertsCount() throws Exception {
+        waitProcessingToFinish();
         String alertsCount = scenarioDataContainer.getValue(alertsSiteCount);
         if (alertsCount != alertsTable.findElement(By.xpath("//div[contains(@class, '"
                 + "dataTables_info')]")).getText()) {
@@ -745,7 +748,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void filterAlertsByMessId(String messId) {
-        utils.filterSearchResults(orgUnitTextField, messId);
+        utils.filterSearchResults(messIdTextField, messId);
     }
 
     private boolean doAlertsOnCurrentPageContainGivenOrgUnit(String orgUnit) {

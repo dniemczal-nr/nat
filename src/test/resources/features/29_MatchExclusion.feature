@@ -39,8 +39,8 @@ Feature: 29 Match Exclusion
     When I log into NetReveal as "admin"
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
-    And I have file "ME#005.txt" available in SVN directory "http://iedc1csusvnv01.csu.local/svn/norkom/NEST/Projects/nordea__upgrade/branches/testData/ConfigRepository/7.1.XX/Messages/MessagesForAutoTests"
-    And I send this "ME#005.txt" through NetReveal SVN directory "http://iedc1csusvnv01.csu.local/svn/norkom/NEST/Projects/nordea__upgrade/branches/testData/ConfigRepository/7.1.XX/Messages/MessagesForAutoTests"
+    And I have file "ME#005.txt" available in SVN directory "http://proddev-svn.dublin.norkom.com/svn/norkom/NEST/Projects/nordea__upgrade/branches/testData/ConfigRepository/7.1.XX/Messages/MessagesForAutoTests"
+    And I send this "ME#005.txt" through NetReveal SVN directory "http://proddev-svn.dublin.norkom.com/svn/norkom/NEST/Projects/nordea__upgrade/branches/testData/ConfigRepository/7.1.XX/Messages/MessagesForAutoTests"
     Then The message gets successfully processed
     When I am on Main Menu
     And I log out

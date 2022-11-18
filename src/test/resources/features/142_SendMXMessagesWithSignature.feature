@@ -20,7 +20,7 @@ Feature: 142 Send MX Messages With Signature
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit current date on All Alerts screen
-    Then I filter the search results by "3TEST-g-sanc-ind-alt" Message ID and I see corresponding alerts on the All Alerts screen
+    Then I filter the search results by "MS_SIG_TEST_001" Message ID and I see corresponding alerts on the All Alerts screen
     And I will remember alerts count string on All Alerts screen
     Given I have a real time SWIFT message named "EBE000320-6427#" with IDs:
       | 1 |
