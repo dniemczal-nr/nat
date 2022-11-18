@@ -13,6 +13,8 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
+    And I click icon button with hint: "Select to change a view or reset view to default"
+    And I click element with label: "Reset to Default View"
     And I click element by id: "popup_EIM_AlertingSubjectsrow0__EIM_AlertingSubjects_TaxNumber__EIM_CustomerTaxNumbersRO"
     Then I see value: "Unified National Number" in field: "pairLeft captionspan_EIM_CustomerTaxNumRO_RegistrationNumber"
     And I do not see field: "Registration Number"
@@ -22,6 +24,8 @@ Feature: SNBV8-73 - WLM S&P Screen Changes - Rename Registration Number to Unifi
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->Alerting Subjects"
+    And I click icon button with hint: "Select to change a view or reset view to default"
+    And I click element with label: "Reset to Default View"
     And I click element by id: "correlation.EIM_AlertingSubjects_SubjectSummary.EIM_AlertingSubjectsrow0"
     And I click element by id: "popup_null__EIM_SubjectsSummary_TaxNumber__EIM_CustomerTaxNumbersRO"
     Then I see value: "Unified National Number" in field: "pairLeft captionspan_EIM_CustomerTaxNumRO_RegistrationNumber"
