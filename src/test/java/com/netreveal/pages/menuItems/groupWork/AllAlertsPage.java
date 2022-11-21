@@ -200,7 +200,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//div[contains(@class, 'dataTables_info')]")
     private WebElement alertsCountString;
-    
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
