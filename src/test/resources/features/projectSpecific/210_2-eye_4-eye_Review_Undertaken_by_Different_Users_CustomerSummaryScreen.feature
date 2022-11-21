@@ -16,6 +16,7 @@ Feature: Project Specific - 210 - 2-eye and 4-eye review must be undertaken by d
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I make sure that select view is set to "Generic" on All Alerts Page
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"

@@ -16,8 +16,7 @@ Feature: Project Specific - 206 - 2-eye and 4-eye review must be undertaken by d
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click element by text: "View: Generic"
-    And I click element by text: "Watch List Manager"
+    And I make sure that select view is set to "Watch List Manager" on All Alerts Page
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
@@ -66,10 +65,6 @@ Feature: Project Specific - 206 - 2-eye and 4-eye review must be undertaken by d
     And I select value: "Match Disproved and Excluded" from dropdown list with name: "REASON_CODE"
     And I click element by id: "WLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
-    When I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I click element by text: "View: Watch List Manager"
-    And I click element by text: "Generic"
 
     Examples:
       | user  | id | status id |
