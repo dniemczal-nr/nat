@@ -16,6 +16,7 @@ Feature: Project Specific - 180 - Add Property ID, remove Account ID in AML Aler
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I make sure that select view is set to "Generic" on All Alerts Page
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
     And I am searching for all alerts on All Alerts Page
