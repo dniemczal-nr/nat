@@ -2837,7 +2837,7 @@ public class StepDefs {
 
     @Then("^I filter the search results by \"(.*)\" Message ID and I see corresponding alerts on the All Alerts"
             + " screen")
-    public void iFilterTheSearchResultsByGivenMessageIdAndISeeCorrespondingAlertsOnTheAllAlertsScreen(
+    public void iFilterTheSearchResultsByMessageIdAndISeeCorrespondingAlertsOnTheAllAlertsScreen(
             String string) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.filterAlertsByMessId(string);
@@ -3609,12 +3609,12 @@ public class StepDefs {
     }
 
     @Then("^I will remember alerts count string on All Alerts screen")
-    public void iWillRememberAlertsCountOnAllAlertsScreen() {
+    public void iWillRememberAlertsCountStringOnAllAlertsScreen() {
         allAlertsPage.rememberedAlertsCount();
     }
 
     @Then("^I assert that remembered alerts count has changed on All Alerts screen")
-    public void iAssertThatRememberedAlertsCountHasChangedNnAllAlertsScreen() throws Exception {
+    public void iAssertThatRememberedAlertsCountHasChangedOnAllAlertsScreen() throws Exception {
         assertThat(allAlertsPage.checkAlertsCount()).isTrue();
     }
 

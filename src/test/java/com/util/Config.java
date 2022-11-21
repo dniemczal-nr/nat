@@ -21,7 +21,6 @@ public class Config {
     private static final String currentIterationNumber = System.getProperty(currentIterationNumberKey,
             sCurrentIterationNumber);
 
-
     private static ResourceBundle bundle;
 
     private static ResourceBundle getResourceBundle() {

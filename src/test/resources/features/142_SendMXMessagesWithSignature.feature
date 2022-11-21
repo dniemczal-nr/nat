@@ -3,7 +3,6 @@
 @142
 @NetReveal
 @SWIFT
-@Transformers
 @WLM
 
 Feature: 142 Send MX Messages With Signature
@@ -14,8 +13,10 @@ Feature: 142 Send MX Messages With Signature
   @Positive
   @MQ
   @SWIFT
+  @SWIFTMX
   @REFMTMT760#I#1
-  Scenario: Data source fields are populated correctly by AccountBICFieldTransformer
+
+  Scenario: Proper alert is generated
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
