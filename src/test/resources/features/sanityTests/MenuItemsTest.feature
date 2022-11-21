@@ -184,9 +184,9 @@ Feature: NetReveal Menu Items test for Admin
 #      | Scenario Manager->System Log                                              | System Log                                 |
 #      | Scenario Manager->Bulk Operations                                         | Scenario Manager - Bulk Operations         |
 
-      | Scenario Manager - AML Suspicious Activity->Scenario Manager              |                                                     |
-      | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations            |
-      | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                           |
+#      | Scenario Manager - AML Suspicious Activity->Scenario Manager              |                                                     |
+#      | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations            |
+#      | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                           |
 
 #      | Scenario Manager - AML Insurance->Scenario Manager                        | Configurations                             |
 #      | Scenario Manager - AML Insurance->Shared List Management                  | AML - Insurance Configurations             |
