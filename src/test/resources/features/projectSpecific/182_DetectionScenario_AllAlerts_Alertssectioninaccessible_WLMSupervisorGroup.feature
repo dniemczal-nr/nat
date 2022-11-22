@@ -16,11 +16,9 @@ Feature: Project Specific - 182 - QC CDD workflow - Detection Scenario - VOn GW 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click element by text: "View: Generic"
-    And I click element by text: "Watch List Manager"
+    And I make sure that select view is set to "Watch List Manager" on All Alerts Page
     Then I click element by id: "Search"
-    And I click element by text: "View: Watch List Manager"
-    And I click element by text: "Generic"
+    And I make sure that select view is set to "Generic" on All Alerts Page
 
     Examples:
       | user                 |
