@@ -43,7 +43,6 @@ import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.ReportBuilder;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -3453,8 +3452,7 @@ public class StepDefs {
 
     @Then("^I assert that I can select configuration that is currently in production and I save its name on AML"
             + " Scenario Manager screen$")
-    public void iAssertThatICanSelectConfigurationThatIsCurrentlyInProductionAndISaveItsNameOnAmlScenarioManagerScreen()
-    {
+    public void iAssertThatICanSelectConfigurationThatIsCurrentlyInProductionAndISaveItsName() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.selectConfigurationThatIsCurrentlyInProductionAndSaveItsName();
         assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
@@ -6436,8 +6434,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:$")
-    public void iAssertThatOutcomeDropdownContainsFollowingOptionsOnWlmSwiftAlertDetailsScreen(DataTable dataTable)
-    {
+    public void iAssertThatOutcomeDropdownContainsFollowingOptionsOnWlmSwiftAlertDetailsScreen(DataTable dataTable) {
         alertDetailsWlmSwiftPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
         List<String> expectedOptions = dataTable.asList(String.class);
         for (String expectedOption : expectedOptions) {
@@ -6511,7 +6508,6 @@ public class StepDefs {
         Utils utils = new Utils();
         SvnClient svnClient = new SvnClient();
         List<MqMessage> list = svnClient.getAtMessagesFromFileFromSvn(norkomlogUtils.getMessagesFilesNames());
-        System.out.println(norkomlogUtils.getMessagesFilesNames());
         utils.putMsgsInQueue(getMqRtQueueName(), list);
     }
 
@@ -6557,13 +6553,13 @@ public class StepDefs {
         assertThat(allAlertsPage.checkMultipleSearchResults()).isTrue();
     }
 
-    @And("^I select the Complete SWIFT message tab$")
-    public void iSelectTheCompleteSWIFTMessageTab() {
+    @When("^I select the Complete SWIFT message tab$")
+    public void iSelectTheCompleteSwiftMessageTab() {
         alertDetailsPage.selectCompleteSwiftMessageTab();
     }
 
     @Then("^I compare listed alert's attributes on All Alerts page$")
-    public void iCompareListedAlertSAttributesOnAllAlertsPage() {
+    public void iCompareListedAlertsAttributesOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.compareAlertAtribute();
     }
@@ -6574,9 +6570,15 @@ public class StepDefs {
         allAlertsPage.countInitSearchResults();
     }
 
-    @Then("^I count the messages with \"(.*)\" ID on All Alerts Page$")
-    public void iCompareTheMessageIDToStringID(String id) {
+    @Then("^I count the Alerts with \"(.*)\" ID after sending test message on All Alerts Page$")
+    public void iCountTheMessagesWithIdOnAllAlertsPage(String id) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.countElementsWithID(id);
+        assertThat(allAlertsPage.countElementsWithID(id)).isTrue();
+    }
+
+    @Then("^I count the Alerts with \"(.*)\" ID before sending test message on All Alerts Page$")
+    public void iCountAlertsBeforeTheMessagePropagation(String id) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.countAlertsBeforeMsg(id);
     }
 }

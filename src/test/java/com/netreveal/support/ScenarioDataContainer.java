@@ -41,7 +41,9 @@ public class ScenarioDataContainer {
         completeSwiftMessage,
         queueSize,
         subscribersAmount,
-        reportBuilder
+        reportBuilder,
+
+        initialAlertsCount
     }
 
     public void putValue(Property property, String value) {
@@ -56,15 +58,25 @@ public class ScenarioDataContainer {
         container.put(property, value);
     }
 
+    public void putValue(Property property, int value) {
+        container.put(property, value);
+    }
+
     public String getValue(Property property) throws Exception {
         if (container.get(property) == null) {
             return null;
         }
         if (container.get(property) instanceof String) {
             return (String) container.get(property);
+        } else if (container.get(property) instanceof Integer) {
+            return container.get(property).toString();
         } else {
             throw new Exception("ScenarioDataContainer: Object is not an instance of String!");
         }
+    }
+
+    public int getValueInt(int value) {
+        return (int) container.get(value);
     }
 
     public Object getObject(Property property) {
@@ -78,6 +90,7 @@ public class ScenarioDataContainer {
             throw new Exception("ScenarioDataContainer: Object is not an instance of List!");
         }
     }
+
 
     public void removeValue(Property property) {
         container.remove(property);

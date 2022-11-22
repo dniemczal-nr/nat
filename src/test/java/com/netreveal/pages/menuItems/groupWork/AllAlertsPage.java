@@ -198,30 +198,29 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id, \"WLM_AlertsSearch_CreatedBetween__FROM\")]")
     private WebElement dateInput;
 
-    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][1]/td[6]/span/b")
-    private WebElement firstDebetorName;
-
-    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][2]/td[6]/span/b")
-    private WebElement secondDebetorName;
-
-    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][1]/td[18]")
+    @FindBy(xpath = "(//td[contains(@class, \"AT_MESSAGE_ID\")])[1]")
     private WebElement firstMessageId;
 
-    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][2]/td[18]")
+    @FindBy(xpath = "(//td[contains(@class, \"AT_MESSAGE_ID\")])[2]")
     private WebElement secondMessageId;
 
-    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][1]/td[16]")
+    @FindBy(xpath = "(//td[contains(@class, \"AT_DATASOURCE_ID\")])[1]")
     private WebElement firstDataSource;
 
-    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][2]/td[16]")
+    @FindBy(xpath = "(//td[contains(@class, \"AT_DATASOURCE_ID\")])[2]")
     private WebElement secondDateSource;
 
-    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][1]/td[5]")
+    @FindBy(xpath = "(//td[contains(@class, \"DOMAIN_CODE\")])[1]")
     private WebElement firstMessageType;
 
-    @FindBy(xpath = "//tbody/tr[contains(@role, \"row\")][2]/td[5]")
+    @FindBy(xpath = "(//td[contains(@class, \"DOMAIN_CODE\")])[2]")
     private WebElement secondMessageType;
 
+    @FindBy(xpath = "//th[contains(@class, \"ALERT_IDENTIFIER\")]")
+    private WebElement ascDescAlertIdSorting;
+
+    @FindBy(xpath = "//div[contains(text(), \"Alert Identifier\")]/span")
+    private WebElement alertIdSortingButton;
 
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
@@ -934,34 +933,40 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
         List<WebElement> alertCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, \"row\")]"));
         int visibleAlerts = alertCount.size();
-        if (visibleAlerts < 2) {
-            return false;
-        } else {
+        if (visibleAlerts >= 2) {
             return true;
+        } else {
+            return false;
         }
     }
 
+    /**
+     *
+     */
     public boolean compareAlertAtribute() {
+        boolean descent = ascDescAlertIdSorting.getAttribute("class").contains("sorting_desc");
         String messageId1 = firstMessageId.getText();
         String messageId2 = secondMessageId.getText();
         String messageType1 = firstMessageType.getText();
         String messageType2 = secondMessageType.getText();
-        String debetorName1 = firstDebetorName.getText();
-        String debetorName2 = secondDebetorName.getText();
         String dataSource1 = firstDataSource.getText();
         String dataSource2 = secondDateSource.getText();
-        if (messageId1 == messageId2) {
-            return true;
-        } else if (messageType1 == messageType2) {
-            return true;
-        } else if (dataSource1 == dataSource2) {
-            return true;
-        } else if (debetorName1 == debetorName2) {
-            return true;
+        if (descent == true) {
+            if (messageId1 == messageId2 || messageType1 == messageType2 || dataSource1 == dataSource2) {
+                return true;
+            } else {
+                return false;
+            }
         } else {
-            return false;
+            alertIdSortingButton.click();
+            if (messageId1 == messageId2 || messageType1 == messageType2 || dataSource1 == dataSource2) {
+                return true;
+            } else {
+                return false;
+            }
         }
     }
+
 
     public int countInitSearchResults() {
         List<WebElement> alertResults =
@@ -970,16 +975,28 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return initAlertResultCount;
     }
 
-    public boolean countElementsWithID(String id) {
+    public boolean countElementsWithID(String id) throws Exception {
+        waits.waitForElementToBeClickableAndClick(messageIdFilterTextBox);
+        messageIdFilterTextBox.clear();
+        messageIdFilterTextBox.sendKeys(id);
         List<WebElement> elementWithId = driver.findElements(By.xpath("//td[contains(text(),\"" + id + "\")]"));
-        int presentElelmentsWithId = elementWithId.size();
-        if (presentElelmentsWithId < 2) {
-            return false;
-        } else if (presentElelmentsWithId == 2) {
+        int afterMessageAlertsCount = elementWithId.size();
+        int beforeMessageAlertsCount =
+                Integer.parseInt(ScenarioDataContainer.getInstance().getValue(initialAlertsCount));
+        if (beforeMessageAlertsCount - afterMessageAlertsCount >= 2) {
             return true;
         } else {
-            return true;
+            return false;
         }
+    }
+
+    public void countAlertsBeforeMsg(String id) {
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        waits.waitForElementToBeClickableAndClick(messageIdFilterTextBox);
+        messageIdFilterTextBox.clear();
+        messageIdFilterTextBox.sendKeys(id);
+        List<WebElement> alertsCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, \"row\")]"));
+        scenarioDataContainer.putValue(initialAlertsCount, alertsCount.size());
     }
 }
 
