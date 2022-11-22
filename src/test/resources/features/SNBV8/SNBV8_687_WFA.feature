@@ -32,10 +32,10 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Alert ready for treatment                         | REASON_CODE          |
-      | Other                                             | REASON_CODE          |
-      | Reassign in absence                               | REASON_CODE          |
+      | VALUE                     | DROPDOWN FIELD NAME |
+      | Alert ready for treatment | REASON_CODE         |
+      | Other                     | REASON_CODE         |
+      | Reassign in absence       | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -51,9 +51,10 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
 
     Examples:
-      | Source           |
-      | Real Time        |
-      | Single Lookup    |
+      | Source        |
+      | Real Time     |
+      | Single Lookup |
+      | Batch         |
 
   @SNBV8_687_WFA2
   Scenario Outline: Add new role - Sanctions Investigator / WFA - Ops Investigation Required(Match Requested)
@@ -71,21 +72,21 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Alert ready for treatment                         | REASON_CODE          |
-      | Other                                             | REASON_CODE          |
-      | Reassign in absence                               | REASON_CODE          |
+      | VALUE                     | DROPDOWN FIELD NAME |
+      | Alert ready for treatment | REASON_CODE         |
+      | Other                     | REASON_CODE         |
+      | Reassign in absence       | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    When I click button with label: "Ops Investigation Required (Match Requested)"
+    When I click element by id: "SNB_WLM_uOpsInvestigationRequired(Match Requested)"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Additional Investigation Required                 | REASON_CODE          |
-      | Other                                             | REASON_CODE          |
+      | VALUE                             | DROPDOWN FIELD NAME |
+      | Additional Investigation Required | REASON_CODE         |
+      | Other                             | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -95,9 +96,10 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
 
     Examples:
-      | Source           |
-      | Real Time        |
-      | Single Lookup    |
+      | Source        |
+      | Real Time     |
+      | Single Lookup |
+      | Batch         |
 
   @SNBV8_687_WFA3
   Scenario Outline: Add new role - Sanctions Investigator / WFA - Ops Investigation Required(Close Requested)
@@ -115,10 +117,10 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Alert ready for treatment                         | REASON_CODE          |
-      | Other                                             | REASON_CODE          |
-      | Reassign in absence                               | REASON_CODE          |
+      | VALUE                     | DROPDOWN FIELD NAME |
+      | Alert ready for treatment | REASON_CODE         |
+      | Other                     | REASON_CODE         |
+      | Reassign in absence       | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -127,9 +129,9 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
     When I click button with label: "Ops Investigation Required (Close Requested)"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Additional Investigation Required                 | REASON_CODE          |
-      | Other                                             | REASON_CODE          |
+      | VALUE                             | DROPDOWN FIELD NAME |
+      | Additional Investigation Required | REASON_CODE         |
+      | Other                             | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -139,9 +141,10 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
 
     Examples:
-      | Source           |
-      | Real Time        |
-      | Single Lookup    |
+      | Source        |
+      | Real Time     |
+      | Single Lookup |
+      | Batch         |
 
   @SNBV8_687_WFA4_WFA5_WFA6
   Scenario Outline: Add new role - Sanctions Investigator / WFA - Request Info / WFA - Info Received / WFA - Request to Close
@@ -159,10 +162,10 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Alert ready for treatment                         | REASON_CODE          |
-      | Other                                             | REASON_CODE          |
-      | Reassign in absence                               | REASON_CODE          |
+      | VALUE                     | DROPDOWN FIELD NAME |
+      | Alert ready for treatment | REASON_CODE         |
+      | Other                     | REASON_CODE         |
+      | Reassign in absence       | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -172,8 +175,8 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I hove over Key Actions button
     When I click button with label: "Request Info"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Information Required                              | REASON_CODE          |
+      | VALUE                | DROPDOWN FIELD NAME |
+      | Information Required | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -184,8 +187,8 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I hove over Key Actions button
     When I click button with label: "Info Received"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Information Required                              | REASON_CODE          |
+      | VALUE                | DROPDOWN FIELD NAME |
+      | Information Required | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -199,8 +202,8 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Investigation Needed                              | REASON_CODE          |
+      | VALUE                | DROPDOWN FIELD NAME |
+      | Investigation Needed | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -210,9 +213,10 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
 
     Examples:
-      | Source           |
-      | Real Time        |
-      | Single Lookup    |
+      | Source        |
+      | Real Time     |
+      | Single Lookup |
+      | Batch         |
 
   @SNBV8_687_WFA7_WFA8_WFA9
   Scenario Outline: Add new role - Sanctions Investigator / WFA - Request Info / WFA - Info Received / WFA - Request to Match
@@ -227,10 +231,10 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Alert ready for treatment                         | REASON_CODE          |
-      | Other                                             | REASON_CODE          |
-      | Reassign in absence                               | REASON_CODE          |
+      | VALUE                     | DROPDOWN FIELD NAME |
+      | Alert ready for treatment | REASON_CODE         |
+      | Other                     | REASON_CODE         |
+      | Reassign in absence       | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -240,8 +244,8 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I hove over Key Actions button
     When I click button with label: "Request Info"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Information Required                              | REASON_CODE          |
+      | VALUE                | DROPDOWN FIELD NAME |
+      | Information Required | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -249,11 +253,11 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-   And I hove over Key Actions button
+    And I hove over Key Actions button
     When I click button with label: "Info Received"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Information Required                              | REASON_CODE          |
+      | VALUE                | DROPDOWN FIELD NAME |
+      | Information Required | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -270,9 +274,10 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
 
     Examples:
-      | Source           |
-      | Real Time        |
-      | Single Lookup    |
+      | Source        |
+      | Real Time     |
+      | Single Lookup |
+      | Batch         |
 
   @SNBV8_687_WFA10
   Scenario Outline: Add new role - Sanctions Investigator / WFA - Request to Close
@@ -287,10 +292,10 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Alert ready for treatment                         | REASON_CODE          |
-      | Other                                             | REASON_CODE          |
-      | Reassign in absence                               | REASON_CODE          |
+      | VALUE                     | DROPDOWN FIELD NAME |
+      | Alert ready for treatment | REASON_CODE         |
+      | Other                     | REASON_CODE         |
+      | Reassign in absence       | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -303,8 +308,8 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Investigator Test Users"
     Then I see following values in dropdown field
-      | VALUE                                             | DROPDOWN FIELD NAME  |
-      | Investigation Needed                              | REASON_CODE          |
+      | VALUE                | DROPDOWN FIELD NAME |
+      | Investigation Needed | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -314,6 +319,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
 
     Examples:
-      | Source           |
-      | Real Time        |
-      | Single Lookup    |
+      | Source        |
+      | Real Time     |
+      | Single Lookup |
+      | Batch         |

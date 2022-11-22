@@ -20,18 +20,18 @@ Feature: SNBV8-76 - Rename existing workflow statuses
   Scenario Outline: CONF - Rename existing workflow statuses
     When I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     Then I see following values in dropdown field
-      | VALUE                        | DROPDOWN FIELD NAME |
-      | Close Requested              | STATUS_ID           |
-      | Match Requested              | STATUS_ID           |
+      | VALUE           | DROPDOWN FIELD NAME |
+      | Close Requested | STATUS_ID           |
+      | Match Requested | STATUS_ID           |
     And I enter value: "Close Requested" to filter select field with title: "Status"
     And I enter value: "Match Requested" to filter select field with title: "Status"
     Then I do not see any value: "Referred " in column name: "Status" in section: "Matching Alerts"
     And I do not see any value: "Suspected " in column name: "Status" in section: "Matching Alerts"
     When I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
     Then I see following values in dropdown field
-      | VALUE                        | DROPDOWN FIELD NAME |
-      | Closed                       | STATUS_ID           |
-      | Matched                      | STATUS_ID           |
+      | VALUE   | DROPDOWN FIELD NAME |
+      | Closed  | STATUS_ID           |
+      | Matched | STATUS_ID           |
     And I enter value: "Closed" to filter select field with title: "Status"
     And I enter value: "Matched" to filter select field with title: "Status"
     Then I do not see any value: "Confirmed " in column name: "Status" in section: "Matching Alerts"
@@ -42,6 +42,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Assign"
@@ -92,3 +93,4 @@ Feature: SNBV8-76 - Rename existing workflow statuses
       | Source        |
       | Real Time     |
       | Single Lookup |
+      | Batch         |

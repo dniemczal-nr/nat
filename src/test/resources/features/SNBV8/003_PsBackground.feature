@@ -45,6 +45,14 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | Watch List Manager | Sanctions WLM  | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
       | Generic            | Sanctions WLM  | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
       | Generic            | Sanctions WLM  | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | Operations WLM | Batch         | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Batch         | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Batch         | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Batch         | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | Operations WLM | Batch         | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Batch         | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Batch         | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Batch         | EIM__AllAlerts_SupplementaryAttributes    |
 
   @QAWFA_2
   Scenario Outline: Switching Alerts from Status New to Close Requested of domains OPS_SANC_WLM and WLM&GenericView
@@ -90,6 +98,14 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | Watch List Manager | SSU WLM        | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
       | Generic            | SSU WLM        | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
       | Generic            | SSU WLM        | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | Operations WLM | Batch         | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Batch         | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Batch         | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Batch         | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | Operations WLM | Batch         | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Batch         | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Batch         | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Batch         | EIM__AllAlerts_SupplementaryAttributes    |
 
   @QAWFA_3
   Scenario Outline: Switching Alerts from Status New to Reported of domains OPS_WLM and GenericView
@@ -124,6 +140,8 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | view    | flag   | domain         | source        |
       | Generic | Active | Operations WLM | Real Time     |
       | Generic | Active | Operations WLM | Single Lookup |
+      | Generic | Active | Operations WLM | Batch         |
+      | Generic | Active | Operations WLM | Batch         |
 
   @QAWFA_4
   Scenario Outline: Switching Alerts from Status New to Reopened of domains Sanction_WLM and WLMView
@@ -161,3 +179,5 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | view               | flag   | domain        | source        |
       | Watch List Manager | Active | Sanctions WLM | Real Time     |
       | Watch List Manager | Active | Sanctions WLM | Single Lookup |
+      | Watch List Manager | Active | Sanctions WLM | Batch         |
+      | Watch List Manager | Active | Sanctions WLM | Batch         |
