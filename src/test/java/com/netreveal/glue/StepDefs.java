@@ -349,6 +349,15 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I provide and submit current date on All Alerts screen")
+    public void iProvideAndSubmitCurrentDateOnAllAlertsScreen() {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlertsDateToday();
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I open menu item: \"(.*)\"$")
     public void iOpenMenuItem(String pageName) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
@@ -2826,6 +2835,14 @@ public class StepDefs {
         }
     }
 
+    @Then("^I filter the search results by \"(.*)\" Message ID and I see corresponding alerts on the All Alerts"
+            + " screen")
+    public void iFilterTheSearchResultsByMessageIdAndISeeCorrespondingAlertsOnTheAllAlertsScreen(
+            String string) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.filterAlertsByMessId(string);
+    }
+
     @Then("^I filter the search results by given Organization Unit and I see corresponding alerts on the My Alerts"
             + " screen:$")
     public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingAlertsOnTheMyAlertsScreen(
@@ -3591,6 +3608,16 @@ public class StepDefs {
         assertThat(bottom).containsAllIn(primary);
     }
 
+    @Then("^I will remember alerts count string on All Alerts screen")
+    public void iWillRememberAlertsCountStringOnAllAlertsScreen() {
+        allAlertsPage.rememberedAlertsCount();
+    }
+
+    @Then("^I assert that remembered alerts count has changed on All Alerts screen")
+    public void iAssertThatRememberedAlertsCountHasChangedOnAllAlertsScreen() throws Exception {
+        assertThat(allAlertsPage.checkAlertsCount()).isTrue();
+    }
+
     @Given("^There is an alert with \"(.*)\" ID in the database$")
     public void thereIsAnAlertWithIdInTheDatabase(String alertId) throws SQLException {
         assertThat(new Queries().isAlertWithGivenIdPresent(alertId)).isTrue();
@@ -3717,7 +3744,7 @@ public class StepDefs {
     @Given("^SEPA message with id \"(.*)\" was sent and have created an alert within \"(.*)\" seconds with prefix set "
             + "\"(.*)\"$")
     public void sepaMessageWithIdWasSentAndHaveCreatedAnAlertWithinSecondsWithPrefixSet(String txnId, int timeout,
-                                                                           String prefixSensitive) {
+                                                                                        String prefixSensitive) {
         await().atMost(timeout, TimeUnit.SECONDS)
                 .pollDelay(100, TimeUnit.MILLISECONDS)
                 .pollInterval(1, TimeUnit.SECONDS)
@@ -4610,7 +4637,7 @@ public class StepDefs {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         Map<String, String> actualHighlightedMatches = alertDetailsWlmSepaPage.getHighlightedParsedFieldsAsMap();
         Map<String, String> expectedFieldsAsMap = Arrays.stream(dataTable.asList(String.class).get(0)
-                .split(",(?=\\w+=)"))
+                        .split(",(?=\\w+=)"))
                 .map(s -> s.split("=", 2))
                 .collect(Collectors.toMap(s -> s[0], s -> s[1]));
         SoftAssert sa = new SoftAssert();

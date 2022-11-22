@@ -159,8 +159,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//td[contains(@class,'ASSIGNED_TO')][1]")
     private WebElement firstMatchingAlertsAssignedTo;
 
-    @FindBy(xpath = "//input[contains(@class, \"ui-widget\") and contains(@title, \"Organization Unit\")]")
+    @FindBy(xpath = "//input[contains(@class, 'ui-widget') and contains(@title, 'Organization Unit')]")
     private WebElement orgUnitTextField;
+
+    @FindBy(xpath = "//input[contains(@class, 'ui-widget') and contains(@title, 'Message ID')]")
+    private WebElement messIdTextField;
 
     @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
     private WebElement showHideColumnsButton;
@@ -194,6 +197,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//td[contains(@class,'REASON_CONFIRMED_FLAG')][not(a)]")
     private WebElement reviewCompletedLabel;
+
+    @FindBy(xpath = "//div[contains(@class, 'dataTables_info')]")
+    private WebElement alertsCountString;
 
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
@@ -721,8 +727,24 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
+    public void rememberedAlertsCount() {
+        waitProcessingToFinish();
+        String alertsCount = alertsCountString.getText();
+        scenarioDataContainer.putValue(alertsSiteCount, alertsCount);
+    }
+
+    public boolean checkAlertsCount() throws Exception {
+        waitProcessingToFinish();
+        String alertsCount = scenarioDataContainer.getValue(alertsSiteCount);
+        return alertsCount != alertsCountString.getText();
+    }
+
     public void filterAlertsByOrgUnit(String orgUnit) {
         utils.filterSearchResults(orgUnitTextField, orgUnit);
+    }
+
+    public void filterAlertsByMessId(String messId) {
+        utils.filterSearchResults(messIdTextField, messId);
     }
 
     private boolean doAlertsOnCurrentPageContainGivenOrgUnit(String orgUnit) {

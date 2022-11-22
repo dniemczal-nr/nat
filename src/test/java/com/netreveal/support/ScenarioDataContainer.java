@@ -41,7 +41,8 @@ public class ScenarioDataContainer {
         completeSwiftMessage,
         queueSize,
         subscribersAmount,
-        reportBuilder
+        reportBuilder,
+        alertsSiteCount
     }
 
     public void putValue(Property property, String value) {
