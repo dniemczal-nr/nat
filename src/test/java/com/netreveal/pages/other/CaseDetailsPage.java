@@ -840,22 +840,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             } else {
                 while (isNextPagePresent) {
                     waits.waitForProcessingToFinish(processingTable);
-                    try {
-                        Thread.sleep(2000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
                     if (utils.isElementPresent(By.xpath(path))) {
                         return utils.isElementPresent(By.xpath(path));
                     }
                     if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
-                        try {
-                            nextPageButton.click();
-                            Thread.sleep(2000);
-                            waits.waitForProcessingToFinish(processingTable);
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        }
+                        nextPageButton.click();
+                        waits.waitForProcessingToFinish(processingTable);
                     }
                     isNextPagePresent = utils.isElementPresent(nextPageButton);
                 }
