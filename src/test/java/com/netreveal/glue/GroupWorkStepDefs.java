@@ -1227,6 +1227,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.getFirstAttachedDocumentName();
     }
 
+    @When("^I get first attached document date on Alert Details Page$")
+    public void iGetFirstAttachedDocumentDateOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getFirstAttachedDocumentDate();
+    }
+
     @When("^I delete first attached document using trash icon on Alert Details Page$")
     public void iDeleteFirstAttachedDocumentUsingTrashIconOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1249,7 +1255,7 @@ public class GroupWorkStepDefs {
     public void iAssertThatRememberedDocumentIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
-        assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isFalse();
+        assertThat(alertDetailsManualPage.isRememberedDocumentDatePresent()).isFalse();
     }
 
     @Then("^I assert that remembered document is deleted on WLM Batch Alert Details Page$")
@@ -1293,7 +1299,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is present on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isTrue();
+        assertThat(alertDetailsManualPage.isRememberedDocumentNamePresent()).isTrue();
     }
 
     @Then("^I assert that remembered document is present on WLM Batch Alert Details Page$")
