@@ -19,15 +19,15 @@ Feature: 179 Generation of multiple Alerts by single SWIFT message
   @REFMTMT6426
   Scenario: Swift MX message generates two WLM Alerts with one message
     Given I have a real time SWIFT message named "SWIFT_MX_mltpl_alert_msg_i#" with IDs:
-      | 4 |
+      | 5 |
 
     When I go to the All Alerts page
     And I search for the the alert created today on All Alerts page
-    And I count the Alerts with "SWIFT-mx_mltp_alert_4" ID before sending test message on All Alerts Page
+    And I count the Alerts with "SWIFT-mx_mltp_alert_5" ID before sending test message on All Alerts Page
     Then I am sending the real time SWIFT messages to MQ server
     And I go to the All Alerts page
     And I search for the the alert created today on All Alerts page
-    And I count the Alerts with "SWIFT-mx_mltp_alert_4" ID after sending test message on All Alerts Page
+    And I count the Alerts with "SWIFT-mx_mltp_alert_5" ID after sending test message on All Alerts Page
 
 
 

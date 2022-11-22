@@ -976,6 +976,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean countElementsWithID(String id) throws Exception {
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
         waits.waitForElementToBeClickableAndClick(messageIdFilterTextBox);
         messageIdFilterTextBox.clear();
         messageIdFilterTextBox.sendKeys(id);
