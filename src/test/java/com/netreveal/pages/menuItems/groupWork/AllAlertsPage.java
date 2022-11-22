@@ -969,20 +969,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         String messageType2 = secondMessageType.getText();
         String dataSource1 = firstDataSource.getText();
         String dataSource2 = secondDateSource.getText();
-        if (descent == true) {
-            if (messageId1 == messageId2 || messageType1 == messageType2 || dataSource1 == dataSource2) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
+        if (descent == false) {
             alertIdSortingButton.click();
-            if (messageId1 == messageId2 || messageType1 == messageType2 || dataSource1 == dataSource2) {
-                return true;
-            } else {
-                return false;
-            }
         }
+        return (messageId1 == messageId2 || messageType1 == messageType2 || dataSource1 == dataSource2);
     }
 
 
@@ -1002,11 +992,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         int afterMessageAlertsCount = elementWithId.size();
         int beforeMessageAlertsCount =
                 Integer.parseInt(ScenarioDataContainer.getInstance().getValue(initialAlertsCount));
-        if (beforeMessageAlertsCount - afterMessageAlertsCount >= 2) {
-            return true;
-        } else {
-            return false;
-        }
+        return (beforeMessageAlertsCount - afterMessageAlertsCount >= 2);
     }
 
     public void countAlertsBeforeMsg(String id) {

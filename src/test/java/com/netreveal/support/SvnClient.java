@@ -122,7 +122,6 @@ public class SvnClient {
         } catch (SVNException | IOException e) {
             e.printStackTrace();
         }
-        System.out.println(mqMessages);
         return mqMessages;
     }
 

@@ -2835,14 +2835,6 @@ public class StepDefs {
         }
     }
 
-    @Then("^I filter the search results by \"(.*)\" Message ID and I see corresponding alerts on the All Alerts"
-            + " screen")
-    public void iFilterTheSearchResultsByMessageIdAndISeeCorrespondingAlertsOnTheAllAlertsScreen(
-            String string) {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.filterAlertsByMessId(string);
-    }
-
     @Then("^I filter the search results by given Organization Unit and I see corresponding alerts on the My Alerts"
             + " screen:$")
     public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingAlertsOnTheMyAlertsScreen(
@@ -6598,7 +6590,7 @@ public class StepDefs {
     }
 
     @Then("^I count the Alerts with \"(.*)\" ID after sending test message on All Alerts Page$")
-    public void iCountTheMessagesWithIdOnAllAlertsPage(String id) throws Exception {
+    public void iCountTheAlertsWithIdOnAllAlertsPage(String id) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.countElementsWithID(id)).isTrue();
     }
