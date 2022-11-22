@@ -349,6 +349,15 @@ public class StepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I provide and submit current date on All Alerts screen")
+    public void iProvideAndSubmitCurrentDateOnAllAlertsScreen() {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlertsDateToday();
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I open menu item: \"(.*)\"$")
     public void iOpenMenuItem(String pageName) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
@@ -2826,6 +2835,14 @@ public class StepDefs {
         }
     }
 
+    @Then("^I filter the search results by \"(.*)\" Message ID and I see corresponding alerts on the All Alerts"
+            + " screen")
+    public void iFilterTheSearchResultsByMessageIdAndISeeCorrespondingAlertsOnTheAllAlertsScreen(
+            String string) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.filterAlertsByMessId(string);
+    }
+
     @Then("^I filter the search results by given Organization Unit and I see corresponding alerts on the My Alerts"
             + " screen:$")
     public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingAlertsOnTheMyAlertsScreen(
@@ -3588,6 +3605,16 @@ public class StepDefs {
         List<String> primary = alertDetailsWlmSepaPage.getListOfPrimaryKeyActions();
         List<String> bottom = alertDetailsWlmSepaPage.getListOfBottomKeyActions();
         assertThat(bottom).containsAllIn(primary);
+    }
+
+    @Then("^I will remember alerts count string on All Alerts screen")
+    public void iWillRememberAlertsCountStringOnAllAlertsScreen() {
+        allAlertsPage.rememberedAlertsCount();
+    }
+
+    @Then("^I assert that remembered alerts count has changed on All Alerts screen")
+    public void iAssertThatRememberedAlertsCountHasChangedOnAllAlertsScreen() throws Exception {
+        assertThat(allAlertsPage.checkAlertsCount()).isTrue();
     }
 
     @Given("^There is an alert with \"(.*)\" ID in the database$")

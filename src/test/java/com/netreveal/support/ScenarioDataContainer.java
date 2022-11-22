@@ -42,8 +42,8 @@ public class ScenarioDataContainer {
         queueSize,
         subscribersAmount,
         reportBuilder,
-
-        initialAlertsCount
+        initialAlertsCount,
+        alertsSiteCount
     }
 
     public void putValue(Property property, String value) {
@@ -90,7 +90,6 @@ public class ScenarioDataContainer {
             throw new Exception("ScenarioDataContainer: Object is not an instance of List!");
         }
     }
-
 
     public void removeValue(Property property) {
         container.remove(property);
