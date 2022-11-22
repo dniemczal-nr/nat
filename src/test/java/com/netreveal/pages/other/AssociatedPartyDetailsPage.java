@@ -986,6 +986,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             waits.waitForProcessingToFinish(processingField);
             waits.waitForElementVisibility(firstEntitiesRow);
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+            waits.waitForProcessingToFinish(processingTable);
             waits.waitForElementInvisibility(By.xpath("//td[contains(@class, 'NAME')]"
                     + "//a[contains(text(),'" + scenarioDataContainer.getValue("associatedPartyName") + "')]"));
             clickBackButton(2);
@@ -999,9 +1000,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void makeSureThereAreNoLinkedAlerts() {
-        while (!utils.isElementPresent(noRecordsFoundLabel)) {
+        while (utils.isElementPresent(unlinkFirstEntityButton)) {
             scenarioDataContainer.putValue("firstAlertId", firstEntityIdentifierAssociatedWithUnlinkButton.getText());
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+            waits.waitForProcessingToFinish(processingTable);
             waits.waitForElementInvisibility(By.xpath("//td[contains(@class, 'IDENTIFIER')]"
                     + "//a[contains(text(),'" + scenarioDataContainer.getValue("firstAlertId") + "')]"));
         }
@@ -1020,10 +1022,11 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void makeSureThereAreNoLinkedCustomers() {
-        while (!utils.isElementPresent(noRecordsFoundLabel)) {
+        while (utils.isElementPresent(unlinkFirstEntityButton)) {
             waits.waitForElementVisibility(customersSection);
             scenarioDataContainer.putValue("firstCaseId", firstCustomerIdAssociatedWithUnlinkButton.getText());
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+            waits.waitForProcessingToFinish(processingTable);
             waits.waitForElementInvisibility(By.xpath("//td[contains(text(),'"
                     + scenarioDataContainer.getValue("firstCaseId") + "')]"));
         }
@@ -1031,11 +1034,12 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void makeSureThereAreNoLinkedAssociatedParty() {
         waits.waitForElementVisibility(otherAssociatePartySection);
-        while (!utils.isElementPresent(noRecordsFoundLabel)) {
+        while (utils.isElementPresent(unlinkFirstEntityButton)) {
             waits.waitForElementVisibility(firstEntitiesRow);
             scenarioDataContainer.putValue("firstAssociatedPartyName",
                     firstEntityNameAssociatedWithUnlinkButton.getText());
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+            waits.waitForProcessingToFinish(processingTable);
             waits.waitForElementInvisibility(By.xpath("//td[contains(@class, 'NAME')]//a[contains(text(),'"
                     + scenarioDataContainer.getValue("firstAssociatedPartyName") + "')]"));
         }
