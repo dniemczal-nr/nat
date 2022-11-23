@@ -9,7 +9,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 
-import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -945,11 +944,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
         List<WebElement> alertCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, \"row\")]"));
         int visibleAlerts = alertCount.size();
-        if (visibleAlerts >= 2) {
-            return true;
-        } else {
-            return false;
-        }
+        return (visibleAlerts >= 2);
     }
 
     public boolean compareAlertAtribute() {
