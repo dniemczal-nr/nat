@@ -746,6 +746,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickable(organizationUnitDropdown);
     }
 
+    public void filterAlertsByMessId(String messId) {
+        utils.filterSearchResults(messIdTextField, messId);
+    }
+
     public void showOrgUnitColumn() {
         if (!utils.isElementPresent(orgUnitTextField)) {
             waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
@@ -935,16 +939,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementToBeClickableAndClick(By.xpath(changeSortOrderPath));
             utils.waitForTableProcessingToFinish();
         }
-    }
-
-    public void searchAlertCreatedToday() {
-        Date currentDate = new Date();
-        SimpleDateFormat currentFormatDate = new SimpleDateFormat("dd/MM/yyyy");
-        String formatDate = currentFormatDate.format(currentDate);
-        waits.waitForElementToBeClickableAndClick(dateInput);
-        dateInput.clear();
-        dateInput.sendKeys(formatDate);
-        searchButton.click();
     }
 
     public boolean checkMultipleSearchResults() {

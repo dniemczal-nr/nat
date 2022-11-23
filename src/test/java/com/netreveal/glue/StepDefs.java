@@ -2835,6 +2835,14 @@ public class StepDefs {
         }
     }
 
+    @Then("^I filter the search results by \"(.*)\" Message ID and I see corresponding alerts on the All Alerts"
+            + " screen")
+    public void iFilterTheSearchResultsByMessageIdAndISeeCorrespondingAlertsOnTheAllAlertsScreen(
+            String string) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.filterAlertsByMessId(string);
+    }
+
     @Then("^I filter the search results by given Organization Unit and I see corresponding alerts on the My Alerts"
             + " screen:$")
     public void iFilterTheSearchResultsByGivenOrganizationUnitAndISeeCorrespondingAlertsOnTheMyAlertsScreen(
@@ -6558,12 +6566,6 @@ public class StepDefs {
     @When("^I go to the All Alerts page$")
     public void iGoToTheAllAlertsPage() {
         commonNetRevealPage.goToAllAlertsPage();
-    }
-
-    @When("^I search for the the alert created today on All Alerts page$")
-    public void iSearchForTheTheAlertCreatedTodayOnAllAlertsPage() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.searchAlertCreatedToday();
     }
 
     @Then("^I check that search result contains multiple alerts on All Alerts page$")
