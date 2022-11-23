@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
+@Smoke
 @GEN_198_LinkToAnotherCustomer
 
 Feature: Permissions - 198 - Customer - Link To Another Customer
@@ -22,9 +23,9 @@ Feature: Permissions - 198 - Customer - Link To Another Customer
     Then I assert that selected Customer is linked to Customer on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

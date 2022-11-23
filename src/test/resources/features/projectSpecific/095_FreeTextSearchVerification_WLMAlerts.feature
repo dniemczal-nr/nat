@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @All
+@Smoke
 @NetRevealGenericPermissionsCdd
 @PRO_095_FreeTextSearchVerification_WLMAlerts
 @BHFSGEP-2745

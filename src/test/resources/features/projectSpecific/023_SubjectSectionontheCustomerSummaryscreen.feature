@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @All
+@Smoke
 @NetRevealGenericPermissionsCdd
 @PRO_023_SubjectSectionontheCustomerSummaryscreen
 @BHFSGEP-1676

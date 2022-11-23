@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
 @All
+@Smoke
 @GEN_181_ReadNotification
 
 Feature:  Permissions - 181 - Notifications - Read
@@ -19,9 +20,9 @@ Feature:  Permissions - 181 - Notifications - Read
     Then I assert that Notification can be read on Inbox Notification Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @All
+@Smoke
 @GEN_170_ReopenMinorGroup
 
 Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
@@ -20,9 +21,9 @@ Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
     Then I assert that Minor Group status is "New"
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

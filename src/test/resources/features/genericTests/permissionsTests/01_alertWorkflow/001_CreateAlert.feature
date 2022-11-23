@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@Smoke
 @GEN_001_CreateAlert
 
 Feature: Permissions - 001 - Alert - Create Alert

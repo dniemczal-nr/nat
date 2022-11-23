@@ -5,6 +5,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@Smoke
 @GEN_151_LinkToAnotherCase
 @ignore
 
@@ -24,9 +25,9 @@ Feature: Permissions - 151 - Case - Link to Another Case
     Then I assert that remembered Case is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

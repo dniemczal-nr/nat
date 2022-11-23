@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @All
+@Smoke
 @NetRevealGenericPermissionsCdd
 @PRO_112_ID&V_Statuschangefrom_RecommendtoFailto_UnderInv_Rework
 @BHFSGEP-3244

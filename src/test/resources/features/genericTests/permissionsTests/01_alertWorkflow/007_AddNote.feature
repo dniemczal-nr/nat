@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@Smoke
 @GEN_007_AddNote
 
 Feature: Permissions - 007 - Alert - Add Note

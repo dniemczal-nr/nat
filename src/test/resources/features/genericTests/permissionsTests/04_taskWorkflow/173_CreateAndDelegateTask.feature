@@ -5,6 +5,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
+@Smoke
 @GEN_173_CreateAndDelegateTask
 @ignore
 

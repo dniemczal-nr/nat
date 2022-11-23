@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @All
+@Smoke
 @NetRevealGenericPermissionsCdd
 @PRO_129_Investigator_Assigntome_actions_allalertstatuses
 @BHFSGEP-3569

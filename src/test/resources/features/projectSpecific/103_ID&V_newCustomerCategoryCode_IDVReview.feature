@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @All
+@Smoke
 @NetRevealGenericPermissionsCdd
 @PRO_103_ID&V_newCustomerCategoryCode_IDVReview
 @BHFSGEP-3054

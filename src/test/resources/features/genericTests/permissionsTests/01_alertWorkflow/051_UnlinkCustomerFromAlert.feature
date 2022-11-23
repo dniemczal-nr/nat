@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@Smoke
 @GEN_051_UnlinkCustomerFromAlert
 
 Feature: Permissions - 051 - Alert - Unlink Customer from Alert
