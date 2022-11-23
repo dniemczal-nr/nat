@@ -22,6 +22,21 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(text(),'Add Arrest Details')]")
     private WebElement addArrestDetailsHeader;
 
+    @FindBy(xpath = "(//a[contains(@id,'Unlink')]/img//ancestor::tr[contains(@role,'row')])[1]")
+    private WebElement firstEntityRowAssociatedWithUnlinkIcon;
+
+    @FindBy(xpath = "(//img[contains(@id,'Unlink')]//ancestor::td[contains(@class,'UNLINK')]"
+            + "//preceding-sibling::td[contains(@class,'IDENTIFIER')]/a)[1]")
+    private WebElement firstEntityIdentifierAssociatedWithUnlinkButton;
+
+    @FindBy(xpath = "(//img[contains(@id,'Unlink')]//ancestor::td[contains(@class,'UNLINK')]"
+            + "//preceding-sibling::td[contains(@class,'ID')])[1]")
+    private WebElement firstCustomerIdAssociatedWithUnlinkButton;
+
+    @FindBy(xpath = "(//img[contains(@id,'Unlink')]//ancestor::td[contains(@class,'UNLINK')]"
+            + "//preceding-sibling::td[contains(@class,'NAME')]/a)[1]")
+    private WebElement firstEntityNameAssociatedWithUnlinkButton;
+
     @FindBy(xpath = "//a[contains(@id,'Unlink')]/img")
     private WebElement unlinkIcon;
 
@@ -971,6 +986,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             waits.waitForProcessingToFinish(processingField);
             waits.waitForElementVisibility(firstEntitiesRow);
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+            waits.waitForProcessingToFinish(processingTable);
+            waits.waitForElementInvisibility(By.xpath("//td[contains(@class, 'NAME')]"
+                    + "//a[contains(text(),'" + scenarioDataContainer.getValue("associatedPartyName") + "')]"));
             clickBackButton(2);
         }
     }
@@ -982,8 +1000,12 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void makeSureThereAreNoLinkedAlerts() {
-        while (!utils.isElementPresent(noRecordsFoundLabel)) {
+        while (utils.isElementPresent(unlinkFirstEntityButton)) {
+            scenarioDataContainer.putValue("firstAlertId", firstEntityIdentifierAssociatedWithUnlinkButton.getText());
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+            waits.waitForProcessingToFinish(processingTable);
+            waits.waitForElementInvisibility(By.xpath("//td[contains(@class, 'IDENTIFIER')]"
+                    + "//a[contains(text(),'" + scenarioDataContainer.getValue("firstAlertId") + "')]"));
         }
     }
 
@@ -1000,17 +1022,26 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void makeSureThereAreNoLinkedCustomers() {
-        while (!utils.isElementPresent(noRecordsFoundLabel)) {
+        while (utils.isElementPresent(unlinkFirstEntityButton)) {
             waits.waitForElementVisibility(customersSection);
+            scenarioDataContainer.putValue("firstCaseId", firstCustomerIdAssociatedWithUnlinkButton.getText());
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+            waits.waitForProcessingToFinish(processingTable);
+            waits.waitForElementInvisibility(By.xpath("//td[contains(text(),'"
+                    + scenarioDataContainer.getValue("firstCaseId") + "')]"));
         }
     }
 
     public void makeSureThereAreNoLinkedAssociatedParty() {
         waits.waitForElementVisibility(otherAssociatePartySection);
-        while (!utils.isElementPresent(noRecordsFoundLabel)) {
+        while (utils.isElementPresent(unlinkFirstEntityButton)) {
             waits.waitForElementVisibility(firstEntitiesRow);
+            scenarioDataContainer.putValue("firstAssociatedPartyName",
+                    firstEntityNameAssociatedWithUnlinkButton.getText());
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+            waits.waitForProcessingToFinish(processingTable);
+            waits.waitForElementInvisibility(By.xpath("//td[contains(@class, 'NAME')]//a[contains(text(),'"
+                    + scenarioDataContainer.getValue("firstAssociatedPartyName") + "')]"));
         }
     }
 

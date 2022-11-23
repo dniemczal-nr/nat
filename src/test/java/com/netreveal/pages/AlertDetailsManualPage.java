@@ -312,7 +312,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
-    @FindBy(xpath = "(//a[contains(@id,'Unlink')]/img//ancestor::td[contains(@class,'UNLINK')]"
+    @FindBy(xpath = "(//img[contains(@id,'Unlink')]//ancestor::td[contains(@class,'UNLINK')]"
             + "//preceding-sibling::td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerNameAssociatedWithUnlinkButton;
 
@@ -337,8 +337,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'LinkCurrentAlert')]/img")
     private WebElement linkAssociatedPartyToCurrentAlertIcon;
 
-    @FindBy(xpath = "(//td[contains(@class,'AlertAttachedFile_DocumentName')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'DocumentName')]/a)[1]")
     private WebElement firstAttachedDocumentName;
+
+    @FindBy(xpath = "(//td[contains(@class,'Date')]/span)[1]")
+    private WebElement firstAttachedDocumentDate;
 
     @FindBy(xpath = "(//tr[contains(@id,'row')])[1]")
     private WebElement firstAttachedFilesRow;
@@ -1714,6 +1717,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("documentName", firstAttachedDocumentName.getText());
     }
 
+    public void getFirstAttachedDocumentDate() {
+        waits.waitForElementVisibility(firstAttachedFilesRow);
+        scenarioDataContainer.putValue("documentDate", firstAttachedDocumentDate.getText());
+    }
+
     public void deleteFirstAttachedDocumentUsingTrashIcon() {
         waits.waitForElementVisibility(firstDeleteTrashIcon);
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
@@ -1732,11 +1740,19 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstWlmSlDeleteTrashIcon);
     }
 
-    public boolean isRememberedDocumentPresent() {
+    public boolean isRememberedDocumentNamePresent() {
         waits.waitForElementVisibility(alertStatus);
         waits.waitForProcessingToFinish(processingTable);
         By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("documentName") + "')]");
+        return utils.isElementPresent(locator);
+    }
+
+    public boolean isRememberedDocumentDatePresent() {
+        waits.waitForElementVisibility(alertStatus);
+        waits.waitForProcessingToFinish(processingTable);
+        By locator = By.xpath("//td[contains(@class,'Date')]/span[contains(text(),'"
+                + scenarioDataContainer.getValue("documentDate") + "')]");
         return utils.isElementPresent(locator);
     }
 
