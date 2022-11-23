@@ -3469,7 +3469,7 @@ public class StepDefs {
 
     @Then("^I assert that I can select configuration that is currently in production and I save its name on AML"
             + " Scenario Manager screen$")
-    public void iAssertThatICanSelectConfigurationThatIsCurrentlyInProductionAndISaveItsName() {
+    public void iAssertThatICanSelectConfigurationThatIsCurrentlyInProductionAndISaveItsNameOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.selectConfigurationThatIsCurrentlyInProductionAndSaveItsName();
         assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
@@ -6569,7 +6569,7 @@ public class StepDefs {
     }
 
     @Then("^I check that search result contains multiple alerts on All Alerts page$")
-    public void iCheckThatSearchResultContainsMultipleAlerts() {
+    public void iCheckThatSearchResultContainsMultipleAlertsOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.checkMultipleSearchResults()).isTrue();
     }
@@ -6598,7 +6598,7 @@ public class StepDefs {
     }
 
     @Then("^I count the Alerts with \"(.*)\" ID before sending test message on All Alerts Page$")
-    public void iCountAlertsBeforeTheMessagePropagation(String id) {
+    public void iCountTheAlertsWithIdBeforeSendingTestMessageOnAllAlertsPage(String id) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.countAlertsBeforeMsg(id);
     }
