@@ -13,6 +13,10 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
+    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED') and contains(@class,'NAME')]"
+            + "[not(preceding-sibling::td[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
+    private WebElement firstAvailableAssociatedPartyName;
+
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedParty;
 
@@ -108,7 +112,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     }
 
     public void selectTheFirstAvailableAssociatedParty() {
-        waits.waitForElementToBeClickableAndClick(firstAssociatedParty);
+        waits.waitForElementToBeClickableAndClick(firstAvailableAssociatedPartyName);
     }
 
     public void clickCreateNewAssociatedPartyArrow() {
