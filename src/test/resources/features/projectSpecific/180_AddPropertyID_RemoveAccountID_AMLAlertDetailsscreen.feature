@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @All
+@Smoke
 @NetRevealGenericPermissionsCdd
 @PRO_180_AddPropertyID_RemoveAccountID_AMLAlertDetailsscreen
 @BHFSGEP-5642

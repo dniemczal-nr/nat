@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @All
+@Smoke
 @NetRevealGenericPermissionsCdd
 @PRO_131_WLMTuning_FuzzyAbbreviation
 @BHFSGEP-4009

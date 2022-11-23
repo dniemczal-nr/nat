@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
+@Smoke
 @GEN_225_UpdateAssociatedPartyCddRisk
 
 Feature: Permissions - 225 - Associated Party - Update Associated Party CDD Risk

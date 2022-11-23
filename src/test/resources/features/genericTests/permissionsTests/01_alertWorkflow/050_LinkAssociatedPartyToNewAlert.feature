@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@Smoke
 @GEN_050_LinkAssociatedPartiesToNewAlert
 
 

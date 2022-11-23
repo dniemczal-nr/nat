@@ -30,7 +30,7 @@ Feature: Project Specific - 194 - 2-eye and 4-eye review must be undertaken by d
     And I click element by id: "WLMBHFS_SimplyOutcomeAndReasonforPEPWLMBHFS_OutcomeAndReasonWA20"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
     When I select multiple checkbox on Outcome And Reason for SAN and PEP
-    And I click element with label: "Mass Outcome For Selected Matches"
+    And I click element by id: "WLMBHFS_SimplyOutcomeAndReasonforPEPWLMBHFS_MassOutcomePopUp10"
     And I select value: "Other" from dropdown list with name: "REASON_OUTCOME_ID_MASS"
     And I enter value: "Other" to text field with Id: "WLM_MultipleOutcomeActionSimply__WLM_Outcome_CommentMass"
     And I click element by id: "WLM_MultipleOutcomeActionSimplyWLM_SaveMassActionOutcomeSimply10"
@@ -38,9 +38,9 @@ Feature: Project Specific - 194 - 2-eye and 4-eye review must be undertaken by d
     When I click element by id: "back"
     And I click icon button with hint: "Alert Audit Log"
     And I click element by id: "back"
-    And I click element by id: "WLM__uCloseAlert(Referred)_EimInt"
+    And I click element by text: "Confirm"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
-    When I click element by id: "WLM__uBatchAlertDisprove(Referred)_v46_EimInt"
+    When I click element by text: "Disprove"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
 
     Examples:

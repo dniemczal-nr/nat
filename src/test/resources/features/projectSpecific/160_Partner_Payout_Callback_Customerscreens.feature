@@ -2,6 +2,7 @@
 
 @NetRevealGenericPermissions
 @All
+@Smoke
 @NetRevealGenericPermissionsCdd
 @PRO_160_Partner_Payout_Callback_Customerscreens
 @BHFSGEP-4990
