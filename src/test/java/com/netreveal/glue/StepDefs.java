@@ -6590,7 +6590,7 @@ public class StepDefs {
     }
 
     @Then("^I count the Alerts with \"(.*)\" ID after sending test message on All Alerts Page$")
-    public void iCountTheAlertsWithIdOnAllAlertsPage(String id) throws Exception {
+    public void iCountTheAlertsWithIdAfterSendingTestMessageOnAllAlertsPage(String id) throws Exception {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.countElementsWithID(id)).isTrue();
     }

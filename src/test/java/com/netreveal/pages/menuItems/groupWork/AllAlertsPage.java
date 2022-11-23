@@ -958,9 +958,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    /**
-     *
-     */
     public boolean compareAlertAtribute() {
         boolean descent = ascDescAlertIdSorting.getAttribute("class").contains("sorting_desc");
         String messageId1 = firstMessageId.getText();

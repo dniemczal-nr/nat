@@ -75,10 +75,6 @@ public class ScenarioDataContainer {
         }
     }
 
-    public int getValueInt(int value) {
-        return (int) container.get(value);
-    }
-
     public Object getObject(Property property) {
         return container.get(property);
     }
