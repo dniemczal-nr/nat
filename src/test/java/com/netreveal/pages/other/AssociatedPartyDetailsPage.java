@@ -434,8 +434,14 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public void navigateToArrestDetailsEditingSection(Integer number) {
+    public void navigateToArrestDetailsEditingSectionWithRowNumber(Integer number) {
         String path = "(//a[contains(@id,'EditAssociatedInformationArrestDetails')]/img)[" + number + "]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void navigateToArrestDetailsEditingSectionWithRememberedOffenceValue() {
+        String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("sampleText")
+                + "')]//following-sibling::a[contains(@id,'Edit')]/img";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
