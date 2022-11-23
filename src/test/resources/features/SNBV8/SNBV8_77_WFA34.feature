@@ -81,7 +81,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Match Requested)
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
     And I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    When I click button with label: "Ops Investigation Required (Match Requested)"
+    And I hove over Key Actions button
+    When I select key action type: "Ops Investigation Required (Match Requested)"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
     When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
@@ -155,7 +156,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Match Requested)
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
     And I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    When I click button with label: "Ops Investigation Required (Match Requested)"
+    And I hove over Key Actions button
+    When I select key action type: "Ops Investigation Required (Match Requested)"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
     When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
@@ -229,7 +231,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Escalate to Sanctions (Match Requested)
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
     And I see value: "New" in field: "pairRight fieldspan_SNB_Alert_Status_Resource_Key"
-    When I click button with label: "Ops Investigation Required (Match Requested)"
+    And I hove over Key Actions button
+    When I select key action type: "Ops Investigation Required (Match Requested)"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
     When I enter value: "SNBV8 77 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"

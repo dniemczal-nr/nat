@@ -158,7 +158,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Investigation Required
     Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    When I click element by id: "SNB_WLM_uAlertInvestigationRequired(Close Requested)"
+    And I hove over Key Actions button
+    And I select key action type: "Investigation Required"
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
@@ -196,7 +197,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Investigation Required
     Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    When I click element by id: "SNB_WLM_uAlertInvestigationRequired(Close Requested)"
+    And I hove over Key Actions button
+    And I select key action type: "Investigation Required"
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
@@ -234,7 +236,8 @@ Feature: SNBV8-77 SNB Workflow Actions - Investigation Required
     Then I see value: "System User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "System User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "System User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    When I click element by id: "SNB_WLM_uAlertInvestigationRequired(Close Requested)"
+    And I hove over Key Actions button
+    And I select key action type: "Investigation Required"
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "

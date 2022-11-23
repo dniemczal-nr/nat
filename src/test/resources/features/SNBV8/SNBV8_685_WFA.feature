@@ -124,7 +124,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
     When I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
-    And I click button with label: "Investigation Required"
+    And I hove over Key Actions button
+    And I select key action type: "Investigation Required"
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
@@ -272,7 +273,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
     When I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
-    And I click button with label: "Investigation Required"
+    And I hove over Key Actions button
+    And I select key action type: "Investigation Required"
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
@@ -420,7 +422,8 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor WFA
     And I see value: "Reassign in absence" in field: "pairRight fieldspan_EIM_Reason "
     When I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
-    And I click button with label: "Investigation Required"
+    And I hove over Key Actions button
+    And I select key action type: "Investigation Required"
     And I click element by id: "WLM__ReasonAndCommentEdit__REASON_CODE"
     Then I see value: "Additional Investigation Required" in field: "pairRight fieldspan_EIM_Reason "
     And I see value: "Other" in field: "pairRight fieldspan_EIM_Reason "
