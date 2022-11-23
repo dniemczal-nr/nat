@@ -5,6 +5,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@Smoke
 @GEN_089_LinkCustomerToExistingCase
 @ignore
 
