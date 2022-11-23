@@ -548,7 +548,7 @@ public class BackOfficeStepDefs {
 
     @When("^I navigate to Arrest Details editing section with remembered Offence value"
             + " on Associated Party Details Page$")
-    public void iNavigateToArrestDetailsEditingSectionRelatedToTextOnAssociatedPartyDetailsPage() {
+    public void iNavigateToArrestDetailsEditingSectionWithRememberedOffenceValueOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.navigateToArrestDetailsEditingSectionWithRememberedOffenceValue();
     }
