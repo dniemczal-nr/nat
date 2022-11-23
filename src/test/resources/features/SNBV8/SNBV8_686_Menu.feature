@@ -20,7 +20,6 @@ Feature: SNBV8-686 Add new role - Operations Investigator - Menu Item
       | oimenuitem                                                                  | title                               |
       | My Work->Home                                                               | Home Page                           |
       | My Work->My Alerts->My Active Alerts                                        | My Alerts - WLM View                |
-      | My Work->My Alerts->Create Alert                                            | Create Alert                        |
       | My Work->Get Next SP Alert                                                  |                                     |
       | My Work->My Tasks->Daily View                                               | My Tasks - Daily View               |
       | My Work->My Tasks->Weekly View                                              | My Tasks - Weekly View              |

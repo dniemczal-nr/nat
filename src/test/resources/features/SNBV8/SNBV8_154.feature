@@ -20,7 +20,7 @@ Feature: SNBV8-154  Alert distribution - Alert Rollup validation when matches fo
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
     Then I see value: "Showing 1 to 1 records" in text field: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
-    When I click on link in row: "1" in field " ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    When I click on link in row: "1" in field "ALERT_IDENTIFIER sorting_1" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
       | Watchlist | <Watchlist1> |
     And I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
@@ -47,7 +47,7 @@ Feature: SNBV8-154  Alert distribution - Alert Rollup validation when matches fo
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
     Then I see value: "Showing 1 to 1 records" in text field: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
-    When I click on link in row: "1" in field " ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    When I click on link in row: "1" in field "ALERT_IDENTIFIER sorting_1" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
       | Watchlist | <Watchlist1> |
     And I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
@@ -72,11 +72,11 @@ Feature: SNBV8-154  Alert distribution - Alert Rollup validation when matches fo
     And I navigate to "Alerts" tab on Customer Details Page
     And I navigate to "All Alerts" tab in Subject tab on Customer Details Page
     Then I see value: "Showing 2 to 2 records" in text field: "EIM_CustomerAlerts_AllAlerts_interactiveListTable_info"
-    When I click on link in row: "1" in field " ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    When I click on link in row: "1" in field "ALERT_IDENTIFIER sorting_1" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
       | Watchlist | <Watchlist1> |
     When I click element by id: "back"
-    And I click on link in row: "2" in field " ALERT_IDENTIFIER" in section id: "EIM_CustomerAlerts_AllAlerts"
+    And I click on link in row: "2" in field "ALERT_IDENTIFIER sorting_1" in section id: "EIM_CustomerAlerts_AllAlerts"
     Then I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:
       | Watchlist | <Watchlist2> |
 
