@@ -22,6 +22,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(text(),'Add Arrest Details')]")
     private WebElement addArrestDetailsHeader;
 
+    @FindBy(xpath = "//select[contains(@name,'RELATIONSHIP_STATUS')]")
+    private WebElement relationshipStatusDropdown;
+
     @FindBy(xpath = "(//a[contains(@id,'Unlink')]/img//ancestor::tr[contains(@role,'row')])[1]")
     private WebElement firstEntityRowAssociatedWithUnlinkIcon;
 
@@ -172,7 +175,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'OtherAssociatedParties')]")
     private WebElement otherAssociatePartySectionForCaseEntity;
 
-    @FindBy(xpath = "(//img[contains(@alt,'Related As')])[1]")
+    @FindBy(xpath = "(//img[contains(@alt,'Related')])[1]")
     private WebElement firstRelatedAsButton;
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'LINK_TYPE')][contains(text(),'Business Associate')]")
@@ -189,6 +192,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//select[contains(@name,'PARENT_LINK_CODE')]/option[contains(text(),'Other')]")
     private WebElement otherRelationshipType;
+
+    @FindBy(xpath = "//select[contains(@name,'RELATIONSHIP_STATUS')]/option[contains(text(),'Current')]")
+    private WebElement currentRelationshipStatus;
 
     @FindBy(xpath = "//span[contains(@id,'Association')][contains(text(),'Save')]")
     private WebElement saveRelationshipStatusButton;
@@ -434,8 +440,14 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public void navigateToArrestDetailsEditingSection(Integer number) {
+    public void navigateToArrestDetailsEditingSectionWithRowNumber(Integer number) {
         String path = "(//a[contains(@id,'EditAssociatedInformationArrestDetails')]/img)[" + number + "]";
+        waits.waitForElementToBeClickableAndClick(By.xpath(path));
+    }
+
+    public void navigateToArrestDetailsEditingSectionWithRememberedOffenceValue() {
+        String path = "//a[contains(text(),'" + scenarioDataContainer.getValue("sampleText")
+                + "')]//following-sibling::a[contains(@id,'Edit')]/img";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1002,6 +1014,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public void makeSureThereAreNoLinkedAlerts() {
         while (utils.isElementPresent(unlinkFirstEntityButton)) {
             scenarioDataContainer.putValue("firstAlertId", firstEntityIdentifierAssociatedWithUnlinkButton.getText());
+            waits.waitForElementToBeClickableAndClick(firstRelatedAsButton);
+            waits.waitForElementToBeClickableAndClick(relationshipStatusDropdown);
+            waits.waitForElementToBeClickableAndClick(currentRelationshipStatus);
+            waits.waitForElementToBeClickableAndClick(saveRelationshipStatusButton);
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
             waits.waitForProcessingToFinish(processingTable);
             waits.waitForElementInvisibility(By.xpath("//td[contains(@class, 'IDENTIFIER')]"

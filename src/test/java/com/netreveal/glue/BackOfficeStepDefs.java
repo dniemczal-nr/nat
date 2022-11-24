@@ -543,7 +543,14 @@ public class BackOfficeStepDefs {
     @When("^I navigate to \"(.*)\" Arrest Details editing section on Associated Party Details Page$")
     public void iNavigateToArrestDetailsEditingSectionOnAssociatedPartyDetailsPage(Integer number) {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.navigateToArrestDetailsEditingSection(number);
+        associatedPartyDetailsPage.navigateToArrestDetailsEditingSectionWithRowNumber(number);
+    }
+
+    @When("^I navigate to Arrest Details editing section with remembered Offence value"
+            + " on Associated Party Details Page$")
+    public void iNavigateToArrestDetailsEditingSectionWithRememberedOffenceValueOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.navigateToArrestDetailsEditingSectionWithRememberedOffenceValue();
     }
 
     @When("^I copy Associated Information about Arrest Details on Associated Party Details Page$")
