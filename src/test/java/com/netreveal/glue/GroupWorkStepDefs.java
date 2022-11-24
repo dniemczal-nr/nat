@@ -568,7 +568,7 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I assert that all tasks with source user \"(.*)\" are deleted on Alert Details Page$")
-    public void iAssertThatAllTasksAreDeletedOnAlertDetailsPage(String userName) {
+    public void iAssertThatAllTasksWithSourceUserAreDeletedOnAlertDetailsPage(String userName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isUserTaskPresent(userName)).isFalse();
