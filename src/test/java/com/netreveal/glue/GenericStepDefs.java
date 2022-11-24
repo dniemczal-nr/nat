@@ -18,6 +18,7 @@ import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -87,6 +88,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @And("^I click on link with text: \"(.*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        WebElement filter = driver.findElement(By.xpath("//input[contains(@class, \"il_filter\")]"));
+        waits.waitForElementToBeClickableAndClick(filter);
+        filter.sendKeys(linkText);
         waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
         driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
     }
