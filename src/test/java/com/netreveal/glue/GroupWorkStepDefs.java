@@ -549,11 +549,29 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickTrashIcon();
     }
 
+    @When("^I delete all tasks with source user \"(.*)\" using trash icon on Alert Details Page$")
+    public void iDeleteAllTasksWithSourceUserUsingTrashIconOnAlertDetailsPage(String userName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        int nextRow = 1;
+        while (alertDetailsManualPage.isSourceUserRowDisplayedOnTasksScreen(Integer.toString(nextRow), userName)) {
+            alertDetailsManualPage.selectSpecifiedTaskWithSourceUser(Integer.toString(nextRow), userName);
+            nextRow++;
+        }
+        alertDetailsManualPage.clickTrashIcon();
+    }
+
     @Then("^I assert that task is deleted on Alert Details Page$")
     public void iAssertThatTaskIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isFalse();
+    }
+
+    @Then("^I assert that all tasks with source user \"(.*)\" are deleted on Alert Details Page$")
+    public void iAssertThatAllTasksWithSourceUserAreDeletedOnAlertDetailsPage(String userName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
+        assertThat(alertDetailsManualPage.isUserTaskPresent(userName)).isFalse();
     }
 
     @Then("^I assert that task is deleted on Case Details Page$")
@@ -1460,10 +1478,16 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectSlMatchingAlertCheckbox();
     }
 
-    @When("^I create a new Task is there is no Task added on Alert Details Page$")
-    public void iCreateANewTaskIsThereIsNoTaskAddedOnAlertDetailsPage() {
+    @When("^I create a new Task if there is no Task added on Alert Details Page$")
+    public void iCreateANewTaskIfThereIsNoTaskAddedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.createANewTaskIsThereIsNoTaskAdded();
+        alertDetailsManualPage.createANewTaskIfThereIsNoTaskAdded();
+    }
+
+    @When("^I create a new Task if there is no Task assigned to user \"(.*)\" added on Alert Details Page$")
+    public void iCreateANewTaskIfThereIsNoTaskAssignedToUserAddedOnAlertDetailsPage(String userName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.createNewTaskIfThereIsNoTaskAssignedToUserAdded(userName);
     }
 
     @When("^I attach document if there is no attachment added on Alert Details Page$")

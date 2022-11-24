@@ -55,7 +55,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'AssociatedInformation')][contains(text(),'Save')]")
     private WebElement saveInformationButton;
 
-    @FindBy(xpath = "//span[contains(@id,'Associated') and contains(text(),'Save')]")
+    @FindBy(xpath = "//span[contains(@id,'Associated') and contains(text(),'Save')]//parent::a[contains(@id,'Name')]")
     private WebElement saveAssociatedInformationButton;
 
     @FindBy(xpath = "//span[contains(text(),'Edit Arrest Details')]")
