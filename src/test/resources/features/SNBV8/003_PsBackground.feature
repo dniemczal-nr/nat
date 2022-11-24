@@ -169,6 +169,9 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I select key action type: "Request to Match"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     When I click button with label: "Match"
+    And I enter value: "test" to text field with Id: "WLM__ReasonCommentFlags__EIM_Comment"
+    And I click radio button with label: "Stay on this alert"
+    And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     Then I assert that Alert status is "Matched" on Alert Details Page
     When I hove over Key Actions button
     And I click button with label: "Reopen"
