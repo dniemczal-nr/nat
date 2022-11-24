@@ -16,12 +16,10 @@ Feature: Project Specific - 185 - QC WLM Alert workflow - make Disprove, Outcome
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I click element by text: "View: Generic"
-    And I click element by text: "Watch List Manager"
+    And I make sure that select view is set to "Watch List Manager" on All Alerts Page
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I click element by id: "Search"
     And I am searching for all alerts on All Alerts Page
     And I select first checkbox on Alert Details Page
     And I click element by text: "Key Actions"
@@ -53,8 +51,9 @@ Feature: Project Specific - 185 - QC WLM Alert workflow - make Disprove, Outcome
     And I enter value: "test wlminvestigator" to text field with ValueName: "allWlmAlerts.ASSIGNED_TO"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Referred" from dropdown list with name: "STATUS_ID"
-    And I click element by id: "Search"
     And I am searching for all alerts on All Alerts Page
+    And I clear field with title: "Status"
+    And I enter value: "Referred" to text field with title: "Status"
     And I select first checkbox on Alert Details Page
     And I click element by text: "Key Actions"
     And I click element by text: "Sanctions & PEP"
@@ -62,10 +61,6 @@ Feature: Project Specific - 185 - QC WLM Alert workflow - make Disprove, Outcome
     And I select value: "Match Disproved and Excluded" from dropdown list with name: "REASON_CODE"
     And I click element by id: "WLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10"
     Then I see notification text: "Workflow action completed." in: "ab-notification success"
-    When I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I click element by text: "View: Watch List Manager"
-    And I click element by text: "Generic"
 
     Examples:
       | user                 |
