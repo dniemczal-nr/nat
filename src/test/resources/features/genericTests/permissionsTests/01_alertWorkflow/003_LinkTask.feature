@@ -17,7 +17,7 @@ Feature: Permissions - 003 - Alert - Link Task
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Task" tab on Alert Details Page
-    And I create a new Task is there is no Task added on Alert Details Page
+    And I create a new Task if there is no Task added on Alert Details Page
     And I access first Task by clicking Task description on Alert Details Page
     And I navigate to "Linked To Alert(s)" Tab in Task Tab on Alert Details Page
     And I link another Alert to Task on Alert Details Page

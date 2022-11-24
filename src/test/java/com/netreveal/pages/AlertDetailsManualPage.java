@@ -1064,6 +1064,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return found;
     }
 
+    public boolean isUserTaskPresent(String userName) {
+        By taskCheckboxAssociatedWithUser = By.xpath("//td[contains(@class,'Source')]//span[text()='"
+                + userName + "']");
+        return utils.isElementPresent(taskCheckboxAssociatedWithUser);
+    }
+
     public boolean isCorrectCaseTaskPresent() {
         waits.waitForProcessingToFinish(processingTable);
         if (utils.isElementPresent(noRowsFoundLabel)) {
@@ -1105,6 +1111,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(By.xpath("//th[contains(@class, 'Source')]"));
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstTaskCheckbox);
+    }
+
+    public void selectSpecifiedTaskWithSourceUser(String rowNumber, String userName) {
+        waits.waitForProcessingToFinish(processingTable);
+        String rowCheckboxXpath = "(//td[contains(@class,'Source')]//span[text()='"
+                + userName + "']// parent::td//preceding-sibling::td//label[contains(@for,'checkedRow')]//parent::td)"
+                + "[" + rowNumber + "]";
+        driver.findElement(By.xpath(rowCheckboxXpath)).click();
     }
 
     public void clickTrashIcon() {
@@ -1803,8 +1817,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(linkEmployeeToCurrentCaseIcon);
     }
 
-    public void createANewTaskIsThereIsNoTaskAdded() {
+    public void createANewTaskIfThereIsNoTaskAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
+            waits.waitForElementToBeClickableAndClick(newTaskButton);
+            waits.waitForElementVisibility(taskDescriptionField);
+            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            taskDescriptionField.sendKeys(uniqueText);
+            waits.waitForElementVisibility(taskDueDateTime);
+            taskDueDateTime.sendKeys(utils.getSampleDate());
+            waits.waitForElementToBeClickableAndClick(saveButton);
+        }
+    }
+
+    public void createANewTaskIfThereIsNoTaskAssignedToUserAdded(String userName) {
+        By userTask = By.xpath("//td[contains(@class,'Source')]//span[text()='" + userName + "']");
+        if (!utils.isElementPresent(userTask)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
             waits.waitForElementVisibility(taskDescriptionField);
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
@@ -2296,6 +2323,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isRowDisplayedInAllMatchesTab(String row) {
         String rowXpath = "(//tr[contains(@id,'ListMatches')]//input[(contains(@id,'listrow'))])[" + row + "]";
+        return utils.isElementPresent(By.xpath(rowXpath));
+    }
+
+    public boolean isSourceUserRowDisplayedOnTasksScreen(String row, String userName) {
+        String taskCheckboxAssociatedWithUser = "(//td[contains(@class,'Source')]//span[text()='"
+                + userName + "']// parent::td//preceding-sibling::td//label[contains(@for,'checkedRow')])";
+        String rowXpath = taskCheckboxAssociatedWithUser + "[" + row + "]";
         return utils.isElementPresent(By.xpath(rowXpath));
     }
 
