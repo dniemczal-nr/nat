@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBV8_statusflip" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @PsBackground
+@SNBV8_workflowactions
 @SNBV8_statusflip
 
 Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
