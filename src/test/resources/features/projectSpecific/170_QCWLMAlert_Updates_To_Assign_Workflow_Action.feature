@@ -16,6 +16,7 @@ Feature: Project Specific - 170 - QC WLM Alert - updates to Assign workflow acti
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I make sure that select view is set to "Generic" on All Alerts Page
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
@@ -56,6 +57,8 @@ Feature: Project Specific - 170 - QC WLM Alert - updates to Assign workflow acti
     And I see text: "Suspected - Alert to be referred for further investigation" in: " REASON_RESOURCE_KEY"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I make sure that select view is set to "Watch List Manager" on All Alerts Page
+    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "<status>" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
