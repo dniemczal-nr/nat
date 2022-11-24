@@ -1487,7 +1487,7 @@ public class GroupWorkStepDefs {
     @When("^I create a new Task if there is no Task assigned to user \"(.*)\" added on Alert Details Page$")
     public void iCreateANewTaskIfThereIsNoTaskAssignedToUserAddedOnAlertDetailsPage(String userName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.createANewTaskIfThereIsNoTaskAssignedToUserAdded(userName);
+        alertDetailsManualPage.createNewTaskIfThereIsNoTaskAssignedToUserAdded(userName);
     }
 
     @When("^I attach document if there is no attachment added on Alert Details Page$")

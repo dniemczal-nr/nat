@@ -1829,7 +1829,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void createANewTaskIfThereIsNoTaskAssignedToUserAdded(String userName) {
+    public void createNewTaskIfThereIsNoTaskAssignedToUserAdded(String userName) {
         By userTask = By.xpath("//td[contains(@class,'Source')]//span[text()='" + userName + "']");
         if (!utils.isElementPresent(userTask)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
