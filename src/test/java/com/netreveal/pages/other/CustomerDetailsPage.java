@@ -146,7 +146,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//img[contains(@alt,'Link another Customer')]")
+    @FindBy(xpath = "//img[contains(@alt,'Link another Customer')]//parent::span")
     private WebElement linkAnotherCustomerButton;
 
     @FindBy(xpath = "//select[contains(@id,'CUSTOMER_TYPE')]")
@@ -426,11 +426,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void clickLinkAnotherCustomerButton() {
-        waits.waitForElementVisibility(getHeader());
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(linkAnotherCustomerButton);
     }
 
     public void searchCustomerUsingCustomerType(String customerType) {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(customerTypeDropdown);
         String path = "//select[contains(@id,'CUSTOMER_TYPE')]/option[contains(text(),'" + customerType + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
