@@ -164,10 +164,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@class, 'ui-widget') and contains(@title, 'Message ID')]")
     private WebElement messIdTextField;
 
-    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    @FindBy(xpath = "//a[contains(@id, 'interactiveListTable')]/span[text()='+/- Columns']")
     private WebElement showHideColumnsButton;
 
-    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    @FindBy(xpath = "//a[contains(@id, 'interactiveListTable')]/span[text()='Organization Unit']")
     private WebElement orgUnitButtonOnShowHideColumnsList;
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'ALERT_IDENTIFIER')]/a")
@@ -197,31 +197,31 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//td[contains(@class,'REASON_CONFIRMED_FLAG')][not(a)]")
     private WebElement reviewCompletedLabel;
 
-    @FindBy(xpath = "//input[contains(@id, \"WLM_AlertsSearch_CreatedBetween__FROM\")]")
+    @FindBy(xpath = "//input[contains(@id, 'WLM_AlertsSearch_CreatedBetween__FROM')]")
     private WebElement dateInput;
 
-    @FindBy(xpath = "(//td[contains(@class, \"AT_MESSAGE_ID\")])[1]")
+    @FindBy(xpath = "(//td[contains(@class, 'AT_MESSAGE_ID')])[1]")
     private WebElement firstMessageId;
 
-    @FindBy(xpath = "(//td[contains(@class, \"AT_MESSAGE_ID\")])[2]")
+    @FindBy(xpath = "(//td[contains(@class, 'AT_MESSAGE_ID')])[2]")
     private WebElement secondMessageId;
 
-    @FindBy(xpath = "(//td[contains(@class, \"AT_DATASOURCE_ID\")])[1]")
+    @FindBy(xpath = "(//td[contains(@class, 'AT_DATASOURCE_ID')])[1]")
     private WebElement firstDataSource;
 
-    @FindBy(xpath = "(//td[contains(@class, \"AT_DATASOURCE_ID\")])[2]")
+    @FindBy(xpath = "(//td[contains(@class, 'AT_DATASOURCE_ID')])[2]")
     private WebElement secondDateSource;
 
-    @FindBy(xpath = "(//td[contains(@class, \"DOMAIN_CODE\")])[1]")
+    @FindBy(xpath = "(//td[contains(@class, 'DOMAIN_CODE')])[1]")
     private WebElement firstMessageType;
 
-    @FindBy(xpath = "(//td[contains(@class, \"DOMAIN_CODE\")])[2]")
+    @FindBy(xpath = "(//td[contains(@class, 'DOMAIN_CODE')])[2]")
     private WebElement secondMessageType;
 
-    @FindBy(xpath = "//th[contains(@class, \"ALERT_IDENTIFIER\")]")
+    @FindBy(xpath = "//th[contains(@class, 'ALERT_IDENTIFIER')]")
     private WebElement ascDescAlertIdSorting;
 
-    @FindBy(xpath = "//div[contains(text(), \"Alert Identifier\")]/span")
+    @FindBy(xpath = "//div[contains(text(), 'Alert Identifier')]/span")
     private WebElement alertIdSortingButton;
 
     @FindBy(xpath = "//div[contains(@class, 'dataTables_info')]")
