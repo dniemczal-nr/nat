@@ -55,6 +55,7 @@ Feature: Project Specific - 185 - QC WLM Alert workflow - make Disprove, Outcome
     And I clear field with title: "Status"
     And I enter value: "Referred" to text field with title: "Status"
     And I select first checkbox on Alert Details Page
+    And I select first checkbox on Alert Details Page
     And I click element by text: "Key Actions"
     And I click element by text: "Sanctions & PEP"
     And I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
