@@ -62,3 +62,4 @@ screenshots/
 temp/
 TestFiles/
 .allure/
+chromedriver.exe
