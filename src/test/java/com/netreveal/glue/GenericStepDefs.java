@@ -577,6 +577,4 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By xpath = By.xpath("//a[text()='" + label + "']");
         assertThat(utils.isElementPresent(xpath)).isFalse();
     }
-
-    
 }
