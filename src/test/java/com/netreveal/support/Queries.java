@@ -1,6 +1,7 @@
 package com.netreveal.support;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.sql.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -58,6 +59,24 @@ public class Queries {
             entityId = messagePrefix + entityId;
         }
         return entityId;
+    }
+
+    public static Properties getQueries() throws SQLException, IOException {
+        InputStream is = Queries.class.getClassLoader().getResourceAsStream("queries.properties");
+
+        if (is == null) {
+            throw new SQLException("Unable to load property file: queries.properties");
+        } else {
+            props.load(is);
+        }
+        is = Queries.class.getClassLoader().getResourceAsStream("project_queries.properties");
+
+        if (is == null) {
+            log.info("File project_queries.properties was not found. Using only generic queries.");
+        } else {
+            props.load(is);
+        }
+        return props;
     }
 
     public static String getQuery(String query) throws SQLException, IOException {
