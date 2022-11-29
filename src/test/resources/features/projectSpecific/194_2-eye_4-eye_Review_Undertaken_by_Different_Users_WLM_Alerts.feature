@@ -47,5 +47,5 @@ Feature: Project Specific - 194 - 2-eye and 4-eye review must be undertaken by d
       | user  | id                    | status id            |
       | admin | WSR220908000000332813 | Referred             |
       | admin | WSR220930000000359141 | Suspected            |
-      | admin | WSB220721000000286970 | Awaiting Information |
+      | admin | WSB221010000000374326 | Awaiting Information |
       | admin | WSR220923000000351035 | Reopened             |
