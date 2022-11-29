@@ -11,6 +11,7 @@ import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -88,12 +89,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @And("^I click on link with text: \"(.*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
-        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
-        WebElement filter = driver.findElement(By.xpath("//input[contains(@class, \"il_filter\")]"));
-        waits.waitForElementToBeClickableAndClick(filter);
-        filter.sendKeys(linkText);
-        waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
-        driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
+        try {
+            driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+            WebElement filter = driver.findElement(By.xpath("//input[contains(@class, \"il_filter\")]"));
+            waits.waitForElementToBeClickableAndClick(filter);
+            filter.sendKeys(linkText);
+            waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
+        } catch (StaleElementReferenceException exeption) {
+            driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+            WebElement filter = driver.findElement(By.xpath("//input[contains(@class, \"il_filter\")]"));
+            waits.waitForElementToBeClickableAndClick(filter);
+            filter.sendKeys(linkText);
+            waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
+        }
     }
 
     @And("^I select value: \"(.*)\" from dropdown list with name: \"(.*)\"$")
@@ -567,4 +577,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By xpath = By.xpath("//a[text()='" + label + "']");
         assertThat(utils.isElementPresent(xpath)).isFalse();
     }
+
+    
 }
