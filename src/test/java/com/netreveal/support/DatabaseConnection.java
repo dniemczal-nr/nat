@@ -11,6 +11,7 @@ import static com.util.Config.*;
 
 public class DatabaseConnection {
 
+    public static Connection connection;
     private static HikariConfig config = new HikariConfig();
     private static HikariDataSource dataSource;
 

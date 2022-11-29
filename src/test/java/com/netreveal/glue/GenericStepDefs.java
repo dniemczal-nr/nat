@@ -2,9 +2,7 @@ package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.pages.CommonNetRevealPage;
-import com.netreveal.support.SvnClient;
-import com.netreveal.support.Utils;
-import com.netreveal.support.Waits;
+import com.netreveal.support.*;
 import cucumber.api.DataTable;
 import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
@@ -18,6 +16,8 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
@@ -50,6 +50,61 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id("username")).sendKeys(login);
         driver.findElement(By.id("password")).sendKeys(password);
         driver.findElement(By.id("loginButton")).click();
+    }
+
+    @When("^I try tp log into application by login: \"(.*)\" and password: \"(.*)\"$")
+    public void iTryToLogIntoApplicationByLoginAndPassword(String login, String password) throws Throwable {
+        int loginAtempts = 0;
+        do {
+            loginAtempts++;
+            iSetVariableWithValue("LOGGED_USER", utils.getOrConvertValue(login).toLowerCase());
+
+            PreparedStatement stm = DatabaseConnection.connection
+                    .prepareStatement(Queries.getQuery("SELECT_USER_FULLNAME"));
+            stm.setString(1, utils.getOrConvertValue("[LOGGED_USER]"));
+
+            ResultSet rs = stm.executeQuery();
+            rs.next();
+            iSetVariableWithValue("LOGGED_USER_FULLNAME", rs.getString(1));
+
+            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_USERNAME"))).clear();
+            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_USERNAME")))
+                    .sendKeys(utils.getOrConvertValue(login));
+            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_PASSWORD"))).clear();
+            driver.findElement(By.xpath(utils.getLocatorPropValue("XPATH_LOGIN_PASSWORD")))
+                    .sendKeys(utils.getOrConvertValue(password));
+            driver.findElement(By.xpath(utils.getLocatorPropValue("TEXT_SUBMIT_LOGIN"))).click();
+
+            String xpath = ".//div[contains(.,'Login authentication failed.')]";
+            if (driver.findElements(By.xpath(xpath)).size() == 0) {
+                break;
+            }
+            iWaitHereForSeconds("2");
+        }
+        while (loginAtempts < 5);
+        iWaitForProcessingEnd();
+    }
+
+
+    @When("^I wait for end of the processing$")
+    public void iWaitForProcessingEnd() throws Throwable {
+        iWaitHereForSeconds("2");
+        List<WebElement> xpathToCheck = driver.findElements(By.xpath(
+                utils.getLocatorPropValue("XPATH_PROCESSING_BLOCK")));
+        if (!xpathToCheck.isEmpty()) {
+            int counter = 0;
+            while (!xpathToCheck.get(0).getAttribute("style").contains("display: none")) {
+                if (logger.isDebugEnabled()) {
+                    logger.debug(String.format("Generic.waitForProcessingEnd: counter - %d", counter));
+                }
+                counter++;
+                iWaitHereForSeconds("3");
+                if (counter == 10) {
+                    logger.info("Generic.waitForProcessingEnd: Waited 30 seconds. Exit.");
+                    break;
+                }
+            }
+        }
     }
 
     @And("^I select menu option: \"(.*)\" to call screen")

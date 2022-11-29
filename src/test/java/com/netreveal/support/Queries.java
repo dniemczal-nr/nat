@@ -1,5 +1,6 @@
 package com.netreveal.support;
 
+import java.io.IOException;
 import java.sql.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -57,6 +58,10 @@ public class Queries {
             entityId = messagePrefix + entityId;
         }
         return entityId;
+    }
+
+    public static String getQuery(String query) throws SQLException, IOException {
+        return getQueries().getProperty(query);
     }
 
     public List<String> getSwiftRealTimeAlertIndexNameFromDb(String transactionReference) throws SQLException {
