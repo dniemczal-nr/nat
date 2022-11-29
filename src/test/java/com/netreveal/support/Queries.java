@@ -1,5 +1,9 @@
 package com.netreveal.support;
 
+
+import org.junit.platform.commons.logging.Logger;
+import org.junit.platform.commons.logging.LoggerFactory;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.*;
@@ -14,6 +18,8 @@ public class Queries {
 
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
+    protected static final Logger log = LoggerFactory.getLogger(Queries.class);
+    private static Properties props = new Properties();
     private String swiftBasicQuery = "from "
             + "check_definition cd, "
             + "wlm_rule_alert wra, "
