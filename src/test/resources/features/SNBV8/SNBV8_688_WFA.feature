@@ -91,7 +91,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     When I select all checkboxes in All Matches tab on Alert Details Page
     And I click button with label: "Close"
     And I click radio button with label: "WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__1"
-    And I click button with label: "Save"
+    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Closed"
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
@@ -147,7 +147,7 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     When I select all checkboxes in All Matches tab on Alert Details Page
     And I click button with label: "Close"
     And I click radio button with label: "WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__1"
-    And I click button with label: "Save"
+    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
     And I wait here for: "3" seconds
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Closed" on Alert Details Page

@@ -13,7 +13,7 @@ Feature: SNBV8-393 - WLM S&P Screen Changes - Viewing Associated Party Details
 
   @SNBV8_393a
   Scenario: Changing field text name Section 8.6 Viewing Associated Party Details-Corporate
-    When I enter value: "%n%" to text field with Id: "EIM_SearchAssociatedParties__EIM_SearchAssociatedPartyName"
+    When I enter value: "% %" to text field with Id: "EIM_SearchAssociatedParties__EIM_SearchAssociatedPartyName"
     And I click element by id: "EIM_SearchAssocPartyAttributesPartition"
     And I select value: "Corporate" from dropdown list with name: "PARTY_TYPE_CODE"
     And I click button with label: "Search"

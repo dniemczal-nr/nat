@@ -13,14 +13,14 @@ Feature: SNBV8-782 - All of WLM Lists selected customer will have alerting subje
     And I wait here for: "2" seconds
     And I click element by id: "ToolTables_EIM_AlertingSubjects_interactiveListTable_1"
     And I click element by id: "ToolTables_EIM_AlertingSubjects_interactiveListTable_4"
-    And I enter value: "<customerName>" to text field with Id: "EIM_AlertingSubjects_interactiveListTable_EIM_AlertingSubjects_Name_filterCell_0"
+    And I enter value: "<SubjectCIF>" to text field with Id: "EIM_AlertingSubjects_interactiveListTable_EIM_AlertingSubjects_ID_filterCell_0"
     And I wait here for: "1" seconds
     Then I see value: "<customerName>" in field: " SUBJECT_NAME"
 
     Examples:
-      | users | customerName   |
-      | admin | Jack Davidson  |
-      | admin | David Alexson  |
-      | admin | John White     |
-      | admin | Tamara FROLOVA |
-      | admin | John BILLANY   |
+      | users | customerName   | SubjectCIF          |
+      | admin | Jack Davidson  | CUSTQA-SNBV8-782001 |
+      | admin | David Alexson  | CUSTQA-SNBV8-782002 |
+      | admin | John White     | CUSTQA-SNBV8-782003 |
+      | admin | Tamara FROLOVA | CUSTQA-SNBV8-782004 |
+      | admin | John BILLANY   | CUSTQA-SNBV8-782005 |
