@@ -1499,6 +1499,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isTaskPresent() {
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(@class,'CaseTask_Description')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("taskDescription") + "')]";
         return utils.isElementPresent(By.xpath(path));
