@@ -1,16 +1,9 @@
 package com.netreveal.support;
 
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.io.IOException;
-import java.io.InputStream;
 import java.sql.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.sql.SQLException;
-import java.util.Properties;
 
 import static com.util.Config.getCurrentIterationNumber;
 import static com.util.Config.getIsCurrentIterationDelta;
@@ -20,8 +13,6 @@ public class Queries {
 
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
-    protected static final Logger log = LoggerFactory.getLogger(Queries.class);
-    private static Properties props = new Properties();
     private String swiftBasicQuery = "from "
             + "check_definition cd, "
             + "wlm_rule_alert wra, "
@@ -67,28 +58,6 @@ public class Queries {
             entityId = messagePrefix + entityId;
         }
         return entityId;
-    }
-
-    public static Properties getQueries() throws SQLException, IOException {
-        InputStream is = Queries.class.getClassLoader().getResourceAsStream("queries.properties");
-
-        if (is == null) {
-            throw new SQLException("Unable to load property file: queries.properties");
-        } else {
-            props.load(is);
-        }
-        is = Queries.class.getClassLoader().getResourceAsStream("project_queries.properties");
-
-        if (is == null) {
-            log.info("File project_queries.properties was not found. Using only generic queries.");
-        } else {
-            props.load(is);
-        }
-        return props;
-    }
-
-    public static String getQuery(String query) throws SQLException, IOException {
-        return getQueries().getProperty(query);
     }
 
     public List<String> getSwiftRealTimeAlertIndexNameFromDb(String transactionReference) throws SQLException {

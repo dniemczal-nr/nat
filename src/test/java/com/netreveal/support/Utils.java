@@ -793,12 +793,4 @@ public class Utils extends BasePage<Utils> {
                 .map(row -> row.get(column))
                 .collect(Collectors.toList());
     }
-
-    public String getLocatorPropValue(String locatorName) {
-        if (locatorProperties.getProperty(locatorName) != null) {
-            return locatorProperties.getProperty(locatorName);
-        }
-        Assert.fail(String.format("Locator with name %1$s was not found", locatorName));
-        return String.format("Locator with name %1$s was not found", locatorName);
-    }
 }
