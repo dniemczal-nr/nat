@@ -52,7 +52,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id("loginButton")).click();
     }
 
-    @When("^I try tp log into application by login: \"(.*)\" and password: \"(.*)\"$")
+    @When("^I try to log into application by login: \"(.*)\" and password: \"(.*)\"$")
     public void iTryToLogIntoApplicationByLoginAndPassword(String login, String password) throws Throwable {
         int loginAtempts = 0;
         do {

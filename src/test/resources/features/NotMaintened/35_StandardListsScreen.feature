@@ -46,7 +46,7 @@ Feature: Standard lists screen
   @Sanity
   @Sanity35-2
   Scenario: Verify possibility of add and delete list row with message
-    When I log into NetReveal as "admin"
+    When I try to log into application by login: "admin" and password: "password"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
     And I click on link with text: "EU Country list"
@@ -59,7 +59,7 @@ Feature: Standard lists screen
     When I am on Main Menu
     And I log out
     Given I open NetReveal RT Environment
-    When I log into NetReveal as "admin"
+    When I try to log into application by login: "admin" and password: "password"
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I send this "StandardListsTestMessage[1].txt" through NetReveal SVN directory "http://iedc1csusvnv01.csu.local/svn/norkom/NEST/Projects/nordea__upgrade/branches/testData/ConfigRepository/7.1.XX/Messages/MessagesForAutoTests"
@@ -67,7 +67,7 @@ Feature: Standard lists screen
     When I am on Main Menu
     And I log out
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I try to log into application by login: "admin" and password: "password"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I switch All Alerts screen view to "Watch List Manager"
@@ -89,7 +89,7 @@ Feature: Standard lists screen
     And I am on Main Menu
     And I log out
     Given I open NetReveal RT Environment
-    When I log into NetReveal as "admin"
+    When I try to log into application by login: "admin" and password: "password"
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
     And I send this "StandardListsTestMessage[2].txt" through NetReveal SVN directory "http://iedc1csusvnv01.csu.local/svn/norkom/NEST/Projects/nordea__upgrade/branches/testData/ConfigRepository/7.1.XX/Messages/MessagesForAutoTests"
@@ -97,7 +97,7 @@ Feature: Standard lists screen
     When I am on Main Menu
     And I log out
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
+    When I try to log into application by login: "admin" and password: "password"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I provide and submit a search criteria on All Alerts screen:

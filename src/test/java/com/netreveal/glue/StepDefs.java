@@ -3467,7 +3467,8 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
     }
 
-    @Then("@Then(\"^I assert I can select configuration that is in production and save its name on AML Scenario Manager screen$\"")
+    @Then("^I assert I can select configuration that is in production and save its name on + "
+            + "AML Scenario Manager screen$")
     public void iAssertThatICanSelectConfigurationThatIsInProductionAndISaveItsNameOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.selectConfigurationThatIsCurrentlyInProductionAndSaveItsName();

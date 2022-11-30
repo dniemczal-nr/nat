@@ -454,7 +454,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     /**
-     *
      * @param fileToDownload
      * @param serverHostname
      * @param savePath
