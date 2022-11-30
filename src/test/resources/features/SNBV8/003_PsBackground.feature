@@ -46,6 +46,14 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | Watch List Manager | Sanctions WLM  | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
       | Generic            | Sanctions WLM  | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
       | Generic            | Sanctions WLM  | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | Sanctions WLM  | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Sanctions WLM  | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Sanctions WLM  | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Sanctions WLM  | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
       | Watch List Manager | Operations WLM | Batch         | WLM_AlertsSearch_SupplementaryAttr_Static |
       | Watch List Manager | Operations WLM | Batch         | WLM_AlertsSearch_SupplementaryAttr_Static |
       | Generic            | Operations WLM | Batch         | EIM__AllAlerts_SupplementaryAttributes    |
@@ -87,6 +95,14 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
 
     Examples:
       | view               | domain         | source        | suppl                                     |
+      | Watch List Manager | Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
       | Watch List Manager | Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
       | Watch List Manager | Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
       | Generic            | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
@@ -141,6 +157,8 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | view    | flag   | domain         | source        |
       | Generic | Active | Operations WLM | Real Time     |
       | Generic | Active | Operations WLM | Single Lookup |
+      | Generic | Active | Operations WLM | Real Time     |
+      | Generic | Active | Operations WLM | Single Lookup |
       | Generic | Active | Operations WLM | Batch         |
       | Generic | Active | Operations WLM | Batch         |
 
@@ -180,8 +198,10 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Then I assert that Alert status is "Reopened" on Alert Details Page
 
     Examples:
-      | view               | flag   | domain        | source        |
-      | Watch List Manager | Active | Sanctions WLM | Real Time     |
-      | Watch List Manager | Active | Sanctions WLM | Single Lookup |
-      | Watch List Manager | Active | Sanctions WLM | Batch         |
-      | Watch List Manager | Active | Sanctions WLM | Batch         |
+      | view               | flag   | domain         | source        |
+      | Watch List Manager | Active | Sanctions WLM  | Real Time     |
+      | Watch List Manager | Active | Sanctions WLM  | Single Lookup |
+      | Watch List Manager | Active | Sanctions WLM  | Batch         |
+      | Watch List Manager | Active | Sanctions WLM  | Batch         |
+      | Watch List Manager | Active | Sanctions WLM  | Real Time     |
+      | Watch List Manager | Active | Sanctions WLM  | Single Lookup |
