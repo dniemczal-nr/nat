@@ -942,7 +942,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean checkMultipleSearchResults() {
         driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
-        List<WebElement> alertCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, \"row\")]"));
+        List<WebElement> alertCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, 'row')]"));
         int visibleAlerts = alertCount.size();
         return (visibleAlerts >= 2);
     }
@@ -974,7 +974,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(messageIdFilterTextBox);
         messageIdFilterTextBox.clear();
         messageIdFilterTextBox.sendKeys(id);
-        List<WebElement> elementWithId = driver.findElements(By.xpath("//td[contains(text(),\"" + id + "\")]"));
+        List<WebElement> elementWithId = driver.findElements(By.xpath("//td[contains(text(),'" + id + "')]"));
         int afterMessageAlertsCount = elementWithId.size();
         int beforeMessageAlertsCount =
                 Integer.parseInt(ScenarioDataContainer.getInstance().getValue(initialAlertsCount));
@@ -986,7 +986,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(messageIdFilterTextBox);
         messageIdFilterTextBox.clear();
         messageIdFilterTextBox.sendKeys(id);
-        List<WebElement> alertsCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, \"row\")]"));
+        List<WebElement> alertsCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, 'row')]"));
         scenarioDataContainer.putValue(initialAlertsCount, alertsCount.size());
     }
 }
