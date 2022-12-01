@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBV8_PersonalCorporate" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @PsBackground
+@SNBV8_workflowactions
 @SNBV8_PersonalCorporate
 
 Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigning alert to current user
