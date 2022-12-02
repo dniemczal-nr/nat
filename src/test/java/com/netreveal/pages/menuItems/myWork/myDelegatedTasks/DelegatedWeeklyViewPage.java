@@ -59,16 +59,18 @@ public class DelegatedWeeklyViewPage extends CommonNetRevealPage<DelegatedWeekly
         String path = "//td[contains(@class,'Task')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         boolean isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
+        int counter = 0;
         if (!isNextPagePresent) {
             return utils.isElementPresent(By.xpath(path));
         } else {
-            while (isNextPagePresent) {
+            while (isNextPagePresent && counter < 20) {
                 boolean found = utils.isElementPresent(By.xpath(path));
                 if (found) {
                     return utils.isElementPresent(By.xpath(path));
                 } else if (utils.isElementPresent(By.xpath(todayNextButton))) {
                     waits.waitForElementToBeClickableAndClick(By.xpath(todayNextButton));
-                    Thread.sleep(2000);
+                    waits.waitForProcessingToFinish(processingTable);
+                    counter++;
                 }
                 isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
             }
