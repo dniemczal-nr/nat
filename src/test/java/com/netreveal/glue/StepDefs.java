@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.google.common.base.Splitter;
 import com.google.common.reflect.TypeToken;
 import com.netreveal.pages.*;
+import com.netreveal.support.Utils;
 import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.accountPages.HistoricalAccountSummaryPage;
 import com.netreveal.pages.alertDetailsPages.*;
@@ -231,6 +232,24 @@ public class StepDefs {
         simpleSupport.getLoginHelper().loginAsUser(userName, loginPage);
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
+    }
+
+    @When("^I try to log into NetReveal as \"(.*)\" for \"(.*)\" times$")
+    public void iTryToLogIntoNetRevealAsForTimes(String userName, int tries) throws InterruptedException {
+        int loginAttepmts = 0;
+        do {
+            loginAttepmts++;
+            simpleSupport = new SimpleSupport();
+            simpleSupport.getLoginHelper().loginAsUser(userName, loginPage);
+
+            if (!loginPage.wasLoginSuccessful()) {
+                System.out.println("Login failed");
+                break;
+            }
+            Thread.sleep(2000);
+
+        }
+        while (loginAttepmts < tries);
     }
 
     @When("^I am on Main Menu")

@@ -82,7 +82,7 @@ public class LoginPage extends BasePage<LoginPage> {
         }
     }
 
-    private boolean wasLoginSuccessful() {
+    public boolean wasLoginSuccessful() {
         return !utils.isElementPresent(By.xpath("//div[@role = 'alert']"));
     }
 
