@@ -234,24 +234,6 @@ public class StepDefs {
         assertThat(commonNetRevealPage.isWarningOrErrorMsgDisplayed()).isFalse();
     }
 
-    @When("^I try to log into NetReveal as \"(.*)\" for \"(.*)\" times$")
-    public void iTryToLogIntoNetRevealAsForTimes(String userName, int tries) throws InterruptedException {
-        int loginAttepmts = 0;
-        do {
-            loginAttepmts++;
-            simpleSupport = new SimpleSupport();
-            simpleSupport.getLoginHelper().loginAsUser(userName, loginPage);
-
-            if (!loginPage.wasLoginSuccessful()) {
-                System.out.println("Login failed");
-                break;
-            }
-            Thread.sleep(2000);
-
-        }
-        while (loginAttepmts < tries);
-    }
-
     @When("^I am on Main Menu")
     public void iAmOnMainMenu() {
         mainMenuPage = MainMenuPage.initMainMenuPage();

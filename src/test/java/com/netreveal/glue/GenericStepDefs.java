@@ -50,33 +50,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id("loginButton")).click();
     }
 
-    @When("^I try to log into application by login: \"(.*)\" and password: \"(.*)\"$")
-    public void iTryToLogIntoApplicationByLoginAndPassword(String login, String password) throws Throwable {
-        WebElement loginField = driver.findElement(By.xpath("//input[contains(@id, 'username')]"));
-        WebElement passwordField = driver.findElement(By.xpath("//input[contains(@id, 'password')]"));
-        WebElement submitBtn = driver.findElement(By.xpath("//input[contains(@id, 'loginButton')]"));
-        int loginAtempts = 0;
-        do {
-            loginAtempts++;
-            loginField.clear();
-            loginField.click();
-            loginField.sendKeys(login);
-
-            passwordField.clear();
-            passwordField.click();
-            passwordField.sendKeys(password);
-
-            submitBtn.submit();
-
-            String xpath = ".//div[contains(.,'Login authentication failed.')]";
-            if (driver.findElements(By.xpath(xpath)).size() == 0) {
-                break;
-            }
-            iWaitHereForSeconds("2");
-        }
-        while (loginAtempts < 5);
-    }
-
     @And("^I select menu option: \"(.*)\" to call screen")
     public void iSelectMenuOptionToCallPage(String menuItem) throws Throwable {
         utils.goToMainMenuSection();
