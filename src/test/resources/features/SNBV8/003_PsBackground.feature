@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBV8_statusflip" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @PsBackground
+@SNBV8_workflowactions
 @SNBV8_statusflip
 
 Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
@@ -37,6 +38,14 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
 
     Examples:
       | view               | domain         | source        | suppl                                     |
+      | Watch List Manager | Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | Sanctions WLM  | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Sanctions WLM  | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Sanctions WLM  | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Sanctions WLM  | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
       | Watch List Manager | Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
       | Watch List Manager | Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
       | Generic            | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
@@ -86,6 +95,14 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
 
     Examples:
       | view               | domain         | source        | suppl                                     |
+      | Watch List Manager | Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
+      | Watch List Manager | Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Watch List Manager | Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
+      | Generic            | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
+      | Generic            | Operations WLM | Single Lookup | EIM__AllAlerts_SupplementaryAttributes    |
       | Watch List Manager | Operations WLM | Real Time     | WLM_AlertsSearch_SupplementaryAttr_Static |
       | Watch List Manager | Operations WLM | Single Lookup | WLM_AlertsSearch_SupplementaryAttr_Static |
       | Generic            | Operations WLM | Real Time     | EIM__AllAlerts_SupplementaryAttributes    |
@@ -140,6 +157,8 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | view    | flag   | domain         | source        |
       | Generic | Active | Operations WLM | Real Time     |
       | Generic | Active | Operations WLM | Single Lookup |
+      | Generic | Active | Operations WLM | Real Time     |
+      | Generic | Active | Operations WLM | Single Lookup |
       | Generic | Active | Operations WLM | Batch         |
       | Generic | Active | Operations WLM | Batch         |
 
@@ -169,6 +188,9 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I select key action type: "Request to Match"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
     When I click button with label: "Match"
+    And I enter value: "test" to text field with Id: "WLM__ReasonCommentFlags__EIM_Comment"
+    And I click radio button with label: "Stay on this alert"
+    And I enter the comment on Action Comment Section and choosing checkbox "On PEP List" on Alert Details Page
     Then I assert that Alert status is "Matched" on Alert Details Page
     When I hove over Key Actions button
     And I click button with label: "Reopen"
@@ -176,8 +198,10 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     Then I assert that Alert status is "Reopened" on Alert Details Page
 
     Examples:
-      | view               | flag   | domain        | source        |
-      | Watch List Manager | Active | Sanctions WLM | Real Time     |
-      | Watch List Manager | Active | Sanctions WLM | Single Lookup |
-      | Watch List Manager | Active | Sanctions WLM | Batch         |
-      | Watch List Manager | Active | Sanctions WLM | Batch         |
+      | view               | flag   | domain         | source        |
+      | Watch List Manager | Active | Sanctions WLM  | Real Time     |
+      | Watch List Manager | Active | Sanctions WLM  | Single Lookup |
+      | Watch List Manager | Active | Sanctions WLM  | Batch         |
+      | Watch List Manager | Active | Sanctions WLM  | Batch         |
+      | Watch List Manager | Active | Sanctions WLM  | Real Time     |
+      | Watch List Manager | Active | Sanctions WLM  | Single Lookup |

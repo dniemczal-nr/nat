@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBV8_sanctionswlm" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @PsBackground
+@SNBV8_workflowactions
 @SNBV8_sanctionswlm
 
 Feature: SNB Workflow Actions - Sanctions WLM
@@ -71,6 +72,8 @@ Feature: SNB Workflow Actions - Sanctions WLM
       | Operations WLM | Single Lookup |
       | Operations WLM | Real Time     |
       | Operations WLM | Real Time     |
+      | Operations WLM | Batch         |
+      | Operations WLM | Batch         |
       | Operations WLM | Batch         |
       | Operations WLM | Batch         |
       | Operations WLM | Batch         |

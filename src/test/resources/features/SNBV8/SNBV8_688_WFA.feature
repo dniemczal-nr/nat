@@ -88,7 +88,10 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     Then I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    When I click button with label: "Close"
+    When I select all checkboxes in All Matches tab on Alert Details Page
+    And I click button with label: "Close"
+    And I click radio button with label: "WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__1"
+    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Closed"
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
@@ -141,10 +144,10 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     Then I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
     And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    And I select all checkboxes in All Matches tab on Alert Details Page
-    When I click element by id: "WLM_BatchMatchResult_ListMatches_Limited_EimInt_v47WLM_OutcomeActionFromAllMatches15"
+    When I select all checkboxes in All Matches tab on Alert Details Page
+    And I click button with label: "Close"
     And I click radio button with label: "WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__1"
-    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5_spanicon"
+    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
     And I wait here for: "3" seconds
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Closed" on Alert Details Page

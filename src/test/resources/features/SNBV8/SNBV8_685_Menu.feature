@@ -20,7 +20,6 @@ Feature: SNBV8-685 - Base Platform Configuration - Opssupervisor Menu Items
       | page                                                      | title                               |
       | My Work->Home                                             |                                     |
       | My Work->My Alerts->My Active Alerts                      | My Alerts                           |
-      | My Work->My Alerts->Create Alert                          | Create Alert                        |
       | My Work->Get Next SP Alert                                |                                     |
       | My Work->My Tasks->Daily View                             | My Tasks                            |
       | My Work->My Tasks->Weekly View                            | My Tasks                            |

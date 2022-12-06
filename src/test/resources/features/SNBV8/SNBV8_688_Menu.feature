@@ -19,7 +19,6 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - Menu Items
       | ssmenuitem                                                | title                     |
       | My Work->Home                                             |                           |
       | My Work->My Alerts->My Active Alerts                      | My Alert                  |
-      | My Work->My Alerts->Create Alert                          | Create Alert              |
       | My Work->Get Next SP Alert                                |                           |
       | My Work->My Tasks->Daily View                             | My Tasks                  |
       | My Work->My Tasks->Weekly View                            | My Tasks                  |

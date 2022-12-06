@@ -82,7 +82,8 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     Then I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedToName_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "SNB Sanctions Investigator Test Users" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47"
-    When I click element by id: "SNB_WLM_uOpsInvestigationRequired(Match Requested)"
+    And I hove over Key Actions button
+    When I select key action type: "Ops Investigation Required (Match Requested)"
     Then I see following values in dropdown field
       | VALUE                             | DROPDOWN FIELD NAME |
       | Additional Investigation Required | REASON_CODE         |

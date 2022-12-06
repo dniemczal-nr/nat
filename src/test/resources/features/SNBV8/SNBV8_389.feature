@@ -1,9 +1,9 @@
-#mvn clean verify -Dcucumber.filter.tags=@SNBV8_438 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags=@SNBV8_389 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @SNBV8
-@SNBV8_438
+@SNBV8_389
 
-Feature: SNBV8-438 - WLM S&P Screen Changes - Alerting subjects
+Feature: SNBV8-389 - WLM S&P Screen Changes - Alerting subjects
 
   Scenario Outline: Changing field text name Section 4.10.1 Alerting subjects section
     Given I open NetReveal Environment
@@ -13,7 +13,7 @@ Feature: SNBV8-438 - WLM S&P Screen Changes - Alerting subjects
     And I wait here for: "3" seconds
     And I click element by id: "ToolTables_EIM_AlertingSubjects_interactiveListTable_1"
     And I click element by id: "ToolTables_EIM_AlertingSubjects_interactiveListTable_4"
-    And I enter value: "<customerName>" to text field with Id: "EIM_AlertingSubjects_interactiveListTable_EIM_AlertingSubjects_Name_filterCell_0"
+    And I enter value: "CUSTCPQA-SNBV8-114501" to text field with Id: "EIM_AlertingSubjects_interactiveListTable_EIM_AlertingSubjects_ID_filterCell_0"
     And I click icon button with hint: "Select to hide or show columns"
     And I click element by id: "ToolTables_EIM_AlertingSubjects_interactiveListTable_17"
     And I click element by id: "popup_EIM_AlertingSubjectsrow0__EIM_AlertingSubjects_BORelationships__EIM_RelationshipsAlertingSubject"
@@ -32,5 +32,5 @@ Feature: SNBV8-438 - WLM S&P Screen Changes - Alerting subjects
     And I see value: "Unified National Number" in field: "EIM_CustomerTaxNumRO_RegistrationNumber"
 
     Examples:
-      | user  | customerName           |
-      | admin | Custcpqa Validlinktype |
+      | user  |
+      | admin |
