@@ -272,11 +272,20 @@ public class BackOfficeStepDefs {
     }
 
     @When("^I change first relationship type in Subject Customers tab on Customer Details Page$")
-    public void iChangeFirstRelationshipTypeOfCustomerToCustomerInSubjectCustomersTabOnCustomerDetailsPage() {
+    public void iChangeFirstRelationshipTypeInSubjectCustomersTabOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnFirstRelatedAsIcon();
         customerDetailsPage.changeRelationshipType();
-        customerDetailsPage.clickSaveRelationshipStatusButton();
+        customerDetailsPage.clickSaveRelationshipButton();
+    }
+
+    @When("^I change first relationship Status in Subject Customers tab on Customer Details Page$")
+    public void iChangeFirstRelationshipStatusInSubjectCustomersTabOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickOnFirstRelatedAsIcon();
+        customerDetailsPage.changeRelationshipStatus();
+        customerDetailsPage.clickSaveRelationshipButton();
+        customerDetailsPage.waitForActionSuccess();
     }
 
     @When("^I change first relationship type in Subject Associated Parties tab on Customer Details Page$")
@@ -284,7 +293,7 @@ public class BackOfficeStepDefs {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickOnFirstRelatedAsIconInAssociatedPartyTab();
         customerDetailsPage.changeRelationshipType();
-        customerDetailsPage.clickSaveRelationshipStatusButton();
+        customerDetailsPage.clickSaveRelationshipButton();
     }
 
     @Then("^I assert that first relationship type of customer to customer is changed on Customer Details Page$")
