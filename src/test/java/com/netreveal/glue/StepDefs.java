@@ -6564,11 +6564,6 @@ public class StepDefs {
         assertThat(norkomlogUtils.checkTransformationOfMessage(list)).isTrue();
     }
 
-    @When("^I go to the All Alerts page$")
-    public void iGoToTheAllAlertsPage() {
-        commonNetRevealPage.goToAllAlertsPage();
-    }
-
     @Then("^I check that search result contains multiple alerts on All Alerts page$")
     public void iCheckThatSearchResultContainsMultipleAlertsOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -6577,19 +6572,8 @@ public class StepDefs {
 
     @When("^I select the Complete SWIFT message tab$")
     public void iSelectTheCompleteSwiftMessageTab() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.selectCompleteSwiftMessageTab();
-    }
-
-    @Then("^I compare listed alert's attributes on All Alerts page$")
-    public void iCompareListedAlertsAttributesOnAllAlertsPage() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.compareAlertAtribute();
-    }
-
-    @When("^I count the search result for wlm alerts on All Alert Page$")
-    public void iCountTheSearchResultForWlmAlertsOnAllAlertPage() {
-        allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.countInitSearchResults();
     }
 
     @Then("^I count the Alerts with \"(.*)\" ID after sending test message on All Alerts Page$")

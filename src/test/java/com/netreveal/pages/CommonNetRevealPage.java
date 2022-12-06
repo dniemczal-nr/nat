@@ -208,11 +208,4 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         return webElement.getAttribute("onclick") != null
                 && !webElement.getAttribute("class").contains("disabled");
     }
-
-    public void goToAllAlertsPage() {
-        waits.waitForElementToBeClickableAndClick(mainMenu);
-        waits.waitForElementToBeClickableAndClick(groupWorkLink);
-        waits.waitForElementVisibility(allAlertLink);
-        waits.waitForElementToBeClickableAndClick(allAlertLink);
-    }
 }
