@@ -2413,4 +2413,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             waits.waitForElementToBeClickableAndClick(selectWatchListView);
         }
     }
+
+    @Then("^I do not see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
+    public void iDoNotSeeValueInFieldWithLabel(String text, String fieldName) throws Throwable {
+        String xpath = ".//div[@class='" + fieldName + "' and text()='" + text + "']";
+        if (!driver.findElements(By.xpath(xpath)).isEmpty()) {
+            throw new Exception(text + " was found while it should not be available.");
+        }
+        iWaitForProcessingEnd();
+    }
 }
