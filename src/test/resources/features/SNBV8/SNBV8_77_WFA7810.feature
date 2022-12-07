@@ -1,6 +1,6 @@
 #clean verify -Dcucumber.filter.tags=@SNBV8_77_WFA7810 -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SNBV8
+#@SNBV8
 @SNBV8_77
 @SNBV8_77_WFA7810
 

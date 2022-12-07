@@ -14,7 +14,6 @@ Feature: SNBV8-903 - Validating All Matches on Alert Details screen for All User
     And I open menu item: "Group Work->All Alerts"
     And I click button with label: "Select View"
     And I click on link with text: "Generic"
-    And I enter value: "01/09/2022" to text field with Id: "EIM_AlertsSearch__EIM_SearchAlertCreatedBetween__FROM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_EIM_AlertsSearchResults_interactiveListTable_4"
