@@ -85,8 +85,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.findElement(By.id(elementId)).click();
     }
 
-    @And("^I click on link with text: \"(.*)\"$")
-    public void iClickOnLinkWithText(String linkText) throws Throwable {
+    @And("^I search and click on link with text: \"(.*)\"$")
+    public void iSearchAndClickOnLinkWithText(String linkText) throws Throwable {
         try {
             driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
             WebElement filter = driver.findElement(By.xpath("//input[contains(@class, \"il_filter\")]"));
@@ -102,6 +102,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
             driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
         }
+    }
+
+    @And("^I click on link with text: \"(.*)\"$")
+    public void iClickOnLinkWithText(String linkText) throws Throwable {
+            waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
+            driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
     }
 
     @And("^I select value: \"(.*)\" from dropdown list with name: \"(.*)\"$")
