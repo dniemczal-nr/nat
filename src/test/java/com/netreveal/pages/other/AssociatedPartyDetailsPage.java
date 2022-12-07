@@ -55,8 +55,11 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'AssociatedInformation')][contains(text(),'Save')]")
     private WebElement saveInformationButton;
 
-    @FindBy(xpath = "//span[contains(@id,'Associated') and contains(text(),'Save')]//parent::a[contains(@id,'Name')]")
+    @FindBy(xpath = "//span[contains(@id,'Associated') and contains(text(),'Save')]")
     private WebElement saveAssociatedInformationButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Associated') and contains(text(),'Save')]//parent::a[contains(@id,'Name')]")
+    private WebElement saveAssociatedPartyNameButton;
 
     @FindBy(xpath = "//span[contains(text(),'Edit Arrest Details')]")
     private WebElement editArrestDetailsHeader;
@@ -197,7 +200,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     private WebElement currentRelationshipStatus;
 
     @FindBy(xpath = "//span[contains(@id,'Association')][contains(text(),'Save')]")
-    private WebElement saveRelationshipStatusButton;
+    private WebElement saveRelationshipButton;
 
     @FindBy(xpath = "//img[contains(@alt,'Link another Associated Party')]")
     private WebElement linkAnotherAssociatedPartyButton;
@@ -468,7 +471,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void clickUpdate() {
-        waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
+        waits.waitForElementToBeClickableAndClick(saveAssociatedPartyNameButton);
         waits.waitForElementInvisibility(By.xpath("//input[contains(@id,'AssocPartyLastName')]"));
     }
 
@@ -772,7 +775,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void clickSaveRelationshipStatusButton() {
-        waits.waitForElementToBeClickableAndClick(saveRelationshipStatusButton);
+        waits.waitForElementToBeClickableAndClick(saveRelationshipButton);
     }
 
     public boolean isFirstRelationshipTypeInSubjectsTabIsChanged() {
@@ -1017,7 +1020,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             waits.waitForElementToBeClickableAndClick(firstRelatedAsButton);
             waits.waitForElementToBeClickableAndClick(relationshipStatusDropdown);
             waits.waitForElementToBeClickableAndClick(currentRelationshipStatus);
-            waits.waitForElementToBeClickableAndClick(saveRelationshipStatusButton);
+            waits.waitForElementToBeClickableAndClick(saveRelationshipButton);
             waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
             waits.waitForProcessingToFinish(processingTable);
             waits.waitForElementInvisibility(By.xpath("//td[contains(@class, 'IDENTIFIER')]"
