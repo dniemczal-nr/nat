@@ -11,6 +11,8 @@ import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
 
+import static com.google.common.truth.Truth.assertThat;
+
 public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPartyDetailsPage> {
 
     @FindBy(xpath = "//a[contains(@title,'Add New Associated Information Item')]//img")
@@ -681,6 +683,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {
+        waits.waitForElementVisibility(getHeader());
         return utils.isElementPresent(workflowActionCompletedLabel);
     }
 
@@ -1066,6 +1069,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void deleteAssociatedParty() {
         waits.waitForElementToBeClickableAndClick(deleteButton);
+        assertThat(isWorkflowActionCompletedLabelPresent()).isTrue();
     }
 
     public void fillSearchAssociatedPartyNameFieldWithRememberedValue() {
