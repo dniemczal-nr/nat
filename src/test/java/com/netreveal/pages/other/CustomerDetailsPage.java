@@ -74,7 +74,13 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     private WebElement saveAssociatedPartyButton;
 
     @FindBy(xpath = "//span[contains(@id,'Relationships')][contains(text(),'Save')]")
-    private WebElement saveRelationshipStatusButton;
+    private WebElement saveRelationshipButton;
+
+    @FindBy(xpath = "//select[contains(@name,'RELATIONSHIP_STATUS')]/option[contains(text(),'Current')]")
+    private WebElement currentRelationshipStatus;
+
+    @FindBy(xpath = "//select[contains(@name,'RELATIONSHIP_STATUS')]")
+    private WebElement relationshipStatusDropdown;
 
     @FindBy(xpath = "(//a[contains(@id,'EditAssociatedInformationArrestDetails')]/img)[1]")
     private WebElement arrestDetailsEditingSectionButton;
@@ -146,7 +152,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//img[contains(@alt,'Link another Customer')]")
+    @FindBy(xpath = "//img[contains(@alt,'Link another Customer')]//parent::span")
     private WebElement linkAnotherCustomerButton;
 
     @FindBy(xpath = "//select[contains(@id,'CUSTOMER_TYPE')]")
@@ -398,6 +404,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(businessRelationshipType);
     }
 
+    public void changeRelationshipStatus() {
+        waits.waitForElementVisibility(typeOfRelationshipHeader);
+        waits.waitForElementToBeClickableAndClick(relationshipStatusDropdown);
+        waits.waitForElementToBeClickableAndClick(currentRelationshipStatus);
+    }
+
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -426,11 +438,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void clickLinkAnotherCustomerButton() {
-        waits.waitForElementVisibility(getHeader());
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(linkAnotherCustomerButton);
     }
 
     public void searchCustomerUsingCustomerType(String customerType) {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(customerTypeDropdown);
         String path = "//select[contains(@id,'CUSTOMER_TYPE')]/option[contains(text(),'" + customerType + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
@@ -487,6 +500,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public void clickUnlinkButton() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(unlinkButton);
     }
 
@@ -762,8 +776,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(saveAssociatedPartyButton);
     }
 
-    public void clickSaveRelationshipStatusButton() {
-        waits.waitForElementToBeClickableAndClick(saveRelationshipStatusButton);
+    public void clickSaveRelationshipButton() {
+        waits.waitForElementToBeClickableAndClick(saveRelationshipButton);
     }
 
     public void linkAnotherAssociatedPartyIfThereIsNoAssociatedPartyLinked(String name) {
