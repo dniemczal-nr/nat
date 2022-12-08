@@ -69,7 +69,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//a[contains(@id, 'NORD_WLM_CompleteSWIFTMessagetab')]")
     private WebElement swiftMsgTab;
 
-    @FindBy(xpath = "//tbody/tr[contains(@role, row;)]")
+    @FindBy(xpath = "//tbody/tr[contains(@role, 'row')]")
     private WebElement alertsOnPage;
 
     @FindBy(xpath = "//input[contains(@id, 'MessageIDSearch')]")
