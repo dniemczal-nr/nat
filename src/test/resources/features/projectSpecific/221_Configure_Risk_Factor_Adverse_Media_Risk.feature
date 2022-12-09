@@ -30,7 +30,7 @@ Feature: Project Specific - 221 - Configure Risk Factor -Adverse Media Risk
     And I see value: ".RISK_WEIGHT" in field: "CodeMirror-code"
     And I see value: "(AdverseMediaRisk contains a row where (CODE " in field: "CodeMirror-code"
     And I see value: " for a row where (CODE " in field: "CodeMirror-code"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Scenario Manager - CDD->Shared List Management"
     And I click element by id: "sys_sm_section_prod_configurations_sort2"
     And I click on link in row: "1" in field "cell_sys_sm_field_configuration_id" in section id: "sys_sm_section_prod_configurations"
@@ -38,7 +38,7 @@ Feature: Project Specific - 221 - Configure Risk Factor -Adverse Media Risk
     And I click on link with text: "AdverseMediaRisk"
     Then I compare value: "Adverse Media Risk" with: "Adverse Media Risk"
     When I click button with label: "Manage Data"
-    And I see value: "HTS_PNDNG" in field: "shared-list-data-display"
+    Then I see value: "HTS_PNDNG" in field: "shared-list-data-display"
     And I see value: "Hits pending investigation" in field: "shared-list-data-display"
     And I see value: "100" in cell: "4" in row: "2" in section id: "SharedListDataSection_NS_2445_1676_SharedListDataSectionDiv_table_wrapper"
     And I see value: "HT_RLVNT" in field: "shared-list-data-display"
