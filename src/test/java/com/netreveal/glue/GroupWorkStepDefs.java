@@ -603,11 +603,31 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @When("^I select all checkboxes in Individual Score Details Section on Alert Details Page$")
+    public void iSelectAllCheckboxesInIndividualScoreDetailsSectionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        int nextRow = 1;
+        while (alertDetailsManualPage.isRowDisplayedInIndividualScoreDetailsSection(Integer.toString(nextRow))) {
+            alertDetailsManualPage.selectSpecifiedCheckboxInIndividualScoreDetailsSection(Integer.toString(nextRow));
+            nextRow++;
+        }
+    }
+
     @When("^I perform an Outcome action in All Matches tab "
             + "and choose \"(.*)\" in Outcome window on Alert Details Page$")
     public void iPerformAnOutcomeActionInAllMatchTabAndChooseInOutcomeWinOnAlertDetPage(String actionInOutcomeWindow) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickOutcomeInAllMachesTab();
+        alertDetailsManualPage.clickOutcomeInAllMatchesTab();
+        alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
+        alertDetailsManualPage.clickSaveOutcome();
+    }
+
+    @When("^I perform an Outcome action in Individual Score Details Section "
+            + "and choose \"(.*)\" in Outcome window on Alert Details Page$")
+    public void iPerformAnOutcomeActionInIndividualScoreDetailsSectionAndChooseInOutcomeWinOnAlertDetPage(
+            String actionInOutcomeWindow) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOutcomeInIndividualScoreDetailsSection();
         alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
         alertDetailsManualPage.clickSaveOutcome();
     }
@@ -1856,10 +1876,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickUniversalSaveButton();
     }
 
-    @When("I send Email Report on Email Report page")
-    public void iSendEmailReportOnEmailReportPage() {
+    @When("I send Email Report filling in data {string} on Email Report page")
+    public void iSendEmailReportFillingInDataOnEmailReportPage(String mode) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.sendGenericEmailReport();
+        alertDetailsManualPage.sendGenericEmailReportManuallyOrUsingTemplate(mode);
     }
 
     @When("I search for the Case with {string} Case status")

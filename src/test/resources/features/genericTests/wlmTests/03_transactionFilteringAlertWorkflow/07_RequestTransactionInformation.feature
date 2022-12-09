@@ -10,7 +10,7 @@ Feature: WLM - TF - 007 - Alert - Request Transaction Information
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can Block reviewed Alert (key action)
+  Scenario Outline: Check if specified user can perform Request Transaction Information action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -23,10 +23,11 @@ Feature: WLM - TF - 007 - Alert - Request Transaction Information
     And I select the first not locked alert on All Alerts Page
     And I select key action "Request Transaction Information" on WLM Alert Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
-    And I send Email Report on Email Report page
+    And I send Email Report filling in data "<filling_in_data>" on Email Report page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Pending"
 
     Examples:
-      | user  |
-      | admin |
+      | user  | filling_in_data |
+      | admin | Manually        |
+      | admin | Using template  |
