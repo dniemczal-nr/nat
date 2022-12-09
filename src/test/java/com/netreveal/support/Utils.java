@@ -50,6 +50,7 @@ import static java.lang.Thread.sleep;
 
 public class Utils extends BasePage<Utils> {
 
+    private Properties locatorProperties = new Properties();
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
     private Waits waits = new Waits();
 
@@ -452,7 +453,6 @@ public class Utils extends BasePage<Utils> {
     }
 
     /**
-     *
      * @param fileToDownload
      * @param serverHostname
      * @param savePath

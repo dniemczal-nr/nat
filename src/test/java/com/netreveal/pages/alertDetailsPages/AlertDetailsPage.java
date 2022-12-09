@@ -66,6 +66,15 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = sFirstActionString)
     private WebElement firstAction;
 
+    @FindBy(xpath = "//a[contains(@id, 'NORD_WLM_CompleteSWIFTMessagetab')]")
+    private WebElement swiftMsgTab;
+
+    @FindBy(xpath = "//tbody/tr[contains(@role, 'row')]")
+    private WebElement alertsOnPage;
+
+    @FindBy(xpath = "//input[contains(@id, 'MessageIDSearch')]")
+    private WebElement messageIdFilterTextBox;
+
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     /**
@@ -334,5 +343,10 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             entityId = messagePrefix + entityId;
         }
         return entityId;
+    }
+
+    public void selectCompleteSwiftMessageTab() {
+        waits.waitForElementVisibility(swiftMsgTab);
+        waits.waitForElementToBeClickableAndClick(swiftMsgTab);
     }
 }

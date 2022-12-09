@@ -9,9 +9,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static com.netreveal.support.ScenarioDataContainer.Property.*;
@@ -165,10 +164,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@class, 'ui-widget') and contains(@title, 'Message ID')]")
     private WebElement messIdTextField;
 
-    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"+/- Columns\"]")
+    @FindBy(xpath = "//a[contains(@id, 'interactiveListTable')]/span[text()='+/- Columns']")
     private WebElement showHideColumnsButton;
 
-    @FindBy(xpath = "//a[contains(@id, \"interactiveListTable\")]/span[text()=\"Organization Unit\"]")
+    @FindBy(xpath = "//a[contains(@id, 'interactiveListTable')]/span[text()='Organization Unit']")
     private WebElement orgUnitButtonOnShowHideColumnsList;
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'ALERT_IDENTIFIER')]/a")
@@ -197,6 +196,33 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//td[contains(@class,'REASON_CONFIRMED_FLAG')][not(a)]")
     private WebElement reviewCompletedLabel;
+
+    @FindBy(xpath = "//input[contains(@id, 'WLM_AlertsSearch_CreatedBetween__FROM')]")
+    private WebElement dateInput;
+
+    @FindBy(xpath = "(//td[contains(@class, 'AT_MESSAGE_ID')])[1]")
+    private WebElement firstMessageId;
+
+    @FindBy(xpath = "(//td[contains(@class, 'AT_MESSAGE_ID')])[2]")
+    private WebElement secondMessageId;
+
+    @FindBy(xpath = "(//td[contains(@class, 'AT_DATASOURCE_ID')])[1]")
+    private WebElement firstDataSource;
+
+    @FindBy(xpath = "(//td[contains(@class, 'AT_DATASOURCE_ID')])[2]")
+    private WebElement secondDateSource;
+
+    @FindBy(xpath = "(//td[contains(@class, 'DOMAIN_CODE')])[1]")
+    private WebElement firstMessageType;
+
+    @FindBy(xpath = "(//td[contains(@class, 'DOMAIN_CODE')])[2]")
+    private WebElement secondMessageType;
+
+    @FindBy(xpath = "//th[contains(@class, 'ALERT_IDENTIFIER')]")
+    private WebElement ascDescAlertIdSorting;
+
+    @FindBy(xpath = "//div[contains(text(), 'Alert Identifier')]/span")
+    private WebElement alertIdSortingButton;
 
     @FindBy(xpath = "//div[contains(@class, 'dataTables_info')]")
     private WebElement alertsCountString;
@@ -719,6 +745,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickable(organizationUnitDropdown);
     }
 
+    public void filterAlertsByMessId(String messId) {
+        utils.filterSearchResults(messIdTextField, messId);
+    }
+
     public void showOrgUnitColumn() {
         if (!utils.isElementPresent(orgUnitTextField)) {
             waits.waitForElementToBeClickableAndClick(showHideColumnsButton);
@@ -741,10 +771,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void filterAlertsByOrgUnit(String orgUnit) {
         utils.filterSearchResults(orgUnitTextField, orgUnit);
-    }
-
-    public void filterAlertsByMessId(String messId) {
-        utils.filterSearchResults(messIdTextField, messId);
     }
 
     private boolean doAlertsOnCurrentPageContainGivenOrgUnit(String orgUnit) {
@@ -913,4 +939,54 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             utils.waitForTableProcessingToFinish();
         }
     }
+
+    public boolean checkMultipleSearchResults() {
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        List<WebElement> alertCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, 'row')]"));
+        int visibleAlerts = alertCount.size();
+        return (visibleAlerts >= 2);
+    }
+
+    public boolean compareAlertAtribute() {
+        boolean descent = ascDescAlertIdSorting.getAttribute("class").contains("sorting_desc");
+        String messageId1 = firstMessageId.getText();
+        String messageId2 = secondMessageId.getText();
+        String messageType1 = firstMessageType.getText();
+        String messageType2 = secondMessageType.getText();
+        String dataSource1 = firstDataSource.getText();
+        String dataSource2 = secondDateSource.getText();
+        if (descent == false) {
+            alertIdSortingButton.click();
+        }
+        return (messageId1 == messageId2 || messageType1 == messageType2 || dataSource1 == dataSource2);
+    }
+    
+    public int countInitSearchResults() {
+        List<WebElement> alertResults =
+                driver.findElements(By.xpath("//table[contains(@id, 'WLM_AlertsSearchResults_interactive')]/tbody/tr"));
+        int initAlertResultCount = alertResults.size();
+        return initAlertResultCount;
+    }
+
+    public boolean countElementsWithID(String id) throws Exception {
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        waits.waitForElementToBeClickableAndClick(messageIdFilterTextBox);
+        messageIdFilterTextBox.clear();
+        messageIdFilterTextBox.sendKeys(id);
+        List<WebElement> elementWithId = driver.findElements(By.xpath("//td[contains(text(),'" + id + "')]"));
+        int afterMessageAlertsCount = elementWithId.size();
+        int beforeMessageAlertsCount =
+                Integer.parseInt(ScenarioDataContainer.getInstance().getValue(initialAlertsCount));
+        return (beforeMessageAlertsCount - afterMessageAlertsCount >= 2);
+    }
+
+    public void countAlertsBeforeMsg(String id) {
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        waits.waitForElementToBeClickableAndClick(messageIdFilterTextBox);
+        messageIdFilterTextBox.clear();
+        messageIdFilterTextBox.sendKeys(id);
+        List<WebElement> alertsCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, 'row')]"));
+        scenarioDataContainer.putValue(initialAlertsCount, alertsCount.size());
+    }
 }
+

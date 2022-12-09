@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.google.common.base.Splitter;
 import com.google.common.reflect.TypeToken;
 import com.netreveal.pages.*;
+import com.netreveal.support.Utils;
 import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.accountPages.HistoricalAccountSummaryPage;
 import com.netreveal.pages.alertDetailsPages.*;
@@ -3467,10 +3468,9 @@ public class StepDefs {
         assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
     }
 
-    @Then("^I assert that I can select configuration that is currently in production and I save its name on AML"
-            + " Scenario Manager screen$")
-    public void iAssertThatICanSelectConfigurationThatIsCurrentlyInProductionAndISaveItsNameOnAmlScenarioManagerScreen()
-    {
+    @Then("^I assert I can select configuration that is in production and save its name on + "
+            + "AML Scenario Manager screen$")
+    public void iAssertThatICanSelectConfigurationThatIsInProductionAndISaveItsNameOnAmlScenarioManagerScreen() {
         amlScenarioManagerPage = AmlScenarioManagerPage.initScenarioManagerPage();
         amlScenarioManagerPage.selectConfigurationThatIsCurrentlyInProductionAndSaveItsName();
         assertThat(amlScenarioManagerPage.isAnyConfigurationSelected()).isTrue();
@@ -6562,5 +6562,29 @@ public class StepDefs {
     public void followingDataIsStoredInDataSourceFieldsOfMessage(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         assertThat(norkomlogUtils.checkTransformationOfMessage(list)).isTrue();
+    }
+
+    @Then("^I check that search result contains multiple alerts on All Alerts page$")
+    public void iCheckThatSearchResultContainsMultipleAlertsOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.checkMultipleSearchResults()).isTrue();
+    }
+
+    @When("^I select the Complete SWIFT message tab$")
+    public void iSelectTheCompleteSwiftMessageTab() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectCompleteSwiftMessageTab();
+    }
+
+    @Then("^I count the Alerts with \"(.*)\" ID after sending test message on All Alerts Page$")
+    public void iCountTheAlertsWithIdAfterSendingTestMessageOnAllAlertsPage(String id) throws Exception {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.countElementsWithID(id)).isTrue();
+    }
+
+    @Then("^I count the Alerts with \"(.*)\" ID before sending test message on All Alerts Page$")
+    public void iCountTheAlertsWithIdBeforeSendingTestMessageOnAllAlertsPage(String id) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.countAlertsBeforeMsg(id);
     }
 }
