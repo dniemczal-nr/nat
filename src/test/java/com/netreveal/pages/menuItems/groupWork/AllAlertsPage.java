@@ -960,8 +960,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         return (messageId1 == messageId2 || messageType1 == messageType2 || dataSource1 == dataSource2);
     }
-
-
+    
     public int countInitSearchResults() {
         List<WebElement> alertResults =
                 driver.findElements(By.xpath("//table[contains(@id, 'WLM_AlertsSearchResults_interactive')]/tbody/tr"));
