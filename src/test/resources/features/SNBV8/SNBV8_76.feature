@@ -54,7 +54,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I select key action type: "Request to Match"
     And I hove over Key Actions button
     And I select key action type: "Assign"
-    And I enter value: "SNB*" to text field with Id: "SNB_EIM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"
+    And I enter value: "SNB*" to text field with Id: "SNB_EIM_WLM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"
     And I select value: "Sanctions Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Supervisor Test User"
@@ -66,6 +66,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
+    And I wait here for: "3" seconds
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
@@ -96,6 +97,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
+    And I wait here for: "5" seconds
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
@@ -119,6 +121,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
+    And I wait here for: "5" seconds
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
@@ -148,5 +151,5 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     Examples:
       | user1             | user2           | Source        |
       | sanctinvestigator | sanctsupervisor | Real Time     |
-      | sanctinvestigator | sanctsupervisor | Single Lookup |
-      | sanctinvestigator | sanctsupervisor | Batch         |
+#      | sanctinvestigator | sanctsupervisor | Single Lookup |
+#      | sanctinvestigator | sanctsupervisor | Batch         |

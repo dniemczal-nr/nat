@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
 import io.cucumber.java.en.Given;
@@ -35,6 +36,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
+    private CommonNetRevealPage commonNetRevealPage;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -260,6 +262,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.id(elementId));
         driver.findElement(By.id(elementId)).click();
         iWaitForProcessingEnd();
+    }
+
+    @When("^I expand all collapsed elements on the page$")
+    public void iExpandAllCollapsedElementsOnThePage() {
+        commonNetRevealPage.expandAllCollapsedElementsOnPage();
     }
 
     @When("^I click on link with text: \"([^\"]*)\"$")

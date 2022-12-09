@@ -15,7 +15,7 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I select value: "SSU" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "SSU WLM" from dropdown list with name: "DOMAIN_ID"
     When I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
@@ -81,7 +81,7 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I expand all collapsed elements on the page
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
@@ -104,7 +104,7 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I expand all collapsed elements on the page
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
