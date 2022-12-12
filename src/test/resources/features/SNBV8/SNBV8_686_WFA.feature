@@ -58,7 +58,7 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
     And I enter value: "SNBV8 686 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME  |
-      | Information Required   | REASON_CODE          |
+      | Information Received   | REASON_CODE          |
     When I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
     And I wait here for: "3" seconds
@@ -179,7 +179,7 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
     And I enter value: "SNBV8 686 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME  |
-      | Information Required   | REASON_CODE          |
+      | Information Received   | REASON_CODE          |
     When I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
     When I wait here for: "3" seconds
@@ -300,7 +300,7 @@ Feature: SNBV8-686 Add new role - Operations Investigator - WFA
     And I enter value: "SNBV8 686 Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME  |
-      | Information Required   | REASON_CODE          |
+      | Information Received   | REASON_CODE          |
     When I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
     When I wait here for: "3" seconds
