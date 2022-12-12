@@ -25,6 +25,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
     private WebElement todayHighlightedCalendarDayButton;
 
+    @FindBy(xpath = "(//table[contains(@id,'EmailReport')]//a[contains(@id,'row')])[1]")
+    private WebElement firstEmailReportTemplate;
+
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
@@ -60,6 +63,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//div[contains(@id, 'MatchResult')]//a[contains(@title,'Outcome')]")
     private WebElement outcomeButtonInAllMatchesTab;
+
+    @FindBy(xpath = "//div[contains(@id, 'ScoreDetail')]//a[contains(@title,'Outcome')]")
+    private WebElement outcomeButtonInIndividualScoreDetailsSection;
 
     @FindBy(xpath = "//a[contains(text(),'Manual Alert Details')]")
     private WebElement manualAlertDetails;
@@ -782,8 +788,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(searchButton);
     }
 
-    public void clickOutcomeInAllMachesTab() {
+    public void clickOutcomeInAllMatchesTab() {
         waits.waitForElementToBeClickableAndClick(outcomeButtonInAllMatchesTab);
+    }
+
+    public void clickOutcomeInIndividualScoreDetailsSection() {
+        waits.waitForElementToBeClickableAndClick(outcomeButtonInIndividualScoreDetailsSection);
     }
 
     public void selectFirstAvailableCard() {
@@ -2256,8 +2266,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(rowXpath));
     }
 
+    public boolean isRowDisplayedInIndividualScoreDetailsSection(String row) {
+        String rowXpath = "(//tr[contains(@id,'ScoreDetail')]//input[(contains(@id,'listrow'))])[" + row + "]";
+        return utils.isElementPresent(By.xpath(rowXpath));
+    }
+
     public void selectSpecifiedCheckboxInAllMatchesTab(String row) {
         String rowCheckboxXpath = "(//tr[contains(@id,'ListMatches')]//label[(contains(@for,'listrow'))])[" + row + "]";
+        driver.findElement(By.xpath(rowCheckboxXpath)).click();
+    }
+
+    public void selectSpecifiedCheckboxInIndividualScoreDetailsSection(String row) {
+        String rowCheckboxXpath = "(//tr[contains(@id,'ScoreDetail')]//label[(contains(@for,'listrow'))])[" + row + "]";
         driver.findElement(By.xpath(rowCheckboxXpath)).click();
     }
 
@@ -2271,12 +2291,23 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void sendGenericEmailReport() {
-        waits.waitForElementToBeClickableAndClick(emailTo);
-        emailTo.sendKeys("test@baesystems.com");
-        waits.waitForElementToBeClickableAndClick(emailBody);
-        emailBody.sendKeys("Beast message");
-        waits.waitForElementToBeClickableAndClick(universalSaveButton);
+    public void sendGenericEmailReportManuallyOrUsingTemplate(String mode) {
+        switch (mode) {
+            case "Manually":
+                waits.waitForElementToBeClickableAndClick(emailTo);
+                emailTo.sendKeys("test@baesystems.com");
+                waits.waitForElementToBeClickableAndClick(emailBody);
+                emailBody.sendKeys("Beast message");
+                waits.waitForElementToBeClickableAndClick(universalSaveButton);
+                break;
+            case "Using template":
+                waits.waitForElementToBeClickableAndClick(firstEmailReportTemplate);
+                waits.waitForElementToBeClickableAndClick(universalSaveButton);
+                break;
+            default:
+                logger.error("ERROR  {}", "No such mode");
+                break;
+        }
     }
 
     public void caseStatusSearch(String field) {
