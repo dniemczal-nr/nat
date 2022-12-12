@@ -189,7 +189,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     When I click button with label: "Info Received"
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
-      | Information Required | REASON_CODE         |
+      | Information Received | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
@@ -258,7 +258,7 @@ Feature: SNBV8-687 - WLM S&P Screen Changes - Sanctions Investigator - WFA
     When I click button with label: "Info Received"
     Then I see following values in dropdown field
       | VALUE                | DROPDOWN FIELD NAME |
-      | Information Required | REASON_CODE         |
+      | Information Received | REASON_CODE         |
     And I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
