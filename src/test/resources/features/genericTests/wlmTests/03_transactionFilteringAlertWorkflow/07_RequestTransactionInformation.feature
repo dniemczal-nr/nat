@@ -23,11 +23,11 @@ Feature: WLM - TF - 007 - Alert - Request Transaction Information
     And I select the first not locked alert on All Alerts Page
     And I select key action "Request Transaction Information" on WLM Alert Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
-    And I send Email Report filling in data "<filling_in_data>" on Email Report page
+    And I send Email Report filling in data "<fillingInData>" on Email Report page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Pending"
 
     Examples:
-      | user  | filling_in_data |
+      | user  | fillingInData |
       | admin | Manually        |
       | admin | Using template  |
