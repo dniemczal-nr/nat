@@ -159,6 +159,11 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
         sourceSearchField.sendKeys(source);
     }
 
+    public void chooseAssociatedPartyType(String type) {
+        waits.waitForElementVisibility(associatedPartyTypeField);
+        utils.selectElementByVisibleText(associatedPartyTypeField, type);
+    }
+
     public void getFirstAssociatedPartyName() {
         waits.waitForElementVisibility(firstAssociatedParty);
         scenarioDataContainer.putValue("associatedPartyName", firstAssociatedParty.getText());

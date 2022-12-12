@@ -14,7 +14,7 @@ Feature: Permissions - 227 - Associated Party - Update Associated Party PEP Type
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Associated Parties"
-    And I search Associated Party from "Manual" Source on Associated Parties Page
+    And I search Associated Party from "Manual" Source with type "Personal" on Associated Parties Page
     And I select the first available Associated Party on Associated Parties Page
     And I navigate to "Summary" tab on Associated Party Details Page
     And I make sure that PEP factor is set to Yes on Associated Party Details Page
