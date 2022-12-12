@@ -640,7 +640,7 @@ public class BackOfficeStepDefs {
     }
 
     @When("^I search Associated Party from \"(.*)\" Source with type \"(.*)\" on Associated Parties Page$")
-    public void iSearchAssociatedPartyFromSourceAndWithTypeOnAssociatedPartiesPage(String source, String type) {
+    public void iSearchAssociatedPartyFromSourceWithTypeOnAssociatedPartiesPage(String source, String type) {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
         associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
         associatedPartiesPage.openSupplementaryAttributesSection();
