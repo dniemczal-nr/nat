@@ -1,4 +1,4 @@
- #mvn clean verify -Dcucumber.filter.tags=" @23_ReopenCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+ #mvn clean verify -Dcucumber.filter.tags=" @24_ConfirmBlock" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
  @Wlm
  @WlmAlerts
