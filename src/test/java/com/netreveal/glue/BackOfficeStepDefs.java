@@ -639,6 +639,16 @@ public class BackOfficeStepDefs {
         associatedPartiesPage.clickSearch();
     }
 
+    @When("^I search Associated Party from \"(.*)\" Source with type \"(.*)\" on Associated Parties Page$")
+    public void iSearchAssociatedPartyFromSourceWithTypeOnAssociatedPartiesPage(String source, String type) {
+        associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
+        associatedPartiesPage.openSupplementaryAttributesSection();
+        associatedPartiesPage.fillSourceAssociatedPartyField(source);
+        associatedPartiesPage.chooseAssociatedPartyType(type);
+        associatedPartiesPage.clickSearch();
+    }
+
     @When("^I get first Customer Name on Customers Page$")
     public void iGetFirstCustomerNameOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();
