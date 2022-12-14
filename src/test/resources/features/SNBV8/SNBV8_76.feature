@@ -98,7 +98,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
     And I wait here for: "5" seconds
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I expand all collapsed elements on the page
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
@@ -122,6 +122,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
     And I wait here for: "5" seconds
+    And I expand all collapsed elements on the page
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
@@ -151,5 +152,5 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     Examples:
       | user1             | user2           | Source        |
       | sanctinvestigator | sanctsupervisor | Real Time     |
-#      | sanctinvestigator | sanctsupervisor | Single Lookup |
-#      | sanctinvestigator | sanctsupervisor | Batch         |
+      | sanctinvestigator | sanctsupervisor | Single Lookup |
+      | sanctinvestigator | sanctsupervisor | Batch         |

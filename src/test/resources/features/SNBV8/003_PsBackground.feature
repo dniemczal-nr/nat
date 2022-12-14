@@ -8,6 +8,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
 
   @QAWFA_1
   Scenario Outline: Switching Alerts from Status New to Match Requested of domains OPS_WLM and WLMView
+    Given I open NetReveal Environment
     When I log into NetReveal as "opsinvestigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -52,6 +53,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
 
   @QAWFA_1a
   Scenario Outline: Switching Alerts from Status New to Match Requested of domains SANC_WLM and WLMView
+    Given I open NetReveal Environment
     When I log into NetReveal as "sanctinvestigator"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -94,8 +96,6 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | Batch         |
       | Batch         |
       | Batch         |
-
-
 
   @QAWFA_2
   Scenario Outline: Switching Alerts from Status New to Close Requested of domains OPS_WLM and WLMView
@@ -193,7 +193,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | Batch         |
 
   @QAWFA_2b
-  Scenario Outline: Switching Alerts from Status New to Close Requested of domains SANC_WLM and WLMView
+  Scenario Outline: Switching Alerts from Status New to Close Requested of domains SSU_WLM and WLMView
     Given I open NetReveal Environment
     And I log into NetReveal as "ssuinvestigator"
     And I am on Main Menu
@@ -203,7 +203,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "SSU WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
@@ -258,10 +258,10 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Assign"
-    Then I enter value: "sys*" to text field: "USER_NAME"
-    And I select value: "System Administration Group" from dropdown list with name: "GROUP_ID"
+    And I enter value: "SNB*" to text field: "USER_NAME"
+    And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
     And I click element by id: "Search"
-    When I click on link with text: "System User"
+    And I click on link with text: "SNB Ops Investigator Test User"
     And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
     Then I assert that Alert status is "New" on Alert Details Page
