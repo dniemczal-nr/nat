@@ -32,6 +32,8 @@ Feature: Project Specific - 208 - 2-eye and 4-eye review must be undertaken by d
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
+    And I click on search my alert button to min and max
+    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I enter value: "07/11/2012" to text field with ValueName: "CREATION_TIMESTAMP_FROM"
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I clear field in my alert with id: "WLM_MyAlertsSearch_Status_tokenised_dropdown_WLM_MyAlertsSearch_select_tokenised_chosen"
