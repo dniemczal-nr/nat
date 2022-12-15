@@ -163,6 +163,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void chooseFirstAssociatedPartyCheckbox() {
         waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
+        firstCheckboxButton.click();
         if (!firstCheckboxButton.isSelected()) {
             waits.waitForElementToBeClickableAndClick(firstCheckboxButton);
         }
