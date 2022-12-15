@@ -489,6 +489,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     }
 
     public boolean isSelectedAssociatedPartyLinked() {
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("assoPartyName") + "')]";
         boolean isPresent = utils.isElementPresent(By.xpath(path));

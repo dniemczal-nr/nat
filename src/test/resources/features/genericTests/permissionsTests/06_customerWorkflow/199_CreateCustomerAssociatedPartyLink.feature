@@ -18,6 +18,7 @@ Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Associated Parties" tab in Subject tab on Customer Details Page
+    And I unlink all listed entities from the Associated Party on Customer Details Page
     And I link Associated Party to Customer on Customer Details Page
     Then I assert that selected Associated Party is linked to Customer on Customer Details Page
 
