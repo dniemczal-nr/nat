@@ -109,7 +109,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I hove over Key Actions button
     And I wait here for: "3" seconds
     When I click element by id: "WLM__uReferSingleAlert(Reopened)_EimInt"
-    And I enter value: "SNB*" to text field with Id: "SNB_EIM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"
+    And I enter value: "SNB*" to text field with Id: "SNB_EIM_WLM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"
     And I select value: "Sanctions Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SNB Sanctions Supervisor Test User"
@@ -123,19 +123,18 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     When I click on link with text: "Watch List Manager"
     And I wait here for: "5" seconds
     And I expand all collapsed elements on the page
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
-    And I enter value: "Closed Requested" to filter select field with title: "Status"
+    And I enter value: "Close Requested" to filter select field with title: "Status"
     And I select the first not locked alert on All Alerts Page
-    And I hove over Key Actions button
+    When I select all checkboxes in All Matches tab on Alert Details Page
+    And I click button with label: "Close"
+    And I click radio button with label: "WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__1"
+    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
     And I wait here for: "3" seconds
-    When I click element by id: "SNB_WLM__uCloseWithoutExclusion"
-    And I wait here for: "5" seconds
-    And I click button with label: "Save"
     When I click element by id: "WLM__uSPReOpen(Disproved)"
     And I click button with label: "Save"
     And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
