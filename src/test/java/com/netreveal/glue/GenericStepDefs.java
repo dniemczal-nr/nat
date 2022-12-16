@@ -547,6 +547,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click popup field by id: \"([^\"]*)\"")
+    public void iClickPopUpFieldById(String fieldId) {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_ID"), fieldId);
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+    }
+
     @When("^I click button with label: \"([^\"]*)\" in popup section$")
     public void iClickButtonWithLabelinPopup(String label) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");
@@ -966,7 +973,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "' and text()='" + value + "'] | .//div[@class='"
                 + fieldName + "']//a[contains(text(),'" + value + "')] | .//div[@class='"
                 + fieldName + "']//b[contains(text(),'" + value + "')] | .//tbody//tr/td[@class='"
-                + fieldName + "']//a[contains(text(),'" + value + "')]";
+                + fieldName + "']//a[contains(text(),'" + value + "')] | //a[@id='"
+                + fieldName + "' and contains(text(),'" + value + "')]" ;
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
