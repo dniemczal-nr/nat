@@ -92,7 +92,7 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     And I hove over Key Actions button
     And I wait here for: "3" seconds
     And I click button with label: "Request to Close"
-    And I enter value: "SNB*" to text field: "USER_NAME"
+    And I enter value: "S*" to text field: "USER_NAME"
     And I select value: "SSU Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click element with label: "Select User: SSU Supervisor Test User"
@@ -110,7 +110,7 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_4"
     And I enter value: "SSU WLM" to filter select field with title: "Type/Sub-Type"
-    And I enter value: "Match Requested" to filter select field with title: "Status"
+    And I enter value: "Close Requested" to filter select field with title: "Status"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "3" seconds

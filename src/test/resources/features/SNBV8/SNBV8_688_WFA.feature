@@ -64,63 +64,6 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
 
   @SNBV8_688_WFA2
   Scenario Outline: WFA - Close and WFA - Reopen / Close Requested
-    When I select value: "<Source2>" from dropdown list with name: "SOURCE_SYSTEM"
-    And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
-    And I wait here for: "3" seconds
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
-    And I enter value: "1" to text field with Id: "SNB_WLM_AlertsSearchResults_interactiveListTable_WLM_NumberOfMatchesSearch_filterCell_1"
-    And I select the first not locked alert on All Alerts Page
-    And I click button with label: "Assign"
-    And I enter value: "SNB*" to text field: "USER_NAME"
-    And I select value: "Sanctions Supervisory Group" from dropdown list with name: "GROUP_ID"
-    And I click element by id: "Search"
-    And I click on link with text: "SNB Sanctions Supervisor Test User"
-    Then I see following values in dropdown field
-      | VALUE                     | DROPDOWN FIELD NAME |
-      | Alert ready for treatment | REASON_CODE         |
-      | Other                     | REASON_CODE         |
-      | Reassign in absence       | REASON_CODE         |
-    When I enter value: "test" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
-    And I click button with label: "Save"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
-    And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
-    And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    When I select all checkboxes in All Matches tab on Alert Details Page
-    And I click button with label: "Close"
-    And I click radio button with label: "WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__1"
-    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
-    And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I assert that Alert status is "Closed"
-    And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
-    And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
-    And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-    When I click button with label: "Reopen"
-    Then I see following values in dropdown field
-      | VALUE                             | DROPDOWN FIELD NAME |
-      | Additional Investigation Required | REASON_CODE         |
-      | Other                             | REASON_CODE         |
-    When I enter value: "test" to text field with Id: "WLM__ReasonAndComment_for_ReOpen__WLM_Comment"
-    And I click button with label: "Save"
-    Then I assert that Alert status is "Reopened" on Alert Details Page
-    And I wait here for: "3" seconds
-    When I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
-    Then I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedToName_v47 "
-    And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_assignedBy_Name_v47 "
-    And I see value: "SNB Sanctions Supervisor Test User" in field: "pairRight fieldspan_WLM_Alert_LastUpdatedBy_v47 "
-
-    Examples:
-      | Source2       |
-      | Real Time     |
-      | Single Lookup |
-      | Batch         |
-
-  @SNBV8_688_WFA2_MM
-  Scenario Outline: WFA - Close and WFA - Reopen / Close Requested
     When I select value: "<SourceM>" from dropdown list with name: "SOURCE_SYSTEM"
     And I select value: "Sanctions WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Close Requested" from dropdown list with name: "STATUS_ID"
@@ -129,7 +72,6 @@ Feature: SNBV8-688 Add new role - Sanctions Supervisor - WFA
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
-    And I enter value: "2" to text field with Id: "SNB_WLM_AlertsSearchResults_interactiveListTable_WLM_NumberOfMatchesSearch_filterCell_0"
     And I select the first not locked alert on All Alerts Page
     And I click button with label: "Assign"
     And I enter value: "SNB*" to text field: "USER_NAME"
