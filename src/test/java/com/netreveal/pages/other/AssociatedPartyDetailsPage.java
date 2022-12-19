@@ -58,7 +58,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     private WebElement saveInformationButton;
 
     @FindBy(xpath = "//span[contains(@id,'Associated') and contains(text(),'Save')]")
-    private WebElement saveAssociatedInformationButton;
+    private WebElement saveAssociatedPartySummaryInformationButton;
 
     @FindBy(xpath = "//span[contains(@id,'Associated') and contains(text(),'Save')]//parent::a[contains(@id,'Name')]")
     private WebElement saveAssociatedPartyNameButton;
@@ -73,7 +73,10 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     private WebElement editNameButton;
 
     @FindBy(xpath = "//input[contains(@id,'AssocPartyLastName')]")
-    private WebElement nameField;
+    private WebElement personalAssociatedPartyNameField;
+
+    @FindBy(xpath = "//input[contains(@id,'AssocPartyComp')]")
+    private WebElement corporateAssociatedPartyNameField;
 
     @FindBy(xpath = "//span[contains(@id,'ContentNotes')]/img")
     private WebElement attachNewToAssociatedPartyNoteButton;
@@ -401,7 +404,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void clickSaveAssociatedPartyInformationButton() {
-        waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
+        waits.waitForElementToBeClickableAndClick(saveAssociatedPartySummaryInformationButton);
     }
 
     public boolean isCorrectAssociatedInformationAboutArrestDetailsPresent() {
@@ -464,21 +467,40 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementToBeClickableAndClick(editNameButton);
     }
 
-    public void editName() {
+    public void editPersonalAssociatedPartyName() {
         clickEditNameButton();
-        nameField.clear();
+        personalAssociatedPartyNameField.clear();
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
-        nameField.sendKeys(uniqueText);
+        personalAssociatedPartyNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
-    public void clickUpdate() {
+    public void editCorporateAssociatedPartyName() {
+        corporateAssociatedPartyNameField.clear();
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        corporateAssociatedPartyNameField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+
+    }
+
+    public void savePersonalAssociatedPartyNameOnPopup() {
         waits.waitForElementToBeClickableAndClick(saveAssociatedPartyNameButton);
         waits.waitForElementInvisibility(By.xpath("//input[contains(@id,'AssocPartyLastName')]"));
     }
 
-    public boolean isCorrectAssociatedPartyNamePresent() {
+    public void saveAssociatedPartySummaryInformation() {
+        waits.waitForElementToBeClickableAndClick(saveAssociatedPartySummaryInformationButton);
+    }
+
+    public boolean isCorrectPersonalAssociatedPartyNamePresent() {
         String path = "//span[contains(@class,'AssocPartyName')]//span[contains(text(),'"
+                + scenarioDataContainer.getValue("sampleText") + "')]";
+        waits.waitForElementToBeClickable(associatedPartySummary);
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isCorrectCorporateAssociatedPartyNamePresent() {
+        String path = "//input[contains(@id,'AssocPartyCompan') and contains(@value,'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementToBeClickable(associatedPartySummary);
         return utils.isElementPresent(By.xpath(path));
@@ -625,7 +647,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             waits.waitForElementVisibility(chargedOffenceField);
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             chargedOffenceField.sendKeys(uniqueText);
-            waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
+            waits.waitForElementToBeClickableAndClick(saveAssociatedPartySummaryInformationButton);
         }
     }
 
