@@ -37,6 +37,7 @@ Feature: Project Specific - 207 - 2-eye and 4-eye review must be undertaken by d
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click on search my alert button to min and max
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I enter value: "07/11/2012" to text field with ValueName: "CREATION_TIMESTAMP_FROM"
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Referred" from multi-choice dropdown list with name: "STATUS_ID"
     And I click element by id: "Search"

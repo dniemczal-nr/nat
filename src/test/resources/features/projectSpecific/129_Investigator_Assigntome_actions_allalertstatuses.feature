@@ -34,5 +34,5 @@ Feature: Project Specific - 129 - ID&V Investigator 'Assign to me' actions can b
     Then I see value: "Assign to me" in field: " ASSIGNED_TO"
 
     Examples:
-      | user                 | id           |
-      | test-cddinvestigator | CDDIDV249656 |
+      | user                 | id      |
+      | test-cddinvestigator | CDDIDV% |
