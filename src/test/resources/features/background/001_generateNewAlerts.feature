@@ -3,7 +3,7 @@
 @Background
 @generateNewAlerts
 
-Feature: SNBV8-QA Data - Generate Single Lookup Alerts in Transaction Filtering type
+Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
 
   Background:
     Given I open NetReveal Environment

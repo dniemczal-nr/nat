@@ -3,7 +3,7 @@
 @Background
 @setAlertsStatuses
 
-Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
+Feature: Workflow Actions to move alerts into required status in QA
 
   Background:
     Given I open NetReveal Environment
