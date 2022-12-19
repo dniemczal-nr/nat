@@ -597,17 +597,30 @@ public class BackOfficeStepDefs {
         assertThat(associatedPartiesPage.isAssociatedPartyContainsDataEnteredDuringCreating()).isTrue();
     }
 
-    @When("^I update Associated Party Name on Associated Party Details Page$")
-    public void iUpdateAssociatedPartyNameOnAssociatedPartyDetailsPage() {
+    @When("^I update Personal Associated Party Name on Associated Party Details Page$")
+    public void iUpdatePersonalAssociatedPartyNameOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.editName();
-        associatedPartyDetailsPage.clickUpdate();
+        associatedPartyDetailsPage.editPersonalAssociatedPartyName();
+        associatedPartyDetailsPage.savePersonalAssociatedPartyNameOnPopup();
     }
 
-    @Then("^I assert that Associated Party is updated on Associated Party Details Page$")
-    public void iAssertThatAssociatedPartyIsUpdatedOnAssociatedPartyDetailsPage() {
+    @When("^I update Corporate Associated Party Name on Associated Party Details Page$")
+    public void iUpdateCorporateAssociatedPartyNameOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        assertThat(associatedPartyDetailsPage.isCorrectAssociatedPartyNamePresent()).isTrue();
+        associatedPartyDetailsPage.editCorporateAssociatedPartyName();
+        associatedPartyDetailsPage.saveAssociatedPartySummaryInformation();
+    }
+
+    @Then("^I assert that Personal Associated Party name is updated on Associated Party Details Page$")
+    public void iAssertThatPersonalAssociatedPartyNameIsUpdatedOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isCorrectPersonalAssociatedPartyNamePresent()).isTrue();
+    }
+
+    @Then("^I assert that Corporate Associated Party name is updated on Associated Party Details Page$")
+    public void iAssertThatCorporateAssociatedPartyNameIsUpdatedOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        assertThat(associatedPartyDetailsPage.isCorrectCorporateAssociatedPartyNamePresent()).isTrue();
     }
 
     @Then("^I assert that remembered Associated Party Occupation is changed on Case Details Page$")
