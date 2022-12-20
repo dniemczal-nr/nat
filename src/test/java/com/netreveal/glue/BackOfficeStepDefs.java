@@ -1457,9 +1457,8 @@ public class BackOfficeStepDefs {
 
     @When("^I change first relationship type to \"(.*)\" Related As \"(.*)\" in Subject \"(.*)\" "
             + "tab on Associated Party Details Page$")
-    public void iChangeFirstRelationshipTypeInSubjectTabOnAssociatedPartyDetailsPage(String newRelationshipType,
-                                                                                     String relatedAsOption,
-                                                                                     String tab) {
+    public void iChangeFirstRelationshipTypeToRelatedAsInSubjectTabOnAssociatedPartyDetailsPage(
+            String newRelationshipType, String relatedAsOption, String tab) {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickOnFirstRelatedAsIconInSubjectCustomersTab(tab);
         associatedPartyDetailsPage.changeRelationshipType(newRelationshipType);
