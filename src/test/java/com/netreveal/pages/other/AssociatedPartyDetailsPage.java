@@ -27,6 +27,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//select[contains(@name,'RELATIONSHIP_STATUS')]")
     private WebElement relationshipStatusDropdown;
 
+    @FindBy(xpath = "(//div[contains(@id,'Tree')]//a[contains(text(),'Customer:')])[1]")
+    private WebElement firstCustomerInTreeView;
+
     @FindBy(xpath = "(//a[contains(@id,'Unlink')]/img//ancestor::tr[contains(@role,'row')])[1]")
     private WebElement firstEntityRowAssociatedWithUnlinkIcon;
 
@@ -194,6 +197,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//select[contains(@name,'PARENT_LINK_CODE')]")
     private WebElement relationshipTypeDropdown;
+
+    @FindBy(xpath = "//select[contains(@name,'LINK_CODE') and not(contains(@name,'PARENT'))]")
+    private WebElement relatedAsOptionDropdown;
 
     @FindBy(xpath = "//select[contains(@name,'PARENT_LINK_CODE')]/option[contains(text(),'Business')]")
     private WebElement businessRelationshipType;
@@ -787,7 +793,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementToBeClickableAndClick(firstRelatedAsButton);
     }
 
-    public void changeCustomerRelationshipType() {
+    public void changeRelationshipTypeToBusinessOrOther() {
         waits.waitForElementVisibility(typeOfRelationshipHeader);
         waits.waitForElementToBeClickableAndClick(relationshipTypeDropdown);
         if (utils.isElementPresent(firstCustomerRecordBusinessAssociateRelationshipStatus)) {
@@ -797,6 +803,25 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             waits.waitForElementToBeClickableAndClick(businessRelationshipType);
             scenarioDataContainer.putValue("relationshipStatus", businessRelationshipType.getText());
         }
+    }
+
+    public void navigateToFirstCustomerFromTreeView() {
+        waits.waitForElementToBeClickableAndClick(firstCustomerInTreeView);
+    }
+
+    public boolean isFirstCustomerInTreeViewVisible() {
+        return waits.isElementClickableUntilTimeout(firstCustomerInTreeView, 3);
+    }
+
+    public void changeRelationshipType(String newRelationshipType) {
+        waits.waitForElementVisibility(typeOfRelationshipHeader);
+        utils.selectElementFromDropdownByVisibleText(relationshipTypeDropdown, newRelationshipType);
+    }
+
+    public void changeCustomerRelatedAsOption(String newRelatedAsOption) {
+        waits.waitForElementVisibility(typeOfRelationshipHeader);
+        utils.selectElementFromDropdownByVisibleText(relatedAsOptionDropdown, newRelatedAsOption);
+        scenarioDataContainer.putValue("currentRelatedAsOption", newRelatedAsOption);
     }
 
     public void clickSaveRelationshipStatusButton() {
@@ -1065,7 +1090,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         searchButton.click();
     }
 
-    public void makeSureThereAreNoLinkedCustomers() {
+    public void makeSureThereAreNoLinkedCustomersInCustomersView() {
         while (utils.isElementPresent(unlinkFirstEntityButton)) {
             waits.waitForElementVisibility(customersSection);
             scenarioDataContainer.putValue("firstCaseId", firstCustomerIdAssociatedWithUnlinkButton.getText());

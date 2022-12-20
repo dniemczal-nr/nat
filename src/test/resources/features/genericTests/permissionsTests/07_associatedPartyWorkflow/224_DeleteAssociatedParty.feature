@@ -24,6 +24,7 @@ Feature: Permissions - 224 - Associated Party - Delete Associated Party
     And I navigate to "Subjects" tab on Associated Party Details Page
     And I navigate to "Customers" tab in Subject tab on Customer Details Page
     And I make sure there are no linked Customers in Subjects tab on Associated Party Details Page
+    And I unlink all Customers if still exist in tree view in Customers tab on Associated Party Details Page
     And I navigate to "Subjects" tab on Associated Party Details Page
     And I navigate to "Other Associated Parties" tab in Subject tab on Customer Details Page
     And I make sure there are no linked Associated Party in Subjects tab on Associated Party Details Page
