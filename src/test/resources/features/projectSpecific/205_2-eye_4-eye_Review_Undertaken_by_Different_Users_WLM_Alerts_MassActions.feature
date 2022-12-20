@@ -23,6 +23,7 @@ Feature: Project Specific - 205 - 2-eye and 4-eye review must be undertaken by d
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
+    And I wait here for: "2" seconds
     And I select multiple available checkbox on all Alerts Page
     And I hove over element with title: "Key Actions"
     And I click element by text: "Sanctions & PEP"

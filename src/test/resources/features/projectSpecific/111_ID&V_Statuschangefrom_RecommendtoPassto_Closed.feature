@@ -22,6 +22,11 @@ Feature: Project Specific - 111 - ID&V Workflows: Status change from Recommend t
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Recommend to Pass" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
+    And I wait here for: "2" seconds
+    And I clear field with title: "Age in days From"
+    And I enter value: "0" to text field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
+    And I enter value: "15" to text field with title: "Age in days To"
     And I select the first available alert on All Alerts Page
     Then I see link with text: "Recommend to Pass: Key Actions"
     And I see value: "Close Pass" in field: "textbutton left" in section name: "Recommend to Pass: Key Actions"
