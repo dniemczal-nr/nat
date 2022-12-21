@@ -8,7 +8,7 @@ Feature: Workflow Actions to move alerts into required status in QA
   Background:
     Given I open NetReveal Environment
 
-  @BlockRequested
+  @AlertBlockRequested
   Scenario Outline: Switching Alerts from Status New to Block Requested
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -39,7 +39,7 @@ Feature: Workflow Actions to move alerts into required status in QA
       | Single Lookup |
       | Single Lookup |
 
-  @Blocked
+  @AlertBlocked
   Scenario Outline: Switching Alerts from Status Block Requested to Blocked
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -67,7 +67,7 @@ Feature: Workflow Actions to move alerts into required status in QA
       | Single Lookup |
       | Single Lookup |
 
-  @ReviewRequested
+  @AlertReviewRequested
   Scenario Outline: Switching Alerts from Status New to Review Requested
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -98,7 +98,7 @@ Feature: Workflow Actions to move alerts into required status in QA
       | Single Lookup |
       | Single Lookup |
 
-  @ReviewCompleted
+  @AlertReviewCompleted
   Scenario Outline: Switching Alerts from Status Review Requested to Review Completed
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -126,7 +126,7 @@ Feature: Workflow Actions to move alerts into required status in QA
       | Single Lookup |
       | Single Lookup |
 
-  @Released
+  @AlertReleased
   Scenario Outline: Switching Alerts from Status New to Released
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -163,7 +163,7 @@ Feature: Workflow Actions to move alerts into required status in QA
       | Single Lookup |
       | Single Lookup |
 
-  @Linked
+  @AlertLinked
   Scenario Outline: Switching Alerts from Status Released to Linked
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -202,7 +202,7 @@ Feature: Workflow Actions to move alerts into required status in QA
       | Single Lookup |
       | Single Lookup |
 
-  @Unlinked
+  @AlertUnlinked
   Scenario Outline: Switching Alerts from Status Linked to Unlinked
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -229,7 +229,7 @@ Feature: Workflow Actions to move alerts into required status in QA
       | Single Lookup |
       | Single Lookup |
 
-  @LinkedClosed
+  @AlertLinkedClosed
   Scenario Outline: Switching Alerts from Status Released to Linked Closed (case action affects alert)
     When I log into NetReveal as "admin"
     And I am on Main Menu
