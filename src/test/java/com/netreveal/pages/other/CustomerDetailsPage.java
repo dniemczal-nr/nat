@@ -813,7 +813,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void rescoreCustomerCddRiskWithReason(String reason) {
         waits.waitForElementToBeClickableAndClick(rescoreButton);
-        utils.selectElementByVisibleText(cddRescoringReasonDropdown, reason);
+        utils.selectElementFromDropdownByVisibleText(cddRescoringReasonDropdown, reason);
         String commentValue = utils.getTextWithUniqueTimestamp("BEAST rescoring comment");
         scenarioDataContainer.putValue("beastComment", commentValue);
         cddRescoringCommentFiled.sendKeys(commentValue);

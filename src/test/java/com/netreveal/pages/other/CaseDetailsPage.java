@@ -1706,13 +1706,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         caseDescriptionField.clear();
         caseDescriptionField.sendKeys(caseDetails.getDescription());
         waits.waitForElementVisibility(orgUnitDropdown);
-        utils.selectElementByVisibleText(orgUnitDropdown, caseDetails.getOrgUnit());
+        utils.selectElementFromDropdownByVisibleText(orgUnitDropdown, caseDetails.getOrgUnit());
         waits.waitForElementVisibility(categoryDropdown);
-        utils.selectElementByVisibleText(categoryDropdown, caseDetails.getCategory());
+        utils.selectElementFromDropdownByVisibleText(categoryDropdown, caseDetails.getCategory());
         waits.waitForElementVisibility(subCategoryDropdown);
-        utils.selectElementByVisibleText(subCategoryDropdown, caseDetails.getSubCategory());
+        utils.selectElementFromDropdownByVisibleText(subCategoryDropdown, caseDetails.getSubCategory());
         waits.waitForElementVisibility(riskDropdown);
-        utils.selectElementByVisibleText(riskDropdown, caseDetails.getRisk());
+        utils.selectElementFromDropdownByVisibleText(riskDropdown, caseDetails.getRisk());
         waits.waitForElementVisibility(caseDueDate);
         caseDueDate.clear();
         caseDueDate.sendKeys(caseDetails.getDueDate());
@@ -1724,9 +1724,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void editCaseDetailsOrgUnitAndRisks(CaseDetails caseDetails) {
         waits.waitForElementVisibility(orgUnitDropdown);
-        utils.selectElementByVisibleText(orgUnitDropdown, caseDetails.getOrgUnit());
+        utils.selectElementFromDropdownByVisibleText(orgUnitDropdown, caseDetails.getOrgUnit());
         waits.waitForElementVisibility(riskDropdown);
-        utils.selectElementByVisibleText(riskDropdown, caseDetails.getRisk());
+        utils.selectElementFromDropdownByVisibleText(riskDropdown, caseDetails.getRisk());
     }
 
     public void editUniqueCaseName(CaseDetails caseDetails) {

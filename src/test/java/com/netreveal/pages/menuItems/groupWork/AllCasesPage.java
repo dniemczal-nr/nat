@@ -169,13 +169,13 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void selectStatus(String status) {
         String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\"" + status + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
-        utils.selectElementByVisibleText(caseStatus, status);
+        utils.selectElementFromDropdownByVisibleText(caseStatus, status);
     }
 
     public void selectTypeSubtype(String typeSubtype) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + typeSubtype + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
-        utils.selectElementByVisibleText(typeSubTypeSelect, typeSubtype);
+        utils.selectElementFromDropdownByVisibleText(typeSubTypeSelect, typeSubtype);
     }
 
     public void fillCaseName(String caseNameValue) {
@@ -186,7 +186,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void selectType(String type) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
-        utils.selectElementByVisibleText(typeSubTypeSelect, type);
+        utils.selectElementFromDropdownByVisibleText(typeSubTypeSelect, type);
     }
 
     public void clickSearch() {

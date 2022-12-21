@@ -350,7 +350,7 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void selectElementByVisibleText(WebElement elementDropdown, String value) {
+    public void selectElementFromDropdownByVisibleText(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
     }

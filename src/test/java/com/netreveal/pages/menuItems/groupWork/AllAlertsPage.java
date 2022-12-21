@@ -237,11 +237,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);
-                        utils.selectElementByVisibleText(activeFlag, allAlerts.getActiveInactive());
+                        utils.selectElementFromDropdownByVisibleText(activeFlag, allAlerts.getActiveInactive());
                         break;
                     case "Status":
                         waits.waitForElementVisibility(alertStatus);
-                        utils.selectElementByVisibleText(alertStatus, allAlerts.getStatus());
+                        utils.selectElementFromDropdownByVisibleText(alertStatus, allAlerts.getStatus());
                         break;
                     case "Assigned to":
                         waits.waitForElementVisibility(assignedToField);
@@ -282,7 +282,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillActiveInactiveField(String activeInactive) {
         waits.waitForElementVisibility(activeFlag);
-        utils.selectElementByVisibleText(activeFlag, activeInactive);
+        utils.selectElementFromDropdownByVisibleText(activeFlag, activeInactive);
     }
 
     public void fillSubTypeField(String type) {
@@ -352,24 +352,24 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectStatus(String status) {
         String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\'" + status + "\')]";
         waits.waitForElementToBeClickable(activeFlag);
-        utils.selectElementByVisibleText(activeFlag, "Active");
+        utils.selectElementFromDropdownByVisibleText(activeFlag, "Active");
         if (!utils.isElementPresent(By.xpath(path))) {
-            utils.selectElementByVisibleText(activeFlag, "Inactive");
+            utils.selectElementFromDropdownByVisibleText(activeFlag, "Inactive");
         }
         waits.waitForElementToBeClickable(By.xpath(path));
-        utils.selectElementByVisibleText(alertStatus, status);
+        utils.selectElementFromDropdownByVisibleText(alertStatus, status);
     }
 
     public void selectActiveIncative(String status) {
         String path = "//select[@id=\"EIM_AlertsSearch__ACTIVE_FLAG\"]/option[contains(text(),\'" + status + "\')]";
         waits.waitForElementToBeClickable(activeFlag);
-        utils.selectElementByVisibleText(activeFlag, status);
+        utils.selectElementFromDropdownByVisibleText(activeFlag, status);
     }
 
     public void selectAlertInStatus(String status) {
         String path = "//select[@id=\"EIM_AlertsSearch__STATUS_ID\"]/option[contains(text(),\'" + status + "\')]";
         waits.waitForElementToBeClickable(alertStatus);
-        utils.selectElementByVisibleText(alertStatus, status);
+        utils.selectElementFromDropdownByVisibleText(alertStatus, status);
     }
 
     public void openAdditionalAttributesSection() {

@@ -1427,6 +1427,20 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.getFirstCustomerName();
     }
 
+    @When("I unlink all Customers if still exist in tree view in Customers tab on Associated Party Details Page")
+    public void iUnlinkAllCustomersIfStillExistInTreeViewInCustomersTabOnAssociatedPartyDetailsPage() {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        while (associatedPartyDetailsPage.isFirstCustomerInTreeViewVisible()) {
+            associatedPartyDetailsPage.navigateToFirstCustomerFromTreeView();
+            customerDetailsPage.navigateToTab("Subject");
+            customerDetailsPage.navigateToTab("Other Associated Parties");
+            customerDetailsPage.clickAllUnlinkIcons();
+            customerDetailsPage.clickBackButton();
+            customerDetailsPage.clickBackButton();
+        }
+    }
+
     @When("^I remove first link in Subjects tab on Associated Party Details Page$")
     public void iRemoveFirstLinkInSubjectsTabOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
@@ -1437,7 +1451,18 @@ public class BackOfficeStepDefs {
     public void iChangeFirstRelationshipTypeInSubjectTabOnAssociatedPartyDetailsPage(String tab) {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickOnFirstRelatedAsIconInSubjectCustomersTab(tab);
-        associatedPartyDetailsPage.changeCustomerRelationshipType();
+        associatedPartyDetailsPage.changeRelationshipTypeToBusinessOrOther();
+        associatedPartyDetailsPage.clickSaveRelationshipStatusButton();
+    }
+
+    @When("^I change first relationship type to \"(.*)\" Related As \"(.*)\" in Subject \"(.*)\" "
+            + "tab on Associated Party Details Page$")
+    public void iChangeFirstRelationshipTypeToRelatedAsInSubjectTabOnAssociatedPartyDetailsPage(
+            String newRelationshipType, String relatedAsOption, String tab) {
+        associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
+        associatedPartyDetailsPage.clickOnFirstRelatedAsIconInSubjectCustomersTab(tab);
+        associatedPartyDetailsPage.changeRelationshipType(newRelationshipType);
+        associatedPartyDetailsPage.changeCustomerRelatedAsOption(relatedAsOption);
         associatedPartyDetailsPage.clickSaveRelationshipStatusButton();
     }
 
@@ -1600,7 +1625,7 @@ public class BackOfficeStepDefs {
     @When("^I make sure there are no linked Customers in Subjects tab on Associated Party Details Page$")
     public void iMakeSureThereAreNoLinkedCustomersInSubjectsTabOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.makeSureThereAreNoLinkedCustomers();
+        associatedPartyDetailsPage.makeSureThereAreNoLinkedCustomersInCustomersView();
     }
 
     @When("^I make sure there are no linked Associated Party in Subjects tab on Associated Party Details Page$")
