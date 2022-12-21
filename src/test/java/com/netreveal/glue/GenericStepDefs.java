@@ -178,6 +178,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + "';", element);
     }
 
+    @When("^I enter unique value including: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
+    public void iEnterUniqueValueIncludingToTextField(String value, String fieldName) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].value='"
+                + utils.getOrConvertValue(utils.getTextWithUniqueTimestamp(value))
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                + "';", element);
+    }
+
     @When("^I enter value: \"([^\"]*)\" to text field: \"([^\"]*)\" in popup section$")
     public void iEnterValueToPopUpTextField(String value, String fieldName) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");

@@ -44,7 +44,7 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I click element by id: "EIM_ListAssociatedPartiesMatchingEIM_AssociatedParty_CreateAssociatedParty2"
     And I click element by id: "EIM_ListAssociatedPartiesMatchingEIM_AssociatedParty_AddPersonalEIM_AssociatedParty_CreateAssociatedParty1_spanicon"
-    And I enter value: "<APFirstName>" to text field: "FIRSTNAME"
+    And I enter unique value including: "<APFirstName>" to text field: "FIRSTNAME"
     And I enter value: "<APLastName>" to text field: "LASTNAME"
     And I click element by id: "EIM_AssociatedParty_CreatePersonalEIM_AssociatedParties_CreateAP1"
 
@@ -59,7 +59,7 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
     And I open menu item: "Back Office->Subjects->Associated Parties"
     And I click element by id: "EIM_ListAssociatedPartiesMatchingEIM_AssociatedParty_CreateAssociatedParty2"
     And I click element by id: "EIM_ListAssociatedPartiesMatchingEIM_AssociatedParty_AddCorporateEIM_AssociatedParty_CreateAssociatedParty2_spanicon"
-    And I enter value: "<Name>" to text field: "COMPANYNAME"
+    And I enter unique value including: "<Name>" to text field: "COMPANYNAME"
     And I click element by id: "EIM_AssociatedParty_CreateCorporateEIM_AssociatedParties_CreateAP1"
 
     Examples:
