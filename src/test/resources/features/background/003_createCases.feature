@@ -16,6 +16,8 @@ Feature: Workflow Actions that create cases with relevant statuses
     And I hove over element with title: "Create New Case"
     And I click button with label: "Transaction Filtering"
     And I enter unique value including: "BEAST" to text field: "CASE_NAME"
+    And I click button with label: "Update Case Details"
+    And I wait for end of the processing
     And I hove over Key Actions button
     And I click button with label: "Close"
     And I enter value: "beast" to text field: "COMMENT"
@@ -39,6 +41,8 @@ Feature: Workflow Actions that create cases with relevant statuses
     And I click button with label: "Transaction Filtering"
     And I enter unique value including: "BEAST" to text field: "CASE_NAME"
     And I select value: "High" from dropdown list with name: "CASE_RISK"
+    And I click button with label: "Update Case Details"
+    And I wait for end of the processing
     And I hove over Key Actions button
     And I click button with label: "Close"
     And I enter value: "beast" to text field: "COMMENT"
@@ -70,6 +74,8 @@ Feature: Workflow Actions that create cases with relevant statuses
     And I hove over element with title: "Create New Case"
     And I click button with label: "Transaction Filtering"
     And I enter unique value including: "BEAST" to text field: "CASE_NAME"
+    And I click button with label: "Update Case Details"
+    And I wait for end of the processing
     And I hove over Key Actions button
     And I click button with label: "Request Info"
     And I enter value: "beast" to text field: "COMMENT"
@@ -94,6 +100,8 @@ Feature: Workflow Actions that create cases with relevant statuses
     And I click button with label: "Transaction Filtering"
     And I enter unique value including: "BEAST" to text field: "CASE_NAME"
     And I select value: "High" from dropdown list with name: "CASE_RISK"
+    And I click button with label: "Update Case Details"
+    And I wait for end of the processing
     And I hove over Key Actions button
     And I click button with label: "Close"
     And I enter value: "beast" to text field: "COMMENT"
