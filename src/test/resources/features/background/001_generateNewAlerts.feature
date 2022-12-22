@@ -8,7 +8,8 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Generate Single Lookup Alerts for QA environment
+  @generateTfAlerts
+  Scenario Outline: Generate Single Lookup Transaction Filtering Alerts for QA environment
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Ad hoc Lookup"
@@ -48,3 +49,46 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | admin | Jan Kowalski   |
       | admin | Jan Kowalski   |
       | admin | Jan Kowalski   |
+
+  @generateSanPepAlerts
+  Scenario Outline: Generate Single Lookup San & PEP Alerts for QA environment
+    When I log into NetReveal as "<users>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Ad hoc Lookup"
+    And I select value: "Subject" from dropdown list with name: "DS_ID"
+    And I click button with label: "Change"
+    And I enter value: "Y" to text field with Id: "sys_singlelookup_section_DSFields__delta_record_flag_mvf_0"
+    And I enter value: "<values>" to text field with Id: "sys_singlelookup_section_DSFields__subject_name_mvf_0"
+    And I click button with label: "Perform"
+    And I wait here for: "2" seconds
+    And I click popup field by id: "popup_WLM_SingleLookupResults_EimInt"
+    And I click element by id: "WLM_SingleLookup_AlertsListPopUprow0"
+    Then I see value: "Assemble and View Alert Information" in text field: "EIM_AssembleViewAlertInformationtab"
+
+    Examples:
+      | users | values         |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |

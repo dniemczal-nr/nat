@@ -90,7 +90,7 @@ Feature: Workflow Actions that create cases with relevant statuses
       | 3  |
       | 4  |
 
-  #JOB changing status to QA probably does not work
+  #NR JOB changing status to QA probably does not work
   @CaseQA
   Scenario Outline: Create Case with Under Investigation status
     When I log into NetReveal as "admin"
