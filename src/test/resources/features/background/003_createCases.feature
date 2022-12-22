@@ -47,6 +47,7 @@ Feature: Workflow Actions to move alerts into required status in QA
     Then I assert that Case status is "Closed" on Case Details Page
     When I click button with label: "Re-Open"
     And I enter value: "beast" to text field: "COMMENT"
+    And I click button with label: "Save"
     Then I assert that Case status is "Under Investigation" on Case Details Page
 
     Examples:
@@ -69,7 +70,6 @@ Feature: Workflow Actions to move alerts into required status in QA
     And I hove over element with title: "Create New Case"
     And I click button with label: "Transaction Filtering"
     And I enter unique value including: "BEAST" to text field: "CASE_NAME"
-    When I hove over Key Actions button
     And I click button with label: "Request Info"
     And I enter value: "beast" to text field: "COMMENT"
     And I click button with label: "Save"
@@ -93,7 +93,7 @@ Feature: Workflow Actions to move alerts into required status in QA
     And I click button with label: "Transaction Filtering"
     And I enter unique value including: "BEAST" to text field: "CASE_NAME"
     And I select value: "High" from dropdown list with name: "CASE_RISK"
-    When I hove over Key Actions button
+    And I hove over Key Actions button
     And I click button with label: "Close"
     And I enter value: "beast" to text field: "COMMENT"
     And I click button with label: "Save"
@@ -101,6 +101,7 @@ Feature: Workflow Actions to move alerts into required status in QA
     Then I assert that Case status is "Closed" on Case Details Page
     When I click button with label: "Re-Open"
     And I enter value: "beast" to text field: "COMMENT"
+    And I click button with label: "Save"
     Then I assert that Case status is "Under Investigation" on Case Details Page
     And I click button with label: "Close"
 
