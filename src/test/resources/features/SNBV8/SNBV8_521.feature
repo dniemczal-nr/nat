@@ -8,7 +8,7 @@ Feature: SNBV8-521 - WLM S&P Screen Changes - Verifying Subject Details Section
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Changing field text name Section 19.7.9 Subject Details Section
+  Scenario Outline: Check if we can see proper field text name (Section 19.7.9 Subject Details Section)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
@@ -17,6 +17,7 @@ Feature: SNBV8-521 - WLM S&P Screen Changes - Verifying Subject Details Section
     And I select value: "<Customer>" from dropdown list with name: "CUSTOMER_TYPE_CODE"
     And I click button with label: "Search"
     And I click element by id: "popup_EIM_ListCustomersMatchingrow0__EIM_CustomerActiveAlerts__EIM_Customers_ActiveAlertsonCustomers"
+    And I click button with label: "Customer Alerts Screen"
     And I click first link in field title: "Alert Identifier"
     Then I see value: "Subject CIF" in field: "pairLeft captionspan_EIM_AlertSubjectDetailsSubjectID"
     And I see value: "Client ID" in field: "pairLeft captionspan_EIM_AlertSubjectDetailsTaxNumber"

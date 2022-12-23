@@ -1103,6 +1103,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     public void makeSureThereAreNoLinkedAssociatedParty() {
         waits.waitForElementVisibility(otherAssociatePartySection);
+        waits.waitForProcessingToFinish(processingTable);
         while (utils.isElementPresent(unlinkFirstEntityButton)) {
             waits.waitForElementVisibility(firstEntitiesRow);
             scenarioDataContainer.putValue("firstAssociatedPartyName",
