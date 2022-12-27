@@ -1,9 +1,10 @@
-#mvn clean verify -Dcucumber.filter.tags="@setAlertsStatuses" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@setTfAlertsStatuses" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Background
 @setAlertsStatuses
+@setTfAlertsStatuses
 
-Feature: Workflow Actions to move alerts into required status in QA
+Feature: Workflow Actions to move Transaction Filtering alerts into required status in QA
 
   Background:
     Given I open NetReveal Environment
