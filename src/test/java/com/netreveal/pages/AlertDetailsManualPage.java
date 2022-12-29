@@ -678,6 +678,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id, 'ReOpen')]")
     private WebElement reopenCaseButton;
 
+    @FindBy(xpath = "//img[contains(@alt,'Audit')]")
+    private WebElement auditButton;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -2337,5 +2340,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isAlertStatusCorrect(String status) {
         String path = "//td[contains(text(),'" + status + "')]";
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void clickAuditButton() {
+        waits.waitForElementToBeClickableAndClick(auditButton);
     }
 }

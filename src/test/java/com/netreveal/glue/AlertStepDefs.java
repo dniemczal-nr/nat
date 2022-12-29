@@ -5,9 +5,12 @@ import com.netreveal.pages.alert.CreateAlertStepOnePage;
 import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.pages.other.AlertAuditLogPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.util.List;
+import java.util.Map;
 import static com.google.common.truth.Truth.assertThat;
 
 public class AlertStepDefs {
@@ -16,6 +19,7 @@ public class AlertStepDefs {
     private CreateAlertStepOnePage createAlertStepOnePage;
     private CreateAlertStepTwoPage createAlertStepTwoPage;
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
+    private AlertAuditLogPage alertAuditLogPage;
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
     public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
@@ -194,5 +198,21 @@ public class AlertStepDefs {
     public void iAssertThatAlertIsAssignedToUserOnSlAlertDetailsPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectAssignmentVisible(user)).isTrue();
+    }
+
+    @When("^I click on Audit button on Alert Details Page$")
+    public void iClickOnAuditButtonOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAuditButton();
+    }
+
+    //TO DO (.*)(A\d+)(.*)(C\d+)
+    @Then("^I assert that following comment: \"(.*)\" is present on Alert Audit Log page$")
+    public void iAssertThatFollowingCommentIsPresentInAlertAuditLogEntriesOnAlertAuditLogPage(String message) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        List<Map<String, String>> auditLogEntries = alertAuditLogPage.getAuditLogEntries();
+
+        //Index to prove
+        assertThat(auditLogEntries.get(1).containsValue(message));
     }
 }

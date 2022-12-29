@@ -41,8 +41,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
-
-    @FindBy(xpath = "//a[contains(@id,'SupplementaryAttributes')]")
+    
+    @FindBy(xpath = "//a[contains(@id,'SupplementaryAttr')]")
     private WebElement supplementaryAttributesLabel;
 
     @FindBy(xpath = "//a[contains(@id,'LinkedTo')]")

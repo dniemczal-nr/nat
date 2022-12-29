@@ -21,7 +21,9 @@ Feature: AML - 022 - Alert - Unlink an Alert
     And I select the first not locked alert on All Alerts Page
     And I select key action "Unlink" on Alert Details Page
     And I continue unlinking action on Alert Details Page
-    Then I assert that Alert status is "To be Escalated to Case" on Alert Details Page
+    Then I assert that Alert status is "Unlinked" on Alert Details Page
+    When I click on Audit button on Alert Details Page
+    Then I assert that following comment: "Unlinking Alert" is present on Alert Audit Log page
 
     Examples:
       | user  |
