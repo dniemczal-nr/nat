@@ -16,6 +16,8 @@ Feature: Project Specific - 220 - Additional fields display customers(which have
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
+    And I click element by id: "ToolTables_EIMBHFS_ListCustomersMatching_interactiveListTable_1"
+    And I click element by id: "ToolTables_EIMBHFS_ListCustomersMatching_interactiveListTable_5"
     And I enter value: "<id>" to text field with Id: "EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerSourceRefId"
     And I click element by id: "EIMBHFS_OtherCustAttributesPartition"
     And I select value: "Respondent" from dropdown list with name: "CUSTOMER_CATEGORY_CODE"

@@ -2422,4 +2422,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
         iWaitForProcessingEnd();
     }
+
+    @When("^I select option value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
+    public void iSelectOptionValueFromDropdownListWithName(String value, String listName) throws Throwable {
+        if (value.isEmpty()) {
+            iSelectFirstValueFromDropdownListWithName(listName);
+        } else {
+            waits.waitForElementVisibility(By.name(listName));
+            String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
+            Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
+            ddList.selectByValue(utils.getOrConvertValue(value));
+            iWaitForProcessingEnd();
+        }
+    }
 }
