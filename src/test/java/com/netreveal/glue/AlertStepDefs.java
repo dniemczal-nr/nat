@@ -8,9 +8,6 @@ import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-
-import java.util.List;
-import java.util.Map;
 import static com.google.common.truth.Truth.assertThat;
 
 public class AlertStepDefs {
@@ -206,13 +203,10 @@ public class AlertStepDefs {
         alertDetailsManualPage.clickAuditButton();
     }
 
-    //TO DO (.*)(A\d+)(.*)(C\d+)
     @Then("^I assert that following comment: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingCommentIsPresentInAlertAuditLogEntriesOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        List<Map<String, String>> auditLogEntries = alertAuditLogPage.getAuditLogEntries();
-
-        //Index to prove
-        assertThat(auditLogEntries.get(1).containsValue(message));
+        alertAuditLogPage.sortByDate();
+        assertThat(alertAuditLogPage.getLastComment().contains(message));
     }
 }
