@@ -79,6 +79,16 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | admin | Ubi Lipae      |
       | admin | Ubi Lipae      |
       | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Ubi Lipae      |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
+      | admin | Kurt Yeansford |
       | admin | Kurt Yeansford |
       | admin | Kurt Yeansford |
       | admin | Kurt Yeansford |
