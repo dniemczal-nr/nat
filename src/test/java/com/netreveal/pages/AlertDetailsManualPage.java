@@ -99,7 +99,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//label[contains(text(),'Assigned To:')]")
     private WebElement assignedToText;
 
-    @FindBy(xpath = "//a[contains(@id,'PeopleAndDates')]/img")
+    @FindBy(xpath = "//a[contains(@id,'PeopleAndDates')]")
     private WebElement peopleAndDatesSection;
 
     @FindBy(xpath = "//textarea[contains(@id,'Description')]")

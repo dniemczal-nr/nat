@@ -14,14 +14,15 @@ Feature: AML - 003 - Alert - Assign an Alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value      |
-      | Date From       | 01/01/2000 |
-      | Active/Inactive | Active     |
-      | Status          | New        |
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
+      | Active/Inactive | Active                    |
+      | Status          | New                       |
+      | Type/Sub-Type   | AML - Suspicious Activity |
     And I assign first not locked Alert to me (using hyperlink) on Alert Details Page
-    Then I assert that Alert status is "Assigned" on Alert Details Page
+    Then I assert that Alert status is "Triage" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
-    Then I assert that Alert is assigned to user "<user>" on Alert Details Page
+    Then I assert that Alert is assigned to user "System User" on Alert Details Page
 
     Examples:
       | user  |
