@@ -1911,4 +1911,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isAlertStatusCorrect(status)).isTrue();
     }
+
+    @Then("^I assert that remembered Alert is linked to the Case on Case Details Page$")
+    public void iAssertThatRememberedAlertIsLinkedToTheCaseOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAppropriateAlertIdPresent()).isTrue();
+    }
 }
