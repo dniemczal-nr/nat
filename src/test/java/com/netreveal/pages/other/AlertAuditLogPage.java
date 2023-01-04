@@ -16,8 +16,16 @@ public class AlertAuditLogPage extends CommonNetRevealPage<AlertAuditLogPage> {
     @FindBy(xpath = "//div[contains(text(), 'Date')]")
     private WebElement date;
 
+    @FindBy(xpath = "(//td[contains(@class, 'REASON')])[1]")
+    private WebElement lastReason;
+
+
     public String getLastComment() {
         return lastComment.getText();
+    }
+
+    public String getLastReason() {
+        return lastReason.getText();
     }
 
     public void sortByDate() {

@@ -203,10 +203,22 @@ public class AlertStepDefs {
         alertDetailsManualPage.clickAuditButton();
     }
 
+    @When("^I sort by date to gather the newest log entry on Alert Audit Log Page$")
+    public void iSortByDateToGatherTheNewestLogEntryOnAlertAuditLogPage() {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        alertAuditLogPage.sortByDate();
+    }
+
     @Then("^I assert that following comment: \"(.*)\" is present on Alert Audit Log page$")
     public void iAssertThatFollowingCommentIsPresentInAlertAuditLogEntriesOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        alertAuditLogPage.sortByDate();
         assertThat(alertAuditLogPage.getLastComment().contains(message));
     }
+
+    @Then("^I assert that following reason: \"(.*)\" is present on Alert Audit Log page$")
+    public void iAssertThatFollowingReasonIsPresentInAlertAuditLogEntriesOnAlertAuditLogPage(String message) {
+        alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
+        assertThat(alertAuditLogPage.getLastReason().contains(message));
+    }
+
 }
