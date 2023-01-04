@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmSanAndPep
+@WlmSanAndPepAlerts
 @16_RemoveDocument
 @TESTAUTOAI-621
 

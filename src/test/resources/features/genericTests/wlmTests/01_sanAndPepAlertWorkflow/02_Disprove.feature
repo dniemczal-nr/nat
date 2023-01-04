@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmSanAndPep
+@WlmSanAndPepAlerts
 @02_WlmDisproveAlert
 
 Feature: WLM - S&P - 002 - Alert - Disprove action

@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @09_RequestReview
 
 Feature: WLM - TF - 009 - Alert - Request review of the alert

@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @07_RequestTransactionInformation
 
 Feature: WLM - TF - 007 - Alert - Request Transaction Information

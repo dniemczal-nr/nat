@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @19_RemoveDocument
 @TESTAUTOAI-626
 

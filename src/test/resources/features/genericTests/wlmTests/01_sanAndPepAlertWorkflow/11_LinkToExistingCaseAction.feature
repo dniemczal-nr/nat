@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmSanAndPep
+@WlmSanAndPepAlerts
 @11_LinkToExistingCaseAction
 @TESTAUTOAI-613
 

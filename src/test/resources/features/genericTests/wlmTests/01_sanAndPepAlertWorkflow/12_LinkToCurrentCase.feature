@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmSanAndPep
+@WlmSanAndPepAlerts
 @12_WlmLinkToCurrentCase
 
 Feature: WLM - S&P - 012 - Alert - Link an Alert to current Case action

@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmSanAndPep
+@WlmSanAndPepAlerts
 @13_WlmLinkAlertToNewCase
 
 Feature: WLM - S&P - 013 - Alert - Link Alert to a New case action

@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmSanAndPep
+@WlmSanAndPepAlerts
 @17_WLM_PreserveStatusAssign
 
 Feature: WLM - S&P - 017 - Alert - Preserve Sanctions and PEP alert status - Assign user

@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmSanAndPep
+@WlmSanAndPepAlerts
 @04_WlmReferAlertFromNewStatus
 
 Feature: WLM - S&P - 004 - Alert - Refer Alert

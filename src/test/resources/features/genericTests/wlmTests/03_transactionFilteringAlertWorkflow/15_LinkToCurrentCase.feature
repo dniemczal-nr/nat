@@ -3,6 +3,7 @@
 @WlmSa
 @WlmSaAlerts
 @WlmTf
+@WlmTfAlerts
 @15_WlmTFLinkToCurrentCase
 
 Feature: WLM - TF - 15 - Alert - Link Alert to Current Case

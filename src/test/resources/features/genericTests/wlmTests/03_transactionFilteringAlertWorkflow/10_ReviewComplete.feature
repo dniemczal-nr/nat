@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @10_ReviewComplete
 
 Feature: WLM - TF - 010 - Alert - Complete review of the alert

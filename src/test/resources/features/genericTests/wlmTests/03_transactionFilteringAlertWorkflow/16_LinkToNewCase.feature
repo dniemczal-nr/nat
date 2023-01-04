@@ -3,6 +3,7 @@
 @WlmSa
 @WlmSaAlerts
 @WlmTf
+@WlmTfAlerts
 @16_WlmTFLinkToNewCase
 
 Feature: WLM - TF - 16 - Alert - Link Alert to New Case

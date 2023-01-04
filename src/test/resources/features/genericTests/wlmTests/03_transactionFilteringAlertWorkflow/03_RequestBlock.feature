@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @03_RequestBlock
 
 Feature: WLM - TF - 003 - Alert - Request Block action

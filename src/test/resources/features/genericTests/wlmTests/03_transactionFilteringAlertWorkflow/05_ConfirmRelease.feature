@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @05_ConfirmRelease
 
 Feature: WLM - TF - 005 - Alert - Confirm release of the alert
