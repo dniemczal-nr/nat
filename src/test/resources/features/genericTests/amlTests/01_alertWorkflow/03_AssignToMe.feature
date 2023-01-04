@@ -22,8 +22,12 @@ Feature: AML - 003 - Alert - Assign an Alert
     And I assign first not locked Alert to me (using hyperlink) on Alert Details Page
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
-    Then I assert that Alert is assigned to user "System User" on Alert Details Page
+    Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
+    When I click on Audit button on Alert Details Page
+    When I sort by date to gather the newest log entry on Alert Audit Log Page
+    Then I assert that following comment: "Assigned to user "<assignedToUser>"" is present on Alert Audit Log page
+    Then I assert that following reason: "Alert Ready For Treatment" is present on Alert Audit Log page
 
     Examples:
-      | user  |
-      | admin |
+      | user  | assignedToUser |
+      | admin | System User    |
