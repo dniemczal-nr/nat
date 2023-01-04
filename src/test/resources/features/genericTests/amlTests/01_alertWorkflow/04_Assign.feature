@@ -25,6 +25,10 @@ Feature: AML - 004 - Alert - Assign an Alert
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
+    When I click on Audit button on Alert Details Page
+    When I sort by date to gather the newest log entry on Alert Audit Log Page
+    Then I assert that following comment: "Assigned to user "<assignedToUser>" as this user previously looked at the alerting Customer" is present on Alert Audit Log page
+    Then I assert that following reason: ""Re-assign in absence" || "Alert Ready for Treatment" || "Other"" is present on Alert Audit Log page
 
     Examples:
       | user  | assignedToUser |
