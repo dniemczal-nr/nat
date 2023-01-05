@@ -15,7 +15,6 @@ Feature: WLM - S&P - 004 - Alert - Refer Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I open section with text: "Supplementary Attributes" if it is not opened
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value           |
       | Type/Sub-Type   | Sanctions & PEP |
