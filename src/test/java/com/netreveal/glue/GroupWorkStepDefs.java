@@ -188,6 +188,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.openFirstNotLockedAlert();
     }
 
+    @When("^I remember the first not locked alert on All Alerts Page$")
+    public void iRememberTheFirstNotLockedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.iRememberFirstNotLockedAlertId();
+    }
+
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
     public void iAmSearchingForAllAlertsInStatusAndTypeOnAllAlertsPage(String status, String type) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
