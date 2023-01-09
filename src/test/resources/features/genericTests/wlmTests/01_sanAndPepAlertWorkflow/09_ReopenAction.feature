@@ -23,8 +23,9 @@ Feature: WLM - S&P - 009 - Alert - Reopen Action from Confirmed status
       | Status          | Confirmed       |
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Confirmed" on Alert Details Page
-    When I select key action "Reopen" on Alert Details Page
-    And I continue reopening action "with" removing from Exclusion List & reason "<reason>" on Alert Details Page
+    When I hove over Key Actions button
+    And I select key action "Reopen" on Alert Details Page
+    And I continue reopening action "without" removing from Exclusion List & reason "<reason>" on Alert Details Page
     Then I assert that Alert status is "Reopened" on Alert Details Page
 
     Examples:

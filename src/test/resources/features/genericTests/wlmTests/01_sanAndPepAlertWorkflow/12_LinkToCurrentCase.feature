@@ -31,6 +31,7 @@ Feature: WLM - S&P - 012 - Alert - Link an Alert to current Case action
       | Status          | Reopened        |
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on WLM Alert Details Page
+    And I hove over Key Actions button
     And I select key action "Link to Current Case" on Alert Details Page
     And I choose "Stay on this alert" checkbox on Alert Details Page
     And I wait here for: "3" seconds

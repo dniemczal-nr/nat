@@ -1292,7 +1292,6 @@ public class GroupWorkStepDefs {
     @When("^I attach document on WLM Batch Alert Details Page$")
     public void iAttachDocumentOnWlmBatchAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickWlmBatchAttachFileButton();
         alertDetailsManualPage.fillRequiredToAttachFileFields();
         alertDetailsManualPage.clickSave();
     }
@@ -1300,7 +1299,7 @@ public class GroupWorkStepDefs {
     @When("^I attach document on WLM SL Alert Details Page$")
     public void iAttachDocumentOnWlmSlAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickWlmSlAttachFileButton();
+        alertDetailsManualPage.clickUploadFileButton();
         alertDetailsManualPage.fillRequiredToAttachFileFields();
         alertDetailsManualPage.clickSave();
     }

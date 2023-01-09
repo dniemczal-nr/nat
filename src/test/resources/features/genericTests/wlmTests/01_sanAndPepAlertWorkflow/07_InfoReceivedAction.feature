@@ -24,6 +24,7 @@ Feature: WLM - S&P - 007 - Alert - Info Received Action
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Awaiting Information" on Alert Details Page
     When I select key action "Info Received" on Alert Details Page
+    When I hove over Key Actions button
     And I continue last action by clicking Save only on Alert Details Page
     Then I assert that Alert status is "Referred" on Alert Details Page
 
