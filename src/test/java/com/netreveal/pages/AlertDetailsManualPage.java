@@ -28,6 +28,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//table[contains(@id,'EmailReport')]//a[contains(@id,'row')])[1]")
     private WebElement firstEmailReportTemplate;
 
+    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
+    private WebElement attachedDocumentComment;
+
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
@@ -561,7 +564,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(text(), 'WRN5094 - Cannot Exclude')] | //div[@class='ab-notification warning']")
     private WebElement excludeErrorMessage;
 
-    @FindBy(xpath = "//textarea[contains(@id, 'WLM_Outcome_CommentMass']")
+    @FindBy(xpath = "//textarea[contains(@id, 'Outcome')]")
     private WebElement outcomeComment;
 
     @FindBy(xpath = "//a[contains(@id, 'WLM_SaveOutcomeAction')]")
@@ -1735,7 +1738,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isRememberedWlmBatchDocumentPresent() {
         waits.waitForElementVisibility(alertStatus);
-        By locator = By.xpath("//td[contains(@class,'WLM_document')]/a[contains(text(),'"
+        By locator = By.xpath("//td[contains(@class,'escription')]/span[contains(text(),'"
                 + scenarioDataContainer.getValue("documentName") + "')]");
         return utils.isElementPresent(locator);
     }
@@ -1764,13 +1767,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToAttachFileFields() {
         String fileName = "BEAST.jpg";
-        scenarioDataContainer.putValue("documentName", fileName);
-        waits.waitForElementToBeClickable(uploadFileButton);
-        System.out.println("hehehehehehehe");
-        ((RemoteWebElement) uploadFileButton).setFileDetector(new LocalFileDetector());
+        String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
+        scenarioDataContainer.putValue("documentName", uniqueText);
         File file = new File("TestFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
         uploadFileButton.sendKeys(absolutePath);
+        attachedDocumentComment.sendKeys(uniqueText);
     }
 
     public void clickLinkEmployeeToCurrentCaseIcon() {

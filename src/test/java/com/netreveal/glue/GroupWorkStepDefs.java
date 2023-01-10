@@ -1677,7 +1677,7 @@ public class GroupWorkStepDefs {
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
-        alertDetailsManualPage.selectKeyActionAml(keyAction);
+        alertDetailsManualPage.selectKeyActionWlm(keyAction);
     }
 
     @When("I select key action {string} on WLM Alert Details Page")
