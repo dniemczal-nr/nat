@@ -138,7 +138,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
       | Status | Closed |
 
     Examples:
-      | user1             | user2         | Source    |
-      | sanctinvestigator | sanctsupervisor | Real Time |
-#      | sanctinvestigator | sanctsupervisor | Single Lookup |
-#      | sanctinvestigator | sanctsupervisor | Batch         |
+      | user1             | user2           | Source        |
+      | sanctinvestigator | sanctsupervisor | Real Time     |
+      | sanctinvestigator | sanctsupervisor | Single Lookup |
+      | sanctinvestigator | sanctsupervisor | Batch         |
