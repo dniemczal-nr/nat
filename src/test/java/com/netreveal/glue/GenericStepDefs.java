@@ -278,6 +278,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I expand all collapsed elements on the page$")
     public void iExpandAllCollapsedElementsOnThePage() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         commonNetRevealPage.expandAllCollapsedElementsOnPage();
     }
 

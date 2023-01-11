@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@SNBV8_154" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@SNBV8
+#@SNBV8
 @SNBV8_154
 
 Feature: SNBV8-154  Alert distribution - Alert Rollup validation when matches found in WLM Watchlists

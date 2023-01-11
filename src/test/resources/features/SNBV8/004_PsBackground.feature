@@ -24,6 +24,7 @@ Feature: SNBV8-QA Data- Personal/Corporate Associated Party Creation and Assigni
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "<Type>" to filter select field with title: "Type/Sub-Type"
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I click button with label: "Assign"
     And I select value: "<GroupId>" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
