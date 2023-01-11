@@ -61,33 +61,4 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
         }
         return listOfMaps;
     }
-
-    public List<Map<String,String>> getAlertAuditLogEntries() {
-        By auditLogRowsXpath = By.xpath("//table[contains(@id,'WLM_AuditLogs_New_EimInt_v')]"
-                + "/tbody/tr[contains(@id,'WLM_AuditLogs')]");
-        List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
-        List<Map<String, String>> listOfMaps = new ArrayList<>();
-
-        for (int i = 1; i <= auditLogRows.size(); i++) {
-            Map<String, String> map = new HashMap<>();
-
-            map.put("Action", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'WLM_actionDescription')])[" + i + "]")).getText());
-
-            map.put("Comment", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'WLM_comment')])[" + i + "]")).getText());
-
-            map.put("Performed By", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'WLM_performedBy')])[" + i + "]")).getText());
-
-            map.put("Reason", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'WLM_reason')])[" + i + "]")).getText());
-
-            map.put("Status", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'WLM_StatusName')])[" + i + "]")).getText());
-
-            listOfMaps.add(map);
-        }
-        return listOfMaps;
-    }
 }

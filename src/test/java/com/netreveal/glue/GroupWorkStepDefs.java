@@ -10,11 +10,15 @@ import com.netreveal.support.SimpleSupport;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.hamcrest.MatcherAssert;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.hamcrest.core.IsCollectionContaining.hasItem;
+import static org.hamcrest.core.IsCollectionContaining.hasItems;
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
@@ -627,12 +631,28 @@ public class GroupWorkStepDefs {
         }
     }
 
+    @Then("^I assert that following keys and values are present in audit log entries on Alert Details Page:$")
+    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnAlertAuditLogPage(DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        List<Map<String, String>> auditLogEntries = alertDetailsManualPage.getAlertAuditLogEntries();
+
+        MatcherAssert.assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
+                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
+    }
+
     @When("^I perform an Outcome action in All Matches tab "
             + "and choose \"(.*)\" in Outcome window on Alert Details Page$")
     public void iPerformAnOutcomeActionInAllMatchTabAndChooseInOutcomeWinOnAlertDetPage(String actionInOutcomeWindow) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOutcomeInAllMachesTab();
         alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
+        alertDetailsManualPage.clickSaveOutcome();
+    }
+
+    @When("^I click on Save button in Outcome popup on Alert Details Page$")
+    public void iClickOnSaveButtonInOutcomePopupOnAlertDetailsPage() {
         alertDetailsManualPage.clickSaveOutcome();
     }
 

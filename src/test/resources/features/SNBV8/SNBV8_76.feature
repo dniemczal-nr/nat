@@ -116,23 +116,25 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "3" seconds
-    ##problem here
-    When I click on checkbox with name: "Select All"
+    When I select all checkboxes in All Matches tab on Alert Details Page
     And I click button with label: "Close"
     And I click radio button with label: "Stay on this alert"
-    And I click button with label: "Save"
+    And I click on Save button in Outcome popup on Alert Details Page
     And I wait here for: "5" seconds
     When I click element by id: "WLM__uSPReOpen(Disproved)"
     And I click button with label: "Save"
     And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
     And I wait here for: "5" seconds
-    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Close Requested |
-    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+    When I click refresh button
+    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Match Requested |
-    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+    When I click refresh button
+    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Matched |
-    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+    When I click refresh button
+    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Closed |
 
     Examples:

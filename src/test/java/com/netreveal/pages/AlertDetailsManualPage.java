@@ -11,13 +11,19 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
     @FindBy(xpath = "//div[contains(@class,'success')]/p")
     private WebElement successLabel;
+
+    @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-right')]")
+    private WebElement nextPageArrowInAuditLogTab;
 
     @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
     private WebElement alertStatus;
@@ -2386,5 +2392,49 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickAllUnlinkIcons() {
         utils.clickElementUntilIsPresented(unlinkIcon);
+    }
+
+    public boolean goToNextPageInAuditLogTabIfExists() {
+        boolean nextPageArrowInAuditLogExists = utils.isElementPresent(nextPageArrowInAuditLogTab);
+        if (nextPageArrowInAuditLogExists) {
+            nextPageArrowInAuditLogTab.click();
+        }
+        return nextPageArrowInAuditLogExists;
+    }
+
+    public List<Map<String, String>> getAlertAuditLogEntries() {
+        List<Map<String, String>> listOfMaps = new ArrayList<>();
+        boolean isPresent = utils.isElementPresent(By.xpath("//td[contains(@class,'AlertIdentifier')]"));
+
+        do {
+            waits.waitForProcessingToFinish(processingTable);
+            By auditLogRowsXpath = By.xpath("//table[contains(@id,'WLM_AuditLogs_New_EimInt_v')]"
+                    + "/tbody/tr[contains(@id,'WLM_AuditLogs')]");
+            List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
+
+            for (int i = 1; i <= auditLogRows.size(); i++) {
+                Map<String, String> map = new HashMap<>();
+
+                map.put("Action", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_actionDescription')])[" + i + "]")).getText());
+
+                map.put("Comment", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_comment')])[" + i + "]")).getText());
+
+                map.put("Performed By", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_performedBy')])[" + i + "]")).getText());
+
+                map.put("Reason", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_reason')])[" + i + "]")).getText());
+
+                map.put("Status", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_StatusName')])[" + i + "]")).getText());
+
+                listOfMaps.add(map);
+            }
+        }
+        while (goToNextPageInAuditLogTabIfExists());
+
+        return listOfMaps;
     }
 }

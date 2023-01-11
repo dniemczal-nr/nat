@@ -755,17 +755,6 @@ public class CaseStepDefs {
                 hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
 
-    @Then("^I assert that following keys and values are present in audit log entries on Alert Audit Log page:$")
-    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnAlertAuditLogPage(DataTable dataTable) {
-        caseAuditLogPage = CaseAuditLogPage.initCaseAuditLogPage();
-
-        Map<String, String> map = dataTable.asMap(String.class, String.class);
-        List<Map<String, String>> auditLogEntries = caseAuditLogPage.getAlertAuditLogEntries();
-
-        assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
-                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
-    }
-
     @Then("^I assert that following keys and values are present in all matches entries on Wlm Alert Audit Log page:$")
     public void iAssertThatFollowingKeysAndValuesArePresentInAllMatchesEntriesOnAlertAuditLogPage(DataTable dataTable) {
         wlmAuditLogPage = WlmAuditLogPage.initAllMatchesPage();
