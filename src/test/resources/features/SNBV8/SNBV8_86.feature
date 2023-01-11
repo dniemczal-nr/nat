@@ -125,10 +125,13 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     When I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
     Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Action | Request to Match |
+    When I click refresh button
     And I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Action | Match |
+    When I click refresh button
     And I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Action | Request to Close |
+    When I click refresh button
     And I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Action | Outcome and Reason Mass |
 
