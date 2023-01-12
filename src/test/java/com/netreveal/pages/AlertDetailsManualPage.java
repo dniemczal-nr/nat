@@ -28,6 +28,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//table[contains(@id,'EmailReport')]//a[contains(@id,'row')])[1]")
     private WebElement firstEmailReportTemplate;
 
+    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
+    private WebElement attachedDocumentComment;
+
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
 
@@ -351,11 +354,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'AlertAttachFile')]/img")
     private WebElement attachFileButton;
 
-    @FindBy(xpath = "//span[contains(@id,'Document_Add')]/img")
-    private WebElement attachWlmBatchFileButton;
-
-    @FindBy(xpath = "//span[contains(@id,'AttachedFiles')]/img")
-    private WebElement attachWlmSlFileButton;
+    @FindBy(xpath = "//label[contains(@name,'Attach')]/input")
+    private WebElement uploadFileButton;
 
     @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
     private WebElement documentNameField;
@@ -564,7 +564,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(text(), 'WRN5094 - Cannot Exclude')] | //div[@class='ab-notification warning']")
     private WebElement excludeErrorMessage;
 
-    @FindBy(xpath = "//textarea[contains(@id, 'WLM_Outcome_CommentMass']")
+    @FindBy(xpath = "//textarea[contains(@id, 'Outcome')]")
     private WebElement outcomeComment;
 
     @FindBy(xpath = "//a[contains(@id, 'WLM_SaveOutcomeAction')]")
@@ -1738,7 +1738,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isRememberedWlmBatchDocumentPresent() {
         waits.waitForElementVisibility(alertStatus);
-        By locator = By.xpath("//td[contains(@class,'WLM_document')]/a[contains(text(),'"
+        By locator = By.xpath("//td[contains(@class,'escription')]/span[contains(text(),'"
                 + scenarioDataContainer.getValue("documentName") + "')]");
         return utils.isElementPresent(locator);
     }
@@ -1761,22 +1761,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(attachFileButton);
     }
 
-    public void clickWlmBatchAttachFileButton() {
-        waits.waitForElementToBeClickableAndClick(attachWlmBatchFileButton);
-    }
-
-    public void clickWlmSlAttachFileButton() {
-        waits.waitForElementToBeClickableAndClick(attachWlmSlFileButton);
+    public void clickUploadFileButton() {
+        waits.waitForElementToBeClickableAndClick(uploadFileButton);
     }
 
     public void fillRequiredToAttachFileFields() {
-        String fileName = "BEAST.png";
-        scenarioDataContainer.putValue("documentName", fileName);
+        String fileName = "BEAST.jpg";
+        String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
+        scenarioDataContainer.putValue("documentName", uniqueText);
         File file = new File("TestFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
-        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
-        ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-        addFile.sendKeys(absolutePath);
+        uploadFileButton.sendKeys(absolutePath);
+        attachedDocumentComment.sendKeys(uniqueText);
     }
 
     public void clickLinkEmployeeToCurrentCaseIcon() {
@@ -1797,10 +1793,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void attachDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
-            waits.waitForElementToBeClickableAndClick(attachFileButton);
             File file = new File("TestFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
+            WebElement addFile = driver.findElement(By.xpath("//label[contains(@name,'Attach')]/input"));
             ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
             addFile.sendKeys(absolutePath);
             waits.waitForElementToBeClickableAndClick(saveButton);
@@ -1809,10 +1804,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void attachWlmBatchDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
-            waits.waitForElementToBeClickableAndClick(attachWlmBatchFileButton);
             File file = new File("TestFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
+            WebElement addFile = driver.findElement(By.xpath("//label[contains(@name,'Attach')]/input"));
             ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
             addFile.sendKeys(absolutePath);
             waits.waitForElementToBeClickableAndClick(saveButton);
@@ -1821,10 +1815,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void attachWlmSlDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
-            waits.waitForElementToBeClickableAndClick(attachWlmSlFileButton);
+            waits.waitForElementToBeClickableAndClick(uploadFileButton);
             File file = new File("TestFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
+            WebElement addFile = driver.findElement(By.xpath("//label[contains(@name,'Attach')]/input"));
             ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
             addFile.sendKeys(absolutePath);
             waits.waitForElementToBeClickableAndClick(saveButton);

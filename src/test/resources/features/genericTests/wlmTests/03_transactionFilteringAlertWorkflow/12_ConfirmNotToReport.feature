@@ -3,6 +3,7 @@
 @WlmSa
 @WlmSaAlerts
 @WlmTf
+@WlmTfAlerts
 @12_ConfirmNotToReport
 
 Feature: WLM - TF - 12 - Alert - Confirm not to report the blocked alert

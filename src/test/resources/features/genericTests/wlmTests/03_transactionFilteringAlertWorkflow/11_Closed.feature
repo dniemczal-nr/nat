@@ -3,6 +3,7 @@
 @WlmSa
 @WlmSaAlerts
 @WlmTf
+@WlmTfAlerts
 @11_Closed
 
 Feature: WLM - TF - Alert - 11 - Close the alert

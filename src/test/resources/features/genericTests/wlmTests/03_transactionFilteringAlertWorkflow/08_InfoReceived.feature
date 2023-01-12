@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @08_InformationReceived
 
 Feature: WLM - TF - 008 - Alert - Transaction Information is received

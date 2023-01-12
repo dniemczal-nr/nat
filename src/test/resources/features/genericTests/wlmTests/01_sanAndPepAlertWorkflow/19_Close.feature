@@ -3,6 +3,7 @@
  @Wlm
  @WlmAlerts
  @WlmSanAndPep
+ @WlmSanAndPepAlerts
  @19_Close
  @TESTAUTOAI-618
 

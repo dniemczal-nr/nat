@@ -1312,7 +1312,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see warning containing message: \"([^\"]*)\"$")
     public void iSeeWarningContainingMessage(String warningMessage) {
-        String xpath = ".//div[@class='warning'] | .//span[@class='validationError']";
+        String xpath = ".//div[@class='warning'] | .//span[@class='validationError'] "
+                + "| .//p[contains(@id,'notification')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(warningMessage);
     }

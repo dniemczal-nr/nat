@@ -3,6 +3,7 @@
  @Wlm
  @WlmAlerts
  @WlmTf
+ @WlmTfAlerts
  @24_ConfirmBlock
 
  Feature: WLM - TF - 023 - Alert - Confirm Block

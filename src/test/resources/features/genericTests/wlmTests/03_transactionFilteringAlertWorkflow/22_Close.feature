@@ -3,6 +3,7 @@
  @Wlm
  @WlmAlerts
  @WlmTf
+ @WlmTfAlerts
  @22_CloseCase
  @TESTAUTOAI-681
 

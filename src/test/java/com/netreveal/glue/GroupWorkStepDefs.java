@@ -1292,7 +1292,6 @@ public class GroupWorkStepDefs {
     @When("^I attach document on WLM Batch Alert Details Page$")
     public void iAttachDocumentOnWlmBatchAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickWlmBatchAttachFileButton();
         alertDetailsManualPage.fillRequiredToAttachFileFields();
         alertDetailsManualPage.clickSave();
     }
@@ -1300,7 +1299,7 @@ public class GroupWorkStepDefs {
     @When("^I attach document on WLM SL Alert Details Page$")
     public void iAttachDocumentOnWlmSlAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickWlmSlAttachFileButton();
+        alertDetailsManualPage.clickUploadFileButton();
         alertDetailsManualPage.fillRequiredToAttachFileFields();
         alertDetailsManualPage.clickSave();
     }
@@ -1678,7 +1677,7 @@ public class GroupWorkStepDefs {
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
-        alertDetailsManualPage.selectKeyActionAml(keyAction);
+        alertDetailsManualPage.selectKeyActionWlm(keyAction);
     }
 
     @When("I select key action {string} on WLM Alert Details Page")
@@ -1910,5 +1909,11 @@ public class GroupWorkStepDefs {
     public void iAssertThatLinkedAlertsStatusIsOnAlertDetailsPage(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isAlertStatusCorrect(status)).isTrue();
+    }
+
+    @Then("^I assert that remembered Alert is linked to the Case on Case Details Page$")
+    public void iAssertThatRememberedAlertIsLinkedToTheCaseOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isAppropriateAlertIdPresent()).isTrue();
     }
 }

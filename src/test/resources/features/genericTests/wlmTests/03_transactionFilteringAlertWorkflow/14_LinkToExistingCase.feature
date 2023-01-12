@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @14_LinkToExistingCase
 @TESTAUTOAI-676
 

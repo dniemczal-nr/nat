@@ -3,6 +3,8 @@
 @Wlm
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
+@WlmTfAlerts
 @02_Release
 
 Feature: WLM - TF - 002 - Alert - Release key action

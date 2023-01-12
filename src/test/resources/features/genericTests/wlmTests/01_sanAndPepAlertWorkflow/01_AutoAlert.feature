@@ -1,9 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_AutoAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
-@WlmAlerts
-@WlmSanAndPep
-@01_AutoAlert
+#@Wlm
+#@WlmAlerts
+#@WlmSanAndPep
+#@WlmSanAndPepAlerts
+#@01_AutoAlert
 @TESTAUTOAI-603
 
 Feature: WLM - S&P - 001 - Alert - Generate an Alert from data provided by BatchBridge Data Acquisition

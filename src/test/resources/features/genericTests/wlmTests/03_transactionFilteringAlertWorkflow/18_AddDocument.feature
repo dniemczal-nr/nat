@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @18_AddDocument
 @TESTAUTOAI-625
 

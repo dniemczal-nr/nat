@@ -3,6 +3,7 @@
 @Wlm
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @04_BlockAlert
 
 Feature: WLM - TF - 004 - Alert - Block the Alert for which block was requested
