@@ -25,6 +25,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//a[contains(@id,'Unlink')]/img")
     private WebElement unlinkIcon;
 
+    @FindBy(xpath = "//img[contains(@title,'Unlink')]")
+    private WebElement unlinkCustomerIcon;
+
     @FindBy(xpath = "//span[contains(text(),'Add Arrest Details')]")
     private WebElement addArrestDetailsHeader;
 
@@ -293,6 +296,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void clickAllUnlinkIcons() {
         utils.clickElementUntilIsPresented(unlinkIcon);
+    }
+
+    public void clickAllUnlinkIconsInAssociatedCustomersTab() {
+        utils.clickElementUntilIsPresented(unlinkCustomerIcon);
     }
 
     public void updateRequiredFields() {

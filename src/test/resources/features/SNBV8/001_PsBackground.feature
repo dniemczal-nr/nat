@@ -23,35 +23,35 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
     Then I see value: "Assemble and View Alert Information" in text field: "EIM_AssembleViewAlertInformationtab"
 
     Examples:
-      | users | values             |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Kaitlyn Heaphy     |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Jacopo Pininfarina |
-      | admin | Ricardo Rangel     |
-      | admin | Ricardo Rangel     |
-      | admin | Ricardo Rangel     |
-      | admin | Anais Gomes        |
-      | admin | Anais Gomes        |
-      | admin | Anais Gomes        |
+      | users | values          |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Stacey Cox      |
+      | admin | Jack Davidson   |
+      | admin | Jack Davidson   |
+      | admin | Jack Davidson   |
+      | admin | Aurelia Karpiak |
+      | admin | Aurelia Karpiak |
+      | admin | Aurelia Karpiak |

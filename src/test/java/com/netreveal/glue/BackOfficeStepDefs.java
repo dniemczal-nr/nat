@@ -256,6 +256,12 @@ public class BackOfficeStepDefs {
         customerDetailsPage.choosePersonalOptionOfNewAssociatedParty();
     }
 
+    @When("I unlink all listed entities from Customers Tab on Customer Details Page")
+    public void iUnlinkAllListedEntitiesFromCustomersTabOnAlertDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.clickAllUnlinkIconsInAssociatedCustomersTab();
+    }
+
     @When("^I fill required fields and save to create a new Personal Associated Party on Customer Details Page$")
     public void iFillRequiredFieldsAndSaveToCreateANewPersonalAssociatedPartyOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
