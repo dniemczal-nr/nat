@@ -53,6 +53,15 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = "//div[contains(text(), 'Workflow')]")
     private WebElement statusOfWorkflowAction;
 
+    @FindBy(xpath = "//button[contains(@id, 'dd-trigger')]")
+    private WebElement mainMenu;
+
+    @FindBy(xpath = "//a[contains(@id, 'menu-item.group_work.path')]")
+    private WebElement groupWorkLink;
+
+    @FindBy(xpath = "//a[contains(@id, 'menu-item.all_alerts.path')]")
+    private WebElement allAlertLink;
+
     public static CommonNetRevealPage initCommonNetRevealPage() {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }

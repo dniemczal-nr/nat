@@ -3,6 +3,7 @@ package com.netreveal.support;
 import java.sql.*;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.sql.SQLException;
 
 import static com.util.Config.getCurrentIterationNumber;
 import static com.util.Config.getIsCurrentIterationDelta;

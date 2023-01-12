@@ -25,7 +25,7 @@ Feature: Standard lists screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
-    And I click on link with text: "EU Country list"
+    And I search and click on link with text: "EU Country list"
     And I click add row icon on Standard Lists screen
     And I add row with following data on Standard Lists screen:
       | field        | value           |
@@ -49,7 +49,7 @@ Feature: Standard lists screen
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
-    And I click on link with text: "EU Country list"
+    And I search and click on link with text: "EU Country list"
     And I delete every row with country name equal to "AutoTestCountry" on Standard Lists screen
     And I click add row icon on Standard Lists screen
     And I add row with following data on Standard Lists screen:
@@ -81,7 +81,7 @@ Feature: Standard lists screen
     Then I assert that I see at least one alert in Matching Alerts section on All Alerts screen
     When I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
-    When I click on link with text: "EU Country list"
+    When I search and click on link with text: "EU Country list"
     And I delete row with Country Name "AutoTestCountry" on Standard Lists screen
     Then I assert that I can't see row with Country Name "AutoTestCountry" on Standard Lists screen
     When I rebuild "country" index on Standard Lists screen
@@ -122,7 +122,7 @@ Feature: Standard lists screen
     When I log into NetReveal as "<User>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Standard Lists"
-    And I click on link with text: "EU Country list"
+    And I search and click on link with text: "EU Country list"
     And I click add row icon on Standard Lists screen
     And I add row with following data on Standard Lists screen:
       | field        | value           |
