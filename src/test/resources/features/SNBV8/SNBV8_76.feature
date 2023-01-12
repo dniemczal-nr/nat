@@ -26,21 +26,23 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     Then I do not see any value: "Referred " in column name: "Status" in section: "Matching Alerts"
     And I do not see any value: "Suspected " in column name: "Status" in section: "Matching Alerts"
     When I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
+    And I click button with label: "Search"
     Then I see following values in dropdown field
       | VALUE   | DROPDOWN FIELD NAME |
       | Closed  | STATUS_ID           |
       | Matched | STATUS_ID           |
-    And I enter value: "Closed" to filter select field with title: "Status"
-    And I enter value: "Matched" to filter select field with title: "Status"
+    When I enter value: "Matched" to filter select field with title: "Status"
     Then I do not see any value: "Confirmed " in column name: "Status" in section: "Matching Alerts"
-    And I do not see any value: "Disproved " in column name: "Status" in section: "Matching Alerts"
-    And I enter value: "New" to filter select field with title: "Status"
-    When I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    When I enter value: "Closed" to filter select field with title: "Status"
+    Then I do not see any value: "Disproved " in column name: "Status" in section: "Matching Alerts"
+    When I enter value: "New" to filter select field with title: "Status"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
     And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
+    And I remember the first not locked alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Assign"
@@ -67,13 +69,7 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
     And I wait here for: "3" seconds
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
-    And I enter value: "Match Requested" to filter select field with title: "Status"
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "3" seconds
@@ -98,17 +94,11 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
     And I wait here for: "5" seconds
-    And I expand all collapsed elements on the page
-    And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
-    And I enter value: "Reopened" to filter select field with title: "Status"
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "3" seconds
-    When I click element by id: "WLM__uReferSingleAlert(Reopened)_EimInt"
+    When I click button with label: "Request to Close"
     And I enter value: "SNB*" to text field with Id: "SNB_EIM_WLM_searchEIMUser_Common__EIM_searchEIMUser_userName_Common"
     And I select value: "Sanctions Supervisory Group" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
@@ -122,30 +112,29 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
     And I wait here for: "5" seconds
-    And I expand all collapsed elements on the page
-    And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_4"
-    And I enter value: "Sanctions WLM" to filter select field with title: "Type/Sub-Type"
-    And I enter value: "Close Requested" to filter select field with title: "Status"
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
+    And I wait here for: "3" seconds
     When I select all checkboxes in All Matches tab on Alert Details Page
     And I click button with label: "Close"
-    And I click radio button with label: "WLM_OutcomeActionFromAllMatches__WLM_FMGetNextSPAlert__1"
-    And I click element by id: "WLM_OutcomeActionFromAllMatchesWLM_SaveOutcomeActionFromAllMatches5"
-    And I wait here for: "3" seconds
+    And I click radio button with label: "Stay on this alert"
+    And I click on Save button in Outcome popup on Alert Details Page
+    And I wait here for: "5" seconds
     When I click element by id: "WLM__uSPReOpen(Disproved)"
     And I click button with label: "Save"
     And I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
     And I wait here for: "5" seconds
-    Then I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Close Requested |
-    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+    When I click refresh button
+    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Match Requested |
-    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+    When I click refresh button
+    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Matched |
-    And I assert that following keys and values are present in audit log entries on Alert Audit Log page:
+    When I click refresh button
+    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Closed |
 
     Examples:

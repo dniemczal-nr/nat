@@ -533,6 +533,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
     }
 
+    public void iRememberFirstNotLockedAlertId() {
+        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
+                + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
+        String firstNotLockedAlertId = driver.findElement(firstNotLockedAlert).getText();
+        scenarioDataContainer.putValue("alertId", firstNotLockedAlertId);
+        System.out.println(firstNotLockedAlertId);
+    }
+
     public void selectType(String type) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));

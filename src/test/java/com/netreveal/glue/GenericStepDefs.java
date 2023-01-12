@@ -301,6 +301,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("I click refresh button")
+    public void iClickRefreshButton() {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        commonNetRevealPage.clickRefreshButton();
+    }
+
     @When("^I select value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
     public void iSelectValueFromDropdownListWithName(String value, String listName) throws Throwable {
         if (value.isEmpty()) {
