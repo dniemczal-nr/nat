@@ -2404,7 +2404,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public List<Map<String, String>> getAlertAuditLogEntries() {
         List<Map<String, String>> listOfMaps = new ArrayList<>();
-        boolean isPresent = utils.isElementPresent(By.xpath("//td[contains(@class,'AlertIdentifier')]"));
 
         do {
             waits.waitForProcessingToFinish(processingTable);
