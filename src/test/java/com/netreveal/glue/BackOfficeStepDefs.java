@@ -257,7 +257,7 @@ public class BackOfficeStepDefs {
     }
 
     @When("I unlink all listed entities from Customers Tab on Customer Details Page")
-    public void iUnlinkAllListedEntitiesFromCustomersTabOnAlertDetailsPage() {
+    public void iUnlinkAllListedEntitiesFromCustomersTabOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         customerDetailsPage.clickAllUnlinkIconsInAssociatedCustomersTab();
     }
