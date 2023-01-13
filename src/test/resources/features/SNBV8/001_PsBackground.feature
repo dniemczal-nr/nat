@@ -36,19 +36,19 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
       | admin | George Chambers |
       | admin | George Chambers |
       | admin | George Chambers |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
-      | admin | Stacey Cox      |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
+      | admin | Owen Taylor     |
       | admin | Jack Davidson   |
       | admin | Jack Davidson   |
       | admin | Jack Davidson   |
