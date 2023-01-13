@@ -18,9 +18,9 @@ Feature: SNBV8-782 - All of WLM Lists selected customer will have alerting subje
     Then I see value: "<customerName>" in field: " SUBJECT_NAME"
 
     Examples:
-      | users | customerName   | SubjectCIF          |
-      | admin | Jack Davidson  | CUSTQA-SNBV8-782001 |
-      | admin | David Alexson  | CUSTQA-SNBV8-782002 |
-      | admin | John White     | CUSTQA-SNBV8-782003 |
-      | admin | Tamara FROLOVA | CUSTQA-SNBV8-782004 |
-      | admin | John BILLANY   | CUSTQA-SNBV8-782005 |
+      | users | customerName     | SubjectCIF          |
+      | admin | Jack Davidson    | AUTO-ATUYUXB-408424 |
+      | admin | George Chambers  | AUTO-LIIYUKS-628831 |
+      | admin | Marc Stevens     | AUTO-AMCJINR-700552 |
+      | admin | Lucy Hill        | AUTO-AQSGPOD-245592 |
+      | admin | Marie Jones-Bull | AUTO-LKGQDGS-935353 |
