@@ -2436,4 +2436,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
         return listOfMaps;
     }
+
+    public void goToSpecifiedPageInAuditLogTab(String page) {
+        String pageXpath = "//a[@title='Go To Page " + page + "']";
+        waits.waitForElementToBeClickableAndClick(By.xpath(pageXpath));
+    }
 }

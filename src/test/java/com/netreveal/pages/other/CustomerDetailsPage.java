@@ -738,6 +738,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void linkAnotherCustomerIfThereIsNoCustomerLinked(String customerType) {
         if (utils.isElementPresent(noRecordsFound)) {
             waits.waitForElementToBeClickableAndClick(linkAnotherCustomerButton);
+            waits.waitForProcessingToFinish(processingTable);
             waits.waitForElementToBeClickableAndClick(customerTypeDropdown);
             String path = "//select[contains(@id,'CUSTOMER_TYPE')]/option[contains(text(),'" + customerType + "')]";
             waits.waitForElementToBeClickableAndClick(By.xpath(path));

@@ -20,6 +20,7 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     And I click button with label: "Search"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_1"
     And I click element by id: "ToolTables_SNB_WLM_AlertsSearchResults_interactiveListTable_4"
+    And I remember the first not locked alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I click element by id: "WLM_KeyActions_SanctionsAndPEPtab"
     Then I see the key action value: "Request to Match"
@@ -47,13 +48,7 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_4"
-    And I enter value: "SSU WLM" to filter select field with title: "Type/Sub-Type"
-    And I enter value: "Match Requested" to filter select field with title: "Status"
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "3" seconds
@@ -81,13 +76,7 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
-    And I expand all collapsed elements on the page
-    And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_4"
-    And I enter value: "SSU WLM" to filter select field with title: "Type/Sub-Type"
-    And I enter value: "Reopened" to filter select field with title: "Status"
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "3" seconds
@@ -104,13 +93,7 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click button with label: "Select View"
     When I click on link with text: "Watch List Manager"
-    And I expand all collapsed elements on the page
-    And I select value: "<Source>" from dropdown list with name: "SOURCE_SYSTEM"
-    And I click button with label: "Search"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_1"
-    And I click element by id: "ToolTables_SNB_WLM_MyAlertsSearchResults_interactiveListTable_4"
-    And I enter value: "SSU WLM" to filter select field with title: "Type/Sub-Type"
-    And I enter value: "Close Requested" to filter select field with title: "Status"
+    And I search remembered Alert on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I wait here for: "3" seconds
@@ -125,14 +108,14 @@ Feature: SNBV8-86 - CONF - Rename existing Workflow actions - Renamed key action
     When I click element by id: "WLM_AuditLogs_New_EimInt_v47tab"
     Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Action | Request to Match |
-    When I click refresh button
-    And I assert that following keys and values are present in audit log entries on Alert Details Page:
+    When I go to page "1" in Audit Log tab on Alert Details Page
+    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Action | Match |
-    When I click refresh button
-    And I assert that following keys and values are present in audit log entries on Alert Details Page:
+    When I go to page "1" in Audit Log tab on Alert Details Page
+    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Action | Request to Close |
-    When I click refresh button
-    And I assert that following keys and values are present in audit log entries on Alert Details Page:
+    When I go to page "1" in Audit Log tab on Alert Details Page
+    Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Action | Outcome and Reason Mass |
 
     Examples:
