@@ -39,3 +39,6 @@ Feature: 1 Search for alerts of all possible types
       | WLM                       | Batch         |
       | WLM                       | Real Time     |
       | WLM                       | Single Lookup |
+      | Sanctions & PEP           | Batch         |
+      | Sanctions & PEP           | Real Time     |
+      | Sanctions & PEP           | Single Lookup |
