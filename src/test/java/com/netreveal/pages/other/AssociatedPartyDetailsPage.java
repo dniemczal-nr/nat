@@ -1,5 +1,6 @@
 package com.netreveal.pages.other;
 
+import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -110,6 +111,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstAlertRow;
+
+    @FindBy(xpath = "(//td[contains(@class,'ALERT_IDENT')])[1]/a")
+    private WebElement firstAlertIdInAlertsTab;
 
     @FindBy(xpath = "//span[contains(@id,'CreateCaseLink')]/img")
     private WebElement linkAssociatedPartyToNewCaseButton;
@@ -371,6 +375,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
+
+    private AlertDetailsManualPage alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
 
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
         return new AssociatedPartyDetailsPage().get();
@@ -1067,12 +1073,15 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public void makeSureThereAreNoLinkedAlerts() {
         while (utils.isElementPresent(unlinkFirstEntityButton)) {
             scenarioDataContainer.putValue("firstAlertId", firstEntityIdentifierAssociatedWithUnlinkButton.getText());
-            waits.waitForElementToBeClickableAndClick(firstRelatedAsButton);
-            waits.waitForElementToBeClickableAndClick(relationshipStatusDropdown);
-            waits.waitForElementToBeClickableAndClick(currentRelationshipStatus);
-            waits.waitForElementToBeClickableAndClick(saveRelationshipButton);
-            waits.waitForElementToBeClickableAndClick(unlinkFirstEntityButton);
+            waits.waitForElementToBeClickableAndClick(firstAlertIdInAlertsTab);
+            waits.waitForElementVisibility(alertDetailsManualPage.getAlertHeader());
+            alertDetailsManualPage.navigateToTab("Subject");
             waits.waitForProcessingToFinish(processingTable);
+            waits.waitForElementToBeClickableAndClick(alertDetailsManualPage.getOtherAssociatedPartiesTab());
+            waits.waitForProcessingToFinish(processingTable);
+            clickAllUnlinkIcons();
+            clickBackButton();
+            clickBackButton();
             waits.waitForElementInvisibility(By.xpath("//td[contains(@class, 'IDENTIFIER')]"
                     + "//a[contains(text(),'" + scenarioDataContainer.getValue("firstAlertId") + "')]"));
         }

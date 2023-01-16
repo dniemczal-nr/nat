@@ -11,6 +11,7 @@ Feature: NetReveal Menu Items test for Admin
   Scenario Outline: A test for asserting that all of the menu items are displayed correctly
     When I am on Main Menu
     And I open menu item: "<page>"
+    And I wait for end of the processing
     Then I assert that the title of the page contains: "<title>"
 
     Examples:

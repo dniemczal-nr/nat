@@ -433,6 +433,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(text(),'Alert Details')]")
     private WebElement alertDetailHeader;
 
+    @FindBy(xpath = "//h1[contains(text(),'Alert:')]")
+    private WebElement alertHeader;
+
     @FindBy(xpath = "//label[contains(text(),'Data')]")
     private WebElement slAlertDetailHeader;
 
@@ -2435,5 +2438,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         while (goToNextPageInAuditLogTabIfExists());
 
         return listOfMaps;
+    }
+
+    public void goToSpecifiedPageInAuditLogTab(String page) {
+        String pageXpath = "//a[@title='Go To Page " + page + "']";
+        waits.waitForElementToBeClickableAndClick(By.xpath(pageXpath));
+    }
+
+    public boolean isAlertHeaderVisible() {
+        return utils.isElementPresent(alertHeader);
+    }
+
+    public WebElement getAlertHeader() {
+        return alertHeader;
+    }
+
+    public WebElement getOtherAssociatedPartiesTab() {
+        return otherAssociatedPartiesTab;
     }
 }
