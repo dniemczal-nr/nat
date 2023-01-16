@@ -24,8 +24,8 @@ Feature: AML - 003 - Alert - Assign an Alert
     When I make sure that information about assignment is visible on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
     When I click on Audit button on Alert Details Page
-    When I sort by date to gather the newest log entry on Alert Audit Log Page
-    Then I assert that following comment: "Assigned to user "<assignedToUser>"" is present on Alert Audit Log page
+    When I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
+    Then I assert that following comment: "Assigned to user <assignedToUser>" is present on Alert Audit Log page
     Then I assert that following reason: "Alert Ready For Treatment" is present on Alert Audit Log page
 
     Examples:

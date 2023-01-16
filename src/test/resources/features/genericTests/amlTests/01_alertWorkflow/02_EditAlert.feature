@@ -26,8 +26,8 @@ Feature: AML - 002 - Alert - Edit an Alert
     Then I assert that "description" field contains data entered during edition on Alert Details Page
     Then I assert that "due date" field contains data entered during edition on Alert Details Page
     When I click on Audit button on Alert Details Page
-    When I sort by date to gather the newest log entry on Alert Audit Log Page
-    Then I assert that following comment: "Update AML Alert Details" || "Update Scenario Manager Alert Details" is present on Alert Audit Log page
+    When I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
+    Then I assert that following comment: "Update AML Alert Details" is present on Alert Audit Log page
     Then I assert that following reason: "Update Required" is present on Alert Audit Log page
 
     Examples:

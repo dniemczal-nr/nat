@@ -24,7 +24,7 @@ Feature: AML - 022 - Alert - Unlink an Alert
     And I continue unlinking action on Alert Details Page
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I click on Audit button on Alert Details Page
-    When I sort by date to gather the newest log entry on Alert Audit Log Page
+    When I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
     Then I assert that following comment: "Unlinking Alert" is present on Alert Audit Log page
 
     Examples:

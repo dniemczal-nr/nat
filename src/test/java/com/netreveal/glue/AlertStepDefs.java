@@ -203,22 +203,21 @@ public class AlertStepDefs {
         alertDetailsManualPage.clickAuditButton();
     }
 
-    @When("^I sort by date to gather the newest log entry on Alert Audit Log Page$")
-    public void iSortByDateToGatherTheNewestLogEntryOnAlertAuditLogPage() {
+    @When("^I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page$")
+    public void iFillDateFromFieldWithTodayDateToGatherTheNewestLogEntryOnAlertAuditLogPage() {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        alertAuditLogPage.sortByDate();
+        alertAuditLogPage.fillDateFromFieldWithTodayDate();
     }
 
     @Then("^I assert that following comment: \"(.*)\" is present on Alert Audit Log page$")
-    public void iAssertThatFollowingCommentIsPresentInAlertAuditLogEntriesOnAlertAuditLogPage(String message) {
+    public void iAssertThatFollowingCommentIsPresentOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        assertThat(alertAuditLogPage.getLastComment().contains(message));
+        assertThat(alertAuditLogPage.getLastComment().contains(message)).isTrue();
     }
 
     @Then("^I assert that following reason: \"(.*)\" is present on Alert Audit Log page$")
-    public void iAssertThatFollowingReasonIsPresentInAlertAuditLogEntriesOnAlertAuditLogPage(String message) {
+    public void iAssertThatFollowingReasonIsPresentOnAlertAuditLogPage(String message) {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
-        assertThat(alertAuditLogPage.getLastReason().contains(message));
+        assertThat(alertAuditLogPage.getLastReason().contains(message)).isTrue();
     }
-
 }
