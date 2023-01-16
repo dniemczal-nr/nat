@@ -22,6 +22,7 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I click button with label: "Assign"
     And I enter value: "SNB*" to text field: "USER_NAME"
     And I select value: "Operations Investigation Group" from dropdown list with name: "GROUP_ID"
@@ -29,6 +30,7 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I click on link with text: "SNB Ops Investigator Test User"
     And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
+    And I hove over Key Actions button
     And I click button with label: "Request to Match"
     And I click element by id: "SNB_WLM_BatchAlertDetails_Sectiontab"
     Then I assert that Alert status is "Match Requested" on Alert Details Page
@@ -44,6 +46,7 @@ Feature: SNB Workflow Actions - Sanctions WLM
     And I select value: "<source>" from dropdown list with name: "SOURCE_SYSTEM"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
+    And I hove over Key Actions button
     And I click button with label: "Assign"
     And I enter value: "SNB*" to text field: "USER_NAME"
     And I select value: "Operations Supervisory Group" from dropdown list with name: "GROUP_ID"
