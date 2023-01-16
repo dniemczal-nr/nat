@@ -36,6 +36,28 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
       | admin | George Chambers |
       | admin | George Chambers |
       | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
+      | admin | George Chambers |
       | admin | Ronald Frost    |
       | admin | Ronald Frost    |
       | admin | Ronald Frost    |
@@ -49,6 +71,14 @@ Feature: SNBV8-QA Data - Generate Single Lookup Alerts
       | admin | Ronald Frost    |
       | admin | Ronald Frost    |
       | admin | Ronald Frost    |
+      | admin | Ricky Davies    |
+      | admin | Ricky Davies    |
+      | admin | Ricky Davies    |
+      | admin | Ricky Davies    |
+      | admin | Ricky Davies    |
+      | admin | Ricky Davies    |
+      | admin | Ricky Davies    |
+      | admin | Ricky Davies    |
       | admin | Ricky Davies    |
       | admin | Ricky Davies    |
       | admin | Ricky Davies    |
