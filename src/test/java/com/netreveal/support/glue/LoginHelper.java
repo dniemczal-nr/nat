@@ -391,6 +391,50 @@ public class LoginHelper {
             case "tss sepa all level investigator":
                 loginPage.loginToNetReveal(Config.getUserDataTssSepaAllLevelInvestigatorUsername());
                 break;
+                //Css roles
+            case "l1 css investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvesigatorUsername());
+                break;
+            case "l1 css supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssSupervisorUsername());
+                break;
+            case "l1 css trainee":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssTraineeUsername());
+                break;
+            case "l2 css investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorUsername());
+                break;
+            case "l2 css supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssSupervisorUsername());
+                break;
+            case "l2 css trainee":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssTraineeUsername());
+                break;
+            case "l3 css sanction investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionInvestigatorUsername());
+                break;
+            case "l3 css supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSupervisorUsername());
+                break;
+            case "l3 css sanction trainee":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionTraineeUsername());
+                break;
+            case "l3 css kyc investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorUsername());
+                break;
+            case "l3 css kyc trainee":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycTraineeUsername());
+                break;
+                // Inernational CN Css roles:
+            case "css international units investigator":
+                loginPage.loginToNetReveal(Config.getUserDataCssInernationalUnitsInvestigatorUsername());
+                break;
+            case "css international units investigator cn":
+                loginPage.loginToNetReveal(Config.getUserDataCssInernationalUnitsInvestigatorCnUsername());
+                break;
+            case "css international units investigator emp cn":
+                loginPage.loginToNetReveal(Config.getUserDataCssInernationalUnitsInvestigatorEmpCnUsername());
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
                 break;

@@ -275,6 +275,46 @@ public class Constants {
     public static final String sUserDataL3TssFraudInvestigatorFiRoleUsername =
             "userDataL3TssFraudInvestigatorFiRoleUsername";
 
+    public static final String sUserDataL1CssInvestigatorUsername =
+            "userDataL1CssInvestigatorUsername";
+    public static final String sUserDataL1CssSupervisorUsername =
+            "userDataL1CssSupervisorUsername";
+
+    public static final String sUserDataL1CssTraineeUsername =
+            "userDataL1CssTraineeUsername";
+
+    public static final String sUserDataL2CssInvestigatorUsername =
+            "userDataL2CssInvestigatorUsername";
+
+    public static final String sUserDataL2CssSupervisorUsername =
+            "userDataL2CssSupervisorUsername";
+
+    public static final String sUserDataL2CssTraineeUsername =
+            "userDataL2CssTraineeUsername";
+
+    public static final String sUserDataL3CssSanctionsInvestigatorUsername =
+            "userDataL3CssSanctionsInvestigatorUsername";
+    public static final String sUserDataL3CssSupervisorUsername =
+            "userDataL3CssSupervisorUsername";
+
+    public static final String sUserDataL3CssSanctionsTraineeUserName =
+            "userDataL3CssSanctionsTraineeUserName";
+
+    public static final String sUserDataL3CssKycInvestigatorUsername =
+            "userDataL3CssKycInvestigatorUsername";
+
+    public static final String sUserDataL3CssKycSanctionsTraineeUsername =
+            "userDataL3CssKycSanctionsTraineeUsername";
+
+    public static final String sUserDataCssInternationalUnitInvestigatorUsername =
+            "userDataCssInternationalUnitInvestigatorUsername";
+
+    public static final String sUserDataCssInternationalUnitInvestigatorCnUsername =
+            "userDataCssInternationalUnitInvestigatorCnUsername";
+
+    public static final String sUserDataCssInternationalUnitInvestigatorEmpCnUsername =
+            "userDataCssInternationalUnitInvestigatorEmpCnUsername";
+
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";
     public static final String sMqHostname = "MqHostname";

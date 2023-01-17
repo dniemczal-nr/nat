@@ -121,7 +121,7 @@ public class Config {
     public static String getSvnAtMessageDirectory() {
         String currentIterationNumber = getCurrentIterationNumber();
         if (currentIterationNumber.contains("_")) {
-            currentIterationNumber = currentIterationNumber.replace('_','.');
+            currentIterationNumber = currentIterationNumber.replace('_', '.');
         }
         return getProperty(sSVNAtMessageDirectory, false)
                 .replace("XX", currentIterationNumber);
@@ -130,7 +130,7 @@ public class Config {
     public static String getSvnMessageDirectory() {
         String currentIterationNumber = getCurrentIterationNumber();
         if (currentIterationNumber.contains("_")) {
-            currentIterationNumber = currentIterationNumber.replace('_','.');
+            currentIterationNumber = currentIterationNumber.replace('_', '.');
         }
         return getProperty(sSVNMessageDirectory, false)
                 .replace("XX", currentIterationNumber);
@@ -721,6 +721,62 @@ public class Config {
 
     public static String getUserDataL3TssFraudInvestigatorFiRoleUsername() {
         return getProperty(sUserDataL3TssFraudInvestigatorFiRoleUsername, false);
+    }
+
+    public static String getUserDataL1CssInvesigatorUsername() {
+        return getProperty(sUserDataL1CssInvestigatorUsername, false);
+    }
+
+    public static String getUserDataL1CssSupervisorUsername() {
+        return getProperty(sUserDataL1CssSupervisorUsername, false);
+    }
+
+    public static String getUserDataL1CssTraineeUsername() {
+        return getProperty(sUserDataL1CssTraineeUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorUsername() {
+        return getProperty(sUserDataL2CssInvestigatorUsername, false);
+    }
+
+    public static String getUserDataL2CssSupervisorUsername() {
+        return getProperty(sUserDataL2CssSupervisorUsername, false);
+    }
+
+    public static String getUserDataL2CssTraineeUsername() {
+        return getProperty(sUserDataL2CssTraineeUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionInvestigatorUsername() {
+        return getProperty(sUserDataL3CssSanctionsInvestigatorUsername, false);
+    }
+
+    public static String getUserDataL3CssSupervisorUsername() {
+        return getProperty(sUserDataL3CssSupervisorUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionTraineeUsername() {
+        return getProperty(sUserDataL3CssSanctionsTraineeUserName, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorUsername, false);
+    }
+
+    public static String getUserDataL3CssKycTraineeUsername() {
+        return getProperty(sUserDataL3CssKycSanctionsTraineeUsername, false);
+    }
+
+    public static String getUserDataCssInernationalUnitsInvestigatorUsername() {
+        return  getProperty(sUserDataCssInternationalUnitInvestigatorUsername, false);
+    }
+
+    public static String getUserDataCssInernationalUnitsInvestigatorCnUsername() {
+        return getProperty(sUserDataCssInternationalUnitInvestigatorCnUsername, false);
+    }
+
+    public static String getUserDataCssInernationalUnitsInvestigatorEmpCnUsername() {
+        return getProperty(sUserDataCssInternationalUnitInvestigatorEmpCnUsername, false);
     }
 
     public static String getNordeaDevHostname() {
