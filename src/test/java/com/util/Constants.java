@@ -314,6 +314,37 @@ public class Constants {
 
     public static final String sUserDataCssInternationalUnitInvestigatorEmpCnUsername =
             "userDataCssInternationalUnitInvestigatorEmpCnUsername";
+    public static final String sUserDataL1CssInvestigatorDkGroupUsername =
+            "userDataL1CssInvestigatorDkGroupUsername";
+    public static final String sUserDataL1CssSupervisorDkGroupUsername =
+            "userDataL1CssSupervisorDkGroupUsername";
+    public static final String sUserDataL1CssTraineeDkGroupUsername =
+            "userDataL1CssTraineeDkGroupUsername";
+    public static final String sUserDataL1CssInvestigatorEmpDkGroupUsername =
+            "userDataL1CssInvestigatorEmpDkGroupUsername";
+    public static final String sUserDataL2CssInvestigatorDkGroupUsername =
+            "userDataL2CssInvestigatorDkGroupUsername";
+    public static final String sUserDataL2CssSupervisorDkGroupUsername =
+            "userDataL2CssSupervisorDkGroupUsername";
+    public static final String sUserDataL2CssTraineeDkGroupUsername =
+            "userDataL2CssTraineeDkGroupUsername";
+    public static final String sUserDataL2CssInvestigatorEmpDkGroupUsername =
+            "userDataL2CssInvestigatorEmpDkGroupUsername";
+    public static final String sUserDataL3CssSanctionsInvestigatorDkGroupUsername =
+            "userDataL3CssSanctionsInvestigatorDkGroupUsername";
+    public static final String sUserDataL3CssSupervisorDkGroupUsername =
+            "userDataL3CssSupervisorDkGroupUsername";
+    public static final String sUserDataL3CssSanctionTraineeDkGroupUserName =
+            "userDataL3CssSanctionTraineeDkGroupUserName";
+
+    public static final String sUserDataL3CssSanctionInvestigatorEmpDkGroupUsername =
+            "userDataL3CssSanctionInvestigatorEmpDkGroupUsername";
+    public static final String sUserDataL3CssKycInvestigatorDkGroupUsername =
+            "userDataL3CssKycInvestigatorDkGroupUsername";
+    public static final String sUserDataL3CssKycSanctionTraineeDkGroupUsername =
+            "userDataL3CssKycSanctionsTraineeDkGroupUsername";
+    public static final String sUserDataL3CssKycInvestigatorEmpDkGroupUsername =
+            "userDataL3CssKycInvestigatorEmpDkGroupUsername";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";
