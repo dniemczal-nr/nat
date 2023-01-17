@@ -25,6 +25,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-right')]")
     private WebElement nextPageArrowInAuditLogTab;
 
+    @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-left')]")
+    private WebElement previousPageArrowInAuditLogTab;
+
     @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
     private WebElement alertStatus;
 
@@ -2440,9 +2443,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return listOfMaps;
     }
 
-    public void goToSpecifiedPageInAuditLogTab(String page) {
+    public void goToSpecifiedPageIfPresentedInAuditLogTab(String page) {
         String pageXpath = "//a[@title='Go To Page " + page + "']";
-        waits.waitForElementToBeClickableAndClick(By.xpath(pageXpath));
+        By pageBy = By.xpath(pageXpath);
+        waits.waitForProcessingToFinish(processingTable);
+        while (!utils.isElementPresent(pageBy)) {
+            waits.waitForElementToBeClickableAndClick(previousPageArrowInAuditLogTab);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+        waits.waitForElementToBeClickableAndClick(pageBy);
     }
 
     public boolean isAlertHeaderVisible() {

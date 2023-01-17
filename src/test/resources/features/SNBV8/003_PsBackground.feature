@@ -42,10 +42,19 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | Real Time     |
       | Real Time     |
       | Real Time     |
+      | Real Time     |
+      | Real Time     |
+      | Real Time     |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Batch         |
+      | Batch         |
+      | Batch         |
       | Batch         |
       | Batch         |
       | Batch         |
@@ -136,10 +145,18 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | Real Time     |
       | Real Time     |
       | Real Time     |
+      | Real Time     |
+      | Real Time     |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Batch         |
+      | Batch         |
+      | Batch         |
       | Batch         |
       | Batch         |
       | Batch         |
