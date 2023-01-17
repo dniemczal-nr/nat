@@ -12,6 +12,7 @@ Feature: 1 Search for alerts of all possible types
   @1-1
   @Sanity1-1
   @AML
+  @CSS
   @WLM
   @Alerts
   @Positive
