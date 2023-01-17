@@ -85,8 +85,6 @@ Feature: 26 Case Details Screen
   @Disclosures
   @CreateDisclosure
   @Functional
-  @EBE000320-1218
-  @EBE000320-3402Regression
   Scenario: 26-10 Verify that logged user can Create 'NORDEA' type disclousure action on S&P case (Under Investigation -> Disclosure Determined)
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -122,8 +120,6 @@ Feature: 26 Case Details Screen
     @Disclosures
     @CreateDisclosure
     @Functional
-    @EBE000320-1218
-    @EBE000320-3402Regression
   Scenario Outline: 26-11 Verify that logged user can't perform Create 'NORDEA' type disclousure action on AML case with <Status> status
     When I log into NetReveal as "admin"
     And I am on Main Menu
