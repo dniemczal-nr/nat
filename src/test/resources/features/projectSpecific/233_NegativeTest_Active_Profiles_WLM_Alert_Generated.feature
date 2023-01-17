@@ -26,7 +26,7 @@ Feature: Project Specific - 233 - Negative Test - Active profiles - WLM alert ge
     And I clear and enter with alertid: "W%"
     Then I see link with text: "<wlm alert>"
     When I click on link with text: "<wlm alert>"
-    And I see text: "<check name>" in: "ab-value ab-read-only ab-text-field"
+    Then I see text: "<check name>" in: "ab-value ab-read-only ab-text-field"
 
     Examples:
       | user  | id                   | wlm alert             | check name                                         |
