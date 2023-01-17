@@ -125,10 +125,10 @@ Feature: 26 Case Details Screen
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I provide and submit a search criteria on All Cases screen:
-      | field                  | value      |
-      | Type/Sub-Type          | AML        |
-      | Status                 | <Status>   |
-      | Created Between (From) | 01/05/2020 |
+      | field                  | value          |
+      | Type/Sub-Type          | Sanctions & PEP|
+      | Status                 | <Status>       |
+      | Created Between (From) | 01/05/2020     |
     And I open the first not locked case from the search results list on All Cases screen
     Then I assert that the case is in status "<Status>" on Case Details screen
     And I assert that I cannot see "Create Disclosure" button in Key Actions sections on Case Details screen
