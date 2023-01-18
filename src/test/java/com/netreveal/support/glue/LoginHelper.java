@@ -521,8 +521,8 @@ public class LoginHelper {
             case "l3 css kyc investigator se group":
                 loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorSeGroupUsername());
                 break;
-            case "l3 css kyc canctions trainee se group":
-                loginPage.loginToNetReveal(Config.getUserDataL3CssKycSanctionsTraineeSeGroupUsername());
+            case "l3 css kyc sanction trainee se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycSanctionTraineeSeGroupUsername());
                 break;
             case "l3 css kyc investigator emp se group":
                 loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorEmpSeGroupUsername());
@@ -616,6 +616,57 @@ public class LoginHelper {
                 break;
             case "l3 css kyc investigator emp fi group":
                 loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorEmpFiGroupUsername());
+                break;
+            case "l1 css investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorNoGroupUsername());
+                break;
+            case "l1 css supervisor no group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssSupervisorNoGroupUsername());
+                break;
+            case "l1 css trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssTraineeNoGroupUsername());
+                break;
+            case "l1 css investigator emp no group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorEmpNoGroupUsername());
+                break;
+            case "l2 css investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorNoGroupUsername());
+                break;
+            case "l2 css supervisor no group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssSupervisorNoGroupUsername());
+                break;
+            case "l2 css trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssTraineeNoGroupUsername());
+                break;
+            case "l2 css investigator emp no group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorEmpNoGroupUsername());
+                break;
+            case "l3 css sanction investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionInvestigatorNoGroupUsername());
+                break;
+            case "l3 css sanction supervisor no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionSupervisorNoGroupUsername());
+                break;
+            case "l3 css sanction trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionTraineeNoGroupUserName());
+                break;
+            case "l3 css sanction investigator emp no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionInvestigatorEmpNoGroupUsername());
+                break;
+            case "l3 css kyc investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorNoGroupUsername());
+                break;
+            case "l3 css kyc sanction trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycSanctionsTraineeNoGroupUsername());
+                break;
+            case "l3 css kyc investigator emp no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorEmpNoGroupUsername());
+                break;
+            case "css lost email manager":
+                loginPage.loginToNetReveal(Config.getUserDataLostEmailManagerUsername());
+                break;
+            case "css lost email manager fi group":
+                loginPage.loginToNetReveal(Config.getUserDataLostEmailManagerFiGroupUsername());
                 break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
