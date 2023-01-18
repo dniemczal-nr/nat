@@ -400,8 +400,8 @@ public class Constants {
     public static final String sUserDataL3CssKycInvestigatorSeGroupUsername =
             "userDataL3CssKycInvestigatorSeGroupUsername";
 
-    public static final String sUserDataL3CssKycSanctionsTraineeSeGroupUsername =
-            "userDataL3CssKycSanctionsTraineeSeGroupUsername";
+    public static final String sUserDataL3CssKycSanctionTraineeSeGroupUsername =
+            "userDataL3CssKycSanctionTraineeSeGroupUsername";
 
     public static final String sUserDataL3CssKycInvestigatorEmpSeGroupUsername =
             "userDataL3CssKycInvestigatorEmpSeGroupUsername";
@@ -496,6 +496,57 @@ public class Constants {
 
     public static final String sUserDataL3CssKycInvestigatorEmpFiGroupUsername =
             "userDataL3CssKycInvestigatorEmpFiGroupUsername";
+
+    public static final String sUserDataL1CssInvestigatorNoGroupUsername =
+            "userDataL1CssInvestigatorNoGroupUsername";
+
+    public static final String sUserDataL1CssSupervisorNoGroupUsername =
+            "userDataL1CssSupervisorNoGroupUsername";
+
+    public static final String sUserDataL1CssTraineeNoGroupUsername =
+            "userDataL1CssTraineeNoGroupUsername";
+
+    public static final String sUserDataL1CssInvestigatorEmpNoGroupUsername =
+            "userDataL1CssInvestigatorEmpNoGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorNoGroupUsername =
+            "userDataL2CssInvestigatorNoGroupUsername";
+
+    public static final String sUserDataL2CssSupervisorNoGroupUsername =
+            "userDataL2CssSupervisorNoGroupUsername";
+
+    public static final String sUserDataL2CssTraineeNoGroupUsername =
+            "userDataL2CssTraineeNoGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorEmpNoGroupUsername =
+            "userDataL2CssInvestigatorEmpNoGroupUsername";
+
+    public static final String sUserDataL3CssSanctionInvestigatorNoGroupUsername =
+            "userDataL3CssSanctionInvestigatorNoGroupUsername";
+
+    public static final String sUserDataL3CssSanctionSupervisorNoGroupUsername =
+            "userDataL3CssSanctionSupervisorNoGroupUsername";
+
+    public static final String sUserDataL3CssSanctionTraineeNoGroupUserName =
+            "userDataL3CssSanctionTraineeNoGroupUserName";
+
+    public static final String sUserDataL3CssSanctionInvestigatorEmpNoGroupUsername =
+            "userDataL3CssSanctionInvestigatorEmpNoGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorNoGroupUsername =
+            "userDataL3CssKycInvestigatorNoGroupUsername";
+
+    public static final String sUserDataL3CssKycSanctionsTraineeNoGroupUsername =
+            "userDataL3CssKycSanctionsTraineeNoGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorEmpNoGroupUsername =
+            "userDataL3CssKycInvestigatorEmpNoGroupUsername";
+
+    public static final String sUserDataLostEmailManagerUsername =
+            "userDataLostEmailManagerUsername";
+
+    public static final String sUserDataLostEmailManagerFiGroupUsername =
+            "userDataLostEmailManagerFiGroupUsername";
 
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";
