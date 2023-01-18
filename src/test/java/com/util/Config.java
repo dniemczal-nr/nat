@@ -432,6 +432,26 @@ public class Config {
         return getProperty(sUserDataL3FraudTraineeRoleUsername, false);
     }
 
+    public static String getUserDataL3TradeFinanceSupervisorUsername() {
+        return getProperty(sUserDataL3TradeFinanceSupervisorUsername, false);
+    }
+
+    public static String getUserDataL3NimTraineeUsername() {
+        return getProperty(sUserDataL3NimTraineeUsername, false);
+    }
+
+    public static String getUserDataL3TradeFinanceTraineeUsername() {
+        return getProperty(sUserDataL3TradeFinanceTraineeUsername, false);
+    }
+
+    public static String getUserDataL3NimInvestigatorUsername() {
+        return getProperty(sUserDataL3NimInvestigatorUsername, false);
+    }
+
+    public static String getUerDataL3TradeFinanceInvestigatorUsername() {
+        return getProperty(sUerDataL3TradeFinanceInvestigatorUsername, false);
+    }
+
     // DK
     public static String getUserDataL1TssInvestigatorDkGroupUsername() {
         return getProperty(sUserDataL1TssInvestigatorDkGroupUsername, false);
@@ -477,6 +497,26 @@ public class Config {
         return getProperty(sUserDataL3TssSupervisorDkGroupUsername, false);
     }
 
+    public static String getUserDataL3TssTradeFinanceSupervisorDkGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceSupervisorDkGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssNimTraineeDkGroupUsername() {
+        return getProperty(sUserDataL3TssNimTraineeDkGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceTraineeDkGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceTraineeDkGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssNimInvestigatorDkGroupUsername() {
+        return getProperty(sUserDataL3TssNimInvestigatorDkGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceInvestigatorDkGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceInvestigatorDkGroupUsername, false);
+    }
+
     //SE
     public static String getUserDataL3TssSanctionInvestigatorSeGroupUsername() {
         return getProperty(sUserDataL3TssSanctionInvestigatorSeGroupUsername, false);
@@ -508,6 +548,18 @@ public class Config {
 
     public static String getUserDataL3TraineeNordeaBankSwedenRoleUsername() {
         return getProperty(sUserDataL3TraineeNordeaBankSwedenRoleUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceSupervisorSeGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceSupervisorSeGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceTraineeSeGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceTraineeSeGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceInvestigatorSeGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceInvestigatorSeGroupUsername, false);
     }
 
     // NO
@@ -545,6 +597,18 @@ public class Config {
 
     public static String getUserDataL3TssSupervisorNoGroupUsername() {
         return getProperty(sUserDataL3TssSupervisorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceSupervisorNoGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceSupervisorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceTraineeNoGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceTraineeNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceInvestigatorNoGroupUsername, false);
     }
 
     // GB
@@ -592,6 +656,18 @@ public class Config {
         return getProperty(sUserDataL3TraineeNordeaBankLondonRoleUsername, false);
     }
 
+    public static String getUserDataL3TssTradeFinanceSupervisorGbGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceSupervisorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceTraineeGbGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceTraineeGbGroupUsername, false);
+    }
+
+    public static String geUserDataL3TssTradeFinanceInvestigatorGbGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceInvestigatorGbGroupUsername, false);
+    }
+
     // FI
     public static String getUserDataL3TssFraudInvestigatorFiGroupUsername() {
         return getProperty(sUserDataL3TssFraudInvestigatorFiGroupUsername, false);
@@ -603,6 +679,18 @@ public class Config {
 
     public static String getUserDataL3TraineeNordeaBankFinlandRoleUsername() {
         return getProperty(sUserDataL3TraineeNordeaBankFinlandRoleUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceSupervisorFiGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceSupervisorFiGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceTraineeFiGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceTraineeFiGroupUsername, false);
+    }
+
+    public static String getUserDataL3TssTradeFinanceInvestigatorFiGroupUsername() {
+        return getProperty(sUserDataL3TssTradeFinanceInvestigatorFiGroupUsername, false);
     }
 
     // WLM Reporting
@@ -964,6 +1052,7 @@ public class Config {
         return getProperty(sUserDataL3CssKycInvestigatorEmpGbGroupUsername, false);
     }
 
+    //CSS roles for Fi group
     public static String getUserDataL1CssInvestigatorFiGroupUsername() {
         return getProperty(sUserDataL1CssInvestigatorFiGroupUsername, false);
     }
