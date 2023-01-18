@@ -121,7 +121,7 @@ public class Config {
     public static String getSvnAtMessageDirectory() {
         String currentIterationNumber = getCurrentIterationNumber();
         if (currentIterationNumber.contains("_")) {
-            currentIterationNumber = currentIterationNumber.replace('_','.');
+            currentIterationNumber = currentIterationNumber.replace('_', '.');
         }
         return getProperty(sSVNAtMessageDirectory, false)
                 .replace("XX", currentIterationNumber);
@@ -130,7 +130,7 @@ public class Config {
     public static String getSvnMessageDirectory() {
         String currentIterationNumber = getCurrentIterationNumber();
         if (currentIterationNumber.contains("_")) {
-            currentIterationNumber = currentIterationNumber.replace('_','.');
+            currentIterationNumber = currentIterationNumber.replace('_', '.');
         }
         return getProperty(sSVNMessageDirectory, false)
                 .replace("XX", currentIterationNumber);
@@ -721,6 +721,377 @@ public class Config {
 
     public static String getUserDataL3TssFraudInvestigatorFiRoleUsername() {
         return getProperty(sUserDataL3TssFraudInvestigatorFiRoleUsername, false);
+    }
+
+    //CSS user roles
+    public static String getUserDataL1CssInvesigatorUsername() {
+        return getProperty(sUserDataL1CssInvestigatorUsername, false);
+    }
+
+    public static String getUserDataL1CssSupervisorUsername() {
+        return getProperty(sUserDataL1CssSupervisorUsername, false);
+    }
+
+    public static String getUserDataL1CssTraineeUsername() {
+        return getProperty(sUserDataL1CssTraineeUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorUsername() {
+        return getProperty(sUserDataL2CssInvestigatorUsername, false);
+    }
+
+    public static String getUserDataL2CssSupervisorUsername() {
+        return getProperty(sUserDataL2CssSupervisorUsername, false);
+    }
+
+    public static String getUserDataL2CssTraineeUsername() {
+        return getProperty(sUserDataL2CssTraineeUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionInvestigatorUsername() {
+        return getProperty(sUserDataL3CssSanctionsInvestigatorUsername, false);
+    }
+
+    public static String getUserDataL3CssSupervisorUsername() {
+        return getProperty(sUserDataL3CssSupervisorUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionTraineeUsername() {
+        return getProperty(sUserDataL3CssSanctionsTraineeUserName, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorUsername, false);
+    }
+
+    public static String getUserDataL3CssKycTraineeUsername() {
+        return getProperty(sUserDataL3CssKycSanctionsTraineeUsername, false);
+    }
+
+    //CSS international roles
+    public static String getUserDataCssInernationalUnitsInvestigatorUsername() {
+        return  getProperty(sUserDataCssInternationalUnitInvestigatorUsername, false);
+    }
+
+    public static String getUserDataCssInternationalUnitsInvestigatorCnUsername() {
+        return getProperty(sUserDataCssInternationalUnitInvestigatorCnUsername, false);
+    }
+
+    public static String getUserDataCssInernationalUnitsInvestigatorEmpCnUsername() {
+        return getProperty(sUserDataCssInternationalUnitInvestigatorEmpCnUsername, false);
+    }
+
+    //CSS user roles DK group
+    public static String getUserDataL1CssInvestigatorDkGroupUsername() {
+        return getProperty(sUserDataL1CssInvestigatorDkGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssSupervisorDkGroupUsername() {
+        return getProperty(sUserDataL1CssSupervisorDkGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssTraineeDkGroupUsername() {
+        return getProperty(sUserDataL1CssTraineeDkGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssInvestigatorEmpDkGroupUsername() {
+        return getProperty(sUserDataL1CssInvestigatorEmpDkGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorDkGroupUsername() {
+        return getProperty(sUserDataL2CssInvestigatorDkGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssSupervisorDkGroupUsername() {
+        return getProperty(sUserDataL2CssSupervisorDkGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssTraineeDkGroupUsername() {
+        return getProperty(sUserDataL2CssTraineeDkGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorEmpDkGroupUsername() {
+        return getProperty(sUserDataL2CssInvestigatorEmpDkGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionsInvestigatorDkGroupUsername() {
+        return getProperty(sUserDataL3CssSanctionsInvestigatorDkGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSupervisorDkGroupUsername() {
+        return getProperty(sUserDataL3CssSupervisorDkGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionTraineeDkGroupUserName() {
+        return getProperty(sUserDataL3CssSanctionTraineeDkGroupUserName, false);
+    }
+
+    public static String getUserDataL3CssSanctionInvestigatorEmpDkGroupUsername() {
+        return getProperty(sUserDataL3CssSanctionInvestigatorEmpDkGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorDkGroupUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorDkGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycSanctionTraineeDkGroupUsername() {
+        return getProperty(sUserDataL3CssKycSanctionTraineeDkGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorEmpDkGroupUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorEmpDkGroupUsername, false);
+    }
+
+    //CSS user roles SE group
+    public static String getUserDataL1CssInvestigatorSeGroupUsername() {
+        return getProperty(sUserDataL1CssInvestigatorSeGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssSupervisorSeGroupUsername() {
+        return getProperty(sUserDataL1CssSupervisorSeGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssTraineeSeGroupUsername() {
+        return getProperty(sUserDataL1CssTraineeSeGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssInvestigatorEmpSeGroupUsername() {
+        return getProperty(sUserDataL1CssInvestigatorEmpSeGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorSeGroupUsername() {
+        return getProperty(sUserDataL2CssInvestigatorSeGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssSupervisorSeGroupUsername() {
+        return getProperty(sUserDataL2CssSupervisorSeGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssTraineeSeGroupUsername() {
+        return getProperty(sUserDataL2CssTraineeSeGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorEmpSeGroupUsername() {
+        return getProperty(sUserDataL2CssInvestigatorEmpSeGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionsInvestigatorSeGroupUsername() {
+        return getProperty(sUserDataL3CssSanctionsInvestigatorSeGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSupervisorSeGroupUsername() {
+        return getProperty(sUserDataL3CssSupervisorSeGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionTraineeSeGroupUserName() {
+        return getProperty(sUserDataL3CssSanctionTraineeSeGroupUserName, false);
+    }
+
+    public static String getUserDataL3CssSanctionInvestigatorEmpSeGroupUsername() {
+        return getProperty(sUserDataL3CssSanctionInvestigatorEmpSeGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorSeGroupUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorSeGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycSanctionTraineeSeGroupUsername() {
+        return getProperty(sUserDataL3CssKycSanctionTraineeSeGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorEmpSeGroupUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorEmpSeGroupUsername, false);
+    }
+
+    //CSS user roles GB group
+    public static String getUserDataL1CssInvestigatorGbGroupUsername() {
+        return getProperty(sUserDataL1CssInvestigatorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssSupervisorGbGroupUsername() {
+        return getProperty(sUserDataL1CssSupervisorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssTraineeGbGroupUsername() {
+        return getProperty(sUserDataL1CssTraineeGbGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssInvestigatorEmpGbGroupUsername() {
+        return getProperty(sUserDataL1CssInvestigatorEmpGbGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorGbGroupUsername() {
+        return getProperty(sUserDataL2CssInvestigatorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssSupervisorGbGroupUsername() {
+        return getProperty(sUserDataL2CssSupervisorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssTraineeGbGroupUsername() {
+        return getProperty(sUserDataL2CssTraineeGbGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorEmpGbGroupUsername() {
+        return getProperty(sUserDataL2CssInvestigatorEmpGbGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionsInvestigatorGbGroupUsername() {
+        return getProperty(sUserDataL3CssSanctionsInvestigatorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSupervisorGbGroupUsername() {
+        return getProperty(sUserDataL3CssSupervisorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionTraineeGbGroupUserName() {
+        return getProperty(sUserDataL3CssSanctionTraineeGbGroupUserName, false);
+    }
+
+    public static String getUserDataL3CssSanctionInvestigatorEmpGbGroupUsername() {
+        return getProperty(sUserDataL3CssSanctionInvestigatorEmpGbGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorGbGroupUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorGbGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycSanctionsTraineeGbGroupUsername() {
+        return getProperty(sUserDataL3CssKycSanctionsTraineeGbGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorEmpGbGroupUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorEmpGbGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssInvestigatorFiGroupUsername() {
+        return getProperty(sUserDataL1CssInvestigatorFiGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssSupervisorFiGroupUsername() {
+        return getProperty(sUserDataL1CssSupervisorFiGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssTraineeFiGroupUsername() {
+        return getProperty(sUserDataL1CssTraineeFiGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssInvestigatorEmpFiGroupUsername() {
+        return getProperty(sUserDataL1CssInvestigatorEmpFiGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorFiGroupUsername() {
+        return getProperty(sUserDataL2CssInvestigatorFiGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssSupervisorFiGroupUsername() {
+        return getProperty(sUserDataL2CssSupervisorFiGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssTraineeFiGroupUsername() {
+        return getProperty(sUserDataL2CssTraineeFiGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorEmpFiGroupUsername() {
+        return getProperty(sUserDataL2CssInvestigatorEmpFiGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionsInvestigatorFiGroupUsername() {
+        return getProperty(sUserDataL3CssSanctionsInvestigatorFiGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSupervisorFiGroupUsername() {
+        return getProperty(sUserDataL3CssSupervisorFiGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionTraineeFiGroupUserName() {
+        return getProperty(sUserDataL3CssSanctionTraineeFiGroupUserName, false);
+    }
+
+    public static String getUserDataL3CssSanctionInvestigatorEmpFiGroupUsername() {
+        return getProperty(sUserDataL3CssSanctionInvestigatorEmpFiGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorFiGroupUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorFiGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycSanctionsTraineeFiGroupUsername() {
+        return getProperty(sUserDataL3CssKycSanctionsTraineeFiGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorEmpFiGroupUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorEmpFiGroupUsername, false);
+    }
+
+    //CSS role No group
+    public static String getUserDataL1CssInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL1CssInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssSupervisorNoGroupUsername() {
+        return getProperty(sUserDataL1CssSupervisorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssTraineeNoGroupUsername() {
+        return getProperty(sUserDataL1CssTraineeNoGroupUsername, false);
+    }
+
+    public static String getUserDataL1CssInvestigatorEmpNoGroupUsername() {
+        return getProperty(sUserDataL1CssInvestigatorEmpNoGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL2CssInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssSupervisorNoGroupUsername() {
+        return getProperty(sUserDataL2CssSupervisorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssTraineeNoGroupUsername() {
+        return getProperty(sUserDataL2CssTraineeNoGroupUsername, false);
+    }
+
+    public static String getUserDataL2CssInvestigatorEmpNoGroupUsername() {
+        return getProperty(sUserDataL2CssInvestigatorEmpNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL3CssSanctionInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionSupervisorNoGroupUsername() {
+        return getProperty(sUserDataL3CssSanctionSupervisorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssSanctionTraineeNoGroupUserName() {
+        return getProperty(sUserDataL3CssSanctionTraineeNoGroupUserName, false);
+    }
+
+    public static String getUserDataL3CssSanctionInvestigatorEmpNoGroupUsername() {
+        return getProperty(sUserDataL3CssSanctionInvestigatorEmpNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorNoGroupUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycSanctionsTraineeNoGroupUsername() {
+        return getProperty(sUserDataL3CssKycSanctionsTraineeNoGroupUsername, false);
+    }
+
+    public static String getUserDataL3CssKycInvestigatorEmpNoGroupUsername() {
+        return getProperty(sUserDataL3CssKycInvestigatorEmpNoGroupUsername, false);
+    }
+
+    //CSS lost email
+    public static String getUserDataLostEmailManagerUsername() {
+        return getProperty(sUserDataLostEmailManagerUsername, false);
+    }
+
+    public static String getUserDataLostEmailManagerFiGroupUsername() {
+        return getProperty(sUserDataLostEmailManagerFiGroupUsername, false);
     }
 
     public static String getNordeaDevHostname() {

@@ -275,6 +275,278 @@ public class Constants {
     public static final String sUserDataL3TssFraudInvestigatorFiRoleUsername =
             "userDataL3TssFraudInvestigatorFiRoleUsername";
 
+    public static final String sUserDataL1CssInvestigatorUsername =
+            "userDataL1CssInvestigatorUsername";
+    public static final String sUserDataL1CssSupervisorUsername =
+            "userDataL1CssSupervisorUsername";
+
+    public static final String sUserDataL1CssTraineeUsername =
+            "userDataL1CssTraineeUsername";
+
+    public static final String sUserDataL2CssInvestigatorUsername =
+            "userDataL2CssInvestigatorUsername";
+
+    public static final String sUserDataL2CssSupervisorUsername =
+            "userDataL2CssSupervisorUsername";
+
+    public static final String sUserDataL2CssTraineeUsername =
+            "userDataL2CssTraineeUsername";
+
+    public static final String sUserDataL3CssSanctionsInvestigatorUsername =
+            "userDataL3CssSanctionsInvestigatorUsername";
+    public static final String sUserDataL3CssSupervisorUsername =
+            "userDataL3CssSupervisorUsername";
+
+    public static final String sUserDataL3CssSanctionsTraineeUserName =
+            "userDataL3CssSanctionsTraineeUserName";
+
+    public static final String sUserDataL3CssKycInvestigatorUsername =
+            "userDataL3CssKycInvestigatorUsername";
+
+    public static final String sUserDataL3CssKycSanctionsTraineeUsername =
+            "userDataL3CssKycSanctionsTraineeUsername";
+
+    public static final String sUserDataCssInternationalUnitInvestigatorUsername =
+            "userDataCssInternationalUnitInvestigatorUsername";
+
+    public static final String sUserDataCssInternationalUnitInvestigatorCnUsername =
+            "userDataCssInternationalUnitInvestigatorCnUsername";
+
+    public static final String sUserDataCssInternationalUnitInvestigatorEmpCnUsername =
+            "userDataCssInternationalUnitInvestigatorEmpCnUsername";
+
+    public static final String sUserDataL1CssInvestigatorDkGroupUsername =
+            "userDataL1CssInvestigatorDkGroupUsername";
+
+    public static final String sUserDataL1CssSupervisorDkGroupUsername =
+            "userDataL1CssSupervisorDkGroupUsername";
+
+    public static final String sUserDataL1CssTraineeDkGroupUsername =
+            "userDataL1CssTraineeDkGroupUsername";
+
+    public static final String sUserDataL1CssInvestigatorEmpDkGroupUsername =
+            "userDataL1CssInvestigatorEmpDkGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorDkGroupUsername =
+            "userDataL2CssInvestigatorDkGroupUsername";
+
+    public static final String sUserDataL2CssSupervisorDkGroupUsername =
+            "userDataL2CssSupervisorDkGroupUsername";
+
+    public static final String sUserDataL2CssTraineeDkGroupUsername =
+            "userDataL2CssTraineeDkGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorEmpDkGroupUsername =
+            "userDataL2CssInvestigatorEmpDkGroupUsername";
+
+    public static final String sUserDataL3CssSanctionsInvestigatorDkGroupUsername =
+            "userDataL3CssSanctionsInvestigatorDkGroupUsername";
+
+    public static final String sUserDataL3CssSupervisorDkGroupUsername =
+            "userDataL3CssSupervisorDkGroupUsername";
+
+    public static final String sUserDataL3CssSanctionTraineeDkGroupUserName =
+            "userDataL3CssSanctionTraineeDkGroupUserName";
+
+    public static final String sUserDataL3CssSanctionInvestigatorEmpDkGroupUsername =
+            "userDataL3CssSanctionInvestigatorEmpDkGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorDkGroupUsername =
+            "userDataL3CssKycInvestigatorDkGroupUsername";
+
+    public static final String sUserDataL3CssKycSanctionTraineeDkGroupUsername =
+            "userDataL3CssKycSanctionsTraineeDkGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorEmpDkGroupUsername =
+            "userDataL3CssKycInvestigatorEmpDkGroupUsername";
+
+    public static final String sUserDataL1CssInvestigatorSeGroupUsername =
+            "userDataL1CssInvestigatorSeGroupUsername";
+
+    public static final String sUserDataL1CssSupervisorSeGroupUsername =
+            "userDataL1CssSupervisorSeGroupUsername";
+
+    public static final String sUserDataL1CssTraineeSeGroupUsername =
+            "userDataL1CssTraineeSeGroupUsername";
+
+    public static final String sUserDataL1CssInvestigatorEmpSeGroupUsername =
+            "userDataL1CssInvestigatorEmpSeGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorSeGroupUsername =
+            "userDataL2CssInvestigatorSeGroupUsername";
+
+    public static final String sUserDataL2CssSupervisorSeGroupUsername =
+            "userDataL2CssSupervisorSeGroupUsername";
+
+    public static final String sUserDataL2CssTraineeSeGroupUsername =
+            "userDataL2CssTraineeSeGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorEmpSeGroupUsername =
+            "userDataL2CssInvestigatorEmpSeGroupUsername";
+
+    public static final String sUserDataL3CssSanctionsInvestigatorSeGroupUsername =
+            "userDataL3CssSanctionsInvestigatorSeGroupUsername";
+
+    public static final String sUserDataL3CssSupervisorSeGroupUsername =
+            "userDataL3CssSupervisorSeGroupUsername";
+
+    public static final String sUserDataL3CssSanctionTraineeSeGroupUserName =
+            "userDataL3CssSanctionTraineeSeGroupUserName";
+
+    public static final String sUserDataL3CssSanctionInvestigatorEmpSeGroupUsername =
+            "userDataL3CssSanctionInvestigatorEmpSeGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorSeGroupUsername =
+            "userDataL3CssKycInvestigatorSeGroupUsername";
+
+    public static final String sUserDataL3CssKycSanctionTraineeSeGroupUsername =
+            "userDataL3CssKycSanctionTraineeSeGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorEmpSeGroupUsername =
+            "userDataL3CssKycInvestigatorEmpSeGroupUsername";
+
+    public static final String sUserDataL1CssInvestigatorGbGroupUsername =
+            "userDataL1CssInvestigatorGbGroupUsername";
+
+    public static final String sUserDataL1CssSupervisorGbGroupUsername =
+            "userDataL1CssSupervisorGbGroupUsername";
+
+    public static final String sUserDataL1CssTraineeGbGroupUsername =
+            "userDataL1CssTraineeGbGroupUsername";
+
+    public static final String sUserDataL1CssInvestigatorEmpGbGroupUsername =
+            "userDataL1CssInvestigatorEmpGbGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorGbGroupUsername =
+            "userDataL2CssInvestigatorGbGroupUsername";
+
+    public static final String sUserDataL2CssSupervisorGbGroupUsername =
+            "userDataL2CssSupervisorGbGroupUsername";
+
+    public static final String sUserDataL2CssTraineeGbGroupUsername =
+            "userDataL2CssTraineeGbGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorEmpGbGroupUsername =
+            "userDataL2CssInvestigatorEmpGbGroupUsername";
+
+    public static final String sUserDataL3CssSanctionsInvestigatorGbGroupUsername =
+            "userDataL3CssSanctionsInvestigatorGbGroupUsername";
+
+    public static final String sUserDataL3CssSupervisorGbGroupUsername =
+            "userDataL3CssSupervisorGbGroupUsername";
+
+    public static final String sUserDataL3CssSanctionTraineeGbGroupUserName =
+            "userDataL3CssSanctionTraineeGbGroupUserName";
+
+    public static final String sUserDataL3CssSanctionInvestigatorEmpGbGroupUsername =
+            "userDataL3CssSanctionInvestigatorEmpGbGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorGbGroupUsername =
+            "userDataL3CssKycInvestigatorGbGroupUsername";
+
+    public static final String sUserDataL3CssKycSanctionsTraineeGbGroupUsername =
+            "userDataL3CssKycSanctionsTraineeGbGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorEmpGbGroupUsername =
+            "userDataL3CssKycInvestigatorEmpGbGroupUsername";
+
+    // CSS user roles FI group
+    public static final String sUserDataL1CssInvestigatorFiGroupUsername =
+            "userDataL1CssInvestigatorFiGroupUsername";
+
+    public static final String sUserDataL1CssSupervisorFiGroupUsername =
+            "userDataL1CssSupervisorFiGroupUsername";
+
+    public static final String sUserDataL1CssTraineeFiGroupUsername =
+            "userDataL1CssTraineeFiGroupUsername";
+
+    public static final String sUserDataL1CssInvestigatorEmpFiGroupUsername =
+            "userDataL1CssInvestigatorEmpFiGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorFiGroupUsername =
+            "userDataL2CssInvestigatorFiGroupUsername";
+
+    public static final String sUserDataL2CssSupervisorFiGroupUsername =
+            "userDataL2CssSupervisorFiGroupUsername";
+
+    public static final String sUserDataL2CssTraineeFiGroupUsername =
+            "userDataL2CssTraineeFiGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorEmpFiGroupUsername =
+            "userDataL2CssInvestigatorEmpFiGroupUsername";
+
+    public static final String sUserDataL3CssSanctionsInvestigatorFiGroupUsername =
+            "userDataL3CssSanctionsInvestigatorFiGroupUsername";
+
+    public static final String sUserDataL3CssSupervisorFiGroupUsername =
+            "userDataL3CssSupervisorFiGroupUsername";
+
+    public static final String sUserDataL3CssSanctionTraineeFiGroupUserName =
+            "userDataL3CssSanctionTraineeFiGroupUserName";
+
+    public static final String sUserDataL3CssSanctionInvestigatorEmpFiGroupUsername =
+            "userDataL3CssSanctionInvestigatorEmpFiGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorFiGroupUsername =
+            "userDataL3CssKycInvestigatorFiGroupUsername";
+
+    public static final String sUserDataL3CssKycSanctionsTraineeFiGroupUsername =
+            "userDataL3CssKycSanctionsTraineeFiGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorEmpFiGroupUsername =
+            "userDataL3CssKycInvestigatorEmpFiGroupUsername";
+
+    public static final String sUserDataL1CssInvestigatorNoGroupUsername =
+            "userDataL1CssInvestigatorNoGroupUsername";
+
+    public static final String sUserDataL1CssSupervisorNoGroupUsername =
+            "userDataL1CssSupervisorNoGroupUsername";
+
+    public static final String sUserDataL1CssTraineeNoGroupUsername =
+            "userDataL1CssTraineeNoGroupUsername";
+
+    public static final String sUserDataL1CssInvestigatorEmpNoGroupUsername =
+            "userDataL1CssInvestigatorEmpNoGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorNoGroupUsername =
+            "userDataL2CssInvestigatorNoGroupUsername";
+
+    public static final String sUserDataL2CssSupervisorNoGroupUsername =
+            "userDataL2CssSupervisorNoGroupUsername";
+
+    public static final String sUserDataL2CssTraineeNoGroupUsername =
+            "userDataL2CssTraineeNoGroupUsername";
+
+    public static final String sUserDataL2CssInvestigatorEmpNoGroupUsername =
+            "userDataL2CssInvestigatorEmpNoGroupUsername";
+
+    public static final String sUserDataL3CssSanctionInvestigatorNoGroupUsername =
+            "userDataL3CssSanctionInvestigatorNoGroupUsername";
+
+    public static final String sUserDataL3CssSanctionSupervisorNoGroupUsername =
+            "userDataL3CssSanctionSupervisorNoGroupUsername";
+
+    public static final String sUserDataL3CssSanctionTraineeNoGroupUserName =
+            "userDataL3CssSanctionTraineeNoGroupUserName";
+
+    public static final String sUserDataL3CssSanctionInvestigatorEmpNoGroupUsername =
+            "userDataL3CssSanctionInvestigatorEmpNoGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorNoGroupUsername =
+            "userDataL3CssKycInvestigatorNoGroupUsername";
+
+    public static final String sUserDataL3CssKycSanctionsTraineeNoGroupUsername =
+            "userDataL3CssKycSanctionsTraineeNoGroupUsername";
+
+    public static final String sUserDataL3CssKycInvestigatorEmpNoGroupUsername =
+            "userDataL3CssKycInvestigatorEmpNoGroupUsername";
+
+    public static final String sUserDataLostEmailManagerUsername =
+            "userDataLostEmailManagerUsername";
+
+    public static final String sUserDataLostEmailManagerFiGroupUsername =
+            "userDataLostEmailManagerFiGroupUsername";
+
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
     public static final String sMqUsername = "MqUsername";
     public static final String sMqHostname = "MqHostname";

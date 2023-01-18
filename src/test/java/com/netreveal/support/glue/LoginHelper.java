@@ -391,6 +391,283 @@ public class LoginHelper {
             case "tss sepa all level investigator":
                 loginPage.loginToNetReveal(Config.getUserDataTssSepaAllLevelInvestigatorUsername());
                 break;
+                //   CSS user roles
+            case "l1 css investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvesigatorUsername());
+                break;
+            case "l1 css supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssSupervisorUsername());
+                break;
+            case "l1 css trainee":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssTraineeUsername());
+                break;
+            case "l2 css investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorUsername());
+                break;
+            case "l2 css supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssSupervisorUsername());
+                break;
+            case "l2 css trainee":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssTraineeUsername());
+                break;
+            case "l3 css sanction investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionInvestigatorUsername());
+                break;
+            case "l3 css supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSupervisorUsername());
+                break;
+            case "l3 css sanction trainee":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionTraineeUsername());
+                break;
+            case "l3 css kyc investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorUsername());
+                break;
+            case "l3 css kyc trainee":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycTraineeUsername());
+                break;
+                //  International and CN CSS roles:
+            case "css international units investigator":
+                loginPage.loginToNetReveal(Config.getUserDataCssInernationalUnitsInvestigatorUsername());
+                break;
+            case "css international units investigator cn":
+                loginPage.loginToNetReveal(Config.getUserDataCssInternationalUnitsInvestigatorCnUsername());
+                break;
+            case "css international units investigator emp cn":
+                loginPage.loginToNetReveal(Config.getUserDataCssInernationalUnitsInvestigatorEmpCnUsername());
+                break;
+                //   CSS roles for DK group
+            case "l1 css investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorDkGroupUsername());
+                break;
+            case "l1 css supervisor dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssSupervisorDkGroupUsername());
+                break;
+            case "l1 css trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssTraineeDkGroupUsername());
+                break;
+            case "l1 css investigator emp dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorEmpDkGroupUsername());
+                break;
+            case "l2 css investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorDkGroupUsername());
+                break;
+            case "l2 css supervisor dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssSupervisorDkGroupUsername());
+                break;
+            case "l2 css trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssTraineeDkGroupUsername());
+                break;
+            case "l2 css investigator emp dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorEmpDkGroupUsername());
+                break;
+            case "l3 css sanction investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionsInvestigatorDkGroupUsername());
+                break;
+            case "l3 css supervisor dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSupervisorDkGroupUsername());
+                break;
+            case "l3 css sanction trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionTraineeDkGroupUserName());
+                break;
+            case "l3 css sanction investigator emp dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionInvestigatorEmpDkGroupUsername());
+                break;
+            case "l3 css kyc investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorDkGroupUsername());
+                break;
+            case "l3 css kyc sanction trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycSanctionTraineeDkGroupUsername());
+                break;
+            case "l3 css kyc investigator emp dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorEmpDkGroupUsername());
+                break;
+                //   CSS roles for SE group
+            case "l1 css investigator se group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorSeGroupUsername());
+                break;
+            case "l1 css supervisor se group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssSupervisorSeGroupUsername());
+                break;
+            case "l1 css trainee se group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssTraineeSeGroupUsername());
+                break;
+            case "l1 css investigator emp se group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorEmpSeGroupUsername());
+                break;
+            case "l2 css investigator se group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorSeGroupUsername());
+                break;
+            case "l2 css supervisor se group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssSupervisorSeGroupUsername());
+                break;
+            case "l2 css trainee se group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssTraineeSeGroupUsername());
+                break;
+            case "l2 css investigator emp se group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorEmpSeGroupUsername());
+                break;
+            case "l3 css sanction investigator se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionsInvestigatorSeGroupUsername());
+                break;
+            case "l3 css supervisor se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSupervisorSeGroupUsername());
+                break;
+            case "l3 css sanction trainee se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionTraineeSeGroupUserName());
+                break;
+            case "l3 css sanction investigator emp se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionInvestigatorEmpSeGroupUsername());
+                break;
+            case "l3 css kyc investigator se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorSeGroupUsername());
+                break;
+            case "l3 css kyc sanction trainee se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycSanctionTraineeSeGroupUsername());
+                break;
+            case "l3 css kyc investigator emp se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorEmpSeGroupUsername());
+                break;
+            case "l1 css investigator gd group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorGbGroupUsername());
+                break;
+            case "l1 css supervisor gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssSupervisorGbGroupUsername());
+                break;
+            case "l1 css trainee gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssTraineeGbGroupUsername());
+                break;
+            case "l1 css investigator emp gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorEmpGbGroupUsername());
+                break;
+            case "l2 css investigator gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorGbGroupUsername());
+                break;
+            case "l2 css supervisor gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssSupervisorGbGroupUsername());
+                break;
+            case "l2 css trainee gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssTraineeGbGroupUsername());
+                break;
+            case "l2 css investigator emp gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorEmpGbGroupUsername());
+                break;
+            case "l3 cs sanction investigator gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionsInvestigatorGbGroupUsername());
+                break;
+            case "l3 css supervisor gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSupervisorGbGroupUsername());
+                break;
+            case "l3 css sanction trainee gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionTraineeGbGroupUserName());
+                break;
+            case "l3 css sanction investigator emp gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionInvestigatorEmpGbGroupUsername());
+                break;
+            case "l3 css kyc investigator gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorGbGroupUsername());
+                break;
+            case "l3 css kyc sanction trainee gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycSanctionsTraineeGbGroupUsername());
+                break;
+            case "l3 css kyc investigator emp gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorEmpGbGroupUsername());
+                break;
+            case "l1 css investigator fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorFiGroupUsername());
+                break;
+            case "l1 css supervisor fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssSupervisorFiGroupUsername());
+                break;
+            case "l1 css trainee fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssTraineeFiGroupUsername());
+                break;
+            case "l1 css investigator emp fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorEmpFiGroupUsername());
+                break;
+            case "l2 css investigator fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorFiGroupUsername());
+                break;
+            case "l2 css supervisor fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssSupervisorFiGroupUsername());
+                break;
+            case "l2 css trainee fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssTraineeFiGroupUsername());
+                break;
+            case "l2 css investigator emp fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorEmpFiGroupUsername());
+                break;
+            case "l3 css sanction investigator fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionsInvestigatorFiGroupUsername());
+                break;
+            case "l3 css supervisor fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSupervisorFiGroupUsername());
+                break;
+            case "l3 css sanction trainee fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionTraineeFiGroupUserName());
+                break;
+            case "l3 css sanction investigator emp fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionInvestigatorEmpFiGroupUsername());
+                break;
+            case "l3 css kyc investigator fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorFiGroupUsername());
+                break;
+            case "l3 css kyc sanction trainee fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycSanctionsTraineeFiGroupUsername());
+                break;
+            case "l3 css kyc investigator emp fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorEmpFiGroupUsername());
+                break;
+            case "l1 css investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorNoGroupUsername());
+                break;
+            case "l1 css supervisor no group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssSupervisorNoGroupUsername());
+                break;
+            case "l1 css trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssTraineeNoGroupUsername());
+                break;
+            case "l1 css investigator emp no group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorEmpNoGroupUsername());
+                break;
+            case "l2 css investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorNoGroupUsername());
+                break;
+            case "l2 css supervisor no group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssSupervisorNoGroupUsername());
+                break;
+            case "l2 css trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssTraineeNoGroupUsername());
+                break;
+            case "l2 css investigator emp no group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorEmpNoGroupUsername());
+                break;
+            case "l3 css sanction investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionInvestigatorNoGroupUsername());
+                break;
+            case "l3 css sanction supervisor no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionSupervisorNoGroupUsername());
+                break;
+            case "l3 css sanction trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionTraineeNoGroupUserName());
+                break;
+            case "l3 css sanction investigator emp no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionInvestigatorEmpNoGroupUsername());
+                break;
+            case "l3 css kyc investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorNoGroupUsername());
+                break;
+            case "l3 css kyc sanction trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycSanctionsTraineeNoGroupUsername());
+                break;
+            case "l3 css kyc investigator emp no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorEmpNoGroupUsername());
+                break;
+            case "css lost email manager":
+                loginPage.loginToNetReveal(Config.getUserDataLostEmailManagerUsername());
+                break;
+            case "css lost email manager fi group":
+                loginPage.loginToNetReveal(Config.getUserDataLostEmailManagerFiGroupUsername());
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
                 break;
