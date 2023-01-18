@@ -572,6 +572,51 @@ public class LoginHelper {
             case "l3 css kyc investigator emp gb group":
                 loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorEmpGbGroupUsername());
                 break;
+            case "l1 css investigator fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorFiGroupUsername());
+                break;
+            case "l1 css supervisor fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssSupervisorFiGroupUsername());
+                break;
+            case "l1 css trainee fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssTraineeFiGroupUsername());
+                break;
+            case "l1 css investigator emp fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL1CssInvestigatorEmpFiGroupUsername());
+                break;
+            case "l2 css investigator fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorFiGroupUsername());
+                break;
+            case "l2 css supervisor fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssSupervisorFiGroupUsername());
+                break;
+            case "l2 css trainee fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssTraineeFiGroupUsername());
+                break;
+            case "l2 css investigator emp fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL2CssInvestigatorEmpFiGroupUsername());
+                break;
+            case "l3 css sanction investigator fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionsInvestigatorFiGroupUsername());
+                break;
+            case "l3 css supervisor fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSupervisorFiGroupUsername());
+                break;
+            case "l3 css sanction trainee fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionTraineeFiGroupUserName());
+                break;
+            case "l3 css sanction investigator emp fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssSanctionInvestigatorEmpFiGroupUsername());
+                break;
+            case "l3 css kyc investigator fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorFiGroupUsername());
+                break;
+            case "l3 css kyc sanction trainee fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycSanctionsTraineeFiGroupUsername());
+                break;
+            case "l3 css kyc investigator emp fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3CssKycInvestigatorEmpFiGroupUsername());
+                break;
             default:
                 loginPage.loginToNetReveal(userName.toLowerCase());
                 break;
