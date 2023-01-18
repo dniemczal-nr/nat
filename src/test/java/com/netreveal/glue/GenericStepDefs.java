@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
 import io.cucumber.java.en.Given;
@@ -2190,16 +2191,38 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
-    @When("^I select multiple available checkbox on All Alerts Page$")
-    public void iSelectMultipleAvailableCheckboxOnAllAlertsPage() {
-        String xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
-                + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]";
-        waits.waitForElementVisibility(By.xpath(xpath));
-        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
-        String xpath2 = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
-                + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]";
-        waits.waitForElementVisibility(By.xpath(xpath2));
-        waits.waitForElementToBeClickableAndClick(By.xpath(xpath2));
+    @When("^I select and remember multiple available checkbox on All Alerts Page$")
+    public void iSelectAndRememberMultipleAvailableCheckboxOnAllAlertsPage() {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedAlertCheckbox();
+        allAlertsPage.selectSecondNotLockedAlertCheckbox();
+    }
+
+    @When("I select {string} from mass Key Actions dropdown on on All Alerts Page")
+    public void iSelectFromMassKeyActionsDropdownOnAllAlertsPage(String alertType) {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectOptionFromMassActionDropdown(alertType);
+    }
+
+    @When("I continue mass action choosing action {string} and reason {string} on All Alerts Page")
+    public void iContinueMassActionChoosingActionAndReasonOnAllAlertsPage(String action, String reason) {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectActionOnMassActionPopup(action);
+        allAlertsPage.fillCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("BEAST"));
+        allAlertsPage.clickSaveOnMassActionPopup();
+        allAlertsPage.clickSave();
+    }
+
+    @Then("I assert that I cannot see action {string} to choose on Mass Action popup on All Alerts Page")
+    public void iAssertThatICannotSeeActionToChooseOnMassActionPopupOnAllAlertsPage(String action) {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Assert.assertFalse(allAlertsPage.isActionPresentedOnMassActionPopup(action));
+    }
+
+    @Then("I assert that I can see action {string} to choose on Mass Action popup on All Alerts Page")
+    public void iAssertThatICanSeeActionToChooseOnMassActionPopupOnAllAlertsPage(String action) {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Assert.assertTrue(allAlertsPage.isActionPresentedOnMassActionPopup(action));
     }
 
     @When("^I click element by text: \"(.*)\"$")

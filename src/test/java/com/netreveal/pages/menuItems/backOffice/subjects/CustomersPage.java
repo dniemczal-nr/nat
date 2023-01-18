@@ -121,8 +121,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         expandSupplementaryAttributesLabel();
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
-        utils.selectElementByVisibleText(customerTypeSelect, customerType);
-        utils.selectElementByVisibleText(customerCategorySelect, customerCategoryType);
+        utils.chooseValueFromSelectDropdown(customerTypeSelect, customerType);
+        utils.chooseValueFromSelectDropdown(customerCategorySelect, customerCategoryType);
         searchButton.click();
     }
 
@@ -132,9 +132,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         expandSupplementaryAttributesLabel();
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
-        utils.selectElementByVisibleText(customerTypeSelect, customerType);
-        utils.selectElementByVisibleText(partnerTypeSelect, partnerType);
-        utils.selectElementByVisibleText(customerCategorySelect, customerCategoryType);
+        utils.chooseValueFromSelectDropdown(customerTypeSelect, customerType);
+        utils.chooseValueFromSelectDropdown(partnerTypeSelect, partnerType);
+        utils.chooseValueFromSelectDropdown(customerCategorySelect, customerCategoryType);
         searchButton.click();
     }
 
@@ -144,9 +144,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         expandSupplementaryAttributesLabel();
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
-        utils.selectElementByVisibleText(customerTypeSelect, customerType);
-        utils.selectElementByVisibleText(partnerTypeSelect, partnerType);
-        utils.selectElementByVisibleText(organizationUnitSelect, organizationUnit);
+        utils.chooseValueFromSelectDropdown(customerTypeSelect, customerType);
+        utils.chooseValueFromSelectDropdown(partnerTypeSelect, partnerType);
+        utils.chooseValueFromSelectDropdown(organizationUnitSelect, organizationUnit);
         searchButton.click();
     }
 
@@ -155,7 +155,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         expandSupplementaryAttributesLabel();
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
-        utils.selectElementByVisibleText(partnerTypeSelect, partnerType);
+        utils.chooseValueFromSelectDropdown(partnerTypeSelect, partnerType);
         searchButton.click();
     }
 

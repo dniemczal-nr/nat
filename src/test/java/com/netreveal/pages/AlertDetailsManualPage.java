@@ -345,7 +345,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1]")
     private WebElement firstDeleteTrashIcon;
 
-    @FindBy(xpath = "(//img[contains(@alt,'Remove Document')])[1]")
+    @FindBy(xpath = "(//img[contains(@title,'Remove')])[1]")
     private WebElement firstWlmBatchDeleteTrashIcon;
 
     @FindBy(xpath = "(//img[contains(@alt,'Delete')])[1]")
@@ -962,7 +962,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void navigateToWlmBatchTab(String tabName) {
-        String path = "//div[contains(@id,'WLM_BatchMatchResult')]//a[contains(@id,'" + tabName + "')]";
+        String path = "//div[contains(@id,'MatchResult')]//a[contains(@id,'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1804,11 +1804,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void attachWlmBatchDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
-            File file = new File("TestFiles/attachments/BEAST.png");
+            String fileName = "BEAST.jpg";
+            String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
+            scenarioDataContainer.putValue("documentName", uniqueText);
+            File file = new File("TestFiles/attachments/" + fileName + "");
             String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//label[contains(@name,'Attach')]/input"));
-            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-            addFile.sendKeys(absolutePath);
+            uploadFileButton.sendKeys(absolutePath);
+            attachedDocumentComment.sendKeys(uniqueText);
             waits.waitForElementToBeClickableAndClick(saveButton);
         }
     }

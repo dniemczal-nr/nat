@@ -221,7 +221,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
                 switch (field) {
                     case "Type/Sub-Type":
                         waits.waitForElementVisibility(typeSubTypeDropDown);
-                        utils.selectElementByVisibleText(typeSubTypeDropDown, myAlerts.getTypeSubType());
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, myAlerts.getTypeSubType());
                         break;
                     case "Alert ID":
                         waits.waitForElementVisibility(searchAlertId);

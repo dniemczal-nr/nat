@@ -350,9 +350,19 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void selectElementByVisibleText(WebElement elementDropdown, String value) {
+    public void chooseValueFromSelectDropdown(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
+    }
+
+    public boolean isValueAvailableOnSelectDropdown(WebElement elementDropdown, String value) {
+        Select dropdown = new Select(elementDropdown);
+        try {
+            dropdown.selectByVisibleText(value);
+            return true;
+        } catch (NoSuchElementException ex) {
+            return false;
+        }
     }
 
     public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
@@ -369,6 +379,16 @@ public class Utils extends BasePage<Utils> {
                 break;
             }
         }
+    }
+
+    public void chooseValueFromAnyDropdown(WebElement dropdownElement, By byElement) {
+        waits.waitForElementToBeClickableAndClick(dropdownElement);
+        waits.waitForElementToBeClickableAndClick(byElement);
+    }
+
+    public void chooseValueFromAnyDropdown(WebElement dropdownElement, WebElement elementToChoose) {
+        waits.waitForElementToBeClickableAndClick(dropdownElement);
+        waits.waitForElementToBeClickableAndClick(elementToChoose);
     }
 
     public void clickElementUntilIsPresented(WebElement webElement) {

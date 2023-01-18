@@ -58,6 +58,31 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillWlmViewSearchCriteria(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.clickSearch();
+    }
+
+    @When("^I apply the following filters in WLM result view on All Alerts:$")
+    public void iApplyTheFollowingFiltersInWlmResultViewOnAllAlerts(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.applyFiltersToWlmResultView(simpleSupport.getAllAlerts(), list);
+    }
+
+    @When("^I change search view to \"(.*)\" on All Alerts Page$")
+    public void iChangeViewToGenericOnAllAlertsPage(String view) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.changeSearchView(view);
+    }
+
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from all alerts$")
     public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromAllAlerts(String column) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -1484,6 +1509,7 @@ public class GroupWorkStepDefs {
     public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmBatchAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.attachWlmBatchDocumentIfThereIsNoAttachmentAdded();
+        alertDetailsManualPage.clickSave();
     }
 
     @When("^I attach document if there is no attachment added on WLM SL Alert Details Page$")
