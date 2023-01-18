@@ -360,7 +360,6 @@ public class Constants {
     public static final String sUserDataL3CssKycInvestigatorEmpDkGroupUsername =
             "userDataL3CssKycInvestigatorEmpDkGroupUsername";
 
-
     public static final String sUserDataL1CssInvestigatorSeGroupUsername =
             "userDataL1CssInvestigatorSeGroupUsername";
 
