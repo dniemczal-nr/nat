@@ -85,7 +85,7 @@ Feature: 26 Case Details Screen
   @Disclosures
   @CreateDisclosure
   @Functional
-  Scenario: 26-10 Verify that logged user can Create 'NORDEA' type disclousure action on S&P case (Under Investigation -> Disclosure Determined)
+  Scenario: 26-12 Verify that logged user can Create 'NORDEA' type disclousure action on S&P case (Under Investigation -> Disclosure Determined)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
@@ -120,7 +120,7 @@ Feature: 26 Case Details Screen
     @Disclosures
     @CreateDisclosure
     @Functional
-  Scenario Outline: 26-11 Verify that logged user can't perform Create 'NORDEA' type disclousure action on AML case with <Status> status
+  Scenario Outline: 26-13 Verify that logged user can't perform Create 'NORDEA' type disclousure action on AML case with <Status> status
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
