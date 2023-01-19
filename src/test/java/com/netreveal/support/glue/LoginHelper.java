@@ -182,6 +182,22 @@ public class LoginHelper {
             case "l3 fraud trainee role":
                 loginPage.loginToNetReveal(Config.getUserDataL3FraudTraineeRoleUsername());
                 break;
+            case "l3 trade finance supervisor":
+                loginPage.loginToNetReveal(Config.getUserDataL3TradeFinanceSupervisorUsername());
+                break;
+            case "l3 nim trainee":
+                loginPage.loginToNetReveal(Config.getUserDataL3NimTraineeUsername());
+                break;
+            case "l3 trade finance trainee":
+                loginPage.loginToNetReveal(Config.getUserDataL3TradeFinanceTraineeUsername());
+                break;
+            case "l3 nim investigator":
+                loginPage.loginToNetReveal(Config.getUserDataL3NimInvestigatorUsername());
+                break;
+            case "l3 trade finance investigator":
+                loginPage.loginToNetReveal(Config.getUerDataL3TradeFinanceInvestigatorUsername());
+                break;
+
                 // DK
             case "l1 tss investigator dk group":
                 loginPage.loginToNetReveal(Config.getUserDataL1TssInvestigatorDkGroupUsername());
@@ -216,6 +232,25 @@ public class LoginHelper {
             case "l3 tss supervisor dk group":
                 loginPage.loginToNetReveal(Config.getUserDataL3TssSupervisorDkGroupUsername());
                 break;
+            case "l3 tss trade finance supervisor dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceSupervisorDkGroupUsername());
+                break;
+            case "l3 tss nim trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssNimTraineeDkGroupUsername());
+                break;
+            case "l3 tss trade finance trainee dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceTraineeDkGroupUsername());
+                break;
+            case "l3 tss nim trainee dk grop":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssNimTraineeDkGroupUsername());
+                break;
+            case "l3 tss nim investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssNimInvestigatorDkGroupUsername());
+                break;
+            case "l3 tss trade finance investigator dk group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceInvestigatorDkGroupUsername());
+                break;
+
                 // SE
             case "l3 tss sanction investigator se group":
                 loginPage.loginToNetReveal(Config.getUserDataL3TssSanctionInvestigatorSeGroupUsername());
@@ -240,6 +275,15 @@ public class LoginHelper {
                 break;
             case "l3 tss trainee se role":
                 loginPage.loginToNetReveal(Config.getUserDataL3TraineeNordeaBankSwedenRoleUsername());
+                break;
+            case "l3 tss trade finance supervisor se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceSupervisorSeGroupUsername());
+                break;
+            case "l3 tss trade finance trainee se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceTraineeSeGroupUsername());
+                break;
+            case "l3 tss trade finance investigator se group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceInvestigatorSeGroupUsername());
                 break;
                 // NO
             case "l1 tss investigator no group":
@@ -268,6 +312,15 @@ public class LoginHelper {
                 break;
             case "l3 tss supervisor no group":
                 loginPage.loginToNetReveal(Config.getUserDataL3TssSupervisorNoGroupUsername());
+                break;
+            case "l3 tss trade finance supervisor no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceSupervisorNoGroupUsername());
+                break;
+            case "l3 tss trade finance trainee no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceTraineeNoGroupUsername());
+                break;
+            case "l3 tss trade finance investigator no group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceInvestigatorNoGroupUsername());
                 break;
                 // GB
             case "l1 tss investigator gb group":
@@ -303,6 +356,15 @@ public class LoginHelper {
             case "l3 trainee nordea bank london":
                 loginPage.loginToNetReveal(Config.getUserDataL3TraineeNordeaBankLondonRoleUsername());
                 break;
+            case "l3 tss trade finance supervisor gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceSupervisorGbGroupUsername());
+                break;
+            case "l3 tss trade finance trainee gb group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceTraineeGbGroupUsername());
+                break;
+            case "l3 tss trade finance investigator gb group":
+                loginPage.loginToNetReveal(Config.geUserDataL3TssTradeFinanceInvestigatorGbGroupUsername());
+                break;
                 // FI
             case "l3 tss fraud investigator fi group":
                 loginPage.loginToNetReveal(Config.getUserDataL3TssFraudInvestigatorFiGroupUsername());
@@ -312,6 +374,15 @@ public class LoginHelper {
                 break;
             case "l3 tss trainee fi role":
                 loginPage.loginToNetReveal(Config.getUserDataL3TraineeNordeaBankFinlandRoleUsername());
+                break;
+            case "l3 tss trade finance supervisor fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceSupervisorFiGroupUsername());
+                break;
+            case "l3 tss trade finance trainee fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceTraineeFiGroupUsername());
+                break;
+            case "l3 tss trade finance investigator fi group":
+                loginPage.loginToNetReveal(Config.getUserDataL3TssTradeFinanceInvestigatorFiGroupUsername());
                 break;
                 // WLM Reporting
             case "wlm reporting administration nordea group":
