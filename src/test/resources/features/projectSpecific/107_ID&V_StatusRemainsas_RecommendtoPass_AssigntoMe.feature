@@ -36,4 +36,4 @@ Feature: Project Specific - 107 - ID&V Workflows: Status Remains as 'Recommend t
 
     Examples:
       | user               | id | performed by       |
-      | test-cddsupervisor |    | test cddsupervisor |
+      | test-cddsupervisor | C% | test cddsupervisor |
