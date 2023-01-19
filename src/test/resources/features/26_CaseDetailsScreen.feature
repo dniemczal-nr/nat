@@ -91,7 +91,7 @@ Feature: 26 Case Details Screen
     And I open menu item: "My Work->My Cases->Create Case"
     And I create a new case with the following data:
       | field             | value               |
-      | Name              | AutoTestCase[26-10] |
+      | Name              | AutoTestCase[26-12] |
       | Description       | desc                |
       | Type/Sub-Type     | Sanctions & PEP     |
       | Organization Unit | Nordea Bank Finland |
@@ -102,7 +102,7 @@ Feature: 26 Case Details Screen
     And I create disclosure with following data on Create Disclosure screen:
       | field                     | value               |
       | Script                    | Case Narrative      |
-      | Explanation / Description | AutoTestDisc[26-10] |
+      | Explanation / Description | AutoTestDisc[26-12] |
     Then I assert that the case is in status "Disclosure Determined" on Case Details screen
     When I click on link with text: "Case Details"
     Then I assert that case description is equal to "AutoTestDisc[26-10]" on Case Details screen
