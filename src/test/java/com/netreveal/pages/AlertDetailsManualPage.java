@@ -11,7 +11,10 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
@@ -21,6 +24,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
     private WebElement alertStatus;
+
+    @FindBy(xpath = "//a[@data-toggle='tab' and contains(@id,'AuditLog')]")
+    private WebElement auditLogsTabInAlertDetailsScreen;
+
+    @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-right')]")
+    private WebElement nextPageArrowInAuditLogTab;
+
+    @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-left')]")
+    private WebElement previousPageArrowInAuditLogTab;
 
     @FindBy(xpath = "(//td[contains(@class, 'datepicker-today')])[1]")
     private WebElement todayHighlightedCalendarDayButton;
@@ -476,6 +488,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close as Suspicious')]")
     private WebElement closeAsSuspiciousKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Fail')]")
+    private WebElement failActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Passed')]")
+    private WebElement passedActionButton;
 
     @FindBy(xpath = "//label[contains(text(),'Get next alert')]")
     private WebElement getNextAlertCheckbox;
@@ -1345,6 +1363,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstNotificationRow);
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isActionButtonPresented(String actionName) {
+        String actionButtonXpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'"
+                + actionName + "')]";
+        By actionButton = By.xpath(actionButtonXpath);
+        return utils.isElementPresent(actionButton);
     }
 
     public boolean isRememberedCustomerPresent() {
@@ -2334,4 +2359,62 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String path = "//td[contains(text(),'" + status + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
+
+    public boolean goToNextPageInAuditLogTabIfExists() {
+        boolean nextPageArrowInAuditLogExists = utils.isElementPresent(nextPageArrowInAuditLogTab);
+        if (nextPageArrowInAuditLogExists) {
+            nextPageArrowInAuditLogTab.click();
+        }
+        return nextPageArrowInAuditLogExists;
+    }
+
+    public void  storeAlertAuditLogEntries() {
+        List<Map<String, String>> listOfMaps = new ArrayList<>();
+
+        do {
+            waits.waitForProcessingToFinish(processingTable);
+            By auditLogRowsXpath = By.xpath("//table[contains(@id,'WLM_AuditLogs_New_EimInt_v')]"
+                    + "/tbody/tr[contains(@id,'WLM_AuditLogs')]");
+            List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
+
+            for (int i = 1; i <= auditLogRows.size(); i++) {
+                Map<String, String> map = new HashMap<>();
+
+                map.put("Action", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_actionDescription')])[" + i + "]")).getText());
+
+                map.put("Comment", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_comment')])[" + i + "]")).getText());
+
+                map.put("Performed By", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_performedBy')])[" + i + "]")).getText());
+
+                map.put("Reason", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_reason')])[" + i + "]")).getText());
+
+                map.put("Status", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'WLM_StatusName')])[" + i + "]")).getText());
+
+                listOfMaps.add(map);
+            }
+        }
+        while (goToNextPageInAuditLogTabIfExists());
+
+        scenarioDataContainer.putListOfMaps(listOfMaps);
+    }
+
+    public List<Map<String, String>> getStoredAlertAuditLogEntries() {
+        return scenarioDataContainer.getListOfMaps();
+    }
+
+    public void clickTabOnAlertDetailsScreen(String tab){
+        switch (tab) {
+            case "Audit Logs":
+                waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
+                break;
+            default:
+                break;
+        }
+    }
+
 }

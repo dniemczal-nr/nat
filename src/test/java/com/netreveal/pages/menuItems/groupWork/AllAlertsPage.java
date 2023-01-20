@@ -346,8 +346,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void applyFiltersToWlmResultView(AllAlerts allAlerts, List<Map<String, String>> mapList) {
-        waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
-        waits.waitForElementToBeClickableAndClick(resetResultViewButton);
+        resetResultView();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
             String value = aList.get("value");
@@ -822,9 +821,24 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void searchRememberedAlert() {
+        resetResultView();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
         searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
+    }
+
+    public void searchFirstRememberedAlert() {
+        resetResultView();
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("firstAvailableNotLockedAlertId"));
+    }
+
+    public void searchSecondRememberedAlert() {
+        resetResultView();
+        waits.waitForElementVisibility(searchAlertId);
+        searchAlertId.clear();
+        searchAlertId.sendKeys(scenarioDataContainer.getValue("secondAvailableNotLockedAlertId"));
     }
 
     public void clickSendEmailIcon() {
@@ -926,15 +940,20 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
-    public void selectFirstNotLockedAlertCheckbox(){
+    public void selectFirstNotLockedAlertCheckbox() {
         scenarioDataContainer.putValue("firstAvailableNotLockedAlertId", firstAvailableNotLockedAlertId.getText());
         waits.waitForElementVisibility(firstAvailableNotLockedAlertCheckbox);
         waits.waitForElementToBeClickableAndClick(firstAvailableNotLockedAlertCheckbox);
     }
 
-    public void selectSecondNotLockedAlertCheckbox(){
+    public void selectSecondNotLockedAlertCheckbox() {
         scenarioDataContainer.putValue("secondAvailableNotLockedAlertId", secondAvailableNotLockedAlertId.getText());
         waits.waitForElementVisibility(secondAvailableNotLockedAlertCheckbox);
         waits.waitForElementToBeClickableAndClick(secondAvailableNotLockedAlertCheckbox);
+    }
+
+    public void resetResultView() {
+        waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
+        waits.waitForElementToBeClickableAndClick(resetResultViewButton);
     }
 }

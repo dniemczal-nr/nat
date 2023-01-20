@@ -10,11 +10,15 @@ import com.netreveal.support.SimpleSupport;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.hamcrest.MatcherAssert;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.hamcrest.core.IsCollectionContaining.hasItem;
+import static org.hamcrest.core.IsCollectionContaining.hasItems;
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
@@ -81,6 +85,12 @@ public class GroupWorkStepDefs {
     public void iChangeViewToGenericOnAllAlertsPage(String view) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.changeSearchView(view);
+    }
+
+    @When("I reset result window on All Alerts Page")
+    public void iResetResultViewOnAllAlertsPage(String view) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.resetResultView();
     }
 
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from all alerts$")
@@ -503,6 +513,12 @@ public class GroupWorkStepDefs {
     public void iNavigateToTabOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.navigateToTab(tabName);
+    }
+
+    @When("^I navigate to \"(.*)\" tab on Alert Details screen on Alert Details Page$")
+    public void iNavigateToTabOnAlertDetailsScreenOnAlertDetailsPage(String tabName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickTabOnAlertDetailsScreen(tabName);
     }
 
     @When("^I navigate to \"(.*)\" tab on WLM Batch Alert Details Page$")
@@ -973,6 +989,12 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isNotificationPresent()).isTrue();
     }
 
+    @Then("I assert that Key Action {string} is present on Alert Details Page")
+    public void iAssertThatKeyActionIsPresentOnAlertDetailsPage(String actionName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isActionButtonPresented(actionName)).isTrue();
+    }
+
     @When("^I select first alert checkbox on All Alerts Page$")
     public void iSelectFirstAlertCheckboxOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -992,6 +1014,20 @@ public class GroupWorkStepDefs {
     public void iSearchRememberedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.searchRememberedAlert();
+        allAlertsPage.clickSearch();
+    }
+
+    @When("^I search first remembered Alert on All Alerts Page$")
+    public void iSearchFirstRememberedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchFirstRememberedAlert();
+        allAlertsPage.clickSearch();
+    }
+
+    @When("^I search second remembered Alert on All Alerts Page$")
+    public void iSearchSecondRememberedAlertOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchSecondRememberedAlert();
         allAlertsPage.clickSearch();
     }
 
@@ -1941,5 +1977,22 @@ public class GroupWorkStepDefs {
     public void iAssertThatRememberedAlertIsLinkedToTheCaseOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isAppropriateAlertIdPresent()).isTrue();
+    }
+
+    @When("I store all entries from Audit Logs tab on Alert Details Page")
+    public void iStoreAllEntriesFromAuditLogsTabOnAlertAuditLogPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.storeAlertAuditLogEntries();
+    }
+
+    @Then("^I assert that following keys and values are present among Audit Logs tab entries on Alert Details Page:$")
+    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnAlertAuditLogPage(DataTable dataTable) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+
+        Map<String, String> map = dataTable.asMap(String.class, String.class);
+        List<Map<String, String>> auditLogEntries = alertDetailsManualPage.getStoredAlertAuditLogEntries();
+
+        MatcherAssert.assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
+                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
     }
 }
