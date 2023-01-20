@@ -105,7 +105,7 @@ Feature: 26 Case Details Screen
       | Explanation / Description | AutoTestDisc[26-12] |
     Then I assert that the case is in status "Disclosure Determined" on Case Details screen
     When I click on link with text: "Case Details"
-    Then I assert that case description is equal to "AutoTestDisc[26-10]" on Case Details screen
+    Then I assert that case description is equal to "AutoTestDisc[26-12]" on Case Details screen
     When I click on link with text: "Content"
     And I click on link with text: "Disclosures"
     Then I assert that I can see following data in disclosures tab on Case Details screen
