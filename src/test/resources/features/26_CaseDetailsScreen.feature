@@ -76,3 +76,71 @@ Feature: 26 Case Details Screen
       | Disclosure Review     |
       | Reported              |
       | Reported/Closed       |
+
+  @26-12
+  @CSS
+  @Sanity
+  @Sanity26-12
+  @Positive
+  @Disclosures
+  @CreateDisclosure
+  @Functional
+  Scenario: 26-12 Verify that logged user can Create 'NORDEA' type disclousure action on S&P case (Under Investigation -> Disclosure Determined)
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create a new case with the following data:
+      | field             | value               |
+      | Name              | AutoTestCase[26-12] |
+      | Description       | desc                |
+      | Type/Sub-Type     | Sanctions & PEP     |
+      | Organization Unit | Nordea Bank Finland |
+    Then I assert that I see "CFG-20009 - Workflow action completed" success message
+    And I assert that the case is in status "Under Investigation" on Case Details screen
+    When In Key Actions section I click on "Create Disclosure" button on Case Details screen
+    And I click on link with text: "Continue"
+    And I create disclosure with following data on Create Disclosure screen:
+      | field                     | value               |
+      | Script                    | Case Narrative      |
+      | Explanation / Description | AutoTestDisc[26-12] |
+    Then I assert that the case is in status "Disclosure Determined" on Case Details screen
+    When I click on link with text: "Case Details"
+    Then I assert that case description is equal to "AutoTestDisc[26-12]" on Case Details screen
+    When I click on link with text: "Content"
+    And I click on link with text: "Disclosures"
+    Then I assert that I can see following data in disclosures tab on Case Details screen
+      | Created By     | Status         |
+      | admin lastname | New Disclosure |
+    And I am on Main Menu
+    And I log out
+
+    @26-13
+    @CSS
+    @Negative
+    @Disclosures
+    @CreateDisclosure
+    @Functional
+  Scenario Outline: 26-13 Verify that logged user can't perform Create 'NORDEA' type disclousure action on S&P case with <Status> status
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I provide and submit a search criteria on All Cases screen:
+      | field                  | value          |
+      | Type/Sub-Type          | Sanctions & PEP|
+      | Status                 | <Status>       |
+      | Created Between (From) | 01/05/2020     |
+    And I open the first not locked case from the search results list on All Cases screen
+    Then I assert that the case is in status "<Status>" on Case Details screen
+    And I assert that I cannot see "Create Disclosure" button in Key Actions sections on Case Details screen
+    And I am on Main Menu
+    And I log out
+
+    Examples:
+      | Status                |
+      | Awaiting Information  |
+      | Closed                |
+      | Case QA               |
+      | Disclosure Determined |
+      | Disclosure Review     |
+      | Reported              |
+      | Reported/Closed       |
