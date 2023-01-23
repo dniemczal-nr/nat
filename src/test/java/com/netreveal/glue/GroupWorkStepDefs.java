@@ -1980,7 +1980,7 @@ public class GroupWorkStepDefs {
     }
 
     @Then("^I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:$")
-    public void iAssertThatRowIncludingValuesIsPresentAmongAuditLogEntriesOnAlertDetailsPage(DataTable dataTable) {
+    public void iAssertThatThereIsARowInAuditLogsTabWithTheFollowingValuesOnAlertDetailsPage(DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
         assertThat(alertDetailsManualPage.doesAuditLogsTabContainSuchEntry(auditLogRowToFind)).isTrue();
