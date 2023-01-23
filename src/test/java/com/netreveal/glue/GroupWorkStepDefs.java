@@ -10,15 +10,11 @@ import com.netreveal.support.SimpleSupport;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.hamcrest.MatcherAssert;
 
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.hamcrest.core.IsCollectionContaining.hasItem;
-import static org.hamcrest.core.IsCollectionContaining.hasItems;
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
@@ -75,10 +71,8 @@ public class GroupWorkStepDefs {
     @When("^I apply the following filters in WLM result view on All Alerts:$")
     public void iApplyTheFollowingFiltersInWlmResultViewOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        simpleSupport = new SimpleSupport();
-        simpleSupport.setAllAlerts(list);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.applyFiltersToWlmResultView(simpleSupport.getAllAlerts(), list);
+        allAlertsPage.applyFiltersToWlmResultView(list);
     }
 
     @When("^I change search view to \"(.*)\" on All Alerts Page$")
@@ -1985,14 +1979,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.storeAlertAuditLogEntries();
     }
 
-    @Then("^I assert that following keys and values are present among Audit Logs tab entries on Alert Details Page:$")
-    public void iAssertThatFollowingKeysAndValuesArePresentInAuditLogEntriesOnAlertAuditLogPage(DataTable dataTable) {
+    @Then("^I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:$")
+    public void iAssertThatRowIncludingValuesIsPresentAmongAuditLogEntriesOnAlertDetailsPage(DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-
-        Map<String, String> map = dataTable.asMap(String.class, String.class);
-        List<Map<String, String>> auditLogEntries = alertDetailsManualPage.getStoredAlertAuditLogEntries();
-
-        MatcherAssert.assertThat(auditLogEntries.stream().map(Map::entrySet).collect(Collectors.toList()),
-                hasItem(hasItems(map.entrySet().toArray(new Map.Entry[0]))));
+        List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
+        assertThat(alertDetailsManualPage.doesAuditLogsTabContainSuchEntry(auditLogRowToFind)).isTrue();
     }
 }

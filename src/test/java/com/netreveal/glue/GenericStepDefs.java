@@ -2208,7 +2208,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iContinueMassActionChoosingActionAndReasonOnAllAlertsPage(String action, String reason) {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectActionOnMassActionPopup(action);
-        allAlertsPage.fillCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("BEAST"));
+        allAlertsPage.selectReasonOnMassActionPopup(reason);
+        allAlertsPage.fillAndRememberCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("BEAST"));
         allAlertsPage.clickSaveOnMassActionPopup();
         allAlertsPage.clickSave();
     }

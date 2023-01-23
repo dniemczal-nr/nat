@@ -46,7 +46,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@type,'button') and contains(@title,'Select Watc')]")
     private WebElement selectWatchListManagerViewButton;
 
-    @FindBy(xpath = "//span[contains(@class,'hange') and contains(@class,'iew')]")
+    @FindBy(xpath = "//span[contains(@class,'hange') and contains(@class,'iew')]//parent::a")
     private WebElement changeOrResetViewDropdown;
 
     @FindBy(xpath = "(//a[contains(@class,'eset') and contains(@class,'utton')])[1]")
@@ -170,7 +170,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
     private WebElement firstAvailableNotLockedAlertCheckbox;
 
-    @FindBy(xpath = "((//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
+    @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
             + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]")
     private WebElement secondAvailableNotLockedAlertCheckbox;
 
@@ -345,7 +345,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void applyFiltersToWlmResultView(AllAlerts allAlerts, List<Map<String, String>> mapList) {
+    public void applyFiltersToWlmResultView(List<Map<String, String>> mapList) {
         resetResultView();
         for (Map<String, String> aList : mapList) {
             String field = aList.get("field");
@@ -356,12 +356,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 switch (field) {
                     case "TypeSubType Filter":
                         waits.waitForProcessingToFinish(processingTable);
-                        typeSubTypeFilterInput.sendKeys(allAlerts.getTypeSubTypeFilter());
+                        typeSubTypeFilterInput.sendKeys(value);
                         typeSubTypeFilterInput.sendKeys(Keys.ENTER);
                         break;
                     case "Status Filter":
                         waits.waitForProcessingToFinish(processingTable);
-                        statusFilterInput.sendKeys(allAlerts.getStatusFilter());
+                        statusFilterInput.sendKeys(value);
                         typeSubTypeFilterInput.sendKeys(Keys.ENTER);
                         break;
                     default:
@@ -928,8 +928,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return utils.isValueAvailableOnSelectDropdown(actionDropdownOnMassActionPopup, action);
     }
 
-    public void fillCommentFieldOnMassActionPopup(String comment) {
+    public void fillAndRememberCommentFieldOnMassActionPopup(String comment) {
         commentFieldOnMassActionPopup.sendKeys(comment);
+        scenarioDataContainer.putValue("Comment", comment);
     }
 
     public void clickSaveOnMassActionPopup() {
@@ -953,6 +954,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void resetResultView() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
     }

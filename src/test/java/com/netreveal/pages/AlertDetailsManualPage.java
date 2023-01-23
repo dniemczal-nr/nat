@@ -2368,7 +2368,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return nextPageArrowInAuditLogExists;
     }
 
-    public void  storeAlertAuditLogEntries() {
+    public void storeAlertAuditLogEntries() {
         List<Map<String, String>> listOfMaps = new ArrayList<>();
 
         do {
@@ -2407,7 +2407,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return scenarioDataContainer.getListOfMaps();
     }
 
-    public void clickTabOnAlertDetailsScreen(String tab){
+    public void clickTabOnAlertDetailsScreen(String tab) {
         switch (tab) {
             case "Audit Logs":
                 waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
@@ -2417,4 +2417,23 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public boolean doesAuditLogsTabContainSuchEntry(List<Map<String, String>> auditLogRowToFind) {
+        Map<String, String> mapConvertedFromListOfMaps = utils.convertListOfMapsIntoMap(auditLogRowToFind);
+
+        mapConvertedFromListOfMaps.forEach((k, v) -> {
+            if (k.equals("Comment") && v.equals("REMEMBERED")) {
+                mapConvertedFromListOfMaps.replace("Comment", "REMEMBERED",
+                        scenarioDataContainer.getValue("Comment"));
+            }
+        });
+
+        List<Map<String, String>> auditLogEntries = getStoredAlertAuditLogEntries();
+        boolean result = false;
+        for (Map<String, String> auditLogEntry : auditLogEntries) {
+            if (utils.areMapsEqual(auditLogEntry, mapConvertedFromListOfMaps)) {
+                result = true;
+            }
+        }
+        return result;
+    }
 }

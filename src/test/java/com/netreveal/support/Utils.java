@@ -21,6 +21,7 @@ import java.nio.file.Path;
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -167,6 +168,20 @@ public class Utils extends BasePage<Utils> {
                 waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
             }
         }
+    }
+
+    public Map<String, String> convertListOfMapsIntoMap(List<Map<String, String>> listOfMaps) {
+        return listOfMaps
+                .stream()
+                .collect(Collectors.toMap(s -> s.get("field"), s -> s.get("value")));
+    }
+
+    public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
+        if (map1.size() != map2.size()) {
+            return false;
+        }
+        return map1.entrySet().stream()
+                .allMatch(e -> e.getValue().equals(map2.get(e.getKey())));
     }
 
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
@@ -373,7 +388,7 @@ public class Utils extends BasePage<Utils> {
                 .findElements(By.xpath(resultChildPath));
         Iterator<WebElement> iterator = elementsToChoose.iterator();
         while (iterator.hasNext()) {
-            WebElement webElement  = iterator.next();
+            WebElement webElement = iterator.next();
             if (webElement.getText().equals(value)) {
                 webElement.click();
                 break;

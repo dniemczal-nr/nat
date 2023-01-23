@@ -49,6 +49,20 @@ public class SimpleSupport {
         }
     }
 
+    public void setAlertDetails(List<Map<String, String>> list) {
+        alertDetails = new AlertDetails();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            alertDetails.setValues(field, value);
+        }
+    }
+
+    public void setAlertDetails(String type, String value) {
+        alertDetails = new AlertDetails();
+        alertDetails.setValues(type, value);
+    }
+
     private CreateAlert createAlert;
 
     public CreateAlert getCreateAlert() {
@@ -149,11 +163,6 @@ public class SimpleSupport {
 
     public AlertDetails getAlertDetails() {
         return alertDetails;
-    }
-
-    public void setAlertDetails(String type, String value) {
-        alertDetails = new AlertDetails();
-        alertDetails.setValues(type, value);
     }
 
     private AllCases allCases;

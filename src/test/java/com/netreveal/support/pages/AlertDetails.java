@@ -2,35 +2,51 @@ package com.netreveal.support.pages;
 
 public class AlertDetails {
 
-    private String assignedTo;
-    private String updatedBy;
-    private String assignedBy;
+    private String actionAuditLogsTabEntry;
+    private String performedByAuditLogTabsEntry;
+    private String statusAuditLogsTabEntry;
+    private String reasonAuditLogsTabEntry;
+    private String commentAuditLogsTabEntry;
+
+    public String getActionAuditLogsTabEntry() {
+        return actionAuditLogsTabEntry;
+    }
+
+    public String getPerformedByAuditLogTabsEntry() {
+        return performedByAuditLogTabsEntry;
+    }
+
+    public String getStatusAuditLogsTabEntry() {
+        return statusAuditLogsTabEntry;
+    }
+
+    public String getReasonAuditLogsTabEntry() {
+        return reasonAuditLogsTabEntry;
+    }
+
+    public String getCommentAuditLogsTabEntry() {
+        return commentAuditLogsTabEntry;
+    }
 
     public void setValues(String field, String value) {
         switch (field) {
-            case "Assigné à":
-                assignedTo = value;
+            case "Action in Audit Logs":
+                actionAuditLogsTabEntry = value;
                 break;
-            case "Mis à jour par":
-                updatedBy = value;
+            case "Performed By in Audit Logs":
+                performedByAuditLogTabsEntry = value;
                 break;
-            case "Assigné par":
-                assignedBy = value;
+            case "Status in Audit Logs":
+                statusAuditLogsTabEntry = value;
+                break;
+            case "Reason in Audit Logs":
+                reasonAuditLogsTabEntry = value;
+                break;
+            case "Comment in Audit Logs":
+                commentAuditLogsTabEntry = value;
                 break;
             default:
                 break;
         }
-    }
-
-    public String getAssignedTo() {
-        return assignedTo;
-    }
-
-    public String getUpdatedBy() {
-        return updatedBy;
-    }
-
-    public String getAssignedBy() {
-        return assignedBy;
     }
 }
