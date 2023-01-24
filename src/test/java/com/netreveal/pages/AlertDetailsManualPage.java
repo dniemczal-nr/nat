@@ -841,6 +841,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(path));
     }
 
+    public boolean isValidationErrorMsgPresent(String errorMessage) {
+        String path = "//span[contains(text(),'" + errorMessage + "')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
     public boolean isExactStatusPresent(String status) {
         String path = "//a[starts-with(text(), '" + status + ":') and contains(@id,'KeyAction')]";
         waits.waitForProcessingToFinish(processingTable);

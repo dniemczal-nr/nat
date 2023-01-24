@@ -2191,41 +2191,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
-    @When("^I select and remember multiple available checkbox on All Alerts Page$")
-    public void iSelectAndRememberMultipleAvailableCheckboxOnAllAlertsPage() {
-        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectFirstNotLockedAlertCheckbox();
-        allAlertsPage.selectSecondNotLockedAlertCheckbox();
-    }
-
-    @When("I select {string} from mass Key Actions dropdown on on All Alerts Page")
-    public void iSelectFromMassKeyActionsDropdownOnAllAlertsPage(String alertType) {
-        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectOptionFromMassActionDropdown(alertType);
-    }
-
-    @When("I continue mass action choosing action {string} and reason {string} on All Alerts Page")
-    public void iContinueMassActionChoosingActionAndReasonOnAllAlertsPage(String action, String reason) {
-        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.selectActionOnMassActionPopup(action);
-        allAlertsPage.selectReasonOnMassActionPopup(reason);
-        allAlertsPage.fillAndRememberCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("BEAST"));
-        allAlertsPage.clickSaveOnMassActionPopup();
-        allAlertsPage.clickSave();
-    }
-
-    @Then("I assert that I cannot see action {string} to choose on Mass Action popup on All Alerts Page")
-    public void iAssertThatICannotSeeActionToChooseOnMassActionPopupOnAllAlertsPage(String action) {
-        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        Assert.assertFalse(allAlertsPage.isActionPresentedOnMassActionPopup(action));
-    }
-
-    @Then("I assert that I can see action {string} to choose on Mass Action popup on All Alerts Page")
-    public void iAssertThatICanSeeActionToChooseOnMassActionPopupOnAllAlertsPage(String action) {
-        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        Assert.assertTrue(allAlertsPage.isActionPresentedOnMassActionPopup(action));
-    }
-
     @When("^I click element by text: \"(.*)\"$")
     public void iClickElementByText(String elementText) throws Throwable {
         String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "']";
@@ -2238,13 +2203,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSelectTodayDateForField(String fieldName) throws Throwable {
         iWaitForProcessingEnd();
         iClickButtonWithLabel("Today");
-    }
-
-    @When("^I select the first available link on customer All Alerts Page$")
-    public void iSelectTheFirstAvailableLinkOnCustomerAllAlertsPage() {
-        String xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]";
-        waits.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
     }
 
     @When("^I assert that due date available in Audit Log$")

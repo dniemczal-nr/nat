@@ -10,6 +10,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -40,8 +41,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@name,'REASON_CODE')]")
     private WebElement reasonDropdownOnMassActionPopup;
 
+    @FindBy(xpath = "//span[contains(@class,'eassign') and contains(@class,'eckBox')]//input[@type='checkbox']")
+    private WebElement reassignUserCheckbox;
+
     @FindBy(xpath = "//textarea[contains(@name,'COMMENT')]")
     private WebElement commentFieldOnMassActionPopup;
+
+    @FindBy(xpath = "//span[contains(@class,'group')]//div")
+    private WebElement inGroupDropdown;
 
     @FindBy(xpath = "//a[contains(@type,'button') and contains(@title,'Select Watc')]")
     private WebElement selectWatchListManagerViewButton;
@@ -57,6 +64,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//table[contains(@id,'interactiveListTable')]")
     private WebElement alertsSearchResultsTable;
+
+    @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]")
+    private WebElement firstCustomerName;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement alertSearchResultsTableProcessing;
@@ -643,6 +653,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         firstAvailableAlert.click();
     }
 
+    public void selectFirstAvailableLinkOnCustomer() {
+        waits.waitForElementToBeClickableAndClick(firstCustomerName);
+    }
+
     public void openFirstNotLockedAlert() {
         By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
                 + "'ALERT_IDENTIFIER')]/a)[1]");
@@ -713,6 +727,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean isAlertDetailsPresent() {
         return utils.isElementPresent(alertDetailsHeader);
+    }
+
+    public boolean isInGroupDropdownPresent() {
+        return utils.isElementPresent(inGroupDropdown);
     }
 
     public boolean isAlertIdentifierHyperlinkPresent() {
@@ -789,29 +807,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
-    public void selectUserToWhomNotificationWillBeSent(String user) {
-        switch (user) {
-            case "admin":
-                user = "admin lastname";
-                break;
-            case "relationship_manager":
-                user = "ISP Relationship Manager";
-                break;
-            case "aml_governance":
-                user = "Governance Audit";
-                break;
-            case "aml_governance2":
-                user = "Governance2";
-                break;
-            case "group_delegate":
-                user = "delegate2";
-                break;
-            default:
-                break;
-        }
+    public void findMatchingUserAndSelectIt(String user) {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(nameField);
         nameField.clear();
-        nameField.sendKeys("%" + user + "%");
+        nameField.sendKeys("%" + getUserSystemName(user) + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(firstMatchingUser);
     }
@@ -905,7 +905,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
         return alertId;
     }
-    
+
     public void selectOptionFromMassActionDropdown(String option) {
         switch (option) {
             case "SanAndPepAndAm":
@@ -958,4 +958,74 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
         waits.waitForElementToBeClickableAndClick(resetResultViewButton);
     }
+
+    public void selectReassignUserCheckbox() {
+        waits.waitForElementToBeClickableAndClick(reassignUserCheckbox);
+    }
+
+    public String getUserPeersBeginning(String user) {
+        String peersNameBegining = "";
+        switch (user) {
+            case "admin":
+                peersNameBegining = "";
+                break;
+            case "test_master_1l_investigator":
+                peersNameBegining = "1L Investigator";
+                break;
+            case "test_master_2l_compliance":
+                peersNameBegining = "2L Compliance";
+                break;
+            default:
+                break;
+        }
+        return peersNameBegining;
+    }
+
+    public String getUserSystemName(String user) {
+        switch (user) {
+            case "admin":
+                user = "System User";
+                break;
+            case "test_master_1l_investigator":
+                user = "1L Investigator - MASTER";
+                break;
+            case "test_master_2l_compliance":
+                user = "2L Compliance - MASTER";
+                break;
+            default:
+                break;
+        }
+        return user;
+    }
+
+    public ArrayList<String> getMatchingUsersNamesList() {
+        By matchingUsersRowsXpath = By.xpath("//table[contains(@id,'atchingUse')]"
+                + "/tbody/tr[contains(@id,'atchingUse')]");
+        List<WebElement> matchingUsersRows = driver.findElements(matchingUsersRowsXpath);
+        ArrayList<String> matchingUsersNamesList = new ArrayList<>();
+
+        for (int i = 1; i <= matchingUsersRows.size(); i++) {
+            matchingUsersNamesList.add(driver.findElement(By.xpath(
+                    "(//td[contains(@class, 'serName')])[" + i + "]")).getText());
+        }
+        return matchingUsersNamesList;
+    }
+
+    public boolean doesMatchingUsersResultContainsOnlyPeersForUser(String user) {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementVisibility(nameField);
+        nameField.clear();
+        nameField.sendKeys("%" + getUserSystemName(user) + "%");
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForProcessingToFinish(processingTable);
+        String peersNameBeginning = getUserPeersBeginning(user);
+        boolean result = true;
+        for (String name : getMatchingUsersNamesList()) {
+            if (! name.contains(peersNameBeginning)) {
+                result = false;
+            }
+        }
+        return result;
+    }
+
 }

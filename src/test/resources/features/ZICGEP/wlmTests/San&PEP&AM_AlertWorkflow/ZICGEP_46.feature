@@ -12,7 +12,7 @@ Feature: WLM - SP - 046 - Alert - Mass Actions
     Given I open NetReveal Environment
 
   @ZICGEP-46a
-  Scenario Outline: Verify if workflow mass actions are displayed correctly for 1st Line Investigator users
+  Scenario Outline: Verify if "Check quality" and "Request Information" mass actions are displayed correctly for 1st Line Investigator users
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -27,8 +27,7 @@ Feature: WLM - SP - 046 - Alert - Mass Actions
     And I select and remember multiple available checkbox on All Alerts Page
     And I select "SanAndPepAndAm" from mass Key Actions dropdown on on All Alerts Page
     Then I assert that I can see action "Request Information" to choose on Mass Action popup on All Alerts Page
-    #change to cannot for test_master_1l_investigator once it see all alerts
-    And I assert that I can see action "Check quality" to choose on Mass Action popup on All Alerts Page
+    And I assert that I cannot see action "Check quality" to choose on Mass Action popup on All Alerts Page
 
     Examples:
       | user  |
@@ -36,7 +35,7 @@ Feature: WLM - SP - 046 - Alert - Mass Actions
 #    |    test_master_1l_investigator   |
 
   @ZICGEP-46b
-  Scenario Outline: Verify if workflow Check quality mass action works properly for 2nd Line Compliance users
+  Scenario Outline: Verify if action (False - Check Quality [mass action] - Quality Check) works correctly for 2nd Line Compliance users
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -54,6 +53,8 @@ Feature: WLM - SP - 046 - Alert - Mass Actions
     Then I assert that I can see action "Request Information" to choose on Mass Action popup on All Alerts Page
     And I assert that I can see action "Check quality" to choose on Mass Action popup on All Alerts Page
     When I continue mass action choosing action "Check quality" and reason "Quality Assurance" on All Alerts Page
+    And I continue mass action clicking Save in Mass Action Popup on All Alerts Page
+    And I click save on All Alerts Page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I search first remembered Alert on All Alerts Page

@@ -7,9 +7,12 @@ import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
+import org.testng.Assert;
 
 import java.util.List;
 import java.util.Map;
@@ -24,6 +27,7 @@ public class GroupWorkStepDefs {
     private CaseDetailsPage caseDetailsPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
+    private Utils utils;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -999,7 +1003,7 @@ public class GroupWorkStepDefs {
     public void iSendNotificationToOnAllAlertsPageMassAction(String user) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickSendNotificationIcon();
-        allAlertsPage.selectUserToWhomNotificationWillBeSent(user);
+        allAlertsPage.findMatchingUserAndSelectIt(user);
         allAlertsPage.fillNotificationMessage();
         allAlertsPage.clickSend();
     }
@@ -1917,6 +1921,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectNotAssignedAlert();
     }
 
+    @Then("I assert that Validation Error message {string} is visible on All Alert Page")
+    public void iAssertThatValidationErrorMessageIsVisibleOnAlertDetailsPage(String message) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isValidationErrorMsgPresent(message)).isTrue();
+    }
+
     @Then("I assert that user is assigned correctly on the Alert Details Page")
     public void iAssertThatUserIsAssignedCorrectlyOnTheAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1961,10 +1971,90 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectCaseIdOnAlertDetailsPage();
     }
 
+    @When("^I select and remember multiple available checkbox on All Alerts Page$")
+    public void iSelectAndRememberMultipleAvailableCheckboxOnAllAlertsPage() {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedAlertCheckbox();
+        allAlertsPage.selectSecondNotLockedAlertCheckbox();
+    }
+
+    @When("I select {string} from mass Key Actions dropdown on on All Alerts Page")
+    public void iSelectFromMassKeyActionsDropdownOnAllAlertsPage(String alertType) {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectOptionFromMassActionDropdown(alertType);
+    }
+
+    @When("I continue mass action choosing action {string} and reason {string} on All Alerts Page")
+    public void iContinueMassActionChoosingActionAndReasonOnAllAlertsPage(String action, String reason) {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectActionOnMassActionPopup(action);
+        allAlertsPage.selectReasonOnMassActionPopup(reason);
+    }
+
+    @When("I continue mass action filling Comment in Mass Action Popup on All Alerts Page")
+    public void iContinueMassActionFillingCommentInMassActionPopupOnAllAlertsPage() {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAndRememberCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("BEAST"));
+    }
+
+    @When("I continue mass action clicking Save in Mass Action Popup on All Alerts Page")
+    public void iContinueMassActionClickingSaveInMassActionPopupOnAllAlertsPage() {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickSaveOnMassActionPopup();
+    }
+
+    @When("I continue mass action selecting Reassign User checkbox on All Alerts Page")
+    public void iContinueMassActionSelectingReassignUserCheckboxOnAllAlertsPage() {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectReassignUserCheckbox();
+    }
+
+    @When("I continue mass action finding and selecting user {string} to assign on All Alerts Page")
+    public void iContinueMassActionFindingAndSelectingUserOnAllAlertsPage(String newUser) {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.findMatchingUserAndSelectIt(newUser);
+    }
+
+    @When("I click save on All Alerts Page")
+    public void iFinallySaveMassActionOnAllAlertsPage() {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.clickSave();
+    }
+
+    @When("^I select the first available link on customer All Alerts Page$")
+    public void iSelectTheFirstAvailableLinkOnCustomerAllAlertsPage() {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstAvailableLinkOnCustomer();
+    }
+
+    @Then("I assert that I cannot see action {string} to choose on Mass Action popup on All Alerts Page")
+    public void iAssertThatICannotSeeActionToChooseOnMassActionPopupOnAllAlertsPage(String action) {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Assert.assertFalse(allAlertsPage.isActionPresentedOnMassActionPopup(action));
+    }
+
     @When("I assert that linked Alerts status is {string} on Alert Details Page")
     public void iAssertThatLinkedAlertsStatusIsOnAlertDetailsPage(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isAlertStatusCorrect(status)).isTrue();
+    }
+
+    @Then("I assert that I cannot see In Group dropdown on All Alerts Page")
+    public void iAssertThatICannotSeeInGroupDropdownOnAllAlertsPage() {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Assert.assertFalse(allAlertsPage.isInGroupDropdownPresent());
+    }
+
+    @Then("I assert that I can see action {string} to choose on Mass Action popup on All Alerts Page")
+    public void iAssertThatICanSeeActionToChooseOnMassActionPopupOnAllAlertsPage(String action) {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Assert.assertTrue(allAlertsPage.isActionPresentedOnMassActionPopup(action));
+    }
+
+    @Then("I assert that user {string} can see only peer users in Matching Users result on All Alerts page")
+    public void iAssertThatUserCanSeeOnlyPeerUsersInMatchingUsersResultOnAllAlertsPage(String user) {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        Assert.assertTrue(allAlertsPage.doesMatchingUsersResultContainsOnlyPeersForUser(user));
     }
 
     @Then("^I assert that remembered Alert is linked to the Case on Case Details Page$")
