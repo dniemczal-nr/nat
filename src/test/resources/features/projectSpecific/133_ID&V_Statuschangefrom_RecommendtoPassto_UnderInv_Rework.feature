@@ -30,6 +30,6 @@ Feature: Project Specific - 133 - Status change from Recommend to Pass/Fail to U
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
 
     Examples:
-      | user  | id           | keyactions                     | reworkid                      |
-      | admin | CDDIDV249656 | Recommend to Pass: Key Actions | BHFSIDV__uReworkAlertFromPass |
-      | admin | CDDIDV96288  | Recommend to Fail: Key Actions | BHFSIDV__uReworkAlertFromFail |
+      | user  | id      | keyactions                     | reworkid                      |
+      | admin | CDDIDV% | Recommend to Pass: Key Actions | BHFSIDV__uReworkAlertFromPass |
+      | admin | CDDIDV% | Recommend to Fail: Key Actions | BHFSIDV__uReworkAlertFromFail |
