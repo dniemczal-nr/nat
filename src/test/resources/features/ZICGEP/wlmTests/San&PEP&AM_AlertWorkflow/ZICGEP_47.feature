@@ -12,7 +12,6 @@ Feature: WLM - SP - 047 - Alert - Mass Actions
     Given I open NetReveal Environment
 
   @ZICGEP-47a
-
   Scenario Outline: Verify if "Request Information" and "Check Quality" mass actions are displayed correctly for 1st Line Investigator users
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -36,7 +35,6 @@ Feature: WLM - SP - 047 - Alert - Mass Actions
 #    |    test_master_1l_investigator   |
 
   @ZICGEP-47b
-
   Scenario Outline: Verify if "Request Information" and "Check Quality" mass actions are displayed correctly for 2nd Line Compliance users
     When I log into NetReveal as "<user>"
     And I am on Main Menu

@@ -545,4 +545,39 @@ public class Utils extends BasePage<Utils> {
         Assert.fail(String.format("Configuration parameter with name %1$s was not found", configParameterName));
         return String.format("Configuration parameter with name %1$s was not found", configParameterName);
     }
+
+    public String getUserPeersBeginning(String user) {
+        String peersNameBegining = "";
+        switch (user) {
+            case "admin":
+                peersNameBegining = "";
+                break;
+            case "test_master_1l_investigator":
+                peersNameBegining = "1L Investigator";
+                break;
+            case "test_master_2l_compliance":
+                peersNameBegining = "2L Compliance";
+                break;
+            default:
+                break;
+        }
+        return peersNameBegining;
+    }
+
+    public String getUserSystemName(String user) {
+        switch (user) {
+            case "admin":
+                user = "System User";
+                break;
+            case "test_master_1l_investigator":
+                user = "1L Investigator - MASTER";
+                break;
+            case "test_master_2l_compliance":
+                user = "2L Compliance - MASTER";
+                break;
+            default:
+                break;
+        }
+        return user;
+    }
 }

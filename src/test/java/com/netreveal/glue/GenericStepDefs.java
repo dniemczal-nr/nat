@@ -1,7 +1,6 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
 import io.cucumber.java.en.Given;

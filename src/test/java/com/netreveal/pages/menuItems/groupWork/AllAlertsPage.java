@@ -811,7 +811,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(nameField);
         nameField.clear();
-        nameField.sendKeys("%" + getUserSystemName(user) + "%");
+        nameField.sendKeys("%" + utils.getUserSystemName(user) + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(firstMatchingUser);
     }
@@ -963,41 +963,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(reassignUserCheckbox);
     }
 
-    public String getUserPeersBeginning(String user) {
-        String peersNameBegining = "";
-        switch (user) {
-            case "admin":
-                peersNameBegining = "";
-                break;
-            case "test_master_1l_investigator":
-                peersNameBegining = "1L Investigator";
-                break;
-            case "test_master_2l_compliance":
-                peersNameBegining = "2L Compliance";
-                break;
-            default:
-                break;
-        }
-        return peersNameBegining;
-    }
-
-    public String getUserSystemName(String user) {
-        switch (user) {
-            case "admin":
-                user = "System User";
-                break;
-            case "test_master_1l_investigator":
-                user = "1L Investigator - MASTER";
-                break;
-            case "test_master_2l_compliance":
-                user = "2L Compliance - MASTER";
-                break;
-            default:
-                break;
-        }
-        return user;
-    }
-
     public ArrayList<String> getMatchingUsersNamesList() {
         By matchingUsersRowsXpath = By.xpath("//table[contains(@id,'atchingUse')]"
                 + "/tbody/tr[contains(@id,'atchingUse')]");
@@ -1015,10 +980,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(nameField);
         nameField.clear();
-        nameField.sendKeys("%" + getUserSystemName(user) + "%");
+        nameField.sendKeys("%" + utils.getUserSystemName(user) + "%");
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForProcessingToFinish(processingTable);
-        String peersNameBeginning = getUserPeersBeginning(user);
+        String peersNameBeginning = utils.getUserPeersBeginning(user);
         boolean result = true;
         for (String name : getMatchingUsersNamesList()) {
             if (! name.contains(peersNameBeginning)) {
