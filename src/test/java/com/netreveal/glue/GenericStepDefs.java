@@ -106,8 +106,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @And("^I click on link with text: \"(.*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
-            waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
-            driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
+        waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
+        driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
     }
 
     @And("^I select value: \"(.*)\" from dropdown list with name: \"(.*)\"$")

@@ -75,6 +75,39 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//input[contains(@id, 'MessageIDSearch')]")
     private WebElement messageIdFilterTextBox;
 
+    @FindBy(xpath = "//a[contains(text(), 'Action Comment Section')]")
+    private WebElement actionCommentSectionTitle;
+
+    @FindBy(xpath = "//input[contains(@id, 'SendEmail_2__1') or contains(@id, 'SendEmail_2_1__1')]")
+    private WebElement dontSendEmailCheckbox;
+
+    @FindBy(xpath = "//span[contains(@id, 'Save_sp')]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//textarea[contains(@id, '_EIM_CSSComment')]")
+    private WebElement commentInput;
+
+    @FindBy(xpath = "//textarea[contains(@id, '_EIM_Comment')]")
+    private WebElement commentInputEim;
+
+    @FindBy(xpath = "//input[contains(@id, 'checkbox_WLM__Reason')]")
+    private WebElement onPepListCheckbox;
+
+    @FindBy(xpath = "//select[contains(@id, 'MATCH_OUTCOME')]")
+    private WebElement outcomeDropdown;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'MatchesOutcome_Description')]")
+    private WebElement outcomeCommentInput;
+
+    @FindBy(xpath = "//span[contains(@id, 'Save_Bottom')]")
+    private WebElement outcomeSaveButton;
+
+    @FindBy(xpath = "//a[contains(@id,'Actions_EimInt_v47_1tab')]")
+    private WebElement cssAlertStatus;
+
+    @FindBy(xpath = "//label[contains(text(), 'Stay')]")
+    private WebElement stayOnTheAlertCheckbox;
+
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     /**
@@ -83,6 +116,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public static AlertDetailsPage initAlertDetailsPage() {
         CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         AlertDetailsPage alertDetailsPage;
+        System.out.println(commonNetRevealPage.getFooter().getText());
         switch (commonNetRevealPage.getFooter().getText()) {
             case "WLM__RTAlertDetails_Swift_EimInt_v46":
             case "NORD_WLM__Base_AlertDetails_Swift_EimInt_v46":
@@ -102,6 +136,13 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 alertDetailsPage = AlertDetailsSaPepBatchPage.initAlertDetailsSaPepBatchPage();
                 break;
             case "NORDWLM__RTAlertDetails":
+            case "NORDWLM__CSSBatchAlertDetails":
+            case "NORDWLM_CSSSelectReasonAndComment_Email":
+            case "WLM__SelectReasonAndComment_Edit":
+            case "WLM__SelectReasonCommentFlags":
+            case "NORDWLM_CSSSelectReasonAndComment_ConfirmEmail":
+            case "WLM__SelectReasonAndComment_GetNext":
+            case "NORDWLM_CSSSelectReasonMandatoryAndCommentMandatory_GetNext":
                 alertDetailsPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
                 break;
             default:
@@ -348,5 +389,67 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public void selectCompleteSwiftMessageTab() {
         waits.waitForElementVisibility(swiftMsgTab);
         waits.waitForElementToBeClickableAndClick(swiftMsgTab);
+    }
+
+    /**
+     * javadoc comment
+     */
+    public void actionCommentSectionAction(String action) {
+        waits.waitForElementVisibility(actionCommentSectionTitle);
+        switch (action) {
+            case "Comment without email":
+                waits.waitForElementToBeClickableAndClick(dontSendEmailCheckbox);
+                waits.waitForElementToBeClickableAndClick(commentInput);
+                commentInput.clear();
+                commentInput.sendKeys("Autotest comment");
+                waits.waitForElementToBeClickableAndClick(saveButton);
+                break;
+            case "Comment and save":
+                waits.waitForElementToBeClickableAndClick(commentInputEim);
+                commentInputEim.clear();
+                commentInputEim.sendKeys("Autotest comment");
+                waits.waitForElementToBeClickableAndClick(saveButton);
+                break;
+            case "Comment with list choice":
+                waits.waitForElementToBeClickableAndClick(onPepListCheckbox);
+                waits.waitForElementToBeClickableAndClick(commentInputEim);
+                commentInputEim.clear();
+                commentInputEim.sendKeys("Autotest comment");
+                waits.waitForElementToBeClickableAndClick(saveButton);
+                break;
+            case "Comment save and stay":
+                waits.waitForElementToBeClickableAndClick(stayOnTheAlertCheckbox);
+                stayOnTheAlertCheckbox.click();
+                commentInputEim.click();
+                commentInputEim.clear();
+                commentInputEim.sendKeys("Autotest comment");
+                waits.waitForElementToBeClickableAndClick(saveButton);
+                break;
+            default:
+                System.out.println(" ");
+        }
+    }
+
+    public void selectOutcomeAndAddComment(String outcome) {
+        waits.waitForElementToBeClickableAndClick(outcomeDropdown);
+        WebElement outcomeSelection =
+                driver.findElement(By.xpath("//select[contains(@id,'MATCH_OUTCOME')]/option[contains(text(), '"
+                        + outcome + "')]"));
+        waits.waitForElementToBeClickableAndClick(outcomeSelection);
+        waits.waitForElementToBeClickableAndClick(outcomeCommentInput);
+        outcomeCommentInput.clear();
+        outcomeCommentInput.sendKeys(outcome + "auto test");
+        waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
+    }
+
+    public void performKeyAction(String action) {
+        WebElement actionButton = driver.findElement(By.xpath("//span[contains(text(), '" + action + "')][1]"));
+        waits.waitForElementToBeClickableAndClick(actionButton);
+
+    }
+
+    public String getCssAlertStatus() {
+        waits.waitForElementVisibility(cssAlertStatus);
+        return cssAlertStatus.getText();
     }
 }

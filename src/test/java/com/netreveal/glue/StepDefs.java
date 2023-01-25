@@ -6587,4 +6587,56 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.countAlertsBeforeMsg(id);
     }
+
+    @When("^I take \"(.*)\" action on Action Comment Section and staying on the current alert$")
+    public void iTakeActionCommentSectionActionOnActionCommentSectionAndStayingOnTheCurrentAlert(String action) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.actionCommentSectionAction(action);
+    }
+
+    @When("^I switch to CSS Watchlist Manager view on All Alerts page$")
+    public void iSwitchToCSSWatchlistManagerViewOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.switchToCssWatchlistManagerView();
+    }
+
+    @When("^I provide and submit a search criteria on CSS Watchlist Manager search screen$")
+    public void iProvideAndSubmitASearchCriteriaOnCSSWatchlistManagerSearchScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+    }
+
+    @When("^I provide \"(.*)\" outcome and outcome comment on Alert Details Screen$")
+    public void iProvideOutcomeAndOutcomeCommentOnAlertDetailsScreen(String outcome) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectOutcomeAndAddComment(outcome);
+    }
+
+    @When("^I perform the \"(.*)\" key action on the CSS Alert Details Screen$")
+    public void iPerformTheKeyActionOnTheCSSAlertDetailsScreen(String action) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.performKeyAction(action);
+    }
+
+    @Then("^I assert that the alert status is \"(.*)\" on the CSS Alert Details screen$")
+    public void iAssertThatTheAlertStatusIsOnTheCSSAlertDetailsScreen(String status) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getCssAlertStatus()).contains(status);
+    }
+
+    @Then("^I assert that latest entry in the Audit Log contains the following data on the CSS Alert Details screen:$")
+    public void iAssertThatTheLatestEntryInTheAuditLogContainsTheFollowingDataOnTheCSSAlertDetailsScreen(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
+                .getActionValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
+                .getFromStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
+                .getToStatusValueFromLatestAuditLogEntry());
+    }
 }

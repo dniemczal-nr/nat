@@ -50,6 +50,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id, 'ContextSwitch')][contains(text(), 'View:')]")
     private WebElement viewButton;
 
+    @FindBy(xpath = "//a[contains(@id, 'Toolbar_Item_ContextSwitch_Alert0_dd_icon')]")
+    private WebElement viewMenuClickPoint;
+
     @FindBy(xpath = "//a[@title = 'Select View'][@class = 'menuClickPoint']")
     private WebElement showPossibleViewsButton;
 
@@ -227,11 +230,15 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@class, 'dataTables_info')]")
     private WebElement alertsCountString;
 
+    @FindBy(xpath = "//span[contains(@id, 'ContextSwitch_Alert400')]")
+    private WebElement cssWatchlistManager;
+
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
 
     public void clickSearch() {
+        driver.manage().timeouts().implicitlyWait(2, TimeUnit.SECONDS);
         searchButton.click();
     }
 
@@ -318,6 +325,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     break;
                 case "Watch List Manager Fraud":
                     waits.waitForElementToBeClickableAndClick(fraudViewButton);
+                    break;
+                case "CSS Watchlist manager":
+                    waits.waitForElementToBeClickableAndClick(cssWatchlistManager);
                     break;
                 default:
                     System.out.println("Available views: Generic, Watch List Manager, Watch List Manager Sanctions, "
@@ -987,6 +997,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         messageIdFilterTextBox.sendKeys(id);
         List<WebElement> alertsCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, 'row')]"));
         scenarioDataContainer.putValue(initialAlertsCount, alertsCount.size());
+    }
+
+    public void switchToCssWatchlistManagerView() {
+        driver.manage().timeouts().implicitlyWait(4, TimeUnit.SECONDS);
+        waits.waitForElementToBeClickableAndClick(viewMenuClickPoint);
+        waits.waitForElementToBeClickableAndClick(cssWatchlistManager);
+        driver.manage().timeouts().implicitlyWait(2,TimeUnit.SECONDS);
     }
 }
 

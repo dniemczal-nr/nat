@@ -377,8 +377,8 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public String getActionValueFromLatestAuditLogEntry() {
         waits.waitForElementVisibility(auditLogTable);
-        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Action')]"
-                + "[not(contains(@class,'Date'))]")).getText();
+            return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row')]/td[contains(@class,'Action')]"
+                    + "[not(contains(@class,'Date'))]")).getText();
     }
 
     public String getFromStatusValueFromLatestAuditLogEntry() {
