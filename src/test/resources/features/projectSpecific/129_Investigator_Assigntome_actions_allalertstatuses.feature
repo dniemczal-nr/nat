@@ -21,7 +21,8 @@ Feature: Project Specific - 129 - ID&V Investigator 'Assign to me' actions can b
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Recommend to Pass" from dropdown list with name: "STATUS_ID"
+    #And I select value: "Recommend to Pass" from dropdown list with name: "STATUS_ID"
+    And I select option value: "<status id>" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I wait here for: "2" seconds
     And I clear field with title: "Age in days From"
@@ -39,5 +40,5 @@ Feature: Project Specific - 129 - ID&V Investigator 'Assign to me' actions can b
     Then I see value: "Assign to me" in field: " ASSIGNED_TO"
 
     Examples:
-      | user                 | id      |
-      | test-cddinvestigator | CDDIDV% |
+      | user                 | id      | status id |
+      | test-cddinvestigator | CDDIDV% | 1143      |

@@ -20,7 +20,8 @@ Feature: Project Specific - 130 - ID&V Investigator 'Assign to me' actions can b
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Recommend to Fail" from dropdown list with name: "STATUS_ID"
+    #And I select value: "Recommend to Fail" from dropdown list with name: "STATUS_ID"
+    And I select option value: "<status id>" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first available link on customer All Alerts Page
     And I click on link with text: "Alerts"
@@ -36,5 +37,5 @@ Feature: Project Specific - 130 - ID&V Investigator 'Assign to me' actions can b
     And I see link with text: "Assign to me"
 
     Examples:
-      | user                 | id          |
-      | test-cddinvestigator | CDDIDV96288 |
+      | user                 | id      | status id |
+      | test-cddinvestigator | CDDIDV% | 1142      |
