@@ -839,7 +839,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return utils.isElementPresent(By.xpath(path));
             } else {
                 while (isNextPagePresent) {
-                    waits.waitForProcessingToFinish(processingTable);
                     if (utils.isElementPresent(By.xpath(path))) {
                         return utils.isElementPresent(By.xpath(path));
                     }
