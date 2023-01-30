@@ -42,10 +42,19 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | Real Time     |
       | Real Time     |
       | Real Time     |
+      | Real Time     |
+      | Real Time     |
+      | Real Time     |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Batch         |
+      | Batch         |
+      | Batch         |
       | Batch         |
       | Batch         |
       | Batch         |
@@ -128,6 +137,7 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
     And I click element with label: "Select User: SNB Ops Investigator Test User"
     And I enter value: "Assign Comment" to text field with Id: "WLM__ReasonAndCommentEdit__EIM_Comment"
     And I click button with label: "Save"
+    Then I assert that Alert status is "Close Requested" on Alert Details Page
 
     Examples:
       | source        |
@@ -135,10 +145,18 @@ Feature: SNBV8 SNB Workflow Actions to move alerts into required status in QA
       | Real Time     |
       | Real Time     |
       | Real Time     |
+      | Real Time     |
+      | Real Time     |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Batch         |
+      | Batch         |
+      | Batch         |
       | Batch         |
       | Batch         |
       | Batch         |

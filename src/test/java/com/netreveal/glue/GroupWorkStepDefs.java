@@ -1965,9 +1965,9 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isAlertStatusCorrect(status)).isTrue();
     }
 
-    @When("I go to page {string} in Audit Log tab on Alert Details Page")
-    public void iGoToPageInAuditLogTabAlertDetailsPage(String page) {
+    @When("I go to previous page {string} in Audit Log tab on Alert Details Page")
+    public void iGoToPreviousPageInAuditLogTabAlertDetailsPage(String page) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.goToSpecifiedPageInAuditLogTab("1");
+        alertDetailsManualPage.goToSpecifiedPageIfPresentedInAuditLogTab(page);
     }
 }

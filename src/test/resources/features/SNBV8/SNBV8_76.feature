@@ -127,13 +127,13 @@ Feature: SNBV8-76 - Rename existing workflow statuses
     And I wait here for: "5" seconds
     Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Close Requested |
-    When I go to page "1" in Audit Log tab on Alert Details Page
+    When I go to previous page "1" in Audit Log tab on Alert Details Page
     Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Match Requested |
-    When I go to page "1" in Audit Log tab on Alert Details Page
+    When I go to previous page "1" in Audit Log tab on Alert Details Page
     Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Matched |
-    When I go to page "1" in Audit Log tab on Alert Details Page
+    When I go to previous page "1" in Audit Log tab on Alert Details Page
     Then I assert that following keys and values are present in audit log entries on Alert Details Page:
       | Status | Closed |
 
