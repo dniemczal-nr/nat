@@ -571,7 +571,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public boolean isRememberedAlertIdPresent() {
         String alertId = scenarioDataContainer.getValue("alertId");
-        waits.waitForProcessingToFinish(processingTable);
         alertIdValue.click();
         alertIdValue.clear();
         alertIdValue.sendKeys(alertId);
@@ -808,18 +807,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         cddRescoringCommentFiled.sendKeys(commentValue);
         waits.waitForElementToBeClickableAndClick(cddRescoringAddCustomerNotesCheckbox);
         cddRescoringSubmitButton.click();
-    }
-
-    public void adjustCustomerCddRiskWithReason(String reason) {
-        waits.waitForElementToBeClickableAndClick(adjustRiskButton);
-        externalInfoScoreContributionField.clear();
-        externalInfoScoreContributionField.sendKeys("150");
-        utils.clickElementUntilIsPresented(cddRiskAdjustmentReasonChoiceCloseButton);
-        utils.chooseElementFromTokenizedDropdown(cddRiskAdjustmentReasonDropdown, reason);
-        String commentValue = utils.getTextWithUniqueTimestamp("BEAST rescoring comment");
-        scenarioDataContainer.putValue("beastComment", commentValue);
-        cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
-        saveButton.click();
     }
 
     public boolean isCommentValuePresentOnPage() {
