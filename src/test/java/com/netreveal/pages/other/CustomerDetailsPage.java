@@ -809,6 +809,18 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         cddRescoringSubmitButton.click();
     }
 
+    public void adjustCustomerCddRiskWithReason(String reason) {
+        waits.waitForElementToBeClickableAndClick(adjustRiskButton);
+        externalInfoScoreContributionField.clear();
+        externalInfoScoreContributionField.sendKeys("150");
+        utils.clickElementUntilIsPresented(cddRiskAdjustmentReasonChoiceCloseButton);
+        utils.chooseElementFromTokenizedDropdown(cddRiskAdjustmentReasonDropdown, reason);
+        String commentValue = utils.getTextWithUniqueTimestamp("BEAST rescoring comment");
+        scenarioDataContainer.putValue("beastComment", commentValue);
+        cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
+        saveButton.click();
+    }
+
     public boolean isCommentValuePresentOnPage() {
         String commentXpath = "//*[contains(text(),'" + scenarioDataContainer.getValue("beastComment") + "')]";
         boolean isPresent = utils.isElementPresent(By.xpath(commentXpath));
