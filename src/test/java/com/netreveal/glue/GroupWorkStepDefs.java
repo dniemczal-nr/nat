@@ -1966,8 +1966,8 @@ public class GroupWorkStepDefs {
     }
 
     @When("I go to previous page {string} in Audit Log tab on Alert Details Page")
-    public void iGoToPageInAuditLogTabAlertDetailsPage(String page) {
+    public void iGoToPreviousPageInAuditLogTabAlertDetailsPage(String page) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.goToSpecifiedPageIfPresentedInAuditLogTab("1");
+        alertDetailsManualPage.goToSpecifiedPageIfPresentedInAuditLogTab(page);
     }
 }
