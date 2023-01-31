@@ -80,6 +80,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@title,'Status')]")
     private WebElement statusFilterInput;
 
+    @FindBy(xpath = "//input[contains(@title,'Number') and contains(@title,'From')]")
+    private WebElement numberOfMatchesFromFilter;
+
+    @FindBy(xpath = "//input[contains(@title,'Number') and contains(@title,'To')]")
+    private WebElement numberOfMatchesToFilter;
+
     @FindBy(xpath = "//select[contains(@id,'RISK')]")
     private WebElement riskDropDown;
 
@@ -372,6 +378,16 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     case "Status Filter":
                         waits.waitForProcessingToFinish(processingTable);
                         statusFilterInput.sendKeys(value);
+                        typeSubTypeFilterInput.sendKeys(Keys.ENTER);
+                        break;
+                    case "NumberOfMatchesTo Filter":
+                        waits.waitForProcessingToFinish(processingTable);
+                        numberOfMatchesToFilter.sendKeys(value);
+                        typeSubTypeFilterInput.sendKeys(Keys.ENTER);
+                        break;
+                    case "NumberOfMatchesFrom Filter":
+                        waits.waitForProcessingToFinish(processingTable);
+                        numberOfMatchesFromFilter.sendKeys(value);
                         typeSubTypeFilterInput.sendKeys(Keys.ENTER);
                         break;
                     default:
@@ -930,6 +946,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillAndRememberCommentFieldOnMassActionPopup(String comment) {
         commentFieldOnMassActionPopup.sendKeys(comment);
+        scenarioDataContainer.putValue("Comment", comment);
+    }
+
+    public void fillAndRememberCommentField(String comment) {
+        commentField.sendKeys(comment);
         scenarioDataContainer.putValue("Comment", comment);
     }
 

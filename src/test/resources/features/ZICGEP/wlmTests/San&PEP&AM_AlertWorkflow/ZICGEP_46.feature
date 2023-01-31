@@ -21,9 +21,9 @@ Feature: WLM - SP - 046 - Alert - Mass Actions
       | field     | value      |
       | Date From | 17/12/2022 |
     And I apply the following filters in WLM result view on All Alerts:
-      | field              | value                           |
-      | TypeSubType Filter | Sanctions & PEP & Adverse Media |
-      | Status Filter      | False                           |
+      | field              | value                          |
+      | TypeSubType Filter | Sanctions, PEP & Adverse Media |
+      | Status Filter      | False                          |
     And I select and remember multiple available checkbox on All Alerts Page
     And I select "SanAndPepAndAm" from mass Key Actions dropdown on on All Alerts Page
     Then I assert that I can see action "Request Information" to choose on Mass Action popup on All Alerts Page
@@ -42,12 +42,11 @@ Feature: WLM - SP - 046 - Alert - Mass Actions
     And I change search view to "Watch List Manager" on All Alerts Page
     And I am providing and submitting a search criteria in WLM view on All Alerts:
       | field     | value      |
-      #| Active/Inactive | Active     | searching on DEV1 does not work with this criteria
       | Date From | 17/12/2020 |
     And I apply the following filters in WLM result view on All Alerts:
-      | field              | value                           |
-      | TypeSubType Filter | Sanctions & PEP & Adverse Media |
-      | Status Filter      | False                           |
+      | field              | value                          |
+      | TypeSubType Filter | Sanctions, PEP & Adverse Media |
+      | Status Filter      | False                          |
     And I select and remember multiple available checkbox on All Alerts Page
     And I select "SanAndPepAndAm" from mass Key Actions dropdown on on All Alerts Page
     Then I assert that I can see action "Request Information" to choose on Mass Action popup on All Alerts Page
@@ -64,7 +63,6 @@ Feature: WLM - SP - 046 - Alert - Mass Actions
     And I assert that Key Action "Passed" is present on Alert Details Page
     When I navigate to "Audit Logs" tab on Alert Details screen on Alert Details Page
     And I store all entries from Audit Logs tab on Alert Details Page
-    #ZICGEP-263 - there is OOTB bug now
     Then I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:
       | field        | value             |
       | Status       | Quality check     |

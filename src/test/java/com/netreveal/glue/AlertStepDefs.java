@@ -171,6 +171,12 @@ public class AlertStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I navigate to Alert Management tab on Alert Details Page")
+    public void iNavigateToAlertManagementTabOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.goToAlertManagementTab();
+    }
+
     @When("I assign first not locked Alert to me \\(using hyperlink) on Alert Details Page")
     public void iAssignFirstNotLockedAlertToMeUsingHyperlinkOnAlertDetailsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

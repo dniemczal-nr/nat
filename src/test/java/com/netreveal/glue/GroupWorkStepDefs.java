@@ -72,6 +72,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I apply the following filters in WLM result view on All Alerts:$")
+    //FORBEASTCORE
     public void iApplyTheFollowingFiltersInWlmResultViewOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -651,12 +652,15 @@ public class GroupWorkStepDefs {
         }
     }
 
-    @When("^I perform an Outcome action in All Matches tab "
-            + "and choose \"(.*)\" in Outcome window on Alert Details Page$")
-    public void iPerformAnOutcomeActionInAllMatchTabAndChooseInOutcomeWinOnAlertDetPage(String actionInOutcomeWindow) {
+    @When("I perform an Outcome action in All Matches tab on Alert Details Page")
+    public void iPerformAnOutcomeActionInAllMatchTabOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickOutcomeInAllMatchesTab();
-        alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
+    }
+
+    @When("I click save in Outcome Window on Alert Details Page")
+    public void iClickSaveInOutcomeWindowOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickSaveOutcome();
     }
 
@@ -668,6 +672,26 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickOutcomeInIndividualScoreDetailsSection();
         alertDetailsManualPage.chooseActionOnSave(actionInOutcomeWindow);
         alertDetailsManualPage.clickSaveOutcome();
+    }
+
+    @When("I select {string} as Outcome in Outcome Window on Alert Details Page")
+    public void iSelectAsOutcomeInOutcomeWindowOnAlertDetailsPage(String outcome) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectOutcomeInOutcomeWindow(outcome);
+    }
+
+    @When("I select {string} as Outcome Details in Outcome Window on Alert Details Page")
+    public void iSelectAsOutcomeDetailsInOutcomeWindowOnAlertDetailsPage(String outcomeDetails) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectOutcomeDetailsInOutcomeWindow(outcomeDetails);
+    }
+
+    @Then("I assert that I can see all following options "
+            + "on Outcome Details list in Outcome Window on Alert Details Page:")
+    public void iAssertThatICanSeeAlleExpectedOptionsOnOutcomeDetailsInOutcomeWindowOnAlertDetailsPage(DataTable dataTable) {
+        List<String> list = dataTable.asList(String.class);
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.areAllOptionsFromListAvailable(list);
     }
 
     @Then("^I assert that new Note is created on Alert Details Page$")
@@ -990,6 +1014,13 @@ public class GroupWorkStepDefs {
     public void iAssertThatKeyActionIsPresentOnAlertDetailsPage(String actionName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isActionButtonPresented(actionName)).isTrue();
+    }
+
+    @Then("I assert that Key Action {string} is not present on Alert Details Page")
+    //FORBEASTCORE
+    public void iAssertThatKeyActionIsNotPresentOnAlertDetailsPage(String actionName) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isActionButtonPresented(actionName)).isFalse();
     }
 
     @When("^I select first alert checkbox on All Alerts Page$")
@@ -1926,6 +1957,12 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isValidationErrorMsgPresent(message)).isTrue();
     }
 
+    @Then("I assert that Error message {string} is visible on Alert Details Page")
+    public void iAssertThatErrorMessageIsVisibleOnAlertDetailsPage(String message) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isErrorMsgPresent(message)).isTrue();
+    }
+
     @Then("I assert that user is assigned correctly on the Alert Details Page")
     public void iAssertThatUserIsAssignedCorrectlyOnTheAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2008,8 +2045,20 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectReassignUserCheckbox();
     }
 
-    @When("I continue mass action finding and selecting user {string} to assign on All Alerts Page")
-    public void iContinueMassActionFindingAndSelectingUserOnAllAlertsPage(String newUser) {
+    @When("I fill and remember Comment on All Alerts Page")
+    public void iFillCommentOnAllAlertsPage() {
+        AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("BEAST"));
+    }
+
+    @When("I fill and remember Comment on Alert Details Page")
+    public void iFillCommentOnAlertDetailsPage() {
+        AlertDetailsManualPage alertDetailsManualPage1 = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage1.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("BEAST"));
+    }
+
+    @When("I find and select user {string} to assign on All Alerts Page")
+    public void iFindAndSelectUserToAssignOnAllAlertsPage(String newUser) {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.findMatchingUserAndSelectIt(newUser);
     }
@@ -2063,12 +2112,14 @@ public class GroupWorkStepDefs {
     }
 
     @When("I store all entries from Audit Logs tab on Alert Details Page")
+    //FORBEASTCORE
     public void iStoreAllEntriesFromAuditLogsTabOnAlertAuditLogPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.storeAlertAuditLogEntries();
     }
 
     @Then("^I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:$")
+    //FORBEASTCORE
     public void iAssertThatThereIsARowInAuditLogsTabWithTheFollowingValuesOnAlertDetailsPage(DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
