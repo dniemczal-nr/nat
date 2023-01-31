@@ -50,4 +50,3 @@ Feature: Project Specific - 241 - User is changing the QA review status when CDD
     Examples:
       | user         | id                  | status id         | status   |
       | cdd-test3-l5 | CDDRT20220202295156 | Closed - Rejected | Alert QA |
-

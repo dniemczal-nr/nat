@@ -30,5 +30,3 @@ Feature: Project Specific - 231 - Inactive profiles - WLM alert not generated
       | user  | id                   |
       | admin | BHS_CUST_3891_QA_002 |
       | admin | BHS_CUST_3891_QA_003 |
-
-

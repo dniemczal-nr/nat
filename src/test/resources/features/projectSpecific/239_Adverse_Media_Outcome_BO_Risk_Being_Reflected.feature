@@ -54,6 +54,3 @@ Feature: Project Specific - 239 - Adverse media outcome - BO risk being reflecte
       | user  | id                         | cdd alert           | connected customer         | Main customer              | checkbox |
       | admin | Main-BHFS-RT-6486-QA-P-008 | CDDRT20220202489244 | CP1-BHFS-RT-CP-6486-QA-008 | Main-BHFS-RT-6486-QA-P-008 | 1        |
       | admin | Main-BHFS-RT-6486-QA-P-008 | CDDRT20220202489244 | CP2-BHFS-RT-CP-6486-QA-008 | Main-BHFS-RT-6486-QA-P-008 | 2        |
-
-
-

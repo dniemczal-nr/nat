@@ -33,4 +33,3 @@ Feature: Project Specific - 236 - AML Alert triggered daily when All conditions 
       | user  | id                   | alert           |
       | admin | BAE_CUST_6557_QA_004 | A20230111494269 |
       | admin | BAE_CUST_6557_QA_003 | A20230111494254 |
-

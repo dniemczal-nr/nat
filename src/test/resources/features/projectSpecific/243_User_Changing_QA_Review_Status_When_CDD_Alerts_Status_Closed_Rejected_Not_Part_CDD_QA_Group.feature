@@ -39,4 +39,3 @@ Feature: Project Specific - 243 - User is changing the QA review status when CDD
     Examples:
       | user      | id     | status id         | status   |
       | test-cddb | CDDRT% | Closed - Rejected | Alert QA |
-

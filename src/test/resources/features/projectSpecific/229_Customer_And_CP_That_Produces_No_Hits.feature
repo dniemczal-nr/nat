@@ -35,4 +35,3 @@ Feature: Project Specific - 229 - Customer and CP that produces no Hits
       | admin | CP-BHFS-RT-C-6363-QA-004   |
       | admin | Main-BHFS-RT-P-6363-QA-003 |
       | admin | CP-BHFS-RT-P-6363-QA-003   |
-

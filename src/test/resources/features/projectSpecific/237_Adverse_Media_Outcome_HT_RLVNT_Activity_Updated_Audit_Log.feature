@@ -51,10 +51,6 @@ Feature: Project Specific - 237 - Adverse media outcome "HT_RLVNT" (Relevant) ac
     Then I see value: "Relevant" in cell: "7" in row: "1" in section id: "CDDBHFS_CustomerAlerts_AdverseMediaHits_interactiveListTable_wrapper"
     When I click icon button with hint: "Alert Audit Log"
 
-
     Examples:
       | user  | id                         | cdd alert           | connected customer       | Main customer              |
       | admin | Main-BHFS-RT-P-6485-QA-002 | CDDRT20220202462000 | CP-BHFS-RT-P-6485-QA-002 | Main-BHFS-RT-P-6485-QA-002 |
-
-
-

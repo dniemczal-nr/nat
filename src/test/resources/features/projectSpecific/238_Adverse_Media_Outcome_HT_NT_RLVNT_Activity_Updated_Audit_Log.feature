@@ -54,6 +54,3 @@ Feature: Project Specific - 238 - Adverse media outcome "HT_NT_RLVNT" (Non-Relev
     Examples:
       | user  | id                         | cdd alert           | connected customer        | Main customer              |
       | admin | Main-BHFS-RT-6486-QA-C-001 | CDDRT20220202464016 | CP-BHFS-RT-CP-6486-QA-001 | Main-BHFS-RT-6486-QA-C-001 |
-
-
-

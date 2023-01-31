@@ -51,4 +51,3 @@ Feature: Project Specific - 240 - User is changing the QA review status when CDD
     Examples:
       | user               | id     | status id         | status   |
       | test-cddsupervisor | CDDRT% | Closed - Accepted | Alert QA |
-

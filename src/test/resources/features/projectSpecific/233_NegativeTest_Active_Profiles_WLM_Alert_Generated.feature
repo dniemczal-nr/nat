@@ -33,5 +33,3 @@ Feature: Project Specific - 233 - Negative Test - Active profiles - WLM alert ge
       | admin | BHS_CUST_3891_QA_008 | WSB230109000000486245 | Delta Subject Name against Factiva PFA for HR PEPS |
       | admin | BHS_CUST_3891_QA_009 | WSB230109000000486246 | Delta Subject Name against DJ Applicable Sanctions |
       | admin | BHS_CUST_3891_QA_010 | WSB230109000000486252 | Delta Subject Name against Factiva PFA for SR RCAs |
-
-

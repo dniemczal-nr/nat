@@ -35,5 +35,3 @@ Feature: Project Specific - 234 - WLM Tuning -RCA screening on Personal customer
       | user  | id                        | wlm alert             | check name                                         |
       | admin | BAE_CUST_5882_QA_003      | WSB230110000000490242 | Delta Subject Name against Factiva PFA for SR RCAs |
       | admin | BAE_CUST_5882_QA_003_PROP | WSB230110000000490243 | Delta Subject Name against Factiva PFA for SR RCAs |
-
-

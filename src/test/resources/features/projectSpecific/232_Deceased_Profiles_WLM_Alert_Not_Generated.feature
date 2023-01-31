@@ -31,5 +31,3 @@ Feature: Project Specific - 232 - Deceased profiles - WLM alert not generated
       | admin | BHS_CUST_3891_QA_004 |
       | admin | BHS_CUST_3891_QA_005 |
       | admin | BHS_CUST_3891_QA_006 |
-
-
