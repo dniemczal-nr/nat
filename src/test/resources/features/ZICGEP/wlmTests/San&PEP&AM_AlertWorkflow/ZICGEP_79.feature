@@ -6,7 +6,7 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-79
 
-Feature: WLM - SP - 079 - Alert - ReWork Action
+Feature: WLM - SP - 079 - Alert - WFA WLM SAN PEP AM - Alert : Reopened - ReWork - Rework (Key Action)
 
   @ZICGEP-79a
   Scenario Outline: Verify if key actions are properly displayed for 1L Investigator user

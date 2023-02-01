@@ -6,10 +6,10 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-28
 
-Feature: WLM - SP - 028 - Alert - Passed Action
+Feature: WLM - SP - 028 - Alert - WFA WLM SAN PEP AM - Alert : Quality check – Passed – False (Key Action)
 
   @ZICGEP-28a
-  Scenario Outline: Verify if key actions are properly displayed for 1L Investigator user
+  Scenario Outline: Verify if "Fail" and "Passed" key actions are properly displayed for 1L Investigator user
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -31,7 +31,7 @@ Feature: WLM - SP - 028 - Alert - Passed Action
 #      | test_master_1l_investigator | 1L Investigator - MASTER |
 
   @ZICGEP-28b
-  Scenario Outline: Verify if "ReWork" action works properly for 2L Compliance user
+  Scenario Outline: Verify if "Passed" key action works properly for 2L Compliance user
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

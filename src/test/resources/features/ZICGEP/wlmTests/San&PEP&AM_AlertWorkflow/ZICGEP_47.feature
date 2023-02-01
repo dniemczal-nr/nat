@@ -6,7 +6,7 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-47
 
-Feature: WLM - SP - 047 - Alert - Request Information Mass Action
+Feature: WLM - SP - 047 - Alert - WFA WLM SAN PEP AM - Alert : New - Request Information - Information Requested (Mass Action)
 
   Background:
     Given I open NetReveal Environment

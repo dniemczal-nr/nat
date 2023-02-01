@@ -6,13 +6,13 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-22
 
-Feature: WLM - S&P&AM - 022 - Alert - Outcome Action
+Feature: WLM - S&P&AM - 022 - Alert - WFA WLM SAN PEP AM - Alert : New – False – False (Outcome action)
 
   Background:
     Given I open NetReveal Environment
 
   @ZICGEP-22a
-  Scenario Outline: Verify if Outcome action works correctly on alert with single match
+  Scenario Outline: Verify if "False" by Outcome action works correctly on alert with single match
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -77,7 +77,7 @@ Feature: WLM - S&P&AM - 022 - Alert - Outcome Action
       | admin | System User    |
 
   @ZICGEP-22b
-  Scenario Outline: Verify if Outcome action works correctly on alert with multiple match
+  Scenario Outline: Verify if "False" by Outcome action works correctly on alert with multiple match
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

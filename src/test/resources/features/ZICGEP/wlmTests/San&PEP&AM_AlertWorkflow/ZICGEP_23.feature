@@ -6,10 +6,10 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-23
 
-Feature: WLM - SP - 023 - Alert - False Action
+Feature: WLM - SP - 023 - Alert - WFA WLM SAN PEP AM - Alert : Reopened - False - False (Key Action)
 
   @ZICGEP-23a
-  Scenario Outline: Verify if key actions are properly displayed for 1L Investigator user
+  Scenario Outline: Verify if "False" key action works properly
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

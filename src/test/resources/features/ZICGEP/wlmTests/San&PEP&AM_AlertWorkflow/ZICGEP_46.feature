@@ -6,7 +6,7 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-46
 
-Feature: WLM - SP - 046 - Alert - Check quality Mass Action
+Feature: WLM - SP - 046 - Alert - WFA WLM SAN PEP AM - Alert : False - Check quality - Quality Check (Mass Action)
 
   Background:
     Given I open NetReveal Environment
@@ -35,7 +35,7 @@ Feature: WLM - SP - 046 - Alert - Check quality Mass Action
 #    |    test_master_1l_investigator   |
 
   @ZICGEP-46b
-  Scenario Outline: Verify if action (False - Check Quality [mass action] - Quality Check) works correctly for 2nd Line Compliance users
+  Scenario Outline: Verify if "Check Quality" mass action works correctly for 2nd Line Compliance users
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
