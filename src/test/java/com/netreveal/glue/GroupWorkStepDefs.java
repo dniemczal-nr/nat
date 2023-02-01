@@ -80,7 +80,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I change search view to \"(.*)\" on All Alerts Page$")
-    public void iChangeViewToGenericOnAllAlertsPage(String view) {
+    public void iChangeSearchViewToOnAllAlertsPage(String view) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.changeSearchView(view);
     }
@@ -1957,8 +1957,8 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectNotAssignedAlert();
     }
 
-    @Then("I assert that Validation Error message {string} is visible on All Alert Page")
-    public void iAssertThatValidationErrorMessageIsVisibleOnAlertDetailsPage(String message) {
+    @Then("I assert that Validation Error message {string} is visible on All Alerts Page")
+    public void iAssertThatValidationErrorMessageIsVisibleOnAllAlertsPage(String message) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isValidationErrorMsgPresent(message)).isTrue();
     }
@@ -2052,13 +2052,13 @@ public class GroupWorkStepDefs {
     }
 
     @When("I fill and remember Comment on All Alerts Page")
-    public void iFillCommentOnAllAlertsPage() {
+    public void iFillAndRememberCommentOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("BEAST"));
     }
 
     @When("I fill and remember Comment on Alert Details Page")
-    public void iFillCommentOnAlertDetailsPage() {
+    public void iFillAndRememberCommentOnAlertDetailsPage() {
         AlertDetailsManualPage alertDetailsManualPage1 = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage1.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("BEAST"));
     }

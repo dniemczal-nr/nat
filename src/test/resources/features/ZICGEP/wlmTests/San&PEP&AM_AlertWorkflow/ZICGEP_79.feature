@@ -6,7 +6,7 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-79
 
-Feature: WLM - SP - 079 - Alert - Mass Actions
+Feature: WLM - SP - 079 - Alert - ReWork Action
 
   @ZICGEP-79a
   Scenario Outline: Verify if key actions are properly displayed for 1L Investigator user
@@ -53,7 +53,7 @@ Feature: WLM - SP - 079 - Alert - Mass Actions
     And I assert that user "<user>" can see only peer users in Matching Users result on All Alerts page
     When I find and select user "<user>" to assign on All Alerts Page
     And I click save on All Alerts Page
-    Then I assert that Validation Error message "Comment is mandatory" is visible on All Alert Page
+    Then I assert that Validation Error message "Comment is mandatory" is visible on All Alerts Page
     When I fill and remember Comment on All Alerts Page
     And I click save on All Alerts Page
     Then I assert that Alert status is "ReWork" on Alert Details Page

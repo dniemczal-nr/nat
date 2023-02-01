@@ -6,7 +6,7 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-46
 
-Feature: WLM - SP - 046 - Alert - Mass Actions
+Feature: WLM - SP - 046 - Alert - Check quality Mass Action
 
   Background:
     Given I open NetReveal Environment

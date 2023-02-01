@@ -29,7 +29,7 @@ public class StepDefs {
 
     @Given("^I get and store NetReveal users data from DB")
     //FORBEASTCORE
-    public void iGetAndStoreNetRevealUsersData() {
+    public void iGetAndStoreNetRevealUsersDataFromDb() {
         databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
         databaseDataGetter.storeAllUsersData();
     }

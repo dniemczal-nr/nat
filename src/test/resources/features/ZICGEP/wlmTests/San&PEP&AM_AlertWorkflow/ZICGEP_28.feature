@@ -6,7 +6,7 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-28
 
-Feature: WLM - SP - 028 - Alert - Mass Actions
+Feature: WLM - SP - 028 - Alert - Passed Action
 
   @ZICGEP-28a
   Scenario Outline: Verify if key actions are properly displayed for 1L Investigator user

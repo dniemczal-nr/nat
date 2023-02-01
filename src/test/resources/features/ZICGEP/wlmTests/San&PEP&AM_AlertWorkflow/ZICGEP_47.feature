@@ -6,7 +6,7 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-47
 
-Feature: WLM - SP - 047 - Alert - Mass Actions
+Feature: WLM - SP - 047 - Alert - Request Information Mass Action
 
   Background:
     Given I open NetReveal Environment
@@ -75,7 +75,7 @@ Feature: WLM - SP - 047 - Alert - Mass Actions
     And I continue mass action choosing action "Request Information" and reason "Information Requested" on All Alerts Page
     And I continue mass action clicking Save in Mass Action Popup on All Alerts Page
     And I click save on All Alerts Page
-    Then I assert that Validation Error message "Comment is mandatory" is visible on All Alert Page
+    Then I assert that Validation Error message "Comment is mandatory" is visible on All Alerts Page
     When I continue mass action filling Comment in Mass Action Popup on All Alerts Page
     And I continue mass action clicking Save in Mass Action Popup on All Alerts Page
     And I click save on All Alerts Page
