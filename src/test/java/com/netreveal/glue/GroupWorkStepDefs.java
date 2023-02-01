@@ -1004,6 +1004,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSend();
     }
 
+    @When("I click save on Alert Details Page")
+    public void iClickSaveOnOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickSave();
+    }
+
     @Then("^I assert that Notification is present on Alert Details Page$")
     public void iAssertThatNotificationIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2064,7 +2070,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I click save on All Alerts Page")
-    public void iFinallySaveMassActionOnAllAlertsPage() {
+    public void iClickSaveOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.clickSave();
     }

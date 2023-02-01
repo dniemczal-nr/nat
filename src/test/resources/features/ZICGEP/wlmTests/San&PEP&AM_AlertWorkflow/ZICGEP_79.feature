@@ -26,7 +26,6 @@ Feature: WLM - SP - 079 - Alert - Mass Actions
     And I assert that Key Action "True (4-eyes)" is not present on Alert Details Page
     And I assert that Key Action "ReWork" is not present on Alert Details Page
 
-
     Examples:
       | user |
 #      | test_master_1l_investigator | 1L Investigator - MASTER |

@@ -12,7 +12,7 @@ Feature: WLM - S&P&AM - 022 - Alert - Outcome Action
     Given I open NetReveal Environment
 
   @ZICGEP-22a
-  Scenario Outline: Verify if Outcome action  match works correctly on alert with single
+  Scenario Outline: Verify if Outcome action works correctly on alert with single match
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -72,7 +72,8 @@ Feature: WLM - S&P&AM - 022 - Alert - Outcome Action
 
     Examples:
       | user  | userSystemName |
-      #| test_master_1l_investigator |
+#      | test_master_1l_investigator | 1L Investigator - MASTER |
+#      | test_master_2l_compliance |2L Compliance - MASTER|
       | admin | System User    |
 
   @ZICGEP-22b
@@ -137,5 +138,6 @@ Feature: WLM - S&P&AM - 022 - Alert - Outcome Action
 
     Examples:
       | user  | userSystemName |
-      #| test_master_1l_investigator |
+#      | test_master_1l_investigator | 1L Investigator - MASTER |
+#      | test_master_2l_compliance | 2L Compliance - MASTER |
       | admin | System User    |
