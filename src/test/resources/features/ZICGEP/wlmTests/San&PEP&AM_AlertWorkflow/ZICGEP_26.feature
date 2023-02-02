@@ -6,7 +6,7 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-26
 
-Feature: WLM - SP - 026 - Alert - WFA WLM SAN PEP AM - Alert : ReWork – False – False (Key Action)
+Feature: WLM - SP - 026 - Alert - WFA WLM SAN PEP AM - Alert : ReWork - False - False (Key Action)
 
   @ZICGEP-26a
   Scenario Outline: Verify if "False" key action works properly

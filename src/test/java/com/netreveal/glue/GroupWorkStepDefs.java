@@ -1022,6 +1022,13 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isActionButtonPresented(actionName)).isTrue();
     }
 
+    @Then("I assert that there is no Key Action on Alert Details Page")
+    //FORBEASTCORE
+    public void iAssertThatThereIsNoKeyActionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(alertDetailsManualPage.isActionButtonPresented("")).isFalse();
+    }
+
     @Then("I assert that Key Action {string} is not present on Alert Details Page")
     //FORBEASTCORE
     public void iAssertThatKeyActionIsNotPresentOnAlertDetailsPage(String actionName) {

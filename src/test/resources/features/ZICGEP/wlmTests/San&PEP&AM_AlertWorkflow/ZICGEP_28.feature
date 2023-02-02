@@ -6,7 +6,7 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-28
 
-Feature: WLM - SP - 028 - Alert - WFA WLM SAN PEP AM - Alert : Quality check – Passed – False (Key Action)
+Feature: WLM - SP - 028 - Alert - WFA WLM SAN PEP AM - Alert : Quality check - Passed - False (Key Action)
 
   @ZICGEP-28a
   Scenario Outline: Verify if "Fail" and "Passed" key actions are properly displayed for 1L Investigator user

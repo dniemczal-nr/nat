@@ -1387,9 +1387,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(path));
     }
 
+    //FORBEASTCORE
     public boolean isActionButtonPresented(String actionName) {
-        String actionButtonXpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'"
-                + actionName + "')]";
+        String actionButtonXpath = "//div[contains(@id, 'eyAction')]//a[contains(@type,'button')]//"
+                + "span[contains(text(),'" + actionName + "')]";
         By actionButton = By.xpath(actionButtonXpath);
         return utils.isElementPresent(actionButton);
     }
