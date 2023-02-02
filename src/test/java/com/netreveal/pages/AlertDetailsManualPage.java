@@ -2460,8 +2460,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean doesAuditLogsTabContainSuchEntry(List<Map<String, String>> auditLogRowToFind) {
         Map<String, String> mapConvertedFromListOfMaps = utils.convertListOfMapsIntoMap(auditLogRowToFind);
 
-        mapConvertedFromListOfMaps.forEach((k, v) -> {
-            if (k.equals("Comment") && v.equals("REMEMBERED")) {
+        mapConvertedFromListOfMaps.forEach((key, value) -> {
+            if (key.equals("Comment") && value.equals("REMEMBERED")) {
                 mapConvertedFromListOfMaps.replace("Comment", "REMEMBERED",
                         scenarioDataContainer.getValue("Comment").toLowerCase());
             }

@@ -173,7 +173,7 @@ public class Utils extends BasePage<Utils> {
     public Map<String, String> convertListOfMapsIntoMap(List<Map<String, String>> listOfMaps) {
         return listOfMaps
                 .stream()
-                .collect(Collectors.toMap(s -> s.get("field"), s -> s.get("value")));
+                .collect(Collectors.toMap(listEntry -> listEntry.get("field"), listEntry -> listEntry.get("value")));
     }
 
     public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
@@ -181,7 +181,7 @@ public class Utils extends BasePage<Utils> {
             return false;
         }
         return map1.entrySet().stream()
-                .allMatch(e -> e.getValue().equals(map2.get(e.getKey())));
+                .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
     }
 
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {

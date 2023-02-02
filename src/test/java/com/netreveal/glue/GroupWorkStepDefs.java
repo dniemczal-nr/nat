@@ -85,8 +85,8 @@ public class GroupWorkStepDefs {
         allAlertsPage.changeSearchView(view);
     }
 
-    @When("I reset result window on All Alerts Page")
-    public void iResetResultViewOnAllAlertsPage(String view) {
+    @When("I reset result view on All Alerts Page")
+    public void iResetResultViewOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.resetResultView();
     }
@@ -1005,7 +1005,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I click save on Alert Details Page")
-    public void iClickSaveOnOnAlertDetailsPage() {
+    public void iClickSaveOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickSave();
     }
