@@ -19,6 +19,9 @@ Feature: Project Specific - 133 - Status change from Recommend to Pass/Fail to U
     And I make sure that select view is set to "Generic" on All Alerts Page
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I click on supplementary attributes : "ab-section-divider"
+    And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select option value: "<status id>" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     Then I see link with text: "<keyactions>"
@@ -30,6 +33,6 @@ Feature: Project Specific - 133 - Status change from Recommend to Pass/Fail to U
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
 
     Examples:
-      | user  | id           | keyactions                     | reworkid                      |
-      | admin | CDDIDV249656 | Recommend to Pass: Key Actions | BHFSIDV__uReworkAlertFromPass |
-      | admin | CDDIDV96288  | Recommend to Fail: Key Actions | BHFSIDV__uReworkAlertFromFail |
+      | user  | id      | status id | keyactions                     | reworkid                      |
+      | admin | CDDIDV% | 1143      | Recommend to Pass: Key Actions | BHFSIDV__uReworkAlertFromPass |
+      | admin | CDDIDV% | 1142      | Recommend to Fail: Key Actions | BHFSIDV__uReworkAlertFromFail |

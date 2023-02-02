@@ -26,7 +26,7 @@ Feature: Project Specific - 229 - Customer and CP that produces no Hits
     And I see link with text: "Search From"
     And I see link with text: "Search To"
     And I see link with text: "Hits"
-    And I see value: "No" in cell: "3" in row: "3" in section id: "ArachnysBHFS_AdverseMedia"
+    And I see value: "No" in cell: "3" in row: "2" in section id: "ArachnysBHFS_AdverseMedia"
     And I see link with text: "Navigator URL"
 
     Examples:
@@ -35,4 +35,3 @@ Feature: Project Specific - 229 - Customer and CP that produces no Hits
       | admin | CP-BHFS-RT-C-6363-QA-004   |
       | admin | Main-BHFS-RT-P-6363-QA-003 |
       | admin | CP-BHFS-RT-P-6363-QA-003   |
-

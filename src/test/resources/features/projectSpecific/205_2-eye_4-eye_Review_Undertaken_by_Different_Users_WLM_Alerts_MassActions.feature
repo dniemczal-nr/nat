@@ -49,7 +49,7 @@ Feature: Project Specific - 205 - 2-eye and 4-eye review must be undertaken by d
     And I hove over element with title: "Key Actions"
     And I click element by text: "Sanctions & PEP"
     And I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
-    And I select value: "Match Disproved and Excluded" from dropdown list with name: "REASON_CODE"
+    And I select value: "Matches Disproved" from dropdown list with name: "REASON_CODE"
     And I click element by id: "WLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
     When I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
@@ -62,7 +62,7 @@ Feature: Project Specific - 205 - 2-eye and 4-eye review must be undertaken by d
     And I hove over element with title: "Key Actions"
     And I click element by text: "Sanctions & PEP"
     And I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
-    And I select value: "Match Disproved and Excluded" from dropdown list with name: "REASON_CODE"
+    And I select value: "Matches Disproved" from dropdown list with name: "REASON_CODE"
     And I click element by id: "WLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
 

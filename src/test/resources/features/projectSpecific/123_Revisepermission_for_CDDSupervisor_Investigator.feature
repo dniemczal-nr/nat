@@ -20,7 +20,7 @@ Feature: Project Specific - 123 - Revise permission for CDD Supervisor and CDD I
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "<domain id>" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
+    And I select option value: "<status id>" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I see link with text: "<key actions>"
@@ -28,11 +28,11 @@ Feature: Project Specific - 123 - Revise permission for CDD Supervisor and CDD I
     And I see value: "<button>" in field: "textbutton left" in section name: "<key actions>"
 
     Examples:
-      | user                 | id | status id           | key actions                      | domain id                 | button |
-      | test-cddinvestigator | c% | New                 | New: Key Actions                 | CDD - Customer Acceptance |        |
-      | test-cddinvestigator | c% | Under Investigation | Under Investigation: Key Actions | CDD - Customer Acceptance |        |
-      | test-cddinvestigator | c% | New                 | New: Key Actions                 | CDD - ODD                 |        |
-      | test-cddinvestigator | c% | Under Investigation | Under Investigation: Key Actions | CDD - ODD                 |        |
-      | test-cddsupervisor   | c% | New                 | New: Key Actions                 | CDD - Customer Acceptance | Assign |
-      | test-cddsupervisor   | c% | Under Investigation | Under Investigation: Key Actions | CDD - Customer Acceptance | Assign |
+      | user                 | id | status id | key actions                      | domain id                 | button |
+      | test-cddinvestigator | c% | 1011      | New: Key Actions                 | CDD - Customer Acceptance |        |
+      | test-cddinvestigator | c% | 1008      | Under Investigation: Key Actions | CDD - Customer Acceptance |        |
+      | test-cddinvestigator | c% | 1011      | New: Key Actions                 | CDD - ODD                 |        |
+      | test-cddinvestigator | c% | 1008      | Under Investigation: Key Actions | CDD - ODD                 |        |
+      | test-cddsupervisor   | c% | 1011      | New: Key Actions                 | CDD - Customer Acceptance | Assign |
+      | test-cddsupervisor   | c% | 1008      | Under Investigation: Key Actions | CDD - Customer Acceptance | Assign |
 
