@@ -61,6 +61,7 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    //FORBEASTCORE
     @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -79,6 +80,7 @@ public class GroupWorkStepDefs {
         allAlertsPage.applyFiltersToWlmResultView(list);
     }
 
+    //FORBEASTCORE
     @When("^I change search view to \"(.*)\" on All Alerts Page$")
     public void iChangeSearchViewToOnAllAlertsPage(String view) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -691,7 +693,7 @@ public class GroupWorkStepDefs {
     public void iAssertThatICanSeeAlleExpectedOptionsOnOutcomeDetailsInOutcomeWindowOnAlertDetailsPage(DataTable dataTable) {
         List<String> list = dataTable.asList(String.class);
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.areAllOptionsFromListAvailable(list);
+        alertDetailsManualPage.areAllOptionsFromOutcomeDetailsListAvailable(list);
     }
 
     @Then("^I assert that new Note is created on Alert Details Page$")

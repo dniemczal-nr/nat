@@ -2321,6 +2321,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(rowXpath));
     }
 
+    //FORBEASTCORE
     public void selectSpecifiedCheckboxInAllMatchesTab(String row) {
         String rowCheckboxXpath = "(//tr[contains(@id,'ListMatches')]//label[(contains(@for,'listrow'))])[" + row + "]";
         driver.findElement(By.xpath(rowCheckboxXpath)).click();
@@ -2392,6 +2393,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
 
+    //FORBEASTCORE
     public boolean goToNextPageInAuditLogTabIfExists() {
         boolean nextPageArrowInAuditLogExists = utils.isElementPresent(nextPageArrowInAuditLogTab);
         if (nextPageArrowInAuditLogExists) {
@@ -2446,6 +2448,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return scenarioDataContainer.getListOfMaps();
     }
 
+    //FORBEASTCORE
     public void clickTabOnAlertDetailsScreen(String tab) {
         switch (tab) {
             case "Audit Logs":
@@ -2487,16 +2490,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         utils.chooseValueFromSelectDropdown(outcomeDetailsOptions, outcomeDetails);
     }
 
-    public boolean isOutcomeDatialsOptionPresented(String option) {
+    public boolean isOutcomeDetialsOptionPresented(String option) {
         return utils.isValueAvailableOnSelectDropdown(outcomeDetailsOptions, option);
     }
 
-    public void areAllOptionsFromListAvailable(List<String> list) {
+    public void areAllOptionsFromOutcomeDetailsListAvailable(List<String> list) {
         for (String value : list) {
-            isOutcomeDatialsOptionPresented(value);
+            isOutcomeDetialsOptionPresented(value);
         }
     }
 
+    //FORBEASTCORE
     public void fillAndRememberCommentField(String comment) {
         commentField.sendKeys(comment);
         scenarioDataContainer.putValue("Comment", comment);

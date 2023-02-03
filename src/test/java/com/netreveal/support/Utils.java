@@ -170,12 +170,14 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    //FORBEASTCORE
     public Map<String, String> convertListOfMapsIntoMap(List<Map<String, String>> listOfMaps) {
         return listOfMaps
                 .stream()
                 .collect(Collectors.toMap(listEntry -> listEntry.get("field"), listEntry -> listEntry.get("value")));
     }
 
+    //FORBEASTCORE
     public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
         if (map1.size() != map2.size()) {
             return false;
@@ -401,11 +403,13 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickableAndClick(byElement);
     }
 
+    //FORBEASTCORE
     public void chooseValueFromAnyDropdown(WebElement dropdownElement, WebElement elementToChoose) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         waits.waitForElementToBeClickableAndClick(elementToChoose);
     }
 
+    //FORBEASTCORE
     public void clickElementUntilIsPresented(WebElement webElement) {
         while (isElementPresent(webElement)) {
             waits.waitForElementToBeClickableAndClick(webElement);
@@ -546,6 +550,7 @@ public class Utils extends BasePage<Utils> {
         return String.format("Configuration parameter with name %1$s was not found", configParameterName);
     }
 
+    //FORBEASTCORE
     public String getUserPeersBeginning(String user) {
         String peersNameBegining = "";
         switch (user) {
@@ -564,6 +569,7 @@ public class Utils extends BasePage<Utils> {
         return peersNameBegining;
     }
 
+    //FORBEASTCORE
     public String getUserSystemName(String user) {
         switch (user) {
             case "admin":

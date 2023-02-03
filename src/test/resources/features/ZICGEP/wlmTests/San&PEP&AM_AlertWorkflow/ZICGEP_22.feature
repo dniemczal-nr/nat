@@ -30,6 +30,7 @@ Feature: WLM - S&P&AM - 022 - Alert - WFA WLM SAN PEP AM - Alert : New – False
     Then I assert that Key Action "Request Information" is present on Alert Details Page
     When I select first matching Alert checkbox on Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
+    And I select "False Positive" as Outcome in Outcome Window on Alert Details Page
     Then I assert that I can see all following options on Outcome Details list in Outcome Window on Alert Details Page:
       | value                              |
       | Name different                     |
@@ -40,8 +41,7 @@ Feature: WLM - S&P&AM - 022 - Alert - WFA WLM SAN PEP AM - Alert : New – False
       | Entity vs. Individual              |
       | Gender different                   |
       | Other reason (explain in comment). |
-    When I select "False Positive" as Outcome in Outcome Window on Alert Details Page
-    And I select "Other reason (explain in comment)." as Outcome Details in Outcome Window on Alert Details Page
+    When I select "Other reason (explain in comment)." as Outcome Details in Outcome Window on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     Then I assert that Error message "no comment was added" is visible on Alert Details Page
     When I select first matching Alert checkbox on Alert Details Page
