@@ -25,7 +25,7 @@ Feature: Project Specific - 245 - Add QA Flag to Command and Control CDD-Custome
     And I am on Main Menu
     And I open menu item: "Command And Control->Report Builder"
     And I click on link with text: "Saved Reports"
-    And I select value: "<status id>" from dropdown list with name: "SEARCH_CHANNEL_ID"
+    And I select value: "CDD - Customer Acceptance" from dropdown list with name: "SEARCH_CHANNEL_ID"
     And I enter value: "CDD001%" to text field with ValueName: "SEARCH_REPORT_NAME"
     And I click element by id: "Search"
     And I click element by text: "CDD001 - Current Customer Acceptance Alerts by Status"

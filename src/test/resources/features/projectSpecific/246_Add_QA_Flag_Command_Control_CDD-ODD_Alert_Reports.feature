@@ -34,7 +34,7 @@ Feature: Project Specific - 246 - Add QA Flag to Command and Control CDD-ODD Ale
     And I click on link with text: "Detailed View"
     Then I see link with text: "Alert QA"
     When I click on link with text: "Alert QA"
-    Then I see value: "Y" in cell: "7" in row: "2" in section id: "sys_cc_report_detailed_view_section_listTable"
+    Then I see value: "Y" in cell: "7" in row: "2" in section id: "sectionContent-section1987"
 
     Examples:
       | user  | id          | domain id | status id |
