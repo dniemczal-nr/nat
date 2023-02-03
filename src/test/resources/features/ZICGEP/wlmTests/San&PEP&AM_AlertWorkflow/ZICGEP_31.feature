@@ -6,7 +6,7 @@
 @WlmSanAndPepAndAmAlerts
 @ZICGEP-31
 
-Feature: WLM - SP - 031 - Alert - WFA WLM SAN PEP AM - Alert : New – Potential – Potential (Outcome action)
+Feature: WLM - SP - 031 - Alert - WFA WLM SAN PEP AM - Alert : New - Potential - Potential (Outcome action)
 
   @ZICGEP-31a
   Scenario Outline: Verify if "Potential" by Outcome action works correctly on alert with single match
