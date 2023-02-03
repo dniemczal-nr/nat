@@ -1,11 +1,14 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
+import com.netreveal.support.DatabaseDataGetter;
+import com.netreveal.support.NetRevealDatabase;
 import com.netreveal.support.SimpleSupport;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
+
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -15,11 +18,20 @@ public class StepDefs {
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
+    private NetRevealDatabase netRevealDatabase;
     private SimpleSupport simpleSupport;
+    private DatabaseDataGetter databaseDataGetter;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.open(getLoginURL());
+    }
+
+    @Given("^I get and store NetReveal users data from DB")
+    //FORBEASTCORE
+    public void iGetAndStoreNetRevealUsersDataFromDb() {
+        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
+        databaseDataGetter.storeAllUsersData();
     }
 
     @Then("^I am on the NetReveal LoginPage$")

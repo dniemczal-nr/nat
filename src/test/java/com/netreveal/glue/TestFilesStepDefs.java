@@ -153,10 +153,10 @@ public class TestFilesStepDefs {
     }
 
     @When("I check & store CURRENTDAY date in NetReveal DB")
+    //FORBEASTCORE
     public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
-        String sqlQuery = "select CURRENTDAY from calendar_state";
-        String currentDay = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(sqlQuery,
-                "CURRENTDAY").get(0);
+        netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
+        String currentDay = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery("CURRENTDAY").get(0);
         System.out.println("CURRENTDAY: " + currentDay);
         utils.putVariable("CURRENTDAY", currentDay);
     }

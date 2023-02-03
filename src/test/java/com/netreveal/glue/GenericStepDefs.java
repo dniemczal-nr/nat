@@ -2190,18 +2190,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
-    @When("^I select multiple available checkbox on All Alerts Page$")
-    public void iSelectMultipleAvailableCheckboxOnAllAlertsPage() {
-        String xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
-                + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]";
-        waits.waitForElementVisibility(By.xpath(xpath));
-        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
-        String xpath2 = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
-                + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[2]";
-        waits.waitForElementVisibility(By.xpath(xpath2));
-        waits.waitForElementToBeClickableAndClick(By.xpath(xpath2));
-    }
-
     @When("^I click element by text: \"(.*)\"$")
     public void iClickElementByText(String elementText) throws Throwable {
         String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "']";
@@ -2214,13 +2202,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSelectTodayDateForField(String fieldName) throws Throwable {
         iWaitForProcessingEnd();
         iClickButtonWithLabel("Today");
-    }
-
-    @When("^I select the first available link on customer All Alerts Page$")
-    public void iSelectTheFirstAvailableLinkOnCustomerAllAlertsPage() {
-        String xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]";
-        waits.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
     }
 
     @When("^I assert that due date available in Audit Log$")

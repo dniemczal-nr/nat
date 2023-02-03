@@ -21,6 +21,7 @@ import java.nio.file.Path;
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -167,6 +168,20 @@ public class Utils extends BasePage<Utils> {
                 waits.waitForElementToBeClickable(By.xpath(lastElementXpath));
             }
         }
+    }
+
+    public Map<String, String> convertListOfMapsIntoMap(List<Map<String, String>> listOfMaps) {
+        return listOfMaps
+                .stream()
+                .collect(Collectors.toMap(listEntry -> listEntry.get("field"), listEntry -> listEntry.get("value")));
+    }
+
+    public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
+        if (map1.size() != map2.size()) {
+            return false;
+        }
+        return map1.entrySet().stream()
+                .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
     }
 
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
@@ -350,9 +365,19 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void selectElementByVisibleText(WebElement elementDropdown, String value) {
+    public void chooseValueFromSelectDropdown(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
+    }
+
+    public boolean isValueAvailableOnSelectDropdown(WebElement elementDropdown, String value) {
+        Select dropdown = new Select(elementDropdown);
+        try {
+            dropdown.selectByVisibleText(value);
+            return true;
+        } catch (NoSuchElementException ex) {
+            return false;
+        }
     }
 
     public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
@@ -363,12 +388,22 @@ public class Utils extends BasePage<Utils> {
                 .findElements(By.xpath(resultChildPath));
         Iterator<WebElement> iterator = elementsToChoose.iterator();
         while (iterator.hasNext()) {
-            WebElement webElement  = iterator.next();
+            WebElement webElement = iterator.next();
             if (webElement.getText().equals(value)) {
                 webElement.click();
                 break;
             }
         }
+    }
+
+    public void chooseValueFromAnyDropdown(WebElement dropdownElement, By byElement) {
+        waits.waitForElementToBeClickableAndClick(dropdownElement);
+        waits.waitForElementToBeClickableAndClick(byElement);
+    }
+
+    public void chooseValueFromAnyDropdown(WebElement dropdownElement, WebElement elementToChoose) {
+        waits.waitForElementToBeClickableAndClick(dropdownElement);
+        waits.waitForElementToBeClickableAndClick(elementToChoose);
     }
 
     public void clickElementUntilIsPresented(WebElement webElement) {
@@ -509,5 +544,40 @@ public class Utils extends BasePage<Utils> {
         }
         Assert.fail(String.format("Configuration parameter with name %1$s was not found", configParameterName));
         return String.format("Configuration parameter with name %1$s was not found", configParameterName);
+    }
+
+    public String getUserPeersBeginning(String user) {
+        String peersNameBegining = "";
+        switch (user) {
+            case "admin":
+                peersNameBegining = "";
+                break;
+            case "test_master_1l_investigator":
+                peersNameBegining = "1L Investigator";
+                break;
+            case "test_master_2l_compliance":
+                peersNameBegining = "2L Compliance";
+                break;
+            default:
+                break;
+        }
+        return peersNameBegining;
+    }
+
+    public String getUserSystemName(String user) {
+        switch (user) {
+            case "admin":
+                user = "System User";
+                break;
+            case "test_master_1l_investigator":
+                user = "1L Investigator - MASTER";
+                break;
+            case "test_master_2l_compliance":
+                user = "2L Compliance - MASTER";
+                break;
+            default:
+                break;
+        }
+        return user;
     }
 }
