@@ -21,7 +21,6 @@ public class ScenarioDataContainer {
     }
 
     private HashMap<String, String> container = new HashMap<>();
-    //
     private List<User> userList = new ArrayList<>();
     private List<Map<String, String>> listOfMaps = new ArrayList<>();
 
