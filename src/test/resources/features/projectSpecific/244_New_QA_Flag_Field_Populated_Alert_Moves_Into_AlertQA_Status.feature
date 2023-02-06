@@ -20,9 +20,7 @@ Feature: Project Specific - 244 - New QA flag field to be populated when an aler
     And I click on supplementary attributes : "ab-section-divider"
     And I select value: "<doamain id>" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
-    #And I select option value: "1091" from dropdown list with name: "STATUS_ID"
-    And I am searching for all alerts on All Alerts Page
+    And I am searching for alerts in status "<status id>" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I see link with text: "Alert QA: Key Actions"
     And I see text: "Close" in: "Alert QA: Key Actions"

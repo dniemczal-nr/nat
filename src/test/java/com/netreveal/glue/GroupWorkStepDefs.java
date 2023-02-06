@@ -447,6 +447,15 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am searching for alerts in status \"(.*)\" on All Alerts Page$")
+    public void iAmSearchingForAlertsInStatusOnAllAlertsPage(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillDateFromField("01/05/2009");
+        allAlertsPage.openAdditionalAttributesSection();
+        allAlertsPage.selectStatus(status);
+        allAlertsPage.clickSearch();
+    }
+
     @When("^I am getting Minor Group Name on Minor Group Details Page$")
     public void iAmGettingMinorGroupNameFromMainContentOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = MinorGroupDetailsPage.initMinorGroupDetailsPage();
