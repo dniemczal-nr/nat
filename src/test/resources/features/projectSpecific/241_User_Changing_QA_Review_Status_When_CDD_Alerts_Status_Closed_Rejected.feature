@@ -17,10 +17,6 @@ Feature: Project Specific - 241 - User is changing the QA review status when CDD
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
-    And I click on supplementary attributes : "ab-section-divider"
-    And I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
-    #And I select option value: "1091" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I see link with text: "Closed - Rejected: Key Actions"

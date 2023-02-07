@@ -351,7 +351,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void selectStatus(String status) {
-        String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\'" + status + "\')]";
+        String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\'" + status + "\')][1]";
         waits.waitForElementToBeClickable(activeFlag);
         utils.selectElementByVisibleText(activeFlag, "Active");
         if (!utils.isElementPresent(By.xpath(path))) {
