@@ -368,7 +368,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             String value = aList.get("value");
 
             if (value != null) {
-                //By valueToChoose;
                 switch (field) {
                     case "TypeSubType Filter":
                         waits.waitForProcessingToFinish(processingTable);
