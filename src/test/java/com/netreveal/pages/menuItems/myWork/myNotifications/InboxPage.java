@@ -29,11 +29,7 @@ public class InboxPage extends CommonNetRevealPage<InboxPage> {
                 return true;
             }
             goToNextPage.click();
-            try {
-                Thread.sleep(3000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+            waits.waitForProcessingToFinish(processingTable);
 
             isNextPagePresent = utils.isElementPresent(goToNextPage);
         }

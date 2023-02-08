@@ -728,7 +728,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 return true;
             }
             driver.findElement(By.xpath("//a[@title='Go To Next Page ']")).click();
-            Thread.sleep(3000);
+            waits.waitForProcessingToFinish(processingTable);
             nextPage = utils.isElementPresent(By.xpath("//a[@title='Go To Next Page ']"));
         }
         return utils.isElementPresent(By.xpath(path));
