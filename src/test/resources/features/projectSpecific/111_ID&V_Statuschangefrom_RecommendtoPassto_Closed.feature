@@ -16,13 +16,7 @@ Feature: Project Specific - 111 - ID&V Workflows: Status change from Recommend t
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
-    And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
-    And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    #And I select value: "Recommend to Pass" from dropdown list with name: "STATUS_ID"
-    And I select option value: "<status id>" from dropdown list with name: "STATUS_ID"
-    And I am searching for all alerts on All Alerts Page
+    And I am searching for alerts with id "<id>" and type "CDD - IDV" in status "Recommend to Pass" on All Alerts Page
     And I wait here for: "2" seconds
     And I clear field with title: "Age in days From"
     And I enter value: "0" to text field with title: "Age in days From"
@@ -44,7 +38,6 @@ Feature: Project Specific - 111 - ID&V Workflows: Status change from Recommend t
     And I see text: "Under Investigation" in: " FROM_STATUS_RESOURCE_KEY"
     And I see text: "Recommend to Pass" in: " TO_STATUS_RESOURCE_KEY"
 
-
     Examples:
-      | user               | id | performed by       | status id |
-      | test-cddsupervisor |    | test cddsupervisor | 1143      |
+      | user               | id      | performed by       | status id |
+      | test-cddsupervisor | CDDIDV% | test cddsupervisor | 1143      |
