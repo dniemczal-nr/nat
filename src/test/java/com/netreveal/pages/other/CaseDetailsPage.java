@@ -1323,21 +1323,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return utils.isElementPresent(By.xpath(path));
             } else {
                 while (isNextPagePresent) {
-                    try {
-                        Thread.sleep(2000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
+                    waits.waitForProcessingToFinish(processingTable);
                     if (utils.isElementPresent(By.xpath(path))) {
                         return utils.isElementPresent(By.xpath(path));
                     }
                     if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
                         nextPageButton.click();
-                        try {
-                            Thread.sleep(2000);
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        }
+                        waits.waitForProcessingToFinish(processingTable);
                     }
                     isNextPagePresent = utils.isElementPresent(nextPageButton);
                 }
@@ -1367,23 +1359,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                 return utils.isElementPresent(By.xpath(path));
             } else {
                 while (isNextPagePresent) {
-                    try {
-                        waits.waitForProcessingToFinish(processingTable);
-                        Thread.sleep(2000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
+                    waits.waitForProcessingToFinish(processingTable);
                     if (utils.isElementPresent(By.xpath(path))) {
                         return utils.isElementPresent(By.xpath(path));
                     }
                     if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
                         nextPageButton.click();
-                        try {
-                            waits.waitForProcessingToFinish(processingTable);
-                            Thread.sleep(2000);
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        }
+                        waits.waitForProcessingToFinish(processingTable);
                     }
                     isNextPagePresent = utils.isElementPresent(nextPageButton);
                 }

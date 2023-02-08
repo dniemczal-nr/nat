@@ -133,7 +133,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
                 return true;
             }
             goToNextPage.click();
-            Thread.sleep(3000);
+            waits.waitForProcessingToFinish(processingTable);
             nextPagePresent = utils.isElementPresent(goToNextPage);
         }
 

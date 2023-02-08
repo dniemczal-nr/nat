@@ -340,11 +340,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
                 }
                 if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
                     nextPageButton.click();
-                    try {
-                        Thread.sleep(2000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
+                    waits.waitForProcessingToFinish(processingTable);
                 }
                 isNextPagePresent = utils.isElementPresent(nextPageButton);
             }
