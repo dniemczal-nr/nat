@@ -702,6 +702,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id, 'ReOpen')]")
     private WebElement reopenCaseButton;
 
+    @FindBy(xpath = "//span[contains(@id, 'False')]")
+    private WebElement falseCaseButton;
+
     @FindBy(xpath = "//span[contains(@id,'udit')]")
     private WebElement auditButton;
 
@@ -841,7 +844,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isCorrectStatusPresent(String status) {
-        String path = "//a[contains(text(),'" + status + "')]";
+        String path = "//a[contains(text(),'" + status + ": Key Actions')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -2214,6 +2217,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "Reopen":
                 keyAction(reopenCaseButton);
+                break;
+            case "False":
+                keyAction(falseCaseButton);
+                break;
+            case "Passed":
+                keyAction(falseCaseButton);
+                break;
+            case "ReWork":
+                keyAction(falseCaseButton);
                 break;
             default:
                 System.out.println("Action not found");

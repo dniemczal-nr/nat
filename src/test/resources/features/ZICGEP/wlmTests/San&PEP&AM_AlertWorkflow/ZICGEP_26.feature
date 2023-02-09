@@ -8,6 +8,9 @@
 
 Feature: WLM - SP - 026 - Alert - WFA WLM SAN PEP AM - Alert : ReWork - False - False (Key Action)
 
+  Background:
+    Given I open NetReveal Environment
+
   @ZICGEP-26a
   Scenario Outline: Verify if "False" key action works properly
     When I log into NetReveal as "<user>"
@@ -21,11 +24,14 @@ Feature: WLM - SP - 026 - Alert - WFA WLM SAN PEP AM - Alert : ReWork - False - 
       | field              | value                          |
       | TypeSubType Filter | Sanctions, PEP & Adverse Media |
       | Status Filter      | ReWork                         |
-    And I select the first available alert on All Alerts Page
+    And I select the first not locked alert on All Alerts Page
     Then I assert that Key Action "False" is present on Alert Details Page
-    And I assert that Key Action "Potential (4-eyes)" is present on Alert Details Page
+    And I assert that Key Action "Potential" is present on Alert Details Page
     And I assert that Key Action "Request Information" is present on Alert Details Page
-    When I select key action "False" on Alert Details Page
+    When I hove over Key Actions button
+    And I select key action "False" on Alert Details Page
+    And I fill and remember Comment on Alert Details Page
+    And I click save on Alert Details Page
     Then I assert that Alert status is "False" on Alert Details Page
     And I assert that Key Action "Reopen" is present on Alert Details Page
     When I navigate to "Audit Logs" tab on Alert Details screen on Alert Details Page

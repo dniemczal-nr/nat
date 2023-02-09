@@ -690,7 +690,8 @@ public class GroupWorkStepDefs {
 
     @Then("I assert that I can see all following options "
             + "on Outcome Details list in Outcome Window on Alert Details Page:")
-    public void iAssertThatICanSeeAlleExpectedOptionsOnOutcomeDetailsInOutcomeWindowOnAlertDetailsPage(DataTable dataTable) {
+    public void iAssertThatICanSeeAlleExpectedOptionsOnOutcomeDetailsInOutcomeWindowOnAlertDetailsPage(
+            DataTable dataTable) {
         List<String> list = dataTable.asList(String.class);
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.areAllOptionsFromOutcomeDetailsListAvailable(list);
@@ -709,7 +710,6 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
         alertDetailsManualPage.navigateToWlmSlTab("Audit Log");
         assertThat(alertDetailsManualPage.isExclusionPresent()).isTrue();
-
     }
 
     @When("^I navigate to \"(.*)\" Tab in Subjects Tab on Alert Details Page$")
@@ -2045,6 +2045,7 @@ public class GroupWorkStepDefs {
     @When("I continue mass action filling Comment in Mass Action Popup on All Alerts Page")
     public void iContinueMassActionFillingCommentInMassActionPopupOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        utils = new Utils();
         allAlertsPage.fillAndRememberCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("BEAST"));
     }
 
@@ -2063,12 +2064,14 @@ public class GroupWorkStepDefs {
     @When("I fill and remember Comment on All Alerts Page")
     public void iFillAndRememberCommentOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        utils = new Utils();
         allAlertsPage.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("BEAST"));
     }
 
     @When("I fill and remember Comment on Alert Details Page")
     public void iFillAndRememberCommentOnAlertDetailsPage() {
         AlertDetailsManualPage alertDetailsManualPage1 = AlertDetailsManualPage.initAlertDetailsManualPage();
+        utils = new Utils();
         alertDetailsManualPage1.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("BEAST"));
     }
 

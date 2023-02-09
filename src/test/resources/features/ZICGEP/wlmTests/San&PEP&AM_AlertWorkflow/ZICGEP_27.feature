@@ -8,6 +8,9 @@
 
 Feature: WLM - SP - 027 - Alert - WFA WLM SAN PEP AM - Alert : Information Requested - False - False (Outcome action)
 
+  Background:
+    Given I open NetReveal Environment
+
   @ZICGEP-27a
   Scenario Outline: Verify if "False" by Outcome action works correctly on alert with single match
     When I log into NetReveal as "<user>"
@@ -24,7 +27,7 @@ Feature: WLM - SP - 027 - Alert - WFA WLM SAN PEP AM - Alert : Information Reque
       | NumberOfMatchesFrom Filter | 1                     |
       | NumberOfMatchesTo Filter   | 1                     |
     And I select the first not locked alert on All Alerts Page
-    Then I assert that Key Action "Potential (4-eyes)" is present on Alert Details Page
+    Then I assert that Key Action "Potential" is present on Alert Details Page
     When I select first matching Alert checkbox on Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "False Positive" as Outcome in Outcome Window on Alert Details Page
@@ -88,7 +91,7 @@ Feature: WLM - SP - 027 - Alert - WFA WLM SAN PEP AM - Alert : Information Reque
       | NumberOfMatchesFrom Filter | 2                     |
       | NumberOfMatchesTo Filter   | 2                     |
     And I select the first not locked alert on All Alerts Page
-    Then I assert that Key Action "Potential (4-eyes)" is present on Alert Details Page
+    Then I assert that Key Action "Potential" is present on Alert Details Page
     When I select first matching Alert checkbox on Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     When I select "False Positive" as Outcome in Outcome Window on Alert Details Page

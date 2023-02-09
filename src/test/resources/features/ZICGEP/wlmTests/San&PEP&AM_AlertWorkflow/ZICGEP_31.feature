@@ -8,6 +8,9 @@
 
 Feature: WLM - SP - 031 - Alert - WFA WLM SAN PEP AM - Alert : New - Potential - Potential (Outcome action)
 
+  Background:
+    Given I open NetReveal Environment
+
   @ZICGEP-31a
   Scenario Outline: Verify if "Potential" by Outcome action works correctly on alert with single match
     When I log into NetReveal as "<user>"
