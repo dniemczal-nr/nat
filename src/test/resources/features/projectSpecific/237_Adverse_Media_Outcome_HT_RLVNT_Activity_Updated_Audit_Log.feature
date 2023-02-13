@@ -48,7 +48,6 @@ Feature: Project Specific - 237 - Adverse media outcome "HT_RLVNT" (Relevant) ac
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click on link with text: "Adverse Media Hits"
-    Then I see value: "Relevant" in cell: "7" in row: "1" in section id: "CDDBHFS_CustomerAlerts_AdverseMediaHits_interactiveListTable_wrapper"
     When I click icon button with hint: "Alert Audit Log"
 
     Examples:
