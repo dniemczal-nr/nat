@@ -78,7 +78,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//a[contains(text(), 'Action Comment Section')]")
     private WebElement actionCommentSectionTitle;
 
-    @FindBy(xpath = "//input[contains(@id, 'SendEmail_2__1') or contains(@id, 'SendEmail_2_1__1')]")
+    @FindBy(xpath = "//input[contains(@id, 'SendEmail')][2]")
     private WebElement dontSendEmailCheckbox;
 
     @FindBy(xpath = "//span[contains(@id, 'Save_sp')]")
@@ -108,6 +108,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//label[contains(text(), 'Stay')]")
     private WebElement stayOnTheAlertCheckbox;
 
+    @FindBy(xpath = "//a[contains(@id, 'CSSAlertAuditLog_EimInt_v46_non4eyestab')]")
+    private WebElement auditLogTab;
+
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     /**
@@ -116,7 +119,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public static AlertDetailsPage initAlertDetailsPage() {
         CommonNetRevealPage commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         AlertDetailsPage alertDetailsPage;
-        System.out.println(commonNetRevealPage.getFooter().getText());
         switch (commonNetRevealPage.getFooter().getText()) {
             case "WLM__RTAlertDetails_Swift_EimInt_v46":
             case "NORD_WLM__Base_AlertDetails_Swift_EimInt_v46":
@@ -402,20 +404,17 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 waits.waitForElementToBeClickableAndClick(commentInput);
                 commentInput.clear();
                 commentInput.sendKeys("Autotest comment");
-                waits.waitForElementToBeClickableAndClick(saveButton);
                 break;
             case "Comment and save":
                 waits.waitForElementToBeClickableAndClick(commentInputEim);
                 commentInputEim.clear();
                 commentInputEim.sendKeys("Autotest comment");
-                waits.waitForElementToBeClickableAndClick(saveButton);
                 break;
             case "Comment with list choice":
                 waits.waitForElementToBeClickableAndClick(onPepListCheckbox);
                 waits.waitForElementToBeClickableAndClick(commentInputEim);
                 commentInputEim.clear();
                 commentInputEim.sendKeys("Autotest comment");
-                waits.waitForElementToBeClickableAndClick(saveButton);
                 break;
             case "Comment save and stay":
                 waits.waitForElementToBeClickableAndClick(stayOnTheAlertCheckbox);
@@ -423,11 +422,11 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 commentInputEim.click();
                 commentInputEim.clear();
                 commentInputEim.sendKeys("Autotest comment");
-                waits.waitForElementToBeClickableAndClick(saveButton);
                 break;
             default:
                 System.out.println(" ");
         }
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
     public void selectOutcomeAndAddComment(String outcome) {
@@ -445,11 +444,26 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     public void performKeyAction(String action) {
         WebElement actionButton = driver.findElement(By.xpath("//span[contains(text(), '" + action + "')][1]"));
         waits.waitForElementToBeClickableAndClick(actionButton);
-
     }
 
     public String getCssAlertStatus() {
         waits.waitForElementVisibility(cssAlertStatus);
         return cssAlertStatus.getText();
+    }
+
+    public boolean statusesInAuditLogs(String action, String statusBefore, String statusAfter) {
+        String actionInLog = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow0')]/td[2]")).getText();
+        String actionInLog2 = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow2')]/td[2]")).getText();
+        String statusInLogBefore = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow0')]/td[5]")).getText();
+        String statusInLogBefore2 = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow2')]/td[5]")).getText();
+        String statusInLogAfter = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow0')]/td[6]")).getText();
+        String statusInLogAfter2 = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow2')]/td[6]")).getText();
+        if (action == actionInLog && statusInLogBefore == statusBefore && statusAfter == statusInLogAfter) {
+            return true;
+        } else if (action == actionInLog2 && statusBefore == statusInLogBefore2 && statusAfter == statusInLogAfter2) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
