@@ -238,7 +238,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void clickSearch() {
-        driver.manage().timeouts().implicitlyWait(2, TimeUnit.SECONDS);
         searchButton.click();
     }
 
@@ -1000,10 +999,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void switchToCssWatchlistManagerView() {
-        driver.manage().timeouts().implicitlyWait(4, TimeUnit.SECONDS);
         waits.waitForElementToBeClickableAndClick(viewMenuClickPoint);
         waits.waitForElementToBeClickableAndClick(cssWatchlistManager);
-        driver.manage().timeouts().implicitlyWait(2,TimeUnit.SECONDS);
     }
 }
 

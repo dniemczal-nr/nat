@@ -3,7 +3,6 @@ package com.netreveal.glue;
 import com.google.common.base.Splitter;
 import com.google.common.reflect.TypeToken;
 import com.netreveal.pages.*;
-import com.netreveal.support.Utils;
 import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.accountPages.HistoricalAccountSummaryPage;
 import com.netreveal.pages.alertDetailsPages.*;
@@ -35,15 +34,17 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
+import com.netreveal.support.Utils;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.ReportBuilder;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
+import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -6589,19 +6590,19 @@ public class StepDefs {
     }
 
     @When("^I take \"(.*)\" action on Action Comment Section and staying on the current alert$")
-    public void iTakeActionCommentSectionActionOnActionCommentSectionAndStayingOnTheCurrentAlert(String action) {
+    public void iTakeActionOnActionCommentSectionAndStayingOnTheCurrentAlert(String action) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.actionCommentSectionAction(action);
     }
 
     @When("^I switch to CSS Watchlist Manager view on All Alerts page$")
-    public void iSwitchToCSSWatchlistManagerViewOnAllAlertsPage() {
+    public void iSwitchToCssWatchlistManagerViewOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.switchToCssWatchlistManagerView();
     }
 
     @When("^I provide and submit a search criteria on CSS Watchlist Manager search screen$")
-    public void iProvideAndSubmitASearchCriteriaOnCSSWatchlistManagerSearchScreen(DataTable dataTable) {
+    public void iProvideAndSubmitASearchCriteriaOnCssWatchlistManagerSearchScreen(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setAllAlerts(list);
@@ -6616,19 +6617,19 @@ public class StepDefs {
     }
 
     @When("^I perform the \"(.*)\" key action on the CSS Alert Details Screen$")
-    public void iPerformTheKeyActionOnTheCSSAlertDetailsScreen(String action) {
+    public void iPerformTheKeyActionOnTheCssAlertDetailsScreen(String action) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         alertDetailsPage.performKeyAction(action);
     }
 
     @Then("^I assert that the alert status is \"(.*)\" on the CSS Alert Details screen$")
-    public void iAssertThatTheAlertStatusIsOnTheCSSAlertDetailsScreen(String status) {
+    public void iAssertThatTheAlertStatusIsOnTheCssAlertDetailsScreen(String status) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.getCssAlertStatus()).contains(status);
     }
 
     @Then("^I assert that latest entry in the Audit Log contains the following data on the CSS Alert Details screen:$")
-    public void iAssertThatTheLatestEntryInTheAuditLogContainsTheFollowingDataOnTheCSSAlertDetailsScreen(
+    public void iAssertThatLatestEntryInTheAuditLogContainsTheFollowingDataOnTheCssAlertDetailsScreen(
             DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
@@ -6638,5 +6639,33 @@ public class StepDefs {
                 .getFromStatusValueFromLatestAuditLogEntry());
         assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
                 .getToStatusValueFromLatestAuditLogEntry());
+    }
+
+    @And("^I filter the by selecting the \"(.*)\" value from \"(.*)\" column$")
+    public void iFilterTheBySelectingTheValueValueFromColumnNameColumn(String value, String columnName) {
+        Utils utils = new Utils();
+        utils.selectResultFromTheColumnDropdown(columnName, value);
+    }
+
+    @Then("^I assert that Audit log contains following action, before and after statuses on Alert Details Page:$")
+    public void iAssertThatAuditLogContainsFollowingActionAndBeforeAfterStatusesOnAlertDetailsPage(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        if (alertDetailsWlmSepaPage.getFirstRowComment().equals("Autotest comment")) {
+            assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
+                    .getActionValueFromLatestAuditLogEntry());
+            assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
+                    .getFromStatusValueFromLatestAuditLogEntry());
+            assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
+                    .getToStatusValueFromLatestAuditLogEntry());
+        } else {
+            assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
+                    .getActionValueFromLatestAuditLogEntry2());
+            assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
+                    .getFromStatusValueFromLatestAuditLogEntry2());
+            assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
+                    .getToStatusValueFromLatestAuditLogEntry2());
+        }
     }
 }

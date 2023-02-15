@@ -23,6 +23,16 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.NoSuchElementException;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -34,16 +44,6 @@ import javax.xml.transform.stream.StreamResult;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathFactory;
-import java.io.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.NoSuchElementException;
-import java.util.*;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 import static com.util.Config.getNordeaQaUsername;
 import static java.lang.Thread.sleep;
@@ -791,5 +791,50 @@ public class Utils extends BasePage<Utils> {
                 .stream()
                 .map(row -> row.get(column))
                 .collect(Collectors.toList());
+    }
+
+    /**
+     *
+     */
+    public void selectResultFromTheColumnDropdown(String columnName, String value) {
+        waitForTableProcessingToFinish();
+        WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+        filter.clear();
+        filter.click();
+        switch (value) {
+            case "":
+                break;
+            case "Connected_Party":
+                WebElement connectedParty = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-53')]"));
+                connectedParty.click();
+                break;
+            case "Customer":
+                WebElement customer = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-55')]"));
+                customer.click();
+                break;
+            case "GenericTransaction":
+                WebElement genericTransaction = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-57')]"));
+                genericTransaction.click();
+                break;
+            case "SWIFT":
+                WebElement swift = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-59')]"));
+                swift.click();
+                break;
+            case "SWIFT_MX":
+                WebElement swiftMx = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-61')]"));
+                swiftMx.click();
+                break;
+            case "Securities":
+                WebElement securities = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-63')]"));
+                securities.click();
+                break;
+            case "Subject":
+                WebElement subject = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-65')]"));
+                subject.click();
+                break;
+            default:
+                System.out.println("Value provided not matching of any possible options");
+        }
+        waitForTableProcessingToFinish();
     }
 }
