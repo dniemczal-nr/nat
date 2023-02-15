@@ -8,6 +8,9 @@
 
 Feature: WLM - SP - 028 - Alert - WFA WLM SAN PEP AM - Alert : Quality check - Passed - False (Key Action)
 
+  Background:
+    Given I open NetReveal Environment
+
   @ZICGEP-28a
   Scenario Outline: Verify if "Fail" and "Passed" key actions are properly displayed for 1L Investigator user
     When I log into NetReveal as "<user>"

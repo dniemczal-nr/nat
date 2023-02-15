@@ -196,7 +196,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     }
 
     public boolean isCorrectStatusPresent(String status) {
-        String path = "//a[contains(text(),'" + status + ": Key Actions']";
+        String path = "//a[contains(text(),'" + status + ": Key Actions')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
