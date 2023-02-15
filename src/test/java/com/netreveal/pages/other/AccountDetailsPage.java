@@ -125,7 +125,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
                 return true;
             }
             driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
-            Thread.sleep(3000);
+            waits.waitForProcessingToFinish(processingTable);
             isNextPagePresent = utils.isElementPresent(
                     driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
         }
@@ -174,7 +174,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
                 driver.findElement(
                         By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
                                 + "[not(contains(@class,'disabled'))]")).click();
-                Thread.sleep(4000);
+                waits.waitForProcessingToFinish(processingTable);
             }
             waits.waitForElementVisibility(firstAlertRow);
             isNextPagePresent = utils.isElementPresent(driver.findElement(
@@ -219,7 +219,8 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
                 return true;
             }
             goToNextPage.click();
-            Thread.sleep(3000);
+
+            waits.waitForProcessingToFinish(processingTable);
             nextPagePresent = utils.isElementPresent(goToNextPage);
         }
         if (caseName.length() > 25) {

@@ -66,7 +66,7 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
                 }
                 if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
                     nextPageButton.click();
-                    Thread.sleep(2000);
+                    waits.waitForProcessingToFinish(processingTable);
                 }
                 isNextPagePresent = utils.isElementPresent(nextPageButton);
             }

@@ -157,7 +157,7 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
                 return true;
             }
             goToNextPage.click();
-            Thread.sleep(3000);
+            waits.waitForProcessingToFinish(processingTable);
             nextPagePresent = utils.isElementPresent(goToNextPage);
         }
         if (caseName.length() > 25) {

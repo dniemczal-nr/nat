@@ -84,14 +84,12 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
             return utils.isElementPresent(By.xpath(path));
         } else {
             while (isNextPagePresent) {
-                System.out.println(path);
-                System.out.println(utils.isElementPresent(By.xpath(path)));
                 if (utils.isElementPresent(By.xpath(path))) {
                     return utils.isElementPresent(By.xpath(path));
                 }
                 if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
                     nextPageButton.click();
-                    waits.waitForElementInvisibility(loading);
+                    waits.waitForProcessingToFinish(processingTable);
                 }
                 isNextPagePresent = utils.isElementPresent(nextPageButton);
             }

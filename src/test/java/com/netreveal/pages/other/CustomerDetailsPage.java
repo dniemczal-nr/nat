@@ -326,11 +326,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 }
                 if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
                     nextPageButton.click();
-                    try {
-                        Thread.sleep(2000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
+                    waits.waitForProcessingToFinish(processingTable);
                 }
                 isNextPagePresent = utils.isElementPresent(nextPageButton);
             }
@@ -442,11 +438,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 return true;
             }
             driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
-            try {
-                Thread.sleep(3000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+            waits.waitForProcessingToFinish(processingTable);
 
             isNextPagePresent = utils.isElementPresent(
                     driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
@@ -539,11 +531,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         alertIdValue.clear();
         alertIdValue.sendKeys(alertId);
         waits.waitForProcessingToFinish(processingTable);
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
         waits.waitForElementVisibility(firstEntityRow);
         waits.waitForProcessingToFinish(processingTable);
         alertIdValue.click();
@@ -592,7 +579,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 return true;
             }
             goToNextPage.click();
-            Thread.sleep(3000);
+            waits.waitForProcessingToFinish(processingTable);
             nextPagePresent = utils.isElementPresent(goToNextPage);
         }
         if (caseName.length() > 25) {
@@ -612,10 +599,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         return found;
     }
 
-
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
         String caseName = scenarioDataContainer.getValue("caseName");
-        System.out.println(caseName);
         boolean found;
         boolean nextPagePresent = utils.isElementPresent(goToNextPage);
         while (nextPagePresent) {
@@ -637,7 +622,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 return true;
             }
             goToNextPage.click();
-            Thread.sleep(3000);
+            waits.waitForProcessingToFinish(processingTable);
             nextPagePresent = utils.isElementPresent(goToNextPage);
         }
         if (caseName.length() > 25) {

@@ -157,7 +157,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
                     return utils.isElementPresent(By.xpath(path));
                 } else if (utils.isElementPresent(By.xpath(todayNextButton))) {
                     waits.waitForElementToBeClickableAndClick(By.xpath(todayNextButton));
-                    Thread.sleep(2000);
+                    waits.waitForProcessingToFinish(processingTable);
                 }
                 isNextPagePresent = utils.isElementPresent(By.xpath(todayNextButton));
             }
@@ -272,7 +272,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         boolean found = false;
         while (!found) {
             waits.waitForElementVisibility(listOfTaskSection);
-            Thread.sleep(2000);
+            waits.waitForProcessingToFinish(processingTable);
             String path = "//td[contains(@class,'Task')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("sampleText") + "')]";
             found = utils.isElementPresent(By.xpath(path));
