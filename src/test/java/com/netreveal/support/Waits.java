@@ -93,7 +93,7 @@ public class Waits extends BasePage<Waits> {
 
     public void waitForProcessingToFinish(WebElement processingField) {
         try {
-            waitForElementVisibility(processingField, 10);
+            waitForElementVisibility(processingField, 5);
             waitForElementInvisibility(processingField);
         } catch (Exception ignored) {
         }
