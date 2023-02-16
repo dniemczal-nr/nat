@@ -44,7 +44,6 @@ import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.ReportBuilder;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -6641,8 +6640,8 @@ public class StepDefs {
                 .getToStatusValueFromLatestAuditLogEntry());
     }
 
-    @And("^I filter the by selecting the \"(.*)\" value from \"(.*)\" column$")
-    public void iFilterTheBySelectingTheValueValueFromColumnNameColumn(String value, String columnName) {
+    @When("^I filter results by selecting the \"(.*)\" value from \"(.*)\" column$")
+    public void iFilterResultsBySelectingTheValueValueFromColumnNameColumn(String value, String columnName) {
         Utils utils = new Utils();
         utils.selectResultFromTheColumnDropdown(columnName, value);
     }

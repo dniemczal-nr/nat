@@ -3,7 +3,6 @@
 
 @Css
 @144
-@CssL3User
 @Sanity
 @Sanity144
 @EBE000320-7071
@@ -43,8 +42,7 @@ Feature: 144 CSS Workflow actions
     And I am on Main Menu
     And I log out
 
-    @Css
-    @CssL3User
+    @CssL1User
     @Sanity
     @Sanity144
     @EBE000320-7071
@@ -54,13 +52,11 @@ Feature: 144 CSS Workflow actions
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
       | L1 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
 
-
-  @Css
-    @CssL3User
-    @Sanity
-    @Sanity144-1
-    @EBE000320-7071
-    @EbBE00320-7073
+  @CssL2User
+  @Sanity
+  @Sanity144-1
+  @EBE000320-7071
+  @EBE00320-7073
 
   Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3
 
@@ -90,9 +86,8 @@ Feature: 144 CSS Workflow actions
       | <Key action> | <Status Before> | <Status After> |
     And I am on Main Menu
     And I log out
-#
-    @Css
-    @CssL3User
+
+    @CssL2User
     @Sanity
     @Sanity144-1
     @EBE000320-7071
@@ -101,14 +96,12 @@ Feature: 144 CSS Workflow actions
       | User Role           | Status Before | Key action | Outcome        | Status After | Action Comment Section |
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
       | L3 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-#
 
-  @Css
-    @CssL3User
-    @Sanity
-    @Sanity144-2
-    @EBE000320-7071
-    @EbBE00320-7073
+  @CssL3User
+  @Sanity
+  @Sanity144-2
+  @EBE000320-7071
+  @EbBE00320-7073
 
   Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3
 
@@ -140,7 +133,6 @@ Feature: 144 CSS Workflow actions
     And I log out
 
 # test data should be adjusted for role and groups visibility for succesfull and reliable results
-    @Css
     @CssL3User
     @Sanity
     @Sanity144-2
@@ -180,12 +172,11 @@ Feature: 144 CSS Workflow actions
       | L3 CSS Sanction Investigator | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice                                 |
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Assign                    | Assign                                                     | Assigned                      | select the user and assign to the user screen to develop | some test data clarification needed
 
-  @Css
-    @CssL3KycUser
-    @Sanity
-    @Sanity144-3
-    @EBE000320-7071
-    @EbBE00320-7073
+  @CssL3KycUser
+  @Sanity
+  @Sanity144-3
+  @EBE000320-7071
+  @EbBE00320-7073
 
   Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3
 
@@ -217,7 +208,6 @@ Feature: 144 CSS Workflow actions
     And I am on Main Menu
     And I log out
 
-    @Css
     @CssL3KycUser
     @Sanity
     @Sanity144-3
