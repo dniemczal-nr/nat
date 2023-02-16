@@ -805,32 +805,25 @@ public class Utils extends BasePage<Utils> {
             case "":
                 break;
             case "Connected_Party":
-                WebElement connectedParty = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-53')]"));
-                connectedParty.click();
+               driver.findElement(By.xpath("//a[contains(@id, 'ui-id-53')]")).click();
                 break;
             case "Customer":
-                WebElement customer = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-55')]"));
-                customer.click();
+                 driver.findElement(By.xpath("//a[contains(@id, 'ui-id-55')]")).click();
                 break;
             case "GenericTransaction":
-                WebElement genericTransaction = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-57')]"));
-                genericTransaction.click();
+                 driver.findElement(By.xpath("//a[contains(@id, 'ui-id-57')]")).click();
                 break;
             case "SWIFT":
-                WebElement swift = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-59')]"));
-                swift.click();
+                driver.findElement(By.xpath("//a[contains(@id, 'ui-id-59')]")).click();
                 break;
             case "SWIFT_MX":
-                WebElement swiftMx = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-61')]"));
-                swiftMx.click();
+                driver.findElement(By.xpath("//a[contains(@id, 'ui-id-61')]")).click();
                 break;
             case "Securities":
-                WebElement securities = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-63')]"));
-                securities.click();
+                driver.findElement(By.xpath("//a[contains(@id, 'ui-id-63')]")).click();
                 break;
             case "Subject":
-                WebElement subject = driver.findElement(By.xpath("//a[contains(@id, 'ui-id-65')]"));
-                subject.click();
+                driver.findElement(By.xpath("//a[contains(@id, 'ui-id-65')]")).click();
                 break;
             default:
                 System.out.println("Value provided not matching of any possible options");

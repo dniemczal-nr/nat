@@ -111,6 +111,24 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//a[contains(@id, 'CSSAlertAuditLog_EimInt_v46_non4eyestab')]")
     private WebElement auditLogTab;
 
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow0')]/td[2]")
+    private WebElement actionInAuditLog;
+
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow2')]/td[2]")
+    private WebElement actionInAuditLog2;
+
+    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow0')]/td[5]")
+    private WebElement statusBeforeInAuditLog;
+
+    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow2')]/td[5]")
+    private WebElement statusBeforeInAuditLog2 ;
+
+    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow0')]/td[6]")
+    private WebElement statusAfterInAuditLog;
+
+    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow2')]/td[6]")
+    private WebElement statusAfterInAuditLog2;
+
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     /**
@@ -452,15 +470,14 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     }
 
     public boolean statusesInAuditLogs(String action, String statusBefore, String statusAfter) {
-        String actionInLog = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow0')]/td[2]")).getText();
-        String actionInLog2 = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow2')]/td[2]")).getText();
-        String statusInLogBefore = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow0')]/td[5]")).getText();
-        String statusInLogBefore2 = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow2')]/td[5]")).getText();
-        String statusInLogAfter = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow0')]/td[6]")).getText();
-        String statusInLogAfter2 = driver.findElement(By.xpath("//tr[contains(@id,'non4eyesrow2')]/td[6]")).getText();
-        if (action == actionInLog && statusInLogBefore == statusBefore && statusAfter == statusInLogAfter) {
-            return true;
-        } else if (action == actionInLog2 && statusBefore == statusInLogBefore2 && statusAfter == statusInLogAfter2) {
+        String actionInLog = driver.findElement((By) actionInAuditLog).getText();
+        String actionInLog2 = driver.findElement((By) actionInAuditLog2).getText();
+        String statusInLogBefore = driver.findElement((By)statusBeforeInAuditLog).getText();
+        String statusInLogBefore2 = driver.findElement((By)statusBeforeInAuditLog2).getText();
+        String statusInLogAfter = driver.findElement((By) statusAfterInAuditLog).getText();
+        String statusInLogAfter2 = driver.findElement((By)statusBeforeInAuditLog2).getText();
+        if ((action == actionInLog && statusInLogBefore == statusBefore && statusAfter == statusInLogAfter)
+                || (action == actionInLog2 && statusBefore == statusInLogBefore2 && statusAfter == statusInLogAfter2)) {
             return true;
         } else {
             return false;
