@@ -860,9 +860,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isErrorMsgPresent(String errorMessage) {
         waits.waitForProcessingToFinish(processingTable);
-        String path = "//*[contains(@id,'notification')]//text()[preceding-sibling::br and following-sibling::br "
-                + "and contains(text(),'')]";
+        String path = "//p[contains(@id,'notification')]";
         String messageText = driver.findElement(By.xpath(path)).getText();
+        System.out.println(messageText);
         return messageText.contains(errorMessage);
     }
 

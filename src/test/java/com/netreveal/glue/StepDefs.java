@@ -2,13 +2,16 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.support.DatabaseDataGetter;
-import com.netreveal.support.NetRevealDatabase;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
 
+import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -18,8 +21,8 @@ public class StepDefs {
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
-    private NetRevealDatabase netRevealDatabase;
     private SimpleSupport simpleSupport;
+    private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataGetter databaseDataGetter;
 
     @Given("^I open NetReveal Environment$")
@@ -27,11 +30,26 @@ public class StepDefs {
         loginPage = LoginPage.open(getLoginURL());
     }
 
-    @Given("^I get and store NetReveal users data from DB")
+    @Given("I get and store NetReveal users data from DB")
     //FORBEASTCORE
     public void iGetAndStoreNetRevealUsersDataFromDb() {
         databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
         databaseDataGetter.storeAllUsersData();
+    }
+
+    @Given("I get and store example WLM alerts from DB")
+    //FORBEASTCORE
+    public void iGetAndStoreExampleWlmAlertsFromDb() {
+        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
+        databaseDataGetter.storeExampleWlmAlertsData();
+    }
+
+    @When("I search in DB and store an Alert Id that meets the following conditions:")
+    //FORBEASTCORE
+    public void iSearchInDbAndStoreAlertsThatMeetsTheFollowingConditions(DataTable dataTable) {
+        List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
+        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
+        databaseDataGetter.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
     }
 
     @Then("^I am on the NetReveal LoginPage$")

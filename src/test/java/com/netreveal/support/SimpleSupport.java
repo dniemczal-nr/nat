@@ -80,7 +80,7 @@ public class SimpleSupport {
 
     public Date dateYesterday() {
         Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DATE,-1);
+        calendar.add(Calendar.DATE, -1);
         return calendar.getTime();
     }
 
@@ -193,6 +193,24 @@ public class SimpleSupport {
             String value = aList.get("value");
             caseDetails.setValues(field, value);
         }
+    }
+
+    //FORBEASTCORE
+    private Alert phantomAlert;
+
+    //FORBEASTCORE
+    public void setPhantomAlert(List<Map<String, String>> listOfFieldMaps) {
+        phantomAlert = new Alert();
+        for (Map<String, String> fieldMap : listOfFieldMaps) {
+            String field = fieldMap.get("field");
+            String value = fieldMap.get("value");
+            phantomAlert.setValues(field, value);
+        }
+    }
+
+    //FORBEASTCORE
+    public Alert getPhantomAlert() {
+        return phantomAlert;
     }
 
     private LoginHelper loginHelper;

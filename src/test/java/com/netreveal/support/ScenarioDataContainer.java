@@ -1,5 +1,6 @@
 package com.netreveal.support;
 
+import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
 import java.util.ArrayList;
@@ -22,6 +23,7 @@ public class ScenarioDataContainer {
 
     private HashMap<String, String> container = new HashMap<>();
     private List<User> userList = new ArrayList<>();
+    private List<Alert> alertList = new ArrayList<>();
     private List<Map<String, String>> listOfMaps = new ArrayList<>();
 
     public void putValue(String key, String value) {
@@ -40,6 +42,14 @@ public class ScenarioDataContainer {
 
     public List<User> getUsers() {
         return userList;
+    }
+
+    public void putAlerts(List<Alert> alertList)  {
+        this.alertList = alertList;
+    }
+
+    public List<Alert> getAlerts() {
+        return alertList;
     }
 
     public void putListOfMaps(List<Map<String, String>> listOfMaps) {
