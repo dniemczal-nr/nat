@@ -2435,4 +2435,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             iWaitForProcessingEnd();
         }
     }
+
+    @When("^I enter value: \"(.*)\" to transaction type: \"(.*)\"$")
+    public void iEnterValueToTransactionType(String value, String shortFieldName) throws Throwable {
+        String xpath = ".//div[contains(@id,'" + shortFieldName + "')]//input";
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                + "';", element);
+
+        WebElement textbox = driver.findElement(By.xpath(xpath));
+        textbox.sendKeys(Keys.ENTER);
+        iWaitForProcessingEnd();
+    }
 }
