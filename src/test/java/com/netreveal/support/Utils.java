@@ -805,13 +805,13 @@ public class Utils extends BasePage<Utils> {
             case "":
                 break;
             case "Connected_Party":
-               driver.findElement(By.xpath("//a[contains(@id, 'ui-id-53')]")).click();
+                driver.findElement(By.xpath("//a[contains(@id, 'ui-id-53')]")).click();
                 break;
             case "Customer":
-                 driver.findElement(By.xpath("//a[contains(@id, 'ui-id-55')]")).click();
+                driver.findElement(By.xpath("//a[contains(@id, 'ui-id-55')]")).click();
                 break;
             case "GenericTransaction":
-                 driver.findElement(By.xpath("//a[contains(@id, 'ui-id-57')]")).click();
+                driver.findElement(By.xpath("//a[contains(@id, 'ui-id-57')]")).click();
                 break;
             case "SWIFT":
                 driver.findElement(By.xpath("//a[contains(@id, 'ui-id-59')]")).click();
