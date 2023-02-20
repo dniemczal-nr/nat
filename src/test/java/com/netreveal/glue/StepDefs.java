@@ -6641,7 +6641,7 @@ public class StepDefs {
     }
 
     @When("^I filter results by selecting the \"(.*)\" value from \"(.*)\" column$")
-    public void iFilterResultsBySelectingTheValueValueFromColumnNameColumn(String value, String columnName) {
+    public void iFilterResultsBySelectingTheValueFromColumn(String value, String columnName) {
         Utils utils = new Utils();
         utils.selectResultFromTheColumnDropdown(columnName, value);
     }
