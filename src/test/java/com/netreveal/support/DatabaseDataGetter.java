@@ -83,14 +83,12 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 + "        where ww_domain_code = 'WLM_PEP'\n"
                 + "        and wal.entity_name = 'WL Alert'\n"
                 + "        and wa.name like '%ZIC%" + phantomAlert.getActionNotInAuditLog() + "%'\n"
-                + "        )\n"
-                : withs;
+                + "        )\n" : withs;
 
         String joins = "";
         joins = phantomAlert.getActionInAuditLog() != null ? joins
                 + "join workflow_action_log wal on wal.entity_key = ah.alert_key\n"
-                + "join workflow_actions wa on wa.id = wal.workflow_action_id\n"
-                : joins;
+                + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
 
         String conditions = "";
         conditions = phantomAlert.getId() != null ? conditions + " and alert_identifier = '"
@@ -100,8 +98,9 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
         conditions = phantomAlert.getNumberOfMatches() != null ? conditions + " and wl_counts = "
                 + phantomAlert.getNumberOfMatches() + "\n" : conditions;
         conditions = phantomAlert.getActionInAuditLog() != null ? conditions + "and wal.entity_name = 'WL Alert'\n"
-                + "and wa.name like '%ZIC%" + phantomAlert.getActionInAuditLog() + "%'\n"
-                : conditions;
+                + "and wa.name like '%ZIC%" + phantomAlert.getActionInAuditLog() + "%'\n" : conditions;
+        conditions = phantomAlert.getActionNotInAuditLog() != null ? conditions + "and ah.alert_key not in "
+                + "(select alert_key from alerts_with_action_in_audit_log)\n" : conditions;
 
         String query = "with mrcte as(\n"
                 + "select * from (\n"

@@ -25,8 +25,8 @@ Feature: WLM - SP - 027 - Alert - WFA WLM SAN PEP AM - Alert : Information Reque
       | Action Not In AuditLog | ReWork                |
     And I search remembered Alert on All Alerts Page
     And I reset result view on All Alerts Page
-    And I select the first not locked alert on All Alerts Page
-    #Then I assert that Key Action "Potential" is present on Alert Details Page #Blazej: "this step is not needed in auto test"
+    And I select the first available alert on All Alerts Page
+#   Then I assert that Key Action "Potential" is present on Alert Details Page    #Blazej: "this step is not needed in auto test"
     And I select first matching Alert checkbox on Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "False Positive" as Outcome in Outcome Window on Alert Details Page
@@ -50,7 +50,7 @@ Feature: WLM - SP - 027 - Alert - WFA WLM SAN PEP AM - Alert : Information Reque
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     Then I assert that Alert status is "False" on Alert Details Page
-    And I assert that there is no Key Action on Alert Details Page
+#    And I assert that there is no Key Action on Alert Details Page   #Blazej: "this step is not needed in auto test"
     When I navigate to "Audit Logs" tab on Alert Details screen on Alert Details Page
     And I store all entries from Audit Logs tab on Alert Details Page
     Then I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:
@@ -88,7 +88,7 @@ Feature: WLM - SP - 027 - Alert - WFA WLM SAN PEP AM - Alert : Information Reque
     And I search remembered Alert on All Alerts Page
     And I reset result view on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    #Then I assert that Key Action "Potential" is present on Alert Details Page #Blazej: "this step is not needed in auto test"
+#   Then I assert that Key Action "Potential" is present on Alert Details Page   #Blazej: "this step is not needed in auto test"
     And I select first matching Alert checkbox on Alert Details Page
     And I perform an Outcome action in All Matches tab on Alert Details Page
     And I select "False Positive" as Outcome in Outcome Window on Alert Details Page
@@ -113,7 +113,7 @@ Feature: WLM - SP - 027 - Alert - WFA WLM SAN PEP AM - Alert : Information Reque
     And I fill and remember Comment on Alert Details Page
     And I click save in Outcome Window on Alert Details Page
     Then I assert that Alert status is "False" on Alert Details Page
-    And I assert that there is no Key Action on Alert Details Page
+#    And I assert that there is no Key Action on Alert Details Page   #Blazej: "this step is not needed in auto test"
     When I navigate to "Audit Logs" tab on Alert Details screen on Alert Details Page
     And I store all entries from Audit Logs tab on Alert Details Page
     Then I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:

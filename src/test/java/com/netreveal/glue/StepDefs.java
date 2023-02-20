@@ -103,12 +103,12 @@ public class StepDefs {
         assertThat(commonNetRevealPage.getPageHeader()).contains(title);
     }
 
-    @Then("^I assert that menu item: \"(.*)\" is \"(.*)\"$")
-    public void iAssertThatMenuItemIs(String menuItem, String isVisible) {
-        if (isVisible.startsWith("visible")) {
-            assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
-        } else {
+    @Then("^I assert that menu item: \"(.*)\" \"(.*)\" displayed$")
+    public void iAssertThatMenuItemDisplayed(String menuItem, String isOrIsNotDisplayed) {
+        if (isOrIsNotDisplayed.startsWith("is not")) {
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
+        } else {
+            assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
         }
     }
 
