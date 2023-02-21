@@ -24,9 +24,7 @@ Feature: Project Specific - 114 - ID&V Workflows: Status change from Recommend t
     And I am searching for all alerts on All Alerts Page
     And I wait here for: "2" seconds
     And I clear field with title: "Age in days From"
-    And I enter value: "0" to text field with title: "Age in days From"
     And I clear field with title: "Age in days To"
-    And I enter value: "15" to text field with title: "Age in days To"
     And I select the first available alert on All Alerts Page
     Then I see link with text: "Recommend to Fail: Key Actions"
     And I see value: "Close Fail" in field: "textbutton left" in section name: "Recommend to Fail: Key Actions"
@@ -49,5 +47,5 @@ Feature: Project Specific - 114 - ID&V Workflows: Status change from Recommend t
     And I see text: "Fail-customer to resubmit ID&V" in: " TO_STATUS_RESOURCE_KEY"
 
     Examples:
-      | user               | id | performed by       |
-      | test-cddsupervisor |    | test cddsupervisor |
+      | user               | id      | performed by       |
+      | test-cddsupervisor | CDDIDV% | test cddsupervisor |
