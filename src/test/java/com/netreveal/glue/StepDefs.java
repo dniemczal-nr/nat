@@ -97,14 +97,29 @@ public class StepDefs {
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
+    //FORBEASTCORE
+    @When("^I open menu item: \"(.*)\" - step \"(.*)\" active")
+    public void iOpenMenuItemStepActive(String pageName, String isOrIsNotAvailable) {
+        if (isOrIsNotAvailable.equals("is")) {
+            commonNetRevealPage = mainMenuPage.goToPage(pageName);
+        }
+    }
+
     @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getPageHeader()).contains(title);
     }
 
-    @Then("^I assert that menu item: \"(.*)\" \"(.*)\" displayed$")
-    public void iAssertThatMenuItemDisplayed(String menuItem, String isOrIsNotDisplayed) {
+    //FORBEASTCORE
+    @Then("^I assert that the title of the page contains: \"(.*)\" - step \"(.*)\" active")
+    public void iAssertThatTheTitleOfThePageContainsStepActive(String title, String isOrIsNotAvailable) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        assertThat(commonNetRevealPage.getPageHeader()).contains(title);
+    }
+
+    @Then("^I assert that menu item: \"(.*)\" \"(.*)\" available$")
+    public void iAssertThatMenuItemAvailable(String menuItem, String isOrIsNotDisplayed) {
         if (isOrIsNotDisplayed.startsWith("is not")) {
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
         } else {
