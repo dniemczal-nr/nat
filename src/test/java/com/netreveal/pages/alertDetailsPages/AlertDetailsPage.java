@@ -480,7 +480,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 || (action == actionInLog2 && statusBefore == statusInLogBefore2 && statusAfter == statusInLogAfter2)) {
             return true;
         }
-            return false;
+        return false;
         }
     }
-}
