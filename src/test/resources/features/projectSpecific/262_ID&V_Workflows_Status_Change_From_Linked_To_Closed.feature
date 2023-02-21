@@ -21,6 +21,8 @@ Feature: Project Specific - 262 - ID&V Workflows: Status change from Closed - ID
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Closed-IDV Review Failed" from dropdown list with name: "STATUS_ID"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I click element by id: "Search"
     And I select the first available link on customer All Alerts Page
     And  I click on link with text: "Alerts"

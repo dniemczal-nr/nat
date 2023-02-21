@@ -17,6 +17,8 @@ Feature: Project Specific - 240 - User is changing the QA review status when CDD
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am searching for alerts with id "<id>" and type "CDD" in status "<status id>" on All Alerts Page
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I select the first not locked alert on All Alerts Page
     Then I see link with text: "Closed - Accepted: Key Actions"
     And I see value: "QA Review" in field: "textbutton left" in section name: "Closed - Accepted: Key Actions"

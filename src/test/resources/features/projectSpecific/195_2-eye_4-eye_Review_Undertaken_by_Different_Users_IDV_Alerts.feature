@@ -22,6 +22,8 @@ Feature: Project Specific - 195 - 2-eye and 4-eye review must be undertaken by d
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I click icon button with hint: "Alert Audit Log"

@@ -17,6 +17,8 @@ Feature: Project Specific - 241 - User is changing the QA review status when CDD
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I see link with text: "Closed - Rejected: Key Actions"

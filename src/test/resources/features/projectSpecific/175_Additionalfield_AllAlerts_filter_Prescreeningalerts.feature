@@ -22,6 +22,8 @@ Feature: Project Specific - 175 - Additional field to ‘All Alerts’ to allow 
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I click element by id: "EIMBHFS_WLMAlertsSearch_CheckReason_tokenised_dropdown_EIMBHFS_AlertsSearch"
     And I select value: "<reason>" from multi-choice dropdown list with name: "WLM_CHECK_REASON"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
     Then I see values: "<reason>" in field: " WLM_CHECK_REASON"
 

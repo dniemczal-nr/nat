@@ -23,9 +23,9 @@ Feature: Project Specific - 129 - ID&V Investigator 'Assign to me' actions can b
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     #And I select value: "Recommend to Pass" from dropdown list with name: "STATUS_ID"
     And I select option value: "<status id>" from dropdown list with name: "STATUS_ID"
-    And I am searching for all alerts on All Alerts Page
     And I clear field with title: "Age in days From"
     And I clear field with title: "Age in days To"
+    And I am searching for all alerts on All Alerts Page
     And I select the first available link on customer All Alerts Page
     And I click on link with text: "Alerts"
     And I clear and enter with alertid: "<id>"

@@ -21,6 +21,8 @@ Feature: Project Specific - 122 - ID&V Workflows: Active status remains same aft
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
     And I select multiple available checkbox on all Alerts Page
     And I select the first not locked alert on All Alerts Page

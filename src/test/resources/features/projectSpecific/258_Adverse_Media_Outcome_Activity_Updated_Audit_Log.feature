@@ -19,6 +19,8 @@ Feature: Project Specific - 258 - Adverse media outcome activity updated in Aler
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I click on link with text: "Adverse Media Hits"

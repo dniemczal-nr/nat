@@ -21,6 +21,8 @@ Feature: Project Specific - 243 - User is changing the QA review status when CDD
     And I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
     #And I select option value: "1091" from dropdown list with name: "STATUS_ID"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I see link with text: "Closed - Rejected: Key Actions"

@@ -19,6 +19,8 @@ Feature: Project Specific - 172 - Configure Risk Factor - Active AML Alert Risk
     And I click on supplementary attributes : "ab-section-divider"
     And I select value: "AML" from dropdown list with name: "DOMAIN_ID"
     And I select value: "<status>" from dropdown list with name: "ACTIVE_FLAG"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
     And I select the first available link on customer All Alerts Page
     And I click on link with text: "CDD Risk"

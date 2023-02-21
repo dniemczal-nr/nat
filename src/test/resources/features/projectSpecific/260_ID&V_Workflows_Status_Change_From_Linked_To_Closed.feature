@@ -21,6 +21,8 @@ Feature: Project Specific - 260 - ID&V Workflows: Status change from Linked to C
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Closed-IDV Review Failed" from dropdown list with name: "STATUS_ID"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     Then I see link with text: "Closed-IDV Review Failed: Key Actions"
