@@ -794,7 +794,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     /**
-     *
+     *executes action depending on the value provided in Data Source column on All Alerts Page
      */
     public void selectResultFromTheColumnDropdown(String columnName, String value) {
         waitForTableProcessingToFinish();
