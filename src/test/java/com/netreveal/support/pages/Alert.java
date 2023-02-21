@@ -101,18 +101,4 @@ public class Alert {
                 break;
         }
     }
-
-    public boolean doesItContainSuchFields(String id, String status, String numberOfMatches,
-                                                    String typeSubType) {
-        String checksum = id + status + numberOfMatches + typeSubType;
-        if (!checksum.equals("")) {
-            return
-                    (id.equals("") || this.id.equals(id))
-                            && (status.equals("") || this.status.equals(status))
-                            && (numberOfMatches.equals("") || this.numberOfMatches.equals(numberOfMatches))
-                            && (typeSubType.equals("") || this.typeSubType.equals(typeSubType));
-        } else {
-            return false;
-        }
-    }
 }

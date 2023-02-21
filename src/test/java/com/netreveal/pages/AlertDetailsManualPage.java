@@ -34,6 +34,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[@data-toggle='tab' and contains(@id,'AuditLog')]")
     private WebElement auditLogsTabInAlertDetailsScreen;
 
+    @FindBy(xpath = "//p[contains(@id,'notification')]")
+    private WebElement notificationMessage;
+
     @FindBy(xpath = "//div[contains(@id,'AuditLog')]//span[contains(@class, 'chevron-right')]")
     private WebElement nextPageArrowInAuditLogTab;
 
@@ -860,9 +863,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isErrorMsgPresent(String errorMessage) {
         waits.waitForProcessingToFinish(processingTable);
-        String path = "//p[contains(@id,'notification')]";
-        String messageText = driver.findElement(By.xpath(path)).getText();
-        System.out.println(messageText);
+        String messageText = notificationMessage.getText();
         return messageText.contains(errorMessage);
     }
 
