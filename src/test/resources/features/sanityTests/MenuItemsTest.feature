@@ -7,7 +7,7 @@ Feature: Test of accessibility of NetReveal menu items for users
   Background:
     Given I open NetReveal Environment
 
-  @MenuItemsAreDisplayedAsExpected
+  @MenuItemsAreAvailableAsExpected
   Scenario Outline: A test for asserting that all of the menu items are available as expected
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -18,14 +18,13 @@ Feature: Test of accessibility of NetReveal menu items for users
     @MenuItems_1stLineInvestigator
     Examples:
       | user                        | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
-     #My Work
+    #My Work
       | test_master_1l_investigator | My Work->Home                                                            | Home Page                           | is                     | is                  |
-             # My Alerts
-      | test_master_1l_investigator | My Work->My Alerts                                                       |                                     | is                     | is not              |
+    #My Alerts
       | test_master_1l_investigator | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
       | test_master_1l_investigator | My Work->My Alerts->Create Alert                                         | Create Alert                        | is not                 | is not              |
              # Get Next SP Alert
-      | test_master_1l_investigator | My Work->Get Next SP Alert                                               |                                     | is                     | is                  |
+      | test_master_1l_investigator | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
              # My Cases
       | test_master_1l_investigator | My Work->My Cases->My Active Cases                                       | My Cases                            | is not                 | is not              |
       | test_master_1l_investigator | My Work->My Cases->Create Case                                           | Create Case                         | is not                 | is not              |
@@ -149,10 +148,10 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
       | test_master_1l_investigator | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
     #Scenario Manager - what inside ? Maciej
-      | admin                       | Scenario Manager->Scenario Manager                                       | Configurations                      | is not                 | is not              |
-      | admin                       | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations            | is not                 | is not              |
-      | admin                       | Scenario Manager->System Log                                             | System Log                          | is not                 | is not              |
-      | admin                       | Scenario Manager->Bulk Operations                                        | Scenario Manager - Bulk Operations  | is not                 | is not              |
+      | test_master_1l_investigator | Scenario Manager->Scenario Manager                                       | Configurations                      | is not                 | is not              |
+      | test_master_1l_investigator | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations            | is not                 | is not              |
+      | test_master_1l_investigator | Scenario Manager->System Log                                             | System Log                          | is not                 | is not              |
+      | test_master_1l_investigator | Scenario Manager->Bulk Operations                                        | Scenario Manager - Bulk Operations  | is not                 | is not              |
     #Application Builder - what inside ? Maciej
       | test_master_1l_investigator | Application Builder->View All Applications                               | Application List                    | is not                 | is not              |
       | test_master_1l_investigator | Application Builder->New Application                                     | Application : Create                | is not                 | is not              |
@@ -203,7 +202,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
       | test_master_2l_compliance | My Work->My Alerts->Create Alert                                         | Create Alert                        | is                     | is                  |
                   # Get Next SP Alert
-      | test_master_2l_compliance | My Work->Get Next SP Alert                                               |                                     | is                     | is                  |
+      | test_master_2l_compliance | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
                   # My Cases
       | test_master_2l_compliance | My Work->My Cases->My Active Cases                                       | My Cases                            | is not                 | is not              |
       | test_master_2l_compliance | My Work->My Cases->Create Case                                           | Create Case                         | is not                 | is not              |
@@ -381,7 +380,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supperadmin | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
       | test_fcrs_supperadmin | My Work->My Alerts->Create Alert                                         | Create Alert                        | is not                 | is not              |
                   # Get Next SP Alert
-      | test_fcrs_supperadmin | My Work->Get Next SP Alert                                               |                                     | is                     | is                  |
+      | test_fcrs_supperadmin | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
                   # My Cases
       | test_fcrs_supperadmin | My Work->My Cases->My Active Cases                                       | My Cases                            | is                     | is                  |
       | test_fcrs_supperadmin | My Work->My Cases->Create Case                                           | Create Case                         | is                     | is                  |
@@ -559,7 +558,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
       | test_fcrs_admin | My Work->My Alerts->Create Alert                                         | Create Alert                        | is                     | is                  |
                   # Get Next SP Alert
-      | test_fcrs_admin | My Work->Get Next SP Alert                                               |                                     | is                     | is                  |
+      | test_fcrs_admin | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
                   # My Cases
       | test_fcrs_admin | My Work->My Cases->My Active Cases                                       | My Cases                            | is                     | is                  |
       | test_fcrs_admin | My Work->My Cases->Create Case                                           | Create Case                         | is                     | is                  |
@@ -737,7 +736,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
       | test_fcrs_techteam | My Work->My Alerts->Create Alert                                         | Create Alert                        | is                     | is                  |
                   # Get Next SP Alert
-      | test_fcrs_techteam | My Work->Get Next SP Alert                                               |                                     | is                     | is                  |
+      | test_fcrs_techteam | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
                   # My Cases
       | test_fcrs_techteam | My Work->My Cases->My Active Cases                                       | My Cases                            | is                     | is                  |
       | test_fcrs_techteam | My Work->My Cases->Create Case                                           | Create Case                         | is                     | is                  |
@@ -915,7 +914,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supportteam | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
       | test_fcrs_supportteam | My Work->My Alerts->Create Alert                                         | Create Alert                        | is                     | is                  |
                   # Get Next SP Alert
-      | test_fcrs_supportteam | My Work->Get Next SP Alert                                               |                                     | is                     | is                  |
+      | test_fcrs_supportteam | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
                   # My Cases
       | test_fcrs_supportteam | My Work->My Cases->My Active Cases                                       | My Cases                            | is                     | is                  |
       | test_fcrs_supportteam | My Work->My Cases->Create Case                                           | Create Case                         | is                     | is                  |

@@ -114,21 +114,23 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         Deque<String> stackOfMenuLevels = new ArrayDeque<>(extractedMenuItemLevels);
         String lowestStackLevelXpath = "//nav//li[contains(.,\'" + stackOfMenuLevels.pop() + "\')]";
         By lowestStackLevel = By.xpath(lowestStackLevelXpath);
+        boolean isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel);
 
-        while ( !stackOfMenuLevels.isEmpty() ) {
+        while ( !stackOfMenuLevels.isEmpty() && isLowestStackLevelPresent) {
             WebElement parent = driver.findElement(lowestStackLevel);
             waits.waitForElementToBeClickableAndClick(parent);
             lowestStackLevelXpath = "//nav//li[contains(.,\'" + stackOfMenuLevels.pop() + "\')]";
             lowestStackLevel = By.xpath(lowestStackLevelXpath);
+            isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel);
 
             if ( stackOfMenuLevels.isEmpty() ) {
-                return utils.isElementPresent(lowestStackLevel);
-            } else {
+                return isLowestStackLevelPresent;
+            } else if (isLowestStackLevelPresent) {
                 WebElement child = driver.findElement(lowestStackLevel);
                 waits.waitForElementToBeClickableAndClick(child);
             }
         }
-        return utils.isElementPresent(lowestStackLevel);
+        return isLowestStackLevelPresent;
     }
 
     private boolean findChild(WebElement currentElement, Deque<String> stack) {
