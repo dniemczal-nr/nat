@@ -21,6 +21,8 @@ Feature: Project Specific - 123 - Revise permission for CDD Supervisor and CDD I
     And I select value: "<domain id>" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select option value: "<status id>" from dropdown list with name: "STATUS_ID"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I see link with text: "<key actions>"

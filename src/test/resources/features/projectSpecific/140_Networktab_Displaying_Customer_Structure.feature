@@ -20,9 +20,7 @@ Feature: Project Specific - 140 - Network tab--> Displaying the customer structu
     And I get first Customer Name on Customers Page
     And I select the first available Customer on Customers Page
     And I click on link with text: "Network"
-    And I click element by id: "EIMBHFS_CustomerKeyLines_exportBtn"
 
     Examples:
       | user  |
       | admin |
-

@@ -20,6 +20,8 @@ Feature: Project Specific - 134 - Comparative Information for Watchlist Entry se
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I click on supplementary attributes : "ab-section-divider"
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I click element with label: "<watchlistentryid>"

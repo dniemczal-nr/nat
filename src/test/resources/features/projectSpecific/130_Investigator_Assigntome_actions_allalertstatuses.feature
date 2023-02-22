@@ -22,6 +22,8 @@ Feature: Project Specific - 130 - ID&V Investigator 'Assign to me' actions can b
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     #And I select value: "Recommend to Fail" from dropdown list with name: "STATUS_ID"
     And I select option value: "<status id>" from dropdown list with name: "STATUS_ID"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
     And I select the first available link on customer All Alerts Page
     And I click on link with text: "Alerts"
