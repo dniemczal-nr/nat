@@ -1,216 +1,1084 @@
 @NetReveal
-@NetRevealNonSanity
-@NetRevealMenuItems
+@NetRevealSanity
+@ZurichNetRevealMenuItems
 
-Feature: NetReveal Menu Items test for Admin
+Feature: Test of accessibility of NetReveal menu items for users
 
   Background:
     Given I open NetReveal Environment
-    When I log into NetReveal as "admin"
 
-  Scenario Outline: A test for asserting that all of the menu items are displayed correctly
-    When I am on Main Menu
-    And I open menu item: "<page>"
-    Then I assert that the title of the page contains: "<title>"
+  @MenuItemsAreAvailableAsExpected
+  Scenario Outline: A test for asserting that all of the menu items are available as expected
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    Then I assert that menu item: "<page>" "<itemIsOrIsNotAvailable>" available
+    When I open menu item: "<page>" - step "<stepIsOrIsNotActive>" active
+    Then I assert that the title of the page contains: "<title>" - step "<stepIsOrIsNotActive>" active
 
+    @MenuItems_1stLineInvestigator
     Examples:
-      | page                                                                      | title                                               |
-#      | My Work->Home                                                             |                                                     |
-      | My Work->My Alerts->My Active Alerts                                      | My Alerts                                           |
-      | My Work->My Alerts->Create Alert                                          | Create Alert                                        |
-      | My Work->Get Next Alert                                                   |                                                     |
-      | My Work->Get Next TF Alert                                                |                                                     |
-      | My Work->My Cases->My Active Cases                                        | My Cases                                            |
-      | My Work->My Cases->Create Case                                            | Create Case                                         |
-      | My Work->My Minor Groups->My Minor Groups                                 | My Minor Groups                                     |
-      | My Work->My Minor Groups->Create Minor Group                              | Create Minor Group                                  |
-      | My Work->My Tasks->Daily View                                             | My Tasks                                            |
-      | My Work->My Tasks->Weekly View                                            | My Tasks                                            |
-      | My Work->My Tasks->Overdue                                                | My Tasks                                            |
-      | My Work->My Delegated Tasks->Daily View                                   | My Delegated Tasks                                  |
-      | My Work->My Delegated Tasks->Weekly View                                  | My Delegated Tasks                                  |
-      | My Work->My Delegated Tasks->Overdue                                      | My Delegated Tasks                                  |
-      | My Work->My Notifications->Inbox                                          | Notifications                                       |
-      | My Work->My Notifications->Sent Items                                     | Notifications                                       |
-      | My Work->My Notifications->Deleted Items                                  | Notifications                                       |
-#      | My Work->My Disclosures->Pending Review                                   | Disclosures Home                           |
-#      | My Work->My Disclosures->Pending Approval                                 | Disclosures Home                           |
+      | user                        | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+    #My Work
+      | test_master_1l_investigator | My Work->Home                                                            | Home Page                           | is                     | is                  |
+    #My Alerts
+      | test_master_1l_investigator | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
+      | test_master_1l_investigator | My Work->My Alerts->Create Alert                                         | Create Alert                        | is not                 | is not              |
+             # Get Next SP Alert
+      | test_master_1l_investigator | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
+             # My Cases
+      | test_master_1l_investigator | My Work->My Cases->My Active Cases                                       | My Cases                            | is not                 | is not              |
+      | test_master_1l_investigator | My Work->My Cases->Create Case                                           | Create Case                         | is not                 | is not              |
+             # My Minor Groups
+      | test_master_1l_investigator | My Work->My Minor Groups->My Minor Groups                                | My Minor Groups                     | is not                 | is not              |
+      | test_master_1l_investigator | My Work->My Minor Groups->Create Minor Group                             | Create Minor Group                  | is not                 | is not              |
+             # My Tasks
+      | test_master_1l_investigator | My Work->My Tasks->Daily View                                            | My Tasks                            | is                     | is                  |
+      | test_master_1l_investigator | My Work->My Tasks->Weekly View                                           | My Tasks                            | is                     | is                  |
+      | test_master_1l_investigator | My Work->My Tasks->Overdue                                               | My Tasks                            | is                     | is                  |
+             # My Delegated Tasks
+      | test_master_1l_investigator | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                  | is                     | is                  |
+      | test_master_1l_investigator | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                  | is                     | is                  |
+      | test_master_1l_investigator | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                  | is                     | is                  |
+             # My Notifications
+      | test_master_1l_investigator | My Work->My Notifications->Inbox                                         | Notifications                       | is                     | is                  |
+      | test_master_1l_investigator | My Work->My Notifications->Sent Items                                    | Notifications                       | is                     | is                  |
+      | test_master_1l_investigator | My Work->My Notifications->Deleted Items                                 | Notifications                       | is                     | is                  |
+    #Group Work
+      | test_master_1l_investigator | Group Work->All Alerts                                                   | Search Alerts                       | is                     | is                  |
+      | test_master_1l_investigator | Group Work->Alerting Subjects                                            | Alerting Subjects                   | is                     | is                  |
+      | test_master_1l_investigator | Group Work->All Screening Batches                                        | All Screening Batches               | is                     | is                  |
+      | test_master_1l_investigator | Group Work->Acquisition Progress                                         | Acquisition Progress                | is not                 | is not              |
+    #Back Office
+                  # Subjects
+      | test_master_1l_investigator | Back Office->Subjects->Customers                                         | Search Subjects                     | is                     | is                  |
+      | test_master_1l_investigator | Back Office->Subjects->Associated Parties                                | Search Subjects                     | is                     | is                  |
+    #Dashboards
+      | test_master_1l_investigator | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                    | is not                 | is not              |
+      | test_master_1l_investigator | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                  | is not                 | is not              |
+    #Administration
+                  # Authentication
+      | test_master_1l_investigator | Administration->Authentication->Users                                    | Users                               | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Authentication->Create User                              | Create User                         | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Authentication->Groups                                   | Groups                              | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Authentication->Create Group                             | Create Group                        | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Authentication->Home Page Editor                         | Home Page Editor                    | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Authentication->LDAP Servers                             | LDAP Server List                    | is not                 | is not              |
+             # User Monitoring
+      | test_master_1l_investigator | Administration->User Monitoring->User Trace Results                      | User Trace Results                  | is not                 | is not              |
+             # Authorisation
+      | test_master_1l_investigator | Administration->Authorisation->Roles                                     | Roles                               | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Authorisation->Permission Editor                         | Permission Editor                   | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Authorisation->Domains                                   | Domains                             | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Authorisation->Organizational Units                      | Organizational Units                | is not                 | is not              |
+             # Auditing
+      | test_master_1l_investigator | Administration->Auditing->Audit Log Search                               | Audit Log Search                    | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Auditing->Audit Configuration                            | Audit Configuration                 | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Auditing->User Summary                                   | User Summary                        | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Auditing->Permission Analysis                            | Permission Analysis                 | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Auditing->Role Analysis                                  | Role Analysis                       | is not                 | is not              |
+             # Security
+      | test_master_1l_investigator | Administration->Security->Security Classifications                       | Security Classifications            | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Security->Authentication Control                         | Authentication Control              | is not                 | is not              |
+             # Session Management
+      | test_master_1l_investigator | Administration->Session Management->Active Sessions                      | Active Sessions                     | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Session Management->Session Parameters                   | Session Parameters                  | is not                 | is not              |
+             # Scheduler
+      | test_master_1l_investigator | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is not                 | is not              |
+             # Connectivity - what inside ? Maciej
+      | test_master_1l_investigator | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Connectivity->External Connectors                        | External Connector List             | is not                 | is not              |
+                  # Maintenance - what inside ? Maciej
+      | test_master_1l_investigator | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Maintenance->Product Source Types                        | Product Source Types                | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Maintenance->Branches                                    | Branches                            | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Maintenance->Countries                                   | Countries                           | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Maintenance->Currencies                                  | Currencies                          | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Maintenance->Customer Statuses                           | Customer Statuses                   | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Maintenance->Customer Types                              | Customer Types                      | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is not                 | is not              |
+                  # System - what inside ? Maciej
+      | test_master_1l_investigator | Administration->System->Installed Modules                                | Installed Modules                   | is not                 | is not              |
+      | test_master_1l_investigator | Administration->System->System Parameters                                | System Parameters                   | is not                 | is not              |
+      | test_master_1l_investigator | Administration->System->Licencing                                        | Licencing                           | is not                 | is not              |
+                  # Config Management - what inside ? Maciej
+      | test_master_1l_investigator | Administration->Config Management->Menu Editor                           | Menu Editor                         | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Config Management->Import Configuration                  | Configuration                       | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is not                 | is not              |
+                  # Operations
+      | test_master_1l_investigator | Administration->Operations->Lock Manager                                 | Lock Manager                        | is not                 | is not              |
+                  # Batch Process Monitor
+      | test_master_1l_investigator | Administration->Batch Process Monitor                                    | Batch Processes                     | is not                 | is not              |
+                  # Queuing and Routing - what inside ? Maciej
+      | test_master_1l_investigator | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is not                 | is not              |
+      | test_master_1l_investigator | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is not                 | is not              |
+    #Command And Control - what inside ? Maciej
+      | test_master_1l_investigator | Command And Control->Configuration                                       | Command And Control                 | is not                 | is not              |
+      | test_master_1l_investigator | Command And Control->Export Configuration                                | Command And Control                 | is not                 | is not              |
+      | test_master_1l_investigator | Command And Control->Import Configuration                                | Import Configuration                | is not                 | is not              |
+      | test_master_1l_investigator | Command And Control->Report Builder                                      | Report Builder                      | is not                 | is not              |
+      | test_master_1l_investigator | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is not                 | is not              |
+    #Workflow Configurator - what inside ? Maciej
+      | test_master_1l_investigator | Workflow Configurator->Workflows                                         | Workflow List                       | is not                 | is not              |
+      | test_master_1l_investigator | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is not                 | is not              |
+      | test_master_1l_investigator | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is not                 | is not              |
+      | test_master_1l_investigator | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is not                 | is not              |
+      | test_master_1l_investigator | Workflow Configurator->Reload Workflows                                  |                                     | is not                 | is not              |
+      | test_master_1l_investigator | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is not                 | is not              |
+    #Services Manager - what inside ? Maciej
+      | test_master_1l_investigator | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Send Test Message                                      | Send Real-Time Message              | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
+    #Services Manager - IETWLMSP - what inside ? Maciej
+      | test_master_1l_investigator | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Send Test Message                                      | Send Real-Time Message              | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
+      | test_master_1l_investigator | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
+    #Scenario Manager - what inside ? Maciej
+      | test_master_1l_investigator | Scenario Manager->Scenario Manager                                       | Configurations                      | is not                 | is not              |
+      | test_master_1l_investigator | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations            | is not                 | is not              |
+      | test_master_1l_investigator | Scenario Manager->System Log                                             | System Log                          | is not                 | is not              |
+      | test_master_1l_investigator | Scenario Manager->Bulk Operations                                        | Scenario Manager - Bulk Operations  | is not                 | is not              |
+    #Application Builder - what inside ? Maciej
+      | test_master_1l_investigator | Application Builder->View All Applications                               | Application List                    | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->New Application                                     | Application : Create                | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Wizards->Section Generator                          | Generate Section                    | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Wizards->Field Generator                            | Generate Fields                     | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Import Application                                  | Upload                              | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Application Parameters                              | Application Parameters              | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Reload Applications                                 |                                     | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Search->Recently Changed                            | Recently Changed                    | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Search->General Search                              | Screen Search                       | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Set up->Config Objects                              | Config Objects                      | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Set up->Config Params                               | Config Params                       | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Set up->App Config                                  | App Config                          | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Dashboard Manager                                   | Dashboard Manager                   | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->SQL Test Results                                    | SQL Test Results                    | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration            | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Procedures                                          | Procedures List                     | is not                 | is not              |
+      | test_master_1l_investigator | Application Builder->Application Triggers                                | Application Triggers                | is not                 | is not              |
+    #Watchlist Manager
+                  # Lists
+      | test_master_1l_investigator | Watchlist Manager->Lists->Standard Lists                                 | Standard List Manager               | is not                 | is not              |
+      | test_master_1l_investigator | Watchlist Manager->Lists->Worldcheck                                     | Worldcheck List Manager             | is not                 | is not              |
+             # Administration
+      | test_master_1l_investigator | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is not                 | is not              |
+      | test_master_1l_investigator | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is not                 | is not              |
+             # Business Areas - what inside ? Maciej
+      | test_master_1l_investigator | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is not                 | is not              |
+      | test_master_1l_investigator | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is not                 | is not              |
+             # Processing
+      | test_master_1l_investigator | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                       | is not                 | is not              |
+      | test_master_1l_investigator | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                    | is not                 | is not              |
+      | test_master_1l_investigator | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing            | is not                 | is not              |
+      | test_master_1l_investigator | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing           | is not                 | is not              |
+      | test_master_1l_investigator | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | WLM Validation processing           | is not                 | is not              |
+             # Ad hoc Lookup
+      | test_master_1l_investigator | Watchlist Manager->Ad hoc Lookup                                         | Ad hoc Lookup                       | is                     | is                  |
+             # Email Admin Table
+      | test_master_1l_investigator | Watchlist Manager->Email Admin Table                                     | Email Request Admin Table           | is not                 | is not              |
+             # Test Message
+      | test_master_1l_investigator | Watchlist Manager->Test Message                                          | Test Message                        | is not                 | is not              |
 
-      | Group Work->All Alerts                                                    | Search Alerts                                       |
-      | Group Work->Alerting Subjects                                             | Alerting Subjects                                   |
-      | Group Work->All Cases                                                     | Search All Cases                                    |
-      | Group Work->All Minor Groups                                              | Search Minor Groups                                 |
-#      | Group Work->Disclosures: Home                                             | Disclosures Home                           |
-#      | Group Work->All Disclosures                                               | Search Disclosures                         |
-#      | Group Work->All E-Files                                                   | Search E-Files                             |
-#      | Group Work->All E-Files->FinCEN                                           | Search E-Files                             |
-#      | Group Work->All E-Files->FinCEN SAR (2012)                                | Search E-Files                             |
-      | Group Work->Transaction Worklist                                          | Transaction Worklist                                |
-      | Group Work->All Screening Batches                                         | All Screening Batches                               |
+    @MenuItems_2ndLineCompliance
+    Examples:
+      | user                      | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+    #My Work
+      | test_master_2l_compliance | My Work->Home                                                            | Home Page                           | is                     | is                  |
+                  # My Alerts
+      | test_master_2l_compliance | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
+      | test_master_2l_compliance | My Work->My Alerts->Create Alert                                         | Create Alert                        | is                     | is                  |
+                  # Get Next SP Alert
+      | test_master_2l_compliance | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
+                  # My Cases
+      | test_master_2l_compliance | My Work->My Cases->My Active Cases                                       | My Cases                            | is not                 | is not              |
+      | test_master_2l_compliance | My Work->My Cases->Create Case                                           | Create Case                         | is not                 | is not              |
+                  # My Minor Groups
+      | test_master_2l_compliance | My Work->My Minor Groups->My Minor Groups                                | My Minor Groups                     | is not                 | is not              |
+      | test_master_2l_compliance | My Work->My Minor Groups->Create Minor Group                             | Create Minor Group                  | is not                 | is not              |
+                  # My Tasks
+      | test_master_2l_compliance | My Work->My Tasks->Daily View                                            | My Tasks                            | is                     | is                  |
+      | test_master_2l_compliance | My Work->My Tasks->Weekly View                                           | My Tasks                            | is                     | is                  |
+      | test_master_2l_compliance | My Work->My Tasks->Overdue                                               | My Tasks                            | is                     | is                  |
+                  # My Delegated Tasks
+      | test_master_2l_compliance | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                  | is                     | is                  |
+      | test_master_2l_compliance | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                  | is                     | is                  |
+      | test_master_2l_compliance | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                  | is                     | is                  |
+                  # My Notifications
+      | test_master_2l_compliance | My Work->My Notifications->Inbox                                         | Notifications                       | is                     | is                  |
+      | test_master_2l_compliance | My Work->My Notifications->Sent Items                                    | Notifications                       | is                     | is                  |
+      | test_master_2l_compliance | My Work->My Notifications->Deleted Items                                 | Notifications                       | is                     | is                  |
+    #Group Work
+      | test_master_2l_compliance | Group Work->All Alerts                                                   | Search Alerts                       | is                     | is                  |
+      | test_master_2l_compliance | Group Work->Alerting Subjects                                            | Alerting Subjects                   | is                     | is                  |
+      | test_master_2l_compliance | Group Work->All Screening Batches                                        | All Screening Batches               | is                     | is                  |
+      | test_master_2l_compliance | Group Work->Acquisition Progress                                         | Acquisition Progress                | is                     | is                  |
+    #Back Office
+                  # Subjects
+      | test_master_2l_compliance | Back Office->Subjects->Customers                                         | Search Subjects                     | is                     | is                  |
+      | test_master_2l_compliance | Back Office->Subjects->Associated Parties                                | Search Subjects                     | is                     | is                  |
+    #Dashboards
+      | test_master_2l_compliance | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                    | is                     | is                  |
+      | test_master_2l_compliance | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                  | is                     | is                  |
+    #Administration
+                  # Authentication
+      | test_master_2l_compliance | Administration->Authentication->Users                                    | Users                               | is                     | is                  |
+      | test_master_2l_compliance | Administration->Authentication->Create User                              | Create User                         | is                     | is                  |
+      | test_master_2l_compliance | Administration->Authentication->Groups                                   | Groups                              | is                     | is                  |
+      | test_master_2l_compliance | Administration->Authentication->Create Group                             | Create Group                        | is                     | is                  |
+      | test_master_2l_compliance | Administration->Authentication->Home Page Editor                         | Home Page Editor                    | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Authentication->LDAP Servers                             | LDAP Server List                    | is not                 | is not              |
+                  # User Monitoring
+      | test_master_2l_compliance | Administration->User Monitoring->User Trace Results                      | User Trace Results                  | is                     | is                  |
+                  # Authorisation
+      | test_master_2l_compliance | Administration->Authorisation->Roles                                     | Roles                               | is                     | is                  |
+      | test_master_2l_compliance | Administration->Authorisation->Permission Editor                         | Permission Editor                   | is                     | is                  |
+      | test_master_2l_compliance | Administration->Authorisation->Domains                                   | Domains                             | is                     | is                  |
+      | test_master_2l_compliance | Administration->Authorisation->Organizational Units                      | Organizational Units                | is                     | is                  |
+                  # Auditing
+      | test_master_2l_compliance | Administration->Auditing->Audit Log Search                               | Audit Log Search                    | is                     | is                  |
+      | test_master_2l_compliance | Administration->Auditing->Audit Configuration                            | Audit Configuration                 | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Auditing->User Summary                                   | User Summary                        | is                     | is                  |
+      | test_master_2l_compliance | Administration->Auditing->Permission Analysis                            | Permission Analysis                 | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Auditing->Role Analysis                                  | Role Analysis                       | is not                 | is not              |
+                  # Security
+      | test_master_2l_compliance | Administration->Security->Security Classifications                       | Security Classifications            | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Security->Authentication Control                         | Authentication Control              | is not                 | is not              |
+                  # Session Management
+      | test_master_2l_compliance | Administration->Session Management->Active Sessions                      | Active Sessions                     | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Session Management->Session Parameters                   | Session Parameters                  | is not                 | is not              |
+                  # Scheduler
+      | test_master_2l_compliance | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is not                 | is not              |
+                  # Connectivity - what inside ? Maciej
+      | test_master_2l_compliance | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Connectivity->External Connectors                        | External Connector List             | is not                 | is not              |
+                  # Maintenance - what inside ? Maciej
+      | test_master_2l_compliance | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Maintenance->Product Source Types                        | Product Source Types                | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Maintenance->Branches                                    | Branches                            | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Maintenance->Countries                                   | Countries                           | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Maintenance->Currencies                                  | Currencies                          | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Maintenance->Customer Statuses                           | Customer Statuses                   | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Maintenance->Customer Types                              | Customer Types                      | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is not                 | is not              |
+                  # System - what inside ? Maciej
+      | test_master_2l_compliance | Administration->System->Installed Modules                                | Installed Modules                   | is not                 | is not              |
+      | test_master_2l_compliance | Administration->System->System Parameters                                | System Parameters                   | is not                 | is not              |
+      | test_master_2l_compliance | Administration->System->Licencing                                        | Licencing                           | is not                 | is not              |
+                  # Config Management - what inside ? Maciej
+      | test_master_2l_compliance | Administration->Config Management->Menu Editor                           | Menu Editor                         | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Config Management->Import Configuration                  | Configuration                       | is not                 | is not              |
+      | test_master_2l_compliance | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is not                 | is not              |
+                  # Operations
+      | test_master_2l_compliance | Administration->Operations->Lock Manager                                 | Lock Manager                        | is                     | is                  |
+                  # Batch Process Monitor
+      | test_master_2l_compliance | Administration->Batch Process Monitor                                    | Batch Processes                     | is                     | is                  |
+                  # Queuing and Routing - what inside ? Maciej
+      | test_master_2l_compliance | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is                     | is                  |
+      | test_master_2l_compliance | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is                     | is                  |
+      | test_master_2l_compliance | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is                     | is                  |
+      | test_master_2l_compliance | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is                     | is                  |
+      | test_master_2l_compliance | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is                     | is                  |
+      | test_master_2l_compliance | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is                     | is                  |
+    #Command And Control - what inside ? Maciej
+      | test_master_2l_compliance | Command And Control->Configuration                                       | Command And Control                 | is                     | is                  |
+      | test_master_2l_compliance | Command And Control->Export Configuration                                | Command And Control                 | is                     | is                  |
+      | test_master_2l_compliance | Command And Control->Import Configuration                                | Import Configuration                | is                     | is                  |
+      | test_master_2l_compliance | Command And Control->Report Builder                                      | Report Builder                      | is                     | is                  |
+      | test_master_2l_compliance | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is                     | is                  |
+    #Workflow Configurator - what inside ? Maciej
+      | test_master_2l_compliance | Workflow Configurator->Workflows                                         | Workflow List                       | is not                 | is not              |
+      | test_master_2l_compliance | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is not                 | is not              |
+      | test_master_2l_compliance | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is not                 | is not              |
+      | test_master_2l_compliance | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is not                 | is not              |
+      | test_master_2l_compliance | Workflow Configurator->Reload Workflows                                  |                                     | is not                 | is not              |
+      | test_master_2l_compliance | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is not                 | is not              |
+    #Services Manager - what inside ? Maciej
+      | test_master_2l_compliance | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Send Test Message                                      | Send Real-Time Message              | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
+    #Services Manager - IETWLMSP - what inside ? Maciej
+      | test_master_2l_compliance | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Send Test Message                                      | Send Real-Time Message              | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
+      | test_master_2l_compliance | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
+    #Scenario Manager - what inside ? Maciej
+      | test_master_2l_compliance | Scenario Manager->Scenario Manager                                       | Configurations                      | is not                 | is not              |
+      | test_master_2l_compliance | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations            | is not                 | is not              |
+      | test_master_2l_compliance | Scenario Manager->System Log                                             | System Log                          | is not                 | is not              |
+      | test_master_2l_compliance | Scenario Manager->Bulk Operations                                        | Scenario Manager - Bulk Operations  | is not                 | is not              |
+    #Application Builder - what inside ? Maciej
+      | test_master_2l_compliance | Application Builder->View All Applications                               | Application List                    | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->New Application                                     | Application : Create                | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Wizards->Section Generator                          | Generate Section                    | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Wizards->Field Generator                            | Generate Fields                     | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Import Application                                  | Upload                              | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Application Parameters                              | Application Parameters              | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Reload Applications                                 |                                     | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Search->Recently Changed                            | Recently Changed                    | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Search->General Search                              | Screen Search                       | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Set up->Config Objects                              | Config Objects                      | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Set up->Config Params                               | Config Params                       | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Set up->App Config                                  | App Config                          | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Dashboard Manager                                   | Dashboard Manager                   | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->SQL Test Results                                    | SQL Test Results                    | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration            | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Procedures                                          | Procedures List                     | is not                 | is not              |
+      | test_master_2l_compliance | Application Builder->Application Triggers                                | Application Triggers                | is not                 | is not              |
+    #Watchlist Manager
+                  # Lists
+      | test_master_2l_compliance | Watchlist Manager->Lists->Standard Lists                                 | Standard List Manager               | is                     | is                  |
+      | test_master_2l_compliance | Watchlist Manager->Lists->Worldcheck                                     | Worldcheck List Manager             | is                     | is                  |
+                  # Administration
+      | test_master_2l_compliance | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is                     | is                  |
+      | test_master_2l_compliance | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is                     | is                  |
+                  # Business Areas - what inside ? Maciej
+      | test_master_2l_compliance | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is                     | is                  |
+      | test_master_2l_compliance | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is                     | is                  |
+                  # Processing
+      | test_master_2l_compliance | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                       | is                     | is                  |
+      | test_master_2l_compliance | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                    | is                     | is                  |
+      | test_master_2l_compliance | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing            | is                     | is                  |
+      | test_master_2l_compliance | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing           | is                     | is                  |
+      | test_master_2l_compliance | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | WLM Validation processing           | is                     | is                  |
+                  # Ad hoc Lookup
+      | test_master_2l_compliance | Watchlist Manager->Ad hoc Lookup                                         | Ad hoc Lookup                       | is                     | is                  |
+                  # Email Admin Table
+      | test_master_2l_compliance | Watchlist Manager->Email Admin Table                                     | Email Request Admin Table           | is                     | is                  |
+                  # Test Message
+      | test_master_2l_compliance | Watchlist Manager->Test Message                                          | Test Message                        | is                     | is                  |
 
-      | Back Office->Subjects->Customers                                          | Search Subjects                                     |
-      | Back Office->Subjects->Associated Parties                                 | Search Subjects                                     |
-      | Back Office->Subjects->Counterparties                                     | Search Subjects                                     |
-      | Back Office->Accounts                                                     | Search Accounts                                     |
-      | Back Office->Transactions                                                 | Search Transactions                                 |
-#      | Back Office->Policies                                                     | Insurance Investigator: Policy Search |
+    @MenuItems_FCRSSuperAdmin
+    Examples:
+      | user                  | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+  #My Work
+      | test_fcrs_supperadmin | My Work->Home                                                            | Home Page                           | is                     | is                  |
+                  # My Alerts
+      | test_fcrs_supperadmin | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
+      | test_fcrs_supperadmin | My Work->My Alerts->Create Alert                                         | Create Alert                        | is not                 | is not              |
+                  # Get Next SP Alert
+      | test_fcrs_supperadmin | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
+                  # My Cases
+      | test_fcrs_supperadmin | My Work->My Cases->My Active Cases                                       | My Cases                            | is                     | is                  |
+      | test_fcrs_supperadmin | My Work->My Cases->Create Case                                           | Create Case                         | is                     | is                  |
+                  # My Minor Groups
+      | test_fcrs_supperadmin | My Work->My Minor Groups->My Minor Groups                                | My Minor Groups                     | is                     | is                  |
+      | test_fcrs_supperadmin | My Work->My Minor Groups->Create Minor Group                             | Create Minor Group                  | is                     | is                  |
+                  # My Tasks
+      | test_fcrs_supperadmin | My Work->My Tasks->Daily View                                            | My Tasks                            | is                     | is                  |
+      | test_fcrs_supperadmin | My Work->My Tasks->Weekly View                                           | My Tasks                            | is                     | is                  |
+      | test_fcrs_supperadmin | My Work->My Tasks->Overdue                                               | My Tasks                            | is                     | is                  |
+                  # My Delegated Tasks
+      | test_fcrs_supperadmin | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                  | is                     | is                  |
+      | test_fcrs_supperadmin | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                  | is                     | is                  |
+      | test_fcrs_supperadmin | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                  | is                     | is                  |
+                  # My Notifications
+      | test_fcrs_supperadmin | My Work->My Notifications->Inbox                                         | Notifications                       | is                     | is                  |
+      | test_fcrs_supperadmin | My Work->My Notifications->Sent Items                                    | Notifications                       | is                     | is                  |
+      | test_fcrs_supperadmin | My Work->My Notifications->Deleted Items                                 | Notifications                       | is                     | is                  |
+    #Group Work
+      | test_fcrs_supperadmin | Group Work->All Alerts                                                   | Search Alerts                       | is                     | is                  |
+      | test_fcrs_supperadmin | Group Work->Alerting Subjects                                            | Alerting Subjects                   | is                     | is                  |
+      | test_fcrs_supperadmin | Group Work->All Screening Batches                                        | All Screening Batches               | is                     | is                  |
+      | test_fcrs_supperadmin | Group Work->Acquisition Progress                                         | Acquisition Progress                | is                     | is
+    #Back Office
+                  # Subjects
+      | test_fcrs_supperadmin | Back Office->Subjects->Customers                                         | Search Subjects                     | is                     | is                  |
+      | test_fcrs_supperadmin | Back Office->Subjects->Associated Parties                                | Search Subjects                     | is                     | is                  |
+    #Dashboards
+      | test_fcrs_supperadmin | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                    | is                     | is                  |
+      | test_fcrs_supperadmin | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                  | is                     | is                  |
+    #Administration
+                  # Authentication
+      | test_fcrs_supperadmin | Administration->Authentication->Users                                    | Users                               | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Authentication->Create User                              | Create User                         | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Authentication->Groups                                   | Groups                              | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Authentication->Create Group                             | Create Group                        | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Authentication->Home Page Editor                         | Home Page Editor                    | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Authentication->LDAP Servers                             | LDAP Server List                    | is                     | is                  |
+                  # User Monitoring
+      | test_fcrs_supperadmin | Administration->User Monitoring->User Trace Results                      | User Trace Results                  | is                     | is                  |
+                  # Authorisation
+      | test_fcrs_supperadmin | Administration->Authorisation->Roles                                     | Roles                               | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Authorisation->Permission Editor                         | Permission Editor                   | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Authorisation->Domains                                   | Domains                             | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Authorisation->Organizational Units                      | Organizational Units                | is                     | is                  |
+                  # Auditing
+      | test_fcrs_supperadmin | Administration->Auditing->Audit Log Search                               | Audit Log Search                    | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Auditing->Audit Configuration                            | Audit Configuration                 | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Auditing->User Summary                                   | User Summary                        | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Auditing->Permission Analysis                            | Permission Analysis                 | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Auditing->Role Analysis                                  | Role Analysis                       | is                     | is                  |
+                  # Security
+      | test_fcrs_supperadmin | Administration->Security->Security Classifications                       | Security Classifications            | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Security->Authentication Control                         | Authentication Control              | is                     | is                  |
+                  # Session Management
+      | test_fcrs_supperadmin | Administration->Session Management->Active Sessions                      | Active Sessions                     | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Session Management->Session Parameters                   | Session Parameters                  | is                     | is                  |
+                  # Scheduler
+      | test_fcrs_supperadmin | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is                     | is                  |
+                  # Connectivity - what inside ? Maciej
+      | test_fcrs_supperadmin | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Connectivity->External Connectors                        | External Connector List             | is                     | is                  |
+                  # Maintenance - what inside ? Maciej
+      | test_fcrs_supperadmin | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Maintenance->Product Source Types                        | Product Source Types                | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Maintenance->Branches                                    | Branches                            | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Maintenance->Countries                                   | Countries                           | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Maintenance->Currencies                                  | Currencies                          | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Maintenance->Customer Statuses                           | Customer Statuses                   | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Maintenance->Customer Types                              | Customer Types                      | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is                     | is                  |
+                  # System - what inside ? Maciej
+      | test_fcrs_supperadmin | Administration->System->Installed Modules                                | Installed Modules                   | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->System->System Parameters                                | System Parameters                   | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->System->Licencing                                        | Licencing                           | is                     | is                  |
+                  # Config Management - what inside ? Maciej
+      | test_fcrs_supperadmin | Administration->Config Management->Menu Editor                           | Menu Editor                         | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Config Management->Import Configuration                  | Configuration                       | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is                     | is                  |
+                  # Operations
+      | test_fcrs_supperadmin | Administration->Operations->Lock Manager                                 | Lock Manager                        | is                     | is                  |
+                  # Batch Process Monitor
+      | test_fcrs_supperadmin | Administration->Batch Process Monitor                                    | Batch Processes                     | is                     | is                  |
+                  # Queuing and Routing - what inside ? Maciej
+      | test_fcrs_supperadmin | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is                     | is                  |
+      | test_fcrs_supperadmin | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is                     | is                  |
+    #Command And Control - what inside ? Maciej
+      | test_fcrs_supperadmin | Command And Control->Configuration                                       | Command And Control                 | is                     | is                  |
+      | test_fcrs_supperadmin | Command And Control->Export Configuration                                | Command And Control                 | is                     | is                  |
+      | test_fcrs_supperadmin | Command And Control->Import Configuration                                | Import Configuration                | is                     | is                  |
+      | test_fcrs_supperadmin | Command And Control->Report Builder                                      | Report Builder                      | is                     | is                  |
+      | test_fcrs_supperadmin | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is                     | is                  |
+    #Workflow Configurator - what inside ? Maciej
+      | test_fcrs_supperadmin | Workflow Configurator->Workflows                                         | Workflow List                       | is                     | is                  |
+      | test_fcrs_supperadmin | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is                     | is                  |
+      | test_fcrs_supperadmin | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is                     | is                  |
+      | test_fcrs_supperadmin | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is                     | is                  |
+      | test_fcrs_supperadmin | Workflow Configurator->Reload Workflows                                  |                                     | is                     | is not              |
+      | test_fcrs_supperadmin | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is                     | is                  |
+    #Services Manager - what inside ? Maciej
+      | test_fcrs_supperadmin | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
+      | test_fcrs_supperadmin | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
+      | test_fcrs_supperadmin | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
+      | test_fcrs_supperadmin | Services Manager->Send Test Message                                      | Send Real-Time Message              | is not                 | is not              |
+      | test_fcrs_supperadmin | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
+      | test_fcrs_supperadmin | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
+      | test_fcrs_supperadmin | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
+    #Services Manager - IETWLMSP - what inside ? Maciej
+      | test_fcrs_supperadmin | Services Manager->Services Configuration                                 | Services Manager                    | is                     | is                  |
+      | test_fcrs_supperadmin | Services Manager->Import Configuration                                   | Import Configuration                | is                     | is                  |
+      | test_fcrs_supperadmin | Services Manager->Export Configuration                                   | Services Manager                    | is                     | is                  |
+      | test_fcrs_supperadmin | Services Manager->Send Test Message                                      | Send Real-Time Message              | is                     | is                  |
+      | test_fcrs_supperadmin | Services Manager->Error Log                                              | Services Manager Error Log          | is                     | is                  |
+      | test_fcrs_supperadmin | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is                     | is                  |
+      | test_fcrs_supperadmin | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is                     | is                  |
+    #Scenario Manager - what inside ? Maciej
+      | test_fcrs_supperadmin | Scenario Manager->Scenario Manager                                       | Configurations                      | is                     | is                  |
+      | test_fcrs_supperadmin | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations            | is                     | is                  |
+      | test_fcrs_supperadmin | Scenario Manager->System Log                                             | System Log                          | is                     | is                  |
+      | test_fcrs_supperadmin | Scenario Manager->Bulk Operations                                        | Scenario Manager - Bulk Operations  | is                     | is                  |
+    #Application Builder - what inside ? Maciej
+      | test_fcrs_supperadmin | Application Builder->View All Applications                               | Application List                    | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->New Application                                     | Application : Create                | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Wizards->Section Generator                          | Generate Section                    | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Wizards->Field Generator                            | Generate Fields                     | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Import Application                                  | Upload                              | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Application Parameters                              | Application Parameters              | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Reload Applications                                 |                                     | is                     | is not              |
+      | test_fcrs_supperadmin | Application Builder->Search->Recently Changed                            | Recently Changed                    | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Search->General Search                              | Screen Search                       | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Set up->Config Objects                              | Config Objects                      | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Set up->Config Params                               | Config Params                       | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Set up->App Config                                  | App Config                          | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Dashboard Manager                                   | Dashboard Manager                   | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->SQL Test Results                                    | SQL Test Results                    | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration            | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Procedures                                          | Procedures List                     | is                     | is                  |
+      | test_fcrs_supperadmin | Application Builder->Application Triggers                                | Application Triggers                | is                     | is                  |
+    #Watchlist Manager
+                  # Lists
+      | test_fcrs_supperadmin | Watchlist Manager->Lists->Standard Lists                                 | Standard List Manager               | is                     | is                  |
+      | test_fcrs_supperadmin | Watchlist Manager->Lists->Worldcheck                                     | Worldcheck List Manager             | is                     | is                  |
+                  # Administration
+      | test_fcrs_supperadmin | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is                     | is                  |
+      | test_fcrs_supperadmin | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is                     | is                  |
+                  # Business Areas - what inside ? Maciej
+      | test_fcrs_supperadmin | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is                     | is                  |
+      | test_fcrs_supperadmin | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is                     | is                  |
+                  # Processing
+      | test_fcrs_supperadmin | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                       | is                     | is                  |
+      | test_fcrs_supperadmin | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                    | is                     | is                  |
+      | test_fcrs_supperadmin | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing            | is                     | is                  |
+      | test_fcrs_supperadmin | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing           | is                     | is                  |
+      | test_fcrs_supperadmin | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | WLM Validation processing           | is                     | is                  |
+                  # Ad hoc Lookup
+      | test_fcrs_supperadmin | Watchlist Manager->Ad hoc Lookup                                         | Ad hoc Lookup                       | is                     | is                  |
+                  # Email Admin Table
+      | test_fcrs_supperadmin | Watchlist Manager->Email Admin Table                                     | Email Request Admin Table           | is                     | is                  |
+                  # Test Message
+      | test_fcrs_supperadmin | Watchlist Manager->Test Message                                          | Test Message                        | is                     | is                  |
 
-      | Dashboards->Customer Risk Dashboard                                       | Customer Risk Dashboard                             |
-      | Dashboards->Alerts Dashboard                                              | Alerts Dashboard                                    |
-      | Dashboards->Cases Dashboard                                               | Cases Dashboard                                     |
-      | Dashboards->Transaction Filtering MIS                                     | MIS Report: Transaction Filtering                   |
-      | Dashboards->Transaction Filtering MIS Alerts                              | MIS Alerts Report: Transaction Filtering            |
-      | Dashboards->Sanction & PEP MIS Alerts                                     | Sanction & PEP MIS                                  |
+    @MenuItems_FCRSAdmin
+    Examples:
+      | user            | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+  #My Work
+      | test_fcrs_admin | My Work->Home                                                            | Home Page                           | is                     | is                  |
+                  # My Alerts
+      | test_fcrs_admin | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
+      | test_fcrs_admin | My Work->My Alerts->Create Alert                                         | Create Alert                        | is                     | is                  |
+                  # Get Next SP Alert
+      | test_fcrs_admin | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
+                  # My Cases
+      | test_fcrs_admin | My Work->My Cases->My Active Cases                                       | My Cases                            | is                     | is                  |
+      | test_fcrs_admin | My Work->My Cases->Create Case                                           | Create Case                         | is                     | is                  |
+                  # My Minor Groups
+      | test_fcrs_admin | My Work->My Minor Groups->My Minor Groups                                | My Minor Groups                     | is                     | is                  |
+      | test_fcrs_admin | My Work->My Minor Groups->Create Minor Group                             | Create Minor Group                  | is                     | is                  |
+                  # My Tasks
+      | test_fcrs_admin | My Work->My Tasks->Daily View                                            | My Tasks                            | is                     | is                  |
+      | test_fcrs_admin | My Work->My Tasks->Weekly View                                           | My Tasks                            | is                     | is                  |
+      | test_fcrs_admin | My Work->My Tasks->Overdue                                               | My Tasks                            | is                     | is                  |
+                  # My Delegated Tasks
+      | test_fcrs_admin | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                  | is                     | is                  |
+      | test_fcrs_admin | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                  | is                     | is                  |
+      | test_fcrs_admin | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                  | is                     | is                  |
+                  # My Notifications
+      | test_fcrs_admin | My Work->My Notifications->Inbox                                         | Notifications                       | is                     | is                  |
+      | test_fcrs_admin | My Work->My Notifications->Sent Items                                    | Notifications                       | is                     | is                  |
+      | test_fcrs_admin | My Work->My Notifications->Deleted Items                                 | Notifications                       | is                     | is                  |
+    #Group Work
+      | test_fcrs_admin | Group Work->All Alerts                                                   | Search Alerts                       | is                     | is                  |
+      | test_fcrs_admin | Group Work->Alerting Subjects                                            | Alerting Subjects                   | is                     | is                  |
+      | test_fcrs_admin | Group Work->All Screening Batches                                        | All Screening Batches               | is                     | is                  |
+      | test_fcrs_admin | Group Work->Acquisition Progress                                         | Acquisition Progress                | is                     | is
+    #Back Office
+                  # Subjects
+      | test_fcrs_admin | Back Office->Subjects->Customers                                         | Search Subjects                     | is                     | is                  |
+      | test_fcrs_admin | Back Office->Subjects->Associated Parties                                | Search Subjects                     | is                     | is                  |
+    #Dashboards
+      | test_fcrs_admin | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                    | is                     | is                  |
+      | test_fcrs_admin | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                  | is                     | is                  |
+    #Administration
+                  # Authentication
+      | test_fcrs_admin | Administration->Authentication->Users                                    | Users                               | is                     | is                  |
+      | test_fcrs_admin | Administration->Authentication->Create User                              | Create User                         | is                     | is                  |
+      | test_fcrs_admin | Administration->Authentication->Groups                                   | Groups                              | is                     | is                  |
+      | test_fcrs_admin | Administration->Authentication->Create Group                             | Create Group                        | is                     | is                  |
+      | test_fcrs_admin | Administration->Authentication->Home Page Editor                         | Home Page Editor                    | is                     | is                  |
+      | test_fcrs_admin | Administration->Authentication->LDAP Servers                             | LDAP Server List                    | is                     | is                  |
+                  # User Monitoring
+      | test_fcrs_admin | Administration->User Monitoring->User Trace Results                      | User Trace Results                  | is                     | is                  |
+                  # Authorisation
+      | test_fcrs_admin | Administration->Authorisation->Roles                                     | Roles                               | is                     | is                  |
+      | test_fcrs_admin | Administration->Authorisation->Permission Editor                         | Permission Editor                   | is                     | is                  |
+      | test_fcrs_admin | Administration->Authorisation->Domains                                   | Domains                             | is                     | is                  |
+      | test_fcrs_admin | Administration->Authorisation->Organizational Units                      | Organizational Units                | is                     | is                  |
+                  # Auditing
+      | test_fcrs_admin | Administration->Auditing->Audit Log Search                               | Audit Log Search                    | is                     | is                  |
+      | test_fcrs_admin | Administration->Auditing->Audit Configuration                            | Audit Configuration                 | is                     | is                  |
+      | test_fcrs_admin | Administration->Auditing->User Summary                                   | User Summary                        | is                     | is                  |
+      | test_fcrs_admin | Administration->Auditing->Permission Analysis                            | Permission Analysis                 | is                     | is                  |
+      | test_fcrs_admin | Administration->Auditing->Role Analysis                                  | Role Analysis                       | is                     | is                  |
+                  # Security
+      | test_fcrs_admin | Administration->Security->Security Classifications                       | Security Classifications            | is                     | is                  |
+      | test_fcrs_admin | Administration->Security->Authentication Control                         | Authentication Control              | is                     | is                  |
+                  # Session Management
+      | test_fcrs_admin | Administration->Session Management->Active Sessions                      | Active Sessions                     | is                     | is                  |
+      | test_fcrs_admin | Administration->Session Management->Session Parameters                   | Session Parameters                  | is                     | is                  |
+                  # Scheduler
+      | test_fcrs_admin | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is                     | is                  |
+                  # Connectivity - what inside ? Maciej
+      | test_fcrs_admin | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is                     | is                  |
+      | test_fcrs_admin | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is                     | is                  |
+      | test_fcrs_admin | Administration->Connectivity->External Connectors                        | External Connector List             | is                     | is                  |
+                  # Maintenance - what inside ? Maciej
+      | test_fcrs_admin | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is                     | is                  |
+      | test_fcrs_admin | Administration->Maintenance->Product Source Types                        | Product Source Types                | is                     | is                  |
+      | test_fcrs_admin | Administration->Maintenance->Branches                                    | Branches                            | is                     | is                  |
+      | test_fcrs_admin | Administration->Maintenance->Countries                                   | Countries                           | is                     | is                  |
+      | test_fcrs_admin | Administration->Maintenance->Currencies                                  | Currencies                          | is                     | is                  |
+      | test_fcrs_admin | Administration->Maintenance->Customer Statuses                           | Customer Statuses                   | is                     | is                  |
+      | test_fcrs_admin | Administration->Maintenance->Customer Types                              | Customer Types                      | is                     | is                  |
+      | test_fcrs_admin | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is                     | is                  |
+      | test_fcrs_admin | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is                     | is                  |
+      | test_fcrs_admin | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is                     | is                  |
+                  # System - what inside ? Maciej
+      | test_fcrs_admin | Administration->System->Installed Modules                                | Installed Modules                   | is                     | is                  |
+      | test_fcrs_admin | Administration->System->System Parameters                                | System Parameters                   | is                     | is                  |
+      | test_fcrs_admin | Administration->System->Licencing                                        | Licencing                           | is                     | is                  |
+                  # Config Management - what inside ? Maciej
+      | test_fcrs_admin | Administration->Config Management->Menu Editor                           | Menu Editor                         | is                     | is                  |
+      | test_fcrs_admin | Administration->Config Management->Import Configuration                  | Configuration                       | is                     | is                  |
+      | test_fcrs_admin | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is                     | is                  |
+                  # Operations
+      | test_fcrs_admin | Administration->Operations->Lock Manager                                 | Lock Manager                        | is                     | is                  |
+                  # Batch Process Monitor
+      | test_fcrs_admin | Administration->Batch Process Monitor                                    | Batch Processes                     | is                     | is                  |
+                  # Queuing and Routing - what inside ? Maciej
+      | test_fcrs_admin | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is                     | is                  |
+      | test_fcrs_admin | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is                     | is                  |
+      | test_fcrs_admin | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is                     | is                  |
+      | test_fcrs_admin | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is                     | is                  |
+      | test_fcrs_admin | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is                     | is                  |
+      | test_fcrs_admin | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is                     | is                  |
+    #Command And Control - what inside ? Maciej
+      | test_fcrs_admin | Command And Control->Configuration                                       | Command And Control                 | is                     | is                  |
+      | test_fcrs_admin | Command And Control->Export Configuration                                | Command And Control                 | is                     | is                  |
+      | test_fcrs_admin | Command And Control->Import Configuration                                | Import Configuration                | is                     | is                  |
+      | test_fcrs_admin | Command And Control->Report Builder                                      | Report Builder                      | is                     | is                  |
+      | test_fcrs_admin | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is                     | is                  |
+    #Workflow Configurator - what inside ? Maciej
+      | test_fcrs_admin | Workflow Configurator->Workflows                                         | Workflow List                       | is                     | is                  |
+      | test_fcrs_admin | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is                     | is                  |
+      | test_fcrs_admin | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is                     | is                  |
+      | test_fcrs_admin | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is                     | is                  |
+      | test_fcrs_admin | Workflow Configurator->Reload Workflows                                  |                                     | is                     | is not              |
+      | test_fcrs_admin | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is                     | is                  |
+    #Services Manager - what inside ? Maciej
+      | test_fcrs_admin | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
+      | test_fcrs_admin | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
+      | test_fcrs_admin | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
+      | test_fcrs_admin | Services Manager->Send Test Message                                      | Send Real-Time Message              | is not                 | is not              |
+      | test_fcrs_admin | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
+      | test_fcrs_admin | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
+      | test_fcrs_admin | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
+    #Services Manager - IETWLMSP - what inside ? Maciej
+      | test_fcrs_admin | Services Manager->Services Configuration                                 | Services Manager                    | is                     | is                  |
+      | test_fcrs_admin | Services Manager->Import Configuration                                   | Import Configuration                | is                     | is                  |
+      | test_fcrs_admin | Services Manager->Export Configuration                                   | Services Manager                    | is                     | is                  |
+      | test_fcrs_admin | Services Manager->Send Test Message                                      | Send Real-Time Message              | is                     | is                  |
+      | test_fcrs_admin | Services Manager->Error Log                                              | Services Manager Error Log          | is                     | is                  |
+      | test_fcrs_admin | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is                     | is                  |
+      | test_fcrs_admin | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is                     | is                  |
+    #Scenario Manager - what inside ? Maciej
+      | test_fcrs_admin | Scenario Manager->Scenario Manager                                       | Configurations                      | is                     | is                  |
+      | test_fcrs_admin | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations            | is                     | is                  |
+      | test_fcrs_admin | Scenario Manager->System Log                                             | System Log                          | is                     | is                  |
+      | test_fcrs_admin | Scenario Manager->Bulk Operations                                        | Scenario Manager - Bulk Operations  | is                     | is                  |
+    #Application Builder - what inside ? Maciej
+      | test_fcrs_admin | Application Builder->View All Applications                               | Application List                    | is                     | is                  |
+      | test_fcrs_admin | Application Builder->New Application                                     | Application : Create                | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Wizards->Section Generator                          | Generate Section                    | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Wizards->Field Generator                            | Generate Fields                     | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Import Application                                  | Upload                              | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Application Parameters                              | Application Parameters              | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Reload Applications                                 |                                     | is                     | is not              |
+      | test_fcrs_admin | Application Builder->Search->Recently Changed                            | Recently Changed                    | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Search->General Search                              | Screen Search                       | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Set up->Config Objects                              | Config Objects                      | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Set up->Config Params                               | Config Params                       | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Set up->App Config                                  | App Config                          | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Dashboard Manager                                   | Dashboard Manager                   | is                     | is                  |
+      | test_fcrs_admin | Application Builder->SQL Test Results                                    | SQL Test Results                    | is                     | is                  |
+      | test_fcrs_admin | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration            | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Procedures                                          | Procedures List                     | is                     | is                  |
+      | test_fcrs_admin | Application Builder->Application Triggers                                | Application Triggers                | is                     | is                  |
+    #Watchlist Manager
+                  # Lists
+      | test_fcrs_admin | Watchlist Manager->Lists->Standard Lists                                 | Standard List Manager               | is                     | is                  |
+      | test_fcrs_admin | Watchlist Manager->Lists->Worldcheck                                     | Worldcheck List Manager             | is                     | is                  |
+                  # Administration
+      | test_fcrs_admin | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is                     | is                  |
+      | test_fcrs_admin | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is                     | is                  |
+                  # Business Areas - what inside ? Maciej
+      | test_fcrs_admin | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is                     | is                  |
+      | test_fcrs_admin | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is                     | is                  |
+                  # Processing
+      | test_fcrs_admin | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                       | is                     | is                  |
+      | test_fcrs_admin | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                    | is                     | is                  |
+      | test_fcrs_admin | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing            | is                     | is                  |
+      | test_fcrs_admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing           | is                     | is                  |
+      | test_fcrs_admin | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | WLM Validation processing           | is                     | is                  |
+                  # Ad hoc Lookup
+      | test_fcrs_admin | Watchlist Manager->Ad hoc Lookup                                         | Ad hoc Lookup                       | is                     | is                  |
+                  # Email Admin Table
+      | test_fcrs_admin | Watchlist Manager->Email Admin Table                                     | Email Request Admin Table           | is                     | is                  |
+                  # Test Message
+      | test_fcrs_admin | Watchlist Manager->Test Message                                          | Test Message                        | is                     | is                  |
 
-      | Administration->Authentication->Users                                     | Users                                               |
-      | Administration->Authentication->Create User                               | Create User                                         |
-      | Administration->Authentication->Groups                                    | Groups                                              |
-      | Administration->Authentication->Create Group                              | Create Group                                        |
-      | Administration->Authentication->Home Page Editor                          | Home Page Editor                                    |
-      | Administration->Authentication->LDAP Servers                              | LDAP Server List                                    |
-      | Administration->User Monitoring->User Trace Results                       | User Trace Results                                  |
-      | Administration->Authorisation->Roles                                      | Roles                                               |
-      | Administration->Authorisation->Permission Editor                          | Permission Editor                                   |
-      | Administration->Authorisation->Domains                                    | Domains                                             |
-      | Administration->Authorisation->Organizational Units                       | Organizational Units                                |
-      | Administration->Auditing->Audit Log Search                                | Audit Log Search                                    |
-      | Administration->Auditing->Audit Configuration                             | Audit Configuration                                 |
-      | Administration->Auditing->User Summary                                    | User Summary                                        |
-      | Administration->Auditing->Permission Analysis                             | Permission Analysis                                 |
-      | Administration->Auditing->Role Analysis                                   | Role Analysis                                       |
-      | Administration->Security->Security Classifications                        | Security Classifications                            |
-      | Administration->Security->Authentication Control                          | Authentication Control                              |
-      | Administration->Session Management->Active Sessions                       | Active Sessions                                     |
-      | Administration->Session Management->Session Parameters                    | Session Parameters                                  |
-      | Administration->Scheduler->Job Schedules                                  | Job Schedules                                       |
-      | Administration->Connectivity->Dynamic DataSources                         | Dynamic DataSources                                 |
-      | Administration->Connectivity->DataSource Parameters                       | DataSource Parameters                               |
-      | Administration->Connectivity->External Connectors                         | External Connector List                             |
-      | Administration->Maintenance->Account Statuses                             | Account Statuses                                    |
-      | Administration->Maintenance->Product Source Types                         | Product Source Types                                |
-      | Administration->Maintenance->Branches                                     | Branches                                            |
-      | Administration->Maintenance->Countries                                    | Countries                                           |
-      | Administration->Maintenance->Currencies                                   | Currencies                                          |
-      | Administration->Maintenance->Customer Statuses                            | Customer Statuses                                   |
-      | Administration->Maintenance->Customer Types                               | Customer Types                                      |
-      | Administration->Maintenance->Lookup List                                  | Lookup Types                                        |
-      | Administration->Maintenance->Lookup Range List                            | Lookup Range Types                                  |
-      | Administration->Maintenance->Transaction Types                            | Transaction Types                                   |
-      | Administration->System->Installed Modules                                 | Installed Modules                                   |
-      | Administration->System->System Parameters                                 | System Parameters                                   |
-      | Administration->System->Licencing                                         | Licencing                                           |
-      | Administration->Config Management->Menu Editor                            | Menu Editor                                         |
-      | Administration->Config Management->Import Configuration                   | Configuration                                       |
-      | Administration->Config Management->Export Configuration                   | Base Platform Configuration Export                  |
-      | Administration->Operations->Lock Manager                                  | Lock Manager                                        |
-      | Administration->Operations->System Metrics                                | System Metrics                                      |
-      | Administration->Operations->Server States                                 | Server States                                       |
-      | Administration->Operations->User Activity Traces                          | User Activity Traces                                |
-      | Administration->Operations->Tracing Parameters                            | Tracing Parameters                                  |
-      | Administration->Operations->Database Release History                      | Database Release History                            |
-      | Administration->Operations->Login Notices                                 | Login Notices                                       |
-      | Administration->Batch Process Monitor                                     | Batch Processes                               |
-      | Administration->Queuing and Routing->Manage Queues                        | Manage Queues                                       |
-      | Administration->Queuing and Routing->Manage Subscribers                   | Manage Subscribers                                  |
-      | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                                        |
-      | Administration->Queuing and Routing->Manage Expressions                   | Manage Expressions                                  |
-      | Administration->Queuing and Routing->Import Configuration                 | Import Workflow Rules Configuration                 |
-      | Administration->Queuing and Routing->Export Configuration                 | Export Configuration                                |
+    @MenuItems_FCRSTechTeam
+    Examples:
+      | user               | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+  #My Work
+      | test_fcrs_techteam | My Work->Home                                                            | Home Page                           | is                     | is                  |
+                  # My Alerts
+      | test_fcrs_techteam | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
+      | test_fcrs_techteam | My Work->My Alerts->Create Alert                                         | Create Alert                        | is                     | is                  |
+                  # Get Next SP Alert
+      | test_fcrs_techteam | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
+                  # My Cases
+      | test_fcrs_techteam | My Work->My Cases->My Active Cases                                       | My Cases                            | is                     | is                  |
+      | test_fcrs_techteam | My Work->My Cases->Create Case                                           | Create Case                         | is                     | is                  |
+                  # My Minor Groups
+      | test_fcrs_techteam | My Work->My Minor Groups->My Minor Groups                                | My Minor Groups                     | is                     | is                  |
+      | test_fcrs_techteam | My Work->My Minor Groups->Create Minor Group                             | Create Minor Group                  | is                     | is                  |
+                  # My Tasks
+      | test_fcrs_techteam | My Work->My Tasks->Daily View                                            | My Tasks                            | is                     | is                  |
+      | test_fcrs_techteam | My Work->My Tasks->Weekly View                                           | My Tasks                            | is                     | is                  |
+      | test_fcrs_techteam | My Work->My Tasks->Overdue                                               | My Tasks                            | is                     | is                  |
+                  # My Delegated Tasks
+      | test_fcrs_techteam | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                  | is                     | is                  |
+      | test_fcrs_techteam | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                  | is                     | is                  |
+      | test_fcrs_techteam | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                  | is                     | is                  |
+                  # My Notifications
+      | test_fcrs_techteam | My Work->My Notifications->Inbox                                         | Notifications                       | is                     | is                  |
+      | test_fcrs_techteam | My Work->My Notifications->Sent Items                                    | Notifications                       | is                     | is                  |
+      | test_fcrs_techteam | My Work->My Notifications->Deleted Items                                 | Notifications                       | is                     | is                  |
+    #Group Work
+      | test_fcrs_techteam | Group Work->All Alerts                                                   | Search Alerts                       | is                     | is                  |
+      | test_fcrs_techteam | Group Work->Alerting Subjects                                            | Alerting Subjects                   | is                     | is                  |
+      | test_fcrs_techteam | Group Work->All Screening Batches                                        | All Screening Batches               | is                     | is                  |
+      | test_fcrs_techteam | Group Work->Acquisition Progress                                         | Acquisition Progress                | is                     | is                  |
+    #Back Office
+                  # Subjects
+      | test_fcrs_techteam | Back Office->Subjects->Customers                                         | Search Subjects                     | is                     | is                  |
+      | test_fcrs_techteam | Back Office->Subjects->Associated Parties                                | Search Subjects                     | is                     | is                  |
+    #Dashboards
+      | test_fcrs_techteam | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                    | is                     | is                  |
+      | test_fcrs_techteam | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                  | is                     | is                  |
+    #Administration
+                  # Authentication
+      | test_fcrs_techteam | Administration->Authentication->Users                                    | Users                               | is                     | is                  |
+      | test_fcrs_techteam | Administration->Authentication->Create User                              | Create User                         | is                     | is                  |
+      | test_fcrs_techteam | Administration->Authentication->Groups                                   | Groups                              | is                     | is                  |
+      | test_fcrs_techteam | Administration->Authentication->Create Group                             | Create Group                        | is                     | is                  |
+      | test_fcrs_techteam | Administration->Authentication->Home Page Editor                         | Home Page Editor                    | is                     | is                  |
+      | test_fcrs_techteam | Administration->Authentication->LDAP Servers                             | LDAP Server List                    | is                     | is                  |
+                  # User Monitoring
+      | test_fcrs_techteam | Administration->User Monitoring->User Trace Results                      | User Trace Results                  | is                     | is                  |
+                  # Authorisation
+      | test_fcrs_techteam | Administration->Authorisation->Roles                                     | Roles                               | is                     | is                  |
+      | test_fcrs_techteam | Administration->Authorisation->Permission Editor                         | Permission Editor                   | is                     | is                  |
+      | test_fcrs_techteam | Administration->Authorisation->Domains                                   | Domains                             | is                     | is                  |
+      | test_fcrs_techteam | Administration->Authorisation->Organizational Units                      | Organizational Units                | is                     | is                  |
+                  # Auditing
+      | test_fcrs_techteam | Administration->Auditing->Audit Log Search                               | Audit Log Search                    | is                     | is                  |
+      | test_fcrs_techteam | Administration->Auditing->Audit Configuration                            | Audit Configuration                 | is                     | is                  |
+      | test_fcrs_techteam | Administration->Auditing->User Summary                                   | User Summary                        | is                     | is                  |
+      | test_fcrs_techteam | Administration->Auditing->Permission Analysis                            | Permission Analysis                 | is                     | is                  |
+      | test_fcrs_techteam | Administration->Auditing->Role Analysis                                  | Role Analysis                       | is                     | is                  |
+                  # Security
+      | test_fcrs_techteam | Administration->Security->Security Classifications                       | Security Classifications            | is                     | is                  |
+      | test_fcrs_techteam | Administration->Security->Authentication Control                         | Authentication Control              | is                     | is                  |
+                  # Session Management
+      | test_fcrs_techteam | Administration->Session Management->Active Sessions                      | Active Sessions                     | is                     | is                  |
+      | test_fcrs_techteam | Administration->Session Management->Session Parameters                   | Session Parameters                  | is                     | is                  |
+                  # Scheduler
+      | test_fcrs_techteam | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is                     | is                  |
+                  # Connectivity - what inside ? Maciej
+      | test_fcrs_techteam | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is                     | is                  |
+      | test_fcrs_techteam | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is                     | is                  |
+      | test_fcrs_techteam | Administration->Connectivity->External Connectors                        | External Connector List             | is                     | is                  |
+                  # Maintenance - what inside ? Maciej
+      | test_fcrs_techteam | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is                     | is                  |
+      | test_fcrs_techteam | Administration->Maintenance->Product Source Types                        | Product Source Types                | is                     | is                  |
+      | test_fcrs_techteam | Administration->Maintenance->Branches                                    | Branches                            | is                     | is                  |
+      | test_fcrs_techteam | Administration->Maintenance->Countries                                   | Countries                           | is                     | is                  |
+      | test_fcrs_techteam | Administration->Maintenance->Currencies                                  | Currencies                          | is                     | is                  |
+      | test_fcrs_techteam | Administration->Maintenance->Customer Statuses                           | Customer Statuses                   | is                     | is                  |
+      | test_fcrs_techteam | Administration->Maintenance->Customer Types                              | Customer Types                      | is                     | is                  |
+      | test_fcrs_techteam | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is                     | is                  |
+      | test_fcrs_techteam | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is                     | is                  |
+      | test_fcrs_techteam | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is                     | is                  |
+                  # System - what inside ? Maciej
+      | test_fcrs_techteam | Administration->System->Installed Modules                                | Installed Modules                   | is                     | is                  |
+      | test_fcrs_techteam | Administration->System->System Parameters                                | System Parameters                   | is                     | is                  |
+      | test_fcrs_techteam | Administration->System->Licencing                                        | Licencing                           | is                     | is                  |
+                  # Config Management - what inside ? Maciej
+      | test_fcrs_techteam | Administration->Config Management->Menu Editor                           | Menu Editor                         | is                     | is                  |
+      | test_fcrs_techteam | Administration->Config Management->Import Configuration                  | Configuration                       | is                     | is                  |
+      | test_fcrs_techteam | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is                     | is                  |
+                  # Operations
+      | test_fcrs_techteam | Administration->Operations->Lock Manager                                 | Lock Manager                        | is                     | is                  |
+                  # Batch Process Monitor
+      | test_fcrs_techteam | Administration->Batch Process Monitor                                    | Batch Processes                     | is                     | is                  |
+                  # Queuing and Routing - what inside ? Maciej
+      | test_fcrs_techteam | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is                     | is                  |
+      | test_fcrs_techteam | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is                     | is                  |
+      | test_fcrs_techteam | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is                     | is                  |
+      | test_fcrs_techteam | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is                     | is                  |
+      | test_fcrs_techteam | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is                     | is                  |
+      | test_fcrs_techteam | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is                     | is                  |
+    #Command And Control - what inside ? Maciej
+      | test_fcrs_techteam | Command And Control->Configuration                                       | Command And Control                 | is                     | is                  |
+      | test_fcrs_techteam | Command And Control->Export Configuration                                | Command And Control                 | is                     | is                  |
+      | test_fcrs_techteam | Command And Control->Import Configuration                                | Import Configuration                | is                     | is                  |
+      | test_fcrs_techteam | Command And Control->Report Builder                                      | Report Builder                      | is                     | is                  |
+      | test_fcrs_techteam | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is                     | is                  |
+    #Workflow Configurator - what inside ? Maciej
+      | test_fcrs_techteam | Workflow Configurator->Workflows                                         | Workflow List                       | is                     | is                  |
+      | test_fcrs_techteam | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is                     | is                  |
+      | test_fcrs_techteam | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is                     | is                  |
+      | test_fcrs_techteam | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is                     | is                  |
+      | test_fcrs_techteam | Workflow Configurator->Reload Workflows                                  |                                     | is                     | is not              |
+      | test_fcrs_techteam | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is                     | is                  |
+    #Services Manager - what inside ? Maciej
+      | test_fcrs_techteam | Services Manager->Services Configuration                                 | Services Manager                    | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Import Configuration                                   | Import Configuration                | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Export Configuration                                   | Services Manager                    | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Send Test Message                                      | Send Real-Time Message              | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Error Log                                              | Services Manager Error Log          | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is                     | is                  |
+    #Services Manager - IETWLMSP - what inside ? Maciej
+      | test_fcrs_techteam | Services Manager->Services Configuration                                 | Services Manager                    | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Import Configuration                                   | Import Configuration                | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Export Configuration                                   | Services Manager                    | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Send Test Message                                      | Send Real-Time Message              | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Error Log                                              | Services Manager Error Log          | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is                     | is                  |
+      | test_fcrs_techteam | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is                     | is                  |
+    #Scenario Manager - what inside ? Maciej
+      | test_fcrs_techteam | Scenario Manager->Scenario Manager                                       | Configurations                      | is                     | is                  |
+      | test_fcrs_techteam | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations            | is                     | is                  |
+      | test_fcrs_techteam | Scenario Manager->System Log                                             | System Log                          | is                     | is                  |
+      | test_fcrs_techteam | Scenario Manager->Bulk Operations                                        | Scenario Manager - Bulk Operations  | is                     | is                  |
+    #Application Builder - what inside ? Maciej
+      | test_fcrs_techteam | Application Builder->View All Applications                               | Application List                    | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->New Application                                     | Application : Create                | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Wizards->Section Generator                          | Generate Section                    | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Wizards->Field Generator                            | Generate Fields                     | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Import Application                                  | Upload                              | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Application Parameters                              | Application Parameters              | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Reload Applications                                 |                                     | is                     | is not              |
+      | test_fcrs_techteam | Application Builder->Search->Recently Changed                            | Recently Changed                    | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Search->General Search                              | Screen Search                       | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Set up->Config Objects                              | Config Objects                      | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Set up->Config Params                               | Config Params                       | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Set up->App Config                                  | App Config                          | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Dashboard Manager                                   | Dashboard Manager                   | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->SQL Test Results                                    | SQL Test Results                    | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration            | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Procedures                                          | Procedures List                     | is                     | is                  |
+      | test_fcrs_techteam | Application Builder->Application Triggers                                | Application Triggers                | is                     | is                  |
+    #Watchlist Manager
+                  # Lists
+      | test_fcrs_techteam | Watchlist Manager->Lists->Standard Lists                                 | Standard List Manager               | is                     | is                  |
+      | test_fcrs_techteam | Watchlist Manager->Lists->Worldcheck                                     | Worldcheck List Manager             | is                     | is                  |
+                  # Administration
+      | test_fcrs_techteam | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is                     | is                  |
+      | test_fcrs_techteam | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is                     | is                  |
+                  # Business Areas - what inside ? Maciej
+      | test_fcrs_techteam | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is                     | is                  |
+      | test_fcrs_techteam | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is                     | is                  |
+                  # Processing
+      | test_fcrs_techteam | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                       | is                     | is                  |
+      | test_fcrs_techteam | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                    | is                     | is                  |
+      | test_fcrs_techteam | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing            | is                     | is                  |
+      | test_fcrs_techteam | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing           | is                     | is                  |
+      | test_fcrs_techteam | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | WLM Validation processing           | is                     | is                  |
+                  # Ad hoc Lookup
+      | test_fcrs_techteam | Watchlist Manager->Ad hoc Lookup                                         | Ad hoc Lookup                       | is                     | is                  |
+                  # Email Admin Table
+      | test_fcrs_techteam | Watchlist Manager->Email Admin Table                                     | Email Request Admin Table           | is                     | is                  |
+                  # Test Message
+      | test_fcrs_techteam | Watchlist Manager->Test Message                                          | Test Message                        | is                     | is                  |
 
-      | Application Builder->View All Applications                                | Application List                                    |
-      | Application Builder->New Application                                      | Application : Create                                |
-      | Application Builder->Wizards->Section Generator                           | Generate Section                                    |
-      | Application Builder->Wizards->Field Generator                             | Generate Fields                                     |
-      | Application Builder->Import Application                                   | Upload                                              |
-      | Application Builder->Application Parameters                               | Application Parameters                              |
-      | Application Builder->Reload Applications                                  |                                                     |
-      | Application Builder->Search->Recently Changed                             | Recently Changed                                    |
-      | Application Builder->Search->General Search                               | Screen Search                                       |
-      | Application Builder->Set up->Config Objects                               | Config Objects                                      |
-      | Application Builder->Set up->Config Params                                | Config Params                                       |
-      | Application Builder->Set up->App Config                                   | App Config                                          |
-      | Application Builder->Dashboard Manager                                    | Dashboard Manager                                   |
-      | Application Builder->SQL Test Results                                     | SQL Test Results                                    |
-      | Application Builder->FTS Entity Configuration                             | FTS Entity Configuration                            |
-      | Application Builder->Procedures                                           | Procedures List                                     |
-      | Application Builder->Application Triggers                                 | Application Triggers                                |
-
-      | Workflow Configurator->Workflows                                          | Workflow List                               |
-      | Workflow Configurator->Import Workflows                                   | Workflow Import/Export                              |
-      | Workflow Configurator->Export Workflows                                   | Workflow Export                               |
-      | Workflow Configurator->Merge Workflows                                    | Workflow Merge                               |
-      | Workflow Configurator->Reload Workflows                                   |                                                     |
-      | Workflow Configurator->Consistency Checking Tools                         | Consistency Checking Tools                          |
-
-      | Watchlist Manager->Lists->DowJones PFA                                    | Dow Jones List Manager                              |
-#      |Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager   |
-#      | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager |
-#      | Watchlist Manager->Lists->Factiva                                         | Dow Jones List Manager  |
-#      | Watchlist Manager->Lists->Accuity                                         | Accuity List Manager    |
-      | Watchlist Manager->Administration->Data Source Manager                    | DataSource Manager                                  |
-      | Watchlist Manager->Administration->Data Source Checks                     | Detection Check Manager                             |
-      | Watchlist Manager->Administration->Data Labels                            | Data Label Manager                                   |
-      | Watchlist Manager->Administration->Export WLM config                      | Export WLM Configuration                            |
-      | Watchlist Manager->Administration->Import WLM config                      | Import WLM Configuration                            |
-      | Watchlist Manager->Administration->Check Reason Manager                   | Check Reason Manager                                |
-      | Watchlist Manager->Administration->Text Normalization Rule Sets           | Normalization Rule Sets                             |
-      | Watchlist Manager->Administration->Text Normalization Data Source Rules   | Text Normalization Data Source Rules                |
-      | Watchlist Manager->Administration->Text Normalization Watch List Rules    | Text Normalization Watch List Rules                 |
-      | Watchlist Manager->Administration->Text Normalization Test                | Text Normalization Test                             |
-#      | Watchlist Manager->Administration->WLM Metrics                            | WLM Metrics  |
-      | Watchlist Manager->Administration->WLM List Metrics                       | WLM Metrics List Report                             |
-      | Watchlist Manager->Administration->WLM Indexes Metrics                    | WLM Metrics                                         |
-      | Watchlist Manager->Administration->View Coverage Report                   | WLM Coverage Report                                 |
-      | Watchlist Manager->Administration->ReCalculate BO Screening Flag          | Calculate WLM BO Screening Flag                     |
-#      |Watchlist Manager->Business Areas->Business Area Listing                  | Business Area Listing                               |
-#      | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area                                |
-#      | Watchlist Manager->Processing->Single Lookup                              | Single Lookup  |
-      | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                                    |
-      | Watchlist Manager->Processing->Business Area processing                   | Business Area Processing                            |
-#      | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing  | WLM Validation processing  |
-#      | Watchlist Manager->Processing->WLM Validation->WLM Validation Results     | WLM Validation processing  |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Rules                 | Match Exclusion Rules                               |
-      | Watchlist Manager->Match Exclusion->Recorded Match Exclusions             | Recorded Match Exclusions                           |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Groups                | Match Exclusion Groups                              |
-      | Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration  |                                                     |
-      | Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration  | Export Match Exclusion Configuration                |
-      | Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration  | Import Match Exclusion Configuration                |
-      | Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker          | Match Exclusion Rule Checker                        |
-      | Watchlist Manager->Ad hoc Lookup                                          | Ad hoc Lookup                                       |
-      | Watchlist Manager->Email Admin Table                                      | Email Request Admin Table                           |
-
-#      | Scenario Manager->Scenario Manager                                        | Configurations                             |
-#      | Scenario Manager->Scenario Manager Lists                                  | Top Level Configurations                   |
-#      | Scenario Manager->System Log                                              | System Log                                 |
-#      | Scenario Manager->Bulk Operations                                         | Scenario Manager - Bulk Operations         |
-
-      | Scenario Manager - AML Suspicious Activity->Scenario Manager              |                                                     |
-      | Scenario Manager - AML Suspicious Activity->Shared List Management        | AML - Suspicious Activity Configurations            |
-      | Scenario Manager - AML Suspicious Activity->Refresh                       | Refresh AML Configuration                           |
-
-#      | Scenario Manager - AML Insurance->Scenario Manager                        | Configurations                             |
-#      | Scenario Manager - AML Insurance->Shared List Management                  | AML - Insurance Configurations             |
-
-      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                                  |
-      | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | Import Risk Model                                   |
-      | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | Export Risk Model                                   |
-      | Scenario Manager - CDD->Scenario Manager                                  |                                                     |
-      | Scenario Manager - CDD->Shared List Management                            | CDD - Customer Acceptance Configurations            |
-      | Scenario Manager - CDD->Refresh                                           | Refresh CDD/ODD processing and risk model and lists |
-      | Scenario Manager - CDD->Rescore All                                       | CDD - Rescore All                                   |
-
-      | Services Manager->Services Configuration                                  | Services Manager                                    |
-      | Services Manager->Import Configuration                                    | Import Configuration                                |
-      | Services Manager->Export Configuration                                    | Services Manager                                    |
-      | Services Manager->Send Test Message                                       | Send Real-Time Message                              |
-      | Services Manager->Error Log                                               | Services Manager Error Log                          |
-      | Services Manager->Operations->Monitoring Configuration                    | Operations Monitoring Details                       |
-      | Services Manager->Operations->Monitoring                                  |                                                     |
-      | Services Manager->Acquisition Progress                                    | Acquisition Progress                                |
-
-      | Command And Control->Configuration                                        | Command And Control                                 |
-      | Command And Control->Export Configuration                                 | Command And Control                                 |
-      | Command And Control->Import Configuration                                 | Import Configuration                                |
-#      | Command And Control->Reload Configuration                                 |                                                     |
-      | Command And Control->Report Builder                                       | Report Builder                                      |
-      | Command And Control->Metric Jobs                                          | Metric Populator Jobs                               |
+    @MenuItems_FCRSSupport
+    Examples:
+      | user                  | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+  #My Work
+      | test_fcrs_supportteam | My Work->Home                                                            | Home Page                           | is                     | is                  |
+                  # My Alerts
+      | test_fcrs_supportteam | My Work->My Alerts->My Active Alerts                                     | My Alerts                           | is                     | is                  |
+      | test_fcrs_supportteam | My Work->My Alerts->Create Alert                                         | Create Alert                        | is                     | is                  |
+                  # Get Next SP Alert
+      | test_fcrs_supportteam | My Work->Get Next SP Alert                                               |                                     | is                     | is not              |
+                  # My Cases
+      | test_fcrs_supportteam | My Work->My Cases->My Active Cases                                       | My Cases                            | is                     | is                  |
+      | test_fcrs_supportteam | My Work->My Cases->Create Case                                           | Create Case                         | is                     | is                  |
+                  # My Minor Groups
+      | test_fcrs_supportteam | My Work->My Minor Groups->My Minor Groups                                | My Minor Groups                     | is                     | is                  |
+      | test_fcrs_supportteam | My Work->My Minor Groups->Create Minor Group                             | Create Minor Group                  | is                     | is                  |
+                  # My Tasks
+      | test_fcrs_supportteam | My Work->My Tasks->Daily View                                            | My Tasks                            | is                     | is                  |
+      | test_fcrs_supportteam | My Work->My Tasks->Weekly View                                           | My Tasks                            | is                     | is                  |
+      | test_fcrs_supportteam | My Work->My Tasks->Overdue                                               | My Tasks                            | is                     | is                  |
+                  # My Delegated Tasks
+      | test_fcrs_supportteam | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                  | is                     | is                  |
+      | test_fcrs_supportteam | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                  | is                     | is                  |
+      | test_fcrs_supportteam | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                  | is                     | is                  |
+                  # My Notifications
+      | test_fcrs_supportteam | My Work->My Notifications->Inbox                                         | Notifications                       | is                     | is                  |
+      | test_fcrs_supportteam | My Work->My Notifications->Sent Items                                    | Notifications                       | is                     | is                  |
+      | test_fcrs_supportteam | My Work->My Notifications->Deleted Items                                 | Notifications                       | is                     | is                  |
+    #Group Work
+      | test_fcrs_supportteam | Group Work->All Alerts                                                   | Search Alerts                       | is                     | is                  |
+      | test_fcrs_supportteam | Group Work->Alerting Subjects                                            | Alerting Subjects                   | is                     | is                  |
+      | test_fcrs_supportteam | Group Work->All Screening Batches                                        | All Screening Batches               | is                     | is                  |
+      | test_fcrs_supportteam | Group Work->Acquisition Progress                                         | Acquisition Progress                |                        |                     |
+    #Back Office
+                  # Subjects
+      | test_fcrs_supportteam | Back Office->Subjects->Customers                                         | Search Subjects                     | is                     | is                  |
+      | test_fcrs_supportteam | Back Office->Subjects->Associated Parties                                | Search Subjects                     | is                     | is                  |
+    #Dashboards
+      | test_fcrs_supportteam | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                    | is                     | is                  |
+      | test_fcrs_supportteam | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                  | is                     | is                  |
+    #Administration
+                  # Authentication
+      | test_fcrs_supportteam | Administration->Authentication->Users                                    | Users                               | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Authentication->Create User                              | Create User                         | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Authentication->Groups                                   | Groups                              | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Authentication->Create Group                             | Create Group                        | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Authentication->Home Page Editor                         | Home Page Editor                    | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Authentication->LDAP Servers                             | LDAP Server List                    | is                     | is                  |
+                  # User Monitoring
+      | test_fcrs_supportteam | Administration->User Monitoring->User Trace Results                      | User Trace Results                  | is                     | is                  |
+                  # Authorisation
+      | test_fcrs_supportteam | Administration->Authorisation->Roles                                     | Roles                               | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Authorisation->Permission Editor                         | Permission Editor                   | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Authorisation->Domains                                   | Domains                             | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Authorisation->Organizational Units                      | Organizational Units                | is                     | is                  |
+                  # Auditing
+      | test_fcrs_supportteam | Administration->Auditing->Audit Log Search                               | Audit Log Search                    | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Auditing->Audit Configuration                            | Audit Configuration                 | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Auditing->User Summary                                   | User Summary                        | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Auditing->Permission Analysis                            | Permission Analysis                 | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Auditing->Role Analysis                                  | Role Analysis                       | is                     | is                  |
+                  # Security
+      | test_fcrs_supportteam | Administration->Security->Security Classifications                       | Security Classifications            | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Security->Authentication Control                         | Authentication Control              | is                     | is                  |
+                  # Session Management
+      | test_fcrs_supportteam | Administration->Session Management->Active Sessions                      | Active Sessions                     | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Session Management->Session Parameters                   | Session Parameters                  | is                     | is                  |
+                  # Scheduler
+      | test_fcrs_supportteam | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is                     | is                  |
+                  # Connectivity - what inside ? Maciej
+      | test_fcrs_supportteam | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Connectivity->External Connectors                        | External Connector List             | is                     | is                  |
+                  # Maintenance - what inside ? Maciej
+      | test_fcrs_supportteam | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Maintenance->Product Source Types                        | Product Source Types                | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Maintenance->Branches                                    | Branches                            | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Maintenance->Countries                                   | Countries                           | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Maintenance->Currencies                                  | Currencies                          | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Maintenance->Customer Statuses                           | Customer Statuses                   | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Maintenance->Customer Types                              | Customer Types                      | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is                     | is                  |
+                  # System - what inside ? Maciej
+      | test_fcrs_supportteam | Administration->System->Installed Modules                                | Installed Modules                   | is                     | is                  |
+      | test_fcrs_supportteam | Administration->System->System Parameters                                | System Parameters                   | is                     | is                  |
+      | test_fcrs_supportteam | Administration->System->Licencing                                        | Licencing                           | is                     | is                  |
+                  # Config Management - what inside ? Maciej
+      | test_fcrs_supportteam | Administration->Config Management->Menu Editor                           | Menu Editor                         | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Config Management->Import Configuration                  | Configuration                       | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is                     | is                  |
+                  # Operations
+      | test_fcrs_supportteam | Administration->Operations->Lock Manager                                 | Lock Manager                        | is                     | is                  |
+                  # Batch Process Monitor
+      | test_fcrs_supportteam | Administration->Batch Process Monitor                                    | Batch Processes                     | is                     | is                  |
+                  # Queuing and Routing - what inside ? Maciej
+      | test_fcrs_supportteam | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is                     | is                  |
+      | test_fcrs_supportteam | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is                     | is                  |
+    #Command And Control - what inside ? Maciej
+      | test_fcrs_supportteam | Command And Control->Configuration                                       | Command And Control                 | is                     | is                  |
+      | test_fcrs_supportteam | Command And Control->Export Configuration                                | Command And Control                 | is                     | is                  |
+      | test_fcrs_supportteam | Command And Control->Import Configuration                                | Import Configuration                | is                     | is                  |
+      | test_fcrs_supportteam | Command And Control->Report Builder                                      | Report Builder                      | is                     | is                  |
+      | test_fcrs_supportteam | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is                     | is                  |
+    #Workflow Configurator - what inside ? Maciej
+      | test_fcrs_supportteam | Workflow Configurator->Workflows                                         | Workflow List                       | is                     | is                  |
+      | test_fcrs_supportteam | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is                     | is                  |
+      | test_fcrs_supportteam | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is                     | is                  |
+      | test_fcrs_supportteam | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is                     | is                  |
+      | test_fcrs_supportteam | Workflow Configurator->Reload Workflows                                  |                                     | is                     | is not              |
+      | test_fcrs_supportteam | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is                     | is                  |
+    #Services Manager - what inside ? Maciej
+      | test_fcrs_supportteam | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Send Test Message                                      | Send Real-Time Message              | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
+    #Services Manager - IETWLMSP - what inside ? Maciej
+      | test_fcrs_supportteam | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Send Test Message                                      | Send Real-Time Message              | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
+      | test_fcrs_supportteam | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
+    #Scenario Manager - what inside ? Maciej
+      | test_fcrs_supportteam | Scenario Manager->Scenario Manager                                       | Configurations                      | is                     | is                  |
+      | test_fcrs_supportteam | Scenario Manager->Scenario Manager Lists                                 | Top Level Configurations            | is                     | is                  |
+      | test_fcrs_supportteam | Scenario Manager->System Log                                             | System Log                          | is                     | is                  |
+      | test_fcrs_supportteam | Scenario Manager->Bulk Operations                                        | Scenario Manager - Bulk Operations  | is                     | is                  |
+    #Application Builder - what inside ? Maciej
+      | test_fcrs_supportteam | Application Builder->View All Applications                               | Application List                    | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->New Application                                     | Application : Create                | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Wizards->Section Generator                          | Generate Section                    | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Wizards->Field Generator                            | Generate Fields                     | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Import Application                                  | Upload                              | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Application Parameters                              | Application Parameters              | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Reload Applications                                 |                                     | is                     | is not              |
+      | test_fcrs_supportteam | Application Builder->Search->Recently Changed                            | Recently Changed                    | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Search->General Search                              | Screen Search                       | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Set up->Config Objects                              | Config Objects                      | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Set up->Config Params                               | Config Params                       | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Set up->App Config                                  | App Config                          | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Dashboard Manager                                   | Dashboard Manager                   | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->SQL Test Results                                    | SQL Test Results                    | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration            | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Procedures                                          | Procedures List                     | is                     | is                  |
+      | test_fcrs_supportteam | Application Builder->Application Triggers                                | Application Triggers                | is                     | is                  |
+    #Watchlist Manager
+                  # Lists
+      | test_fcrs_supportteam | Watchlist Manager->Lists->Standard Lists                                 | Standard List Manager               | is                     | is                  |
+      | test_fcrs_supportteam | Watchlist Manager->Lists->Worldcheck                                     | Worldcheck List Manager             | is                     | is                  |
+                  # Administration
+      | test_fcrs_supportteam | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is                     | is                  |
+      | test_fcrs_supportteam | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is                     | is                  |
+                  # Business Areas - what inside ? Maciej
+      | test_fcrs_supportteam | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is                     | is                  |
+      | test_fcrs_supportteam | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is                     | is                  |
+                  # Processing
+      | test_fcrs_supportteam | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                       | is                     | is                  |
+      | test_fcrs_supportteam | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                    | is                     | is                  |
+      | test_fcrs_supportteam | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing            | is                     | is                  |
+      | test_fcrs_supportteam | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing           | is                     | is                  |
+      | test_fcrs_supportteam | Watchlist Manager->Processing->WLM Validation->WLM Validation Results    | WLM Validation processing           | is                     | is                  |
+                  # Ad hoc Lookup
+      | test_fcrs_supportteam | Watchlist Manager->Ad hoc Lookup                                         | Ad hoc Lookup                       | is                     | is                  |
+                  # Email Admin Table
+      | test_fcrs_supportteam | Watchlist Manager->Email Admin Table                                     | Email Request Admin Table           | is                     | is                  |
+                  # Test Message
+      | test_fcrs_supportteam | Watchlist Manager->Test Message                                          | Test Message                        | is                     | is                  |

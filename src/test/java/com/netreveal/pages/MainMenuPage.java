@@ -108,17 +108,29 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
+    //FORBEASTCORE
     public boolean isMenuItemPresent(String menuOption) {
-        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
-        Deque<String> stack = new ArrayDeque<>(menuPath);
-        String parentText = stack.pop();
-        String lastElementXpath = "//nav//li[contains(.,\'" + parentText + "\')]";
-        By parentPath = By.xpath(lastElementXpath);
-        if (!utils.isElementPresent(parentPath)) {
-            return false;
+        List<String> extractedMenuItemLevels = new ArrayList<>(Arrays.asList(menuOption.split("->")));
+        Deque<String> stackOfMenuLevels = new ArrayDeque<>(extractedMenuItemLevels);
+        String lowestStackLevelXpath = "//nav//li[contains(.,\'" + stackOfMenuLevels.pop() + "\')]";
+        By lowestStackLevel = By.xpath(lowestStackLevelXpath);
+        boolean isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel);
+
+        while ( !stackOfMenuLevels.isEmpty() && isLowestStackLevelPresent) {
+            WebElement parent = driver.findElement(lowestStackLevel);
+            waits.waitForElementToBeClickableAndClick(parent);
+            lowestStackLevelXpath = "//nav//li[contains(.,\'" + stackOfMenuLevels.pop() + "\')]";
+            lowestStackLevel = By.xpath(lowestStackLevelXpath);
+            isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel);
+
+            if ( stackOfMenuLevels.isEmpty() ) {
+                return isLowestStackLevelPresent;
+            } else if (isLowestStackLevelPresent) {
+                WebElement child = driver.findElement(lowestStackLevel);
+                waits.waitForElementToBeClickableAndClick(child);
+            }
         }
-        WebElement parent = driver.findElement(parentPath);
-        return findChild(parent, stack);
+        return isLowestStackLevelPresent;
     }
 
     private boolean findChild(WebElement currentElement, Deque<String> stack) {

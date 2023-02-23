@@ -2,13 +2,16 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.support.DatabaseDataGetter;
-import com.netreveal.support.NetRevealDatabase;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
 
+import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -18,8 +21,8 @@ public class StepDefs {
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
-    private NetRevealDatabase netRevealDatabase;
     private SimpleSupport simpleSupport;
+    private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataGetter databaseDataGetter;
 
     @Given("^I open NetReveal Environment$")
@@ -27,11 +30,26 @@ public class StepDefs {
         loginPage = LoginPage.open(getLoginURL());
     }
 
-    @Given("^I get and store NetReveal users data from DB")
+    @Given("I get and store NetReveal users data from DB")
     //FORBEASTCORE
     public void iGetAndStoreNetRevealUsersDataFromDb() {
         databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
         databaseDataGetter.storeAllUsersData();
+    }
+
+    @Given("I get and store example WLM alerts from DB")
+    //FORBEASTCORE
+    public void iGetAndStoreExampleWlmAlertsFromDb() {
+        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
+        databaseDataGetter.storeExampleWlmAlertsData();
+    }
+
+    @When("I search in DB and store an Alert Id that meets the following conditions:")
+    //FORBEASTCORE
+    public void iSearchInDbAndStoreAlertsThatMeetsTheFollowingConditions(DataTable dataTable) {
+        List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
+        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
+        databaseDataGetter.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
     }
 
     @Then("^I am on the NetReveal LoginPage$")
@@ -79,18 +97,36 @@ public class StepDefs {
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
+    //FORBEASTCORE
+    @When("^I open menu item: \"(.*)\" - step \"(.*)\" active")
+    public void iOpenMenuItemStepActive(String pageName, String isOrIsNotActive) {
+        if (isOrIsNotActive.equals("is")) {
+            commonNetRevealPage = mainMenuPage.goToPage(pageName);
+        }
+    }
+
     @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getPageHeader()).contains(title);
     }
 
-    @Then("^I assert that menu item: \"(.*)\" is \"(.*)\"$")
-    public void iAssertThatMenuItemIs(String menuItem, String isVisible) {
-        if (isVisible.startsWith("visible")) {
-            assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
-        } else {
+    //FORBEASTCORE
+    @Then("^I assert that the title of the page contains: \"(.*)\" - step \"(.*)\" active")
+    public void iAssertThatTheTitleOfThePageContainsStepActive(String title, String isOrIsNotActive) {
+        if (isOrIsNotActive.equals("is")) {
+            commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+            assertThat(commonNetRevealPage.getPageHeader()).contains(title);
+        }
+    }
+
+    //FORBEASTCORE
+    @Then("^I assert that menu item: \"(.*)\" \"(.*)\" available$")
+    public void iAssertThatMenuItemAvailable(String menuItem, String isOrIsNotAvailable) {
+        if (isOrIsNotAvailable.startsWith("is not")) {
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
+        } else {
+            assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
         }
     }
 
