@@ -47,11 +47,6 @@ Feature: Project Specific - 256 - Testing mass Disprove action on New alerts - A
     And I enter value: "0" to text field with title: "Age in Days From"
     And I enter value: "13" to text field with title: "Age in Days To"
     And I select first alert checkbox on All Alerts Page
-    And I clear field with title: "Age in Days From"
-    And I clear field with title: "Age in Days To"
-    And I enter value: "12" to text field with title: "Age in Days From"
-    And I enter value: "13" to text field with title: "Age in Days To"
-    And I select first alert checkbox on All Alerts Page
     And I hove over element with title: "Key Actions"
     And I click element by text: "Sanctions & PEP"
     And I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
