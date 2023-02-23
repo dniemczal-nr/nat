@@ -75,6 +75,60 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//input[contains(@id, 'MessageIDSearch')]")
     private WebElement messageIdFilterTextBox;
 
+    @FindBy(xpath = "//a[contains(text(), 'Action Comment Section')]")
+    private WebElement actionCommentSectionTitle;
+
+    @FindBy(xpath = "//input[contains(@id, 'SendEmail')][2]")
+    private WebElement dontSendEmailCheckbox;
+
+    @FindBy(xpath = "//span[contains(@id, 'Save_sp')]")
+    private WebElement saveButton;
+
+    @FindBy(xpath = "//textarea[contains(@id, '_EIM_CSSComment')]")
+    private WebElement commentInput;
+
+    @FindBy(xpath = "//textarea[contains(@id, '_EIM_Comment')]")
+    private WebElement commentInputEim;
+
+    @FindBy(xpath = "//input[contains(@id, 'checkbox_WLM__Reason')]")
+    private WebElement onPepListCheckbox;
+
+    @FindBy(xpath = "//select[contains(@id, 'MATCH_OUTCOME')]")
+    private WebElement outcomeDropdown;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'MatchesOutcome_Description')]")
+    private WebElement outcomeCommentInput;
+
+    @FindBy(xpath = "//span[contains(@id, 'Save_Bottom')]")
+    private WebElement outcomeSaveButton;
+
+    @FindBy(xpath = "//a[contains(@id,'Actions_EimInt_v47_1tab')]")
+    private WebElement cssAlertStatus;
+
+    @FindBy(xpath = "//label[contains(text(), 'Stay')]")
+    private WebElement stayOnTheAlertCheckbox;
+
+    @FindBy(xpath = "//a[contains(@id, 'CSSAlertAuditLog_EimInt_v46_non4eyestab')]")
+    private WebElement auditLogTab;
+
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow0')]/td[2]")
+    private WebElement actionInAuditLog;
+
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow2')]/td[2]")
+    private WebElement actionInAuditLog2;
+
+    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow0')]/td[5]")
+    private WebElement statusBeforeInAuditLog;
+
+    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow2')]/td[5]")
+    private WebElement statusBeforeInAuditLog2 ;
+
+    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow0')]/td[6]")
+    private WebElement statusAfterInAuditLog;
+
+    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow2')]/td[6]")
+    private WebElement statusAfterInAuditLog2;
+
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     /**
@@ -102,6 +156,13 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 alertDetailsPage = AlertDetailsSaPepBatchPage.initAlertDetailsSaPepBatchPage();
                 break;
             case "NORDWLM__RTAlertDetails":
+            case "NORDWLM__CSSBatchAlertDetails":
+            case "NORDWLM_CSSSelectReasonAndComment_Email":
+            case "WLM__SelectReasonAndComment_Edit":
+            case "WLM__SelectReasonCommentFlags":
+            case "NORDWLM_CSSSelectReasonAndComment_ConfirmEmail":
+            case "WLM__SelectReasonAndComment_GetNext":
+            case "NORDWLM_CSSSelectReasonMandatoryAndCommentMandatory_GetNext":
                 alertDetailsPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
                 break;
             default:
@@ -349,4 +410,76 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         waits.waitForElementVisibility(swiftMsgTab);
         waits.waitForElementToBeClickableAndClick(swiftMsgTab);
     }
-}
+
+    /**
+     * javadoc comment
+     */
+    public void actionCommentSectionAction(String action) {
+        waits.waitForElementVisibility(actionCommentSectionTitle);
+        switch (action) {
+            case "Comment without email":
+                waits.waitForElementToBeClickableAndClick(dontSendEmailCheckbox);
+                waits.waitForElementToBeClickableAndClick(commentInput);
+                commentInput.clear();
+                commentInput.sendKeys("Autotest comment");
+                break;
+            case "Comment and save":
+                waits.waitForElementToBeClickableAndClick(commentInputEim);
+                commentInputEim.clear();
+                commentInputEim.sendKeys("Autotest comment");
+                break;
+            case "Comment with list choice":
+                waits.waitForElementToBeClickableAndClick(onPepListCheckbox);
+                waits.waitForElementToBeClickableAndClick(commentInputEim);
+                commentInputEim.clear();
+                commentInputEim.sendKeys("Autotest comment");
+                break;
+            case "Comment save and stay":
+                waits.waitForElementToBeClickableAndClick(stayOnTheAlertCheckbox);
+                stayOnTheAlertCheckbox.click();
+                commentInputEim.click();
+                commentInputEim.clear();
+                commentInputEim.sendKeys("Autotest comment");
+                break;
+            default:
+                System.out.println(" ");
+        }
+        waits.waitForElementToBeClickableAndClick(saveButton);
+    }
+
+    public void selectOutcomeAndAddComment(String outcome) {
+        waits.waitForElementToBeClickableAndClick(outcomeDropdown);
+        WebElement outcomeSelection =
+                driver.findElement(By.xpath("//select[contains(@id,'MATCH_OUTCOME')]/option[contains(text(), '"
+                        + outcome + "')]"));
+        waits.waitForElementToBeClickableAndClick(outcomeSelection);
+        waits.waitForElementToBeClickableAndClick(outcomeCommentInput);
+        outcomeCommentInput.clear();
+        outcomeCommentInput.sendKeys(outcome + "auto test");
+        waits.waitForElementToBeClickableAndClick(outcomeSaveButton);
+    }
+
+    public void performKeyAction(String action) {
+        WebElement actionButton = driver.findElement(By.xpath("//span[contains(text(), '" + action + "')][1]"));
+        waits.waitForElementToBeClickableAndClick(actionButton);
+    }
+
+    public String getCssAlertStatus() {
+        waits.waitForElementVisibility(cssAlertStatus);
+        return cssAlertStatus.getText();
+    }
+
+    public boolean statusesInAuditLogs(String action, String statusBefore, String statusAfter) {
+        String actionInLog = actionInAuditLog.getText();
+        String actionInLog2 = actionInAuditLog2.getText();
+        String statusInLogBefore = statusBeforeInAuditLog.getText();
+        String statusInLogBefore2 = statusBeforeInAuditLog2.getText();
+        String statusInLogAfter = statusAfterInAuditLog.getText();
+        String statusInLogAfter2 = statusBeforeInAuditLog2.getText();
+        if ((action == actionInLog && statusInLogBefore == statusBefore && statusAfter == statusInLogAfter)
+                || (action == actionInLog2 && statusBefore == statusInLogBefore2 && statusAfter == statusInLogAfter2)) {
+            return true;
+        }
+        return false;
+        }
+    }
