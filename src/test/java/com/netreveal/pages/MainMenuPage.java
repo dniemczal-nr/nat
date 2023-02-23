@@ -112,16 +112,22 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     public boolean isMenuItemPresent(String menuOption) {
         List<String> extractedMenuItemLevels = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         Deque<String> stackOfMenuLevels = new ArrayDeque<>(extractedMenuItemLevels);
-        String lowestStackLevelXpath = "//nav//li[contains(.,\'" + stackOfMenuLevels.pop() + "\')]";
+        String popValue = stackOfMenuLevels.pop();
+        String lowestStackLevelXpath = "//nav//a[text()='" + popValue + "']//parent::li"
+                + " | //nav//span[text()='" + popValue + "']//parent::li";
         By lowestStackLevel = By.xpath(lowestStackLevelXpath);
-        boolean isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel);
+        boolean isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel)
+                ? driver.findElement(lowestStackLevel).isDisplayed() : false;
 
         while ( !stackOfMenuLevels.isEmpty() && isLowestStackLevelPresent) {
             WebElement parent = driver.findElement(lowestStackLevel);
             waits.waitForElementToBeClickableAndClick(parent);
-            lowestStackLevelXpath = "//nav//li[contains(.,\'" + stackOfMenuLevels.pop() + "\')]";
+            popValue = stackOfMenuLevels.pop();
+            lowestStackLevelXpath = "//nav//a[text()='" + popValue + "']//parent::li"
+                    + " | //nav//span[text()='" + popValue + "']//parent::li";
             lowestStackLevel = By.xpath(lowestStackLevelXpath);
-            isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel);
+            isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel)
+                    ? driver.findElement(lowestStackLevel).isDisplayed() : false;
 
             if ( stackOfMenuLevels.isEmpty() ) {
                 return isLowestStackLevelPresent;
