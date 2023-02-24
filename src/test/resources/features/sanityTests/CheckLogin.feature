@@ -14,5 +14,11 @@ Feature: NetReveal login permission procedure tests per user
     And I am on Main Menu
 
     Examples:
-      | user  |
-      | admin |
+      | user                        |
+      | admin                       |
+      | test_master_1l_investigator |
+      | test_master_2l_compliance   |
+      | test_fcrs_supperadmin       |
+      | test_fcrs_admin             |
+      | test_fcrs_techteam          |
+      | test_fcrs_supportteam       |
