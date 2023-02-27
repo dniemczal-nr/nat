@@ -2348,4 +2348,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             driver.findElement(By.xpath(collapsed)).click();
         }
     }
+
+    //FORBEASTCORE
+    @Then("^I assert that button with label \"(.*)\" is present on Common NetReveal screen$")
+    public void iAssertThatButtonWithLabelIsPresentOnCommonNetRevealScreen(String label) {
+        By xpath = By.xpath("//span[text()='" + label + "']");
+        assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
 }

@@ -586,4 +586,26 @@ public class Utils extends BasePage<Utils> {
         }
         return user;
     }
+
+    //FORBEASTCORE
+    public void fillTextField(WebElement field, String text) {
+        if (!text.isEmpty()) {
+            field.clear();
+            try {
+                field.click();
+            } catch (WebDriverException e) {
+                System.out.println(field + " is not clickable");
+            }
+            field.sendKeys(text);
+        }
+    }
+
+    public void waitForTableProcessingToFinish() {
+        String tableProcessing = ".//div[contains(@class, 'dataTables_processing')]";
+        try {
+            waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
+            waits.waitForElementInvisibility(By.xpath(tableProcessing));
+        } catch (Exception ignored) {
+        }
+    }
 }
