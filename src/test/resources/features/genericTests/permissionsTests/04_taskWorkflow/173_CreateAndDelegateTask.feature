@@ -21,23 +21,23 @@ Feature:  Permissions - 173 - Tasks - Create and Delegate Task
     And I create and delegate to "<actionUser>" new Daily Task on Delegated Task Daily Page
     Then I assert that new Daily Task is created on Delegated Task Daily Page
     When I access specified Task by clicking Task description on Delegated Task Daily Page
-    Then I assert that Task is delegated to "<actionUser>" on Delegated Task Daily Page
+    Then I assert that Task is delegated to "<actionUserAssert>" on Delegated Task Daily Page
     When I am on Main Menu
     And I open menu item: "My Work->My Delegated Tasks->Weekly View"
     And I create and delegate to "<actionUser>" new Weekly Task on Delegated Task Weekly Page
     Then I assert that new Weekly Task is created on Delegated Task Weekly Page
     When I access specified Task by clicking Task description on Delegated Task Weekly Page
-    Then I assert that Task is delegated to "<actionUser>" on Delegated Task Weekly Page
+    Then I assert that Task is delegated to "<actionUserAssert>" on Delegated Task Weekly Page
     When I am on Main Menu
     And I open menu item: "My Work->My Delegated Tasks->Overdue"
     And I create and delegate to "<actionUser>" new Overdue Task on Delegated Task Overdue Page
     Then I assert that new Overdue Task is created on Delegated Task Overdue Page
     When I access specified Task by clicking Task description on Delegated Task Overdue Page
-    Then I assert that Task is delegated to "<actionUser>" on Delegated Task Overdue Page
+    Then I assert that Task is delegated to "<actionUserAssert>" on Delegated Task Overdue Page
 
     Examples:
-      | user                 | actionUser       |
-      | admin                | AML Investigator |
-      | test-wlminvestigator | AML Investigator |
-      | test-wlmsupervisor   | AML Investigator |
-      | test-cddsupervisor   | AML Investigator |
+      | user                 | actionUser       | actionUserAssert |
+      | admin                | AML Investigator | aml investigator |
+      | test-wlminvestigator | AML Investigator | aml investigator |
+      | test-wlmsupervisor   | AML Investigator | aml investigator |
+      | test-cddsupervisor   | AML Investigator | aml investigator |
