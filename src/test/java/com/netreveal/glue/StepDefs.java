@@ -1,7 +1,6 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 import com.netreveal.support.DatabaseDataGetter;
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
@@ -19,7 +18,6 @@ import static com.util.Config.getLoginURL;
 
 public class StepDefs {
     private CommonNetRevealPage commonNetRevealPage;
-    private GroupsPage groupsPage;
     private HomePage homePage;
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
