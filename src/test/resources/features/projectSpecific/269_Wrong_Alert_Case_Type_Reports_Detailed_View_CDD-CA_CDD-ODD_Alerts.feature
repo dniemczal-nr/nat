@@ -23,12 +23,13 @@ Feature: Project Specific - 269 - Wrong Alert/Case Type in Reports Detailed View
     And I select value: "<graph>" from dropdown list with name: "GRAPH_TYPE"
     And I click element with label: "Plot"
     And I click on link with text: "Detailed View"
+    Then I see value: "<alert type>" in cell: "2" in row: "1" in section id: "sys_cc_report_detailed_view_section"
 
     Examples:
-      | user  | channel                   | data source | dimension    | metric          | graph      |
-      | admin | CDD - Customer Acceptance | Alerts      | Alert Source | Count of Alerts | Chart: Bar |
-      | admin | CDD - Customer Acceptance | Cases       | Case Status  | Count of Cases  | Chart: Bar |
-      | admin | CDD - ODD                 | Alerts      | Alert Source | Count of Alerts | Chart: Bar |
-      | admin | CDD - ODD                 | Cases       | Case Status  | Count of Cases  | Chart: Bar |
-      | admin | AML                       | Alerts      | Alert Source | Count of Alerts | Chart: Bar |
-      | admin | AML                       | Cases       | Case Status  | Count of Cases  | Chart: Bar |
+      | user  | channel                   | data source | dimension    | metric          | graph      | alert type |
+      | admin | CDD - Customer Acceptance | Alerts      | Alert Source | Count of Alerts | Chart: Bar | AML        |
+      | admin | CDD - Customer Acceptance | Cases       | Case Status  | Count of Cases  | Chart: Bar | CDD        |
+      | admin | CDD - ODD                 | Alerts      | Alert Source | Count of Alerts | Chart: Bar | AML        |
+      | admin | CDD - ODD                 | Cases       | Case Status  | Count of Cases  | Chart: Bar | CDD        |
+      | admin | AML                       | Alerts      | Alert Source | Count of Alerts | Chart: Bar | AML        |
+      | admin | AML                       | Cases       | Case Status  | Count of Cases  | Chart: Bar | Fraud      |
