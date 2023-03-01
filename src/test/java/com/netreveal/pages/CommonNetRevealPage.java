@@ -90,6 +90,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public String getPageHeader() {
+        waits.waitForProcessingToFinish(processingTable);
         return getHeader().getText();
     }
 
