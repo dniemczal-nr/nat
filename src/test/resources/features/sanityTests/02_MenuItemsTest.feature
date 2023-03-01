@@ -84,11 +84,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | Administration->Session Management->Session Parameters                   | Session Parameters                  | is not                 | is not              |
              # Scheduler
       | test_master_1l_investigator | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is not                 | is not              |
-             # Connectivity - what inside ? Maciej
+             # Connectivity
       | test_master_1l_investigator | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is not                 | is not              |
       | test_master_1l_investigator | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is not                 | is not              |
       | test_master_1l_investigator | Administration->Connectivity->External Connectors                        | External Connector List             | is not                 | is not              |
-                  # Maintenance - what inside ? Maciej
+                  # Maintenance
       | test_master_1l_investigator | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is not                 | is not              |
       | test_master_1l_investigator | Administration->Maintenance->Product Source Types                        | Product Source Types                | is not                 | is not              |
       | test_master_1l_investigator | Administration->Maintenance->Branches                                    | Branches                            | is not                 | is not              |
@@ -99,11 +99,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is not                 | is not              |
       | test_master_1l_investigator | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is not                 | is not              |
       | test_master_1l_investigator | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is not                 | is not              |
-                  # System - what inside ? Maciej
+                  # System
       | test_master_1l_investigator | Administration->System->Installed Modules                                | Installed Modules                   | is not                 | is not              |
       | test_master_1l_investigator | Administration->System->System Parameters                                | System Parameters                   | is not                 | is not              |
       | test_master_1l_investigator | Administration->System->Licencing                                        | Licencing                           | is not                 | is not              |
-                  # Config Management - what inside ? Maciej
+                  # Config Management
       | test_master_1l_investigator | Administration->Config Management->Menu Editor                           | Menu Editor                         | is not                 | is not              |
       | test_master_1l_investigator | Administration->Config Management->Import Configuration                  | Configuration                       | is not                 | is not              |
       | test_master_1l_investigator | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is not                 | is not              |
@@ -111,27 +111,27 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | Administration->Operations->Lock Manager                                 | Lock Manager                        | is not                 | is not              |
                   # Batch Process Monitor
       | test_master_1l_investigator | Administration->Batch Process Monitor                                    | Batch Processes                     | is not                 | is not              |
-                  # Queuing and Routing - what inside ? Maciej
+                  # Queuing and Routing
       | test_master_1l_investigator | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is not                 | is not              |
       | test_master_1l_investigator | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is not                 | is not              |
       | test_master_1l_investigator | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is not                 | is not              |
       | test_master_1l_investigator | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is not                 | is not              |
       | test_master_1l_investigator | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is not                 | is not              |
       | test_master_1l_investigator | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is not                 | is not              |
-    #Command And Control - what inside ? Maciej
+    #Command And Control
       | test_master_1l_investigator | Command And Control->Configuration                                       | Command And Control                 | is not                 | is not              |
       | test_master_1l_investigator | Command And Control->Export Configuration                                | Command And Control                 | is not                 | is not              |
       | test_master_1l_investigator | Command And Control->Import Configuration                                | Import Configuration                | is not                 | is not              |
       | test_master_1l_investigator | Command And Control->Report Builder                                      | Report Builder                      | is not                 | is not              |
       | test_master_1l_investigator | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is not                 | is not              |
-    #Workflow Configurator - what inside ? Maciej
+    #Workflow Configurator
       | test_master_1l_investigator | Workflow Configurator->Workflows                                         | Workflow List                       | is not                 | is not              |
       | test_master_1l_investigator | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is not                 | is not              |
       | test_master_1l_investigator | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is not                 | is not              |
       | test_master_1l_investigator | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is not                 | is not              |
       | test_master_1l_investigator | Workflow Configurator->Reload Workflows                                  |                                     | is not                 | is not              |
       | test_master_1l_investigator | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is not                 | is not              |
-    #Services Manager - what inside ? Maciej
+    #Services Manager
       | test_master_1l_investigator | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
       | test_master_1l_investigator | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
       | test_master_1l_investigator | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
@@ -139,12 +139,12 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
       | test_master_1l_investigator | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
       | test_master_1l_investigator | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
-    #Scenario Manager - IETWLMSP - what inside ? Maciej
+    #Scenario Manager - IETWLMSP
       | test_master_1l_investigator | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                      | is not                 | is not              |
       | test_master_1l_investigator | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations            | is not                 | is not              |
       | test_master_1l_investigator | Scenario Manager - IETWLMSP->System Log                                  | System Log                          | is not                 | is not              |
       | test_master_1l_investigator | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations  | is not                 | is not              |
-    #Application Builder - what inside ? Maciej
+    #Application Builder
       | test_master_1l_investigator | Application Builder->View All Applications                               | Application List                    | is not                 | is not              |
       | test_master_1l_investigator | Application Builder->New Application                                     | Application : Create                | is not                 | is not              |
       | test_master_1l_investigator | Application Builder->Wizards->Section Generator                          | Generate Section                    | is not                 | is not              |
@@ -169,7 +169,7 @@ Feature: Test of accessibility of NetReveal menu items for users
              # Administration
       | test_master_1l_investigator | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is not                 | is not              |
       | test_master_1l_investigator | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is not                 | is not              |
-             # Business Areas - what inside ? Maciej
+             # Business Areas
       | test_master_1l_investigator | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is not                 | is not              |
       | test_master_1l_investigator | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is not                 | is not              |
              # Processing
@@ -254,11 +254,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Administration->Session Management->Session Parameters                   | Session Parameters                  | is not                 | is not              |
                   # Scheduler
       | test_master_2l_compliance | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is not                 | is not              |
-                  # Connectivity - what inside ? Maciej
+                  # Connectivity
       | test_master_2l_compliance | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is not                 | is not              |
       | test_master_2l_compliance | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is not                 | is not              |
       | test_master_2l_compliance | Administration->Connectivity->External Connectors                        | External Connector List             | is not                 | is not              |
-                  # Maintenance - what inside ? Maciej
+                  # Maintenance
       | test_master_2l_compliance | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is not                 | is not              |
       | test_master_2l_compliance | Administration->Maintenance->Product Source Types                        | Product Source Types                | is not                 | is not              |
       | test_master_2l_compliance | Administration->Maintenance->Branches                                    | Branches                            | is not                 | is not              |
@@ -269,11 +269,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is not                 | is not              |
       | test_master_2l_compliance | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is not                 | is not              |
       | test_master_2l_compliance | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is not                 | is not              |
-                  # System - what inside ? Maciej
+                  # System
       | test_master_2l_compliance | Administration->System->Installed Modules                                | Installed Modules                   | is not                 | is not              |
       | test_master_2l_compliance | Administration->System->System Parameters                                | System Parameters                   | is not                 | is not              |
       | test_master_2l_compliance | Administration->System->Licencing                                        | Licencing                           | is not                 | is not              |
-                  # Config Management - what inside ? Maciej
+                  # Config Management
       | test_master_2l_compliance | Administration->Config Management->Menu Editor                           | Menu Editor                         | is not                 | is not              |
       | test_master_2l_compliance | Administration->Config Management->Import Configuration                  | Configuration                       | is not                 | is not              |
       | test_master_2l_compliance | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is not                 | is not              |
@@ -281,27 +281,27 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Administration->Operations->Lock Manager                                 | Lock Manager                        | is                     | is                  |
                   # Batch Process Monitor
       | test_master_2l_compliance | Administration->Batch Process Monitor                                    | Batch Processes                     | is                     | is                  |
-                  # Queuing and Routing - what inside ? Maciej
+                  # Queuing and Routing
       | test_master_2l_compliance | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is                     | is                  |
       | test_master_2l_compliance | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is                     | is                  |
       | test_master_2l_compliance | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is                     | is                  |
       | test_master_2l_compliance | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is                     | is                  |
       | test_master_2l_compliance | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is                     | is                  |
       | test_master_2l_compliance | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is                     | is                  |
-    #Command And Control - what inside ? Maciej
+    #Command And Control
       | test_master_2l_compliance | Command And Control->Configuration                                       | Command And Control                 | is                     | is                  |
       | test_master_2l_compliance | Command And Control->Export Configuration                                | Command And Control                 | is                     | is                  |
       | test_master_2l_compliance | Command And Control->Import Configuration                                | Import Configuration                | is                     | is                  |
       | test_master_2l_compliance | Command And Control->Report Builder                                      | Report Builder                      | is                     | is                  |
       | test_master_2l_compliance | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is                     | is                  |
-    #Workflow Configurator - what inside ? Maciej
+    #Workflow Configurator
       | test_master_2l_compliance | Workflow Configurator->Workflows                                         | Workflow List                       | is not                 | is not              |
       | test_master_2l_compliance | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is not                 | is not              |
       | test_master_2l_compliance | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is not                 | is not              |
       | test_master_2l_compliance | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is not                 | is not              |
       | test_master_2l_compliance | Workflow Configurator->Reload Workflows                                  |                                     | is not                 | is not              |
       | test_master_2l_compliance | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is not                 | is not              |
-    #Services Manager - what inside ? Maciej
+    #Services Manager
       | test_master_2l_compliance | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
       | test_master_2l_compliance | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
       | test_master_2l_compliance | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
@@ -309,12 +309,12 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
       | test_master_2l_compliance | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
       | test_master_2l_compliance | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
-    #Scenario Manager - IETWLMSP - what inside ? Maciej
+    #Scenario Manager - IETWLMSP
       | test_master_2l_compliance | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                      | is not                 | is not              |
       | test_master_2l_compliance | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations            | is not                 | is not              |
       | test_master_2l_compliance | Scenario Manager - IETWLMSP->System Log                                  | System Log                          | is not                 | is not              |
       | test_master_2l_compliance | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations  | is not                 | is not              |
-    #Application Builder - what inside ? Maciej
+    #Application Builder
       | test_master_2l_compliance | Application Builder->View All Applications                               | Application List                    | is not                 | is not              |
       | test_master_2l_compliance | Application Builder->New Application                                     | Application : Create                | is not                 | is not              |
       | test_master_2l_compliance | Application Builder->Wizards->Section Generator                          | Generate Section                    | is not                 | is not              |
@@ -339,7 +339,7 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Administration
       | test_master_2l_compliance | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is                     | is                  |
       | test_master_2l_compliance | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is                     | is                  |
-                  # Business Areas - what inside ? Maciej
+                  # Business Areas
       | test_master_2l_compliance | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is                     | is                  |
       | test_master_2l_compliance | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is                     | is                  |
                   # Processing
@@ -424,11 +424,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supperadmin | Administration->Session Management->Session Parameters                   | Session Parameters                  | is                     | is                  |
                   # Scheduler
       | test_fcrs_supperadmin | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is                     | is                  |
-                  # Connectivity - what inside ? Maciej
+                  # Connectivity
       | test_fcrs_supperadmin | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Connectivity->External Connectors                        | External Connector List             | is                     | is                  |
-                  # Maintenance - what inside ? Maciej
+                  # Maintenance
       | test_fcrs_supperadmin | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Maintenance->Product Source Types                        | Product Source Types                | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Maintenance->Branches                                    | Branches                            | is                     | is                  |
@@ -439,11 +439,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supperadmin | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is                     | is                  |
-                  # System - what inside ? Maciej
+                  # System
       | test_fcrs_supperadmin | Administration->System->Installed Modules                                | Installed Modules                   | is                     | is                  |
       | test_fcrs_supperadmin | Administration->System->System Parameters                                | System Parameters                   | is                     | is                  |
       | test_fcrs_supperadmin | Administration->System->Licencing                                        | Licencing                           | is                     | is                  |
-                  # Config Management - what inside ? Maciej
+                  # Config Management
       | test_fcrs_supperadmin | Administration->Config Management->Menu Editor                           | Menu Editor                         | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Config Management->Import Configuration                  | Configuration                       | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is                     | is                  |
@@ -451,27 +451,27 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supperadmin | Administration->Operations->Lock Manager                                 | Lock Manager                        | is                     | is                  |
                   # Batch Process Monitor
       | test_fcrs_supperadmin | Administration->Batch Process Monitor                                    | Batch Processes                     | is                     | is                  |
-                  # Queuing and Routing - what inside ? Maciej
+                  # Queuing and Routing
       | test_fcrs_supperadmin | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is                     | is                  |
       | test_fcrs_supperadmin | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is                     | is                  |
-    #Command And Control - what inside ? Maciej
+    #Command And Control
       | test_fcrs_supperadmin | Command And Control->Configuration                                       | Command And Control                 | is                     | is                  |
       | test_fcrs_supperadmin | Command And Control->Export Configuration                                | Command And Control                 | is                     | is                  |
       | test_fcrs_supperadmin | Command And Control->Import Configuration                                | Import Configuration                | is                     | is                  |
       | test_fcrs_supperadmin | Command And Control->Report Builder                                      | Report Builder                      | is                     | is                  |
       | test_fcrs_supperadmin | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is                     | is                  |
-    #Workflow Configurator - what inside ? Maciej
+    #Workflow Configurator
       | test_fcrs_supperadmin | Workflow Configurator->Workflows                                         | Workflow List                       | is                     | is                  |
       | test_fcrs_supperadmin | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is                     | is                  |
       | test_fcrs_supperadmin | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is                     | is                  |
       | test_fcrs_supperadmin | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is                     | is                  |
       | test_fcrs_supperadmin | Workflow Configurator->Reload Workflows                                  |                                     | is                     | is not              |
       | test_fcrs_supperadmin | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is                     | is                  |
-    #Services Manager - what inside ? Maciej
+    #Services Manager
       | test_fcrs_supperadmin | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
       | test_fcrs_supperadmin | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
       | test_fcrs_supperadmin | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
@@ -479,12 +479,12 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supperadmin | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
       | test_fcrs_supperadmin | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
       | test_fcrs_supperadmin | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
-    #Scenario Manager - IETWLMSP - what inside ? Maciej
+    #Scenario Manager - IETWLMSP
       | test_fcrs_supperadmin | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                      | is                     | is                  |
       | test_fcrs_supperadmin | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations            | is                     | is                  |
       | test_fcrs_supperadmin | Scenario Manager - IETWLMSP->System Log                                  | System Log                          | is                     | is                  |
       | test_fcrs_supperadmin | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations  | is                     | is                  |
-    #Application Builder - what inside ? Maciej
+    #Application Builder
       | test_fcrs_supperadmin | Application Builder->View All Applications                               | Application List                    | is                     | is                  |
       | test_fcrs_supperadmin | Application Builder->New Application                                     | Application : Create                | is                     | is                  |
       | test_fcrs_supperadmin | Application Builder->Wizards->Section Generator                          | Generate Section                    | is                     | is                  |
@@ -509,7 +509,7 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Administration
       | test_fcrs_supperadmin | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is                     | is                  |
       | test_fcrs_supperadmin | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is                     | is                  |
-                  # Business Areas - what inside ? Maciej
+                  # Business Areas
       | test_fcrs_supperadmin | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is                     | is                  |
       | test_fcrs_supperadmin | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is                     | is                  |
                   # Processing
@@ -594,11 +594,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Administration->Session Management->Session Parameters                   | Session Parameters                  | is                     | is                  |
                   # Scheduler
       | test_fcrs_admin | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is                     | is                  |
-                  # Connectivity - what inside ? Maciej
+                  # Connectivity
       | test_fcrs_admin | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is                     | is                  |
       | test_fcrs_admin | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is                     | is                  |
       | test_fcrs_admin | Administration->Connectivity->External Connectors                        | External Connector List             | is                     | is                  |
-                  # Maintenance - what inside ? Maciej
+                  # Maintenance
       | test_fcrs_admin | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is                     | is                  |
       | test_fcrs_admin | Administration->Maintenance->Product Source Types                        | Product Source Types                | is                     | is                  |
       | test_fcrs_admin | Administration->Maintenance->Branches                                    | Branches                            | is                     | is                  |
@@ -609,11 +609,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is                     | is                  |
       | test_fcrs_admin | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is                     | is                  |
       | test_fcrs_admin | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is                     | is                  |
-                  # System - what inside ? Maciej
+                  # System
       | test_fcrs_admin | Administration->System->Installed Modules                                | Installed Modules                   | is                     | is                  |
       | test_fcrs_admin | Administration->System->System Parameters                                | System Parameters                   | is                     | is                  |
       | test_fcrs_admin | Administration->System->Licencing                                        | Licencing                           | is                     | is                  |
-                  # Config Management - what inside ? Maciej
+                  # Config Management
       | test_fcrs_admin | Administration->Config Management->Menu Editor                           | Menu Editor                         | is                     | is                  |
       | test_fcrs_admin | Administration->Config Management->Import Configuration                  | Configuration                       | is                     | is                  |
       | test_fcrs_admin | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is                     | is                  |
@@ -621,27 +621,27 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Administration->Operations->Lock Manager                                 | Lock Manager                        | is                     | is                  |
                   # Batch Process Monitor
       | test_fcrs_admin | Administration->Batch Process Monitor                                    | Batch Processes                     | is                     | is                  |
-                  # Queuing and Routing - what inside ? Maciej
+                  # Queuing and Routing
       | test_fcrs_admin | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is                     | is                  |
       | test_fcrs_admin | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is                     | is                  |
       | test_fcrs_admin | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is                     | is                  |
       | test_fcrs_admin | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is                     | is                  |
       | test_fcrs_admin | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is                     | is                  |
       | test_fcrs_admin | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is                     | is                  |
-    #Command And Control - what inside ? Maciej
+    #Command And Control
       | test_fcrs_admin | Command And Control->Configuration                                       | Command And Control                 | is                     | is                  |
       | test_fcrs_admin | Command And Control->Export Configuration                                | Command And Control                 | is                     | is                  |
       | test_fcrs_admin | Command And Control->Import Configuration                                | Import Configuration                | is                     | is                  |
       | test_fcrs_admin | Command And Control->Report Builder                                      | Report Builder                      | is                     | is                  |
       | test_fcrs_admin | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is                     | is                  |
-    #Workflow Configurator - what inside ? Maciej
+    #Workflow Configurator
       | test_fcrs_admin | Workflow Configurator->Workflows                                         | Workflow List                       | is                     | is                  |
       | test_fcrs_admin | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is                     | is                  |
       | test_fcrs_admin | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is                     | is                  |
       | test_fcrs_admin | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is                     | is                  |
       | test_fcrs_admin | Workflow Configurator->Reload Workflows                                  |                                     | is                     | is not              |
       | test_fcrs_admin | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is                     | is                  |
-    #Services Manager - what inside ? Maciej
+    #Services Manager
       | test_fcrs_admin | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
       | test_fcrs_admin | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
       | test_fcrs_admin | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
@@ -649,12 +649,12 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
       | test_fcrs_admin | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
       | test_fcrs_admin | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
-    #Scenario Manager - IETWLMSP - what inside ? Maciej
+    #Scenario Manager - IETWLMSP
       | test_fcrs_admin | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                      | is                     | is                  |
       | test_fcrs_admin | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations            | is                     | is                  |
       | test_fcrs_admin | Scenario Manager - IETWLMSP->System Log                                  | System Log                          | is                     | is                  |
       | test_fcrs_admin | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations  | is                     | is                  |
-    #Application Builder - what inside ? Maciej
+    #Application Builder
       | test_fcrs_admin | Application Builder->View All Applications                               | Application List                    | is                     | is                  |
       | test_fcrs_admin | Application Builder->New Application                                     | Application : Create                | is                     | is                  |
       | test_fcrs_admin | Application Builder->Wizards->Section Generator                          | Generate Section                    | is                     | is                  |
@@ -679,7 +679,7 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Administration
       | test_fcrs_admin | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is                     | is                  |
       | test_fcrs_admin | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is                     | is                  |
-                  # Business Areas - what inside ? Maciej
+                  # Business Areas
       | test_fcrs_admin | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is                     | is                  |
       | test_fcrs_admin | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is                     | is                  |
                   # Processing
@@ -764,11 +764,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Administration->Session Management->Session Parameters                   | Session Parameters                  | is not                 | is not              |
                   # Scheduler
       | test_fcrs_techteam | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is not                 | is not              |
-                  # Connectivity - what inside ? Maciej
+                  # Connectivity
       | test_fcrs_techteam | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is not                 | is not              |
       | test_fcrs_techteam | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is not                 | is not              |
       | test_fcrs_techteam | Administration->Connectivity->External Connectors                        | External Connector List             | is not                 | is not              |
-                  # Maintenance - what inside ? Maciej
+                  # Maintenance
       | test_fcrs_techteam | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is not                 | is not              |
       | test_fcrs_techteam | Administration->Maintenance->Product Source Types                        | Product Source Types                | is not                 | is not              |
       | test_fcrs_techteam | Administration->Maintenance->Branches                                    | Branches                            | is not                 | is not              |
@@ -779,11 +779,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is not                 | is not              |
       | test_fcrs_techteam | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is not                 | is not              |
       | test_fcrs_techteam | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is not                 | is not              |
-                  # System - what inside ? Maciej
+                  # System
       | test_fcrs_techteam | Administration->System->Installed Modules                                | Installed Modules                   | is not                 | is not              |
       | test_fcrs_techteam | Administration->System->System Parameters                                | System Parameters                   | is not                 | is not              |
       | test_fcrs_techteam | Administration->System->Licencing                                        | Licencing                           | is not                 | is not              |
-                  # Config Management - what inside ? Maciej
+                  # Config Management
       | test_fcrs_techteam | Administration->Config Management->Menu Editor                           | Menu Editor                         | is not                 | is not              |
       | test_fcrs_techteam | Administration->Config Management->Import Configuration                  | Configuration                       | is not                 | is not              |
       | test_fcrs_techteam | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is not                 | is not              |
@@ -791,27 +791,27 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Administration->Operations->Lock Manager                                 | Lock Manager                        | is not                 | is not              |
                   # Batch Process Monitor
       | test_fcrs_techteam | Administration->Batch Process Monitor                                    | Batch Processes                     | is not                 | is not              |
-                  # Queuing and Routing - what inside ? Maciej
+                  # Queuing and Routing
       | test_fcrs_techteam | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is not                 | is not              |
       | test_fcrs_techteam | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is not                 | is not              |
       | test_fcrs_techteam | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is not                 | is not              |
       | test_fcrs_techteam | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is not                 | is not              |
       | test_fcrs_techteam | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is not                 | is not              |
       | test_fcrs_techteam | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is not                 | is not              |
-    #Command And Control - what inside ? Maciej
+    #Command And Control
       | test_fcrs_techteam | Command And Control->Configuration                                       | Command And Control                 | is                     | is                  |
       | test_fcrs_techteam | Command And Control->Export Configuration                                | Command And Control                 | is                     | is                  |
       | test_fcrs_techteam | Command And Control->Import Configuration                                | Import Configuration                | is                     | is                  |
       | test_fcrs_techteam | Command And Control->Report Builder                                      | Report Builder                      | is                     | is                  |
       | test_fcrs_techteam | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is                     | is                  |
-    #Workflow Configurator - what inside ? Maciej
+    #Workflow Configurator
       | test_fcrs_techteam | Workflow Configurator->Workflows                                         | Workflow List                       | is not                 | is not              |
       | test_fcrs_techteam | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is not                 | is not              |
       | test_fcrs_techteam | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is not                 | is not              |
       | test_fcrs_techteam | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is not                 | is not              |
       | test_fcrs_techteam | Workflow Configurator->Reload Workflows                                  |                                     | is not                 | is not              |
       | test_fcrs_techteam | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is not                 | is not              |
-    #Services Manager - what inside ? Maciej
+    #Services Manager
       | test_fcrs_techteam | Services Manager->Services Configuration                                 | Services Manager                    | is                     | is                  |
       | test_fcrs_techteam | Services Manager->Import Configuration                                   | Import Configuration                | is                     | is                  |
       | test_fcrs_techteam | Services Manager->Export Configuration                                   | Services Manager                    | is                     | is                  |
@@ -819,12 +819,12 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Services Manager->Error Log                                              | Services Manager Error Log          | is                     | is                  |
       | test_fcrs_techteam | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is                     | is                  |
       | test_fcrs_techteam | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is                     | is                  |
-    #Scenario Manager - IETWLMSP - what inside ? Maciej
+    #Scenario Manager - IETWLMSP
       | test_fcrs_techteam | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                      | is                     | is                  |
       | test_fcrs_techteam | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations            | is                     | is                  |
       | test_fcrs_techteam | Scenario Manager - IETWLMSP->System Log                                  | System Log                          | is                     | is                  |
       | test_fcrs_techteam | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations  | is                     | is                  |
-    #Application Builder - what inside ? Maciej
+    #Application Builder
       | test_fcrs_techteam | Application Builder->View All Applications                               | Application List                    | is                     | is                  |
       | test_fcrs_techteam | Application Builder->New Application                                     | Application : Create                | is                     | is                  |
       | test_fcrs_techteam | Application Builder->Wizards->Section Generator                          | Generate Section                    | is                     | is                  |
@@ -849,7 +849,7 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Administration
       | test_fcrs_techteam | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is not                 | is not              |
       | test_fcrs_techteam | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is not                 | is not              |
-                  # Business Areas - what inside ? Maciej
+                  # Business Areas
       | test_fcrs_techteam | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is not                 | is not              |
       | test_fcrs_techteam | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is not                 | is not              |
                   # Processing
@@ -934,11 +934,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supportteam | Administration->Session Management->Session Parameters                   | Session Parameters                  | is not                 | is not              |
                   # Scheduler
       | test_fcrs_supportteam | Administration->Scheduler->Job Schedules                                 | Job Schedules                       | is not                 | is not              |
-                  # Connectivity - what inside ? Maciej
+                  # Connectivity
       | test_fcrs_supportteam | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                 | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters               | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Connectivity->External Connectors                        | External Connector List             | is not                 | is not              |
-                  # Maintenance - what inside ? Maciej
+                  # Maintenance
       | test_fcrs_supportteam | Administration->Maintenance->Account Statuses                            | Account Statuses                    | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Maintenance->Product Source Types                        | Product Source Types                | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Maintenance->Branches                                    | Branches                            | is not                 | is not              |
@@ -949,11 +949,11 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supportteam | Administration->Maintenance->Lookup List                                 | Lookup Types                        | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                  | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Maintenance->Transaction Types                           | Transaction Types                   | is not                 | is not              |
-                  # System - what inside ? Maciej
+                  # System
       | test_fcrs_supportteam | Administration->System->Installed Modules                                | Installed Modules                   | is not                 | is not              |
       | test_fcrs_supportteam | Administration->System->System Parameters                                | System Parameters                   | is not                 | is not              |
       | test_fcrs_supportteam | Administration->System->Licencing                                        | Licencing                           | is not                 | is not              |
-                  # Config Management - what inside ? Maciej
+                  # Config Management
       | test_fcrs_supportteam | Administration->Config Management->Menu Editor                           | Menu Editor                         | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Config Management->Import Configuration                  | Configuration                       | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export  | is not                 | is not              |
@@ -961,27 +961,27 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supportteam | Administration->Operations->Lock Manager                                 | Lock Manager                        | is not                 | is not              |
                   # Batch Process Monitor
       | test_fcrs_supportteam | Administration->Batch Process Monitor                                    | Batch Processes                     | is not                 | is not              |
-                  # Queuing and Routing - what inside ? Maciej
+                  # Queuing and Routing
       | test_fcrs_supportteam | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                  | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Queuing and Routing->Manage Workflow Rules               | Manage Rules                        | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Queuing and Routing->Manage Expressions                  | Manage Expressions                  | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Queuing and Routing->Import Configuration                | Import Workflow Rules Configuration | is not                 | is not              |
       | test_fcrs_supportteam | Administration->Queuing and Routing->Export Configuration                | Export Configuration                | is not                 | is not              |
-    #Command And Control - what inside ? Maciej
+    #Command And Control
       | test_fcrs_supportteam | Command And Control->Configuration                                       | Command And Control                 | is not                 | is not              |
       | test_fcrs_supportteam | Command And Control->Export Configuration                                | Command And Control                 | is not                 | is not              |
       | test_fcrs_supportteam | Command And Control->Import Configuration                                | Import Configuration                | is not                 | is not              |
       | test_fcrs_supportteam | Command And Control->Report Builder                                      | Report Builder                      | is not                 | is not              |
       | test_fcrs_supportteam | Command And Control->Metric Jobs                                         | Metric Populator Jobs               | is not                 | is not              |
-    #Workflow Configurator - what inside ? Maciej
+    #Workflow Configurator
       | test_fcrs_supportteam | Workflow Configurator->Workflows                                         | Workflow List                       | is not                 | is not              |
       | test_fcrs_supportteam | Workflow Configurator->Import Workflows                                  | Workflow Import/Export              | is not                 | is not              |
       | test_fcrs_supportteam | Workflow Configurator->Export Workflows                                  | Workflow Export                     | is not                 | is not              |
       | test_fcrs_supportteam | Workflow Configurator->Merge Workflows                                   | Workflow Merge                      | is not                 | is not              |
       | test_fcrs_supportteam | Workflow Configurator->Reload Workflows                                  |                                     | is not                 | is not              |
       | test_fcrs_supportteam | Workflow Configurator->Consistency Checking Tools                        | Consistency Checking Tools          | is not                 | is not              |
-    #Services Manager - what inside ? Maciej
+    #Services Manager
       | test_fcrs_supportteam | Services Manager->Services Configuration                                 | Services Manager                    | is not                 | is not              |
       | test_fcrs_supportteam | Services Manager->Import Configuration                                   | Import Configuration                | is not                 | is not              |
       | test_fcrs_supportteam | Services Manager->Export Configuration                                   | Services Manager                    | is not                 | is not              |
@@ -989,12 +989,12 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supportteam | Services Manager->Error Log                                              | Services Manager Error Log          | is not                 | is not              |
       | test_fcrs_supportteam | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details       | is not                 | is not              |
       | test_fcrs_supportteam | Services Manager->Operations->Monitoring                                 | Operational Monitoring              | is not                 | is not              |
-    #Scenario Manager - what inside ? Maciej
+    #Scenario Manager
       | test_fcrs_supportteam | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                      | is not                 | is not              |
       | test_fcrs_supportteam | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations            | is not                 | is not              |
       | test_fcrs_supportteam | Scenario Manager - IETWLMSP->System Log                                  | System Log                          | is not                 | is not              |
       | test_fcrs_supportteam | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations  | is not                 | is not              |
-    #Application Builder - what inside ? Maciej
+    #Application Builder
       | test_fcrs_supportteam | Application Builder->View All Applications                               | Application List                    | is not                 | is not              |
       | test_fcrs_supportteam | Application Builder->New Application                                     | Application : Create                | is not                 | is not              |
       | test_fcrs_supportteam | Application Builder->Wizards->Section Generator                          | Generate Section                    | is not                 | is not              |
@@ -1019,7 +1019,7 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Administration
       | test_fcrs_supportteam | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                         | is not                 | is not              |
       | test_fcrs_supportteam | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report             | is not                 | is not              |
-                  # Business Areas - what inside ? Maciej
+                  # Business Areas
       | test_fcrs_supportteam | Watchlist Manager->Business Areas->Business Area Listing                 | Business Area Listing               | is not                 | is not              |
       | test_fcrs_supportteam | Watchlist Manager->Business Areas->Create Business Area                  | Create Business Area                | is not                 | is not              |
                   # Processing
