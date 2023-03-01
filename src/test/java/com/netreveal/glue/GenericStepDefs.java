@@ -2185,7 +2185,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click element by text: \"(.*)\"$")
     public void iClickElementByText(String elementText) throws Throwable {
-        String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "']";
+        String xpath = ".//label[text()='" + elementText + "'] | .//span[text()='" + elementText + "'] |"
+                + ".//div[text()='" + elementText + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
