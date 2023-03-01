@@ -47,6 +47,7 @@ Feature: Project Specific - 263 - Refund/Charge present in the transaction type 
     And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
+    And I clear field with title: "Scenario Name"
     And I click on link with text: "Contributing Transactions"
     And I see header with name: "Transaction Type" in field: "TXN_TYPE_DESC ui-state-default sorting_disabled"
     And I click on link with text: "Trx4 of BAE_CUST_6557_QA_010"
