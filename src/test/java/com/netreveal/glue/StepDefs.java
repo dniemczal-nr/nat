@@ -4677,6 +4677,12 @@ public class StepDefs {
         alertDetailsWlmSepaPage.openTab(tabName);
     }
 
+    @When("^I open the \"(.*)\" tab on the Alert Details screen$")
+    public void iOpenTheTabOnTheAlertDetailsScreen(String tabName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.openTab(tabName);
+    }
+
     @Then("^I assert that the latest entry in the Audit Log contains the following data"
             + " on the WLM SEPA RT Alert Details screen:$")
     public void iAssertThatTheLatestEntryInTheAuditLogContainsTheFollowingDataOnTheWlmSepaRtAlertDetailsScreen(
