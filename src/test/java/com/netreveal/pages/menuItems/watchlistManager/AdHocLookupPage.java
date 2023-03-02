@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 //FORBEASTCORE
-public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
+public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
 
     @FindBy(xpath = "//span[contains(@id,'Change')]")
     private WebElement changeDataSourceButton;
@@ -39,11 +39,8 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
     @FindBy(xpath = "//a[@id = 'Change']")
     private WebElement changeButton;
 
-    @FindBy(xpath = "//table[contains(@id, 'SingleLookupResults')]")
-    private WebElement singleLookupResultsTable;
-
-    @FindBy(xpath = "(//img[@alt = 'Alert ID'])[1]")
-    private WebElement firstAlertIdPopup;
+    @FindBy(xpath = "(//a[contains(@id,'AlertID')])[1]")
+    private WebElement firstAlertIcon;
 
     @FindBy(xpath = "//td[contains(@class, 'AlertsListPopUp_AlertIdentifier')]/a")
     private WebElement linkToAlertFromPopup;
@@ -54,8 +51,8 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
     @FindBy(xpath = "//input[@name='storeAlert'][@value='TRUE']//following-sibling::label[text()='Yes']")
     private WebElement storeAlertYes;
 
-    public static SingleLookupPage initSingleLookupPage() {
-        return new SingleLookupPage().get();
+    public static AdHocLookupPage initAdHocLookupPage() {
+        return new AdHocLookupPage().get();
     }
 
     public void selectDataSourceDropdown(String option) {
@@ -84,10 +81,9 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
         utils.chooseValueFromSelectDropdown(driver.findElement(xpath), value);
     }
 
-    public void openGeneratedAlert() {
-        waits.waitForElementVisibility(singleLookupResultsTable);
-        waits.waitForElementToBeClickableAndClick(firstAlertIdPopup);
-        waits.waitForElementToBeClickableAndClick(linkToAlertFromPopup);
+    public void openFirstGeneratedAlertPopUp() {
+        waits.waitForElementVisibility(resultsTable);
+        waits.waitForElementToBeClickableAndClick(firstAlertIcon);
     }
 
     public void changeDataSourceTo(String dataSourceName) {
@@ -189,5 +185,9 @@ public class SingleLookupPage extends CommonNetRevealPage<SingleLookupPage> {
             }
         }
         return false;
+    }
+
+    public boolean isAlertLinkVisibleOnListOfAlertsPopup() {
+        return utils.isElementPresent(linkToAlertFromPopup);
     }
 }
