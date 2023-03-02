@@ -5,6 +5,7 @@
 @NetRevealGenericPermissionsCdd
 @PRO_270_Alert_Status_Recommended_To_Pass_Assigned_Through_Customer_Alerts_All_Alerts
 @BHFSGEP-6914
+@BHFSGEP-6915
 @screenshot
 
 Feature: Project Specific - 270 - When Alert with status Recommended to Pass is Assigned through Customer Alerts > All Alerts
@@ -16,7 +17,7 @@ Feature: Project Specific - 270 - When Alert with status Recommended to Pass is 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alerts with id "<id>" and type "CDD - IDV" in status "Recommend to Pass" on All Alerts Page
+    And I am searching for alerts with id "<id>" and type "CDD - IDV" in status "<status>" on All Alerts Page
     And I wait here for: "2" seconds
     And I clear field with title: "Age in days From"
     And I clear field with title: "Age in days To"
@@ -39,7 +40,9 @@ Feature: Project Specific - 270 - When Alert with status Recommended to Pass is 
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I click element by text: "Assigned To"
+    And I wait for end of the processing
 
     Examples:
-      | user               | id      |
-      | test-cddsupervisor | CDDIDV% |
+      | user               | id      | status            |
+      | test-cddsupervisor | CDDIDV% | Recommend to Pass |
+      | test-cddsupervisor | CDDIDV% | Recommend to Fail |

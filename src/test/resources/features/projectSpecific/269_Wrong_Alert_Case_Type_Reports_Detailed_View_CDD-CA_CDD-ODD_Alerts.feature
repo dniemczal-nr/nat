@@ -28,8 +28,8 @@ Feature: Project Specific - 269 - Wrong Alert/Case Type in Reports Detailed View
     Examples:
       | user  | channel                   | data source | dimension    | metric          | graph      | alert type |
       | admin | CDD - Customer Acceptance | Alerts      | Alert Source | Count of Alerts | Chart: Bar | AML        |
-      | admin | CDD - Customer Acceptance | Cases       | Case Status  | Count of Cases  | Chart: Bar | CDD        |
+      | admin | CDD - Customer Acceptance | Cases       | Case Status  | Count of Cases  | Chart: Bar | Fraud      |
       | admin | CDD - ODD                 | Alerts      | Alert Source | Count of Alerts | Chart: Bar | AML        |
-      | admin | CDD - ODD                 | Cases       | Case Status  | Count of Cases  | Chart: Bar | CDD        |
+      | admin | CDD - ODD                 | Cases       | Case Status  | Count of Cases  | Chart: Bar | Fraud      |
       | admin | AML                       | Alerts      | Alert Source | Count of Alerts | Chart: Bar | AML        |
       | admin | AML                       | Cases       | Case Status  | Count of Cases  | Chart: Bar | Fraud      |
