@@ -33,10 +33,10 @@ Feature: Project Specific - 270 - When Alert with status Recommended to Pass is 
     And I select value: "Suspected - Alert to be referred for further investigation" from dropdown list with name: "REASON_CODE"
     And I click element by id: "Save"
     Then I see notification text: "There were validation errors" in: "ab-notification error"
-    And I enter value: "test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
+    When I enter value: "test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I click element by text: "Assigned To"
 
