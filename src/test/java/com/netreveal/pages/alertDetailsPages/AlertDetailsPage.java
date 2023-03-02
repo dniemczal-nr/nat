@@ -129,6 +129,15 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy (xpath = "//tr[contains(@id,'non4eyesrow2')]/td[6]")
     private WebElement statusAfterInAuditLog2;
 
+    @FindBy (xpath = "//input[contains(@id, 'userName')]")
+    private WebElement assignToUserNameField;
+
+    @FindBy (xpath = "//span[contains(@id, 'Search')]")
+    private WebElement searchButton;
+
+    @FindBy (xpath = "//a[contains(text(), 'admin lastname')]")
+    private WebElement adminUserSearchResultField;
+
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     /**
@@ -440,6 +449,16 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 commentInputEim.click();
                 commentInputEim.clear();
                 commentInputEim.sendKeys("Autotest comment");
+                break;
+            case "Assign to user and save":
+                waits.waitForElementToBeClickableAndClick(assignToUserNameField);
+                assignToUserNameField.clear();
+                assignToUserNameField.sendKeys("admin lastname");
+                waits.waitForElementToBeClickableAndClick(searchButton);
+                waits.waitForElementToBeClickableAndClick(adminUserSearchResultField);
+                waits.waitForElementToBeClickableAndClick(commentInputEim);
+                commentInputEim.clear();
+                commentInputEim.sendKeys("Autotest Comment");
                 break;
             default:
                 System.out.println(" ");
