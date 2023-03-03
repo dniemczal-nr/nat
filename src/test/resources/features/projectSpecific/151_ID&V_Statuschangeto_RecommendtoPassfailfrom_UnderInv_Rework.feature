@@ -17,8 +17,11 @@ Feature: Project Specific - 151 - Status change to Recommend to Pass/Fail from U
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I make sure that select view is set to "Generic" on All Alerts Page
-    And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
+    And I enter value: "CDDIDV%" to text field with ValueName: "ALERT_IDENTIFIER"
     And I click on supplementary attributes : "ab-section-divider"
+    And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "Under Investigation" from dropdown list with name: "STATUS_ID"
     And I clear field with title: "Age in days From"
     And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page

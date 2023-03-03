@@ -16,9 +16,9 @@ Feature: Project Specific - 244 - New QA flag field to be populated when an aler
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I am searching for alerts with id "<id>" and type "<doamain id>" in status "<status id>" on All Alerts Page
     And I clear field with title: "Age in days From"
     And I clear field with title: "Age in days To"
-    And I am searching for alerts with id "<id>" and type "<doamain id>" in status "<status id>" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I see link with text: "Alert QA: Key Actions"
     And I see text: "Close" in: "Alert QA: Key Actions"

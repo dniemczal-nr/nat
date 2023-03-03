@@ -22,8 +22,8 @@ Feature: Project Specific - 257 - WLM Alert workflow - Disprove action is availa
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
-    And I clear field with title: "Age in days From"
-    And I clear field with title: "Age in days To"
+    And I clear field with title: "Age in Days From"
+    And I clear field with title: "Age in Days To"
     And I am searching for all alerts on All Alerts Page
     And I wait here for: "2" seconds
     And I clear field with title: "Number of Matches From"
