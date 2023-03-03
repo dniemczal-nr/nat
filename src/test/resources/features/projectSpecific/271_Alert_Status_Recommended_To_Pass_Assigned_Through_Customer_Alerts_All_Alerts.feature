@@ -16,7 +16,7 @@ Feature: Project Specific - 271 - When Alert with status Recommended to Pass is 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alerts with id "<id>" and type "CDD - IDV" in status "Recommend to Fail" on All Alerts Page
+    And I am searching for alerts with id "<id>" and type "CDD - IDV" in status "Recommend to Pass" on All Alerts Page
     And I wait here for: "2" seconds
     And I clear field with title: "Age in days From"
     And I clear field with title: "Age in days To"

@@ -29,7 +29,7 @@ Feature: Project Specific - 259 - ID&V Workflows: Status change from Linked to C
     And I see value: "Link to New Case" in field: "textbutton left" in section name: "Closed-IDV Review Failed: Key Actions"
     When I click element by id: "BHFSIDV__uLinkToNewCase"
     And I select value: "Doubt Present" from dropdown list with name: "REASON_CODE"
-    And I enter value: "test" to text field with Id: "EIM_ReasonAndCommentEdit__EIM_Comment"
+    And I enter value: "test" to text field with Id: "EIM_ReasonAndCommentEdit_GetNextAlert_LinkAlToCase__EIM_Comment"
     And I click radio button with label: "Stay on this alert"
     And I click element by id: "Save"
     And I enter value: "Beast Create IDV Case" to text field with Id: "EIM_CreateCase_1__EIM_NameCreateCase"
