@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.*;
 import com.netreveal.support.DatabaseDataGetter;
 import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.TerminalCommandExecutor;
 import com.netreveal.support.SimpleSupport;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
@@ -24,6 +25,7 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataGetter databaseDataGetter;
+    private TerminalCommandExecutor terminalCommandExecutor;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -50,6 +52,16 @@ public class StepDefs {
         List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
         databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
         databaseDataGetter.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
+    }
+
+    @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
+            + "to generate new Real Time Alerts")
+    //FORBEASTCORE
+    public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(String messagesFile,
+                                                                                 String testingEnvironment) {
+        terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
+        terminalCommandExecutor.runCommand("cmd.exe /c (cd TestFiles/ExternalScripts) "
+                + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
     }
 
     @Then("^I am on the NetReveal LoginPage$")
@@ -141,4 +153,10 @@ public class StepDefs {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
     }
+
+    //@When("I test REST api")
+    //public void iTestRestApi() throws Exception {
+    //    TerminalCommandExecutor terminalCommandExecutor = new TerminalCommandExecutor();
+    //    terminalCommandExecutor.runCommand();
+    //}
 }
