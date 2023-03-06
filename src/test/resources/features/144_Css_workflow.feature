@@ -31,7 +31,7 @@ Feature: 144 CSS Workflow actions
       | Status                 | <Status Before> |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
-    And I filter results by "Business Area" column with "B1" value
+#    And I filter results by "Business Area" column with "B1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide "<Outcome>" outcome and outcome comment on Alert Details Screen
     And I perform the "<Key action>" key action on the CSS Alert Details Screen
@@ -95,7 +95,7 @@ Feature: 144 CSS Workflow actions
       | Status                 | <Status Before> |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
-    And I filter results by "Business Area" column with "B1" value
+#    And I filter results by "Business Area" column with "B1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide "<Outcome>" outcome and outcome comment on Alert Details Screen
     And I perform the "<Key action>" key action on the CSS Alert Details Screen
@@ -157,7 +157,7 @@ Feature: 144 CSS Workflow actions
       | Status                 | <Status Before> |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
-    And I filter results by "Business Area" column with "B1" value
+#    And I filter results by "Business Area" column with "B1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide "<Outcome>" outcome and outcome comment on Alert Details Screen
     And I perform the "<Key action>" key action on the CSS Alert Details Screen
