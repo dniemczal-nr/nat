@@ -39,6 +39,7 @@ Feature: Project Specific - 270 - When Alert with status Recommended to Pass is 
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I wait here for: "2" seconds
     And I click element by text: "Assigned To"
     And I wait for end of the processing
 

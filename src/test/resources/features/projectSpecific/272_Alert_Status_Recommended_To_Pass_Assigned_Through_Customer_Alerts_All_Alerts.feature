@@ -7,7 +7,7 @@
 @BHFSGEP-6916
 @screenshot
 
-Feature: Project Specific - 271 - When Alert with status Recommended to Pass is Assigned through Customer Alerts > All Alerts
+Feature: Project Specific - 272 - When Alert with status Recommended to Pass is Assigned through Customer Alerts > All Alerts
 
   Background:
     Given I open NetReveal Environment
@@ -23,12 +23,14 @@ Feature: Project Specific - 271 - When Alert with status Recommended to Pass is 
     And I click element by text: "Assigned To"
     And I select the first available link on customer All Alerts Page
     And I click on link with text: "Alerts"
+    And I clear field Alert Identifier
     And I select first alert checkbox on All Alerts Page
     And I hove over element with title: "Assign"
     And I click element by text: "Assign to me"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I wait here for: "2" seconds
     And I click element by text: "Assigned To"
     And I wait for end of the processing
 
