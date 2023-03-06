@@ -3,6 +3,7 @@
 
 @Css
 @CssUser
+@CssSanity
 @144
 @Sanity
 @Sanity144
@@ -45,6 +46,7 @@ Feature: 144 CSS Workflow actions
     And I log out
 
     @CssUser
+    @CssSanity
     @CssL1User
     @Sanity
     @Sanity144
@@ -72,6 +74,7 @@ Feature: 144 CSS Workflow actions
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
 
   @CssUser
+  @CssSanity
   @CssL2User
   @Sanity
   @Sanity144-1
@@ -109,6 +112,7 @@ Feature: 144 CSS Workflow actions
     And I log out
 
     @CssUser
+    @CssSanity
     @CssL2User
     @Sanity
     @Sanity144-1
@@ -134,6 +138,7 @@ Feature: 144 CSS Workflow actions
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
 
   @CssUser
+  @CssSanity
   @CssL3User
   @Sanity
   @Sanity144-2
@@ -173,6 +178,7 @@ Feature: 144 CSS Workflow actions
 # test data should be adjusted for role and groups visibility for succesfull and reliable results
 
     @CssUser
+    @CssSanity
     @CssL3User
     @Sanity
     @Sanity144-2
@@ -216,6 +222,7 @@ Feature: 144 CSS Workflow actions
       | L3 CSS Sanction Investigator | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
 
   @CssUser
+  @CssSanity
   @CssL3KycUser
   @Sanity
   @Sanity144-3
@@ -253,6 +260,7 @@ Feature: 144 CSS Workflow actions
     And I log out
 
     @CssL3KycUser
+    @CssSanity
     @Sanity
     @Sanity144-3
     @EBE000320-7071
