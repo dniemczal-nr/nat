@@ -117,25 +117,25 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//tr[contains(@id,'non4eyesrow2')]/td[2]")
     private WebElement actionInAuditLog2;
 
-    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow0')]/td[5]")
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow0')]/td[5]")
     private WebElement statusBeforeInAuditLog;
 
-    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow2')]/td[5]")
-    private WebElement statusBeforeInAuditLog2 ;
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow2')]/td[5]")
+    private WebElement statusBeforeInAuditLog2;
 
-    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow0')]/td[6]")
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow0')]/td[6]")
     private WebElement statusAfterInAuditLog;
 
-    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow2')]/td[6]")
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow2')]/td[6]")
     private WebElement statusAfterInAuditLog2;
 
-    @FindBy (xpath = "//input[contains(@id, 'userName')]")
+    @FindBy(xpath = "//input[contains(@id, 'userName')]")
     private WebElement assignToUserNameField;
 
-    @FindBy (xpath = "//span[contains(@id, 'Search')]")
+    @FindBy(xpath = "//span[contains(@id, 'Search')]")
     private WebElement searchButton;
 
-    @FindBy (xpath = "//a[contains(text(), 'admin lastname')]")
+    @FindBy(xpath = "//a[contains(text(), 'admin lastname')]")
     private WebElement adminUserSearchResultField;
 
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
@@ -500,5 +500,5 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             return true;
         }
         return false;
-        }
     }
+}
