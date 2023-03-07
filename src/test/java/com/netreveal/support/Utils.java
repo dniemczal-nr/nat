@@ -770,6 +770,13 @@ public class Utils extends BasePage<Utils> {
         waitForTableProcessingToFinish();
     }
 
+    public void filterResultsByCheckReasonColumnWithValue(String filterValue) {
+        waitForTableProcessingToFinish();
+        WebElement filter = driver.findElement(By.xpath("//a[contains(text(), '" + filterValue + "')][1]"));
+        filter.click();
+        waitForTableProcessingToFinish();
+    }
+
     public List<String> splitStringIntoListOfStrings(String stringToSplit, String regex) {
         return new ArrayList<>(Arrays.asList(stringToSplit.split(regex)));
     }

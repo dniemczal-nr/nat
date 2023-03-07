@@ -4503,6 +4503,12 @@ public class StepDefs {
         utils.filterResultsByColumnAndValue(columnName, filterValue);
     }
 
+    @When("^I filter results by Check Reason column with \"(.*)\" value$")
+    public void iFilterResultsByCheckReasonColumnWithValue(String filterValue) {
+        Utils utils = new Utils();
+        utils.filterResultsByCheckReasonColumnWithValue(filterValue);
+    }
+
     @When("^I perform \"(.*)\" action on CPL Requests screen$")
     public void iPerformActionOnCplRequestsScreen(String actionButton) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
@@ -6779,7 +6785,7 @@ public class StepDefs {
             DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
-        if (alertDetailsWlmSepaPage.getFirstRowComment().equals("Autotest comment")) {
+        if (alertDetailsWlmSepaPage.getFirstRowComment().contains("Autotest comment")) {
             assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
                     .getActionValueFromLatestAuditLogEntry());
             assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
