@@ -999,6 +999,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void switchToCssWatchlistManagerView() {
+        driver.manage().timeouts().implicitlyWait(3,TimeUnit.SECONDS);
         waits.waitForElementToBeClickableAndClick(viewMenuClickPoint);
         waits.waitForElementToBeClickableAndClick(cssWatchlistManager);
     }
