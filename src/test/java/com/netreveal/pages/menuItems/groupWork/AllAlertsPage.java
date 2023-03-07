@@ -233,6 +233,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id, 'ContextSwitch_Alert400')]")
     private WebElement cssWatchlistManager;
 
+    @FindBy(xpath = "//span[contains(@id, 'Item_ContextSwitch_Alert0')]")
+    private WebElement viewScreenType;
+
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
@@ -969,7 +972,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         return (messageId1 == messageId2 || messageType1 == messageType2 || dataSource1 == dataSource2);
     }
-    
+
     public int countInitSearchResults() {
         List<WebElement> alertResults =
                 driver.findElements(By.xpath("//table[contains(@id, 'WLM_AlertsSearchResults_interactive')]/tbody/tr"));
@@ -999,9 +1002,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void switchToCssWatchlistManagerView() {
-        driver.manage().timeouts().implicitlyWait(3,TimeUnit.SECONDS);
-        waits.waitForElementToBeClickableAndClick(viewMenuClickPoint);
-        waits.waitForElementToBeClickableAndClick(cssWatchlistManager);
+        String view = viewScreenType.getText();
+        if (!view.equals("View:CSS Watchlist Manager")) {
+            driver.manage().timeouts().implicitlyWait(2, TimeUnit.SECONDS);
+            waits.waitForElementToBeClickableAndClick(viewMenuClickPoint);
+            waits.waitForElementToBeClickableAndClick(cssWatchlistManager);
+        }
     }
 }
-
