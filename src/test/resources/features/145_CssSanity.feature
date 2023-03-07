@@ -91,7 +91,7 @@ Feature: 145 CSS Workflow Sanity actions
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
       | Created Between (From) | 01/01/2023      |
-      | Data Source            | Customer        |
+#      | Data Source            | Customer        |
       | Alert Source           | Batch           |
       | Type/Sub-Type          | Sanctions & PEP |
       | Active/Inactive        | Active          |

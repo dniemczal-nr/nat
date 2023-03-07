@@ -172,6 +172,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             case "NORDWLM_CSSSelectReasonAndComment_ConfirmEmail":
             case "WLM__SelectReasonAndComment_GetNext":
             case "NORDWLM_CSSSelectReasonMandatoryAndCommentMandatory_GetNext":
+            case "EIM_Alert_Assign":
                 alertDetailsPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
                 break;
             default:
