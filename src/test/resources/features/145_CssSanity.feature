@@ -186,7 +186,7 @@ Feature: 145 CSS Workflow Sanity actions
     @EbBE00320-7073
     @Batch
     Examples:
-      | User Role                    | Status Before               | Key action               | Outcome                          | Status After                | Action Comment Section   |
+      | User Role                    | Status Before | Key action | Outcome                          | Status After | Action Comment Section  |
             ##Request Information flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Request Information       | Request Information                                        | L3 Awaiting Information       | Comment without email    |
 #      | L3 CSS Sanction Investigator | L3 Awaiting Information         | Info Received             |                                                            | L3 Information Received       | Comment and save         |
@@ -208,7 +208,7 @@ Feature: 145 CSS Workflow Sanity actions
 #      | L3 CSS Sanction Investigator | L3 Restrict Instruction         | Restric Response Received |                                                            | L3 Restrict Response Received | Comment and save         |
 #      | L3 CSS Sanction Investigator | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
 #            #Close flow
-      | L3 CSS Sanction Investigator | L3 Pending                  | Close                    | Sanctions: Pass - False Positive | L3 Closed                   | Comment and save         |
+      | L3 CSS Sanction Investigator | L3 Pending    | Close      | Sanctions: Pass - False Positive | L3 Closed    | Comment and save        |
             #Request Review flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
 #    | L3 CSS Sanction Investigator     | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
@@ -217,7 +217,7 @@ Feature: 145 CSS Workflow Sanity actions
 #      | L3 CSS Sanction Investigator | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
 #      | L3 CSS Sanction Investigator | L3 Decline Response Received    | Confirm decline           |                                                            | L3 Decline Confirmed          | Comment with list choice |
             #Assign flow
-      | L3 CSS Sanction Investigator | L3 Pending                  | Assign                   | Assign                           | L3 Pending                  | Assign to user and save  |
+      | L3 CSS Sanction Investigator | L3 Pending    | Assign     | Request Information              | L3 Pending   | Assign to user and save |
             #Decline re-entry flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Decline Entry/Re-entry    | Decline - Prevention of Entry/ Re-entry                    | L3 Entry/Re-entry Declined    | Comment and save         |
 
@@ -267,7 +267,7 @@ Feature: 145 CSS Workflow Sanity actions
     @EbBE00320-7073
     @Batch
     Examples:
-      | User Role               | Status Before | Key action  | Outcome                           | Status After             | Action Comment Section   |
+      | User Role               | Status Before | Key action  | Outcome                           | Status After   | Action Comment Section   |
 #      | L3 CSS KYC Investigator | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-      | L3 CSS KYC Investigator | L3 Pending    | Permissible | KYC: Permissible - PEP Identified | L3 Permissible Exception | Comment with list choice |
-      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Pass - False Positive        | L3 Closed                | Comment and save         |
+      | L3 CSS KYC Investigator | L3 Pending    | Permissible | KYC: Permissible - PEP Identified | L3 Permissible | Comment with list choice |
+      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Pass - False Positive        | L3 Closed      | Comment and save         |
