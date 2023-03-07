@@ -84,7 +84,6 @@ Feature: 145 CSS Workflow Sanity actions
       | Status                 | <Status Before> |
     And I filter results by "Number of Matches From" column with "1" value
     And I filter results by "Number of Matches To" column with "1" value
-#    And I filter results by "Business Area" column with "B1" value
     And I open the first not locked alert from the search results list on All Alerts screen
     And I provide "<Outcome>" outcome and outcome comment on Alert Details Screen
     And I perform the "<Key action>" key action on the CSS Alert Details Screen
@@ -202,7 +201,7 @@ Feature: 145 CSS Workflow Sanity actions
     @EBE000320-7071
     @EbBE00320-7073
     @Batch
-#
+
   Scenario Outline: 145 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user
 
     When I log into NetReveal as "<User Role>"
