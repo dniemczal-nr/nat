@@ -457,9 +457,6 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 assignToUserNameField.sendKeys("admin lastname");
                 waits.waitForElementToBeClickableAndClick(searchButton);
                 waits.waitForElementToBeClickableAndClick(adminUserSearchResultField);
-                waits.waitForElementToBeClickableAndClick(commentInputEim);
-                commentInputEim.clear();
-                commentInputEim.sendKeys("Autotest Comment");
                 break;
             default:
                 System.out.println(" ");
