@@ -138,6 +138,9 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//a[contains(text(), 'admin lastname')]")
     private WebElement adminUserSearchResultField;
 
+    @FindBy(xpath = "//h1[contains(text(), 'Search EIM User')]")
+    private  WebElement searchEimUserTitle;
+
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     /**
@@ -425,26 +428,29 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
      * javadoc comment
      */
     public void actionCommentSectionAction(String action) {
-        waits.waitForElementVisibility(actionCommentSectionTitle);
         switch (action) {
             case "Comment without email":
+                waits.waitForElementVisibility(actionCommentSectionTitle);
                 waits.waitForElementToBeClickableAndClick(dontSendEmailCheckbox);
                 waits.waitForElementToBeClickableAndClick(commentInput);
                 commentInput.clear();
                 commentInput.sendKeys("Autotest comment");
                 break;
             case "Comment and save":
+                waits.waitForElementVisibility(actionCommentSectionTitle);
                 waits.waitForElementToBeClickableAndClick(commentInputEim);
                 commentInputEim.clear();
                 commentInputEim.sendKeys("Autotest comment");
                 break;
             case "Comment with list choice":
+                waits.waitForElementVisibility(actionCommentSectionTitle);
                 waits.waitForElementToBeClickableAndClick(onPepListCheckbox);
                 waits.waitForElementToBeClickableAndClick(commentInputEim);
                 commentInputEim.clear();
                 commentInputEim.sendKeys("Autotest comment");
                 break;
             case "Comment save and stay":
+                waits.waitForElementVisibility(actionCommentSectionTitle);
                 waits.waitForElementToBeClickableAndClick(stayOnTheAlertCheckbox);
                 stayOnTheAlertCheckbox.click();
                 commentInputEim.click();
@@ -452,6 +458,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 commentInputEim.sendKeys("Autotest comment");
                 break;
             case "Assign to user and save":
+                waits.waitForElementVisibility(searchEimUserTitle);
                 waits.waitForElementToBeClickableAndClick(assignToUserNameField);
                 assignToUserNameField.clear();
                 assignToUserNameField.sendKeys("admin lastname");
