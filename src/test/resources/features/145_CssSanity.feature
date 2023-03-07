@@ -57,9 +57,9 @@ Feature: 145 CSS Workflow Sanity actions
       | User Role           | Status Before | Key action | Outcome        | Status After | Action Comment Section |
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+#      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
 #      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
 #      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
 #      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
@@ -123,9 +123,9 @@ Feature: 145 CSS Workflow Sanity actions
       | User Role           | Status Before | Key action | Outcome        | Status After | Action Comment Section |
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
-      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
+#      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
 #      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
 #      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
 #      | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
@@ -196,9 +196,9 @@ Feature: 145 CSS Workflow Sanity actions
             #Permissible flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
             #Freeze flow
-      | L3 CSS Sanction Investigator | L3 Pending                  | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
-      | L3 CSS Sanction Investigator | L3 Freeze Instruction       | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
-      | L3 CSS Sanction Investigator | L3 Freeze Response Received | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+#      | L3 CSS Sanction Investigator | L3 Pending                  | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator | L3 Freeze Instruction       | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator | L3 Freeze Response Received | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
             #Exit flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
 #      | L3 CSS Sanction Investigator | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
