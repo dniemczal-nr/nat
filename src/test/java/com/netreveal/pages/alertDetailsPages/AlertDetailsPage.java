@@ -117,17 +117,29 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//tr[contains(@id,'non4eyesrow2')]/td[2]")
     private WebElement actionInAuditLog2;
 
-    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow0')]/td[5]")
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow0')]/td[5]")
     private WebElement statusBeforeInAuditLog;
 
-    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow2')]/td[5]")
-    private WebElement statusBeforeInAuditLog2 ;
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow2')]/td[5]")
+    private WebElement statusBeforeInAuditLog2;
 
-    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow0')]/td[6]")
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow0')]/td[6]")
     private WebElement statusAfterInAuditLog;
 
-    @FindBy (xpath = "//tr[contains(@id,'non4eyesrow2')]/td[6]")
+    @FindBy(xpath = "//tr[contains(@id,'non4eyesrow2')]/td[6]")
     private WebElement statusAfterInAuditLog2;
+
+    @FindBy(xpath = "//input[contains(@id, 'userName')]")
+    private WebElement assignToUserNameField;
+
+    @FindBy(xpath = "//span[contains(@id, 'Search')]")
+    private WebElement searchButton;
+
+    @FindBy(xpath = "//a[contains(text(), 'admin lastname')]")
+    private WebElement adminUserSearchResultField;
+
+    @FindBy(xpath = "//h1[contains(text(), 'Search EIM User')]")
+    private  WebElement searchEimUserTitle;
 
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
@@ -163,6 +175,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             case "NORDWLM_CSSSelectReasonAndComment_ConfirmEmail":
             case "WLM__SelectReasonAndComment_GetNext":
             case "NORDWLM_CSSSelectReasonMandatoryAndCommentMandatory_GetNext":
+            case "EIM_Alert_Assign":
+            case "WLMCSS__AlertSearch":
                 alertDetailsPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
                 break;
             default:
@@ -415,28 +429,42 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
      * javadoc comment
      */
     public void actionCommentSectionAction(String action) {
-        waits.waitForElementVisibility(actionCommentSectionTitle);
         switch (action) {
             case "Comment without email":
+                waits.waitForElementVisibility(actionCommentSectionTitle);
                 waits.waitForElementToBeClickableAndClick(dontSendEmailCheckbox);
                 waits.waitForElementToBeClickableAndClick(commentInput);
                 commentInput.clear();
                 commentInput.sendKeys("Autotest comment");
                 break;
             case "Comment and save":
+                waits.waitForElementVisibility(actionCommentSectionTitle);
                 waits.waitForElementToBeClickableAndClick(commentInputEim);
                 commentInputEim.clear();
                 commentInputEim.sendKeys("Autotest comment");
                 break;
             case "Comment with list choice":
+                waits.waitForElementVisibility(actionCommentSectionTitle);
                 waits.waitForElementToBeClickableAndClick(onPepListCheckbox);
                 waits.waitForElementToBeClickableAndClick(commentInputEim);
                 commentInputEim.clear();
                 commentInputEim.sendKeys("Autotest comment");
                 break;
             case "Comment save and stay":
+                waits.waitForElementVisibility(actionCommentSectionTitle);
                 waits.waitForElementToBeClickableAndClick(stayOnTheAlertCheckbox);
                 stayOnTheAlertCheckbox.click();
+                commentInputEim.click();
+                commentInputEim.clear();
+                commentInputEim.sendKeys("Autotest comment");
+                break;
+            case "Assign to user and save":
+                waits.waitForElementVisibility(searchEimUserTitle);
+                waits.waitForElementToBeClickableAndClick(assignToUserNameField);
+                assignToUserNameField.clear();
+                assignToUserNameField.sendKeys("admin lastname");
+                waits.waitForElementToBeClickableAndClick(searchButton);
+                waits.waitForElementToBeClickableAndClick(adminUserSearchResultField);
                 commentInputEim.click();
                 commentInputEim.clear();
                 commentInputEim.sendKeys("Autotest comment");
@@ -481,5 +509,5 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             return true;
         }
         return false;
-        }
     }
+}
