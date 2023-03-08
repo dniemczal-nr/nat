@@ -1,10 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.support.DatabaseDataGetter;
-import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.TerminalCommandExecutor;
-import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -154,9 +151,12 @@ public class StepDefs {
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
     }
 
-    //@When("I test REST api")
-    //public void iTestRestApi() throws Exception {
-    //    TerminalCommandExecutor terminalCommandExecutor = new TerminalCommandExecutor();
-    //    terminalCommandExecutor.runCommand();
-    //}
+    @Then("I send xml RT messages via REST API from file {string} and I assert that response is as expected")
+    public void iSendXmlRtMessagesViaRestApiFromFileAndIAssertThatResponseIsAsExpected(String messagesFilePath) {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        TestDataHandler testDataHandler = new TestDataHandler();
+        assertThat(testDataHandler.isRtMessagesProcessingResultAsExpected(
+                testDataHandler.getExpectedRtMessagesResults(messagesFilePath),
+                restApiOperations.sendRtMessagesFileViaRest(messagesFilePath))).isTrue();
+    }
 }
