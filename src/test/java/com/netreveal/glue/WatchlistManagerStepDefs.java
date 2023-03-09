@@ -37,7 +37,6 @@ public class WatchlistManagerStepDefs {
     public void iClickFirstAlertIconInResultTableOnAdHocLookupPage() {
         adHocLookupPage = adHocLookupPage.initAdHocLookupPage();
         adHocLookupPage.openFirstGeneratedAlertPopUp();
-
     }
 
     @When("I process values {string} storing alerts on Ad Hoc Lookup Page")

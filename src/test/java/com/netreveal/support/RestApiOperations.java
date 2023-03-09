@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.netreveal.pages.CommonNetRevealPage;
+import com.util.Config;
+import com.util.Constants;
 
 import java.io.*;
 import java.net.URI;
@@ -32,14 +34,12 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
     public String sendPostRequestToGetToken() {
 
-        String keys = "admin:secret";
-        String url = "http://rt.qa2.zurich.fs.caws.local:8080/netreveal/rest-external/oauth/"
-                + "token?grant_type=client_credentials";
+        String keys = Config.getRestApiLoginName() + ":" + Config.getRestApiPassword();
 
         String encodedKeys = Base64.getEncoder().encodeToString(keys.getBytes());
         HttpClient httpClient = HttpClient.newHttpClient();
 
-        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url))
+        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(Config.getRestApiUrlToGetToken()))
                 .headers("Content-Type", "application/x-www-form-urlencoded", "Authorization", "Basic " + encodedKeys)
                 .POST(HttpRequest.BodyPublishers.noBody()).build();
         HttpResponse<?> response = null;
@@ -56,10 +56,8 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     public String sendRequestToProcessRtMessage(String xmlMessage) {
         try {
             HttpClient httpClient = HttpClient.newHttpClient();
-            String url = "http://rt.qa2.zurich.fs.caws.local:8080/netreveal/rest-external/eim-services/"
-                    + "v1.0.0/servicesmanager/processMessage";
 
-            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url))
+            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(Config.getRestApiUrlToProcessRtMessage()))
                     .headers("Content-Type", "application/xml", "Authorization", "Bearer " + getToken())
                     .POST(HttpRequest.BodyPublishers.ofString(xmlMessage)).build();
 
@@ -98,5 +96,4 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         }
         return responseInfo;
     }
-
 }
