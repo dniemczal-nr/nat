@@ -368,7 +368,7 @@ Feature: 145 CSS Workflow Sanity actions
     When I switch to CSS Watchlist Manager view on All Alerts page
     And I provide and submit a search criteria on All Alerts screen:
       | field                  | value           |
-      | Alert ID               | WCB%            |
+      | Alert ID               | WCR%            |
       | Created Between (From) | 01/01/2023      |
       | Alert Source           | Real Time       |
       | Type/Sub-Type          | Sanctions & PEP |
