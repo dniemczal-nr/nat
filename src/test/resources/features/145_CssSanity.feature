@@ -320,7 +320,6 @@ Feature: 145 CSS Workflow Sanity actions
       | Data Source            | Customer        |
       | Alert Source           | Batch           |
       | Type/Sub-Type          | Sanctions & PEP |
-      | Check Reason           | css_g_pep_name  |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
     And I filter results by "Number of Matches From" column with "1" value
@@ -478,7 +477,6 @@ Feature: 145 CSS Workflow Sanity actions
       | Data Source            | Customer        |
       | Alert Source           | Real Time       |
       | Type/Sub-Type          | Sanctions & PEP |
-      | Check reason           | css_g_pep_name  |
       | Active/Inactive        | Active          |
       | Status                 | <Status Before> |
     And I filter results by "Number of Matches From" column with "1" value
