@@ -10,6 +10,13 @@ public class Alert {
     private String actionInAuditLog;
     private String actionNotInAuditLog;
 
+    private String matchScore;
+    private String subjectName;
+    private String subjectId;
+    private String listName;
+    private String checkName;
+    private String allMatchData;
+
     public Alert() {
     }
 
@@ -26,6 +33,21 @@ public class Alert {
         this.numberOfMatches = numberOfMatches;
         this.actionInAuditLog = actionInAuditLog;
         this.actionNotInAuditLog = actionNotInAuditLog;
+    }
+
+    public String getAllMatchData() {
+        return allMatchData;
+    }
+
+    public Alert(String id, String matchScore, String subjectName, String subjectId, String listName, String checkName,
+                 String allMatchData) {
+        this.id = id;
+        this.matchScore = matchScore;
+        this.subjectName = subjectName;
+        this.subjectId = subjectId;
+        this.listName = listName;
+        this.checkName = checkName;
+        this.allMatchData = allMatchData;
     }
 
     public String getId() {

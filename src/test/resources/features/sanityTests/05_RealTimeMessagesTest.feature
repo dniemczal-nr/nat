@@ -10,9 +10,10 @@ Feature: Send RT messages and check if alerts are generated as expected
 
   @NetRevealAlertFromRtMessage
   Scenario Outline: A test for NetReveal Login and Logout
-    When I log into NetReveal as "<user>"
-    Then I send xml RT messages via REST API from file "./TestFiles/ExternalScripts/testMessages.txt" and I assert that response is as expected
-    #When I am on Main Menu
+    When I send xml RT messages via REST API from file "./TestFiles/ExternalScripts/testMessages.txt" and store Response Info
+    And I get and store expected RT messages results from file "./TestFiles/ExternalScripts/testMessages.txt"
+    Then I assert that response to RT messages sent is as expected
+    When I get from DB and store list of alerts that have just been generated from RT messages
 
     Examples:
       | user  |

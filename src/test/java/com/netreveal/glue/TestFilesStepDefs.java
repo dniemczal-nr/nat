@@ -156,7 +156,7 @@ public class TestFilesStepDefs {
     //FORBEASTCORE
     public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
         netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
-        String currentDay = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery("CURRENTDAY").get(0);
+        String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
         System.out.println("CURRENTDAY: " + currentDay);
         utils.putVariable("CURRENTDAY", currentDay);
     }

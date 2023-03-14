@@ -55,7 +55,7 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
         }
     }
 
-    public ArrayList<String> getSingleColumnValuesExecutingSelectQuery(String columnName) {
+    public ArrayList<String> getSingleColumnValuesFromResultSet(String columnName) {
         ArrayList<String> resultList = new ArrayList<>();
         try {
             if (resultSet.isAfterLast()) {

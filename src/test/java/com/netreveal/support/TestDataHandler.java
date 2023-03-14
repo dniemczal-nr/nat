@@ -25,6 +25,7 @@ import javax.xml.xpath.XPathFactory;
 public class TestDataHandler {
 
     private static final Logger logger = LogManager.getLogger();
+    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
         NodeList list = xmlRootElement.getElementsByTagName(tagName);
@@ -188,38 +189,113 @@ public class TestDataHandler {
         return null;
     }
 
-    public Map<String, String> getExpectedRtMessagesResults(String fileName) {
-        Map<String, String> resultMap = new HashMap<>();
+    public Map<String, Map<String, String>> getAndStoreExpectedRtMessagesResultsFromFile(String fileName) {
+        Map<String, Map<String, String>> resultMap = new HashMap<>();
         try {
             List<String> allLines = Files.readAllLines(Paths.get(fileName));
 
             for (String xmlLine : allLines) {
                 if (xmlLine != null && !xmlLine.equals("")) {
+                    Map<String, String> selectedData = new HashMap<>();
+                    selectedData.put("delta_record_flag",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//delta_record_flag"));
+                    selectedData.put("subject_type",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_type"));
+                    selectedData.put("organization",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//organization"));
+                    selectedData.put("subject_pep_screen",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_pep_screen"));
+                    selectedData.put("subject_sanc_screen",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_sanc_screen"));
+                    selectedData.put("subject_advm_screen",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_advm_screen"));
+                    selectedData.put("subject_id",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_id"));
+                    selectedData.put("subject_name",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_name"));
+                    selectedData.put("subject_dob",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_dob"));
+                    selectedData.put("subject_nationality",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_nationality"));
+                    selectedData.put("subject_country_of_origin",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_country_of_origin"));
+                    selectedData.put("subject_country_of_residence",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_country_of_residence"));
+                    selectedData.put("subject_tax_number",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_tax_number"));
+                    selectedData.put("subject_policy_role_type",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_policy_role_type"));
+                    selectedData.put("expected_response",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//expected_response"));
+
                     resultMap.put(
-                            getElementTextFromXmlByXpath(xmlLine, "//Message/Id"),
-                            getElementTextFromXmlByXpath(getElementTextFromXmlByXpath(xmlLine, "//Message//Data"),
-                                    "//txn//expected_response"));
+                            getElementTextFromXmlByXpath(xmlLine, "//Message/Id"), selectedData);
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
+        scenarioDataContainer.putMapOfMaps("expectedRtMessagesResultsFromFile", resultMap);
         return resultMap;
     }
 
-    public boolean isRtMessagesProcessingResultAsExpected(Map<String, String> expectedResult,
-                                                          Map<String, Map<String, String>> result) {
+    public boolean isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
+                                                                Map<String, Map<String, String>> result) {
         boolean methodResult = true;
-        for (Map.Entry<String, String> entryOfExpectedResult : expectedResult.entrySet()) {
+        for (Map.Entry<String, Map<String, String>> entryOfExpectedResult : expectedResult.entrySet()) {
             String currentKey = entryOfExpectedResult.getKey();
-            String expectedValue = entryOfExpectedResult.getValue();
+            String expectedValue = entryOfExpectedResult.getValue().get("expected_response");
             String receivedValueForCurrentKey = result.get(currentKey).get("hitOrNot");
             if (!expectedValue.equals(receivedValueForCurrentKey)) {
                 methodResult = false;
-                logger.info("Response from REST API is not as expected for RT messageId: " + currentKey + " | >>>> expected: \""
+                logger.info("Response from REST API is not as expected for RT messageId: " + currentKey
+                        + " | >>>> expected: \""
                         + expectedValue + "\" BUT is \"" + receivedValueForCurrentKey + "\" <<<<");
             }
         }
         return methodResult;
+    }
+
+    public void getAndStoreListOfAtTransactionGroupIdsFromResponseInfo() {
+        List<String> atTransactionGroupIdList = new ArrayList<>();
+        for (Map.Entry<String, Map<String, String>> responseInfoEntry
+                : scenarioDataContainer.getMapOfMaps("responseInfo").entrySet()) {
+            atTransactionGroupIdList.add(responseInfoEntry.getValue().get("atTransactionGroupId"));
+        }
+        scenarioDataContainer.putList("atTransactionGroupIdList", atTransactionGroupIdList);
+    }
+
+    public boolean areGeneratedAlertsFromRtMessagesSavedInDbAsExpected() {
+        return false;
     }
 }

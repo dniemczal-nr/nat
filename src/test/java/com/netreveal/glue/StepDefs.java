@@ -8,6 +8,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -23,6 +24,7 @@ public class StepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataGetter databaseDataGetter;
     private TerminalCommandExecutor terminalCommandExecutor;
+    private TestDataHandler testDataHandler;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -55,7 +57,7 @@ public class StepDefs {
             + "to generate new Real Time Alerts")
     //FORBEASTCORE
     public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(String messagesFile,
-                                                                                 String testingEnvironment) {
+                                                                                                  String testingEnvironment) {
         terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
         terminalCommandExecutor.runCommand("cmd.exe /c (cd TestFiles/ExternalScripts) "
                 + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
@@ -151,12 +153,41 @@ public class StepDefs {
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
     }
 
-    @Then("I send xml RT messages via REST API from file {string} and I assert that response is as expected")
-    public void iSendXmlRtMessagesViaRestApiFromFileAndIAssertThatResponseIsAsExpected(String messagesFilePath) {
+    @When("I send xml RT messages via REST API from file {string} and store Response Info")
+    public void iSendXmlRtMessagesViaRestApiFromFileToGenerateRealTimeAlerts(String messagesFilePath) {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
-        TestDataHandler testDataHandler = new TestDataHandler();
-        assertThat(testDataHandler.isRtMessagesProcessingResultAsExpected(
-                testDataHandler.getExpectedRtMessagesResults(messagesFilePath),
-                restApiOperations.sendRtMessagesFileViaRest(messagesFilePath))).isTrue();
+        restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
     }
+
+    @When("I get and store expected RT messages results from file {string}")
+    public void iGetAndStoreExpectedRtMessagesResultsFromFile(String messagesFilePath) {
+        TestDataHandler testDataHandler = new TestDataHandler();
+        testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile(messagesFilePath);
+    }
+
+    @When("I get from DB and store list of alerts that have just been generated from RT messages")
+    public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
+        testDataHandler = new TestDataHandler();
+        testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();
+        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
+        databaseDataGetter.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(
+                scenarioDataContainer.getList("atTransactionGroupIdList"));
+    }
+
+    @Then("I assert that response to RT messages sent is as expected")
+    public void iSendXmlRtMessagesViaRestApiFromFileAndIAssertThatResponseIsAsExpected(String messagesFilePath) {
+        TestDataHandler testDataHandler = new TestDataHandler();
+        assertThat(testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
+                scenarioDataContainer.getMapOfMaps("expectedRtMessagesResultsFromFile"),
+                scenarioDataContainer.getMapOfMaps("responseInfo"))).isTrue();
+    }
+
+    //@Then("I assert that alerts created from file {} have proper parameters in DB")
+    //public void iTest() {
+    //    databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
+    //    List<String> list = new ArrayList<>();
+    //    list.add("423410188444241920");
+    //    list.add("423423542961377281");
+    //    databaseDataGetter.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(list);
+    //}
 }
