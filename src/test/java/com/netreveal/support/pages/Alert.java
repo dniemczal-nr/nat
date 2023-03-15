@@ -3,7 +3,7 @@ package com.netreveal.support.pages;
 //FORBEASTCORE
 public class Alert {
 
-    private String id;
+    private String alertId;
     private String status;
     private String numberOfMatches;
     private String typeSubType;
@@ -20,15 +20,15 @@ public class Alert {
     public Alert() {
     }
 
-    public Alert(String id, String status, String numberOfMatches) {
-        this.id = id;
+    public Alert(String alertId, String status, String numberOfMatches) {
+        this.alertId = alertId;
         this.status = status;
         this.numberOfMatches = numberOfMatches;
     }
 
-    public Alert(String id, String status, String numberOfMatches, String actionInAuditLog,
+    public Alert(String alertId, String status, String numberOfMatches, String actionInAuditLog,
                  String actionNotInAuditLog) {
-        this.id = id;
+        this.alertId = alertId;
         this.status = status;
         this.numberOfMatches = numberOfMatches;
         this.actionInAuditLog = actionInAuditLog;
@@ -39,9 +39,9 @@ public class Alert {
         return allMatchData;
     }
 
-    public Alert(String id, String matchScore, String subjectName, String subjectId, String listName, String checkName,
-                 String allMatchData) {
-        this.id = id;
+    public Alert(String alertId, String matchScore, String subjectName, String subjectId, String listName,
+                 String checkName, String allMatchData) {
+        this.alertId = alertId;
         this.matchScore = matchScore;
         this.subjectName = subjectName;
         this.subjectId = subjectId;
@@ -50,8 +50,8 @@ public class Alert {
         this.allMatchData = allMatchData;
     }
 
-    public String getId() {
-        return id;
+    public String getAlertId() {
+        return alertId;
     }
 
     public String getStatus() {
@@ -74,8 +74,28 @@ public class Alert {
         return actionNotInAuditLog;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public String getMatchScore() {
+        return matchScore;
+    }
+
+    public String getSubjectName() {
+        return subjectName;
+    }
+
+    public String getSubjectId() {
+        return subjectId;
+    }
+
+    public String getListName() {
+        return listName;
+    }
+
+    public String getCheckName() {
+        return checkName;
+    }
+
+    public void setAlertId(String alertId) {
+        this.alertId = alertId;
     }
 
     public void setStatus(String status) {
@@ -101,7 +121,7 @@ public class Alert {
     public void setValues(String field, String value) {
         switch (field) {
             case "Id":
-                id = value;
+                alertId = value;
                 break;
             case "Status":
                 status = value;

@@ -8,7 +8,6 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -56,8 +55,9 @@ public class StepDefs {
     @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
             + "to generate new Real Time Alerts")
     //FORBEASTCORE
-    public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(String messagesFile,
-                                                                                                  String testingEnvironment) {
+    public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(
+            String messagesFile,
+            String testingEnvironment) {
         terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
         terminalCommandExecutor.runCommand("cmd.exe /c (cd TestFiles/ExternalScripts) "
                 + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
@@ -154,7 +154,7 @@ public class StepDefs {
     }
 
     @When("I send xml RT messages via REST API from file {string} and store Response Info")
-    public void iSendXmlRtMessagesViaRestApiFromFileToGenerateRealTimeAlerts(String messagesFilePath) {
+    public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFilePath) {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
         restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
     }
@@ -167,6 +167,7 @@ public class StepDefs {
 
     @When("I get from DB and store list of alerts that have just been generated from RT messages")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
         testDataHandler = new TestDataHandler();
         testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();
         databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
@@ -175,19 +176,17 @@ public class StepDefs {
     }
 
     @Then("I assert that response to RT messages sent is as expected")
-    public void iSendXmlRtMessagesViaRestApiFromFileAndIAssertThatResponseIsAsExpected(String messagesFilePath) {
+    public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
         TestDataHandler testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
                 scenarioDataContainer.getMapOfMaps("expectedRtMessagesResultsFromFile"),
                 scenarioDataContainer.getMapOfMaps("responseInfo"))).isTrue();
     }
 
-    //@Then("I assert that alerts created from file {} have proper parameters in DB")
-    //public void iTest() {
-    //    databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-    //    List<String> list = new ArrayList<>();
-    //    list.add("423410188444241920");
-    //    list.add("423423542961377281");
-    //    databaseDataGetter.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(list);
-    //}
+    @Then("I assert that selected data for generated RT alert in DB are the same as those in XML RT message sent")
+    public void iAssertThatSelectedDataForGeneratedRtAlertInDbAreTheSameAsThoseInXmlRtMessageSent() {
+        testDataHandler = new TestDataHandler();
+        assertThat(testDataHandler.areGeneratedAlertsFromRtMessagesSavedInDbAsExpected()).isTrue();
+    }
 }

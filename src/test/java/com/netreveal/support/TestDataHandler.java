@@ -1,5 +1,6 @@
 package com.netreveal.support;
 
+import com.netreveal.support.pages.Alert;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.w3c.dom.Document;
@@ -296,6 +297,34 @@ public class TestDataHandler {
     }
 
     public boolean areGeneratedAlertsFromRtMessagesSavedInDbAsExpected() {
-        return false;
+        List<Alert> generatedAlertsDataFromDb = scenarioDataContainer.getAlerts();
+        Map<String, Map<String, String>> expectedDataFromXmlRtMessage = scenarioDataContainer
+                .getMapOfMaps("expectedRtMessagesResultsFromFile");
+        boolean result = true;
+        if (generatedAlertsDataFromDb.size() == expectedDataFromXmlRtMessage.size()) {
+            for (Alert alert : generatedAlertsDataFromDb) {
+                String currentSubjectId = alert.getSubjectId();
+
+                String sourceXmlSubjectName = expectedDataFromXmlRtMessage.get(currentSubjectId)
+                        .get("subject_name");
+                String dbSubjectName = alert.getSubjectName();
+                String sourceXmlSubjectTaxNumber = expectedDataFromXmlRtMessage.get(currentSubjectId)
+                        .get("subject_tax_number");
+                String dbAllMatchData = alert.getAllMatchData();
+                String sourceXmlDeltaRecordFlag = expectedDataFromXmlRtMessage.get(currentSubjectId)
+                        .get("delta_record_flag");
+                String dbCheckName = alert.getCheckName();
+
+                result = sourceXmlSubjectName.equals(dbSubjectName) && result;
+                result = dbAllMatchData.contains(sourceXmlSubjectTaxNumber) && result;
+                result = ((sourceXmlDeltaRecordFlag.equalsIgnoreCase("Y")
+                        && dbCheckName.toLowerCase().contains("delta"))
+                        || (sourceXmlDeltaRecordFlag.equalsIgnoreCase("N")
+                        && !dbCheckName.toLowerCase().contains("delta"))) && result;
+            }
+        } else {
+            logger.error("List of alerts from DB has different size than amount of RT messages in XML file");
+        }
+        return result;
     }
 }

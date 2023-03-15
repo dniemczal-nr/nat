@@ -91,8 +91,8 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
 
         String conditions = "";
-        conditions = phantomAlert.getId() != null ? conditions + " and alert_identifier = '"
-                + phantomAlert.getId() + "'\n" : conditions;
+        conditions = phantomAlert.getAlertId() != null ? conditions + " and alert_identifier = '"
+                + phantomAlert.getAlertId() + "'\n" : conditions;
         conditions = phantomAlert.getStatus() != null ? conditions + " and ws.name = '"
                 + phantomAlert.getStatus() + "'\n" : conditions;
         conditions = phantomAlert.getNumberOfMatches() != null ? conditions + " and wl_counts = "
@@ -136,7 +136,7 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
             alertList.add(new Alert(alertIdList.get(i), statusesList.get(i), numberOfMatchesList.get(i)));
         }
 
-        String alertId = alertList.size() > 0 ? alertList.get(0).getId() : "ALERT NOT FOUND";
+        String alertId = alertList.size() > 0 ? alertList.get(0).getAlertId() : "ALERT NOT FOUND";
         logger.info("--- ALERT ID THAT WAS FOUND: " + alertId + " ----");
         scenarioDataContainer.putValue("alertId", alertId);
     }
