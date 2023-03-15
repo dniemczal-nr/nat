@@ -1,25 +1,30 @@
 package com.netreveal.support;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Scanner;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.*;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.xpath.XPath;
+import javax.xml.xpath.XPathConstants;
+import javax.xml.xpath.XPathExpressionException;
+import javax.xml.xpath.XPathFactory;
 
-public class TestFilesSupplier {
+//FORBEASTCORE
+public class TestDataHandler {
+
+    private static final Logger logger = LogManager.getLogger();
 
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
         NodeList list = xmlRootElement.getElementsByTagName(tagName);
@@ -161,5 +166,60 @@ public class TestFilesSupplier {
         } else {
             System.out.println("Failed to delete the file.");
         }
+    }
+
+    public String getElementTextFromXmlByXpath(String xmlData, String xpath) {
+        try {
+            DocumentBuilderFactory factory =
+                    DocumentBuilderFactory.newInstance();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+
+            StringBuilder xmlStringBuilder = new StringBuilder();
+            xmlStringBuilder.append("<?xml version = \"1.0\"?> <class> </class>");
+            ByteArrayInputStream input = new ByteArrayInputStream(
+                    xmlData.getBytes("UTF-8"));
+
+            Document doc = builder.parse(input);
+            XPath xPath = XPathFactory.newInstance().newXPath();
+            return (String) xPath.compile(xpath).evaluate(doc, XPathConstants.STRING);
+        } catch (ParserConfigurationException | IOException | SAXException | XPathExpressionException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public Map<String, String> getExpectedRtMessagesResults(String fileName) {
+        Map<String, String> resultMap = new HashMap<>();
+        try {
+            List<String> allLines = Files.readAllLines(Paths.get(fileName));
+
+            for (String xmlLine : allLines) {
+                if (xmlLine != null && !xmlLine.equals("")) {
+                    resultMap.put(
+                            getElementTextFromXmlByXpath(xmlLine, "//Message/Id"),
+                            getElementTextFromXmlByXpath(getElementTextFromXmlByXpath(xmlLine, "//Message//Data"),
+                                    "//txn//expected_response"));
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return resultMap;
+    }
+
+    public boolean isRtMessagesProcessingResultAsExpected(Map<String, String> expectedResult,
+                                                          Map<String, Map<String, String>> result) {
+        boolean methodResult = true;
+        for (Map.Entry<String, String> entryOfExpectedResult : expectedResult.entrySet()) {
+            String currentKey = entryOfExpectedResult.getKey();
+            String expectedValue = entryOfExpectedResult.getValue();
+            String receivedValueForCurrentKey = result.get(currentKey).get("hitOrNot");
+            if (!expectedValue.equals(receivedValueForCurrentKey)) {
+                methodResult = false;
+                logger.info("Response from REST API is not as expected for RT messageId: " + currentKey + " | >>>> expected: \""
+                        + expectedValue + "\" BUT is \"" + receivedValueForCurrentKey + "\" <<<<");
+            }
+        }
+        return methodResult;
     }
 }

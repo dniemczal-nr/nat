@@ -1,9 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.support.DatabaseDataGetter;
-import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -24,6 +22,7 @@ public class StepDefs {
     private SimpleSupport simpleSupport;
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataGetter databaseDataGetter;
+    private TerminalCommandExecutor terminalCommandExecutor;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
@@ -50,6 +49,16 @@ public class StepDefs {
         List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
         databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
         databaseDataGetter.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
+    }
+
+    @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
+            + "to generate new Real Time Alerts")
+    //FORBEASTCORE
+    public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(String messagesFile,
+                                                                                 String testingEnvironment) {
+        terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
+        terminalCommandExecutor.runCommand("cmd.exe /c (cd TestFiles/ExternalScripts) "
+                + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
     }
 
     @Then("^I am on the NetReveal LoginPage$")
@@ -140,5 +149,14 @@ public class StepDefs {
     public void iAmNotAbleToAccessAllCasesAsBusinessGroupAccessedFromAHomePage() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
+    }
+
+    @Then("I send xml RT messages via REST API from file {string} and I assert that response is as expected")
+    public void iSendXmlRtMessagesViaRestApiFromFileAndIAssertThatResponseIsAsExpected(String messagesFilePath) {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        TestDataHandler testDataHandler = new TestDataHandler();
+        assertThat(testDataHandler.isRtMessagesProcessingResultAsExpected(
+                testDataHandler.getExpectedRtMessagesResults(messagesFilePath),
+                restApiOperations.sendRtMessagesFileViaRest(messagesFilePath))).isTrue();
     }
 }

@@ -16,7 +16,7 @@ public class TestFilesStepDefs {
     private Utils utils = new Utils();
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
-    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
+    private TestDataHandler testDataHandler = new TestDataHandler();
 
 
     @Given("I set connection with BATCH server")
@@ -42,14 +42,14 @@ public class TestFilesStepDefs {
 
     @When("I put test file {string} with Entity Type {} into a waiting folder")
     public void iPutTestFileWithEntityTypeIntoWaitingFolder(String fileName, EntityType entity) {
-        String testFileLocalPath = testFilesSupplier.getEntityTypeTestFile(entity, fileName).getPath();
+        String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entity, fileName).getPath();
         remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }
 
     @When("I put new created EntityType {} test file into a waiting folder")
     public void iPutNewCreatedTestFileIntoWaitingFolder(EntityType entityType) {
-        String testFileLocalPath = testFilesSupplier.getEntityTypeTestFile(entityType,
+        String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
                 utils.getVariable("NEW_TEST_FILE_NAME")).getPath();
         remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
@@ -89,26 +89,26 @@ public class TestFilesStepDefs {
     @When("I get & store {string} column value from a test file {string} with EntityType {}")
     public void iGetAndStoreColumnValueFromATestFileWithEntityType(String columnName, String fileName,
                                                                   EntityType entityType) {
-        utils.putVariable(columnName, testFilesSupplier.getColumnValueFromTestFile(entityType, fileName,
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFile(entityType, fileName,
                 columnName));
     }
 
     @When("I get & store {string} column value from new created test file with EntityType {}")
     public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, EntityType entityType) {
-        utils.putVariable(columnName, testFilesSupplier.getColumnValueFromTestFile(entityType,
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFile(entityType,
                 utils.getVariable("NEW_TEST_FILE_NAME"), columnName));
     }
 
     @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
     public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
-        String outputFileName = testFilesSupplier.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
+        String outputFileName = testDataHandler.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
         utils.putVariable("NEW_TEST_FILE_NAME", outputFileName);
-        testFilesSupplier.copyTestFileChangingSpecifiedColumnValue(entityType, entityType.getDefaultTestFileName(),
+        testDataHandler.copyTestFileChangingSpecifiedColumnValue(entityType, entityType.getDefaultTestFileName(),
                 outputFileName, "CustomerSourceRefId",
-                testFilesSupplier.generateRandomCustomerId());
-        testFilesSupplier.copyTestFileChangingSpecifiedColumnValue(entityType, outputFileName,
+                testDataHandler.generateRandomCustomerId());
+        testDataHandler.copyTestFileChangingSpecifiedColumnValue(entityType, outputFileName,
                 outputFileName, "CustomerSourceUniqueId",
-                testFilesSupplier.generateRandomCustomerId());
+                testDataHandler.generateRandomCustomerId());
     }
 
     @When("I search for an Alert related with stored {string} value in {int} attempts")
@@ -164,13 +164,13 @@ public class TestFilesStepDefs {
     @When("I put new date in endofday file on BATCH server")
     public void iPutNewDateInEndofdayFileOnBatchServer() {
         String filePath = Config.getBeastTestFilesFolderPath();
-        testFilesSupplier.createNewFile(filePath,"endofday.txt", utils.getVariable("CURRENTDAY"));
+        testDataHandler.createNewFile(filePath,"endofday.txt", utils.getVariable("CURRENTDAY"));
         remoteServerConnection.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
     }
 
     @Then("I remove new created EntityType {} test file")
     public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
-        testFilesSupplier.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("NEW_TEST_FILE_NAME"));
+        testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("NEW_TEST_FILE_NAME"));
     }
 }
