@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!--
-  Unpublished Work © 2021 Detica Solutions Limited (Ireland). All rights Reserved.
+  /* Copyright © BAE Systems plc 2021 */
 -->
 <rffilespec comments="filespec_CUSTOMERS.xml" name="filespec_CUSTOMERS.xml">
 	<lineskip-begin>0</lineskip-begin>
@@ -110,5 +110,14 @@
 	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="BusinessClassificationCode" fixedlength="false"/>
 	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="BusinessClassificationSystem" fixedlength="false"/>
 	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="CustomerChannelRemoteFlag" fixedlength="false"/>
-	<rfrecordspec datatype="TEXT" fieldDelimiter="" fieldname="AdverseMediaFlag" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="AdverseMediaFlag" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="PolicyRoleType" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="NationalId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="PassportId" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="UnderwriterName" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="SmartCompanyReference" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="SmartEmployeeReference" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="SmartPlanNumber" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="|" fieldname="SmartFreezoneNumber" fixedlength="false"/>
+	<rfrecordspec datatype="TEXT" fieldDelimiter="" fieldname="CifName" fixedlength="false"/>
 </rffilespec>

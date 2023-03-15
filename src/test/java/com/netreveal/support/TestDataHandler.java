@@ -327,4 +327,10 @@ public class TestDataHandler {
         }
         return result;
     }
+
+    public boolean areGeneratedAlertsInBatchProcessSavedInDbAsExpected() {
+        LinkedHashMap<String, String> sourceXmlCustomersFile = mapSpecFileColumnNamesWithTestFileData(
+                EntityType.CUSTOMER, "01_CUSTOMERS_$CountryCode$_YYYYMMDD.txt");
+        return false;
+    }
 }

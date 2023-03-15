@@ -2,14 +2,10 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.support.*;
-import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
-
-import java.util.List;
-import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -20,47 +16,10 @@ public class StepDefs {
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
-    private ScenarioDataContainer scenarioDataContainer;
-    private DatabaseDataGetter databaseDataGetter;
-    private TerminalCommandExecutor terminalCommandExecutor;
-    private TestDataHandler testDataHandler;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.open(getLoginURL());
-    }
-
-    @Given("I get and store NetReveal users data from DB")
-    //FORBEASTCORE
-    public void iGetAndStoreNetRevealUsersDataFromDb() {
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.storeAllUsersData();
-    }
-
-    @Given("I get and store example WLM alerts from DB")
-    //FORBEASTCORE
-    public void iGetAndStoreExampleWlmAlertsFromDb() {
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.storeExampleWlmAlertsData();
-    }
-
-    @When("I search in DB and store an Alert Id that meets the following conditions:")
-    //FORBEASTCORE
-    public void iSearchInDbAndStoreAlertsThatMeetsTheFollowingConditions(DataTable dataTable) {
-        List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
-    }
-
-    @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
-            + "to generate new Real Time Alerts")
-    //FORBEASTCORE
-    public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(
-            String messagesFile,
-            String testingEnvironment) {
-        terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
-        terminalCommandExecutor.runCommand("cmd.exe /c (cd TestFiles/ExternalScripts) "
-                + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
     }
 
     @Then("^I am on the NetReveal LoginPage$")
@@ -151,42 +110,5 @@ public class StepDefs {
     public void iAmNotAbleToAccessAllCasesAsBusinessGroupAccessedFromAHomePage() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
-    }
-
-    @When("I send xml RT messages via REST API from file {string} and store Response Info")
-    public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFilePath) {
-        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
-        restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
-    }
-
-    @When("I get and store expected RT messages results from file {string}")
-    public void iGetAndStoreExpectedRtMessagesResultsFromFile(String messagesFilePath) {
-        TestDataHandler testDataHandler = new TestDataHandler();
-        testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile(messagesFilePath);
-    }
-
-    @When("I get from DB and store list of alerts that have just been generated from RT messages")
-    public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
-        scenarioDataContainer = ScenarioDataContainer.getInstance();
-        testDataHandler = new TestDataHandler();
-        testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(
-                scenarioDataContainer.getList("atTransactionGroupIdList"));
-    }
-
-    @Then("I assert that response to RT messages sent is as expected")
-    public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
-        scenarioDataContainer = ScenarioDataContainer.getInstance();
-        TestDataHandler testDataHandler = new TestDataHandler();
-        assertThat(testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
-                scenarioDataContainer.getMapOfMaps("expectedRtMessagesResultsFromFile"),
-                scenarioDataContainer.getMapOfMaps("responseInfo"))).isTrue();
-    }
-
-    @Then("I assert that selected data for generated RT alert in DB are the same as those in XML RT message sent")
-    public void iAssertThatSelectedDataForGeneratedRtAlertInDbAreTheSameAsThoseInXmlRtMessageSent() {
-        testDataHandler = new TestDataHandler();
-        assertThat(testDataHandler.areGeneratedAlertsFromRtMessagesSavedInDbAsExpected()).isTrue();
     }
 }

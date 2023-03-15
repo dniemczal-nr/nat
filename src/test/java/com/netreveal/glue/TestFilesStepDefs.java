@@ -8,6 +8,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import static com.google.common.truth.Truth.assertThat;
+
 public class TestFilesStepDefs {
 
     private AllAlertsPage allAlertsPage;
@@ -17,6 +19,8 @@ public class TestFilesStepDefs {
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private TestDataHandler testDataHandler = new TestDataHandler();
+    private ScenarioDataContainer scenarioDataContainer;
+    private DatabaseDataGetter databaseDataGetter;
 
 
     @Given("I set connection with BATCH server")
@@ -172,5 +176,19 @@ public class TestFilesStepDefs {
     @Then("I remove new created EntityType {} test file")
     public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
         testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("NEW_TEST_FILE_NAME"));
+    }
+
+    //FORBEASTCORE
+    @When("I get and store expected RT messages results from file {string}")
+    public void iGetAndStoreExpectedRtMessagesResultsFromFile(String messagesFilePath) {
+        TestDataHandler testDataHandler = new TestDataHandler();
+        testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile(messagesFilePath);
+    }
+
+    //FORBEASTCORE
+    @Then("I assert that selected data for generated RT alert in DB are the same as those in XML RT message sent")
+    public void iAssertThatSelectedDataForGeneratedRtAlertInDbAreTheSameAsThoseInXmlRtMessageSent() {
+        testDataHandler = new TestDataHandler();
+        assertThat(testDataHandler.areGeneratedAlertsFromRtMessagesSavedInDbAsExpected()).isTrue();
     }
 }

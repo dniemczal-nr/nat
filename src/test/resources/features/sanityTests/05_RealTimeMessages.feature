@@ -9,7 +9,7 @@ Feature: Send RT messages and check if alerts are generated as expected
     Given I open NetReveal Environment
 
   @NetRevealAlertFromRtMessage
-  Scenario Outline: A test for NetReveal Login and Logout
+  Scenario Outline: A test to check if RT messages sent are properly processed to generate alerts
     When I send xml RT messages via REST API from file "./TestFiles/ExternalScripts/testMessages.txt" and store Response Info
     And I get and store expected RT messages results from file "./TestFiles/ExternalScripts/testMessages.txt"
     Then I assert that response to RT messages sent is as expected
