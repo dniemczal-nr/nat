@@ -1,4 +1,4 @@
-#mvn clean verify -Dcucumber.filter.tags="@Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@NetRevealAlertFromBatch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetReveal
 @NetRevealSanity
@@ -11,8 +11,8 @@ Feature: Check if Batch alerts were generated as expected
   @NetRevealAlertFromBatch
   Scenario Outline: A test to check if Batch alerts are properly generated
     When I log into NetReveal as "<user>"
-    And I test
-    #I ll get data from CUSTOMER file to check alerts in DB
+    And I assert that selected data for generated Batch alert in the DB is the same as that in the XML CUSTOMER file "01_CUSTOMERS_$CountryCode$_YYYYMMDD.txt"
+
     Examples:
       | user  |
       | admin |

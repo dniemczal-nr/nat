@@ -10,6 +10,7 @@ import io.cucumber.java.en.When;
 
 import static com.google.common.truth.Truth.assertThat;
 
+//FORBEASTCORE
 public class TestFilesStepDefs {
 
     private AllAlertsPage allAlertsPage;
@@ -180,14 +181,12 @@ public class TestFilesStepDefs {
         testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("NEW_TEST_FILE_NAME"));
     }
 
-    //FORBEASTCORE
     @When("I get and store expected RT messages results from file {string}")
     public void iGetAndStoreExpectedRtMessagesResultsFromFile(String messagesFilePath) {
         TestDataHandler testDataHandler = new TestDataHandler();
         testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile(messagesFilePath);
     }
 
-    //FORBEASTCORE
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent")
     public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent() {
         testDataHandler = new TestDataHandler();
@@ -195,10 +194,10 @@ public class TestFilesStepDefs {
     }
 
     @Then("I assert that selected data for generated Batch alert"
-            + "in the DB is the same as that in the XML CUSTOMER file {string}")
+            + " in the DB is the same as that in the XML CUSTOMER file {string}")
     public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInXmlCustomerFile(
             String customerFileName) {
         testDataHandler = new TestDataHandler();
-        testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName);
+        assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName)).isTrue();
     }
 }
