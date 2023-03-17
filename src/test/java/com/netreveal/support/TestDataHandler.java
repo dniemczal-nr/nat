@@ -48,35 +48,50 @@ public class TestDataHandler {
         }
     }
 
-    public String[] readEntityTypeTestFile(EntityType entityType, String fileName) {
+    public LinkedHashMap<String, String[]> readEntityTypeTestFile(EntityType entityType, String fileName) {
         File file = getEntityTypeTestFile(entityType, fileName);
+        LinkedHashMap<String, String[]> resultMap = new LinkedHashMap<>();
         Scanner myReader = null;
         try {
             myReader = new Scanner(file);
-            String firstRow = myReader.nextLine();
-            return firstRow.split("\\|", -1);
+            int i = 0;
+            while (myReader.hasNext()) {
+                String[] rowData = myReader.nextLine().split("\\|", -1);
+                resultMap.put(String.valueOf(i++), rowData);
+            }
+            return resultMap;
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
         }
     }
 
-    public LinkedHashMap<String, String> mapSpecFileColumnNamesWithTestFileData(EntityType entityType,
-                                                                                String fileName) {
-        LinkedHashMap<String, String> mappedData = new LinkedHashMap<>();
+    //FORBEASTCORE
+    public LinkedHashMap<String, LinkedHashMap<String, String>> mapSpecFileColumnNamesWithTestFileData(
+            EntityType entityType,
+            String fileName) {
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedData = new LinkedHashMap<>();
         NodeList specFileNodeList;
         specFileNodeList = readEntityTypeSpecFile(entityType);
-        String[] testFileData = readEntityTypeTestFile(entityType, fileName);
+        LinkedHashMap<String, String[]> dataReadFromFile = readEntityTypeTestFile(entityType, fileName);
 
-        for (int i = 0; i < specFileNodeList.getLength(); i++) {
-            mappedData.put(specFileNodeList.item(i).getAttributes().getNamedItem("fieldname").getNodeValue(),
-                    testFileData[i]);
+        for (Map.Entry<String, String[]> singleRowData : dataReadFromFile.entrySet()) {
+            String[] rowData = singleRowData.getValue();
+            LinkedHashMap<String, String> singleRowMappedData = new LinkedHashMap<>();
+
+            for (int i = 0; i < specFileNodeList.getLength(); i++) {
+                singleRowMappedData.put(specFileNodeList.item(i).getAttributes().getNamedItem("fieldname")
+                                .getNodeValue(),
+                        rowData[i]);
+            }
+            mappedData.put(singleRowMappedData.get(entityType.getDefaultTestFileIdName()), singleRowMappedData);
         }
-        mappedData.forEach((key, value) -> System.out.println(key + " " + value));
         return mappedData;
     }
 
-    public String getColumnValueFromTestFile(EntityType entityType, String fileName, String columnName) {
-        return this.mapSpecFileColumnNamesWithTestFileData(entityType, fileName).get(columnName);
+    public String getColumnValueFromTestFile(EntityType entityType, String fileName, String columnName,
+                                             String testFileIdForThisEntityType) {
+        return this.mapSpecFileColumnNamesWithTestFileData(entityType, fileName).get(testFileIdForThisEntityType)
+                .get(columnName);
     }
 
     public void buildTestFileFromMappedData(LinkedHashMap<String, String> mappedData, String outputFilePath) {
@@ -92,28 +107,23 @@ public class TestDataHandler {
                 }
             }
             myWriter.close();
-            System.out.println(outputFilePath + " - SUCCESSFULLY CREATED");
+            logger.info(outputFilePath + " - SUCCESSFULLY CREATED");
         } catch (IOException e) {
-            System.out.println("An error occurred.");
+            logger.info("An error occurred while building new Test File.");
             e.printStackTrace();
         }
     }
 
-    public void copyTestFile(EntityType entityType, String sourceFileName, String outputFileName) {
-        LinkedHashMap<String, String> mappedData = this.mapSpecFileColumnNamesWithTestFileData(entityType,
+    public void copyTestFileRowChangingColumnValueInSpecifiedRow(EntityType entityType, String sourceFileName,
+                                                                 String outputFileName, String columnName,
+                                                                 String newValue, String testFileIdForThisEntityType) {
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedData
+                = this.mapSpecFileColumnNamesWithTestFileData(entityType,
                 sourceFileName);
         String fullPath = entityType.getDefaultTestFilesPath() + "/" + outputFileName;
-        buildTestFileFromMappedData(mappedData, fullPath);
-    }
+        mappedData.get(testFileIdForThisEntityType).replace(columnName, newValue);
 
-    public void copyTestFileChangingSpecifiedColumnValue(EntityType entityType, String sourceFileName,
-                                                         String outputFileName, String columnName,
-                                                         String newValue) {
-        LinkedHashMap<String, String> mappedData = this.mapSpecFileColumnNamesWithTestFileData(entityType,
-                sourceFileName);
-        String fullPath = entityType.getDefaultTestFilesPath() + "/" + outputFileName;
-        mappedData.replace(columnName, newValue);
-        buildTestFileFromMappedData(mappedData, fullPath);
+        buildTestFileFromMappedData(mappedData.get(testFileIdForThisEntityType), fullPath);
     }
 
     public File getEntityTypeTestFile(EntityType entityType, String fileName) {
@@ -328,9 +338,37 @@ public class TestDataHandler {
         return result;
     }
 
-    public boolean areGeneratedAlertsInBatchProcessSavedInDbAsExpected() {
-        LinkedHashMap<String, String> sourceXmlCustomersFile = mapSpecFileColumnNamesWithTestFileData(
-                EntityType.CUSTOMER, "01_CUSTOMERS_$CountryCode$_YYYYMMDD.txt");
-        return false;
+    public boolean areGeneratedAlertsInBatchProcessSavedInDbAsExpected(String customerFileName) {
+        LinkedHashMap<String, LinkedHashMap<String, String>> sourceXmlCustomersFileData
+                = mapSpecFileColumnNamesWithTestFileData(EntityType.CUSTOMER,
+                customerFileName);
+        List<String> subjectIdListFromXml = new ArrayList<>();
+        for (Map.Entry<String, LinkedHashMap<String, String>> row : sourceXmlCustomersFileData.entrySet()) {
+            subjectIdListFromXml.add(row.getValue().get(EntityType.CUSTOMER.getDefaultTestFileIdName()));
+        }
+        DatabaseDataGetter databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
+        databaseDataGetter.getFromDbAndStoreAlertsDataGeneratedInBatchProcess(subjectIdListFromXml, "2023-03-16");
+
+        List<Alert> generatedAlertsDataFromDb = scenarioDataContainer.getAlerts();
+
+        boolean result = true;
+        if (generatedAlertsDataFromDb.size() == sourceXmlCustomersFileData.size()) {
+            for (Alert alert : generatedAlertsDataFromDb) {
+                String currentSubjectId = alert.getSubjectId();
+
+                String sourceXmlSubjectName = sourceXmlCustomersFileData.get(currentSubjectId)
+                        .get("CustomerName");
+                String dbSubjectName = alert.getSubjectName();
+                String sourceXmlSubjectTaxNumber = sourceXmlCustomersFileData.get(currentSubjectId)
+                        .get("TaxNumber");
+                String dbAllMatchData = alert.getAllMatchData();
+
+                result = sourceXmlSubjectName.equals(dbSubjectName) && result;
+                result = dbAllMatchData.contains(sourceXmlSubjectTaxNumber) && result;
+            }
+        } else {
+            logger.error("List of alerts from DB has different size than amount of RT messages in XML file");
+        }
+        return result;
     }
 }

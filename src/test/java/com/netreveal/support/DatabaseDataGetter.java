@@ -197,13 +197,14 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
     }
 
     //FORBEASTCORE
-    public void getFromDbAndStoreAlertsDataGeneratedInBatchProcess(List<String> aTTransactionGroupIdList) {
+    public void getFromDbAndStoreAlertsDataGeneratedInBatchProcess(List<String> subjectIdSourceList,
+                                                                   String alertsGenerationDate) {
 
         String inCondition = null;
 
-        for (String atTransactionGroupId : aTTransactionGroupIdList) {
-            inCondition = inCondition == null ? "'" + atTransactionGroupId + "'" : inCondition + ",'"
-                    + atTransactionGroupId + "'";
+        for (String subjectId : subjectIdSourceList) {
+            inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
+                    + subjectId + "'";
         }
 
         String query = "SELECT \n"
@@ -217,7 +218,9 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
-                + "where AH.at_transaction_group_id in (" + inCondition + ")";
+                + "where AH.subject_id in (" + inCondition + ")\n"
+                + "and input_type = 'WLM BATCH'\n"
+                + "and date(ww_creation_timestamp) = " + alertsGenerationDate;
 
         System.out.println(query);
         netRevealDatabase.loadQueryResultSet(query);
@@ -248,9 +251,6 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                     allMatchDataList.get(i)
             ));
         }
-        //for (Alert alert : alertList) {
-        //    System.out.println(alert.getId() + " " + alert.getAllMatchData());
-        //}
         scenarioDataContainer.putAlerts(alertList);
     }
 }

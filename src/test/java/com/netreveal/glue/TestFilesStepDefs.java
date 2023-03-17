@@ -90,29 +90,31 @@ public class TestFilesStepDefs {
         }
     }
 
-    @When("I get & store {string} column value from a test file {string} with EntityType {}")
-    public void iGetAndStoreColumnValueFromATestFileWithEntityType(String columnName, String fileName,
-                                                                  EntityType entityType) {
+    @When("I get & store {string} column value from a test file {string} from {string} with EntityType {}")
+    public void iGetAndStoreColumnValueFromATestFileWithEntityType(String columnName, String fileName, String rowId,
+                                                                   EntityType entityType) {
         utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFile(entityType, fileName,
-                columnName));
+                columnName, rowId));
     }
 
-    @When("I get & store {string} column value from new created test file with EntityType {}")
-    public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, EntityType entityType) {
+    @When("I get & store {string} column value from row {string} from new created test file with EntityType {}")
+    public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, String rowId,
+                                                                            EntityType entityType) {
         utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFile(entityType,
-                utils.getVariable("NEW_TEST_FILE_NAME"), columnName));
+                utils.getVariable("NEW_TEST_FILE_NAME"), columnName, rowId));
     }
 
     @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
     public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
         String outputFileName = testDataHandler.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
         utils.putVariable("NEW_TEST_FILE_NAME", outputFileName);
-        testDataHandler.copyTestFileChangingSpecifiedColumnValue(entityType, entityType.getDefaultTestFileName(),
-                outputFileName, "CustomerSourceRefId",
-                testDataHandler.generateRandomCustomerId());
-        testDataHandler.copyTestFileChangingSpecifiedColumnValue(entityType, outputFileName,
-                outputFileName, "CustomerSourceUniqueId",
-                testDataHandler.generateRandomCustomerId());
+        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType,
+                entityType.getDefaultTestFileName(),
+                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
+                        .generateRandomCustomerId(), "");
+        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType, outputFileName,
+                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
+                        .generateRandomCustomerId(), "");
     }
 
     @When("I search for an Alert related with stored {string} value in {int} attempts")
@@ -168,7 +170,7 @@ public class TestFilesStepDefs {
     @When("I put new date in endofday file on BATCH server")
     public void iPutNewDateInEndofdayFileOnBatchServer() {
         String filePath = Config.getBeastTestFilesFolderPath();
-        testDataHandler.createNewFile(filePath,"endofday.txt", utils.getVariable("CURRENTDAY"));
+        testDataHandler.createNewFile(filePath, "endofday.txt", utils.getVariable("CURRENTDAY"));
         remoteServerConnection.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
     }
@@ -186,9 +188,17 @@ public class TestFilesStepDefs {
     }
 
     //FORBEASTCORE
-    @Then("I assert that selected data for generated RT alert in DB are the same as those in XML RT message sent")
-    public void iAssertThatSelectedDataForGeneratedRtAlertInDbAreTheSameAsThoseInXmlRtMessageSent() {
+    @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent")
+    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent() {
         testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.areGeneratedAlertsFromRtMessagesSavedInDbAsExpected()).isTrue();
+    }
+
+    @Then("I assert that selected data for generated Batch alert"
+            + "in the DB is the same as that in the XML CUSTOMER file {string}")
+    public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInXmlCustomerFile(
+            String customerFileName) {
+        testDataHandler = new TestDataHandler();
+        testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName);
     }
 }
