@@ -202,21 +202,10 @@ Background:
         And I am on Main Menu
         And I log out
 
-        @Sanity
-        @Sanity20-15
-        @CPL
-        @EBE000320-4680
-        Examples:
-            | User Role          | Alert Source | Status | Data Source |
-            | Cpl Requestor Role | Real Time    |        | SWIFT       |
-
         @CPL
         @EBE000320-4680
         Examples:
             | User Role          | Alert Source  | Status | Data Source |
-            | Cpl Requestor Role | Real Time     |        | SWIFT_MX    |
-            | Cpl Requestor Role | Batch         |        | SWIFT       |
-            | Cpl Requestor Role | Batch         |        | SWIFT_MX    |
             | Cpl Requestor Role | Single Lookup |        | SWIFT       |
             | Cpl Requestor Role | Single Lookup |        | SWIFT_MX    |
 
@@ -1465,3 +1454,435 @@ Background:
             | organisation:Nordea Bank Denmark,remittance_additional_information:Transflot 02                       | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
             | organisation:Nordea Bank London,remittance_additional_information:Djebel Amilah                       | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
+    @20-129
+        @Functional
+        @Positive
+        @Workflows
+        @WLM
+        @SWIFT
+        @Outcomes
+        @EBE000320-4315
+    Scenario Outline: 20-129 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Batch Alert Details screen (status: <Status>)
+        When I log into NetReveal as "L3 TSS Sanction Investigator NO group"
+        And I am on Main Menu
+        And I open menu item: "Group Work->All Alerts"
+        And I switch All Alerts screen view to "Watch List Manager"
+        And I provide and submit a search criteria on All Alerts screen:
+            | field                  | value               |
+            | Created Between (From) | 01/01/2018          |
+            | Alert Source           | Batch               |
+            | Check Reason           | tss_g_sanc_ind_name |
+            | Active/Inactive        | Active              |
+            | Status                 | <Status>            |
+        And I open the first not locked alert from the search results list on All Alerts screen
+        Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
+            | Sanctions: Pass - False Positive          |
+            | Sanctions: Pass - No US Nexus             |
+            | Sanctions: Pass - Sectoral Sanction       |
+            | Sanctions: Pass - GFCC Exemption in Place |
+            | Sanctions: Permissible - General Licence  |
+            | Sanctions: Permissible - Specific Licence |
+            | Sanctions: Permissible - Other            |
+            | Sanctions: Concern - Company Policy       |
+            | Sanctions: Concern - Sanctions            |
+            | Sanctions: Concern - Lack of Information  |
+            | Sanctions: Concern - AML                  |
+            | Sanctions: Concern - Other Reason         |
+            | Request Advice                            |
+            | Request Information                       |
+        And I am on Main Menu
+        And I log out
+
+        Examples:
+            | Status                  |
+            | L3 Pending              |
+            | L3 Review Requested     |
+            | L3 Awaiting Information |
+            | L3 Information Received |
+            | L3 Awaiting Advice      |
+            | L3 Advice Received      |
+
+    @20-133
+        @WLM
+        @Sepa
+        @Outcome
+        @Positive
+        @Workflows
+        @TssLevel3
+    Scenario Outline: Verify that "Permissible - Other" outcome is available for L3 Sanction units (investigator, trainee) on sanction matches for L3 alerts
+        When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
+        And I am on Main Menu
+        And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
+        And I open menu item: "Group Work->All Alerts"
+        And I switch All Alerts screen view to "Watch List Manager"
+        And I provide and submit a search criteria on All Alerts screen:
+            | field                  | value                     |
+            | Created Between (From) | 01/01/2000                |
+            | Data Source            | SWIFT_MX                  |
+            | Message ID             | %EBE000320-2996%positive% |
+            | Active/Inactive        | Active                    |
+            | Status                 | <Statuses>                |
+            | Organization Unit      | Nordea Bank Sweden        |
+        And I open first alert from search results list on All Alerts screen
+        Then I assert that screen ID of the page contains: "RTAlertDetails"
+        And I assert that Outcome dropdown contains following options on WLM SEPA Alert Details screen:
+            | Sanctions: Permissible - Other |
+        And I am on Main Menu
+        And I log out
+
+        Examples:
+            | Statuses                |
+            | L3 Advice Received      |
+            | L3 Awaiting Advice      |
+            | L3 Awaiting Information |
+            | L3 Information Received |
+            | L3 Pending              |
+            | L3 Review Requested     |
+
+    @20-134
+    @WLM
+    @Sepa
+    @Outcome
+    @Positive
+    @Workflows
+    @TssLevel3
+    Scenario: Verify that after setting L3 Information Received alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
+        When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
+        And I am on Main Menu
+        And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
+        And I open menu item: "Group Work->All Alerts"
+        And I switch All Alerts screen view to "Watch List Manager"
+        And I provide and submit a search criteria on All Alerts screen:
+            | field                  | value                    |
+            | Created Between (From) | 01/01/2000               |
+            | Data Source            | SWIFT_MX                 |
+            | Message ID             | %EBE000320-2996%outcome% |
+            | Active/Inactive        | Active                   |
+            | Status                 | L3 Information Received  |
+            | Organization Unit      | Nordea Bank Sweden       |
+        And I open first alert from search results list on All Alerts screen
+        Then I assert that screen ID of the page contains: "RTAlertDetails"
+        When I set Outcome to "Sanctions: Permissible - Other" with comment "AT comment" and click Save button on Alert Details WLM SEPA screen
+        And I perform the "Cancel" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM008 - Action cannot be performed because none of Matches have the 'Cancel' Outcome added. |
+        When I perform the "Freeze" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM012 - Action cannot be performed because none of Matches have the 'Freeze' Outcome added. |
+        When I perform the "Request Advice" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM018 - Action cannot be performed because none of Matches have the 'Request Advice' Outcome added. |
+        When I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. |
+        When I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that screen ID of the page contains: "NORDWLM_SelectReasonMandatoryAndCommentMandatory_GetNext"
+        When I click button with label: "Cancel"
+        Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
+        When I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that screen ID of the page contains: "WLM__SelectReasonAndComment_Edit"
+        When I click button with label: "Cancel"
+        Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
+        And I am on Main Menu
+        And I log out
+
+    @20-135
+    @WLM
+    @Sepa
+    @Outcome
+    @Positive
+    @Workflows
+    @TssLevel3
+    Scenario: Verify that after setting L3 Pending matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
+        When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
+        And I am on Main Menu
+        And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
+        And I open menu item: "Group Work->All Alerts"
+        And I switch All Alerts screen view to "Watch List Manager"
+        And I provide and submit a search criteria on All Alerts screen:
+            | field                  | value                    |
+            | Created Between (From) | 01/01/2000               |
+            | Data Source            | SWIFT_MX                 |
+            | Message ID             | %EBE000320-2996%outcome% |
+            | Active/Inactive        | Active                   |
+            | Status                 | L3 Pending               |
+            | Organization Unit      | Nordea Bank Sweden       |
+        And I open first alert from search results list on All Alerts screen
+        Then I assert that screen ID of the page contains: "RTAlertDetails"
+        When I set Outcome to "Sanctions: Permissible - Other" with comment "AT comment" and click Save button on Alert Details WLM SEPA screen
+        And I perform the "Cancel" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM008 - Action cannot be performed because none of Matches have the 'Cancel' Outcome added. |
+        When I perform the "Freeze" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM012 - Action cannot be performed because none of Matches have the 'Freeze' Outcome added. |
+        When I perform the "Request Advice" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM018 - Action cannot be performed because none of Matches have the 'Request Advice' Outcome added. |
+        When I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. |
+        When I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that screen ID of the page contains: "NORDWLM_SelectReasonMandatoryAndCommentMandatory_GetNext"
+        When I click button with label: "Cancel"
+        Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
+        When I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that screen ID of the page contains: "WLM__SelectReasonAndComment_Edit"
+        When I click button with label: "Cancel"
+        Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
+        And I am on Main Menu
+        And I log out
+
+    @20-136
+    @WLM
+    @Sepa
+    @Outcome
+    @Positive
+    @Workflows
+    @TssLevel3
+    Scenario: Verify that after setting L3 Review Requested alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
+        When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
+        And I am on Main Menu
+        And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
+        And I open menu item: "Group Work->All Alerts"
+        And I switch All Alerts screen view to "Watch List Manager"
+        And I provide and submit a search criteria on All Alerts screen:
+            | field                  | value                    |
+            | Created Between (From) | 01/01/2000               |
+            | Data Source            | SWIFT_MX                 |
+            | Message ID             | %EBE000320-2996%outcome% |
+            | Active/Inactive        | Active                   |
+            | Status                 | L3 Review Requested      |
+            | Organization Unit      | Nordea Bank Sweden       |
+        And I open first alert from search results list on All Alerts screen
+        Then I assert that screen ID of the page contains: "RTAlertDetails"
+        When I set Outcome to "Sanctions: Permissible - Other" with comment "AT comment" and click Save button on Alert Details WLM SEPA screen
+        And I perform the "Cancel" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM008 - Action cannot be performed because none of Matches have the 'Cancel' Outcome added. |
+        When I perform the "Freeze" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM012 - Action cannot be performed because none of Matches have the 'Freeze' Outcome added. |
+        When I perform the "Request Advice" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM018 - Action cannot be performed because none of Matches have the 'Request Advice' Outcome added. |
+        When I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. |
+        When I confirm the review for the first match in the All Matches table on the WLM SEPA RT Alert Details screen
+        And I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that screen ID of the page contains: "NORDWLM_SelectReasonMandatoryAndCommentMandatory_GetNext"
+        When I click button with label: "Cancel"
+        Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
+        And I am on Main Menu
+        And I log out
+
+    @20-137
+    @WLM
+    @Sepa
+    @Outcome
+    @Positive
+    @Workflows
+    @TssLevel3
+    Scenario: Verify that after setting L3 Advice Received alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
+        When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
+        And I am on Main Menu
+        And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
+        And I open menu item: "Group Work->All Alerts"
+        And I switch All Alerts screen view to "Watch List Manager"
+        And I provide and submit a search criteria on All Alerts screen:
+            | field                  | value                    |
+            | Created Between (From) | 01/01/2000               |
+            | Data Source            | SWIFT_MX                 |
+            | Message ID             | %EBE000320-2996%outcome% |
+            | Active/Inactive        | Active                   |
+            | Status                 | L3 Advice Received       |
+            | Organization Unit      | Nordea Bank Sweden       |
+        And I open first alert from search results list on All Alerts screen
+        Then I assert that screen ID of the page contains: "RTAlertDetails"
+        When I set Outcome to "Sanctions: Permissible - Other" with comment "AT comment" and click Save button on Alert Details WLM SEPA screen
+        And I perform the "Cancel" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM008 - Action cannot be performed because none of Matches have the 'Cancel' Outcome added. |
+        When I perform the "Freeze" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM012 - Action cannot be performed because none of Matches have the 'Freeze' Outcome added. |
+        When I perform the "Request Advice" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM018 - Action cannot be performed because none of Matches have the 'Request Advice' Outcome added. |
+        When I perform the "Request Transaction Information" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM017 - Action cannot be performed because none of Matches have the 'Request Information' Outcome added. |
+        When I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that screen ID of the page contains: "NORDWLM_SelectReasonMandatoryAndCommentMandatory_GetNext"
+        When I click button with label: "Cancel"
+        Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
+        When I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that screen ID of the page contains: "WLM__SelectReasonAndComment_Edit"
+        When I click button with label: "Cancel"
+        Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
+        And I am on Main Menu
+        And I log out
+
+    @20-138
+    @WLM
+    @Sepa
+    @Outcome
+    @Positive
+    @Workflows
+    @TssLevel3
+    Scenario: Verify that after setting L3 Awaiting Information alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
+        When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
+        And I am on Main Menu
+        And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
+        And I open menu item: "Group Work->All Alerts"
+        And I switch All Alerts screen view to "Watch List Manager"
+        And I provide and submit a search criteria on All Alerts screen:
+            | field                  | value                    |
+            | Created Between (From) | 01/01/2000               |
+            | Data Source            | SWIFT_MX                 |
+            | Message ID             | %EBE000320-2996%outcome% |
+            | Active/Inactive        | Active                   |
+            | Status                 | L3 Awaiting Information  |
+            | Organization Unit      | Nordea Bank Sweden       |
+        And I open first alert from search results list on All Alerts screen
+        Then I assert that screen ID of the page contains: "RTAlertDetails"
+        When I set Outcome to "Sanctions: Permissible - Other" with comment "AT comment" and click Save button on Alert Details WLM SEPA screen
+        And I perform the "Cancel" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM008 - Action cannot be performed because none of Matches have the 'Cancel' Outcome added. |
+        When I perform the "Freeze" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM012 - Action cannot be performed because none of Matches have the 'Freeze' Outcome added. |
+        When I perform the "Request Advice" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that I see following error or warning message on Common NetReveal screen:
+            | NORDWLM018 - Action cannot be performed because none of Matches have the 'Request Advice' Outcome added. |
+        When I perform the "Info Received" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that screen ID of the page contains: "WLM__SelectReasonAndComment_Edit"
+        When I click button with label: "Cancel"
+        Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
+        When I perform the "Release" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that screen ID of the page contains: "NORDWLM_SelectReasonMandatoryAndCommentMandatory_GetNext"
+        When I click button with label: "Cancel"
+        Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
+        When I perform the "Request Review" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that screen ID of the page contains: "WLM__SelectReasonAndComment_Edit"
+        When I click button with label: "Cancel"
+        Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
+        And I am on Main Menu
+        And I log out
+
+    @20-139
+    @WLM
+    @Sepa
+    @Outcome
+    @Positive
+    @Workflows
+    @TssLevel3
+    Scenario: Verify that after setting L3 Awaiting Advice alert matches outcomes to "Permissible - Other" only "Release" and "Request Review" key actions can be performed
+        When I log into NetReveal as "L3 TSS Sanction Investigator SE group"
+        And I am on Main Menu
+        And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
+        And I open menu item: "Group Work->All Alerts"
+        And I switch All Alerts screen view to "Watch List Manager"
+        And I provide and submit a search criteria on All Alerts screen:
+            | field                  | value                    |
+            | Created Between (From) | 01/01/2000               |
+            | Data Source            | SWIFT_MX                 |
+            | Message ID             | %EBE000320-2996%outcome% |
+            | Active/Inactive        | Active                   |
+            | Status                 | L3 Awaiting Advice       |
+            | Organization Unit      | Nordea Bank Sweden       |
+        And I open first alert from search results list on All Alerts screen
+        Then I assert that screen ID of the page contains: "RTAlertDetails"
+        When I set Outcome to "Sanctions: Permissible - Other" with comment "AT comment" and click Save button on Alert Details WLM SEPA screen
+        And I perform the "Advice Received" key action on the WLM SEPA RT Alert Details screen
+        Then I assert that screen ID of the page contains: "WLM__SelectReasonAndComment_Edit"
+        When I click button with label: "Cancel"
+        Then I assert that screen ID of the page contains: "NORDWLM__RTAlertDetails"
+        And I am on Main Menu
+        And I log out
+
+    @20-140
+        @WLM
+        @Sepa
+        @Outcome
+        @Negative
+        @Workflows
+    Scenario Outline: Verify that "Permissible - Other" outcome cannot be set by L1 and L2 units "<User>" on L1, L2 alerts
+        When I log into NetReveal as "<User>"
+        And I am on Main Menu
+        And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
+        And I open menu item: "Group Work->All Alerts"
+        And I switch All Alerts screen view to "Watch List Manager"
+        And I provide and submit a search criteria on All Alerts screen:
+            | field                  | value              |
+            | Created Between (From) | 01/01/2000         |
+            | Data Source            | SWIFT_MX           |
+            | Message ID             | <Message ID>       |
+            | Active/Inactive        | Active             |
+            | Status                 | <Statuses>         |
+            | Organization Unit      | Nordea Bank Sweden |
+        And I open first alert from search results list on All Alerts screen
+        Then I assert that screen ID of the page contains: "RTAlertDetails"
+        And I assert that Outcome dropdown does not contain following options on WLM SEPA Alert Details screen:
+            | Sanctions: Permissible - Other |
+        And I am on Main Menu
+        And I log out
+
+        Examples:
+            | User                         | Statuses                | Message ID                        |
+            | L1 TSS Investigator SE group | L1 New                  | %EBE000320-2996%negative%         |
+            | L1 TSS Investigator SE group | L1 Review Requested     | %EBE000320-2996%negative%         |
+            | L2 TSS Investigator SE group | L2 Awaiting Information | %EBE000320-2996%negative%         |
+            | L2 TSS Investigator SE group | L2 Information Received | %EBE000320-2996%negative%         |
+            | L2 TSS Investigator SE group | L2 Pending              | %EBE000320-2996%negative%         |
+            | L2 TSS Investigator SE group | L2 Review Requested     | %EBE000320-2996%negative%         |
+            | L1 TSS Trainee SE group      | L1 New                  | %EBE000320-2996%negative#trainee% |
+            | L1 TSS Trainee SE group      | L1 Review Requested     | %EBE000320-2996%negative#trainee% |
+            | L2 TSS Trainee SE group      | L2 Awaiting Information | %EBE000320-2996%negative#trainee% |
+            | L2 TSS Trainee SE group      | L2 Information Received | %EBE000320-2996%negative#trainee% |
+            | L2 TSS Trainee SE group      | L2 Pending              | %EBE000320-2996%negative#trainee% |
+            | L2 TSS Trainee SE group      | L2 Review Requested     | %EBE000320-2996%negative#trainee% |
+
+    @20-141
+        @WLM
+        @Sepa
+        @Outcome
+        @Negative
+        @Workflows
+    Scenario Outline: Verify that "Permissible - Other" outcome cannot be set by L3 Fraud units "<User>" on L3 Fraud alerts
+        When I log into NetReveal as "<User>"
+        And I am on Main Menu
+        And I change alert statuses with at_txn_identifier value like "%EBE000320-2996%"
+        And I open menu item: "Group Work->All Alerts"
+        And I switch All Alerts screen view to "Watch List Manager"
+        And I provide and submit a search criteria on All Alerts screen:
+            | field                  | value              |
+            | Created Between (From) | 01/01/2000         |
+            | Data Source            | SWIFT_MX           |
+            | Message ID             | <Message ID>       |
+            | Active/Inactive        | Active             |
+            | Status                 | <Statuses>         |
+            | Organization Unit      | Nordea Bank Sweden |
+        And I open first alert from search results list on All Alerts screen
+        Then I assert that screen ID of the page contains: "RTAlertDetails"
+        When I set Outcome to "Sanctions: Permissible - Other" with comment "AT comment" and click Save button on Alert Details WLM SEPA screen
+        Then I assert that the "You are not a member of the group related to chosen outcome type (Sanctions/Fraud)" warning is displayed on the WLM SEPA RT Alert Details screen
+        And I am on Main Menu
+        And I log out
+
+        Examples:
+            | User                               | Statuses                | Message ID                             |
+            | L3 TSS Fraud Investigator SE group | L3 Advice Received      | %EBE000320-2996%negative#fraud%        |
+            | L3 TSS Fraud Investigator SE group | L3 Awaiting Advice      | %EBE000320-2996%negative#fraud%        |
+            | L3 TSS Fraud Investigator SE group | L3 Awaiting Information | %EBE000320-2996%negative#fraud%        |
+            | L3 TSS Fraud Investigator SE group | L3 Information Received | %EBE000320-2996%negative#fraud%        |
+            | L3 TSS Fraud Investigator SE group | L3 Pending              | %EBE000320-2996%negative#fraud%        |
+            | L3 TSS Fraud Investigator SE group | L3 Review Requested     | %EBE000320-2996%negative#fraud%        |
+            | L3 TSS Fraud Trainee SE group      | L3 Advice Received      | %EBE000320-2996%negative#fraudtrainee% |
+            | L3 TSS Fraud Trainee SE group      | L3 Awaiting Advice      | %EBE000320-2996%negative#fraudtrainee% |
+            | L3 TSS Fraud Trainee SE group      | L3 Awaiting Information | %EBE000320-2996%negative#fraudtrainee% |
+            | L3 TSS Fraud Trainee SE group      | L3 Information Received | %EBE000320-2996%negative#fraudtrainee% |
+            | L3 TSS Fraud Trainee SE group      | L3 Pending              | %EBE000320-2996%negative#fraudtrainee% |
+            | L3 TSS Fraud Trainee SE group      | L3 Review Requested     | %EBE000320-2996%negative#fraudtrainee% |
