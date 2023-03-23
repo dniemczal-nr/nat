@@ -13,13 +13,13 @@ Feature: Test of accessibility of NetReveal menu items for users
   Scenario Outline: A test for asserting that all of the menu items are available as expected
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    Then I assert that menu item: "<page>" "<itemIsOrIsNotAvailable>" available
-    When I open menu item: "<page>" - step "<stepIsOrIsNotActive>" active
-    Then I assert that the title of the page contains: "<title>" - step "<stepIsOrIsNotActive>" active
+    Then I assert that menu item: "<page>" "<isItemAvailable>" available
+    When I open menu item: "<page>" - step "<isStepActive>" active
+    Then I assert that the title of the page contains: "<title>" - step "<isStepActive>" active
 
     @MenuItems_1stLineInvestigator
     Examples:
-      | user                        | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+      | user                        | page                                                                     | title                               | isItemAvailable | isStepActive |
     #My Work
       | test_master_1l_investigator | My Work->Home                                                            | Home Page                           | is                     | is                  |
     #My Alerts
@@ -189,7 +189,7 @@ Feature: Test of accessibility of NetReveal menu items for users
 
     @MenuItems_2ndLineCompliance
     Examples:
-      | user                      | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+      | user                      | page                                                                     | title                               | isItemAvailable | isStepActive |
     #My Work
       | test_master_2l_compliance | My Work->Home                                                            | Home Page                           | is                     | is                  |
                   # My Alerts
@@ -359,7 +359,7 @@ Feature: Test of accessibility of NetReveal menu items for users
 
     @MenuItems_FCRSSuperAdmin
     Examples:
-      | user                  | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+      | user                  | page                                                                     | title                               | isItemAvailable | isStepActive |
   #My Work
       | test_fcrs_supperadmin | My Work->Home                                                            | Home Page                           | is                     | is                  |
                   # My Alerts
@@ -529,7 +529,7 @@ Feature: Test of accessibility of NetReveal menu items for users
 
     @MenuItems_FCRSAdmin
     Examples:
-      | user            | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+      | user            | page                                                                     | title                               | isItemAvailable | isStepActive |
   #My Work
       | test_fcrs_admin | My Work->Home                                                            | Home Page                           | is                     | is                  |
                   # My Alerts
@@ -699,7 +699,7 @@ Feature: Test of accessibility of NetReveal menu items for users
 
     @MenuItems_FCRSTechTeam
     Examples:
-      | user               | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+      | user               | page                                                                     | title                               | isItemAvailable | isStepActive |
   #My Work
       | test_fcrs_techteam | My Work->Home                                                            | Home Page                           | is                     | is                  |
                   # My Alerts
@@ -869,7 +869,7 @@ Feature: Test of accessibility of NetReveal menu items for users
 
     @MenuItems_FCRSSupport
     Examples:
-      | user                  | page                                                                     | title                               | itemIsOrIsNotAvailable | stepIsOrIsNotActive |
+      | user                  | page                                                                     | title                               | isItemAvailable | isStepActive |
   #My Work
       | test_fcrs_supportteam | My Work->Home                                                            | Home Page                           | is not                 | is not              |
                   # My Alerts

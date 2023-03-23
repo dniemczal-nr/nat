@@ -16,6 +16,7 @@ public class Alert {
     private String listName;
     private String checkName;
     private String allMatchData;
+    private String sourceSystem;
 
     public Alert() {
     }
@@ -40,7 +41,7 @@ public class Alert {
     }
 
     public Alert(String alertId, String matchScore, String subjectName, String subjectId, String listName,
-                 String checkName, String allMatchData) {
+                 String checkName, String allMatchData, String sourceSystem) {
         this.alertId = alertId;
         this.matchScore = matchScore;
         this.subjectName = subjectName;
@@ -48,6 +49,7 @@ public class Alert {
         this.listName = listName;
         this.checkName = checkName;
         this.allMatchData = allMatchData;
+        this.sourceSystem = sourceSystem;
     }
 
     public String getAlertId() {
@@ -94,6 +96,10 @@ public class Alert {
         return checkName;
     }
 
+    public String getSourceSystem() {
+        return sourceSystem;
+    }
+
     public void setAlertId(String alertId) {
         this.alertId = alertId;
     }
@@ -120,7 +126,7 @@ public class Alert {
 
     public void setValues(String field, String value) {
         switch (field) {
-            case "Id":
+            case "Alert Id":
                 alertId = value;
                 break;
             case "Status":
@@ -137,6 +143,27 @@ public class Alert {
                 break;
             case "Action Not In AuditLog":
                 actionNotInAuditLog = value;
+                break;
+            case "Match Score":
+                matchScore = value;
+                break;
+            case "Subject Name":
+                subjectName = value;
+                break;
+            case "Subject Id":
+                subjectId = value;
+                break;
+            case "List Name":
+                listName = value;
+                break;
+            case "Check Name":
+                checkName = value;
+                break;
+            case "All Match Data":
+                allMatchData = value;
+                break;
+            case "Source System":
+                sourceSystem = value;
                 break;
             default:
                 System.out.println("Alert.setValues() - NO SUCH FIELD");

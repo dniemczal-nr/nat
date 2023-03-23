@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.support.*;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.util.List;
@@ -43,5 +44,20 @@ public class DatabaseStepDefs {
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
 
+    @When("I get from DB and store list of alerts that have been generated on {string} from CUSTOMERS file {string}")
+    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String date, String fileName) {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        testDataHandler = new TestDataHandler();
+        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
+        databaseDataGetter.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
+                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), date);
+    }
 
+    @Then("I assert that data for generated Batch alert in DB is consistent with values below:")
+    public void iAssertThatDataForGeneratedBatchAlertInDbIsConsistentWithValuesBelow(DataTable dataTable) {
+        List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
+        testDataHandler = new TestDataHandler();
+        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
+        testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps);
+    }
 }

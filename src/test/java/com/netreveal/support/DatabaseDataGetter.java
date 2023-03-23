@@ -158,7 +158,8 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 + "  AH.subject_id as subject_id,\n"
                 + "  AR.reason_raised_on_list_name as list_name,\n"
                 + "  AR.reason_group AS check_name,\n"
-                + "  ARC.context as all_match_data\n"
+                + "  ARC.context as all_match_data,\n"
+                + "  ARC.source_system as source_system\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
@@ -181,6 +182,8 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 "check_name");
         ArrayList<String> allMatchDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "all_match_data");
+        ArrayList<String> sourceSystemDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "source_system");
 
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
@@ -190,16 +193,16 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                     subjectIdList.get(i),
                     listNameList.get(i),
                     checkNameList.get(i),
-                    allMatchDataList.get(i)
+                    allMatchDataList.get(i),
+                    sourceSystemDataList.get(i)
             ));
         }
         scenarioDataContainer.putAlerts(alertList);
     }
 
     //FORBEASTCORE
-    public void getFromDbAndStoreAlertsDataGeneratedInBatchProcess(List<String> subjectIdSourceList,
-                                                                   String alertsGenerationDate) {
-
+    public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(List<String> subjectIdSourceList,
+                                                                                  String alertsGenerationDate) {
         String inCondition = null;
 
         for (String subjectId : subjectIdSourceList) {
@@ -214,13 +217,14 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 + "  AH.subject_id as subject_id,\n"
                 + "  AR.reason_raised_on_list_name as list_name,\n"
                 + "  AR.reason_group AS check_name,\n"
-                + "  ARC.context as all_match_data\n"
+                + "  ARC.context as all_match_data,\n"
+                + "  AH.source_system as source_system\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
                 + "where AH.subject_id in (" + inCondition + ")\n"
-                + "and input_type = 'WLM BATCH'\n"
-                + "and date(ww_creation_timestamp) = " + alertsGenerationDate;
+                + "and source_system = 'WLM BATCH'\n"
+                + "and date(ww_creation_timestamp) = '" + alertsGenerationDate + "'";
 
         System.out.println(query);
         netRevealDatabase.loadQueryResultSet(query);
@@ -239,6 +243,8 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 "check_name");
         ArrayList<String> allMatchDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "all_match_data");
+        ArrayList<String> sourceSystemDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "source_system");
 
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
@@ -248,7 +254,8 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                     subjectIdList.get(i),
                     listNameList.get(i),
                     checkNameList.get(i),
-                    allMatchDataList.get(i)
+                    allMatchDataList.get(i),
+                    sourceSystemDataList.get(i)
             ));
         }
         scenarioDataContainer.putAlerts(alertList);

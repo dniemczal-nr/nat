@@ -198,6 +198,7 @@ public class TestFilesStepDefs {
     public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInXmlCustomerFile(
             String customerFileName) {
         testDataHandler = new TestDataHandler();
-        assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName)).isTrue();
+        assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
+                "2023-03-16")).isTrue();
     }
 }

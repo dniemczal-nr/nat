@@ -27,6 +27,7 @@ public class TestDataHandler {
 
     private static final Logger logger = LogManager.getLogger();
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private SimpleSupport simpleSupport;
 
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
         NodeList list = xmlRootElement.getElementsByTagName(tagName);
@@ -338,7 +339,7 @@ public class TestDataHandler {
         return result;
     }
 
-    public boolean areGeneratedAlertsInBatchProcessSavedInDbAsExpected(String customerFileName) {
+    public List<String> getListOfCustomerIdsFromCustomerFile(String customerFileName) {
         LinkedHashMap<String, LinkedHashMap<String, String>> sourceXmlCustomersFileData
                 = mapSpecFileColumnNamesWithTestFileData(EntityType.CUSTOMER,
                 customerFileName);
@@ -346,9 +347,13 @@ public class TestDataHandler {
         for (Map.Entry<String, LinkedHashMap<String, String>> row : sourceXmlCustomersFileData.entrySet()) {
             subjectIdListFromXml.add(row.getValue().get(EntityType.CUSTOMER.getDefaultTestFileIdName()));
         }
-        DatabaseDataGetter databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.getFromDbAndStoreAlertsDataGeneratedInBatchProcess(subjectIdListFromXml, "2023-03-16");
+        return subjectIdListFromXml;
+    }
 
+    public boolean areGeneratedAlertsInBatchProcessSavedInDbAsExpected(String customerFileName, String s) {
+        LinkedHashMap<String, LinkedHashMap<String, String>> sourceXmlCustomersFileData
+                = mapSpecFileColumnNamesWithTestFileData(EntityType.CUSTOMER,
+                customerFileName);
         List<Alert> generatedAlertsDataFromDb = scenarioDataContainer.getAlerts();
 
         boolean result = true;
@@ -370,5 +375,109 @@ public class TestDataHandler {
             logger.error("List of alerts from DB has different size than amount of RT messages in XML file");
         }
         return result;
+    }
+
+    //ONLYZURICH
+    //ZICGEP-664
+    public String getInformationFromSubjectId(String subjectId, String infoName) {
+        if (subjectId.length() >= 24) {
+            String prefix = subjectId.substring(0, 5);
+            String individualCorporate = subjectId.substring(6, 7);
+            String dataSet = subjectId.substring(8, 13);
+            String watchlistFieldsCodes = subjectId.substring(14, 23);
+            String watchListId = subjectId.substring(24);
+
+            switch (infoName) {
+                case "prefix":
+                    return prefix;
+                case "individualCorporate":
+                    return individualCorporate;
+                case "dataSet":
+                    return dataSet;
+                case "watchlistFieldsCodes":
+                    return watchlistFieldsCodes;
+                case "watchListId":
+                    return watchListId;
+                default:
+                    logger.warn("No SUCH info to be returned from SubjectId");
+            }
+        } else {
+            logger.warn("SubjectId is TOO SHORT");
+        }
+        return null;
+    }
+
+    //ONLYZURICH
+    //ZICGEP-664
+    public String translateWatchlistFieldCodeToFieldName(String code) {
+        switch (code) {
+            case "NAM":
+                return "subject_name";
+            case "DOB":
+                return "subject_dob";
+            case "NAT":
+                return "subject_nationality";
+            case "ORI":
+                return "subject_country_of_origin";
+            case "RES":
+                return "subject_country_of_residence";
+            case "NID":
+                return "subject_national_id";
+            case "PID":
+                return "subject_passport_id";
+            case "TAX":
+                return "subject_tax_number";
+            default:
+                logger.warn("No SUCH watchlist field code.");
+                return null;
+        }
+    }
+
+    //ONLYZURICH
+    //ZICGEP-664
+    public String[] extractWatchlistFieldNamesFromSubjectId(String subjectId) {
+        String watchlistFieldsCodes = getInformationFromSubjectId(subjectId, "watchlistFieldsCodes");
+        String[] codesTranslated = new String[3];
+        codesTranslated[0] = translateWatchlistFieldCodeToFieldName(watchlistFieldsCodes.substring(0, 3));
+        codesTranslated[1] = translateWatchlistFieldCodeToFieldName(watchlistFieldsCodes.substring(3, 6));
+        codesTranslated[2] = translateWatchlistFieldCodeToFieldName(watchlistFieldsCodes.substring(6));
+
+        return codesTranslated;
+    }
+
+    //ONLYZURICH
+    //ZICGEP-664
+    public void isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setPhantomAlert(listOfFieldMaps);
+        Alert phantomAlertToCompare = simpleSupport.getPhantomAlert();
+        String currentSubjectId = phantomAlertToCompare.getSubjectId();
+        List<Alert> alertsFromDbList = scenarioDataContainer.getAlerts();
+        if (alertsFromDbList.size() == 0) {
+            logger.warn("Db alerts list is EMPTY - check if getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDate "
+                    + "Specified() was performed properly");
+        }
+        boolean result = true;
+        for (Alert alertFromDb : alertsFromDbList) {
+            String[] watchlistFieldsToCheck = extractWatchlistFieldNamesFromSubjectId(alertFromDb.getSubjectId());
+            String corporateIndividual = getInformationFromSubjectId(currentSubjectId, "individualCorporate");
+            if (alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[0] != null
+                    ? watchlistFieldsToCheck[0] : "")
+                    && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[1] != null
+                    ? watchlistFieldsToCheck[1] : "")
+                    && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[2] != null
+                    ? watchlistFieldsToCheck[2] : "")
+                    && alertFromDb.getSubjectId().equals(phantomAlertToCompare.getSubjectId())
+                    && alertFromDb.getCheckName().toLowerCase().contains(corporateIndividual.equals("I")
+                    ? "individual" : "corporate")) {
+
+                result = phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName()) && result;
+                result = phantomAlertToCompare.getMatchScore().equals(alertFromDb.getMatchScore()) && result;
+                result = phantomAlertToCompare.getListName().equals(alertFromDb.getListName()) && result;
+                result = phantomAlertToCompare.getCheckName().equals(alertFromDb.getCheckName()) && result;
+                result = phantomAlertToCompare.getAllMatchData().equals(alertFromDb.getAllMatchData()) && result;
+                result = phantomAlertToCompare.getSourceSystem().equals(alertFromDb.getSourceSystem()) && result;
+            }
+        }
     }
 }
