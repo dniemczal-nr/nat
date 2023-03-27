@@ -1,14 +1,13 @@
 package com.netreveal.pages.alertDetailsPages;
 
+import com.netreveal.pages.menuItems.backOffice.CustomersPage;
 import org.apache.commons.lang.NotImplementedException;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static com.util.Config.getCurrentIterationNumber;
 import static com.util.Config.getIsCurrentIterationDelta;
@@ -48,6 +47,9 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//tr[1]/td[contains(@class,\"ACCOUNT_SOURCE_REF_ID\")]")
     private WebElement firstMatchingAccountId;
 
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_GROUP\")]")
+    private WebElement firstMatchingScenarioGroup;
+
     @FindBy(xpath = "//table[contains(@id,'ContributingTransactions')]//td[contains(@class,'check')]/input")
     private WebElement firstMatchingContributingTransactionsCheckbox;
 
@@ -62,6 +64,12 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_NAME\")]")
     private WebElement firstMatchingScenarioName;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_DESCRIPTION\")]")
+    private WebElement firstMatchingReason;
+
+    @FindBy(xpath = "//tr[1]/td[contains(@class,\"DATASOURCE_RECORD_ID\")]")
+    private WebElement firstMatchingTransactionId;
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_TIME_PERIOD\")]")
     private WebElement firstMatchingTimePeriod;
@@ -95,6 +103,15 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @FindBy(xpath = "//input[contains(@id, 'TimePeriod')]")
     private WebElement timePeriodFilter;
+
+    @FindBy(xpath = "//input[contains(@id, 'AlertDetDetailsReasonText')]")
+    private WebElement reasonFilter;
+
+    @FindBy(xpath = "//input[contains(@id, 'AlertDetDetailsReasonGroup')]")
+    private WebElement scenarioGroupFilter;
+
+    @FindBy(xpath = "//input[contains(@id, 'AlertDetDetailsRecordID')]")
+    private WebElement transactionIdFilter;
 
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1684_button20")
     private WebElement toolbarCreateNewCaseButton;
@@ -150,6 +167,9 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(xpath = "//a[contains(@id,'NewAlert')]/span/img")
     private WebElement createAlertOnTransactionButton;
 
+    @FindBy(xpath = "//table[contains(@id,'AlertDetectionDetails')]//td")
+    private WebElement checkTableBody;
+
     @FindBy(xpath = "//a[contains(@id,'CurrentAlert')]//img")
     private WebElement linkTransactionToCurrentAlertButton;
 
@@ -189,11 +209,28 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         return firstMatchingAccountId.getText();
     }
 
+    public String getFirstMatchingScenarioGroup() {
+        return firstMatchingScenarioGroup.getText();
+    }
+
+    public String getFirstMatchingReason() {
+        return firstMatchingReason.getText();
+    }
+
+    public String getFirstMatchingTransactionId() {
+        return firstMatchingTransactionId.getText();
+    }
+
     public Object getElementWithAttentionToPrefix(String entityId) {
         if (getIsCurrentIterationDelta()) {
             entityId = messagePrefix + entityId;
         }
         return entityId;
+    }
+
+    public boolean isTableContainingText(String expectedText) {
+        waits.waitForElementToBeClickable(checkTableBody);
+        return checkTableBody.getText().contains(expectedText);
     }
 
     public void alertScoreTabInsertFilterCriteria(String timePeriod, String scenarioName, String accountId) {
@@ -208,6 +245,47 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
         accountIdFilter.clear();
         accountIdFilter.sendKeys(accountId);
         utils.waitForTableProcessingToFinish();
+    }
+
+    /**
+     * @param scenarioName
+     * @param accountId
+     * @param transactionId
+     * @param scenarioGroup
+     */
+    public void alertScoreTabInsertReasonFilterCriteria(String scenarioName, String accountId, String transactionId,
+                                                        String scenarioGroup) {
+        waits.waitForElementVisibility(scenarioNameFilter);
+        if (!scenarioName.isEmpty()) {
+            scenarioNameFilter.clear();
+            scenarioNameFilter.sendKeys(scenarioName);
+            utils.waitForTableProcessingToFinish();
+        }
+        if (!accountId.isEmpty()) {
+            accountIdFilter.clear();
+            accountIdFilter.sendKeys(getElementWithAttentionToPrefix(accountId).toString());
+            utils.waitForTableProcessingToFinish();
+        }
+        if (!scenarioGroup.isEmpty()) {
+            scenarioGroupFilter.clear();
+            scenarioGroupFilter.sendKeys(scenarioGroup);
+            utils.waitForTableProcessingToFinish();
+        }
+        if (!transactionId.isEmpty()) {
+            transactionIdFilter.clear();
+            transactionIdFilter.sendKeys(getElementWithAttentionToPrefix(transactionId).toString());
+            utils.waitForTableProcessingToFinish();
+        }
+    }
+
+    public boolean checkFirstMatchingReason(String reason) {
+        String[] listOfReasons = reason.split(";");
+        for (String singleValue : listOfReasons) {
+            if (!firstMatchingReason.getText().contains(singleValue)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public void clickOnTheFirstContributingTransactionsView() {
@@ -483,5 +561,11 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     public void selectFirstMatchInAlertDetectionTable() {
         waits.waitForElementToBeClickableAndClick(
                 By.xpath("(//table[contains(@id,'AlertDetection')]//tr/td/input[@type='checkbox'])[1]"));
+    }
+
+    public void returnAndOpenSecondAlert() {
+        clickBackButton();
+        CustomersPage customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickOnTheSecondAlert();
     }
 }

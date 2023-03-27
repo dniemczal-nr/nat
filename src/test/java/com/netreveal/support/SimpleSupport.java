@@ -280,6 +280,15 @@ public class SimpleSupport {
         }
     }
 
+    public void setEimDeltaSearchSubjects(List<Map<String, String>> list) {
+        eimSearchSubjects = new EimSearchSubjects();
+        for (Map<String, String> aList : list) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+            eimSearchSubjects.setDeltaValues(field, value);
+        }
+    }
+
     public EimSearchTransactions getEimSearchTransactions() {
         return eimSearchTransactions;
     }

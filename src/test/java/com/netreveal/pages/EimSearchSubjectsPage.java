@@ -25,6 +25,9 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
     @FindBy(xpath = "//input[contains(@id, 'CustomerName')]")
     private WebElement customerNameField;
 
+    @FindBy(xpath = "//table[contains(@id,'EIM_CustomerAlerts_AllAlerts')]//tbody//td")
+    private WebElement checkTableBody;
+
     @FindBy(xpath = "//input[contains(@id, 'PartyName')]")
     private WebElement associatedPartyNameField;
 
@@ -36,6 +39,9 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
 
     @FindBy(xpath = "//input[contains(@id, 'Counterparty_Name')]")
     private WebElement counterpartyNameField;
+
+    @FindBy(xpath = "//input[contains(@id, 'RefId')]")
+    private WebElement customerIdField;
 
     @FindBy(xpath = "//span[contains(text(), 'Supp')]/../a")
     private WebElement supplementaryAttributes;
@@ -65,9 +71,15 @@ public class EimSearchSubjectsPage extends CommonNetRevealPage<EimSearchSubjects
         utils.waitForTableProcessingToFinish();
     }
 
+    public boolean isTableContainingText(String expectedText) {
+        waits.waitForElementToBeClickable(checkTableBody);
+        return checkTableBody.getText().contains(expectedText);
+    }
+
     private void fillSearchCustomersForm(EimSearchSubjects eimSearchSubjects) {
         waits.waitForElementVisibility(customerNameField);
         utils.fillTextField(customerNameField, eimSearchSubjects.getCustomerName());
+        utils.fillTextField(customerIdField, eimSearchSubjects.getCustomerId());
         utils.selectElementByVisibleText(customerTypeSelect, eimSearchSubjects.getCustomerType());
     }
 

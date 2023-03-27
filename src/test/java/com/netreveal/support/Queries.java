@@ -261,6 +261,49 @@ public class Queries {
         return dbBatchName;
     }
 
+    public int getNumberOfDesiredSmbdDetections(String checkName,
+                                                String datasourceId,String eventTimestamp,
+                                                String viewId, String checkGroup, String checkTimePeriod,
+                                                String valid) throws SQLException {
+        int resultCount = 0;
+        viewId = getElementWithAttentionToPrefix(viewId);
+        String strSelect = "with SMBD_detection1 "
+                + "as (select * from SMBD_detection order by DETECTION_TIMESTAMP desc) "
+                + "select count(*) "
+                + "from "
+                + "SMBD_detection1 "
+                + "where CHECK_NAME ='"
+                + checkName + "'"
+                + "and VIEW_ID = '"
+                + viewId + "'"
+                + "and CHECK_TIME_PERIOD = '"
+                + checkTimePeriod + "'"
+                + "and VALID = '"
+                + valid + "'";
+        if (!datasourceId.isEmpty()) {
+            strSelect = strSelect + "and DATASOURCE_ID = '"
+                    + getElementWithAttentionToPrefix(datasourceId) + "'";
+        }
+        if (!checkGroup.isEmpty()) {
+            strSelect = strSelect + "and CHECK_GROUP = '"
+                    + checkGroup + "'";
+        }
+        if (!eventTimestamp.isEmpty()) {
+            strSelect = strSelect + "and EVENT_TIMESTAMP = TO_DATE('" + eventTimestamp + "','YYYY-MM-DD HH24:MI:SS')";
+        }
+        strSelect = strSelect + "and rownum = 1";
+
+        System.out.println(strSelect);
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            ResultSet rset = stmt.executeQuery(strSelect);
+            while (rset.next()) {
+                resultCount = rset.getInt("COUNT(*)");
+            }
+        }
+        return resultCount;
+    }
+
     public int getNumberOfDesiredSmbdDetections(String checkName, String viewId, String checkTimePeriod,
                                                 String valid) throws SQLException {
         int resultCount = 0;
@@ -288,6 +331,22 @@ public class Queries {
         }
         return resultCount;
     }
+
+    public int getNumberOfCheckNameSmbdDetections(String checkName) throws SQLException {
+        int resultCount = 0;
+        String strSelect = "select * from SMBD_DETECTION "
+                + "where check_name like '" + checkName + "' "
+                + "order by detection_timestamp desc";
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+            ResultSet rset = stmt.executeQuery(strSelect);
+            while (rset.next()) {
+                resultCount = rset.getInt("COUNT(*)");
+            }
+        }
+        return resultCount;
+    }
+
 
     public void waitForCustomerWithSourceUniqueIdFromCustomersTable(String customerId) {
         await()
