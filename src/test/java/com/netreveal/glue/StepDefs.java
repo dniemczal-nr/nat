@@ -722,6 +722,51 @@ public class StepDefs {
         }
     }
 
+    @Then("^I assert that jobs are finished and I am able to see detection in SMBD_detection DB table$")
+    public void iAssertThatJobsAreFinishedAndIAmAbleToSeeDetectionInSmbdDetectionDbTable(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> element : data) {
+            await()
+                    .atMost(1, TimeUnit.MINUTES)
+                    .pollDelay(100, TimeUnit.MILLISECONDS)
+                    .pollInterval(1, TimeUnit.SECONDS)
+                    .until(() -> new Queries()
+                            .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"),
+                                    element.get("DATASOURCE_ID"), element.get("EVENT_TIMESTAMP"),
+                                    element.get("VIEW_ID"), element.get("CHECK_GROUP"),
+                                    element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == 1);
+        }
+    }
+
+    @Then("^I assert that jobs are finished and I am not able to see detection in SMBD_detection DB table$")
+    public void iAssertThatJobsAreFinishedAndIAmNotAbleToSeeDetectionInSmbdDetectionDbTable(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> element : data) {
+            await()
+                    .atMost(5, TimeUnit.MINUTES)
+                    .pollDelay(100, TimeUnit.MILLISECONDS)
+                    .pollInterval(1, TimeUnit.SECONDS)
+                    .until(() -> new Queries()
+                            .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"),
+                                    element.get("DATASOURCE_ID"), element.get("EVENT_TIMESTAMP"),
+                                    element.get("VIEW_ID"), element.get("CHECK_GROUP"),
+                                    element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == 0);
+        }
+    }
+
+    @Then("^I assert that I am not able to see any detection in SMBD_detection DB table$")
+    public void iAssertThatIAmNotAbleToSeeAnyDetectionInSmbdDetectionDbTable(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> element : data) {
+            await()
+                    .atMost(5, TimeUnit.MINUTES)
+                    .pollDelay(100, TimeUnit.MILLISECONDS)
+                    .pollInterval(1, TimeUnit.SECONDS)
+                    .until(() -> new Queries()
+                            .getNumberOfCheckNameSmbdDetections(element.get("CHECK_NAME")) == 0);
+        }
+    }
+
     @When("^I search for the customer: \"(.*)\" and I click on the value in Name column to go to EIM: Customer screen$")
     public void iSearchForTheCustomerAndIClickOnTheValueInNameColumnToGoToEimCustomerScreen(String customerID) {
         customersPage = CustomersPage.initCustomersPage();
@@ -776,6 +821,88 @@ public class StepDefs {
             assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).isEqualTo(element.get("Scenario Name"));
             assertThat(alertDetailsAmlPage.getFirstMatchingAccountId())
                     .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Account ID")));
+        }
+    }
+
+    @Then("^I assert that the following detection with reason in Alert Score section on AML Alert Details screen:$")
+    public void iAssertThatTheFollowingDetectionWithReasonInAlertScoreSectionOnAmlAlertDetailsScreen(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+
+        for (Map<String, String> element : data) {
+            alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                    element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                    element.get("Scenario Group"));
+            if (!element.get("Scenario Name").isEmpty()
+                    && Objects.equals(alertDetailsAmlPage.getFirstMatchingScenarioName(),
+                    element.get("Scenario Name"))) {
+                assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).isEqualTo(element.get("Scenario Name"));
+            } else if (!element.get("Scenario Name").isEmpty()) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+                assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).isEqualTo(element.get("Scenario Name"));
+            }
+            if (!element.get("Account ID").isEmpty()
+                    && Objects.equals(alertDetailsAmlPage.getFirstMatchingAccountId(), element.get("Account ID"))) {
+                assertThat(alertDetailsAmlPage.getFirstMatchingAccountId())
+                        .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Account ID")));
+            } else if (!element.get("Account ID").isEmpty()) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+                assertThat(alertDetailsAmlPage.getFirstMatchingAccountId())
+                        .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Account ID")));
+            }
+            if (!element.get("Scenario Group").isEmpty()
+                    && Objects.equals(alertDetailsAmlPage.getFirstMatchingScenarioGroup(),
+                            element.get("Scenario Group"))) {
+                assertThat(alertDetailsAmlPage.getFirstMatchingScenarioGroup())
+                        .isEqualTo(element.get("Scenario Group"));
+            } else if (!element.get("Scenario Group").isEmpty()) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+                assertThat(alertDetailsAmlPage.getFirstMatchingScenarioGroup())
+                        .isEqualTo(element.get("Scenario Group"));
+            }
+            if (!element.get("Transaction ID").isEmpty()
+                    && Objects.equals(alertDetailsAmlPage.getFirstMatchingTransactionId(),
+                            element.get("Transaction ID"))) {
+                assertThat(alertDetailsAmlPage.getFirstMatchingTransactionId())
+                        .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Transaction ID")));
+            } else if (!element.get("Transaction ID").isEmpty()) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+                assertThat(alertDetailsAmlPage.getFirstMatchingTransactionId())
+                        .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Transaction ID")));
+            }
+            if (!element.get("Reason").isEmpty()
+                    && alertDetailsAmlPage.checkFirstMatchingReason(element.get("Reason"))) {
+                assertThat(alertDetailsAmlPage.checkFirstMatchingReason(element.get("Reason"))).isTrue();
+            } else if (!element.get("Reason").isEmpty()) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+                assertThat(alertDetailsAmlPage.checkFirstMatchingReason(element.get("Reason"))).isTrue();
+            }
+        }
+    }
+
+    @Then("^I enter following filtering data on AML Alert Details screen:$")
+    public void iEnterFollowingFilteringDataOnAmlAlertDetailsScreen(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        for (Map<String, String> element : data) {
+            alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                    element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                    element.get("Scenario Group"));
         }
     }
 
@@ -2084,6 +2211,12 @@ public class StepDefs {
         sharedListManagementPage.openTheFirstVisibleConfiguration();
     }
 
+    @When("^I open Currently In Production configuration on Shared Lists Management screen$")
+    public void iOpenCurrentlyInProductionConfigurationOnSharedListsManagementScreen() {
+        sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
+        sharedListManagementPage.openCurrentlyInProductionConfiguration();
+    }
+
     @Then("^I assert that folder \"(.*)\" is visible in Shared Lists section on Shared Lists Management screen$")
     public void iAssertThatFolderIsVisibleInSharedListsSectionOnSharedListsManagementScreen(String folderName) {
         sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
@@ -2110,10 +2243,10 @@ public class StepDefs {
         caseDetailsPage.clickLinkCustomerToCaseIcon();
     }
 
-    @When("^I provide and submit a search criteria on EIM Search Subjects screen:$")
-    public void iProvideAndSubmitASearchCriteriaOnEimSearchSubjectsScreen(DataTable dataTable) {
+    @When("^I provide and submit a delta search criteria on EIM Search Subjects screen:$")
+    public void iProvideAndSubmitADeltaSearchCriteriaOnEimSearchSubjectsScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
-        simpleSupport.setEimSearchSubjects(dataTable.asMaps(String.class, String.class));
+        simpleSupport.setEimDeltaSearchSubjects(dataTable.asMaps(String.class, String.class));
         eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
         eimSearchSubjectsPage.fillSearchForSubject(simpleSupport.getEimSearchSubjects());
     }
@@ -3961,6 +4094,18 @@ public class StepDefs {
     public void iAssertThatISeeOnDetectionCheckManagerScreen(String expectedText) {
         dataSourceManagerPage = DataSourceManagerPage.initDataSourceManagerPage();
         assertThat(dataSourceManagerPage.isTableContainingText(expectedText)).isTrue();
+    }
+
+    @Then("^I assert that I see \"(.*)\" on AML Alert Details screen$")
+    public void iAssertThatISeeOnAmlAlertDetailsScreen(String expectedText) {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isTableContainingText(expectedText)).isTrue();
+    }
+
+    @Then("^I assert that I see \"(.*)\" on EIM Search Subjects screen$")
+    public void iAssertThatISeeOnEimSearchSubjectsScreen(String expectedText) {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        assertThat(eimSearchSubjectsPage.isTableContainingText(expectedText)).isTrue();
     }
 
     @Then("^I assert that I can see all disclosures in matching disclosures are filled by \"(.*)\" "
@@ -6586,5 +6731,12 @@ public class StepDefs {
     public void iCountTheAlertsWithIdBeforeSendingTestMessageOnAllAlertsPage(String id) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.countAlertsBeforeMsg(id);
+    }
+
+    @Then("^I check that \"(.*)\" column exists in \"(.*)\" list in \"(.*)\" folder$")
+    public void iCheckThatColumnExistsInListInFolder(String columnName, String listName, String folderName)
+            throws InterruptedException {
+        sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
+        assertThat(sharedListManagementPage.isColumnInList(columnName, listName, folderName)).isTrue();
     }
 }
