@@ -845,7 +845,8 @@ public class StepDefs {
                 assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).isEqualTo(element.get("Scenario Name"));
             }
             if (!element.get("Account ID").isEmpty()
-                    && Objects.equals(alertDetailsAmlPage.getFirstMatchingAccountId(), element.get("Account ID"))) {
+                    && Objects.equals(alertDetailsAmlPage.getFirstMatchingAccountId(),
+                    alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Account ID")))) {
                 assertThat(alertDetailsAmlPage.getFirstMatchingAccountId())
                         .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Account ID")));
             } else if (!element.get("Account ID").isEmpty()) {
@@ -871,7 +872,7 @@ public class StepDefs {
             }
             if (!element.get("Transaction ID").isEmpty()
                     && Objects.equals(alertDetailsAmlPage.getFirstMatchingTransactionId(),
-                            element.get("Transaction ID"))) {
+                    alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Transaction ID")))) {
                 assertThat(alertDetailsAmlPage.getFirstMatchingTransactionId())
                         .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Transaction ID")));
             } else if (!element.get("Transaction ID").isEmpty()) {
