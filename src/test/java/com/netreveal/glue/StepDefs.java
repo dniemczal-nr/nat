@@ -833,6 +833,12 @@ public class StepDefs {
             alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
                     element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
                     element.get("Scenario Group"));
+            if (alertDetailsAmlPage.isTableContainingText("No records found")) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+            }
             if (!element.get("Scenario Name").isEmpty()
                     && Objects.equals(alertDetailsAmlPage.getFirstMatchingScenarioName(),
                     element.get("Scenario Name"))) {
@@ -859,7 +865,7 @@ public class StepDefs {
             }
             if (!element.get("Scenario Group").isEmpty()
                     && Objects.equals(alertDetailsAmlPage.getFirstMatchingScenarioGroup(),
-                            element.get("Scenario Group"))) {
+                    element.get("Scenario Group"))) {
                 assertThat(alertDetailsAmlPage.getFirstMatchingScenarioGroup())
                         .isEqualTo(element.get("Scenario Group"));
             } else if (!element.get("Scenario Group").isEmpty()) {
