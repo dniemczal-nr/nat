@@ -24,7 +24,7 @@ Feature: Project Specific - 277 - CDD RT Request does not trigger Arachnys integ
     And I see value: "Investigation Outcome:" in field: "pairLeft captionspan_ArachnysBHFS_InvestigationOutcome"
     And I see text: "No hits" in: "pairRight fieldspan_ArachnysBHFS_InvestigationOutcome "
     And I do not see link with text: "https://app.arachnys.com/workflow/#/project/121342"
-    Then I see link with text: "CDD Risk"
+    And I see link with text: "CDD Risk"
     When I click on link with text: "CDD Risk"
     Then I see text: "Adverse Media Risk" in: "cell_CDD_ContributionCheckName_1"
     And I see text: "Adverse Media: No hits" in: "cell_CDD_ContributionInfo_1"

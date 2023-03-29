@@ -24,7 +24,7 @@ Feature: Project Specific - 276 - CDD RT Request triggers Arachnys integration
     And I see value: "Investigation Outcome:" in field: "pairLeft captionspan_ArachnysBHFS_InvestigationOutcome"
     And I see text: "Hits pending investigation" in: "pairRight fieldspan_ArachnysBHFS_InvestigationOutcome "
     And I see link with text: "https://app.arachnys.com/workflow/#/project/121342"
-    Then I see link with text: "CDD Risk"
+    And I see link with text: "CDD Risk"
     When I click on link with text: "CDD Risk"
     Then I see text: "Adverse Media Risk" in: "cell_CDD_ContributionCheckName_1"
     And I see text: "Adverse Media: Hits pending investigation" in: "cell_CDD_ContributionInfo_1"

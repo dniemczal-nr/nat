@@ -33,7 +33,7 @@ Feature: Project Specific - 282 - Outcome: Not Relevant -> Customer has No hits 
     And I see value: "CDD Risk" in field: "DataTables_sort_wrapper"
     And I see value: "Adverse Media Outcome" in field: "DataTables_sort_wrapper"
     And I see value: "Main Customer?" in field: "DataTables_sort_wrapper"
-    And I click on select check box in row: "1" in table id: "CDDBHFS_CustomerAlerts_AdverseMediaHits_interactiveListTable"
+    When I click on select check box in row: "1" in table id: "CDDBHFS_CustomerAlerts_AdverseMediaHits_interactiveListTable"
     And I click element by id: "CDDBHFS_CustomerAlerts_AdverseMediaHitsCDDBHFS__UpdateAdverseMediaInvestigationOutcome1"
     And I select value: "<ADV_MEDIA>" from dropdown list with name: "ADV_MEDIA"
     And I click element by id: "Save"
