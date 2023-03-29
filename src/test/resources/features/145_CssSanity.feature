@@ -169,9 +169,9 @@ Feature: 145 CSS Workflow Sanity actions
             #Permissible flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Permissible               | Sanctions: Permissible - True Match - Within Risk Appetite | L3 Permissible                | Comment with list choice |
             #Freeze flow
-#      | L3 CSS Sanction Investigator | L3 Pending                  | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
-#      | L3 CSS Sanction Investigator | L3 Freeze Instruction       | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
-#      | L3 CSS Sanction Investigator | L3 Freeze Response Received | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
+#      | L3 CSS Sanction Investigator | L3 Pending                      | Freeze                   | Sanctions: Freeze - EU Sanctions | L3 Freeze Instruction       | Comment without email    |
+#      | L3 CSS Sanction Investigator | L3 Freeze Instruction           | Freeze Response Received |                                  | L3 Freeze Response Received | Comment and save         |
+#      | L3 CSS Sanction Investigator | L3 Freeze Response Received     | Confirm Freeze           |                                  | L3 Freeze Confirmed         | Comment with list choice |
             #Exit flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Exit                      | Sanctions: Exit - Sanctions Concern                        | L3 Exit Instruction           | Comment without email    |
 #      | L3 CSS Sanction Investigator | L3 Exit Instruction             | Exit Response Received    |                                                            | L3 Exit Response Received     | Comment and save         |
@@ -182,7 +182,7 @@ Feature: 145 CSS Workflow Sanity actions
 #      | L3 CSS Sanction Investigator | L3 Restrict Response Received   | Confirm Restrict          |                                                            | L3 Restrict Confirmed         | Comment with list choice |
             #Request Review flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Request Review            | Sanctions: Pass - False Positive                           | L3 Review Requested           | Comment and save         |
-#    | L3 CSS Sanction Investigator     | L3 Review Requested           | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
+#      | L3 CSS Sanction Investigator | L3 Review Requested             | Request Review            | Sanctions: Pass - False Positive                           |                               | Comment and save         |
            #Decline flow
 #      | L3 CSS Sanction Investigator | L3 Pending                      | Decline                   | Sanctions: Decline - Company Policy                        | L3 Decline Instruction        | Comment without email    |
 #      | L3 CSS Sanction Investigator | L3 Decline Instruction Received | Decline Response Received |                                                            | L3 Decline Response Received  | Comment and save         |
@@ -446,7 +446,7 @@ Feature: 145 CSS Workflow Sanity actions
     @Sanity
     @Sanity145-7
     @EBE000320-7071
-    @EbBE00320-7073
+    @EBE00320-7073
     @RealTime
     Examples:
       | User Role           | Status Before | Key action | Outcome        | Status After | Action Comment Section |
