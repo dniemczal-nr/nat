@@ -50,7 +50,6 @@ Background:
             | User Role          | Alert Source  | Status | Data Source |
             | Cpl Requestor Role | Real Time     |        | SWIFT_MX    |
 
-
     @20-27
         @WLM
         @Sepa
@@ -63,6 +62,7 @@ Background:
         @EBE000320-1823
         @EBE000320-1617
         @EBE000320-2269
+
     Scenario Outline: 20-27 Verify that a user with the <User Role> role can perform the Escalate action on level 1 (<Status Before> -> <Status After>, match: <Match Type>, 4-eyes: <4-eyes>)
         When I log into NetReveal as "<User Role>"
         And I am on Main Menu
@@ -70,7 +70,7 @@ Background:
         And I switch All Alerts screen view to "Watch List Manager"
         And I provide and submit a search criteria on All Alerts screen:
             | field                  | value                  |
-            | Created Between (From) | 01/01/2018             |
+            | Created Between (From) | 01/01/2018d             |
             | Alert Source           | Real Time              |
             | Type/Sub-Type          | Filtering Transactions |
             | Organization Unit      | <Org Unit>             |

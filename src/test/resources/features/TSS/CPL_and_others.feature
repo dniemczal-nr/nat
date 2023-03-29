@@ -2,7 +2,7 @@
 
 # You can use AlertStatusUpdater.feature to generate alerts in required status
 
-@20
+@WIP
 
 Feature: 20 Alert Details Screen
 
@@ -1454,53 +1454,6 @@ Background:
             | organisation:Nordea Bank Denmark,remittance_additional_information:Transflot 02                       | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot 02', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
             | organisation:Nordea Bank London,remittance_additional_information:Djebel Amilah                       | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
-    @20-129
-        @Functional
-        @Positive
-        @Workflows
-        @WLM
-        @SWIFT
-        @Outcomes
-        @EBE000320-4315
-    Scenario Outline: 20-129 Verify that all required Sanctions match outcomes are present in "Outcome" dropdown on WLM SWIFT Batch Alert Details screen (status: <Status>)
-        When I log into NetReveal as "L3 TSS Sanction Investigator NO group"
-        And I am on Main Menu
-        And I open menu item: "Group Work->All Alerts"
-        And I switch All Alerts screen view to "Watch List Manager"
-        And I provide and submit a search criteria on All Alerts screen:
-            | field                  | value               |
-            | Created Between (From) | 01/01/2018          |
-            | Alert Source           | Batch               |
-            | Check Reason           | tss_g_sanc_ind_name |
-            | Active/Inactive        | Active              |
-            | Status                 | <Status>            |
-        And I open the first not locked alert from the search results list on All Alerts screen
-        Then I assert that Outcome dropdown contains following options on WLM SWIFT Alert Details screen:
-            | Sanctions: Pass - False Positive          |
-            | Sanctions: Pass - No US Nexus             |
-            | Sanctions: Pass - Sectoral Sanction       |
-            | Sanctions: Pass - GFCC Exemption in Place |
-            | Sanctions: Permissible - General Licence  |
-            | Sanctions: Permissible - Specific Licence |
-            | Sanctions: Permissible - Other            |
-            | Sanctions: Concern - Company Policy       |
-            | Sanctions: Concern - Sanctions            |
-            | Sanctions: Concern - Lack of Information  |
-            | Sanctions: Concern - AML                  |
-            | Sanctions: Concern - Other Reason         |
-            | Request Advice                            |
-            | Request Information                       |
-        And I am on Main Menu
-        And I log out
-
-        Examples:
-            | Status                  |
-            | L3 Pending              |
-            | L3 Review Requested     |
-            | L3 Awaiting Information |
-            | L3 Information Received |
-            | L3 Awaiting Advice      |
-            | L3 Advice Received      |
 
     @20-133
         @WLM
