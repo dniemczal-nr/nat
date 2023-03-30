@@ -52,6 +52,5 @@ public class CheckTestResultsStepdefs extends BasePage<CheckTestResultsStepdefs>
             utils.putPropertyValue(tags[i] + "_RESULT", Integer.toString(result), "testResults.txt");
         }
         utils.putPropertyValue("TEST_RESULT", Boolean.toString(testResult), "testResults.txt");
-
     }
 }

@@ -48,6 +48,19 @@ public class GroupWorkStepDefs {
         assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
     }
 
+    @Then("^I see at least: \"(.*)\" rows in Audit Log section$")
+    public void iSeeAtLeastRowsInAuditLogSection(String rowNumber) {
+        assertThat(allAlertsPage.getListOfAlertsSearchResults().size()).isAtLeast(Integer.parseInt(rowNumber));
+    }
+    /**
+     * Exemplary usage:
+         | field           | value                     |
+        | Date From       | 01/01/2000                |
+        | Active/Inactive | Active                    |
+        | Status          | New                       |
+        | Type/Sub-Type   | AML - Suspicious Activity |
+     */
+
     @When("^I am providing and submitting a search criteria on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);

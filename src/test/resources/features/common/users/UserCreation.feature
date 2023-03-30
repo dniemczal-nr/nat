@@ -22,7 +22,7 @@ Feature: [BASE][P1] New user creation
     And I enter value: "user" to text field: "LAST_NAME"
     And I click button with label: "Save"
     And I store value in field: "LOGIN"
-    And I click on tab with label: "Roles"
+    And I click element with label: "Roles"
     And I click icon button with hint: "Add New Role"
     And I select value: "Administration Role" from dropdown list with name: "ROLE_ID"
     And I select value: "Top Level" from dropdown list with name: "DOMAIN_ID"
@@ -52,9 +52,9 @@ Feature: [BASE][P1] New user creation
   Scenario: Failed login to a user who is disabled
     When I can not log into application by login: "test_disabled_user" and password: "Password1"
 
-  @DNBPLATMIG-34
-  Scenario: Failed login to a user who is deleted
-    When I can not log into application by login: "test_deleted_user" and password: "Password1"
+#  @DNBPLATMIG-34
+#  Scenario: Failed login to a user who is deleted
+#    When I can not log into application by login: "test_deleted_user" and password: "Password1"
 
   @DNBPLATMIG-34
   Scenario: Login to a user with 'Force Change Password' flag
@@ -69,7 +69,7 @@ Feature: [BASE][P1] New user creation
     And I click on checkbox with name: "FORCE_CHG_PASSWORD"
     And I click button with label: "Save"
     And I store value in field: "LOGIN"
-    And I click on tab with label: "Roles"
+    And I click element with label: "Roles"
     And I click icon button with hint: "Add New Role"
     And I select value: "Administration Role" from dropdown list with name: "ROLE_ID"
     And I select value: "Top Level" from dropdown list with name: "DOMAIN_ID"

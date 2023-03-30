@@ -1,4 +1,1 @@
-file:///D:/Users/maciej.turon/repo/beast/src/test/resources/features/common/Login2.feature:20	Failed	0	1
-file:///D:/Users/maciej.turon/repo/beast/src/test/resources/features/common/Login.feature:20	Failed	0	1
-file:///D:/Users/maciej.turon/repo/beast/src/test/resources/features/common/Login2.feature:13	Passed	1	0
-file:///D:/Users/maciej.turon/repo/beast/src/test/resources/features/common/Login.feature:13	Passed	1	0
+file:///C:/Users/aneta.giziewska/DNB/AutomatedTestsNEST/DNB_UPGRADE_LOT3/tags/3.14/framework/src/test/resources/features/aml/processing/AML_Test.feature:56	Passed	1	0

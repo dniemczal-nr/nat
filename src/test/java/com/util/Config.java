@@ -279,4 +279,21 @@ public class Config {
     public static String getUserDataItAdministratorDispositivePassword() {
         return getProperty(sUserDataItAdministratorDispositivePassword, false);
     }
+
+    public static String getBatchServerUserName() {
+        return getProperty(sBatchServerUserName, false);
+    }
+
+    public static String getBatchServerHost() {
+        return getProperty(sBatchServerHost, false);
+    }
+
+    public static String getBatchServerPrivateKeyLocalPath() {
+        return getProperty(sBatchServerPrivateKeyLocalPath, false);
+    }
+
+    public static String getBatchServerPort() {
+        return getProperty(sBatchServerPort, false);
+    }
+
 }

@@ -14,10 +14,7 @@ import java.io.IOException;
 import java.math.BigInteger;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Hashtable;
@@ -109,14 +106,17 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
      *
      * @param value e.g. value="ALERT_KEY"
      * @param queryName e.g. queryName="SELECT_ALERT_HEADER"
-     * @param stepCondition e.g. condition="{WSR181122000000001034},{Y}"
+     * @param stepCondition e.g. condition="{WSR181122000000001034},{Y}. When WHERE condition is not necessary
+     * for the query use 1=1 i.e. ... WHERE 1=1"
      * @throws Throwable exception
      * @throws SQLException exception
      * @throws IOException exception
      */
     @Given("^I select value: \"([^\"]*)\" from \"([^\"]*)\" where \"([^\"]*)\"$")
-    public void iSelectValueFromWHere(String value, String queryName, String stepCondition)
+    public void iSelectValueFromWhere(String value, String queryName, String stepCondition)
             throws Throwable, SQLException, IOException {
+        String sql = "SELECT " + value + " FROM " + queryName + " WHERE " + stepCondition;
+
         //Create Statement Object
         String stmCondition = "";
         if (!stepCondition.isEmpty()) {
@@ -125,6 +125,131 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
 
         PreparedStatement stm = DatabaseConnection.connection
                 .prepareStatement(Queries.getQuery(queryName) + stmCondition);
+
+        // Execute the SQL Query. Store results in ResultSet
+        ResultSet rs = stm.executeQuery(sql);
+
+        // Search for index of the requested column
+        int columnNo;
+        boolean columnFound = false;
+        ResultSetMetaData rsmd = rs.getMetaData();
+        // SQL Indexing starting with 1 (not 0).
+        for (columnNo = 1; columnNo <= rsmd.getColumnCount(); columnNo++) {
+            if (rsmd.getColumnName(columnNo).equals(value)) {
+                columnFound = true;
+                break;
+            }
+        }
+
+        // Check if query returns any data
+        assertThat(rs.next()).isTrue();
+
+        //printing results on console and putting them into variable
+        int columnsNumber = rsmd.getColumnCount();
+        while (rs.next()) {
+            for (int i = 1; i <= columnsNumber; i++) {
+                if (i > 1) {
+                    System.out.print(",  ");
+                }
+                String columnValue = rs.getString(i);
+                //workaround because it throws NullPointerException when there are nulls in the table
+                if (columnValue == null) {
+                    columnValue = "null";
+                }
+                System.out.print(columnValue + " " + rsmd.getColumnName(i));
+                utils.putVariable(rsmd.getColumnName(i), columnValue);
+            }
+            System.out.println("");
+        }
+    }
+
+    /**
+     * It executes database query based on the queryName parameter and saves result (single column value)
+     * to the replacement container.
+     * Additional conditions can be added by passing parameters in curly brackets separated by commas.
+     * NOTE: Number of additional parameters must match additional parameters configured in query properties file.
+     * <p>
+     * For examples step:
+     * Then I select value: "ALERT_KEY" from "SELECT_ALERT_HEADER" where "{WSR181122000000001034},{Y}"
+     * will execute query called SELECT_ALERT_HEADER and put result into replacement container to variable ALERT_KEY
+     * <p>
+     * Queries definitions are stored in the queries.properties file.
+     *
+     * @param value     e.g. value="ALERT_KEY"
+     * @param queryName e.g. queryName="SELECT_ALERT_HEADER"
+     * @param stepCondition e.g. condition="{WSR181122000000001034},{Y}"
+     *
+     * @throws Throwable exception
+     * @throws SQLException exception
+     * @throws IOException  exception
+     */
+    @Given("^I select value: \"([^\"]*)\" from \"([^\"]*)\" having \"([^\"]*)\"$")
+    public void iSelectValueFromHaving(String value, String queryName, String stepCondition) throws Throwable,
+            SQLException, IOException {
+        //Create Statement Object
+        String stmCondition = "";
+        if (!stepCondition.isEmpty()) {
+            stmCondition = " HAVING \n" + stepCondition;
+        }
+
+        PreparedStatement stm = DatabaseConnection.connection
+                .prepareStatement(Queries.getQuery(queryName) + stmCondition);
+
+        // Execute the SQL Query. Store results in ResultSet
+        ResultSet rs = stm.executeQuery();
+        // Check if query returns any data
+        assertThat(rs.next()).isTrue();
+
+        // Search for index of the requested column
+        int columnNo;
+        boolean columnFound = false;
+        ResultSetMetaData rsmd = rs.getMetaData();
+        // SQL Indexing starting with 1 (not 0).
+        for (columnNo = 1; columnNo <= rsmd.getColumnCount(); columnNo++) {
+            if (rsmd.getColumnName(columnNo).equals(value)) {
+                columnFound = true;
+                break;
+            }
+        }
+        assertThat(columnFound).isTrue();
+
+        String searchedValue = rs.getString(columnNo);
+        utils.putVariable(value, searchedValue);
+    }
+
+    /**
+     * It executes database query based on the queryName parameter and saves result
+     * (single column value) to the replacement container.
+     * Additional conditions can be added by passing parameters in curly brackets separated by commas.
+     * PLEASE NOTE: Number of additional parameters must
+     * match additional parameters configured in query properties file.
+     * <p>
+     * For examples step:
+     * Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
+     * will execute query called SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS and put result into replacement container
+     * to variable CUSTOMER_ID
+     * <p>
+     * Queries definitions are stored in the queries.properties file.
+     *
+     * @param value     e.g. value="CUSTOMER_ID"
+     * @param queryName e.g. queryName="SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS"
+     * @param stepCondition e.g. condition="COUNT(account_id) > 1"
+     *
+     * @throws Throwable exception
+     * @throws SQLException exception
+     * @throws IOException  exception
+     */
+    @Given("^I select value: \"([^\"]*)\" from \"([^\"]*)\" having condition \"([^\"]*)\"$")
+    public void iSelectValueFromHavingCondition(String value, String queryName, String stepCondition) throws Throwable,
+            SQLException, IOException {
+        //Create Statement Object
+        String stmCondition = "";
+        if (!stepCondition.isEmpty()) {
+            stmCondition = " HAVING \n" + stepCondition;
+        }
+
+        PreparedStatement stm =
+                DatabaseConnection.connection.prepareStatement(Queries.getQuery(queryName) + stmCondition);
 
         // Execute the SQL Query. Store results in ResultSet
         ResultSet rs = stm.executeQuery();
@@ -189,6 +314,28 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
             Assert.fail("No rows were updated by statement: \n" + updateQuery);
         }
 
+    }
+
+    /**
+     * Used when in the test case there is a requirement that the query should fail
+     * @param updateQuery - whole query to execute
+     * @throws Throwable
+     */
+    @Then("^I run DB update: \"([^\"]*)\" and expect failure$")
+    public void iRunUpdateQueryAndExpectFailure(String updateQuery) throws Throwable {
+        try {
+            //Create Statement Object
+            PreparedStatement stm = DatabaseConnection.connection.prepareStatement(updateQuery);
+
+            // Execute the SQL Query. Store results in ResultSet
+            int count = stm.executeUpdate();
+
+            if (count == 0) {
+                Assert.fail("No rows were updated by statement: \n" + updateQuery);
+            }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            assertThat(e.getMessage().contains("ORA-00001: unique constraint")).isTrue();
+        }
     }
 
 

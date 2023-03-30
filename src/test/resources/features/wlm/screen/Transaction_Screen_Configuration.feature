@@ -8,7 +8,7 @@ Feature: [WLM][P3] Transaction screen configuration
     Given I open environment
 
   @DNBPLATMIG-34
-  Scenario:  Test for list of the configured columns for the Search Result section in All Alert screen
+  Scenario: Test for list of the configured columns for the Search Result section in All Alert screen
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->Transaction Worklist" to call screen
     And I see page with title: "EIM: Transaction Worklist"

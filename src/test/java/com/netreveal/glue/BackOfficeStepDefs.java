@@ -6,8 +6,11 @@ import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -23,6 +26,11 @@ public class BackOfficeStepDefs {
     private EmployeeDetailsPage employeeDetailsPage;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
+    private final GenericStepDefs genericStep;
+
+    public BackOfficeStepDefs(GenericStepDefs genericStep) {
+        this.genericStep = genericStep;
+    }
 
     @When("^I am searching for all customers$")
     public void iAmSearchingForAllCustomers() {
@@ -904,7 +912,7 @@ public class BackOfficeStepDefs {
     @When("^I link Customer to current Case on Customer Details Page$")
     public void iLinkCustomerToCurrentCaseOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
-        customerDetailsPage.clickMainActionButtonWithOption("Link to Current Case");
+        customerDetailsPage.clickMainActionButtonWithOption("Link To Current Case");
     }
 
     @When("^I link Customer To existing Case on Customers Page \\(Mass Action\\)$")
@@ -1219,6 +1227,11 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.countNumberOfArrestDetailsInformation();
     }
 
+    @When("^I count number of Alerts in Alert Details Page$")
+    public void iCountNumberOfAlertsInAlertDetialsPage() {
+        associatedPartyDetailsPage.countNumberOfAlerts();
+    }
+
     @Then("^I assert that there is one more Arrest Details Associated Information after copy "
             + "on Associated Party Details Page$")
     public void iAssertThatThereIsOneMoreArrestDetailsAssociatedInformationAfterCopyOnAssociatedPartyDetailsPage() {
@@ -1497,5 +1510,21 @@ public class BackOfficeStepDefs {
     public void iAssertThatRememberedAssociatedPartyIsNotPresentOnAssociatedPartiesPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartiesPage.isRememberedAssociatedPartyPresent()).isFalse();
+    }
+
+    @And("^I run rescore on current customer$")
+    public void iRunRescoreOnCurrentCustomer() throws Throwable {
+        genericStep.iClickOnTabWithLabel("CDD Risk");
+        // Check current number of rows (before run Rescore)
+        String sectionName = "Customer CDD Risk History";
+        WebElement section = genericStep.utils.getSectionByName(sectionName);
+        By xpath = By.xpath(genericStep.utils.getLocatorPropValue("XPATH_TABLE_ROWS"));
+        genericStep.utils.waitForElementVisibility(xpath);
+        int numberOfRowsBeforeRescore = section.findElements(xpath).size();
+        int numberOfRowsAfterRescore = -1;
+        // Run score
+        genericStep.iClickOnTabWithLabel("Rescore");
+        genericStep.iEnterValueToPopUpTextField("AT Comment", "COMMENTS");
+        genericStep.iClickButtonWithLabelinPopup("Submit");
     }
 }

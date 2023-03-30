@@ -10,8 +10,9 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
   @DNBPLATMIG-1995
   Scenario:  ODD ReadOnly
     When I log into application by login: "testuser_oddreadonly" and password: "Password1"
+    Then I see menu option: "Logout"
     Then I see menu option: "Group Work->All Alerts"
-    #    Then I see menu option: "Group Work->Alerting Subjects"
+    Then I see menu option: "Group Work->All Minor Groups"
     Then I see menu option: "Back Office->Subjects->Customers"
     Then I see menu option: "Back Office->Subjects->Associated Parties"
     Then I see menu option: "Back Office->Subjects->Counterparties"
@@ -21,7 +22,8 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
     Then I see menu option: "Back Office->Events"
     Then I see menu option: "Back Office->Search Customer Score"
     Then I see menu option: "Help->About"
-    And I logout from application
+    And I select menu option: "Logout" to call screen
+#    And I logout from application
     Then I am on login page
 
   @DNBPLATMIG-1995
@@ -123,7 +125,7 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
     Then I am on login page
     And I log into application by login: "cdd_readonly" and password: "Password1"
     Then I see menu option: "Group Work->All Alerts"
-    #    Then I see menu option: "Group Work->Alerting Subjects"
+    Then I see menu option: "Group Work->All Minor Groups"
     Then I see menu option: "Back Office->Subjects->Customers"
     Then I see menu option: "Back Office->Subjects->Associated Parties"
     Then I see menu option: "Back Office->Subjects->Counterparties"
@@ -150,6 +152,41 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
     Then I am on login page
     And I log into application by login: "cdd_readonly" and password: "Password1"
     And I see warning containing message: "Your privileges do not allow you to view this screen."
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-2968
+  Scenario: Test for Employee domain only
+    Then I am on login page
+    And I log into application by login: "employee" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I click button with label: "Clear"
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I see following values in dropdown field
+      | VALUE                   | DROPDOWN FIELD NAME |
+      | AML - Employee          | DOMAIN_ID           |
+      | AML - External Employee | DOMAIN_ID           |
+      | CDD - Employee          | DOMAIN_ID           |
+      | ODD - Employee          | DOMAIN_ID           |
+      | WLM - Employee          | DOMAIN_ID           |
+    And I select View with name: "Watch List Manager"
+    And I click button with label: "Clear"
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I see following values in dropdown field
+      | VALUE          | DROPDOWN FIELD NAME |
+      | WLM - Employee | DOMAIN_ID           |
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I see following values in dropdown field
+      | VALUE                   | DROPDOWN FIELD NAME |
+      | AML - Employee          | DOMAIN_ID           |
+      | AML - External Employee | DOMAIN_ID           |
+      | CDD - Employee          | DOMAIN_ID           |
+      | ODD - Employee          | DOMAIN_ID           |
+      | WLM - Employee          | DOMAIN_ID           |
+    And I do not see menu option: "Dashboards"
     And I logout from application
     Then I am on login page
 
@@ -225,3 +262,77 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
     And I do not see icon button with hint: "Create Alert on selected cards(s)"
     And I logout from application
     Then I am on login page
+
+  @DNBPLATMIG-3119
+  Scenario: [AC S3] Change of presentation in audit log and group work-all alerts for permission read only on alerts: Name of controller/investigator to be hidden
+    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
+    And I click button with label: "Search"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I store value in field: "ALERT_IDENTIFIER"
+    And I click AML Key Action button with label: "Assign To Me"
+    And I logout from application
+    When I log into application by login: "aml_readonly" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I click button with label: "Clear"
+    And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
+    And I click button with label: "Search"
+    Then I see value: "Permission denied" in field: "ASSIGNED_TO" in row: "1" in section name: "Matching Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    When I click element with label: "Audit Log"
+    Then I see value: "Permission denied" in field: "cell_EIM_AuditPerformedBy_2" in row: "1" in section name: "Audit Log"
+    When I select tab: "Audit" in Assemble and View Alert Information menu
+    And I select performed current date to with hint performed between to
+    And I click button with label: "Search"
+    Then I see value: "Permission denied" in field: "cell_DNB_AuditAlertPerformedBy" in row: "1" in section name: "Audit Log"
+    And I logout from application
+    Then I am on login page
+
+  @DNBPLATMIG-3119
+  Scenario Outline: [AC S3] Change of presentation in audit log and group work-all alerts for permission read only on alerts: Name of controller/investigator to be hidden
+    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
+    And I click button with label: "Search"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click element with label: "Alert Management"
+    And I store value in field: "ALERT_IDENTIFIER"
+    And I click Key Action button with label: "Assign To Me"
+    And I logout from application
+    When I log into application by login: "<user>" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I click button with label: "Clear"
+    And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
+    And I click button with label: "Search"
+    Then I see value: "Permission denied" in field: "ASSIGNED_TO" in row: "1" in section name: "Matching Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    When I click element with label: "Audit Log"
+    Then I see value: "Permission denied" in field: "cell_EIM_AuditPerformedBy" in row: "1" in section name: "Audit Log"
+    When I select tab: "Audit" in Assemble and View Alert Information menu
+    And I select performed current date to with hint performed between to
+    And I click button with label: "Search"
+    Then I see value: "Permission denied" in field: "cell_DNB_AuditAlertPerformedBy" in row: "1" in section name: "Audit Log"
+    And I logout from application
+    Then I am on login page
+
+    Examples:
+      | user                 | domain                    |
+      | cdd_readonly         | CDD - Customer Acceptance |
+      | testuser_oddreadonly | CDD - ODD                 |
+
+
+
+

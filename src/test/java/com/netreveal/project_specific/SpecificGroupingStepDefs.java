@@ -89,7 +89,7 @@ public class SpecificGroupingStepDefs extends BasePage<SpecificGroupingStepDefs>
             + "Unit: \"([^\"]*)\" and risk: \"([^\"]*)\"$")
     public void iCreateNewCase(String name, String description, String type, String organizationUnit, String risk)
             throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("My Work->My Cases->Create Case");
+        genericStep.iSelectMenuOptionToCallScreen("My Work->My Cases->Create Case");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iEnterValueToTextField(name, "CASE_NAME");
         genericStep.iEnterValueToTextField(description, "CASE_DESCRIPTION");
@@ -112,7 +112,7 @@ public class SpecificGroupingStepDefs extends BasePage<SpecificGroupingStepDefs>
      */
     @And("^I do sth with desc: \"([^\"]*)\", type: \"([^\"]*)\", Organization Unit: \"([^\"]*)\"$")
     public void iCreateScheme(String tmpDesc, String tmpType, String tmpOrgUnit) throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage(
+        genericStep.iSelectMenuOptionToCallScreen(
                 "Menu1->Menu2->Menu3"); //Menu1 = "My Work", Menu2 = "My Cases", Menu3 = "Create AML Case"
         genericStep.iWaitHereForSeconds("1");
         genericStep.iEnterValueToTextField(tmpDesc, "FIELD_NAME"); //FIELD_NAME = "CASE_DESCRIPTION"
@@ -170,7 +170,7 @@ public class SpecificGroupingStepDefs extends BasePage<SpecificGroupingStepDefs>
      */
     @And("^I run close active CDD alert and run rescore on customer: \"([^\"]*)\"$")
     public void iManuallyCloseCDDAlertAndRunRescore(String customerID) throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Back Office->Subjects->Customers");
+        genericStep.iSelectMenuOptionToCallScreen("Back Office->Subjects->Customers");
         genericStep.iEnterValueToTextField(genericStep.utils.getOrConvertValue(customerID), "CUSTOMER_SOURCE_REF_ID");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CUSTOMER_NAME", "Matching Customers");

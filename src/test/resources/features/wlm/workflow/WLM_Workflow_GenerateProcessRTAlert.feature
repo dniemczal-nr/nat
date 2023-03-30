@@ -51,6 +51,7 @@ Feature: [WLM][P2] Workflow - Generate and process single WLM RT alerts
     And I see page with title: "EIM: Search Alerts"
     #select view
     And I select View with name: "Watch List Manager"
+    And I click button with label: "Clear"
     # open section divider
     And I click section with label: "Linked To"
     And I click section with label: "Assignment Attributes"
@@ -59,9 +60,9 @@ Feature: [WLM][P2] Workflow - Generate and process single WLM RT alerts
     And I wait here for: "30" seconds
     And I click button with label: "Search"
     # check if the search return any row in the list
-    And I see at least: "1" rows in section name: "Matching Alerts"
+    And I see at least: "1" rows in section name: "Matching WLM Alerts"
     # assign alert to me
-    And I click on link in row: "1" in field "ASSIGNED_TO" in section name: "Matching Alerts"
+    And I click on link in row: "1" in field "ASSIGNED_TO" in section name: "Matching WLM Alerts"
     And I see page with title: "EIM: Alert"
     And I run Request Block action
     And I see value: "Block Requested" in field: "cell_EIM_AuditToStatus" in row: "1" in section id: "WLM_AlertAuditLog_EimInt_v46"

@@ -9,6 +9,7 @@ import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
+import java.util.*;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
@@ -1363,5 +1364,58 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         messageBodyField.clear();
         messageBodyField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("messageBody", uniqueText);
+    }
+
+    public List<Map<String,String>> getSelectedAlertTableDetails(int numberOfRows, String sectionName) {
+        String rowsXpath = "//tr[@role='row' and (@class='odd' or @class='even')]";
+        utils.getSectionByName(sectionName);
+        List<WebElement> rows = driver.findElements(By.xpath(rowsXpath));
+        List<Map<String, String>> listOfMaps = new ArrayList<>();
+        int forLong;
+
+        if (sectionName.equals("My Alerts")) {
+            forLong = numberOfRows;
+        } else {
+            forLong = rows.size();
+        }
+
+        for (int i = 1; i <= forLong; i++) {
+            Map<String, String> map = new HashMap<>();
+            String checkboxXpath = "(//td[contains(@class,'check')]//input[@type='checkbox'])[" + i + "]";
+            WebElement checkbox = driver.findElement(By.xpath(checkboxXpath));
+            if (checkbox.isSelected()) {
+                map.put("Alert ID",
+                        driver.findElement(By.xpath("(//td[contains(@class, 'ALERT_IDENTIFIER')])"
+                                        + "[" + i + "]")).getText());
+
+                map.put("Type/Sub-Type", driver.findElement(By.xpath(
+                        "(//td[contains(@class, 'DOMAIN_NAME') or contains" + "(@class, 'DOMAIN_CODE')])"
+                                + "[" + i + "]")).getText());
+
+                map.put("Age in days",
+                        driver.findElement(By.xpath("(//td[contains(@class, 'AGE_IN_DAYS')])[" + i + "]"))
+                                .getText());
+
+                map.put("Case Name",
+                        driver.findElement(By.xpath("(//td[contains(@class, 'CASE_NAME')])[" + i + "]"))
+                                .getText());
+
+                map.put("Status",
+                        driver.findElement(By.xpath("(//td[contains(@class, 'STATUS')])[" + i + "]"))
+                                .getText());
+
+                map.put("Organization Unit",
+                        driver.findElement(By.xpath("(//td[contains(@class, 'ORGUNIT')])[" + i + "]"))
+                                .getText());
+
+                map.put("Other Details",
+                        driver.findElement(By.xpath("(//td[contains(@class, 'OTHER_DETAILS')])[" + i + "]")
+                        ).getText());
+            } else {
+                continue;
+            }
+            listOfMaps.add(map);
+        }
+        return listOfMaps;
     }
 }

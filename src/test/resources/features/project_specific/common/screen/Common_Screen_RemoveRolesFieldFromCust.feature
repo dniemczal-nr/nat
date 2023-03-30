@@ -1,0 +1,23 @@
+@all
+@common
+@P2
+@Common_RemoveRoleFieldFromCust
+Feature: [Common][P2] Screen - Remove 'Roles' field from Customer Full View Screen
+
+  Background:
+    Given I open environment
+
+  @DNBPLATMIG-4486
+  Scenario Outline: [AC S12] Remove 'Roles' field from Customer Full View Screen
+    When I log into application by login: "<user>" and password: "<password>"
+    And I go to Customer with name: "<custName>"
+    Then I see page with title: "EIM: Customer: <custName>"
+    And I do not see any element with label: "Roles"
+    And I logout from application
+
+    Examples:
+      | user  | password | custName       |
+      #personal
+      | admin | password | HENRY CAVILL   |
+      #corporate
+      | admin | password | DORDA Abu Zaid |

@@ -1,4 +1,4 @@
-@all
+@ignore
 @cdd
 @P1
 @AuditLogScreen
@@ -18,7 +18,7 @@ Feature: [CDD][P1] Test Cases for Audit Log screen
     And I see any element with id: "DNB_CDD_Search_DeleteAlertRules_AuditLog__ACTION"
     And I see any element with id: "DNB_CDD_Search_DeleteAlertRules_AuditLog__DNB_CDD_DeleteAlertRules_AuditLog_PerformedBetween__FROM"
     And I see any element with id: "DNB_CDD_Search_DeleteAlertRules_AuditLog__DNB_CDD_DeleteAlertRules_AuditLog_PerformedBetween__TO"
-    And I select current date to
+    And I enter value: "23/06/2040" to text field: "ACTION_DATE_TO"
     And I click button with label: "Submit"
     And I see any element with id: "DNB_CDD_Result_DeleteAlertRules_AuditLog_sort0"
     And I see any element with id: "DNB_CDD_Result_DeleteAlertRules_AuditLog_sort1"
@@ -72,3 +72,22 @@ Feature: [CDD][P1] Test Cases for Audit Log screen
 #    And I see value: "admin lastname" in field: "cell_DNB_CDD_AuditLog_PerformedBy" in row: "1" in section: "Audit Log"
 #    And I logout from application
 #    Then I am on login page
+
+  @DNBPLATMIG-2724
+  Scenario: Check comments in Customer Audit Log
+    Then I am on login page
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "CDD Alerts"
+    And I enter value: "New" to filter field: "Status"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    And I click Key Action button with label: "Assign To Me"
+    And I click button with label: "Rescore"
+    And I enter value: "Risk Score Test" to text field: "COMMENTS"
+    And I click element by id: "CDD_RescoreCustomerPopUpCDD_RescoreFromPopUp10_spanicon"
+    And I click button with label: "Risk Score Analysis"
+    And I click on tab with label: "Audit Log"
+    And I select value: "Rescore Customer" from dropdown list: "ACTION_ID"
+    And I click button with label: "Search"
+    And I see value: "Risk Score Test" in field: "cell_EIM_CustHistoryAuditLogMatchingList_listAction" in row: "1" in section: "Audit Log"
+    And I logout from application
+

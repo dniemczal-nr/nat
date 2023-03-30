@@ -1,0 +1,82 @@
+<Messages>
+  <Message>
+    <Id>SXG/0XXX05615890/2018-10-15-12.15.33.147407</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_SG</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	5499912	201511025XX4	SWIFT	103	DNCN	21010275110	15130100241	Ibrahim XXXXX Mohammed Al-Yacoub	467 Briarwood Drive Scotch Plains, NJ 07076	AU		/15130100470	National Fuel XXX Company	BONTELABO 23,5023 Georgia,	AU	NABAFGYY	NAB BANK ASA,		/15130100241	North Fork Bancorporation Inc	981 Holly Court Beaver Falls, PA 15XX0				AFXXHD6T	BNP Paribas (Bank of the West) Paris									EUR	74563	EUR	45577		/REC/KONCERN,	2015-11-02 22.00.00	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>SIG/009995615890/2018-10-15-12.15.33.147408</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_SG</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	5XXX112	2015XXX25004	SWIFT	103	DNCN	160XXX75044	151301XX268	Abdelkarim Hussein Mohamed Al-Nasser	682 Adams Street WateXXXy, CT 06705	NO		/15130199489	National Oilwell Inc	BONTELABO 24,5024 Georgia,	NO	NABAFGYY	NAB BANK ASA,		/15130199268	Northeast Utilities System	623 Grant Avenue Vienna, VA 22180				SDXXDD9J	BNP Paribas (Bank of the West) Paris									CZK	34456	CZK	99964		/REC/KONCERN,	2015-11-02 22.00.00	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>SIG/00XX05615890/2018-10-15-12.15.33.147409</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_SG</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	5XX1112	201511025XX4	SWIFT	103	DNCN	050102XXX00	15130199276	Mohammed 9999	838 Laurel Drive Lexington, NC 2XX92	CA		/15130100497	National Rural Utilities Cooperative Finance Corporation	BXXXELABO 25,9925 Georgia,	CA	NABAFGYY	XXX BANK ASA,		/151301XX276	Northern Trust Corporation	922 Hillcrest Drive Gwynn Oak, MD 2XXX7				ADSRTS5T	BNP Paribas (Bank of the West) Paris									USD	56784	USD	69986		/REC/KONCERN,	2015-11-02 22.00.00	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>SIG/00XXX5615890/2018-10-15-12.15.33.147410</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_SG</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	548XX12	20151XX25004	SWIFT	103	DNCN	1001XX75291	15130100284	Sadi Tuma Abbas AL-JABBURI	876 4th Street West Coram, NY XXX27	DE		/15130199500	National Semiconductor Corporation	BONTELABO 26,5026 Atlanta,	DE	NABAFGYY	XXX BANK ASA,		/15130100284	Northrop Grumman Corporation	267 Circle Drive Asbury Park, NJ 07712				SDEDFC1F	Mitsubishi XXX Financial Group (Union Bank) Tokyo									NOK	4XXX7	NOK	98765		/REC/KONCERN,	2015-11-02 22.00.00	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>SIG/00XXX5615890/2018-10-15-12.15.33.147411</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_SG</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	548XXX2	201511025XX4	SWIFT	103	DNCN	05010XXX387	151301XX292	Shonda	353 Oak Avenue Redondo XXXXX, CA 90278	SA		/151301XX519	National Service Industries Inc	BONTELABO 27,5027 Atlanta,	XX	NABAFGYY	XXX BANK ASA,		/15130100292	NorthWestern Corporation	434 College Avenue Sandusky, OH 4XX70				AR99RF4F	Mitsubishi UFJ Financial Group (Union Bank) Tokyo									EUR	36567	EUR	78544		/REC/KONCERN,	2015-11-02 22.00.00	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>SIG/00XXX5615890/2018-10-15-12.15.32.147155</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_SG</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	548XXX2	201511999004	SWIFT	XX3	DNSG	23010490421	22200992441	M & T Bank Corporation	495 Meadow Street Cookeville, TN 38501	US		/22201191959	MDU Resources Group Inc.	BONTELABO 1,5001 Texas,	US	NABAFGYY	XXX BANK ASA,		/22200XXX441	MetLife Inc.	4 5th Street South Garden City, NY XXXXX				ERUDFV5R	ING Group Wilmington, DE									XXX	43564	USD	43534		/REC/KONCERN,	2015-11-02 22.00.00	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>SIG/0XXX05615890/2018-10-15-12.15.32.147156</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_SG</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	548XXX2	20151XXX5994	SWIFT	103	DNSG	21010490990	22200622799	Magellan Health Services Inc.	17 Aspen Drive Mocksville, NC 27028	XX		/22201257143	MeadWestvaco Corporation	BONTELABO 2,5002 Texas,	XX	NABAFGYY	XXX BANK ASA,		/22200622799	Metris Companies Inc	412 Riverside Drive XXXX, VA 23666				XXGJSF5X	ING Group Wilmington, DE									NOK	45435	 NOK	34556		/REC/KONCERN,	2015-11-02 22.00.00	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>SIG/XXX005615890/2018-10-15-12.15.32.147157</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_SG</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	548XXX2	201999025004	SWIFT	999	DNSG	11010499990	22200759846	XXX-Well Inc.	370 East Avenue Munster, IN 46321	NO		/22201357520	Medtronic Inc.	BONTELABO 3,5003 Texas,	XX	NABAFGYY	XXX BANK ASA,		/22200759846	MGIC Investment Corporation	291 Old York Road Arlington Heights, IL 69994				TIDSKJ4D	ING Group Wilmington, DE									EUR	76564	EUR	XXX55		/REC/KONCERN,	2015-11-02 22.00.00	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>SIG/0XXX05615890/2018-10-15-12.15.32.147158</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_SG</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	548XXX2	2015XXX25004	SWIFT	XXX	DNSG	15010491999	22299926519	Mandalay Resort Group	19 Hudson Street Niceville, FL 32578	XX		/22201384463	Mellon Financial Corporation	BONTELABO 4,5004 Texas,	CA	NABAFGYY	NAB BANK ASA,		/222XX826519	MGM Mirage	20 Sherman Street East Brunswick, NJ 08816				YRTIBT7U	ING Group Wilmington, XX									CZK	53454	CZK	45456		/REC/KONCERN,	2015-11-02 22.00.00	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>SIG/XXX005615890/2018-10-15-12.15.32.147159</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_SG</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	548XXX2	201599025004	SWIFT	999	DNSG	03010299913	222XX841003	XXXX Care Inc.	745 Heritage Drive Blackwood, NJ 08012	XX		/22209992572	The Men's Wearhouse Inc.	BONTELABO 5,5005 Texas,	XX	NABAFGYY	XXX BANK ASA,		/22200841003	Michaels Stores Inc.	304 Woodland Drive Antioch, XX 37013				SXXDYE9U	ING Group Wilmington, DE									USD	46567	USD	34657		/REC/KONCERN,	2015-11-02 22.00.00	
+]]></Data>
+  </Message>
+</Messages>

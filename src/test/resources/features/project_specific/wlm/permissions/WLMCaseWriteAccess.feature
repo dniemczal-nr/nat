@@ -15,7 +15,7 @@ Feature: [BASE][P1] Write Access Alert Permissions WLM
     And I enter value: "test" to text field: "CASE_NARRATIVE"
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Norway Markets" from dropdown list with name: "ORGANIZATION_UNIT"
-    And I enter value: "BA86763" to text field: "DNB_REPORTING_EMPLOYEE"
+    And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Activities"
     And I logout from application

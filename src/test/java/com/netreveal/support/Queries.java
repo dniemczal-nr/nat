@@ -17,11 +17,11 @@ public class Queries {
         InputStream is = Queries.class.getClassLoader().getResourceAsStream("queries.properties");
 
         if (is == null) {
-            throw new SQLException("Unable to load property file: queries.propertie");
+            throw new SQLException("Unable to load property file: queries.properties");
         } else {
             props.load(is);
         }
-        is = Queries.class.getClassLoader().getResourceAsStream("project_queries.properties");
+        is = Queries.class.getClassLoader().getResourceAsStream("queries.properties");
 
         if (is == null) {
             log.info("File project_queries.properties was not found. Using only generic queries.");

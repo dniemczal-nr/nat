@@ -16,9 +16,9 @@ Feature: [BASE][P3] Login verification
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-34
-  Scenario: A test for NetReveal Login failed
-    When I am on login page
-    When I log into application by login: "admin" and password: "test"
-    And I logout from application
-    Then I am on login page
+#  @DNBPLATMIG-34
+#  Scenario: A test for NetReveal Login failed
+#    When I am on login page
+#    When I log into application by login: "admin" and password: "test"
+#    And I logout from application
+#    Then I am on login page

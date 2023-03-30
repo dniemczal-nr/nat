@@ -11,7 +11,86 @@ Feature: [CDD][P2] Investigator HomePage
   Scenario: I check HomePage for Investigators
     When I log into application by login: "aml_invest" and password: "Password1"
     And I see section with name: "Case List"
-    And I see value: "Altinn Review" in column: "STATUS_NAME" in row: "1" in section name: "Case List"
+    And I see value: "Altinn Review" in column: " STATUS_NAME" in row: "1" in section name: "Case List"
     And I enter value: "Altinn Accepted" to filter field: "Status"
     And I do not see any value in column name: "Status" in section: "Case List"
     Then I logout from application
+
+  @DNBPLATMIG-2605
+  Scenario: [AC S1] Home page - WLM Alerts CDD/ODD tab - missing data
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "WLM Alerts CDD/ODD"
+    And I see following columns in section
+      | COLUMN NAME   | SECTION NAME       |
+      | Customer ID   | WLM Alerts CDD/ODD |
+      | Customer Name | WLM Alerts CDD/ODD |
+      | Alert Date    | WLM Alerts CDD/ODD |
+      | Input Data    | WLM Alerts CDD/ODD |
+    Then I logout from application
+
+  @DNBPLATMIG-2023
+  Scenario: [AC S1] Recommend to reject status alerts presence in home page for all users
+    Then I am on login page
+    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+    When I enter value: "New" to filter field: "Status"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    And I click element with label: "Alert Management"
+    And I store value in field: "ALERT_IDENTIFIER"
+    And I click Key Action button with label: "Assign To Me"
+    And I see alert status: "Under Investigation"
+    And I click Key Action button with label: "Recommend To Reject"
+    And I enter value: "Test1234" to text field: "COMMENT"
+    And I click button with label: "Save"
+    And I go to Home Page
+    When I enter value: "Recommend To Reject" to filter field: "Status"
+    And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
+    And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section: "CDD Alerts"
+    Then I logout from application
+
+  @DNBPLATMIG-3103
+  Scenario: [AC S1] I check HomePage Excel export
+    When I log into application by login: "admin" and password: "password"
+    And I see icon button with hint: "Export to CSV"
+    And I enter value: "Person" to filter field: "Customer Type"
+    And I see any value in field: "ALERT_IDENTIFIER" in row: "1" in section: "outerSectionDNB_AML_HMPG_CDDAlerts"
+    And I enter value: " " to filter field: "Customer Type"
+    And I enter value: "Score" to filter field: "Alert Info"
+    And I see any value in field: "ALERT_IDENTIFIER" in row: "1" in section: "outerSectionDNB_AML_HMPG_CDDAlerts"
+    Then I logout from application
+
+  @DNBPLATMIG-3116
+  Scenario: [AC S4] Export to Excel from Home Page: WLM Alerts CDD/ODD, New Relationships To Evaluate, Expired Relationships to Evaluate
+    When I log into application by login: "admin" and password: "password"
+    And I go to Home Page
+    And I click on tab with label: "WLM Alerts CDD/ODD"
+    And I see icon button with hint: "Export to CSV"
+    And I click on tab with label: "New Relationships To Evaluate"
+    And I see icon button with hint: "Export to CSV"
+    And I click on tab with label: "Expired Relationships to Evaluate"
+    And I see icon button with hint: "Export to CSV"
+    Then I logout from application
+
+  @DNBPLATMIG-3104
+  Scenario: [AC S4] New columns in the WLM Batch Alerts and WLM Alerts CDD/ODD tabs at the HomePage
+    When I log into application by login: "admin" and password: "password"
+    And I go to Home Page
+    And I click on tab with label: "WLM Batch Alerts"
+    And I see column with name: "Source"
+    Then I logout from application
+
+  @DNBPLATMIG-3535
+  Scenario: [AC S7]  Investigator Home Page not working
+    Then I am on login page
+    When I log into application by login: "aml_invest" and password: "Password1"
+    And I go to Home Page
+    Then I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
+    And I see at least: "10" rows in section name: "Case List"
+    When I enter value: "admin" to filter field: "Assigned to"
+    Then I see at least: "10" rows in section name: "Case List"
+    When I select menu option: "Group Work->All Alerts" to call screen
+    And I go to Home Page
+    Then I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
+    And I see at least: "10" rows in section name: "Case List"
+    When I enter value: "admin" to filter field: "Assigned to"
+    Then I see at least: "10" rows in section name: "Case List"
+    And I logout from application

@@ -11,69 +11,77 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
   @DNBPLATMIG-981
   Scenario:  Activities section - invisible to non-Norwegian status
     And I log into application by login: "admin" and password: "password"
-    And I create new AML Case with narrativeCase: "Test for Activities tab", type: "AML", organizationUnit: "Norway Eiendom"
-    And I link Case to New Customer as Main Subject with customerId: "10801050000"
+    And I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+#    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
+    And I link Case to New Customer as Main Subject with customerId: "12401050000"
+    And I store value in field: " CUSTOMER_NAME" in row: "1" in section name: "Customers"
     When I run test for following jira stories: "DNBPLATMIG-1041"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
     And I click icon button with hint: "Link an account to the Case"
-    And I enter value: "REFACCTEST38720090105" to text field: "ACCOUNT_SOURCE_REF_ID"
+    And I enter value: "[ CUSTOMER_NAME]" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
-    When I run test for following jira stories: "DNBPLATMIG-1070,DNBPLATMIG-1101"
-    And I click on link in row: "1" in field "ACCOUNT_SOURCE_REF_ID" in section name: "Matching Accounts"
-    And I click icon button with hint: "Account Role", in row: "1" in field " ACCOUNT_ROLE" in section name: "Accounts"
+    When I run test for following jira stories: "DNBPLATMIG-1070,DNBPLATMIG-1101,DNBPLATMIG-1268"
+    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_SaveAccountLinkToCaseBtn_1_110_spanicon"
+    And I click icon button with hint: "Account Role", in row: "1" in field "ACCOUNT_ROLE" in section name: "Accounts"
     And I select value: "Prokura" from dropdown list with name: "ACCOUNT_ROLE"
-    And I click element by id: "Save"
+    And I click button with label: "Save" in popup section
+    And I store value in field: "ACCOUNT_SOURCE_REF_ID" in row: "1" in section name: "Accounts"
     And I click element with label: "Case Details"
     And I create Altinn Report with caseReasons: "Annet"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Activities"
     And I click icon button with hint: "Add Activity to Altinn Case"
 #    Wrong date
-    And I select value: "10801050000 - ABD AL HAFIZ, ABD" from dropdown list with name: "ACT_PERS_ORG_NUM"
-    And I select value: "REFACCTEST38720090105" from dropdown list with name: "ACT_ACCOUNT_NUMBER"
+    And I select value: "12401050000 - SAJA, SAJA" from dropdown list with name: "ACT_PERS_ORG_NUM"
+    And I select value: "[ACCOUNT_SOURCE_REF_ID]" from dropdown list with name: "ACT_ACCOUNT_NUMBER"
     And I select value: "Ja" from dropdown list with name: "ACTIVITY_CARRIED_OUT"
     And I enter value: "Test" to text field: "ACT_DESCRIPTION"
-    And I enter value: "01/01/2022" to text field: "ACT_DATE"
+    And I enter value: "01/01/2025" to text field: "ACT_DATE"
     And I select value: "Annet" from dropdown list with name: "ACT_GROUP"
     And I select value: "Annet: Annet" from dropdown list with name: "ACT_TYPE"
     And I click button with label: "Save"
+    And I see warning containing message: "The Activity Date must not fall in the future."
 #    Wrong Activity Group and Type
     And I enter value: "01/01/2020" to text field: "ACT_DATE"
     And I select value: "Annet" from dropdown list with name: "ACT_GROUP"
     And I select value: "Kjøp/salg: Forespørsel, salg" from dropdown list with name: "ACT_TYPE"
     And I click button with label: "Save"
+    And I see warning containing message: "Illegal match between Activity Group and Activity Type."
 #    Correct result
-    And I select value: "10801050000 - ABD AL HAFIZ, ABD" from dropdown list with name: "ACT_PERS_ORG_NUM"
-    And I select value: "REFACCTEST38720090105" from dropdown list with name: "ACT_ACCOUNT_NUMBER"
+    And I select value: "12401050000 - SAJA, SAJA" from dropdown list with name: "ACT_PERS_ORG_NUM"
+    And I select value: "[ACCOUNT_SOURCE_REF_ID]" from dropdown list with name: "ACT_ACCOUNT_NUMBER"
     And I select value: "Nei" from dropdown list with name: "ACTIVITY_CARRIED_OUT"
     And I enter value: "01/01/2020" to text field: "ACT_DATE"
     And I select value: "Annet" from dropdown list with name: "ACT_GROUP"
     And I select value: "Annet: Annet" from dropdown list with name: "ACT_TYPE"
     And I enter value: "Lorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na" to text field: "ACT_DESCRIPTION"
     And I click button with label: "Save"
+    And I see warning containing message: "Description exceeds maximum length of 9,999."
     And I enter value: "Lorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków na komputerach osobistych, jak Aldus PageMakerLorem Ipsum jest tekstem stosowanym jako przykładowy wypełniacz w przemyśle poligraficznym. Został po raz pierwszy użyty w XV w. przez nieznanego drukarza do wypełnienia tekstem próbnej książki. Pięć wieków później zaczął być używany przemyśle elektronicznym, pozostając praktycznie niezmienionym. Spopularyzował się w latach 60. XX w. wraz z publikacją arkuszy Letrasetu, zawierających fragmenty Lorem Ipsum, a ostatnio z zawierającym różne wersje Lorem Ipsum oprogramowaniem przeznaczonym do realizacji druków n" to text field: "ACT_DESCRIPTION"
     And I click button with label: "Save"
+    And I see success containing message: "Workflow action completed."
     And I wait here for: "2" seconds
     And I see following values in table
-      | VALUE                 | FIELD NAME                                   | ROW NUMBER | SECTION NAME |
-      | 10801050000           | cell_DNB_AltinnInfo_Activities_PONum         | 1          | Activities   |
-      | ABD ABD AL HAFIZ      | cell_DNB_AltinnInfo_Activities_POName        | 1          | Activities   |
-      | REFACCTEST38720090105 | cell_DNB_AltinnInfo_Activities_AccountNumber | 1          | Activities   |
-      | Annet                 | cell_DNB_AltinnInfo_Activities_ActType       | 1          | Activities   |
+      | VALUE                   | FIELD NAME                                   | ROW NUMBER | SECTION NAME |
+      | 12401050000             | cell_DNB_AltinnInfo_Activities_PONum         | 1          | Activities   |
+      | SAJA SAJA               | cell_DNB_AltinnInfo_Activities_POName        | 1          | Activities   |
+      | [ACCOUNT_SOURCE_REF_ID] | cell_DNB_AltinnInfo_Activities_AccountNumber | 1          | Activities   |
+      | Annet                   | cell_DNB_AltinnInfo_Activities_ActType       | 1          | Activities   |
     And I click icon button with hint: "Add Activity to Altinn Case"
     And I see following values in table
-      | VALUE                 | FIELD NAME                               | ROW NUMBER | SECTION NAME             |
-      | 10801050000           | cell_DNB_Altinn_AddActList_PONum         | 1          | Activities Already Added |
-      | ABD ABD AL HAFIZ      | cell_DNB_Altinn_AddActList_POName        | 1          | Activities Already Added |
-      | REFACCTEST38720090105 | cell_DNB_Altinn_AddActList_AccountNumber | 1          | Activities Already Added |
-      | Annet                 | cell_DNB_Altinn_AddActList_ActType       | 1          | Activities Already Added |
+      | VALUE                   | FIELD NAME                               | ROW NUMBER | SECTION NAME             |
+      | 12401050000             | cell_DNB_Altinn_AddActList_PONum         | 1          | Activities Already Added |
+      | SAJA SAJA               | cell_DNB_Altinn_AddActList_POName        | 1          | Activities Already Added |
+      | [ACCOUNT_SOURCE_REF_ID] | cell_DNB_Altinn_AddActList_AccountNumber | 1          | Activities Already Added |
+      | Annet                   | cell_DNB_Altinn_AddActList_ActType       | 1          | Activities Already Added |
     And I click button with label: "Cancel"
 #    Edit Activity
     And I click icon button with hint: "Edit Activity", in row: "1" in field "cell_DNB_AltinnInfo_Activities_Edit" in section name: "Activities"
-    And I select value: "10801050000 - ABD AL HAFIZ, ABD" from dropdown list with name: "ACT_PERS_ORG_NUM"
-    And I select value: "REFACCTEST38720090105" from dropdown list with name: "ACT_ACCOUNT_NUMBER"
+    And I select value: "12401050000 - SAJA, SAJA" from dropdown list with name: "ACT_PERS_ORG_NUM"
+    And I select value: "[ACCOUNT_SOURCE_REF_ID]" from dropdown list with name: "ACT_ACCOUNT_NUMBER"
     And I select value: "Ja" from dropdown list with name: "ACTIVITY_CARRIED_OUT"
     And I enter value: "Test" to text field: "ACT_DESCRIPTION"
-    And I enter value: "01/01/2022" to text field: "ACT_DATE"
+    And I enter value: "01/01/2025" to text field: "ACT_DATE"
     And I select value: "Annet" from dropdown list with name: "ACT_GROUP"
     And I select value: "Annet: Annet" from dropdown list with name: "ACT_TYPE"
     And I click button with label: "Save & Exit"
@@ -83,8 +91,8 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
     And I click button with label: "Save & Exit"
     #    Correct result
     When I run test for following jira stories: "DNBPLATMIG-822"
-    And I select value: "10801050000 - ABD AL HAFIZ, ABD" from dropdown list with name: "ACT_PERS_ORG_NUM"
-    And I select value: "REFACCTEST38720090105" from dropdown list with name: "ACT_ACCOUNT_NUMBER"
+    And I select value: "12401050000 - SAJA, SAJA" from dropdown list with name: "ACT_PERS_ORG_NUM"
+    And I select value: "[ACCOUNT_SOURCE_REF_ID]" from dropdown list with name: "ACT_ACCOUNT_NUMBER"
     And I select value: "Nei" from dropdown list with name: "ACTIVITY_CARRIED_OUT"
     And I enter value: "01/01/2020" to text field: "ACT_DATE"
     And I select value: "Kundeforhold" from dropdown list with name: "ACT_GROUP"
@@ -95,18 +103,18 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
     And I click button with label: "Save & Exit"
     And I wait here for: "2" seconds
     And I see following values in table
-      | VALUE                 | FIELD NAME                                   | ROW NUMBER | SECTION NAME |
-      | 10801050000           | cell_DNB_AltinnInfo_Activities_PONum         | 1          | Activities   |
-      | ABD ABD AL HAFIZ      | cell_DNB_AltinnInfo_Activities_POName        | 1          | Activities   |
-      | REFACCTEST38720090105 | cell_DNB_AltinnInfo_Activities_AccountNumber | 1          | Activities   |
-      | Etablering av kunde   | cell_DNB_AltinnInfo_Activities_ActType       | 1          | Activities   |
+      | VALUE                   | FIELD NAME                                   | ROW NUMBER | SECTION NAME |
+      | 12401050000             | cell_DNB_AltinnInfo_Activities_PONum         | 1          | Activities   |
+      | SAJA SAJA               | cell_DNB_AltinnInfo_Activities_POName        | 1          | Activities   |
+      | [ACCOUNT_SOURCE_REF_ID] | cell_DNB_AltinnInfo_Activities_AccountNumber | 1          | Activities   |
+      | Etablering av kunde     | cell_DNB_AltinnInfo_Activities_ActType       | 1          | Activities   |
     And I click icon button with hint: "Add Activity to Altinn Case"
     And I see following values in table
-      | VALUE                 | FIELD NAME                               | ROW NUMBER | SECTION NAME             |
-      | 10801050000           | cell_DNB_Altinn_AddActList_PONum         | 1          | Activities Already Added |
-      | ABD ABD AL HAFIZ      | cell_DNB_Altinn_AddActList_POName        | 1          | Activities Already Added |
-      | REFACCTEST38720090105 | cell_DNB_Altinn_AddActList_AccountNumber | 1          | Activities Already Added |
-      | Etablering av kunde   | cell_DNB_Altinn_AddActList_ActType       | 1          | Activities Already Added |
+      | VALUE                   | FIELD NAME                               | ROW NUMBER | SECTION NAME             |
+      | 12401050000             | cell_DNB_Altinn_AddActList_PONum         | 1          | Activities Already Added |
+      | SAJA SAJA               | cell_DNB_Altinn_AddActList_POName        | 1          | Activities Already Added |
+      | [ACCOUNT_SOURCE_REF_ID] | cell_DNB_Altinn_AddActList_AccountNumber | 1          | Activities Already Added |
+      | Etablering av kunde     | cell_DNB_Altinn_AddActList_ActType       | 1          | Activities Already Added |
     And I click button with label: "Cancel"
     And I logout from application
     Then I am on login page
@@ -114,29 +122,171 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
   @DNBPLATMIG-1070
   Scenario:  Activities section - There is possibility to choose change Account Role of a account that we add to a case
     And I log into application by login: "admin" and password: "password"
-    And I create new AML Case with narrativeCase: "Test for Activities tab2", type: "AML", organizationUnit: "Norway Eiendom"
+    And I create new Case with narrativeCase: "Test for Activities tab2", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+#    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
+    And I link Case to New Customer as Main Subject with customerId: "22901050000"
+    And I store value in field: " CUSTOMER_NAME" in row: "1" in section name: "Customers"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
     And I click icon button with hint: "Link an account to the Case"
-    And I enter value: "REFACCTEST56320090105" to text field: "ACCOUNT_SOURCE_REF_ID"
+    And I enter value: "[ CUSTOMER_NAME]" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "ACCOUNT_SOURCE_REF_ID" in section name: "Matching Accounts"
-    And I see value: "144010500 - AMERIRESOURCE TECHNOLOGIES INC-Z2X" in field: " PERSON_ORG_NAME"
-    And I click icon button with hint: "Account Role", in row: "1" in field " ACCOUNT_ROLE" in section name: "Accounts"
+    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_SaveAccountLinkToCaseBtn_1_110_spanicon"
+    And I store value in field: "ACCOUNT_SOURCE_REF_ID" in row: "1" in section name: "Accounts"
+    And I click icon button with hint: "Account Role", in row: "1" in field "ACCOUNT_ROLE" in section name: "Accounts"
     And I select value: "Fullmakt" from dropdown list with name: "ACCOUNT_ROLE"
-    And I click element by id: "Save_spanicon"
+    And I click button with label: "Save" in popup section
     And I see value: "Fullmakt" in field: " ACCOUNT_ROLE"
-    And I link Case to New Customer as Main Subject with customerId: "10801050000"
+#    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 0"
+    And I link Case to New Customer as Main Subject with customerId: "20201050000"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
     And I click icon button with hint: "Person/Org Number", in row: "1" in field " PERSON_ORG_NAME" in section name: "Accounts"
-    And I select value: "10801050000 - ABD ABD AL HAFIZ" from dropdown list with name: "PERSON_ORG_NAME"
-    And I click element by id: "Save_spanicon"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    And I select value: "20201050000 - AL-KANADI, ABU ABD AL-RAHMAN AL KADER" from dropdown list with name: "PERSON_ORG_NAME"
+    And I click button with label: "Save" in popup section
+    And I run test for following jira stories: "DNBPLATMIG-2952"
     And I create Altinn Report with caseReasons: "Annet"
-    And I click Key Action button with label: "Submit to Altinn"
+    And I click AML Key Action button with label: "Submit to Altinn"
     And I click button with label: "Submit"
     When I run test for following jira stories: "DNBPLATMIG-1638"
     And I go to Altinn Form
-    And I see value: "REFACCTEST56320090105" in Altinn Form
+    And I see value: "[ACCOUNT_SOURCE_REF_ID]" in text field: "fieldvalue"
     And I see value: "Fullmakt" in Altinn Form
+    And I see value: "Annet " in Altinn Form
+    And I clear step specific jiras
     And I logout from application
     Then I am on login page
+
+  @DNBPLATMIG-3007
+    @DNBPLATMIG-1012
+  Scenario Outline: [AC S2] Accounts-AML Case is getting submitted to Altinn with empty Account Roles when Accounts are linked
+  to a Case in 'Altinn Review' status
+    And I log into application by login: "admin" and password: "password"
+    And I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    And I link Case to New Customer as Main Subject with customerName: "HILAL MUSA"
+    And I store value in field: " CUSTOMER_NAME" in row: "1" in section name: "Customers"
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Link an account to the Case"
+    And I enter value: "[ CUSTOMER_NAME]" to text field: "CUSTOMER_NAME"
+    And I click button with label: "Search"
+    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_SaveAccountLinkToCaseBtn_1_110_spanicon"
+    And I store value in field: "ACCOUNT_SOURCE_REF_ID" in row: "1" in section name: "Accounts"
+    And I click AML Key Action button with label: "Create Altinn Report"
+    And I see warning containing message: "Account(s) used in Account Links has empty role. Please check role of linked Account(s)."
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Unlink Account from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Accounts"
+    And I create Altinn Report with caseReasons: "Annet"
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Link an account to the Case"
+    And I enter value: "[ACCOUNT_SOURCE_REF_ID]" to text field: "ACCOUNT_SOURCE_REF_ID"
+    And I click button with label: "Search"
+    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_SaveAccountLinkToCaseBtn_1_110_spanicon"
+    And I store value in field: "ACCOUNT_SOURCE_REF_ID" in row: "1" in section name: "Accounts"
+    And I click AML Key Action button with label: "Submit to Altinn"
+    And I see warning containing message: "Account(s) used in Account Links has empty role. Please check role of linked Account(s)."
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Account Role", in row: "1" in field "ACCOUNT_ROLE" in section name: "Accounts"
+    And I select value: "Fullmakt" from dropdown list with name: "ACCOUNT_ROLE"
+    And I click button with label: "Save" in popup section
+    And I see value: "Fullmakt" in field: " ACCOUNT_ROLE"
+    And I click AML Key Action button with label: "Submit to Altinn"
+    And I click button with label: "Submit"
+    And I logout from application
+    Then I am on login page
+
+    Examples:
+      | domain                       |
+      | AML - Suspicious Activity    |
+      | AML - Manual                 |
+      | AML - External               |
+      | AML - External Employee      |
+      | AML - Employee               |
+
+
+  @DNBPLATMIG-3007
+    @DNBPLATMIG-1012
+  Scenario Outline: [AC S2] Accounts-CDD Case is getting submitted to Altinn with empty Account Roles when Accounts are linked
+  to a Case in 'Altinn Review' status
+    And I log into application by login: "admin" and password: "password"
+    And I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    And I link Case to New Customer as Main Subject with customerName: "HILAL MUSA"
+    And I store value in field: " CUSTOMER_NAME" in row: "1" in section name: "Customers"
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Link an account to the Case"
+    And I enter value: "[ CUSTOMER_NAME]" to text field: "CUSTOMER_NAME"
+    And I click button with label: "Search"
+    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_SaveAccountLinkToCaseBtn_1_110_spanicon"
+    And I click Key Action button with label: "Create Altinn Report"
+    And I see warning containing message: "Account(s) used in Account Links has empty role. Please check role of linked Account(s)."
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Unlink Account from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Accounts"
+    And I create Altinn Report with caseReasons: "Annet"
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Link an account to the Case"
+    And I enter value: "[ CUSTOMER_NAME]" to text field: "CUSTOMER_NAME"
+    And I click button with label: "Search"
+    And I wait for end of the processing
+    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_SaveAccountLinkToCaseBtn_1_110_spanicon"
+    And I click Key Action button with label: "Submit to Altinn"
+    And I see warning containing message: "Account(s) used in Account Links has empty role. Please check role of linked Account(s)."
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Account Role", in row: "1" in field "ACCOUNT_ROLE" in section name: "Accounts"
+    And I select value: "Fullmakt" from dropdown list with name: "ACCOUNT_ROLE"
+    And I click button with label: "Save" in popup section
+    And I see value: "Fullmakt" in field: " ACCOUNT_ROLE"
+    And I click Key Action button with label: "Submit to Altinn"
+    And I click button with label: "Submit"
+    And I logout from application
+    Then I am on login page
+
+    Examples:
+      | domain                       |
+      | CDD - Employee               |
+      | CDD - Customer Acceptance    |
+      | ODD - Employee               |
+      | CDD - ODD                    |
+
+  @DNBPLATMIG-3007
+    @DNBPLATMIG-1012
+  Scenario Outline: [AC S2] Accounts-WLM Case is getting submitted to Altinn with empty Account Roles when Accounts are linked
+  to a Case in 'Altinn Review' status
+    And I log into application by login: "admin" and password: "password"
+    And I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    And I link Case to New Customer as Main Subject with customerName: "HILAL MUSA"
+    And I store value in field: " CUSTOMER_NAME" in row: "1" in section name: "Customers"
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Link an account to the Case"
+    And I enter value: "[ CUSTOMER_NAME]" to text field: "CUSTOMER_NAME"
+    And I click button with label: "Search"
+    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_SaveAccountLinkToCaseBtn_1_110_spanicon"
+    And I click Key Action button with label: "Create Altinn Report"
+    And I see warning containing message: "Account(s) used in Account Links has empty role. Please check role of linked Account(s)."
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Unlink Account from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Accounts"
+    And I create Altinn Report with caseReasons: "Annet"
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Link an account to the Case"
+    And I enter value: "[ CUSTOMER_NAME]" to text field: "CUSTOMER_NAME"
+    And I click button with label: "Search"
+    And I click on select check box in row: "1" in section name: "Matching Accounts"
+    And I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_SaveAccountLinkToCaseBtn_1_110_spanicon"
+    And I click Key Action button with label: "Submit to Altinn"
+    And I see warning containing message: "Account(s) used in Account Links has empty role. Please check role of linked Account(s)."
+    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    And I click icon button with hint: "Account Role", in row: "1" in field "ACCOUNT_ROLE" in section name: "Accounts"
+    And I select value: "Fullmakt" from dropdown list with name: "ACCOUNT_ROLE"
+    And I click button with label: "Save" in popup section
+    And I see value: "Fullmakt" in field: " ACCOUNT_ROLE"
+    And I click Key Action button with label: "Submit to Altinn"
+    And I click button with label: "Submit"
+    And I logout from application
+    Then I am on login page
+
+    Examples:
+      | domain                       |
+      | WLM - Sanctions & PEP        |
+      | WLM - Employee               |

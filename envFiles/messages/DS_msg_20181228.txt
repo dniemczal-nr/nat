@@ -1,0 +1,21 @@
+<Messages>
+<Message>
+<Id>CD_DNCN_0041000010006#D1</Id>
+<Type>GSV</Type>
+<Sequence>DS_DK</Sequence>
+<Data><![CDATA[
+Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime
+O	1000CN000000001		MANUAL	PAPER	DNCN	DNCN/100000006	0041000010006	Asala	Detica PLC's Address	LIBERIA		1234567890	TIMPANI LTD	ISLE OF MAN	US	CHASUS33XXX	"JPMORGAN CHASE BANK, N.A"											USD	1000000	USD	1000000	"BOMBS, GRENADES AND OTHER MUNITIONS"		2010-01-01 16.00.01
+O	1000CN000000002		MANUAL	PAPER	DNCN	DNCN/100000006	0041000010006	AL-JABBURI Sadi Tuma Abbas	Detica PLC's Address	LIBERIA		1234567890	TIMPANI LTD	LIBERIA	US	CHASUS33XXX	"SHIRI Perence CHASE BANK, N.A"											USD	1000000	USD	1000000	MYINT THEIN		2010-01-01 16.00.01
+]]></Data>
+</Message>
+<Message>
+<Id>CD_DNCN_0041000010006#D5</Id>
+<Type>GSV</Type>
+<Sequence>DS_CN</Sequence>
+<Data><![CDATA[
+Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime
+O	1000CN000000002		MANUAL	PAPER	DNCN	DNCN/100000006	0041000010006	AL-JABBURI Sadi Tuma Abbas	Detica PLC's Address	LIBERIA		1234567890	TIMPANI LTD	LIBERIA	US	CHASUS33XXX	"SHIRI Perence CHASE BANK, N.A"											USD	1000000	USD	1000000	MYINT THEIN		2010-01-01 16.00.01
+]]></Data>
+</Message>
+</Messages>

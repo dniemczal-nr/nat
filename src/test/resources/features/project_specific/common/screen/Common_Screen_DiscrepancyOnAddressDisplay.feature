@@ -1,0 +1,25 @@
+@all
+@common
+@P2
+@COMMON_DiscrepancyOnAddressDisplay
+Feature: [COMMON][P2] Screen - Discrepancy on Address display in UI on 2 different screens
+
+  Background:
+    Given I open environment
+
+  @DNBPLATMIG-3193
+  Scenario Outline: [AC S12] Discrepancy on Address display in UI on 2 different screens
+    When I log into application by login: "<user>" and password: "<password>"
+    And I go to Customer with id: "<custID>"
+    And I see page with title: "EIM: Customer: <custName>"
+    And I click on tab with part of label: "<tabName>"
+    Then I see value: "<address>" in field: "pairRight fieldspan_EIM_BioSummary_Address"
+    And I logout from application
+
+
+    Examples:
+      | user  | password | custName       | custID    | tabName              | address                           |
+      # personal
+      | admin | password | Romelu Lukaku  | 900187753 | Biographical Summary | Stoltenbergvegen 6, OSLO, 191, NO |
+      # corp
+      | admin | password | ROSA PRATT-HJE | 300105000 | Company Overview     | 8731 RUSSIA LANE, City, 30066, CD |

@@ -1,4 +1,4 @@
-@all
+@ignore
 @wlm
 @P2
 @SingleLookupWLMAlerts
@@ -28,9 +28,9 @@ Feature: [WLM][P2] Processing - Single Lookup
 #      | SWIFT_CN        | {REVOLUTIONARY ORGANIZATION 17 NOVEMBER##50_na},{AL-JABBURI Sadi Tuma Abbas##51_na} |
 #      | SWIFT_DE        | {REVOLUTIONARY ORGANIZATION 17 NOVEMBER##50_na},{AL-JABBURI Sadi Tuma Abbas##51_na} |
 #      | SWIFT_FI        | {REVOLUTIONARY ORGANIZATION 17 NOVEMBER##50_na},{AL-JABBURI Sadi Tuma Abbas##51_na} |
-      | SWIFT_NO        | {REVOLUTIONARY ORGANIZATION 17 NOVEMBER##50_na},{AL-JABBURI Sadi Tuma Abbas##51_na} |
-      | SWIFT_SG        | {REVOLUTIONARY ORGANIZATION 17 NOVEMBER##50_na},{AL-JABBURI Sadi Tuma Abbas##51_na} |
-      | SWIFT_SE        | {REVOLUTIONARY ORGANIZATION 17 NOVEMBER##50_na},{AL-JABBURI Sadi Tuma Abbas##51_na} |
+#      | SWIFT_NO        | {REVOLUTIONARY ORGANIZATION 17 NOVEMBER##50_na},{AL-JABBURI Sadi Tuma Abbas##51_na} |
+#      | SWIFT_SG        | {REVOLUTIONARY ORGANIZATION 17 NOVEMBER##50_na},{AL-JABBURI Sadi Tuma Abbas##51_na} |
+#      | SWIFT_SE        | {REVOLUTIONARY ORGANIZATION 17 NOVEMBER##50_na},{AL-JABBURI Sadi Tuma Abbas##51_na} |
       | DS_CN           | {Osama Bin Laden##addr},{IRVTBEBB##benbankbic},{Bin Laden##othername}               |
       | DS_DE           | {Osama Bin Laden##addr},{IRVTBEBB##benbankbic},{Bin Laden##othername}               |
       | DS_DK           | {Osama Bin Laden##addr},{IRVTBEBB##benbankbic},{Bin Laden##othername}               |

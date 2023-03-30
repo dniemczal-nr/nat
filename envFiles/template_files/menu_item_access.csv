@@ -1,0 +1,247 @@
+MENU_ITEM,Administration Role,DNB AML Alerts,DNB AML Cases,DNB Read Only AML Cases,DNB CDD Read only,DNB ODD Read only,DNB WLM Batch Read only,DNB Login,DNB WLM Batch Dashboard,DNB ODD Dashboard,DNB CDD,DNB ODD
+Home Page,Y,Y,Y,Y,N,N,N,N,N,N,N,N
+Change Password,Y,Y,Y,N,N,N,N,N,N,N,N,N
+Logout,Y,Y,Y,Y,N,N,N,N,N,N,N,N
+My Work,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->Home,Y,Y,Y,N,N,N,N,N,N,N,Y,Y
+My Work->My Alerts->My Active Alerts,Y,Y,Y,N,N,N,N,N,N,N,Y,Y
+My Work->My Alerts->Create Alert,Y,Y,Y,N,N,N,N,N,N,N,N,Y
+My Work->My Alerts,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->Get Next Alert,Y,N,N,N,N,N,N,N,N,N,N,N
+My Work->Get Next TF Alert,Y,N,N,N,N,N,N,N,N,N,N,N
+My Work->My Cases->My Active Cases,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Cases->Create AML Case,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Cases,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Minor Groups->My Minor Groups,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Minor Groups->Create Minor Group,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Minor Groups,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Tasks->Daily View,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Tasks->Weekly View,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Tasks->Overdue,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Tasks,Y,Y,Y,N,N,N,N,N,N,N,Y,Y
+My Work->My Delegated Tasks->Daily View,Y,N,N,N,N,N,N,N,N,N,N,N
+My Work->My Delegated Tasks->Weekly View,Y,N,N,N,N,N,N,N,N,N,N,N
+My Work->My Delegated Tasks->Overdue,Y,N,N,N,N,N,N,N,N,N,N,N
+My Work->My Delegated Tasks,Y,N,N,N,N,N,N,N,N,N,N,N
+My Work->My Notifications->Inbox,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Notifications->Sent Items,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Notifications->Deleted Items,Y,Y,Y,N,N,N,N,N,N,N,N,N
+My Work->My Notifications,Y,Y,Y,N,N,N,N,N,N,N,Y,Y
+Group Work,Y,Y,Y,Y,N,N,N,N,N,N,N,N
+Group Work->Alerting Subjects,N,Y,Y,N,Y,Y,Y,N,N,N,Y,Y
+Group Work->All Alerts,Y,Y,Y,N,Y,Y,Y,N,N,N,Y,Y
+Group Work->All Cases,Y,Y,Y,Y,N,N,N,N,N,N,N,N
+Group Work->All Minor Groups,Y,Y,Y,Y,N,N,N,N,N,N,Y,Y
+Group Work->AML Historical Alerts,N,Y,Y,N,N,N,N,N,N,N,N,N
+Group Work->All E-Files,Y,N,N,N,N,N,N,N,N,N,N,N
+Group Work->Transaction Worklist,Y,N,N,N,N,N,N,N,N,N,N,N
+Group Work->All Screening Batches,Y,N,N,N,N,N,Y,N,N,N,N,N
+Back Office,Y,N,N,N,N,N,N,N,N,N,N,N
+Back Office->Subjects->Customers,Y,N,N,Y,Y,Y,Y,N,N,N,Y,Y
+Back Office->Subjects->Associated Parties,Y,N,N,Y,Y,Y,Y,N,N,N,Y,Y
+Back Office->Subjects->Counterparties,Y,N,N,Y,Y,Y,Y,N,N,N,Y,Y
+Back Office->Subjects,Y,N,N,N,N,N,N,N,N,N,N,N
+Back Office->Accounts,Y,N,N,Y,Y,Y,Y,N,N,N,Y,Y
+Back Office->Transactions,Y,N,N,Y,Y,Y,Y,N,N,N,Y,Y
+Back Office->Cards,Y,N,N,Y,Y,Y,Y,N,N,N,Y,Y
+Back Office->Events,Y,N,N,Y,Y,Y,Y,N,N,N,Y,Y
+Back Office->Web Events,Y,N,N,N,N,N,N,N,N,N,N,N
+Back Office->Applications,Y,N,N,N,N,N,N,N,N,N,N,N
+Back Office->Search Customer Score,N,N,N,Y,Y,Y,Y,N,N,N,Y,Y
+Dashboards,Y,Y,Y,N,N,N,N,N,N,N,N,N
+Dashboards->CDD Customer Risk Overview,N,N,N,N,N,N,N,Y,N,Y,N,N
+Dashboards->Customer Risk Dashboard,Y,N,N,N,N,N,N,Y,N,Y,N,N
+Dashboards->Alerts Dashboard,Y,Y,Y,N,N,N,N,Y,Y,Y,N,N
+Dashboards->Cases Dashboard,N,Y,Y,N,N,N,N,N,N,N,N,N
+Dashboards->Transaction Filtering MIS,Y,N,N,N,N,N,N,N,N,N,N,N
+Dashboards->Transaction Filtering MIS Alerts,Y,N,N,N,N,N,N,N,N,N,N,N
+Dashboards->Sanction & PEP MIS Alerts,Y,N,N,N,N,N,N,N,Y,N,N,N
+Administration,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authentication->Users,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authentication->Create User,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authentication->Groups,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authentication->Create Group,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authentication->Home Page Editor,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authentication->LDAP Servers,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authentication,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->User Monitoring->User Trace Results,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->User Monitoring,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authorisation->Roles,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authorisation->Permission Editor,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authorisation->Domains,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authorisation->Organizational Units,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Authorisation,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Processing Framework Monitor,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Auditing->Audit Log Search,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Auditing->Audit Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Auditing->User Summary,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Auditing->Permission Analysis,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Auditing->Role Analysis,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Auditing,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Batch Process Monitor,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Security->Security Classifications,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Security->Authentication Control,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Security,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Session Management->Active Sessions,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Session Management->Session Parameters,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Session Management,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Scheduler->Job Schedules,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Scheduler,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Connectivity->Dynamic DataSources,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Connectivity->DataSource Parameters,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Connectivity->External Connectors,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Connectivity,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance->Account Statuses,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance->Product Source Types,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance->Branches,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance->Countries,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance->Currencies,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance->Customer Statuses,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance->Customer Types,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance->Lookup List,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance->Lookup Range List,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance->Scenario Priority Lookup,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance->Transaction Types,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Maintenance,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->System->Installed Modules,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->System->System Parameters,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->System->Licencing,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->System,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Config Management->Menu Editor,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Config Management->Import Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Config Management->Export Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Config Management,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Operations->Lock Manager,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Operations->System Metrics,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Operations->Server States,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Operations->User Activity Traces,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Operations->Tracing Parameters,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Operations->Database Release History,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Operations->Login Notices,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Operations,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Altinn->Legal Values,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Altinn->Transaction Type Mapping,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Altinn->Account Role Mapping,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Altinn,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Queuing and Routing->Manage Queues,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Queuing and Routing->Manage Subscribers,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Queuing and Routing->Manage Workflow Rules,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Queuing and Routing->Manage Expressions,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Queuing and Routing->Import Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Queuing and Routing->Export Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Queuing and Routing->Reload Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Administration->Queuing and Routing,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->View All Applications,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->New Application,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Wizards->Section Generator,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Wizards->Field Generator,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Wizards,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Import Application,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Application Parameters,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Reload Applications,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Search->Recently Changed,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Search->General Search,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Search,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Set up->Config Objects,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Set up->Config Params,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Set up->App Config,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Set up,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Dashboard Manager,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->SQL Test Results,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->FTS Entity Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Procedures,Y,N,N,N,N,N,N,N,N,N,N,N
+Application Builder->Application Triggers,Y,N,N,N,N,N,N,N,N,N,N,N
+Workflow Configurator,Y,N,N,N,N,N,N,N,N,N,N,N
+Workflow Configurator->Workflows,Y,N,N,N,N,N,N,N,N,N,N,N
+Workflow Configurator->Import Workflows,Y,N,N,N,N,N,N,N,N,N,N,N
+Workflow Configurator->Export Workflows,Y,N,N,N,N,N,N,N,N,N,N,N
+Workflow Configurator->Merge Workflows,Y,N,N,N,N,N,N,N,N,N,N,N
+Workflow Configurator->Reload Workflows,Y,N,N,N,N,N,N,N,N,N,N,N
+Workflow Configurator->Consistency Checking Tools,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Lists->Standard Lists,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Lists->Worldcheck,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Lists->DowJones PFA,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Lists->Accuity,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Lists,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->Data Source Manager,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->Data Source Checks,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->Data Labels,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->Export WLM config,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->Import WLM config,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->Check Reason Manager,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->Text Normalization Rule Sets,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->Text Normalization Data Source Rules,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->Text Normalization Watch List Rules,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->Text Normalization Test,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->WLM Metrics,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->WLM Indexes Metrics,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->View Coverage Report,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration->ReCalculate BO Screening Flag,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Administration,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Business Areas->Business Area Listing,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Business Areas->Create Business Area,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Business Areas,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Processing->Single Lookup,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Processing->Batch Processing,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Processing->Business Area processing,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Processing,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Match Exclusion->Match Exclusion Rules,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Match Exclusion->Recorded Match Exclusions,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Match Exclusion->Match Exclusion Groups,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Match Exclusion->Reload Match Exclusion Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Match Exclusion->Export Match Exclusion Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Match Exclusion->Import Match Exclusion Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Match Exclusion->Match Exclusion Rule Checker,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Match Exclusion,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Ad hoc Lookup,Y,N,N,N,N,N,N,N,N,N,N,N
+Watchlist Manager->Email Admin Table,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager->Scenario Manager,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager->Scenario Manager Java Application,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager->Scenario Manager Lists,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager->System Log,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager->Bulk Operations,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - AML Suspicious Activity,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - AML Suspicious Activity->Scenario Manager,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - AML Suspicious Activity->Scenario Manager Java Application,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - AML Suspicious Activity->Shared List Management,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - AML Suspicious Activity->Refresh,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD->Risk Model Administration->Risk Models,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD->Risk Model Administration->Import Risk Model,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD->Risk Model Administration->Export Risk Model,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD->Risk Model Administration,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD->Scenario Manager,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD->Scenario Manager Java Application,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD->Shared List Management,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD->Refresh,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD->Rescore All,Y,N,N,N,N,N,N,N,N,N,N,N
+Scenario Manager - CDD->Conditions for Generating Alerts,Y,N,N,N,N,N,N,N,N,N,N,N
+Services Manager,Y,N,N,N,N,N,N,N,N,N,N,N
+Services Manager->Services Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Services Manager->Import Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Services Manager->Export Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Services Manager->Reload Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Services Manager->Send Test Message,Y,N,N,N,N,N,N,N,N,N,N,N
+Services Manager->Error Log,Y,N,N,N,N,N,N,N,N,N,N,N
+Services Manager->Operations->Monitoring Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Services Manager->Operations->Monitoring,Y,N,N,N,N,N,N,N,N,N,N,N
+Services Manager->Operations,Y,N,N,N,N,N,N,N,N,N,N,N
+Services Manager->Acquisition Progress,Y,N,N,N,N,N,N,N,N,N,N,N
+Command And Control,Y,N,N,N,N,N,N,N,N,N,N,N
+Command And Control->Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Command And Control->Export Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Command And Control->Import Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Command And Control->Reload Configuration,Y,N,N,N,N,N,N,N,N,N,N,N
+Command And Control->Report Builder,Y,N,N,N,N,N,N,N,N,N,N,N
+Command And Control->Metric Jobs,Y,N,N,N,N,N,N,N,N,N,N,N
+Help,Y,Y,Y,N,N,N,N,N,N,N,N,N
+Help->Services Manager User Guide,Y,N,N,N,N,N,N,N,N,N,N,N
+Help->Scenario Manager User Guide,Y,N,N,N,N,N,N,N,N,N,N,N
+Help->Watchlist Manager User Guide,Y,N,N,N,N,N,N,N,N,N,N,N
+Help->CDD Risk Model Administration User Guide,Y,N,N,N,N,N,N,N,N,N,N,N
+Help->Command And Control Report Builder User Guide,Y,N,N,N,N,N,N,N,N,N,N,N
+Help->About,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y

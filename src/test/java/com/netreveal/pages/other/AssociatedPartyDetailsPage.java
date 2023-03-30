@@ -576,6 +576,22 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         }
     }
 
+    public void countNumberOfAlerts() {
+        Integer counter = 0;
+        Integer row = 1;
+        while (true) {
+            String path = "//td/a[contains(@title,'Alert ID') and contains(text(),'W')[" + row + "]";
+            if (utils.isElementPresent(By.xpath(path))) {
+                counter++;
+                row++;
+            } else {
+                String stringCounter = String.valueOf(counter);
+                scenarioDataContainer.putValue("counter", stringCounter);
+                break;
+            }
+        }
+    }
+
     public boolean isOneMoreArrestDetailsAssociatedInformation() {
         Integer counter = 0;
         Integer row = 1;

@@ -481,17 +481,17 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     return true;
                 }
                 break;
-            case "link to existing case":
+            case "Link To Existing Case":
                 if (utils.isElementPresent(linkAlertToExistingCaseButton)) {
                     return true;
                 }
                 break;
-            case "link to current case":
+            case "Link To Current Case":
                 if (utils.isElementPresent(linkAlertToCurrentCaseButton)) {
                     return true;
                 }
                 break;
-            case "assign":
+            case "Assign":
                 if (utils.isElementPresent(assignIcon)) {
                     return true;
                 }

@@ -1,16 +1,16 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
+import com.netreveal.project_specific.ProjectWorklowActions;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.And;
-import org.openqa.selenium.By;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebElement;
+import io.cucumber.java.en.When;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.*;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.MissingFormatArgumentException;
+import java.util.*;
+
+import static com.google.common.truth.Truth.assertThat;
 
 /**
  * <h1>Handle all generic steps in BEAST</h1>
@@ -53,7 +53,7 @@ import java.util.MissingFormatArgumentException;
  * * </th>
  * * <th>
  * *<ol>
- * <li>{@link #iRunActionBlock(String reason)                                                                   I run
+ * <li>{@link #iRunBlockWithReason(String reason)                                                               I run
  * Block action with reason "([^\"]*)"$}
  * <li>{@link #iRunActionBlockAndBackToDetails(String reason)                                                   I run
  * Block action with reason "([^\"]*)" and back to alert details$}
@@ -121,11 +121,21 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
             Arrays.asList("DS_NO", "DS_FI", "DS_DK", "DS_SE"));
     public Utils utils;
     private final GenericStepDefs genericStep;
+    public ProjectWorklowActions projectWorklowActions;
+
+    public GenericProjectWorkflowActions genericProjectWorkflowActions;
+    public BusinessWorkflowAMLStepDefs businessWorkflowAMLStep;
 
     public BusinessWorkflowStepDefs(Utils utils) {
         this.genericStep = new GenericStepDefs(utils);
+        this.businessWorkflowAMLStep = new BusinessWorkflowAMLStepDefs(utils, this);
+        this.projectWorklowActions = new ProjectWorklowActions(genericStep);
+        this.genericProjectWorkflowActions = new GenericProjectWorkflowActions(genericStep, projectWorklowActions,
+                utils);
+        this.utils = utils;
     }
 
+    //----------- ALERT METHODS -----------------------
 
     /**
      * It searches for WLM alert related to the message with gien ID.
@@ -157,125 +167,6 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         genericStep.iWaitHereForSeconds("2");
     }
 
-    private void iRunGenericActionBlock(String reason, boolean backToDetails) throws Throwable {
-        if (genericStep.utils.getVariable("DATA_SOURCE_NAME") == null
-                || genericStep.utils.getVariable("ALERT_IDENTIFIER") == null) {
-            genericStep.iClickOnTabWithLabel("Alert Details");
-            genericStep.iWaitHereForSeconds("1");
-            genericStep.iWaitForProcessingEnd();
-            genericStep.iStoreValueInField("DATA_SOURCE_NAME");
-            genericStep.iStoreValueInField("ALERT_IDENTIFIER");
-        }
-        genericStep.iRunWorkflowActionWithReasonAndComment(actionBlock, reason, "AT comment text - Block action");
-        if (genericStep.utils.getVariable("DATA_SOURCE_NAME").contains("DS_")) {
-            genericStep.iClickButtonWithLabel("Save");
-        }
-        if (backToDetails) {
-            genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
-        }
-    }
-
-    /**
-     * It runs Block action workflow action
-     *
-     * @param reason e.g. reason="False match, but potential hit"
-     * @throws Throwable exception
-     */
-    @And("^I run Block action with reason \"([^\"]*)\"$")
-    public void iRunActionBlock(String reason) throws Throwable {
-        iRunGenericActionBlock(reason, false);
-    }
-
-    /**
-     * It runs Block action workflow action and back to alert details
-     *
-     * @param reason e.g. reason="False match, but potential hit"
-     * @throws Throwable exception
-     */
-    @And("^I run Block action with reason \"([^\"]*)\" and back to alert details$")
-    public void iRunActionBlockAndBackToDetails(String reason) throws Throwable {
-        iRunGenericActionBlock(reason, true);
-    }
-
-    private void iRunGenericActionLinkToNewCase(boolean backToDetails) throws Throwable {
-        genericStep.iRunWorkflowActionWithReasonAndComment(actionLinkToNewCase, "",
-                "AT comment text - Link to New Case action");
-        int random = (int) (Math.random() * 100000 + 1);
-        genericStep.iEnterValueToTextField("AT - Link to New Case" + random, "CASE_NAME");
-        genericStep.iEnterValueToTextField("AT - Link to New Case", "CASE_DESCRIPTION");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickButtonWithLabel("Continue");
-        genericStep.iEnterValueToTextField("AT - Link to New Case", "CASE_DESCRIPTION");
-        genericStep.iEnterValueToTextField("31/12/2059", "DUE_DATE");
-        genericStep.iClickButtonWithLabel("Save");
-        if (backToDetails) {
-            genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
-        }
-    }
-
-    /**
-     * It runs Link to New Case action
-     *
-     * @throws Throwable exception
-     */
-    @And("^I run Link to New Case action$")
-    public void iRunActionLinkToNewCase() throws Throwable {
-        iRunGenericActionLinkToNewCase(false);
-    }
-
-    /**
-     * It runs Link to New Case action
-     *
-     * @throws Throwable exception
-     */
-    @And("^I run Link to New Case action and back to alert details$")
-    public void iRunActionLinkToNewCaseAndBackToDetails() throws Throwable {
-        iRunGenericActionLinkToNewCase(true);
-    }
-
-    private void iRunGenericActionLinkToExistingCase(boolean backToDetails) throws Throwable {
-        genericStep.iRunWorkflowActionWithReasonAndComment(actionLinkToExistingCase, "",
-                "AT comment text - Link to Existing Case action");
-        genericStep.iSelectValueFromDropdownListWithName("Under Investigation", "STATUS_ID");
-        genericStep.iClickButtonWithLabel("Search");
-        genericStep.iClickOnLinkInRowInFieldInSectionId("1", "SELECT_CASE", "EIM__SearchCase_SearchResult");
-        if (backToDetails) {
-            genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
-        }
-    }
-
-    /**
-     * It runs Link to Existing Case action
-     *
-     * @throws Throwable exception
-     */
-    @And("^I run Link to Existing Case action$")
-    public void iRunActionLinkToExistingCase() throws Throwable {
-        iRunGenericActionLinkToExistingCase(false);
-    }
-
-    /**
-     * It runs Link to Existing Case action
-     *
-     * @throws Throwable exception
-     */
-    @And("^I run Link to Existing Case action and back to alert details$")
-    public void iRunActionLinkToExistingCaseAndBackToDetails() throws Throwable {
-        iRunGenericActionLinkToExistingCase(true);
-    }
-
-    private void iRunGenericActionReassignForInvestigation(String assignTo, String comment, boolean backToDetails)
-            throws Throwable {
-        String commentToEnter = (comment.isEmpty()) ? "AT - Reassign for Investigation" : comment;
-        genericStep.iRunWorkflowActionWithReasonAndComment(actionReassignForInvestigation, "", commentToEnter);
-        genericStep.iEnterValueToTextField(assignTo, "USER_NAME");
-        genericStep.iClickButtonWithLabel("Search");
-        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "DNB_WLM_AlertUserNameResults", "Matching Users");
-        if (backToDetails) {
-            genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
-        }
-    }
-
     /**
      * It runs Reassign for Investigation action workflow action
      *
@@ -301,15 +192,272 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         iRunGenericActionReassignForInvestigation(assignTo, comment, true);
     }
 
+    /**
+     * It checks that only alerts with particular DOMAINS and ORG_UNITS are displayed.
+     *
+     * @param valueList - datatable in format
+     * | SECTION NAME    | DOMAINS | ORG_UNIT       |
+     * | Matching Alerts | AML     | Sweden Markets |
+     */
+    @And("I can see only alerts with DOMAINS and ORG_UNITS like:")
+    public void iCanSeeOnlyAlertsWithDomainsAndOrgUnitsLike(List<Map<String, String>> valueList) {
+        for (Map<String, String> valueRow : valueList) {
+            String sectionName = valueRow.get("SECTION NAME");
+            String domainName;
+            if (sectionName.equals("Matching Alerts")) {
+                domainName = " DOMAIN_NAME";
+            } else {
+                domainName = " DOMAIN_CODE";
+            }
+            int numberOfAlertsWithDomain = driver.findElements(
+                    By.xpath("//tr//td[@class='" + domainName + "'][contains(text(),'"
+                            + valueRow.get("DOMAINS") + "')]")).size();
+            if (numberOfAlertsWithDomain > 0) {
+                int numberOfAlertsWithDomainWithCorrectOrgUnit = driver.findElements(By.xpath(
+                        "//tr//td[@class='" + domainName + "'][contains(text(),'" + valueRow.get("DOMAINS")
+                                + "')]/td[@class=' ORGUNIT'][text()='" + valueRow.get("ORG_UNIT") + "']")).size();
+                assertThat(numberOfAlertsWithDomain >= numberOfAlertsWithDomainWithCorrectOrgUnit).isTrue();
+            }
+        }
+    }
+
+    @And("I check if all alerts are on saved list: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
+    public void iCheckIfAllAlertsAreOnSavedListInSectionName(String savedList, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
+        utils.waitForElementVisibility(By.xpath(xpath));
+
+        for (int i = 0; i < section.findElements(By.xpath(xpath)).size(); i++) {
+            String element = section.findElement(
+                    By.xpath("(//td[contains(@class,'ALERT_IDENTIFIER ')])[" + i + 1 + "]")).getText();
+            assertThat(savedList.contains(element)).isTrue();
+        }
+    }
+
+    /**
+     * It checks if the field in the row on section contains the expected value. If no the step (scenario) will fail.
+     * There are two ways to find the section name used in the application builder. The field name  is a name of the
+     * database column from the fieldName definition.
+     *
+     * @param statusName e.g. statusName="Pending Approval Altinn"
+     * @throws Throwable exception
+     */
+    @And("^I see alert status: \"([^\"]*)\"$")
+    public void iSeeAlertStatus(String statusName) throws Throwable {
+        String currentStatus = "";
+        String xpath = ".//h3/a[@id='EIM_AlertKeyActiontab'] | .//h3/a[@id='WLM_BatchAlert_Actions_EimInt_v47tab'] |"
+                + " .//h3/a[@id='DNB_WLM_RTAlertDetails_DropDownActionstab']";
+        WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
+        currentStatus = element.getText().substring(0, element.getText().indexOf(":"));
+        assertThat(currentStatus).matches(statusName);
+    }
+
+    @And("^I create \"([^\"]*)\" alert on customer with id: \"([^\"]*)\"$")
+    public void iCreateAlertOnCustomerWithId(String typeSubType, String customerID) throws Throwable {
+        businessWorkflowAMLStep.iGoToCustomerWithId(customerID);
+        genericStep.iClickOnTabWithPartOfLabel("Alerts");
+        genericStep.iClickOnTabWithPartOfLabel("All Alerts");
+        genericStep.iClickIconButtonWithHint("Create an Alert on this customer");
+        //Workflow 1 of 2
+        genericStep.iEnterValueToTextField("AT Comment", "ALERT_TEXT");
+        genericStep.iSelectValueFromDropdownList(typeSubType, "DOMAIN_ID");
+        genericStep.iSelectValueFromDropdownList("Bank", "ORGUNIT_ID");
+        genericStep.iClickButtonWithLabel("Continue");
+        //Workflow 2 of 2
+        genericStep.iSeePageWithTitle("EIM: Create Alert");
+        genericStep.iEnterValueToTextField("50", "ALERT_SCORE");
+        genericStep.iSelectValueFromDropdownList("Other", "REASON_CODE");
+        genericStep.iSelectValueFromDropdownList("Bank", "ORGUNIT_ID");
+        genericStep.iClickButtonWithLabel("Save");
+        //Assigning alert to the customer
+        genericStep.iSeePageWithTitle("EIM: " + typeSubType + " Alert:");
+        genericStep.iClickArrowIconButtonWithHint("People and businesses related to the alert");
+        genericStep.iClickButtonWithLabel("Customers");
+        genericStep.iClickOnTabWithPartOfLabel("Customers");
+        genericStep.iClickOnLinkWithText("Make Main");
+    }
+
+    /**
+     * It searches for WLM alert with given alert identifier. If no alert will be found then the step and scenario will
+     * fail
+     *
+     * @param alertIdentifier e.g. alertIdentifier="A202006021409"
+     * @throws Throwable exception
+     */
+    @And("^I go to details of the alert with identifier: \"([^\"]*)\"$")
+    public void iGoToAlertDetailsBasedOnAlertID(String alertIdentifier) throws Throwable {
+        try {
+            String xpath = ".//h1[@id='main-content']";
+            utils.waitForElementVisibility(By.xpath(xpath));
+            String pageTitle = driver.findElement(By.xpath(xpath)).getText();
+            if (!pageTitle.contains("EIM: Search Alerts")) {
+                utils.goToMainMenuSection();
+                utils.callScreen("Group Work->All Alerts");
+            }
+        } catch (TimeoutException e) {
+            genericStep.iWaitForProcessingEnd();
+            utils.goToMainMenuSection();
+            utils.callScreen("Group Work->All Alerts");
+        }
+        genericStep.iHoveOverElementWithTitle("Select View");
+        genericStep.iClickElementWithLabel("Generic");
+        genericStep.iClickButtonWithLabel("Clear");
+        driver.findElement(By.xpath(".//h1[contains(text(),'EIM: Search Alerts')]"));
+        genericStep.iEnterValueToTextField(alertIdentifier, "ALERT_IDENTIFIER");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", "Matching Alerts");
+    }
+
+    /**
+     * It searches for WLM alert related to the message with gien ID.
+     *
+     * @param messageID e.g. fieldName="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#0"
+     * @throws Throwable exception
+     */
+    @And("^I search for alert details related to message \"([^\"]*)\"$")
+    public void iSearchForAlertDetailsRelatedToMessage(String messageID) throws Throwable {
+        try {
+            String xpath = ".//h1[@id='main-content']";
+            utils.waitForElementVisibility(By.xpath(xpath));
+            String pageTitle = driver.findElement(By.xpath(xpath)).getText();
+            if (!pageTitle.contains("EIM: Search Alerts")) {
+                utils.goToMainMenuSection();
+                utils.callScreen("Group Work->All Alerts");
+            }
+        } catch (TimeoutException e) {
+            genericStep.iWaitForProcessingEnd();
+            utils.goToMainMenuSection();
+            utils.callScreen("Group Work->All Alerts");
+        }
+        driver.findElement(By.xpath(".//h1[contains(text(),'EIM: Search Alerts')]"));
+        genericStep.iHoveOverElementWithTitle("Select View");
+        genericStep.iClickElementWithLabel("Watch List Manager");
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
+        //Not in 7.7 version
+        //iSelectValueFromDropdownListWithName("Active","allWlmAlerts.ACTIVE_FLAG");
+        //iSelectValueFromDropdownListWithName("New","STATUS_ID");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Linked To");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(messageID, "AT_MESSAGE_IDENTIFIER");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * It searches for WLM alert related to the message with given ID. If found it, the alert ID is stored in the
+     * ALERT_IDENTIFIER variable in the replacement container and open alert details. If no alert will be found then the
+     * step and scenario will fail
+     *
+     * @param messageID e.g. fieldName="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#0"
+     * @throws Throwable exception
+     */
+    @And("^I go to alert details related to message \"([^\"]*)\" and store alert ID in ALERT_IDENTIFIER$")
+    public void iGoToPaymentAlertDetailsBasedOnMessageId(String messageID) throws Throwable {
+        iSearchForAlertDetailsRelatedToMessage(messageID);
+        genericStep.iStoreValueInFieldInRowInSectionName("ALERT_IDENTIFIER", "1", "Matching WLM Alerts");
+        genericStep.iClickOnFirstUnlockedLinkInFieldInSectionName("ALERT_IDENTIFIER","Matching WLM Alerts");
+    }
+
+    public void findUnlockedAlert(int row, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        List<WebElement> tableRows = section.findElements(By.xpath(".//tr"));
+        for (int i = row; i < tableRows.size(); i++) {
+            if (isAlertUnlocked(tableRows.get(i))) {
+                tableRows.get(i).findElement(By.xpath(".//td[contains(@class,'ALERT_IDENTIFIER')]/span/a")).click();
+                break;
+            }
+        }
+    }
+
+    private boolean isAlertUnlocked(WebElement row) {
+        return row.findElements(By.xpath(".//td[2]//img")).isEmpty();
+    }
+
+    /**
+     * It opens first unlocked object in section with proper name.
+     *
+     * @param sectionName e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
+     * @throws Throwable exception
+     */
+    @And("^I open first unlocked object in section name: \"([^\"]*)\"$")
+    public void iOpenFirstUnlockedObject(String sectionName) throws Throwable {
+        boolean found = false;
+        int i = 1;
+        while (!found) {
+            findUnlockedAlert(i, sectionName);
+            utils.waitForElementVisibility(By.xpath("//h1[contains(text(), 'EIM:')]"));
+            if (utils.isElementPresent(By.xpath("//div[@class='warning']"))) {
+                genericStep.iClickIconButtonWithHint("[Alt+B] Back");
+                i++;
+            } else {
+                found = true;
+            }
+        }
+    }
+
+    // ------------ WORKFLOW ACTIONS ----------------
+
+    private void iRunGenericActionBlock(String reason, boolean backToDetails) throws Throwable {
+        if (genericStep.utils.getVariable("DATA_SOURCE_NAME") == null
+                || genericStep.utils.getVariable("ALERT_IDENTIFIER") == null) {
+            genericStep.iClickOnTabWithLabel("Alert Details");
+            genericStep.iWaitHereForSeconds("1");
+            genericStep.iWaitForProcessingEnd();
+            genericStep.iStoreValueInField("DATA_SOURCE_NAME");
+            genericStep.iStoreValueInField("ALERT_IDENTIFIER");
+        }
+        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionBlock, reason,
+                "AT comment text - Block action");
+        if (genericStep.utils.getVariable("DATA_SOURCE_NAME").contains("DS_")) {
+            genericStep.iClickButtonWithLabel("Save");
+        }
+        if (backToDetails) {
+            genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
+        }
+    }
+
+    /**
+     * It runs Block action workflow action
+     *
+     * @param reason e.g. reason="False match, but potential hit"
+     * @throws Throwable exception
+     */
+    @And("^I run Block action with reason \"([^\"]*)\"$")
+    public void iRunBlockWithReason(String reason) throws Throwable {
+        iRunGenericActionBlock(reason, false);
+    }
+
+    /**
+     * It runs Block action workflow action and back to alert details
+     *
+     * @param reason e.g. reason="False match, but potential hit"
+     * @throws Throwable exception
+     */
+    @And("^I run Block action with reason \"([^\"]*)\" and back to alert details$")
+    public void iRunActionBlockAndBackToDetails(String reason) throws Throwable {
+        iRunGenericActionBlock(reason, true);
+    }
+
+    private void iRunGenericActionReassignForInvestigation(String assignTo, String comment, boolean backToDetails)
+            throws Throwable {
+        String commentToEnter = (comment.isEmpty()) ? "AT - Reassign for Investigation" : comment;
+        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionReassignForInvestigation, "",
+                commentToEnter);
+        genericStep.iEnterValueToTextField(assignTo, "USER_NAME");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_DNB_WLM_AlertUserNameResults",
+                "Matching Users");
+    }
 
     private void iRunGenericActionReassignForDualControl(String assignTo, boolean backToDetails) throws Throwable {
         genericStep.iClickOnTabWithLabel("Message Details");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iStoreValueInFieldInRowInSectionName("Currency", "1", "Message Details");
-        genericStep.iRunWorkflowActionWithReasonAndComment(actionReassignForDualControl, "",
+        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionReassignForDualControl, "",
                 "AT comment text - Reassign for Dual Control action");
         if (!genericStep.utils.getVariable("Currency").equals("USD")) {
-            genericStep.iSeeWarningMessageWithText(
+            genericProjectWorkflowActions.iSeeWarningMessageWithText(
                     "Alerted transaction currency is not USD or Dual Control is not required for this Data Source");
             return;
         }
@@ -347,16 +495,17 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
     private void iRunGenericActionRelease(String reason, boolean backToDetails) throws Throwable {
         genericStep.iClickOnTabWithLabel("Message Details");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iStoreValueInFieldInRowInSectionName("Currency", "1", "Message Details");
+        genericStep.iStoreValueInFieldInRowInSectionName("Currency", "1",
+                "Message Details");
         genericStep.iClickOnTabWithLabel("Alert Details");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iStoreValueInField("DATA_SOURCE_NAME");
-        genericStep.iRunWorkflowActionWithReasonAndComment(actionRelease, reason, "AT comment text - Release action");
-
+        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionRelease, reason,
+                "AT comment text - Release action");
 
         if (genericStep.utils.getVariable("Currency").equals("USD") && genericStep.utils.getVariable("DATA_SOURCE_NAME")
                 .startsWith("DS_")) {
-            genericStep.iSeeWarningMessageWithText("Dual Control is required.");
+            genericProjectWorkflowActions.iSeeWarningMessageWithText("Dual Control is required.");
             return;
         }
         if (backToDetails) {
@@ -393,14 +542,12 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      */
     @And("^I run Request Block action$")
     public void iRunActionRequestBlock() throws Throwable {
-        genericStep.iRunWorkflowActionWithReasonAndComment(actionRequestBlock, "",
+        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionRequestBlock, "",
                 "AT comment text - Request Block action");
-
     }
 
-
     private void iRunGenericActionRequestTransactionInformation(boolean backToDetails) throws Throwable {
-        genericStep.iRunWorkflowActionWithReasonAndComment(actionRequestTransationInformation, "",
+        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionRequestTransationInformation, "",
                 "AT comment text - Transaction Information action");
         if (backToDetails) {
             genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
@@ -432,7 +579,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      * <p>HTML snippet to inspect:
      * {@code
      * <a class="textbutton left">
-     * <span id="AML__uLinkAlerttoCurrentCase_spanicon" style="">Link to Current Case</span>
+     * <span id="AML__uLinkAlerttoCurrentCase_spanicon" style="">Link To Current Case</span>
      * </a>}
      * </p>
      *
@@ -457,7 +604,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      * <p>HTML snippet to inspect:
      * {@code
      * <a class="textbutton left">
-     * <span id="AML__uLinkAlerttoCurrentCase_spanicon" style="">Link to Current Case</span>
+     * <span id="AML__uLinkAlerttoCurrentCase_spanicon" style="">Link To Current Case</span>
      * </a>}
      * </p>
      *
@@ -516,16 +663,6 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
             default:
                 throw new Exception("Unknown action.");
         }
-        genericStep.iClickOnTabWithLabel("Alert Details");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iSeeValueInFieldWithLabel(statusOut, "STATUS_RESOURCE_KEY");
-    }
-
-    private void iRunGenericActionUnlink(boolean backToDetails) throws Throwable {
-        genericStep.iRunWorkflowActionWithReasonAndComment(actionUnlink, "", "AT comment text - Unlink action");
-        if (backToDetails) {
-            genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
-        }
     }
 
     /**
@@ -536,8 +673,8 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
     @And("^I run Unlink action and back$")
     public void iRunActionUnlink() throws Throwable {
         //iRunGenericActionUnlink(false);
-        genericStep.iRunWorkflowActionWithReasonAndComment(actionUnlink, "", "AT comment text - Unlink action");
-
+        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionUnlink, "",
+                "AT comment text - Unlink action");
     }
 
     /**
@@ -548,148 +685,8 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
     @And("^I run Unlink action and back to alert details$")
     public void iRunActionUnlinkAndBackToDetails() throws Throwable {
         //iRunGenericActionUnlink(true);
-        genericStep.iRunWorkflowActionWithReasonAndComment(actionUnlink, "", "AT comment text - Unlink action");
-
-    }
-
-    /**
-     * I create new user
-     *
-     * @param login e.g. login="Request Block"
-     * @param firstName e.g. firstName="New"
-     * @param lastName e.g. lastName="Blocked"
-     * @param password e.g. password="Transaction Information Required"
-     * @param group e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
-     * @throws Throwable exception
-     */
-    @And("^I create user with login: \"([^\"]*)\", firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", password: \""
-            + "([^\"]*)\", group: \"([^\"]*)\"$")
-    public void iCreateNewUser(String login, String firstName, String lastName, String password, String group)
-            throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Administration->Authentication->Create User");
-        genericStep.iEnterValueToTextField(login, "LOGIN");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField(password, "PASSWORD");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField(password, "CONFIRM_PASSWORD");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField(firstName, "FIRST_NAME");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iSelectValueFromDropdownListWithName("DNB_AML_HomePage", "HOME_PAGE_ID");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iStoreValueInField("LOGIN");
-        genericStep.iClickOnLinkWithText("Save");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickElementWithLabel("Groups");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iSelectValuesFromListWithName(group, "LIST_FROM");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickButtonToMoveFromLeftToRigth();
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickButtonWithLabel("Save");
-        //        genericStep.iClickOnTabWithLabel("Roles");
-        //        genericStep.iClickIconButtonWithHint("Add New Role");
-        //        genericStep.iSelectValueFromDropdownListWithName("DNB WLM Approver","ROLE_ID");
-        //        genericStep.iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
-        //        genericStep.iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
-        //        genericStep.iClickOnTabWithLabel("Grant");
-
-
-    }
-
-    /**
-     * I create random new user
-     *
-     * @param firstName e.g. firstName="New"
-     * @param lastName e.g. lastName="Blocked"
-     * @param password e.g. password="Transaction Information Required"
-     * @param group e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
-     * @throws Throwable exception
-     */
-    @And("^I create random user with firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", password: \"([^\"]*)\", group: "
-            + "\"([^\"]*)\"$")
-    public void iCreateRandomNewUser(String firstName, String lastName, String password, String group)
-            throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Administration->Authentication->Create User");
-        genericStep.iGenerateRandomValueInVariableWithPrefix("LOGIN", "DNB_USER_");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField("[LOGIN]", "LOGIN");
-        genericStep.iEnterValueToTextField(password, "PASSWORD");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField(password, "CONFIRM_PASSWORD");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField(firstName, "FIRST_NAME");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iSelectValueFromDropdownListWithName("DNB_AML_HomePage", "HOME_PAGE_ID");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickOnLinkWithText("Save");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickElementWithLabel("Groups");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iSelectValuesFromListWithName(group, "LIST_FROM");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickButtonToMoveFromLeftToRigth();
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickButtonWithLabel("Save");
-        //        genericStep.iClickOnTabWithLabel("Roles");
-        //        genericStep.iClickIconButtonWithHint("Add New Role");
-        //        genericStep.iSelectValueFromDropdownListWithName("DNB WLM Approver","ROLE_ID");
-        //        genericStep.iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
-        //        genericStep.iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
-        //        genericStep.iClickOnTabWithLabel("Grant");
-
-
-    }
-
-    /**
-     * I create random new user with some groups and roles.
-     *
-     * @param firstName e.g. firstName="New"
-     * @param lastName e.g. lastName="Blocked"
-     * @param password e.g. password="Transaction Information Required"
-     * @param group e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
-     * @param role e.g. role="DNB Read only Case Comment"
-     * @throws Throwable exception
-     */
-    @And("^I create random user with firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", password: \"([^\"]*)\", group: "
-            + "\"([^\"]*)\", role: \"([^\"]*)\"$")
-    public void iCreateRandomNewUserWithRole(String firstName, String lastName, String password, String group,
-                                             String role) throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Administration->Authentication->Create User");
-        genericStep.iGenerateRandomValueInVariableWithPrefix("LOGIN", "DNB_USER_");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField("[LOGIN]", "LOGIN");
-        genericStep.iEnterValueToTextField(password, "PASSWORD");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField(password, "CONFIRM_PASSWORD");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField(firstName, "FIRST_NAME");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iSelectValueFromDropdownListWithName("DNB_AML_HomePage", "HOME_PAGE_ID");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickOnLinkWithText("Save");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickElementWithLabel("Groups");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iSelectValuesFromListWithName(group, "LIST_FROM");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickButtonToMoveFromLeftToRigth();
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickButtonWithLabel("Save");
-        genericStep.iClickOnTabWithLabel("Roles");
-        genericStep.iClickIconButtonWithHint("Add New Role");
-        genericStep.iSelectValueFromDropdownListWithName(role, "ROLE_ID");
-        genericStep.iSelectValueFromDropdownListWithName("Top Level", "DOMAIN_ID");
-        genericStep.iSelectValueFromDropdownListWithName("Group", "ORGANIZATION_ID");
-        genericStep.iClickOnTabWithLabel("Grant");
-
-
+        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionUnlink, "",
+                "AT comment text - Unlink action");
     }
 
     /**
@@ -697,7 +694,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      * <p>HTML snippet to inspect:
      * {@code
      * <a class="textbutton left">
-     * <span id="AML__uLinkAlerttoCurrentCase_spanicon" style="">Link to Current Case</span>
+     * <span id="AML__uLinkAlerttoCurrentCase_spanicon" style="">Link To Current Case</span>
      * </a>}
      * </p>
      *
@@ -714,7 +711,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      * <p>HTML snippet to inspect:
      * {@code
      * <a class="textbutton left">
-     * <span id="AML__uLinkAlerttoCurrentCase_spanicon" style="">Link to Current Case</span>
+     * <span id="AML__uLinkAlerttoCurrentCase_spanicon" style="">Link To Current Case</span>
      * </a>}
      * </p>
      *
@@ -728,7 +725,6 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
             throws Throwable {
         iRunWLMWorkflowActionWithReasonAndCommentAndAssigment(actionName, "", reason, comment, "");
     }
-
 
     /**
      * It runs workflow action with given name
@@ -744,7 +740,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      */
     @And("^I run WLM action with name: \"([^\"]*)\"$")
     public void iRunWLMWorkflowActionWithReasonAndCommentAndAssigment(String actionName, String assignTo, String reason,
-                                                                      String comment, String reasonLis)
+                                                                      String comment, String reasonList)
             throws Throwable {
         if (assignTo.isEmpty()) {
 
@@ -792,9 +788,543 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
                 }
                 genericStep.iEnterValueToTextField("Test comment", "COMMENT");
                 genericStep.iClickButtonWithLabel("Save");
-
             }
         }
+    }
 
+    // ------------------- CASES METHODS -----------------------------
+    private void iRunGenericActionLinkToNewCase(boolean backToDetails) throws Throwable {
+        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionLinkToNewCase, "",
+                "AT comment text - Link to New Case action");
+        int random = (int) (Math.random() * 100000 + 1);
+        genericStep.iEnterValueToTextField("AT - Link to New Case" + random, "CASE_NAME");
+        genericStep.iEnterValueToTextField("AT - Link to New Case", "CASE_DESCRIPTION");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Continue");
+        genericStep.iEnterValueToTextField("AT - Link to New Case", "CASE_DESCRIPTION");
+        genericStep.iEnterValueToTextField("31/12/2059", "DUE_DATE");
+        genericStep.iClickButtonWithLabel("Save");
+        if (backToDetails) {
+            genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
+        }
+    }
+
+    /**
+     * It runs Link to New Case action
+     *
+     * @throws Throwable exception
+     */
+    @And("^I run Link to New Case action$")
+    public void iRunActionLinkToNewCase() throws Throwable {
+        iRunGenericActionLinkToNewCase(false);
+    }
+
+    /**
+     * It runs Link to New Case action
+     *
+     * @throws Throwable exception
+     */
+    @And("^I run Link to New Case action and back to alert details$")
+    public void iRunActionLinkToNewCaseAndBackToDetails() throws Throwable {
+        iRunGenericActionLinkToNewCase(true);
+    }
+
+    private void iRunGenericActionLinkToExistingCase(boolean backToDetails) throws Throwable {
+        genericProjectWorkflowActions.iRunWorkflowActionWithReasonAndComment(actionLinkToExistingCase, "",
+                "AT comment text - Link to Existing Case action");
+        genericStep.iSelectValueFromDropdownListWithName("Under Investigation", "STATUS_ID");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionId("1", "SELECT_CASE", "EIM__SearchCase_SearchResult");
+        if (backToDetails) {
+            genericStep.iClickOnLinkWithText("[ALERT_IDENTIFIER]");
+        }
+    }
+
+    /**
+     * It runs Link to Existing Case action
+     *
+     * @throws Throwable exception
+     */
+    @And("^I run Link to Existing Case action$")
+    public void iRunActionLinkToExistingCase() throws Throwable {
+        iRunGenericActionLinkToExistingCase(false);
+    }
+
+    /**
+     * It runs Link to Existing Case action
+     *
+     * @throws Throwable exception
+     */
+    @And("^I run Link to Existing Case action and back to alert details$")
+    public void iRunActionLinkToExistingCaseAndBackToDetails() throws Throwable {
+        iRunGenericActionLinkToExistingCase(true);
+    }
+
+    @When("^I close the Case from Key Action$")
+    public void iCloseTheCaseFromKeyAction() throws Throwable {
+        genericStep.iSelectValueFromDropdownListWithName("Activity that warrants close follow-up.", "REASON_CODE");
+        genericStep.iEnterValueToTextField("Test", "COMMENT");
+        genericStep.iClickButtonWithLabel("Save");
+    }
+
+    /**
+     * It checks if the field in the row on section contains the expected value. If no the step (scenario) will fail.
+     * There are two ways to find the section name used in the application builder. The field name  is a name of the
+     * database column from the fieldName definition.
+     *
+     * @param statusName e.g. statusName="Pending Approval Altinn"
+     * @throws Throwable exception
+     */
+    @And("^I see case status: \"([^\"]*)\"$")
+    public void iSeeCaseStatus(String statusName) {
+        String currentStatus = "";
+        String xpath = ".//h3/a[@id='EIM_CaseKeyActiontab'] | .//h3/a[@id='WLM_BatchAlert_Actions_EimInt_v47tab']";
+        WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
+        currentStatus = element.getText().substring(0, element.getText().indexOf(":"));
+        assertThat(currentStatus).matches(statusName);
+    }
+
+    @And("^I assign case to the user: \"([^\"]*)\" from Case Details Page$")
+    public void iAssignCaseToTheUserFromCaseDetailsPage(String username) throws Throwable {
+        businessWorkflowAMLStep.iClickKeyActionButtonWithLabel("Assign");
+        iFulfillSearchEIMUserPageWithUser(username);
+        genericStep.iSeePageWithTitle("EIM:");
+        genericStep.iClickButtonWithLabel("Save");
+    }
+
+    @And("^I create a new task from All Cases Page$")
+    public void iCreateANewTaskFromAllCasesPage() throws Throwable {
+        genericStep.iClickIconButtonWithHint("Create New Task");
+        genericStep.iSeePageWithTitle("EIM: Create New Task");
+        genericStep.iEnterValueToTextField("AT Comment", "DESCRIPTION");
+        genericStep.iEnterValueToTextField("16/02/2025 00:00:00", "DUEDATE");
+        genericStep.iClickButtonWithLabel("Save");
+    }
+
+    // ----------------------  CREATING USERS ------------------------
+    /**
+     * I create new user
+     *
+     * @param login e.g. login="Request Block"
+     * @param firstName e.g. firstName="New"
+     * @param lastName e.g. lastName="Blocked"
+     * @param password e.g. password="Transaction Information Required"
+     * @param group e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
+     * @throws Throwable exception
+     */
+    @And("^I create user with login: \"([^\"]*)\", firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", password: \""
+            + "([^\"]*)\", group: \"([^\"]*)\"$")
+    public void iCreateNewUser(String login, String firstName, String lastName, String password, String group)
+            throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Administration->Authentication->Create User");
+        genericStep.iEnterValueToTextField(login, "LOGIN");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(password, "PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(password, "CONFIRM_PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(firstName, "FIRST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName("DNB_GenericHomePage", "HOME_PAGE_ID");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iStoreValueInField("LOGIN");
+        genericStep.iClickOnLinkWithText("Save");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickElementWithLabel("Groups");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValuesFromListWithName(group, "LIST_FROM");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonToMoveFromLeftToRight();
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        // ADDING ROLES
+        //        genericStep.iClickOnTabWithLabel("Roles");
+        //        genericStep.iClickIconButtonWithHint("Add New Role");
+        //        genericStep.iSelectValueFromDropdownListWithName("DNB WLM Approver","ROLE_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+        //        genericStep.iClickOnTabWithLabel("Grant");
+    }
+
+    /**
+     * I create new user with many groups
+     *
+     * @param login     e.g. login="Request Block"
+     * @param firstName e.g. firstName="New"
+     * @param lastName  e.g. lastName="Blocked"
+     * @param password  e.g. password="Transaction Information Required"
+     * @param groups     e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
+     * @throws Throwable exception
+     */
+    @And("^I create user with login: \"([^\"]*)\", firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", password: \""
+            + "([^\"]*)\", groups: \"([^\"]*)\"$")
+    public void iCreateNewUserWithManyGroups(String login, String firstName, String lastName, String password,
+                                             String groups) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Administration->Authentication->Create User");
+        genericStep.iEnterValueToTextField(login, "LOGIN");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(password, "PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(password, "CONFIRM_PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(firstName, "FIRST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName("DNB_GenericHomePage", "HOME_PAGE_ID");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iStoreValueInField("LOGIN");
+        genericStep.iClickOnLinkWithText("Save");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickElementWithLabel("Groups");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValuesFromListWithName(groups, "LIST_FROM");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonToMoveFromLeftToRight();
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        // ADDING ROLES
+        //        genericStep.iClickOnTabWithLabel("Roles");
+        //        genericStep.iClickIconButtonWithHint("Add New Role");
+        //        genericStep.iSelectValueFromDropdownListWithName("DNB WLM Approver","ROLE_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+        //        genericStep.iClickOnTabWithLabel("Grant");
+    }
+
+    /**
+     * I create random new user
+     *
+     * @param firstName e.g. firstName="New"
+     * @param lastName e.g. lastName="Blocked"
+     * @param password e.g. password="Transaction Information Required"
+     * @param group e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
+     * @throws Throwable exception
+     */
+    @And("^I create random user with firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", password: \"([^\"]*)\", group: "
+            + "\"([^\"]*)\"$")
+    public void iCreateRandomNewUser(String firstName, String lastName, String password, String group)
+            throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Administration->Authentication->Create User");
+        genericStep.iGenerateRandomValueInVariableWithPrefix("LOGIN", "DNB_USER_");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("[LOGIN]", "LOGIN");
+        genericStep.iEnterValueToTextField(password, "PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(password, "CONFIRM_PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(firstName, "FIRST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName("DNB_GenericHomePage", "HOME_PAGE_ID");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickOnLinkWithText("Save");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickElementWithLabel("Groups");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValuesFromListWithName(group, "LIST_FROM");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonToMoveFromLeftToRight();
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        // ADDING ROLES
+        //        genericStep.iClickOnTabWithLabel("Roles");
+        //        genericStep.iClickIconButtonWithHint("Add New Role");
+        //        genericStep.iSelectValueFromDropdownListWithName("DNB WLM Approver","ROLE_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+        //        genericStep.iClickOnTabWithLabel("Grant");
+    }
+
+    /**
+     * I create random new user with particular Home Page
+     *
+     * @param firstName e.g. firstName="New"
+     * @param lastName e.g. lastName="Blocked"
+     * @param password e.g. password="Transaction Information Required"
+     * @param group e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
+     * @param homePage e.g. homePage="DNB_GenericHomePage"
+     * @throws Throwable exception
+     */
+    @And("^I create random user with firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", password: \"([^\"]*)\", group: "
+            + "\"([^\"]*)\", Home Page: \"([^\"]*)\"$")
+    public void iCreateRandomNewUserWithHomePage(String firstName, String lastName, String password, String group,
+                                                 String homePage) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Administration->Authentication->Create User");
+        genericStep.iGenerateRandomValueInVariableWithPrefix("LOGIN", "DNB_USER_");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("[LOGIN]", "LOGIN");
+        genericStep.iEnterValueToTextField(password, "PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(password, "CONFIRM_PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(firstName, "FIRST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName(homePage, "HOME_PAGE_ID");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickOnLinkWithText("Save");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickElementWithLabel("Groups");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValuesFromListWithName(group, "LIST_FROM");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonToMoveFromLeftToRight();
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        // ADDING ROLES
+        //        genericStep.iClickOnTabWithLabel("Roles");
+        //        genericStep.iClickIconButtonWithHint("Add New Role");
+        //        genericStep.iSelectValueFromDropdownListWithName("DNB WLM Approver","ROLE_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+        //        genericStep.iClickOnTabWithLabel("Grant");
+    }
+
+    /**
+     * I create random new user with groups
+     *
+     * @param firstName e.g. firstName="New"
+     * @param lastName e.g. lastName="Blocked"
+     * @param groups e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
+     * @throws Throwable exception
+     */
+    @And("^I create random user with firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", groups: \"([^\"]*)\"$")
+    public void iCreateRandomNewUserWithParticularDataAndGroups(String firstName, String lastName, String groups)
+            throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Administration->Authentication->Create User");
+        genericStep.iGenerateRandomValueInVariableWithPrefix("LOGIN", "DNB_USER_");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("[LOGIN]", "LOGIN");
+        genericStep.iEnterValueToTextField("Password1", "PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("Password1", "CONFIRM_PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(firstName, "FIRST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName("DNB_GenericHomePage", "HOME_PAGE_ID");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickOnLinkWithText("Save");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickElementWithLabel("Groups");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValuesFromListWithName(groups, "LIST_FROM");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonToMoveFromLeftToRight();
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        // ADDING ROLES
+        //        genericStep.iClickOnTabWithLabel("Roles");
+        //        genericStep.iClickIconButtonWithHint("Add New Role");
+        //        genericStep.iSelectValueFromDropdownListWithName("DNB WLM Approver","ROLE_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+        //        genericStep.iClickOnTabWithLabel("Grant");
+    }
+
+    /**
+     * I create new random user with groups
+     *
+     * @param groups e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
+     * @throws Throwable exception
+     */
+    @And("^I create random user with groups: \"([^\"]*)\"$")
+    public void iCreateRandomUserWithGroups(String groups)
+            throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Administration->Authentication->Create User");
+        genericStep.iGenerateRandomValueInVariableWithPrefix("LOGIN", "DNB_USER_");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("[LOGIN]", "LOGIN");
+        genericStep.iEnterValueToTextField("Password1", "PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("Password1", "CONFIRM_PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("USER", "FIRST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("[LOGIN]", "LAST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName("DNB_GenericHomePage", "HOME_PAGE_ID");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickOnLinkWithText("Save");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickElementWithLabel("Groups");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValuesFromListWithName(groups, "LIST_FROM");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonToMoveFromLeftToRight();
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+    }
+
+    /**
+     * I create new random user with groups
+     *
+     * @throws Throwable exception
+     */
+    @And("^I create random user$")
+    public void iCreateRandomUser() throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Administration->Authentication->Create User");
+        genericStep.iGenerateRandomValueInVariableWithPrefix("LOGIN", "DNB_USER_");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("[LOGIN]", "LOGIN");
+        genericStep.iEnterValueToTextField("Password1", "PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("Password1", "CONFIRM_PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("USER", "FIRST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("[LOGIN]", "LAST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName("DNB_GenericHomePage", "HOME_PAGE_ID");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickOnLinkWithText("Save");
+    }
+
+    /**
+     * I create random new user with groups
+     *
+     * @param firstName e.g. firstName="New"
+     * @param lastName e.g. lastName="Blocked"
+     * @param password e.g. password="Transaction Information Required"
+     * @param groups e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
+     * @param homePage e.g. homePage="DNB_GenericHomePage"
+     * @throws Throwable exception
+     */
+    @And("^I create random user with firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", password: \"([^\"]*)\", groups: "
+            + "\"([^\"]*)\" with Home Page: \"([^\"]*)\"$")
+    public void iCreateRandomNewUserWithGroupsWithHomePage(String firstName, String lastName, String password,
+                                                       String groups, String homePage) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Administration->Authentication->Create User");
+        genericStep.iGenerateRandomValueInVariableWithPrefix("LOGIN", "DNB_USER_");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("[LOGIN]", "LOGIN");
+        genericStep.iEnterValueToTextField(password, "PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(password, "CONFIRM_PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(firstName, "FIRST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName(homePage, "HOME_PAGE_ID");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickOnLinkWithText("Save");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickElementWithLabel("Groups");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValuesFromListWithName(groups, "LIST_FROM");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonToMoveFromLeftToRight();
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        // ADDING ROLES
+        //        genericStep.iClickOnTabWithLabel("Roles");
+        //        genericStep.iClickIconButtonWithHint("Add New Role");
+        //        genericStep.iSelectValueFromDropdownListWithName("DNB WLM Approver","ROLE_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Top Level","DOMAIN_ID");
+        //        genericStep.iSelectValueFromDropdownListWithName("Group","ORGANIZATION_ID");
+        //        genericStep.iClickOnTabWithLabel("Grant");
+    }
+
+    /**
+     * I create random new user with some groups and roles.
+     *
+     * @param firstName e.g. firstName="New"
+     * @param lastName e.g. lastName="Blocked"
+     * @param password e.g. password="Transaction Information Required"
+     * @param group e.g. group="Transaction DNB_NR_United_Kingdom_Payment Required"
+     * @param role e.g. role="DNB Read only Case Comment"
+     * @throws Throwable exception
+     */
+    @And("^I create random user with firstName: \"([^\"]*)\", lastName: \"([^\"]*)\", password: \"([^\"]*)\", group: "
+            + "\"([^\"]*)\", role: \"([^\"]*)\"$")
+    public void iCreateRandomNewUserWithRole(String firstName, String lastName, String password, String group,
+                                             String role) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Administration->Authentication->Create User");
+        genericStep.iGenerateRandomValueInVariableWithPrefix("LOGIN", "DNB_USER_");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("[LOGIN]", "LOGIN");
+        genericStep.iEnterValueToTextField(password, "PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(password, "CONFIRM_PASSWORD");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(firstName, "FIRST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(lastName, "LAST_NAME");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName("DNB_AML_HomePage", "HOME_PAGE_ID");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickOnLinkWithText("Save");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickElementWithLabel("Groups");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValuesFromListWithName(group, "LIST_FROM");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonToMoveFromLeftToRight();
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        genericStep.iClickOnTabWithLabel("Roles");
+        genericStep.iClickIconButtonWithHint("Add New Role");
+        genericStep.iSelectValueFromDropdownListWithName(role, "ROLE_ID");
+        genericStep.iSelectValueFromDropdownListWithName("Top Level", "DOMAIN_ID");
+        genericStep.iSelectValueFromDropdownListWithName("Group", "ORGANIZATION_ID");
+        genericStep.iClickOnTabWithLabel("Grant");
+    }
+
+    /**
+     * It checks if the given value is in the given field in Altinn Form. If no the step (scenario) will fail. The field
+     * name  is a name of the database column from the field definition.
+     * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR181227000000001000"
+     * name="ALERT_IDENTIFIER">}</p>
+     * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
+     * name="COMMENT" >Text area value</textarea>}</p>
+     *
+     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between
+     * angle brackets {@code <textarea>Text area value</textarea>}
+     */
+
+    // --------------- OTHER METHODS ---------------------------
+    @And("^I see value: \"([^\"]*)\" in Altinn Form$")
+    public void iSeeValueInAltinnForm(String value) {
+        String xpath = ".//span[@class='fieldvalue' and text()='" + value
+                + "'] | .//tbody/tr[@class='columnvalue']/td[text()='" + value + "'] | .//span[@class='fieldvalue' "
+                + "and contains(text(),'" + value + "')]";
+        utils.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @And("^I fulfill Search EIM User page with user: \"([^\"]*)\"$")
+    public void iFulfillSearchEIMUserPageWithUser(String username) throws Throwable {
+        genericStep.iSeePageWithTitle("Search EIM User");
+        genericStep.iEnterValueToTextField(username, "USER_NAME");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkWithText(username);
+    }
+
+    @And("^I send notification to the user: \"([^\"]*)\" as Mass Action$")
+    public void iSendNotificationToTheUserAsMassAction(String username) throws Throwable {
+        String xpath;
+        WebElement element;
+        try {
+            xpath = ".//a//img[contains(@alt,'Send Notification')]";
+            element = driver.findElement(By.xpath(xpath));
+        } catch (NoSuchElementException e) {
+            xpath = ".//a//img[contains(@alt,'Send notification')]";
+            element = driver.findElement(By.xpath(xpath));
+        }
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", element);
+
+        genericStep.iWaitForProcessingEnd();
+
+        iFulfillSearchEIMUserPageWithUser(username);
+        genericStep.iSeePageWithTitle("EIM: Notifications");
+        genericStep.iEnterValueToTextField("AT Comment", "NOTIFICATION");
+        genericStep.iClickButtonWithLabel("Send");
     }
 }

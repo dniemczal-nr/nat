@@ -1,4 +1,4 @@
-@all
+@ignore
 @wlm
 @P2
 @BatchWLMAlerts

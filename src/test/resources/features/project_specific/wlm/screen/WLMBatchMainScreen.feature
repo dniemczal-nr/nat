@@ -8,176 +8,328 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
   Background:
     Given I open environment
 
-  @DNBPLATMIG-1202
-  Scenario: Check counters in WLM Batch Alert main screen. Customer with single alert
-    Then I am on login page
-    When I log into application by login: "wlm_batch_workflow" and password: "Password1"
-    Then I click on tab with label: "WLM Batch Alerts"
-    When I select value: "ALERT_IDENTIFIER" from "SELECT_FIRST_ALERT_IDENTIFIER_ALERT_HEADER" where "CUSTOMER_ID='AT_1_BATCH_000001' AND SOURCE_SYSTEM='WLM BATCH'"
-    Then I enter text: "[ALERT_IDENTIFIER]" in column named: "Alert Identifier" in section name: "WLM Batch Alerts"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
-    And I see section with name: "PATRICK CHINAMASA - Alerts (1)"
-    And I see section with name: "BO Relationships (2)"
-    And I see section with name: "Matches (2) for Alert [ALERT_IDENTIFIER]"
-    Then I run test for following jira stories: "DNBPLATMIG-1203"
-    Then I click icon button with hint: "CDD Risk"
-    And I click button with label: "Close" in popup section
-    Then I clear step specific jiras
-    And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-1207
-  @DNBPLATMIG-1205
-  Scenario: Check counters in WLM Batch Alert main screen. Customer with two alerts
-    Then I am on login page
-    When I log into application by login: "wlm_batch_workflow" and password: "Password1"
-    Then I click on tab with label: "WLM Batch Alerts"
-    When I select value: "ALERT_IDENTIFIER" from "SELECT_FIRST_ALERT_IDENTIFIER_ALERT_HEADER" where "CUSTOMER_ID='AT_2_BATCH_000001' AND SOURCE_SYSTEM='WLM BATCH'"
-    Then I enter text: "[ALERT_IDENTIFIER]" in column named: "Alert Identifier" in section name: "WLM Batch Alerts"
-    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
-    Then I see section with name: "PATRICK CHINAMASA - Alerts (2)"
-    When I run test for following jira stories: "DNBPLATMIG-1209"
-    When I click on tab with label: "PATRICK CHINAMASA - Alerts (2)"
-    And I see value: "2" in column: "Number of Matches" in row: "1" in section name: "PATRICK CHINAMASA - Alerts (2)"
-    And I clear step specific jiras
-    And I see section with name: "BO Relationships (2)"
-    And I run test for following jira stories: "DNBPLATMIG-1238"
-    And I see section with name: "Matches (2) for Alert [ALERT_IDENTIFIER]"
-    And I clear step specific jiras
-    And I logout from application
-    Then I am on login page
-
+  @DNBPLATMIG-3046
   @DNBPLATMIG-1256
-  Scenario: Check mass assign and reassign action on WLM Alert
-    Then I am on login page
-    When I log into application by login: "wlm_batch_workflow" and password: "Password1"
-    Then I click on tab with label: "WLM Batch Alerts"
-    When I select value: "ALERT_IDENTIFIER" from "SELECT_FIRST_ALERT_IDENTIFIER_ALERT_HEADER" where "CUSTOMER_ID='AT_2_BATCH_000002' AND SOURCE_SYSTEM='WLM BATCH'"
-    Then I enter text: "[ALERT_IDENTIFIER]" in column named: "Alert Identifier" in section name: "WLM Batch Alerts"
-    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
-    Then I see value: "Assign To Me" in column: "Assigned To" in row: "1" in section name: "Open WLM Alerts"
+  @DNBPLATMIG-3102
+  Scenario: [AC S1][AC S3] WLM Open Alert Assign To Me button is not working properly - status remain NEW
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "WLM Alerts CDD/ODD"
+    And I enter value: "New" to filter field: "Status"
+    And I enter value: "MARK RUFFALO" to filter field: "Customer Name"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "WLM Alerts CDD/ODD"
+    When I run test for following jira stories: "DNBPLATMIG-3102"
+    And I store value in field: "SUBJECT_SRC_REF_ID" in section name: "Subject Details"
+    And I click element with label: "Alert Management"
+    And I store value in field: "ALERT_IDENTIFIER"
+    And I go to Home Page
+    And I click on tab with label: "WLM Alerts CDD/ODD"
+    And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
+    And I see column with name: "Customer ID"
+    And I wait for end of the processing
+    Then I see value: "[SUBJECT_SRC_REF_ID]" in field: "CUSTOMER_SOURCE_REF_ID" in row: "1" in section name: "WLM Alerts CDD/ODD"
+    And I clear step specific jiras
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Alerts CDD/ODD"
     And I click on select check box in row: "1" in section name: "Open WLM Alerts"
-    And I click icon button with hint: "Assign To Me"
-    Then I see value: "[LOGGED_USER_FULLNAME]" in column: "Assigned To" in row: "1" in section name: "Open WLM Alerts"
+    And I click icon button with hint: "Assign To Me" in section with name: "Open WLM Alerts"
+#    And I see success containing message: "Workflow action completed."
+    And I see value: "admin lastname" in field: " ASSIGNED_TO" in row: "1" in section: "Open WLM Alerts"
+    And I see value: "Under Investigation" in field: " STATUS_RESOURCE_KEY" in row: "1" in section: "Open WLM Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Open WLM Alerts"
+    And I see value: "New" in field: " STATUS_RESOURCE_KEY" in row: "1" in section: "Open WLM Alerts"
+    And I logout from application
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I go to Customer with name: "MARK RUFFALO"
+    And I click element with label: "Alerts"
+    And I enter value: "Under Investigation" to filter field: "Status"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "All Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
+#    And I click on tab with label: "WLM Alerts CDD/ODD"
+#    And I enter value: "New" to filter field: "Status"
+#    And I enter value: "SADDAM ABOU ALI" to filter field: "Customer Name"
+#    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Alerts CDD/ODD"
+#    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Alerts CDD/ODD"
     And I click on select check box in row: "1" in section name: "Open WLM Alerts"
-    When I click icon button with hint: "Assign To Me"
-    Then I see warning containing message: "You have chosen an alert already assigned to the current user."
-    When I click on select check box in row: "1" in section name: "Open WLM Alerts"
-    And I click icon button with hint: "Assign"
-    And I enter value: "admin lastname" to text field: "USER_NAME"
+    And I click icon button with hint: "Assign To Me" in section with name: "Open WLM Alerts"
+    And I see success containing message: "Workflow action completed."
+    And I see value: "WLM Batch" in field: " ASSIGNED_TO" in row: "1" in section: "Open WLM Alerts"
+    And I see value: "Under Investigation" in field: " STATUS_RESOURCE_KEY" in row: "1" in section: "Open WLM Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Open WLM Alerts"
+    And I click WLM Key Action button with label: "Assign"
+    And I enter value: "Aml Investigator" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
-    Then I see value: "admin lastname" in column: "Assigned To" in row: "1" in section name: "Open WLM Alerts"
-    Then I see value: "Under Investigation" in column: " STATUS_CODE" in row: "1" in section name: "Open WLM Alerts"
+    And I click WLM Key Action button with label: "Request For Information"
+    And I click button with label: "Save"
+    And I see alert status: "Awaiting Information"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Open WLM Alerts"
+    And I run test for following jira stories: "DNBPLATMIG-2779"
+    And I click on select check box in row: "1" in section name: "Open WLM Alerts"
+    And I click icon button with hint: "Assign To Me" in section with name: "Open WLM Alerts"
+    And I see warning containing message: "WRN5608 - You can only mass assign WLM alerts in a status of 'New' or 'Under Investigation'."
+    And I clear step specific jiras
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Open WLM Alerts"
+    And I click WLM Key Action button with label: "Information Received"
+    And I enter value: "Information Received Comment" to text field: "COMMENT"
+    And I click button with label: "Save"
+    And I logout from application
+    And I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+    And I go to Customer with name: "MARK RUFFALO"
+    And I click element with label: "Alerts"
+    And I enter value: "WLM - Sanctions & PEP" to filter field: "Type/Sub-Type"
+    And I enter value: "Under Investigation" to filter field: "Status"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "All Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Open WLM Alerts"
+    And I click WLM Key Action button with label: "Link To New Case"
+    And I enter value: "Test" to text field: "CASE_NARRATIVE"
+    And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
+    And I click button with label: "Save"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
+    And I see alert status: "Linked"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Open WLM Alerts"
+    And I click on select check box in row: "1" in section name: "Open WLM Alerts"
+    And I click icon button with hint: "Assign To Me" in section with name: "Open WLM Alerts"
+    And I see success containing message: "Workflow action completed."
+    Then I see value: "aml controller" in field: " ASSIGNED_TO" in row: "1" in section: "Open WLM Alerts"
     And I logout from application
 
-  @DNBPLATMIG-1288
-  @DNBPLATMIG-2644
-  Scenario: I check UID in Watch List Manager View in Search for Alerts and UID column
-    When I log into application by login: "admin" and password: "password"
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-1207
+  Scenario: Check counters in WLM Batch Alert main screen.
+    Then I am on login page
+    When I log into application by login: "wlm_batch_workflow" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Watch List Manager"
+    And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
-    And I click section with label: "Supplementary Attributes"
-    Then I run test for following jira stories: "DNBPLATMIG-2644"
-    And I select value: "WLM" from dropdown list with name: "DOMAIN_ID"
-    And I enter value: "1" to text field: "REASON_RAISED_ON_REF_ID"
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
-    And I see at least: "1" rows in section name: "Matching WLM Alerts"
-    And I clear step specific jiras
-    And I see column: "UID" in section: "Matching WLM Alerts"
-    And I click popup with hint: "UID", in row: "1" in field " REASON_RAISED_ON_REF_ID" in section name: "Matching WLM Alerts"
-    And I see following values in table in popup section
-      | VALUE | FIELD NAME       | ROW NUMBER |
-      | 1     | cell_DNB_WLM_UID | 1          |
-    And I click button with label: "Close" in popup section
-    Then I logout from application
-
-  @DNBPLATMIG-1287
-  Scenario: Check UID count inside the CDD/ODD Alert
-    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
-    And I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    And I click on tab with label: "UID"
-    And I see value: "1" in text field: "cell_DNB_CDD_AlertDetailsUID_UID"
-    Then I logout from application
+    When I enter value: "PATRICK CHINAMASA" to filter field: "Main Customer"
+    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+#    Then I click on tab with label: "WLM Batch Alerts"
+#    And I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
+#    And I enter value: "New" to filter field: "Status"
+#    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Batch Alerts"
+#    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+    And I store numeric value from tab with part of the label: "PATRICK CHINAMASA - Alerts"
+    When I run test for following jira stories: "DNBPLATMIG-1209,DNBPLATMIG-1238"
+    And I store numeric value from tab with part of the label: "for Alert"
+    And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2445
-  Scenario:  gender comparison information in the list called Comparison information for watchlist entry ID
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select current date to
-    And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I click on link in row: "1" in field "cell_DNB_WLM_UID_1_1" in section name: "PEP Matches"
-    And I see value: "GENDER" in text field: "cell_WLM_EntityFields_v47"
-    Then I logout from application
-    Then I am on login page
+#  @DNBPLATMIG-1205
+#  Scenario: Count on BO relations tab
+#    Then I am on login page
+#    When I log into application by login: "wlm_batch_workflow" and password: "Password1"
+#    Then I click on tab with label: "WLM Batch Alerts"
+#    Then I enter text: "PATRICK CHINAMASA" in column named: "Customer Name" in section name: "WLM Batch Alerts"
+#    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Batch Alerts"
+#    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+#    And I run test for following jira stories: "DNBPLATMIG-1238"
+#    And I see section with name: "Matches (2) for Alert [ALERT_IDENTIFIER]"
+#    And I clear step specific jiras
+#    And I logout from application
+#    Then I am on login page
+
+#  @DNBPLATMIG-1256
+#  Scenario: Check mass assign and reassign action on WLM Alert
+#    Then I am on login page
+#    When I log into application by login: "wlm_batch_workflow" and password: "Password1"
+#    And I select menu option: "Group Work->All Alerts" to call screen
+#    And I select View with name: "Generic"
+#    And I click button with label: "Clear"
+#    And I select current date to
+#    And I open section with text: "Supplementary Attributes" if it is not opened
+#    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+#    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+#    And I select value: "New" from dropdown list: "STATUS_RESOURCE_KEY"
+#    And I click button with label: "Search"
+#    When I enter value: "IGNATIUS CHOMBO" to filter field: "Main Customer"
+#    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "Matching Alerts"
+#    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+##    Then I click on tab with label: "WLM Batch Alerts"
+##    And I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
+##    And I enter value: "New" to filter field: "Status"
+##    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Batch Alerts"
+##    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+#    Then I see value: "Assign To Me" in field: "ASSIGNED_TO" in row: "1" in section name: "Open WLM Alerts"
+#    And I click on select check box in row: "1" in section name: "Open WLM Alerts"
+#    And I click icon button with hint: "Assign To Me"
+#    And I see value: "[LOGGED_USER_FULLNAME]" in field: " ASSIGNED_TO" in row: "1" in section name: "Open WLM Alerts"
+#    And I click on select check box in row: "1" in section name: "Open WLM Alerts"
+#    When I click icon button with hint: "Assign To Me"
+#    Then I see warning containing message: "You have chosen an alert already assigned to the current user."
+#    When I click on select check box in row: "1" in section name: "Open WLM Alerts"
+#    And I click icon button with hint: "Assign"
+#    And I enter value: "admin lastname" to text field: "USER_NAME"
+#    And I click button with label: "Search"
+#    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
+#    And I click button with label: "Save"
+#    Then I see value: "admin lastname" in field: " ASSIGNED_TO" in row: "1" in section name: "Open WLM Alerts"
+#    And I see value: "Under Investigation" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Open WLM Alerts"
+#    And I logout from application
+
+
+#  @DNBPLATMIG-1287
+#  Scenario: Check UID count inside the CDD/ODD Alert
+#    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+#    And I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
+#    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+#    And I click on tab with label: "UID"
+#    And I see value: "1" in text field: "cell_DNB_CDD_AlertDetailsUID_UID"
+#    Then I logout from application
+#    Then I am on login page
 
   @DNBPLATMIG-2056
-  @DNBPLATMIG-1757
-  Scenario: Exclude button should be visible in WLM Batch alert detail page for Controller and Investigator user
+    @DNBPLATMIG-1757
+  Scenario Outline: Exclude button should be visible in WLM Batch alert detail page for Investigator user
     Then I am on login page
-    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
-    Then I click on tab with label: "WLM Batch Alerts"
-    When I enter value: "New" to filter field: "DNB_AML_HMPG_WLMBatchAlerts_interactiveListTable_DNB_AML_HMPG_WLM_Status_filterCell_0"
-    And I enter value: "PKHAWLA BARZAN IBRAHIM HASAN AL-TIKRITI" to filter field: "Customer Name"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
+    When I log into application by login: "<user>" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "WLM - Sanctions & PEP" from dropdown list: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list: "STATUS_RESOURCE_KEY"
+    And I click button with label: "Search"
+    And I enter value: "Self" to filter field: "Description"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click element with label: "Alert Management"
+    And I store value in field: "ALERT_IDENTIFIER"
     And I see alert status: "New"
-    And I click Key Action button with label: "Assign To Me"
-    And I see alert status: "Under Investigation"
-    And I click on tab with part of label: "Sanction Matches"
-    And I see value: "No" in field: "cell_DNB_WLM_Excluded_RealTime_1" in row: "1" in section name: "Sanction Matches"
-    And I select value: "Confirmed Sanctioned list" from dropdown list with name: "EXCLUSION_LIST_ID"
-    And I select value: "Complete sanction" from dropdown list with name: "CATEGORY"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I click on tab with part of label: "SELF PEP Matches"
+    And I see value: "No" in field: "cell_DNB_WLM_Excluded_RealTime_1" in row: "1" in section name: "SELF PEP Matches"
+    And I select value: "Confirmed Self Declared PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
+    And I select value: "National PEP" from dropdown list with name: "CATEGORY"
+    And I click button with label: "Exclude"
+    And I see success containing message: "Workflow action completed"
+    And I logout from application
+    When I log into application by login: "<user2>" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "WLM - Sanctions & PEP" from dropdown list: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list: "STATUS_RESOURCE_KEY"
+    And I click button with label: "Search"
+    And I enter value: "Self" to filter field: "Description"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click element with label: "Alert Management"
+    And I store value in field: "ALERT_IDENTIFIER"
+    And I see alert status: "New"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I click on tab with part of label: "SELF PEP Matches"
+    And I see value: "No" in field: "cell_DNB_WLM_Excluded_RealTime_1" in row: "1" in section name: "SELF PEP Matches"
+    And I select value: "Confirmed Self Declared PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
+    And I select value: "National PEP" from dropdown list with name: "CATEGORY"
     And I click button with label: "Exclude"
     And I see success containing message: "Workflow action completed"
     And I logout from application
     Then I am on login page
 
-  @DNBPLATMIG-2653
-  Scenario:  gender comparison information in the list called Comparison information for watchlist entry ID
-    When I log into application by login: "admin" and password: "password"
-    Then I click on tab with label: "WLM Batch Alerts"
-    When I enter value: "Retail" to filter field: "DNB_AML_HMPG_WLMBatchAlerts_interactiveListTable_DNB_AML_HMPG_WLM_CustomerCategory_filterCell_0"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
-    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsOnWatchListDesc"
-    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsSanctionedDesc"
-    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsCDDRiskDesc"
-    And I go to Home Page
-    Then I click on tab with label: "WLM Batch Alerts"
-    When I enter value: "Customer" to filter field: "DNB_AML_HMPG_WLMBatchAlerts_interactiveListTable_DNB_AML_HMPG_WLM_CustomerCategory_filterCell_0"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
-    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsPEPDesc"
-    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsSELFPEPDesc"
-    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsOnWatchListDesc"
-    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsSanctionedDesc"
-    And I see any element with class: "captionspan_EIM_AlertSubjectDetailsCDDRiskDesc"
-    Then I logout from application
-    Then I am on login page
+    Examples:
+      | user                         | user2                          |
+      | dnb_norwegian_aml_controller | dnb_norwegian_aml_investigator |
+
 
   @DNBPLATMIG-2653
-  Scenario: Owner Relationship in PEP relationship evaluation tab on WLM alert details page
+  @DNBPLATMIG-2254
+  @DNBPLATMIG-1341
+  @DNBPLATMIG-2246
+  @DNBPLATMIG-2722
+  @DNBPLATMIG-3067
+  @DNBPLATMIG-3087
+  Scenario: [AC S2] Relationship in PEP relationship evaluation tab on WLM alert details page
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Watch List Manager"
+    And I click button with label: "Clear"
     And I select current date to
+    And I open section with text: "Linked To" if it is not opened
+    And I enter value: "Hanna GRONKIEWICZ WALTZ" to text field: "SUBJECT_NAME"
     And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I enter value: "Charles Taylor" to text field: "SUBJECT_NAME"
+    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "allWlmAlerts.ACTIVE_FLAG"
+    And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I click on tab with label: "PEP Risk Relationship Evaluation"
+    And I wait for end of the processing
+    And I enter value: "Pep" to filter field: "Detection Check"
+    When I run test for following jira stories: "DNBPLATMIG-1288"
+    And I see column: "UID" in section: "Matching WLM Alerts"
+    And I clear step specific jiras
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
+    And I store value in field: "SUBJECT_NAME"
+    And I store value in field: "SUBJECT_SRC_REF_ID"
+    When I run test for following jira stories: "DNBPLATMIG-2445"
+    And I click on link in row: "1" in field "cell_DNB_WLM_UID_1_1" in section name: "PEP Matches"
+    And I see value: "GENDER" in text field: "cell_WLM_EntityFields_v47"
+    And I clear step specific jiras
+    And I click element with label: "PEP Risk Relationship Evaluation"
     And I see value: "OWNER" in field: "cell_DNB_WLM_PEPRiskRelEv_RoleDesc_1" in row: "1" in section: "PEP Risk Relationship Evaluation"
+    And I click WLM Key Action button with label: "Assign To Me"
     And I click on tab with part of label: "PEP Matches"
-    And I click on select check box in row: "1" in section name: "PEP Matches"
+    And I click button with label: "Clear Exclusion"
     And I select value: "Confirmed PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
     And I enter value: "Exclude 2" to text field: "COMMENT"
     And I click button with label: "Exclude"
-    And I click on tab with label: "PEP Risk Relationship Evaluation"
+    And I click element with label: "PEP Risk Relationship Evaluation"
     And I see value: "OWNER" in field: "cell_DNB_WLM_PEPRiskRelEv_RoleDesc_1" in row: "1" in section: "PEP Risk Relationship Evaluation"
+    And I go to Home Page
+    And I click on tab with label: "New Relationships To Evaluate"
+    And I do not see warning containing message: "CBP-10200"
+    When I enter value: "[SUBJECT_NAME]" to filter field: "Related Party Name"
+    When I enter value: "[SUBJECT_SRC_REF_ID]" to filter field: "Related Party Id"
+    And I see value: "[SUBJECT_NAME]" in field: " CP_CUSTOMER_NAME" in row: "1" in section name: "New Relationships To Evaluate"
+    And I click on link in row: "1" in field "P_CUSTOMER_SOURCE_REF_ID" in section name: "New Relationships To Evaluate"
+    And I see value: "[SUBJECT_NAME]" in field: "CP_CUSTOMER_NAME"
+    And I see value: "[SUBJECT_SRC_REF_ID]" in field: "CP_CUSTOMER_SOURCE_REF_ID"
+    And I select value: "LOW RISK" from dropdown list with name: "ROLE_PEP_TYPE"
+    And I enter value: "Test Exclude" to text field: "COMMENT_TEXT"
+    And I click button with label: "Update"
+    And I store value in field: "CP_CUSTOMER_SOURCE_REF_ID"
+    And I run test for following jira stories: "DNBPLATMIG-2688"
+    And I click on link in row: "1" in field "cell_DNB_RelEvaluation_CustomerName" in section name: "Active Relationships Evaluation"
+    And I click on tab with label: "PEP Risk Evaluation"
+    And I see value: "[CP_CUSTOMER_SOURCE_REF_ID]" in field: "CP_CUSTOMER_SOURCE_REF_ID"
+    And I select value: "HIGH RISK" from dropdown list with name: "ROLE_PEP_TYPE"
+    And I enter value: "Test Exclude" to text field: "COMMENT_TEXT"
+    And I click button with label: "Update"
+    And I select menu option: "Back Office->Risk Evaluated Relationships" to call screen
+    And I enter value: "[SUBJECT_SRC_REF_ID]" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I click button with label: "Submit"
+    And I see value: "HIGH_RISK" in field: " RISK_CLASS" in row: "1" in section: "Results"
+    And I click on link in row: "1" in field " CP_CUSTOMER_SOURCE_REF_ID" in section name: "Results"
+    And I click on link in row: "1" in field "cell_DNB_ActiveWLM_PEP_Alerts_AlertID_1" in section name: "Active WLM PEP Alerts"
+    And I click element with label: "PEP Risk Relationship Evaluation"
+    And I see value: "HIGH_RISK" in dropdown list with name: "ROLE_PEP_TYPE"
+    And I click on link in row: "1" in field "cell_DNB_WLM_PEPRiskRelEv_CustomerName_1" in section name: "PEP Risk Relationship Evaluation"
+    And I click element with label: "PEP Risk Evaluation"
+    And I select value: "LOW RISK" in row: "1" from dropdown list with name: "ROLE_PEP_TYPE"
+    And I click button with label: "Update"
+    And I click on link in row: "1" in field "cell_DNB_EIM_ActiveWLM_PEP_Alerts_AlertID_1" in section name: "Active WLM PEP Alerts"
+    And I click element with label: "PEP Risk Relationship Evaluation"
+    And I see value: "LOW_RISK" in dropdown list with name: "ROLE_PEP_TYPE"
+    When I run test for following jira stories: "DNBPLATMIG-3087"
+    And I click on tab with part of label: "PEP Matches"
+    And I click on link in row: "1" in field "cell_DNB_WLM_CustomerName_RealTime_1_1" in section name: "PEP Matches"
+    And I store value in field: "CUSTOMER_SOURCE_REF_ID"
+    And I click element with label: "Active Related Parties"
+    And I wait for end of the processing
+    Then I see value: "[CUSTOMER_SOURCE_REF_ID]" in field: "CUSTOMER2_SRC_ID" in row: "1" in section id: "DNB_Customer_ActiveRelations_interactiveListTable"
+    And I clear step specific jiras
     Then I logout from application
     Then I am on login page
+
+
+
+  

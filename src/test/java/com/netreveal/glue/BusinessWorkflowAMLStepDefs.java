@@ -8,6 +8,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 
+import java.util.List;
+import java.util.Map;
+
 import static com.google.common.truth.Truth.assertThat;
 
 /**
@@ -81,7 +84,7 @@ import static com.google.common.truth.Truth.assertThat;
  * @link #iGoToCustomerWithId(String customerId)                                                                   I go
  * to Customer with id: "([^"]*)"$
  * <li>{
- * @link #iCreateAltinnReport(String caseReasons)                                                                  I
+ * @link #iCreateAltinnReportWithCaseReasons(String caseReasons)                                                   I
  * create Altinn Report with caseReasons: "([^"]*)"$
  * <li>{
  * @link #iTypeAValueToFilterField(String value, String filterFieldId)                                             I
@@ -170,9 +173,13 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
 
 
     private final GenericStepDefs genericStep;
+    private final BusinessWorkflowStepDefs businessWorkflowStep;
 
-    public BusinessWorkflowAMLStepDefs(Utils utils) {
+
+    public BusinessWorkflowAMLStepDefs(Utils utils, BusinessWorkflowStepDefs
+            businessWorkflowStep) {
         this.genericStep = new GenericStepDefs(utils);
+        this.businessWorkflowStep = businessWorkflowStep;
     }
 
 
@@ -210,6 +217,165 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", "Matching Alerts");
     }
 
+    //------------------ ALTINN METHODS -----------------------
+    /**
+     * I create case and Submit to Altinn
+     *
+     * @param type e.g. type ="AML"
+     * @throws Throwable exception
+     */
+    @And("^I create case with type: \"([^\"]*)\" and Submit to Altinn$")
+    public void iCreateCaseAndSubmitToAltinn(String type) throws Throwable {
+        iCreateNewAMLCase("test", type, "Norway Eiendom");
+        iLinkToNewCustomerIdAsMainOnCase("760105000");
+        iCreateAltinnReportWithCaseReasons("Annet");
+        iClickKeyActionAMLButtonWithLabel("Submit to Altinn");
+        genericStep.iClickButtonWithLabel("Submit");
+        businessWorkflowStep.iSeeCaseStatus("Pending Approval Altinn");
+        iWaitRefreshAndCheckStatus("Altinn Accepted");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * I create case and run key action Create Altinn Report
+     *
+     * @param type e.g. type ="AML"
+     * @throws Throwable exception
+     */
+    @And("^I create case with type: \"([^\"]*)\" and run Create ALtinn Report$")
+    public void iCreateCaseAndCreateAltinnReport(String type) throws Throwable {
+        iCreateNewAMLCase("test", type, "Norway Eiendom");
+        iLinkToNewCustomerIdAsMainOnCase("760105000");
+        iCreateAltinnReportWithCaseReasons("Annet");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * I create case with specifics orgunit and run key action Create Altinn Report
+     *
+     * @param type e.g. type ="AML"
+     * @throws Throwable exception
+     */
+    @And("^I create case with type: \"([^\"]*)\", org_unit: \"([^\"]*)\" and run Create Altinn Report$")
+    public void iCreateCaseAndCreateAltinnReport(String type, String orgunit) throws Throwable {
+        iCreateNewAMLCase("test", type, orgunit);
+        iLinkToNewCustomerIdAsMainOnCase("760105000");
+        iCreateAltinnReportWithCaseReasons("Annet");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * I Submit to Altinn
+     *
+     * @throws Throwable exception
+     */
+    @And("^I Submit to Altinn$")
+    public void iSubmitToAltinn() throws Throwable {
+        genericStep.iHoveOverSectionWithTitle("collapsibleButtonsOuter");
+        genericStep.iClickButtonWithLabel("Submit to Altinn");
+        genericStep.iClickButtonWithLabel("Submit");
+        businessWorkflowStep.iSeeCaseStatus("Pending Approval Altinn");
+        iWaitRefreshAndCheckStatus("Altinn Accepted");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * I create Altinn Report with multiple dropdowns fulfilled
+     *
+     *     | FIRST VALUE  | SECOND VALUE    | DROPDOWN NAME               |
+     *     | Annet        | Destinajson     | MT2_REASON_ID               |
+     *     | Korrupsjon  | Narkotika        | INTERNAL_CASE_REASON_STRAFF |
+
+     * @throws Throwable exception
+     */
+    @And("^I create Altinn Report with multiple dropdowns$")
+    public void iCreateAltinnReportWithMultipleDropdowns(List<Map<String, String>> valueList) throws Throwable {
+        genericStep.iHoveOverKeyActions();
+        genericStep.iClickButtonWithLabel("Create Altinn Report");
+        genericStep.iSelect2ValuesFromFollowingMultichoiceDropdown(valueList);
+        genericStep.iClickButtonWithLabel("Save");
+    }
+
+    /**
+     * I create Altinn Report
+     *
+     * @param caseReasons e.g. caseReasons ="Annet"
+     * @throws Throwable exception
+     */
+    @And("^I create Altinn Report with caseReasons: \"([^\"]*)\"$")
+    public void iCreateAltinnReportWithCaseReasons(String caseReasons) throws Throwable {
+        genericStep.iHoveOverKeyActions();
+        genericStep.iClickButtonWithLabel("Create Altinn Report");
+        genericStep.iSelectValueFromDropdownListWithName(caseReasons, "MT2_REASON_ID");
+        genericStep.iClickButtonWithLabel("Save");
+    }
+
+    @And("^I go to Altinn Entity Link section$")
+    public void iGoToAltinnEntityLinkSection() throws Throwable {
+        genericStep.iHoveOverElementWithTitle("Case Details");
+        genericStep.iClickOnLinkWithText("Altinn Information");
+        genericStep.iClickOnLinkWithText("Entity Links");
+    }
+
+    @And("^I go to Add Altinn Entity Link$")
+    public void iGoToAddAltinEntityLink() throws Throwable {
+        iGoToAltinnEntityLinkSection();
+        genericStep.iClickOnLinkWithText("Add Entity Link");
+    }
+
+    /**
+     * I go to Altinn Form
+     *
+     * @throws Throwable exception
+     */
+    @And("^I go to Altinn Form$")
+    public void iGoTAltinnForm() throws Throwable {
+        genericStep.iHoveOverElementWithTitle("Case Details");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickElementById("EIM_ViewAssembleCaseInformationCaseDetailsDNB_Altinn_Information6_dd_icon");
+        genericStep.iClickOnLinkWithText("Altinn Form");
+        genericStep.iWaitHereForSeconds("1");
+    }
+
+    /**
+     * It selects Altinn Information tab in Assemble and View Case Information menu option and calls the given screen
+     * (link).
+     *
+     * @param sectionMenu e.g. sectionMenu="Customers
+     * @throws Throwable exception
+     */
+    @And("^I select Altinn Information tab in Assemble and View Case Information menu and go to: \"([^\"]*)\"$")
+    public void iSelectAltinInformationTabMenuOptionToCallPage(String sectionMenu) throws Throwable {
+        genericStep.iHoveOverElementWithTitle("Case Details");
+        genericStep.iClickElementWithLabel("Altinn Information");
+        genericStep.iClickElementWithLabel(sectionMenu);
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * It selects Altinn Information tab in Assemble and View Alert Information menu option and calls the given screen
+     * (link).
+     *
+     * @param sectionMenu e.g. sectionMenu="Customers
+     * @throws Throwable exception
+     */
+    @And("^I select Altinn Information tab in Assemble and View Alert Information menu and go to: \"([^\"]*)\"$")
+    public void iSelectAltinInformationTabMenuOptionToCallPageInAlert(String sectionMenu) throws Throwable {
+        genericStep.iHoveOverElementWithTitle("Alert Details");
+        genericStep.iClickElementWithLabel("Altinn Information");
+        genericStep.iClickElementWithLabel(sectionMenu);
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    @And("^I perform Return for Update key action$")
+    public void iPerformReturnForUpdateKeyAction() throws Throwable {
+        genericStep.iHoveOverKeyActions();
+        genericStep.iClickButtonWithLabel("Return for Update");
+        genericStep.iSelectValueFromDropdownList("Case incomplete", "REASON_CODE");
+        genericStep.iClickButtonWithLabel("Save");
+
+    }
+
     /**
      * I link to New Case
      *
@@ -223,7 +389,8 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iEnterValueToTextField("test", "CASE_NARRATIVE");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iSelectValueFromDropdownListWithName(orgUnit, "ORGANIZATION_UNIT");
-        genericStep.iEnterValueToTextField("BA86763", "DNB_REPORTING_EMPLOYEE");
+        genericStep.iSelectValueFromMultiChoiceDropdownListWithName("Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763",
+                "DNB_REPORTING_EMPLOYEE");
         genericStep.iClickButtonWithLabel("Save");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iSelectValueFromDropdownListWithName("Low", "CASE_RISK");
@@ -242,7 +409,6 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickOnLinkWithText(type);
         genericStep.iWaitHereForSeconds("1");
-
     }
 
     /**
@@ -265,12 +431,12 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iWaitHereForSeconds("1");
         genericStep.iSelectValueFromDropdownListWithName(organizationUnit, "ORGANIZATION_UNIT");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField("BA86763", "DNB_REPORTING_EMPLOYEE");
+        genericStep.iSelectValueFromMultiChoiceDropdownListWithName("Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763",
+                "DNB_REPORTING_EMPLOYEE");
         genericStep.iClickButtonWithLabel("Save");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iSelectValueFromDropdownListWithName("Low", "CASE_RISK");
         genericStep.iClickButtonWithLabel("Update Case Details");
-
     }
 
     /**
@@ -293,12 +459,12 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iWaitHereForSeconds("1");
         genericStep.iSelectValueFromDropdownListWithName(organizationUnit, "ORGANIZATION_UNIT");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField("BA86763", "DNB_REPORTING_EMPLOYEE");
+        genericStep.iSelectValueFromMultiChoiceDropdownListWithName("Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763",
+                "DNB_REPORTING_EMPLOYEE");;
         genericStep.iClickButtonWithLabel("Save");
         genericStep.iWaitHereForSeconds("1");
         //        genericStep.iSelectValueFromDropdownListWithName("Low", "CASE_RISK");
         //        genericStep.iClickButtonWithLabel("Update Case Details");
-
     }
 
     /**
@@ -321,12 +487,32 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iWaitHereForSeconds("1");
         genericStep.iSelectValueFromDropdownListWithName(organizationUnit, "ORGANIZATION_UNIT");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iEnterValueToTextField("BA86763", "DNB_REPORTING_EMPLOYEE");
         genericStep.iClickButtonWithLabel("Save");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iSelectValueFromDropdownListWithName("Low", "CASE_RISK");
-        genericStep.iClickButtonWithLabel("Update Case Details");
+    }
 
+    /**
+     * I create new Case from Alert by toolbar button. Overriding method iCreateNewCaseFromCustomerByToolbarButton
+     * (String caseNarrative, String type, String organizationUnit) + additional parameter -> customerId.
+     *
+     * @param customerId - id of base customer
+     * @param type e.g. type="AML"
+     * @param organizationUnit e.g. organizationUnit="DNB Bank Norway"
+     * @throws Throwable exception
+     */
+    @And("^I create new Case from Customer: \"([^\"]*)\" by toolbar button with caseNarrative, type: \"([^\"]*)\", "
+            + "organizationUnit: \"([^\"]*)\"$")
+    public void iCreateNewCaseFromCustomerWithIdByToolbarButton(String customerId, String type,
+                                                          String organizationUnit) throws Throwable {
+        iGoToCustomerWithId(customerId);
+        genericStep.iClickIconButtonWithHint("Create a new AML case on Customer");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField("AT Comment", "CASE_NARRATIVE");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSelectValueFromDropdownListWithName(organizationUnit, "ORGANIZATION_UNIT");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
     }
 
     /**
@@ -337,15 +523,18 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      * @param organizationUnit e.g. organizationUnit="DNB Bank Norway"
      * @throws Throwable exception
      */
-    @And("^I create new AML Case with narrativeCase: \"([^\"]*)\", type: \"([^\"]*)\", organizationUnit: \"([^\"]*)\"$")
+    @And("^I create new Case with narrativeCase: \"([^\"]*)\", type: \"([^\"]*)\", organizationUnit: \"([^\"]*)\"$")
     public void iCreateNewAMLCase(String narrativeCase, String type, String organizationUnit) throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("My Work->My Cases->Create AML Case");
+        genericStep.iSelectMenuOptionToCallScreen("My Work->My Cases->Create AML Case");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iEnterValueToTextField(narrativeCase, "CASE_NARRATIVE");
         genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
         genericStep.iSelectValueFromDropdownListWithName(organizationUnit, "ORGANIZATION_UNIT");
-        genericStep.iEnterValueToTextField("BA86763", "DNB_REPORTING_EMPLOYEE");
+        genericStep.iSelectValueFromMultiChoiceDropdownListWithName("Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763",
+                "DNB_REPORTING_EMPLOYEE");
+        genericStep.iEnterValueToTextField("Internal", "DNB_REPORTING_EXTERNAL_INST");
         genericStep.iClickButtonWithLabel("Save");
+        //        genericStep.iStoreValueInField("CASE_NAME");
         //        genericStep.iWaitHereForSeconds("1");
         //        genericStep.iSelectValueFromDropdownListWithName("Low", "CASE_RISK");
         //        genericStep.iClickButtonWithLabel("Update Case Details");
@@ -364,7 +553,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
             + "organizationUnit: \"([^\"]*)\"$")
     public void iCreateNewCase(String caseName, String narrativeCase, String type, String organizationUnit)
             throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("My Work->My Cases->Create Case");
+        genericStep.iSelectMenuOptionToCallScreen("My Work->My Cases->Create Case");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iEnterValueToTextField(caseName, "CASE_NAME");
         genericStep.iEnterValueToTextField(narrativeCase, "CASE_DESCRIPTION");
@@ -390,7 +579,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
             + "\", score: \"([^\"]*)\"$")
     public void iCreateNewAlert(String alertDescription, String type, String organizationUnit, String score)
             throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("My Work->My Alerts->Create Alert");
+        genericStep.iSelectMenuOptionToCallScreen("My Work->My Alerts->Create Alert");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iEnterValueToTextField(alertDescription, "ALERT_TEXT");
         genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
@@ -404,6 +593,95 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iWaitForProcessingEnd();
     }
 
+    /**
+     * I create new ODD Alert
+     *
+     * @param alertDescription e.g. caseName="Test Alert"
+     * @param organizationUnit e.g. organizationUnit="DNB Bank Norway"
+     * @param score e.g. score="99"
+     * @throws Throwable exception
+     */
+    @And("^I create new ODD Alert with alertDescription: \"([^\"]*)\", organizationUnit: \"([^\"]*)"
+            + "\", score: \"([^\"]*)\"$")
+    public void iCreateNewODDAlert(String alertDescription, String organizationUnit, String score) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("My Work->My Alerts->Create Alert");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(alertDescription, "ALERT_TEXT");
+        genericStep.iSelectValueFromDropdownListWithName("CDD - ODD", "DOMAIN_ID");
+        genericStep.iSelectValueFromDropdownListWithName(organizationUnit, "ORGUNIT_ID");
+        genericStep.iClickButtonWithLabel("Continue");
+        genericStep.iWaitHereForSeconds("1");
+        iSelectCurrentDueDate();
+        genericStep.iEnterValueToTextField(score, "ALERT_SCORE");
+        genericStep.iClickButtonWithLabel("Save");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iStoreValueInField("ALERT_IDENTIFIER");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * I create new ODD Employee Alert
+     *
+     * @param alertDescription e.g. caseName="Test Alert"
+     * @param organizationUnit e.g. organizationUnit="DNB Bank Norway"
+     * @param score e.g. score="99"
+     * @throws Throwable exception
+     */
+    @And("^I create new ODD Employee Alert with alertDescription: \"([^\"]*)\", organizationUnit: \"([^\"]*)\", "
+            + "score: \"([^\"]*)\"$")
+    public void iCreateNewODDEmployeeAlert(String alertDescription, String organizationUnit, String score)
+            throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("My Work->My Alerts->Create Alert");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iEnterValueToTextField(alertDescription, "ALERT_TEXT");
+        genericStep.iSelectValueFromDropdownListWithName("ODD - Employee", "DOMAIN_ID");
+        genericStep.iSelectValueFromDropdownListWithName(organizationUnit, "ORGUNIT_ID");
+        genericStep.iClickButtonWithLabel("Continue");
+        genericStep.iWaitHereForSeconds("1");
+        iSelectCurrentDueDate();
+        genericStep.iEnterValueToTextField(score, "ALERT_SCORE");
+        genericStep.iClickButtonWithLabel("Save");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iStoreValueInField("ALERT_IDENTIFIER");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+
+    /**
+     * Reassign of an alert
+     *
+     * @param username e.g. username="Test 1"
+     * @throws Throwable exception
+     */
+    @And("^I reassign alert with username: \"([^\"]*)\"$")
+    public void iReassignAlert(String username) throws Throwable {
+        iClickKeyActionAMLButtonWithLabel("Reassign");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        genericStep.iEnterValueToTextField(username, "USER_NAME");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_AlertUserNameResults", "Matching Users");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iSeeValueInFieldWithLabel(username, "ASSIGNED_TO");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * Reassign of a case
+     *
+     * @param username e.g. username="Test 1"
+     * @throws Throwable exception
+     */
+    @And("^I reassign case with username: \"([^\"]*)\"$")
+    public void iReassignCase(String username) throws Throwable {
+        iClickKeyActionButtonWithLabel("Assign");
+        genericStep.iEnterValueToTextField(username, "USER_NAME");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_UserNameResults", "Matching Users");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Save");
+        genericStep.iSeeValueInFieldWithLabel(username, "ASSIGNED_TO");
+        genericStep.iWaitForProcessingEnd();
+    }
 
     /**
      * I Link Case to New Customer as Main Subject on Case
@@ -424,7 +702,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CHANGE_IMPLICATED", "Customers");
+        //genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CHANGE_IMPLICATED", "Customers");
         genericStep.iWaitForProcessingEnd();
     }
 
@@ -513,7 +791,6 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iWaitHereForSeconds("5");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
         genericStep.iWaitHereForSeconds("5");
-        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CHANGE_IMPLICATED", "Customers");
 
         genericStep.iWaitForProcessingEnd();
     }
@@ -588,12 +865,12 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickIconButtonWithHint("Link Customer To Alert");
         genericStep.iEnterValueToTextField(customerId, "csr.CUSTOMER_SOURCE_REF_ID");
+        genericStep.iWaitHereForSeconds("1");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
         genericStep.iWaitHereForSeconds("3");
-        genericStep.iClickOnLinkWithText("Make Main");
-
+        //genericStep.iClickOnLinkWithText("Make Main");
     }
 
     /**
@@ -622,7 +899,32 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickOnLinkWithText("Make Main");
+    }
 
+    /**
+     * I Link ALert to New Customer as Main Subject
+     *
+     * @param customerName e.g. customerId="C12345678"
+     * @throws Throwable exception
+     */
+    @And("^I link Alert to New Customer with customerName: \"([^\"]*)\"$")
+    public void iLinkToNewCustomerName(String customerName) throws Throwable {
+        genericStep.iHoveOverElementWithTitle("Alert Details");
+        genericStep.iWaitHereForSeconds("1");
+        //        iSelectSubjectsTabMenuOptionToCallPage("Customers");
+
+        //        temporary
+        genericStep.iClickElementById(
+                "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Subjects20_dd_icon");
+        genericStep.iClickOnLinkWithText("Customers");
+        //        temporary
+
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickIconButtonWithHint("Link Customer To Alert");
+        genericStep.iEnterValueToTextField(customerName, "csr.CUSTOMER_NAME");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
     }
 
     /**
@@ -637,7 +939,8 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iEnterValueToTextField("Test", "CASE_NARRATIVE");
         genericStep.iSelectValueFromDropdownListWithName("AML", "DOMAIN_ID");
         genericStep.iSelectValueFromDropdownListWithName("Norway Eiendom", "ORGANIZATION_UNIT");
-        genericStep.iEnterValueToTextField("BA86763", "DNB_REPORTING_EMPLOYEE");
+        genericStep.iSelectValueFromMultiChoiceDropdownListWithName("Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763",
+                "DNB_REPORTING_EMPLOYEE");
         genericStep.iClickButtonWithLabel("Save");
         genericStep.iWaitHereForSeconds("3");
         genericStep.iSelectValueFromDropdownListWithName("Low", "CASE_RISK");
@@ -670,11 +973,11 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      */
     @And("^I go to Customer with name: \"([^\"]*)\"$")
     public void iGoToCustomerWithName(String customerName) throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Back Office->Subjects->Customers");
+        genericStep.iSelectMenuOptionToCallScreen("Back Office->Subjects->Customers");
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(customerName, "CUSTOMER_NAME");
         genericStep.iClickButtonWithLabel("Search");
-        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CUSTOMER_NAME", "Matching Customers");
+        genericStep.iClickOnFirstUnlockedLinkInFieldInSectionName("CUSTOMER_NAME", "Matching Customers");
         genericStep.iWaitForProcessingEnd();
     }
 
@@ -685,7 +988,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      */
     @And("^I go to Customer with id: \"([^\"]*)\" and name: \"([^\"]*)\"$")
     public void iGoToCustomerWithIdAndName(String customerId, String customerName) throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Back Office->Subjects->Customers");
+        genericStep.iSelectMenuOptionToCallScreen("Back Office->Subjects->Customers");
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(customerId, "CUSTOMER_SOURCE_REF_ID");
         genericStep.iEnterValueToTextField(customerName, "CUSTOMER_NAME");
@@ -701,7 +1004,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      */
     @And("^I go to Customer with id: \"([^\"]*)\"$")
     public void iGoToCustomerWithId(String customerId) throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Back Office->Subjects->Customers");
+        genericStep.iSelectMenuOptionToCallScreen("Back Office->Subjects->Customers");
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(customerId, "CUSTOMER_SOURCE_REF_ID");
         genericStep.iClickButtonWithLabel("Search");
@@ -716,9 +1019,41 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      */
     @And("^I go to Case with id: \"([^\"]*)\"$")
     public void iGoToCaseWithId(String caseId) throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Group Work->All Cases");
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Cases");
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(caseId, "CASE_IDENTIFIER");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CASE_NAME", "Matching Cases");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * I go to Case with name (CASE_NAME)
+     *
+     * @throws Throwable exception
+     */
+    @And("^I go to Case with name: \"([^\"]*)\"$")
+    public void iGoToCaseWithName(String caseName) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Cases");
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField(caseName, "NAME");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CASE_NAME", "Matching Cases");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * I go to Case with name (CASE_NAME)
+     *
+     * @throws Throwable exception
+     */
+    @And("^I go to Case with name: \"([^\"]*)\" and status: \"([^\"]*)\"$")
+    public void iGoToCaseWithNameAndStatus(String caseName, String caseStatus) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Cases");
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField(caseName, "NAME");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
+        genericStep.iSelectValueFromDropdownListWithName(caseStatus, "STATUS_ID");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CASE_NAME", "Matching Cases");
         genericStep.iWaitForProcessingEnd();
@@ -732,11 +1067,148 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      */
     @And("^I go to Alert with id: \"([^\"]*)\"$")
     public void iGoToAlertWithId(String alertId) throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Group Work->All Alerts");
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
+        iSelectViewWithScreenName("Generic");
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(alertId, "ALERT_IDENTIFIER");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", "Matching Alerts");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    @And("^I go to Alert with id: \"([^\"]*)\" with view: \"([Generic|Watch List Manager]*)\"$")
+    public void iGoToAlertWithIdWithView(String alertId, String view) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
+        iSelectViewWithScreenName(view);
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField(alertId, "ALERT_IDENTIFIER");
+        genericStep.iClickButtonWithLabel("Search");
+        String sectionName;
+        if (view.equals("Generic")) {
+            sectionName = "Matching Alerts";
+        } else {
+            sectionName = "Matching WLM Alerts";
+        }
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", sectionName);
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    @And("^I assign to me Alert with id: \"([^\"]*)\" relating customerId: \"([^\"]*)\" with view: \"([Generic|Watch "
+            + "List Manager]*)\" and go to it$")
+    public void iAssignToMeAlertWithIdRelatingCustomerIdWithViewAndGoToIt(String alertId, String customerId,
+                                                                          String view) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
+        iSelectViewWithScreenName(view);
+        String sectionName;
+        String fieldName;
+        if (view.equals("Generic")) {
+            sectionName = "Matching Alerts";
+            fieldName = "CUSTOMER_SOURCE_REF_ID";
+        } else {
+            sectionName = "Matching WLM Alerts";
+            fieldName = "SUBJECT_SOURCE_REF_ID";
+        }
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField(alertId, "ALERT_IDENTIFIER");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Linked To");
+        genericStep.iEnterValueToTextField(customerId, fieldName);
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkWithText("Assign To Me");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    @And("^I go to Alert with id: \"([^\"]*)\" relating customerId: \"([^\"]*)\" with view: \"([Generic|Watch List "
+            + "Manager]*)\"$")
+    public void iGoToAlertWithIdRelatingCustomerIdWithView(String alertId, String customerId, String view)
+            throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
+        iSelectViewWithScreenName(view);
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField(alertId, "ALERT_IDENTIFIER");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Linked To");
+        genericStep.iEnterValueToTextField(customerId, "CUSTOMER_SOURCE_REF_ID");
+        genericStep.iClickButtonWithLabel("Search");
+        String sectionName;
+        if (view.equals("Generic")) {
+            sectionName = "Matching Alerts";
+        } else {
+            sectionName = "Matching WLM Alerts";
+        }
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", sectionName);
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    @And("^I go to Alert with id: \"([^\"]*)\" relating customerId: \"([^\"]*)\" with view: \"([Generic|Watch List "
+            + "Manager]*)\" and assigned to: \"([^\"]*)\"$")
+    public void iGoToAlertWithIdRelatingCustomerIdWithViewAndAssignedTo(String alertId, String customerId,
+                                                                        String view, String assignedTo)
+            throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
+        iSelectViewWithScreenName(view);
+        String sectionName;
+        String assignedToFieldName;
+        String customerFieldName;
+        if (view.equals("Generic")) {
+            sectionName = "Matching Alerts";
+            assignedToFieldName = "AllAlerts.ASSIGNED_TO";
+            customerFieldName = "CUSTOMER_SOURCE_REF_ID";
+        } else {
+            sectionName = "Matching WLM Alerts";
+            assignedToFieldName = "allWlmAlerts.ASSIGNED_TO";
+            customerFieldName = "SUBJECT_SOURCE_REF_ID";
+        }
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField(alertId, "ALERT_IDENTIFIER");
+        genericStep.iEnterValueToTextField(assignedTo, assignedToFieldName);
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Linked To");
+        genericStep.iEnterValueToTextField(customerId, customerFieldName);
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", sectionName);
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * I go to any Alert with specified type and with main customer name
+     *
+     * @throws Throwable exception
+     */
+    @And("^I go to any Alert with type: \"([^\"]*)\" and with main customer name: \"([^\"]*)\"$")
+    public void iGoToAnyAlertWithTypeAndCustomerName(String type, String customerName) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
+        iSelectViewWithScreenName("Generic");
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField("* ", "ALERT_IDENTIFIER");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Linked To");
+        genericStep.iEnterValueToTextField(customerName,"CUSTOMER_NAME");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
+        genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnFirstUnlockedLinkInFieldInSectionName("ALERT_IDENTIFIER", "Matching Alerts");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * I go to any active Alert with specified status, type and with main customer name
+     *
+     * @throws Throwable exception
+     */
+    @And("^I go to any active Alert with status: \"([^\"]*)\", type: \"([^\"]*)\" and with main customer name: \""
+            + "([^\"]*)\"$")
+    public void iGoToAnyActiveAlertWithStatusInTypeAndCustomerName(String status, String type, String customerName)
+            throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
+        iSelectViewWithScreenName("Generic");
+        genericStep.iClickButtonWithLabel("Clear");
+        iSelectCurrentDateTo();
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
+        genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
+        genericStep.iSelectValueFromDropdownListWithName("Active", "ACTIVE_FLAG");
+        genericStep.iSelectValueFromDropdownListWithName(status, "STATUS_RESOURCE_KEY");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Linked To");
+        genericStep.iEnterValueToTextField(customerName,"CUSTOMER_NAME");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iWaitForProcessingEnd();
+        genericStep.iClickOnFirstUnlockedLinkInFieldInSectionName("ALERT_IDENTIFIER", "Matching Alerts");
         genericStep.iWaitForProcessingEnd();
     }
 
@@ -748,16 +1220,31 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     @And("^I go to any active alert assigned to: \"([^\"]*)\" with type: \"([^\"]*)\" and status: \"([^\"]*)\"$")
     public void iGoToAnyActiveAlertWithDomainAndActiveStatus(String assignedTo, String type, String status)
             throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Group Work->All Alerts");
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
         genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
         iSelectCurrentDateTo();
         genericStep.iEnterValueToTextField(assignedTo, "allAlerts.ASSIGNED_TO");
-        genericStep.iClickSectionWithLabel("Supplementary Attributes");
         genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
         genericStep.iSelectValueFromDropdownListWithName("Active", "ACTIVE_FLAG");
         genericStep.iSelectValueFromDropdownListWithName(status, "STATUS_RESOURCE_KEY");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", "Matching Alerts");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * It clicks AML Batch Alert Key Action Button in Alerts.
+     *
+     * @param label e.g. label="Assign"
+     * @throws Throwable exception
+     */
+
+    @And("^I click AML Key Action button with label: \"([^\"]*)\"$")
+    public void iClickKeyActionAMLButtonWithLabel(String label) throws Throwable {
+        //        genericStep.iHoveOverElementWithTitle("ssign");
+        genericStep.iHoveOverSectionWithTitle("collapsibleButtonsOuter");
+        genericStep.iClickButtonWithLabel(label);
         genericStep.iWaitForProcessingEnd();
     }
 
@@ -769,7 +1256,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     @And("^I go to any inactive alert assigned to: \"([^\"]*)\" with type: \"([^\"]*)\" and status: \"([^\"]*)\"$")
     public void iGoToAnyInactiveAlertWithDomainAndActiveStatus(String assignedTo, String type, String status)
             throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Group Work->All Alerts");
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
         genericStep.iClickButtonWithLabel("Clear");
         iSelectCurrentDateTo();
         genericStep.iEnterValueToTextField(assignedTo, "allAlerts.ASSIGNED_TO");
@@ -789,7 +1276,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      */
     @And("^I go to any inactive alert with type: \"([^\"]*)\" and status: \"([^\"]*)\"$")
     public void iGoToActiveAlertWithDomainAndStatus(String type, String status) throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Group Work->All Alerts");
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
         genericStep.iClickButtonWithLabel("Clear");
         iSelectCurrentDateTo();
         genericStep.iClickSectionWithLabel("Supplementary Attributes");
@@ -808,7 +1295,8 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      */
     @And("^I go to any active alert with type: \"([^\"]*)\" and status: \"([^\"]*)\"$")
     public void iGoToAnyActiveAlertWithDomainAndStatus(String type, String status) throws Throwable {
-        genericStep.iSelectMenuOptionToCallPage("Group Work->All Alerts");
+        genericStep.iSelectMenuOptionToCallScreen("Group Work->All Alerts");
+        iSelectViewWithScreenName("Generic");
         genericStep.iClickButtonWithLabel("Clear");
         iSelectCurrentDateTo();
         genericStep.iClickSectionWithLabel("Supplementary Attributes");
@@ -816,24 +1304,9 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iSelectValueFromDropdownListWithName("Active", "ACTIVE_FLAG");
         genericStep.iSelectValueFromDropdownListWithName(status, "STATUS_RESOURCE_KEY");
         genericStep.iClickButtonWithLabel("Search");
-        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "ALERT_IDENTIFIER", "Matching Alerts");
         genericStep.iWaitForProcessingEnd();
-    }
-
-
-    /**
-     * I create Altinn Report
-     *
-     * @param caseReasons e.g. caseReasons ="Annet"
-     * @throws Throwable exception
-     */
-    @And("^I create Altinn Report with caseReasons: \"([^\"]*)\"$")
-    public void iCreateAltinnReport(String caseReasons) throws Throwable {
-        genericStep.iHoveOverKeyActions();
-        genericStep.iClickButtonWithLabel("Create Altinn Report");
-        genericStep.iSelectValueFromDropdownListWithName("Ja", "MT2_TERR_FIN");
-        genericStep.iSelectValueFromDropdownListWithName(caseReasons, "MT2_REASON_ID");
-        genericStep.iClickButtonWithLabel("Save");
+        genericStep.iClickOnFirstUnlockedLinkInFieldInSectionName("ALERT_IDENTIFIER","Matching Alerts");
+        genericStep.iWaitForProcessingEnd();
     }
 
     /**
@@ -874,6 +1347,19 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     }
 
     /**
+     * I select last updated current date to
+     *
+     * @throws Throwable exception
+     */
+    @And("^I select last updated current date to$")
+    public void iSelectLastUpdatedCurrentDateTo() throws Throwable {
+        genericStep.iClickCalendarIconButtonWithHint("Last Updated Between To Calendar Control");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Today");
+        genericStep.iWaitHereForSeconds("1");
+    }
+
+    /**
      * I select current date to
      *
      * @throws Throwable exception
@@ -881,6 +1367,71 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     @And("^I select current date to$")
     public void iSelectCurrentDateTo() throws Throwable {
         genericStep.iClickCalendarIconButtonWithHint("Created Between To Calendar Control");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Today");
+        genericStep.iWaitHereForSeconds("1");
+    }
+
+    /**
+     * I select performed current date to
+     *
+     * @throws Throwable exception
+     */
+    @And("^I select performed current date to$")
+    public void iSelectPerformedCurrentDateTo() throws Throwable {
+        genericStep.iClickCalendarIconButtonWithHint("Performed Between To Calendar Control");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Today");
+        genericStep.iWaitHereForSeconds("1");
+    }
+
+    /**
+     * I select Transaction current date to
+     *
+     * @throws Throwable exception
+     */
+    @And("^I select transaction current date to$")
+    public void iSelectTransactionCurrentDateTo() throws Throwable {
+        genericStep.iClickCalendarIconButtonWithHint("Transaction Date Between To Calendar Control");
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Today");
+        genericStep.iWaitHereForSeconds("1");
+    }
+
+    /**
+     * I select performed current date to (Performed between To Calendar Control)
+     *
+     * @throws Throwable exception
+     */
+    @And("^I select performed current date to with hint performed between to$")
+    public void iSelectPerformedCurrentDateToPerformedBetweenTo() throws Throwable {
+        genericStep.iClickCalendarIconButtonPerformedTo();
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Today");
+        genericStep.iWaitHereForSeconds("1");
+    }
+
+    /**
+     * I select performed current date from (Performed between from Calendar Control)
+     *
+     * @throws Throwable exception
+     */
+    @And("^I select performed current date from with hint performed between from$")
+    public void iSelectPerformedCurrentDateFromPerformedBetweenFrom() throws Throwable {
+        genericStep.iClickCalendarIconButtonPerformedFrom();
+        genericStep.iWaitHereForSeconds("1");
+        genericStep.iClickButtonWithLabel("Today");
+        genericStep.iWaitHereForSeconds("1");
+    }
+
+    /**
+     * I select performed current date from
+     *
+     * @throws Throwable exception
+     */
+    @And("^I select performed current date from$")
+    public void iSelectPerformedCurrentDateFrom() throws Throwable {
+        genericStep.iClickCalendarIconButtonWithHint("Performed Between From Calendar Control");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickButtonWithLabel("Today");
         genericStep.iWaitHereForSeconds("1");
@@ -925,21 +1476,6 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iWaitHereForSeconds("1");
     }
 
-
-    /**
-     * I go to Altinn Form
-     *
-     * @throws Throwable exception
-     */
-    @And("^I go to Altinn Form$")
-    public void iGoTAltinnForm() throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Case Details");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickElementById("EIM_ViewAssembleCaseInformationCaseDetailsDNB_Altinn_Information6_dd_icon");
-        genericStep.iClickOnLinkWithText("Altinn Form");
-        genericStep.iWaitHereForSeconds("1");
-    }
-
     /**
      * I wait 60 sec, refresh and after that I will check the status x10 times
      *
@@ -971,29 +1507,37 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     @And("^I wait and refresh after rescore$")
     public void iWaitRefreshAfterRescore() throws Throwable {
 
-        for (int i = 0; i <= 5; i++) {
+        for (int i = 0; i <= 4; i++) {
             genericStep.iWaitHereForSeconds("60");
-            genericStep.iClickIconButtonWithHint("[Alt+R] Refresh");
-
+            genericStep.iClickRefreshButton();
         }
     }
 
-    @And("^I go to Altinn Entity Link section$")
-    public void iGoToAltinnEntityLinkSection() throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Case Details");
-        genericStep.iClickOnLinkWithText("Altinn Information");
-        genericStep.iClickOnLinkWithText("Entity Links");
-    }
+    /**
+     * I wait 60 sec, refresh after rescore x10 times
+     *
+     * @param value e.g. value="Test1"
+     * @throws Throwable exception
+     */
+    @And("^I wait and refresh after rescore, check value with name: \"([^\"]*)\"$")
+    public void iWaitRefreshAfterRescoreCheckValue(String value) throws Throwable {
+        String currentValue = "";
+        String xpath = ".//td[@class='cell_CDD_Comment']/textarea[1]";
 
-    @And("^I go to Add Altinn Entity Link$")
-    public void iGoToAddAltinEntityLink() throws Throwable {
-        iGoToAltinnEntityLinkSection();
-        genericStep.iClickOnLinkWithText("Add Entity Link");
+        for (int i = 0; i <= 5; i++) {
+            genericStep.iWaitHereForSeconds("60");
+            genericStep.iClickIconButtonWithHint("[Alt+R] Refresh");
+            WebElement element = genericStep.utils.waitForElementVisibility(By.xpath(xpath));
+            currentValue = element.getText();
+            if (currentValue.equals(value)) {
+                break;
+            }
+        }
+        assertThat(currentValue).matches(value);
     }
-
 
     /**
-     * It select Subjects tab in Assemble and View Alert Information menu option and calls the given screen (link) [8
+     * It selects Subjects tab in Assemble and View Alert Information menu option and calls the given screen (link) [8
      * .0].
      *
      * @param sectionMenu e.g. sectionMenu="Customers
@@ -1008,9 +1552,8 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iWaitForProcessingEnd();
     }
 
-
     /**
-     * It select Subjects tab in Assemble and View Case Information menu option and calls the given screen (link)
+     * It selects Subjects tab in Assemble and View Case Information menu option and calls the given screen (link)
      * [8.0].
      *
      * @param sectionMenu e.g. sectionMenu="Customers
@@ -1026,7 +1569,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     }
 
     /**
-     * It select Entities tab in Assemble and View Alert Information menu option and calls the given screen (link).
+     * It selects Entities tab in Assemble and View Alert Information menu option and calls the given screen (link).
      *
      * @param sectionMenu e.g. sectionMenu="Customers
      * @throws Throwable exception
@@ -1041,7 +1584,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     }
 
     /**
-     * It select Entities tab in Assemble and View Case Information menu option and calls the given screen (link).
+     * It selects Entities tab in Assemble and View Case Information menu option and calls the given screen (link).
      *
      * @param sectionMenu e.g. sectionMenu="Customers
      * @throws Throwable exception
@@ -1056,12 +1599,11 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     }
 
     /**
-     * It select Content tab in Assemble and View Alert Information menu option and calls the given screen (link).
+     * It selects Content tab in Assemble and View Alert Information menu option and calls the given screen (link).
      *
      * @param sectionMenu e.g. sectionMenu="Customers
      * @throws Throwable exception
      */
-
     @And("^I select Content tab in Assemble and View Alert Information menu and go to: \"([^\"]*)\"$")
     public void iSelectContentTabMenuOptionToCallPageInAlert(String sectionMenu) throws Throwable {
         genericStep.iHoveOverElementWithTitle("Alert Details");
@@ -1071,12 +1613,11 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     }
 
     /**
-     * It select Content tab in Assemble and View Case Information menu option and calls the given screen (link).
+     * It selects Content tab in Assemble and View Case Information menu option and calls the given screen (link).
      *
      * @param sectionMenu e.g. sectionMenu="Customers
      * @throws Throwable exception
      */
-
     @And("^I select Content tab in Assemble and View Case Information menu and go to: \"([^\"]*)\"$")
     public void iSelectContentTabMenuOptionToCallPage(String sectionMenu) throws Throwable {
         genericStep.iHoveOverElementWithTitle("Case Details");
@@ -1086,74 +1627,39 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     }
 
     /**
-     * It select Altinn Information tab in Assemble and View Case Information menu option and calls the given screen
-     * (link).
-     *
-     * @param sectionMenu e.g. sectionMenu="Customers
-     * @throws Throwable exception
-     */
-
-    @And("^I select Altinn Information tab in Assemble and View Case Information menu and go to: \"([^\"]*)\"$")
-    public void iSelectAltinInformationTabMenuOptionToCallPage(String sectionMenu) throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Case Details");
-        genericStep.iClickElementWithLabel("Altinn Information");
-        genericStep.iClickElementWithLabel(sectionMenu);
-        genericStep.iWaitForProcessingEnd();
-    }
-
-    /**
-     * It select Altinn Information tab in Assemble and View Alert Information menu option and calls the given screen
-     * (link).
-     *
-     * @param sectionMenu e.g. sectionMenu="Customers
-     * @throws Throwable exception
-     */
-
-    @And("^I select Altinn Information tab in Assemble and View Alert Information menu and go to: \"([^\"]*)\"$")
-    public void iSelectAltinInformationTabMenuOptionToCallPageInAlert(String sectionMenu) throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Alert Details");
-        genericStep.iClickElementWithLabel("Altinn Information");
-        genericStep.iClickElementWithLabel(sectionMenu);
-        genericStep.iWaitForProcessingEnd();
-    }
-
-    /**
-     * It select tab in Assemble and View Case Information menu (link).
+     * It selects tab in Assemble and View Case Information menu (link).
      *
      * @param tab e.g. tab="Customers
      * @throws Throwable exception
      */
-
     @And("^I select tab: \"([^\"]*)\" in Assemble and View Case Information menu$")
     public void iSelectTabMenuOptionToCallPage(String tab) throws Throwable {
         genericStep.iHoveOverElementWithTitle("Case Details");
-        genericStep.iClickElementWithLabel(tab);
+        genericStep.iClickElementInAssembleAndViewInformationWithLabel(tab);
         genericStep.iWaitForProcessingEnd();
     }
 
     /**
-     * It select tab in Assemble and View Alert Information menu (link).
+     * It selects tab in Assemble and View Alert Information menu (link).
      *
      * @param tab e.g. tab="Customers
      * @throws Throwable exception
      */
-
     @And("^I select tab: \"([^\"]*)\" in Assemble and View Alert Information menu$")
     public void iSelectTabMenuOptionToCallPageInAlert(String tab) throws Throwable {
         genericStep.iHoveOverElementWithTitle("Alert Details");
-        genericStep.iClickElementWithLabel(tab);
+        genericStep.iClickElementInAssembleAndViewInformationWithLabel(tab);
         genericStep.iWaitForProcessingEnd();
     }
 
 
     /**
-     * It select text link after click on arrow icon button
+     * It selects text link after click on arrow icon button
      *
      * @param hint e.g. hint="MainActionButton"
      * @param link e.g. link="AML"
      * @throws Throwable exception
      */
-
     @And("^I click arrow icon button with hint: \"([^\"]*)\" and choose text link: \"([^\"]*)\"$")
     public void iClickIconButtonWithHintAndChooseTextLink(String hint, String link) throws Throwable {
         genericStep.iClickArrowIconButtonWithHint(hint);
@@ -1167,7 +1673,6 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      * @param label e.g. label="Assign"
      * @throws Throwable exception
      */
-
     @And("^I click Key Action button with label: \"([^\"]*)\"$")
     public void iClickKeyActionButtonWithLabel(String label) throws Throwable {
         genericStep.iHoveOverSectionWithTitle("collapsibleButtonsOuter");
@@ -1176,6 +1681,20 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     }
 
 
+    /**
+     * It clicks WLM Payments Key Action Button in Alerts.
+     *
+     * @param label e.g. label="Assign"
+     * @throws Throwable exception
+     */
+    @And("^I click WLM Payments Key Action button with label: \"([^\"]*)\"$")
+    public void iClickWLMPaymentsKeyActionButtonWithLabel(String label) throws Throwable {
+        genericStep.iSelectValueFromDropdownListWithName(label, "workflowActionId");
+        genericStep.iEnterValueToTextField("Test", "workflowAuditComment");
+        genericStep.iClickButtonWithLabel("Perform");
+        genericStep.iWaitForProcessingEnd();
+    }
+
 
     /**
      * It clicks WLM Batch Alert Key Action Button in Alerts.
@@ -1183,7 +1702,6 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      * @param label e.g. label="Assign"
      * @throws Throwable exception
      */
-
     @And("^I click WLM Key Action button with label: \"([^\"]*)\"$")
     public void iClickKeyActionWLMButtonWithLabel(String label) throws Throwable {
         genericStep.iClickButtonWithLabel(label);
@@ -1192,16 +1710,19 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
 
 
     /**
-     * It select view on screen.
+     * It selects view on screen. Pass '-' if you need a user without view choice i.e. read-only user
      *
      * @param screenName e.g. screenName="Generic"
      * @throws Throwable exception
      */
-
     @And("^I select View with name: \"([^\"]*)\"$")
     public void iSelectViewWithScreenName(String screenName) throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Select View");
-        genericStep.iClickButtonWithLabel(screenName);
+        if (screenName.equals("-")) {
+            System.out.println("No choice of view for particular user");
+        } else {
+            genericStep.iHoveOverElementWithTitle("Select View");
+            genericStep.iClickButtonWithLabel(screenName);
+        }
         genericStep.iWaitForProcessingEnd();
     }
 
@@ -1213,7 +1734,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      * @throws Throwable exception
      */
     @Then("^Field with name: \"([^\"]*)\" is disabled$")
-    public void checkIfFieldIsDisabled(String fieldName) throws Throwable {
+    public void checkIfFieldIsDisabled(String fieldName) {
         genericStep.iSeeHtmlAttributeInField("disabled", fieldName);
     }
 
@@ -1244,17 +1765,16 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
     public void iCheckAltinnEntityLinkAuditLog() throws Throwable {
         genericStep.iHoveOverElementWithTitle("Case Details");
         genericStep.iClickOnLinkWithText("Audit");
-        genericStep.iSelectValueFromDropdownListWithName("Add Entity Link", "DNB_ACTION");
+        genericStep.iSelectValueFromDropdownListWithName("Add Entity Link", "DNB_ACTION_CASE");
         genericStep.iClickButtonWithLabel("Search");
-        genericStep.iSeeValueInFieldInRowInSectionName("Add Entity Link", "cell_EIM_AuditLog_Action", "1",
-                "Audit Log");
+        genericStep.iSeeValueInFieldInRowInSectionName("Add Entity Link", "cell_EIM_AuditLog_Action", "1", "Audit Log");
 
-        genericStep.iSelectValueFromDropdownListWithName("Edit Entity Link", "DNB_ACTION");
+        genericStep.iSelectValueFromDropdownListWithName("Edit Entity Link", "DNB_ACTION_CASE");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iSeeValueInFieldInRowInSectionName("Edit Entity Link", "cell_EIM_AuditLog_Action", "1",
                 "Audit Log");
 
-        genericStep.iSelectValueFromDropdownListWithName("Delete Entity Link", "DNB_ACTION");
+        genericStep.iSelectValueFromDropdownListWithName("Delete Entity Link", "DNB_ACTION_CASE");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iSeeValueInFieldInRowInSectionName("Delete Entity Link", "cell_EIM_AuditLog_Action", "1",
                 "Audit Log");
@@ -1267,14 +1787,29 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      * <img src="/netreveal/imgs/empty.gif" "="" border="0" alt="Select View">
      * </a>}</p>
      *
-     * @param title e.g. title="Select View" or title="[CASE_ID]"
      * @param value e.g. value="Personal" or title="[CASE_ID]"
+     * @param title e.g. title="Select View" or title="[CASE_ID]"
      * @throws Throwable exception
      */
     @And("^I click value: \"([^\"]*)\" from toolbar button with name: \"([^\"]*)\"$")
-    public void iHoveOverToolbarButton(String title, String value) throws Throwable {
+    public void iHoveOverToolbarButton(String value, String title) throws Throwable {
         genericStep.iHoveOverToolbarButton(title);
         genericStep.iClickOnLinkWithText(value);
     }
 
+    /**
+     * It clicks value e.g. Peronal in toolbar button with hint: "Create new Associated Party"
+     * <p>HTML snippet to inspect: {@code
+     * <a title="Select View" class="menuClickPoint" id="EIM_buttonSection_14_context_">
+     * <img src="/netreveal/imgs/empty.gif" "="" border="0" alt="Select View">
+     * </a>}</p>
+     *
+     * @throws Throwable exception
+     */
+    @And("^I reset to default view$")
+    public void iResetToDefaultView() throws Throwable {
+        genericStep.iClickSpecialViewButton("Select to load a view or reset view to default");
+        genericStep.iClickSpecialViewButton("Reset to default view settings");
+        genericStep.iWaitForProcessingEnd();
+    }
 }

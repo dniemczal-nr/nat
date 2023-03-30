@@ -12,11 +12,11 @@ Feature: [WLM][P3] All Alerts - Search_Filter 2
     And I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
+    And I click button with label: "Clear"
     And I select current date to
     And I click button with label: "Search"
     And I clear filters on interactive section
     And I see column: "<COLUMN>" in section: "Matching WLM Alerts"
-    And I wait here for: "5" seconds
     And I enter text: "<VALUE>" in column named: "<COLUMN>" in section name: "<TABLE>"
     And I wait for end of the processing
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
@@ -35,9 +35,11 @@ Feature: [WLM][P3] All Alerts - Search_Filter 2
     And I select menu option: "Group Work->All Alerts" to call screen
     And I see page with title: "EIM: Search Alerts"
     And I select View with name: "Watch List Manager"
+    And I click button with label: "Clear"
+    And I select current date to
     And I click button with label: "Search"
     And I clear filters on interactive section
-    And I see column: "<COLUMN>" in section: "Matching WLM Alerts"
+    And I see column: "<COLUMN>" in section: "<SECTION>"
     And I wait here for: "8" seconds
     And I enter range_from value: "<FROM_VALUE>" and range_to value: "<TO_VALUE>" in column: "<COLUMN>" in section name: "<SECTION>"
     And I wait for end of the processing
@@ -54,18 +56,21 @@ Feature: [WLM][P3] All Alerts - Search_Filter 2
     And I select menu option: "Group Work->All Alerts" to call screen
     And I see page with title: "EIM: Search Alerts"
     And I select View with name: "Watch List Manager"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
     And I wait here for: "2" seconds
     And I click button with label: "Search"
     And I wait here for: "2" seconds
     And I clear filters on interactive section
-    And I choose option: "<VALUE>" in column: "<COLUMN>" in section name: "<TABLE>"
+    And I enter value: "<VALUE>" to filter field: "<COLUMN>"
     And I wait for end of the processing
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     And I logout from application
     Examples:
-      | VALUE                        | COLUMN        | TABLE               |
-      | High                         | Priority      | Matching WLM Alerts |
-      | Filtering Transactions | Type/Sub-Type | Matching WLM Alerts |
-      | New                          | Status        | Matching WLM Alerts |
-      | Real Time                    | Source        | Matching WLM Alerts |
-      | None                         | Check Reason  | Matching WLM Alerts |
+      | VALUE                        | COLUMN        |
+      | High                         | Priority      |
+      | WLM - Filtering Transactions | Type/Sub-Type |
+      | New                          | Status        |
+      | Real Time                    | Source        |
+      | None                         | Check Reason  |

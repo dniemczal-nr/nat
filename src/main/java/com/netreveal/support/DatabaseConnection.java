@@ -70,11 +70,11 @@ public class DatabaseConnection {
         }
 
         /* Database for test */
-        dbHost = getPropertyValue("QA_ORACLE_DB_HOST");
-        dbPort = getPropertyValue("QA_ORACLE_DB_PORT");
-        dbSid = getPropertyValue("QA_ORACLE_DB_SID");
-        dbUser = getPropertyValue("QA_ORACLE_DB_USER");
-        dbPass = getPropertyValue("QA_ORACLE_DB_PASS");
+        dbHost = getPropertyValue("AT_QA_ORACLE_DB_HOST");
+        dbPort = getPropertyValue("AT_QA_ORACLE_DB_PORT");
+        dbSid = getPropertyValue("AT_QA_ORACLE_DB_SID");
+        dbUser = getPropertyValue("AT_QA_ORACLE_DB_USER");
+        dbPass = getPropertyValue("AT_QA_ORACLE_DB_PASS");
         try {
             TimeZone timeZone = TimeZone.getTimeZone("GMT");
             TimeZone.setDefault(timeZone);

@@ -8,10 +8,13 @@ Feature: [AML][P2] Processing - In Create Altinn Report, there is possible to se
     Given I open environment
 
   @DNBPLATMIG-576
-  @DNBPLATMIG-2633
-  Scenario:  Create Altinn Report - Create new case and in Altinn Case Report select many values from Reason-codes fields and check this data in Reporting Institution
+    @DNBPLATMIG-2633
+    @DNBPLATMIG-3056
+    @DNBPLATMIG-2982
+  Scenario Outline: [AC S1][AC S2] Create Altinn Report - Create new case and in Altinn Case Report select many values from
+  Reason-codes fields and check this data in Reporting Institution
     When I log into application by login: "admin" and password: "password"
-    And I create new AML Case with narrativeCase: "Test test Create Altinn Report", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    And I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
     #    Edit Branch NO
     When I run test for following jira stories: "DNBPLATMIG-968,DNBPLATMIG-1039"
     And I see following values in field
@@ -35,10 +38,13 @@ Feature: [AML][P2] Processing - In Create Altinn Report, there is possible to se
     And I enter value: "000018" to text field: "DNB_REPORTING_BRANCH"
     And I click button with label: "Save"
     #  link Customer to case
-    And I link Case to New Customer as Main Subject with customerName: "%A%"
+    And I link Case to New Customer as Main Subject with customerName: "<customer>"
 #    Create Altinn Report
     And I click element with label: "Case Details"
-    And I click Key Action button with label: "Create Altinn Report"
+    And I click AML Key Action button with label: "Create Altinn Report"
+    When I run test for following jira stories: "DNBPLATMIG-2982"
+    And I do not see value: "Altinn Review" in field: "ALTINN_STATUS_NAME"
+    And I clear step specific jiras
     When I run test for following jira stories: "DNBPLATMIG-783,DNBPLATMIG-576"
     And I see value: "Norway Eiendom" in field: "ORGUNIT_NAME"
     And I see value: "Nei" in field: "MT2_TERR_FIN"
@@ -66,7 +72,57 @@ Feature: [AML][P2] Processing - In Create Altinn Report, there is possible to se
     And I select value: "BM - 07700" from dropdown list with name: "MT2_BUS_AREA"
     And I see value: "65133 - BRANCH 0018" in field: "BRANCH_NAME"
     And I see value: "BA86763 - Hanne Ness ÅseVibstad Dødsbo" in field: "EMPLOYEE_NAME"
-    When I run test for following jira stories: "DNBPLATMIG-426,DNBPLATMIG-483"
+    When I run test for following jira stories: "DNBPLATMIG-3124"
+    Then I see following values in field
+      | VALUE                                             | FIELD NAME                  |
+      | Økonomisk Utroskap                                | INTERNAL_CASE_REASON_STRAFF |
+      | Arbeidslivskriminalitet                           | INTERNAL_CASE_REASON_STRAFF |
+      | Brudd på Aksjeloven                               | INTERNAL_CASE_REASON_STRAFF |
+      | Heleri/ hvitvasking etter straffeloven            | INTERNAL_CASE_REASON_STRAFF |
+      | Konkurskriminalitet                               | INTERNAL_CASE_REASON_STRAFF |
+      | Korrupsjon                                        | INTERNAL_CASE_REASON_STRAFF |
+      | Narkotika                                         | INTERNAL_CASE_REASON_STRAFF |
+      | Prostitusjon/ menneskehandel                      | INTERNAL_CASE_REASON_STRAFF |
+      | Regnskapsovertredelser                            | INTERNAL_CASE_REASON_STRAFF |
+      | Skattesvik                                        | INTERNAL_CASE_REASON_STRAFF |
+      | Terrorfinansiering                                | INTERNAL_CASE_REASON_STRAFF |
+      | Trygdebedrageri                                   | INTERNAL_CASE_REASON_STRAFF |
+      | Underslag                                         | INTERNAL_CASE_REASON_STRAFF |
+      | Utbytte bedrageri                                 | INTERNAL_CASE_REASON_STRAFF |
+      | Ytterlig informasjon tidligere rapportert forhold | INTERNAL_CASE_REASON_STRAFF |
+    Then I see following values in field
+      | VALUE                             | FIELD NAME                 |
+      | CEO/BEC Fraud                     | INTERNAL_CASE_REASON_MODUS |
+      | Dokumentfalsk                     | INTERNAL_CASE_REASON_MODUS |
+      | Fiktiv fakturering                | INTERNAL_CASE_REASON_MODUS |
+      | ID tyveri / utnyttelse            | INTERNAL_CASE_REASON_MODUS |
+      | Investeringsbedrageri             | INTERNAL_CASE_REASON_MODUS |
+      | Katalogselskap / falske fakturaer | INTERNAL_CASE_REASON_MODUS |
+      | Kredittmaksimering                | INTERNAL_CASE_REASON_MODUS |
+      | Muldyr                            | INTERNAL_CASE_REASON_MODUS |
+      | Sosialmanipulering                | INTERNAL_CASE_REASON_MODUS |
+      | Uttaksledd                        | INTERNAL_CASE_REASON_MODUS |
+    Then I see following values in field
+      | VALUE                                    | FIELD NAME                   |
+      | Digitalvaluta                            | INTERNAL_CASE_REASON_PRODUKT |
+      | E - pengeforetak                         | INTERNAL_CASE_REASON_PRODUKT |
+      | Internasjonale betalinger                | INTERNAL_CASE_REASON_PRODUKT |
+      | Markets-produkter                        | INTERNAL_CASE_REASON_PRODUKT |
+      | Mediemonitorering                        | INTERNAL_CASE_REASON_PRODUKT |
+      | Prepay card                              | INTERNAL_CASE_REASON_PRODUKT |
+      | Statsgarantier og kontantstøtte Covid 19 | INTERNAL_CASE_REASON_PRODUKT |
+      | Trade Finance-produkter                  | INTERNAL_CASE_REASON_PRODUKT |
+    Then I see following values in field
+      | VALUE                                   | FIELD NAME                  |
+      | Kontaktet annet finansforetak           | INTERNAL_CASE_REASON_TILTAK |
+      | Rapportert på annet forhold enn indika  | INTERNAL_CASE_REASON_TILTAK |
+      | Sendt anbefaling FO                     | INTERNAL_CASE_REASON_TILTAK |
+      | Sendt avvikling                         | INTERNAL_CASE_REASON_TILTAK |
+      | Sendt orientering FO and Videre analyse | INTERNAL_CASE_REASON_TILTAK |
+    And I clear step specific jiras
+    When I run test for following jira stories: "DNBPLATMIG-426,DNBPLATMIG-483,DNBPLATMIG-3056"
+    And I select values: "Konkurskriminalitet|Arbeidslivskriminalitet" from multi-choice list with name: "INTERNAL_CASE_REASON_STRAFF"
+#    And I do not see value: "Annen Økonomisk Kriminalitet" in list with name: "INTERNAL_CASE_REASON_STRAFF"
     And I select values: "Konkurskriminalitet|Arbeidslivskriminalitet" from multi-choice list with name: "INTERNAL_CASE_REASON_STRAFF"
     And I select value: "E - pengeforetak" from dropdown list with name: "INTERNAL_CASE_REASON_PRODUKT"
     And I select values: "Dokumentfalsk|CEO/BEC Fraud|Sosialmanipulering" from multi-choice list with name: "INTERNAL_CASE_REASON_MODUS"
@@ -78,11 +134,28 @@ Feature: [AML][P2] Processing - In Create Altinn Report, there is possible to se
     And I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-572,DNBPLATMIG-431,DNBPLATMIG-894"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
-    And I see value: "Test test Create Altinn Report" in field: "CASE_NARRATIVE"
+    And I see value: "Test" in field: "CASE_NARRATIVE"
     And I see value: "BRANCH 0018" in field: "BR_NAME_RI"
     And I see value: "Arbeidslivskriminalitet, Konkurskriminalitet" in field: "IREASON_STRAFF"
     And I see value: "E - pengeforetak" in field: "IREASON_PRODUKT"
     And I see value: "CEO/BEC Fraud, Dokumentfalsk, Sosialmanipulering" in field: "IREASON_MODUS"
-    And I see value: "Kontaktet annet finansforetak, Sendt anbefaling FO, Rapportert på annet forhold enn indika" in field: "IREASON_TILTAK"
+    And I see value: "Kontaktet annet finansforetak, Rapportert på annet forhold enn indika, Sendt anbefaling FO" in field: "IREASON_TILTAK"
     And I logout from application
     Then I am on login page
+
+    Examples:
+      | domain                       | customer        |
+      | AML                          | HENRY CAVILL    |
+      | AML - Suspicious Activity    | JEREMY CLARCSON |
+      | AML - Manual                 | PAUL RUDD       |
+      | AML - External               | FREYA ALLAN     |
+      | AML - External Employee      | VALENTIN CORIC  |
+      | AML - Employee               | GEORGE CLOONEY  |
+      | CDD - Employee               | HENRY CAVILL    |
+      | CDD - Customer Acceptance    | JEREMY CLARCSON |
+      | ODD - Employee               | PAUL RUDD       |
+      | CDD - ODD                    | FREYA ALLAN     |
+      | WLM                          | VALENTIN CORIC  |
+      | WLM - Sanctions & PEP        | GEORGE CLOONEY  |
+      | WLM - Filtering Transactions | HENRY CAVILL    |
+      | WLM - Employee               | JEREMY CLARCSON |

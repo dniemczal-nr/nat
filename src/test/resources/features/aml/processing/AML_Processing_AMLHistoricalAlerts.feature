@@ -8,7 +8,10 @@ Feature: [AML][P1] Processing - AML Historical Alerts
     Given I open environment
 
   @DNBPLATMIG-931
-  Scenario:  AML Historical Alerts
+  @DNBPLATMIG-3199
+  @DNBPLATMIG-3280
+  @DNBPLATMIG-3327
+  Scenario: [AC S3] AML Historical Alerts
     When I run test for following jira stories: "DNBPLATMIG-933,DNBPLATMIG-1023"
     And I log into application by login: "historicalalerts_user" and password: "Password1"
     And I select menu option: "Group Work->AML Historical Alerts" to call screen
@@ -41,35 +44,39 @@ Feature: [AML][P1] Processing - AML Historical Alerts
       | DNNO2150002478347_0059_1599      | ACCOUNT_ID         |
       | 136357778_123909673              | TRANSACTION_REF_ID |
       | EXTERNAL                         | SOURCE_SYSTEM      |
-    When I run test for following jira stories: "DNBPLATMIG-934"
+    When I run test for following jira stories: "DNBPLATMIG-934,DNBPLATMIG-3199"
     And I click button with label: "Audit Log"
-    And I select value: "Assign" from dropdown list with name: "ACTION"
+    And I see at least: "1" rows in section: "Audit Log"
+    And I select value: "Assign" from dropdown list with name: "ACTION_AML_HISTORICAL"
     And I click button with label: "Search"
     And I see following values in table in section with following id
       | VALUE                     | FIELD NAME                  | ROW NUMBER | SECTION ID                      |
       | Assign                    | cell_DNB_EIM_65_AuditAction | 1          | DNB_EIM_65_AlertAuditLogResults |
-      | Alert Ready For Treatment | cell_DNB_EIM_65_AuditReason | 1          | DNB_EIM_65_AlertAuditLogResults |
+      | Alert Ready for Treatment | cell_DNB_EIM_65_AuditReason | 1          | DNB_EIM_65_AlertAuditLogResults |
     And I click button with label: "Clear"
-    And I select value: "Information Received" from dropdown list with name: "ACTION"
+    And I select value: "Information Received" from dropdown list with name: "ACTION_AML_HISTORICAL"
     And I click button with label: "Search"
     And I see following values in table in section with following id
       | VALUE                | FIELD NAME                  | ROW NUMBER | SECTION ID                      |
       | Information Received | cell_DNB_EIM_65_AuditAction | 1          | DNB_EIM_65_AlertAuditLogResults |
       | Received Information | cell_DNB_EIM_65_AuditReason | 1          | DNB_EIM_65_AlertAuditLogResults |
     And I click button with label: "Clear"
-    And I select value: "Link To Existing Case" from dropdown list with name: "ACTION"
+    And I select value: "Link To Existing Case" from dropdown list with name: "ACTION_AML_HISTORICAL"
     And I click button with label: "Search"
     And I see following values in table in section with following id
       | VALUE                 | FIELD NAME                  | ROW NUMBER | SECTION ID                      |
       | Link To Existing Case | cell_DNB_EIM_65_AuditAction | 1          | DNB_EIM_65_AlertAuditLogResults |
       | Doubt Present         | cell_DNB_EIM_65_AuditReason | 1          | DNB_EIM_65_AlertAuditLogResults |
     And I click button with label: "Clear"
-    And I select value: "Request For Information" from dropdown list with name: "ACTION"
+    And I select value: "Request For Information" from dropdown list with name: "ACTION_AML_HISTORICAL"
     And I click button with label: "Search"
     And I see following values in table
       | VALUE                   | FIELD NAME                  | ROW NUMBER | SECTION NAME |
       | Request For Information | cell_DNB_EIM_65_AuditAction | 1          | Audit Log    |
-      | ref2.wf.com.wfr.lowPriority            | cell_DNB_EIM_65_AuditReason | 1          | Audit Log    |
+      | Low priority            | cell_DNB_EIM_65_AuditReason | 1          | Audit Log    |
+    When I run test for following jira stories: "DNBPLATMIG-3280"
+    Then I click icon button with hint: "Export to CSV"
+    And I clear step specific jiras
     When I run test for following jira stories: "DNBPLATMIG-932"
     And I go to Customer with id: "12806631887"
     And I click element with label: "Historical Alerts"

@@ -1,0 +1,34 @@
+<Messages>
+  <Message>
+    <Id>794/79XXXOO00246471/2018-10-12-15.04.36.112886</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_NO</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	orgunit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime								
+O	7906NXXX0247219		899	PP101	DNNO	DNNO06010900326	717305XX100	XXX Financial Services Group Inc.	26 Warren Avenue Feasterville Trevose, PA 19099	AU	ME9470711000190950602010		Chana	318 9th Street West Miami, FL 33125	XX	NABASASXXXX	XXX BUNK RSA											USD	3667	USD	3656	PK REPP GALARY 15 TO BENEFICIARY IN  NNS FINN		2016-04-21 19.30.00								
+]]></Data>
+  </Message>
+  <Message>
+    <Id>799/790XXOO00246471/2018-10-12-15.04.36.112887</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_NO</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	orgunit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime								
+O	7906NXX00247219		899	PP999	DNNO	DNNO160109XX569	717305XX119	PNM Resources Inc	321 Spruce Avenue New Bern, NC 28560	NO	ME9470711XXX190950602011		Greg	529 Lake Avenue XXXXX, NC 27302	XX	NABASASXXXX	XXX BUNK RSA											NOK	47647	NOK	645	PK REPP GALARY 16 TO BENEFICIARY IN  NNS FINN		2016-04-21 19.30.00								
+]]></Data>
+  </Message>
+  <Message>
+    <Id>999/7906NXX00246471/2018-10-12-15.04.36.112888</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_NO</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	orgunit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime								
+O	7906NXX00247299		811	PP101	DNNO	DNNO19990999368	71730599127	Sadi Tuma Abbas AL-JABBURI	317 Prospect Avenue Alliance, OH 44601	CA	ME9470711000190950602012		Olin	730 Madison Court XXXX, FL 34761	XX	NABASASXXXX	XXX BUNK RSA											EUR	45644	EUR	56567	PK REPP GALARY 17 TO BENEFICIARY IN  NNS FINN		2016-04-21 19.30.00								
+]]></Data>
+  </Message>
+  <Message>
+    <Id>799/7906NXX00246471/2018-10-12-15.04.36.112889</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_NO</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	orgunit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime								
+O	7906NXX00247219		811	PP991	DNNO	DNNO2XX10975612	717305XX135	Polo Ralph Lauren Corp	722 Edgewood Drive Traverse City, MI 49684	DE	ME9470711XXX190950602013		Estelle	594 Hickory Lane Latrobe, PA 15650	XX	NABASASXXXX	XXX BUNK RSA											CZK	4645	XXX	5754	PK REPP GALARY 18 TO BENEFICIARY IN  NNS FINN		2016-04-21 19.30.00								
+]]></Data>
+  </Message>
+</Messages>

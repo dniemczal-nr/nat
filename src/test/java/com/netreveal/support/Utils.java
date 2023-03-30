@@ -255,22 +255,29 @@ public class Utils extends BasePage<Utils> {
 
     public void callScreen(String menuOption) {
         List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
-        for (int i = 0; i <= menuPath.size() - 1; i++) {
-            if (i == 0) {
-                waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
-                WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
-                clickActionForElement(menuElement, menuPath.get(i + 1));
-            } else {
-                By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
-                        + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
-                waits.waitForElementToBeClickable(submenuItem);
-                WebElement menuElement = driver.findElement(submenuItem);
-                if (i == menuPath.size() - 1) {  // last menu option must be clicked
-                    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
-                    waits.waitForElementToBeClickable(menuElement);
-                    menuElement.click();
-                } else {
+        if (menuPath.size() == 1) {
+            WebElement menuElement = driver.findElement(By.linkText(menuPath.get(0)));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+            waits.waitForElementToBeClickable(menuElement);
+            menuElement.click();
+        } else {
+            for (int i = 0; i <= menuPath.size() - 1; i++) {
+                if (i == 0) {
+                    waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
+                    WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
                     clickActionForElement(menuElement, menuPath.get(i + 1));
+                } else {
+                    By submenuItem = (By.xpath("//li[a[text()=\"" + menuPath.get(i - 1) + "\"]]"
+                            + "//li[a[text()=\"" + menuPath.get(i) + "\"]]/a"));
+                    waits.waitForElementToBeClickable(submenuItem);
+                    WebElement menuElement = driver.findElement(submenuItem);
+                    if (i == menuPath.size() - 1) {  // last menu option must be clicked
+                        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                        waits.waitForElementToBeClickable(menuElement);
+                        menuElement.click();
+                    } else {
+                        clickActionForElement(menuElement, menuPath.get(i + 1));
+                    }
                 }
             }
         }
@@ -292,22 +299,40 @@ public class Utils extends BasePage<Utils> {
      */
     public boolean isScreenVisible(String menuOption) {
         List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
-        String menuMainLoc = getLocatorPropValue("XPATH_MENU_MAIN");
-        String menuItemLoc = getLocatorPropValue("XPATH_MENU_ITEM");
-
-        WebElement menuMainElement = waitForElementVisibility(By.xpath(menuMainLoc));
-        String xpath = String.format(menuItemLoc, menuPath.get(0));
-        for (int i = 0; i <= menuPath.size() - 1; i++) {
-            List<WebElement> elements = menuMainElement.findElements(By.xpath(xpath));
-            if (elements.isEmpty()) {
+        if (menuPath.size() == 1) {
+            if (driver.findElements(By.linkText(menuPath.get(0))).size() == 0) {
                 return false;
             }
-            WebElement menuElement = menuMainElement.findElement(By.xpath(xpath));
-            if (i == menuPath.size() - 1) {  // last menu option
-                return true;
-            } else {
-                clickActionForElement(menuElement, menuPath.get(i + 1));
-                xpath += String.format(menuItemLoc, menuPath.get(i + 1));
+            WebElement menuElement = driver.findElement(By.linkText(menuPath.get(0)));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+            waits.waitForElementToBeClickable(menuElement);
+            Actions action = new Actions(driver);
+            action.sendKeys(Keys.ESCAPE).pause(2000).perform();
+            return true;
+        } else {
+            for (int i = 0; i <= menuPath.size() - 1; i++) {
+                if (i == 0) {
+                    if (driver.findElements(By.linkText(menuPath.get(i))).size() == 0) {
+                        return false;
+                    }
+                    waits.waitForElementToBeClickable(By.linkText(menuPath.get(i)));
+                    WebElement menuElement = driver.findElement(By.linkText(menuPath.get(i)));
+                    clickActionForElement(menuElement, menuPath.get(i + 1));
+                } else {
+                    By submenuItem = (By.xpath("//li[a[contains(text(),\"" + menuPath.get(i - 1) + "\")]]"
+                            + "//li[a[contains(text(),\"" + menuPath.get(i) + "\")]]/a"));
+                    waits.waitForElementToBeClickable(submenuItem);
+                    WebElement menuElement = driver.findElement(submenuItem);
+                    if (i == menuPath.size() - 1) {  // last menu option must be clicked
+                        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", menuElement);
+                        waits.waitForElementToBeClickable(menuElement);
+                        Actions action = new Actions(driver);
+                        action.sendKeys(Keys.ESCAPE).pause(2000).perform();
+                        return true;
+                    } else {
+                        clickActionForElement(menuElement, menuPath.get(i + 1));
+                    }
+                }
             }
         }
         return false;
@@ -571,7 +596,7 @@ public class Utils extends BasePage<Utils> {
     public WebElement getSectionByName(String sectionName) {
         try {
             String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div";
-            waits.waitForElementVisibility(By.xpath(xpath));
+            //            waits.waitForElementVisibility(By.xpath(xpath));
             return driver.findElement(By.xpath(xpath));
         } catch (NoSuchElementException ex) {
             String xpath = ".//h3/a[contains(text(),'" + sectionName + "')]/ancestor::div";
@@ -599,7 +624,7 @@ public class Utils extends BasePage<Utils> {
     }
 
     public WebElement getSectionById(String sectionId) {
-        String xpath = ".//div[@id='" + sectionId + "']/ancestor::div";
+        String xpath = ".//div[@id='" + sectionId + "'] | .//table[@id='" + sectionId + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
         return driver.findElement(By.xpath(xpath));
     }

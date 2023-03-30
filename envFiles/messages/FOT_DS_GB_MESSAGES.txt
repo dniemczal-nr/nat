@@ -1,0 +1,146 @@
+<Messages>
+  <Message>
+    <Id>LON/00XXX9561941/2018-10-15-14.49.27.147417</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9XXX941	2015XXX25568	SWIFT	103	DNDK	29XXX275960	12090199082			US		/12090199414	Nvidia Corp		US	(GB:CD789012)			/GB35NABC648120901XXX82	Park Place Entertainment Corp	4 5th Street South Garden City, NY 11530	US													USD	195487,94	USD	199487,94	INVOICES 72046/7XXX0/72081/7213,159,		2015-11-02 14.30.00	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/000XX9561941/2018-10-15-14.49.27.147418</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9991941	2015XXX25568	SWIFT	103	DNDK	080XXX75041	120901XXX90			AU		/120901XX422	NVR Inc		AU	(GB:CD789012)			/GB35NABC648120901XXX90	Parker XXXXX Corp.	412 Riverside Drive XXXXX, VA 23666	XX													NOK	205487,94	NOK	205487,94	INVOICES 72046/79980/72081/7213,159,		2015-11-02 14.30.01	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/00XXX9561941/2018-10-15-14.49.27.147419</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9599941	2015110XXX68	SWIFT	103	DNDK	270XXX75801	120901XX104			NO		/120901XX430	Northwest Airlines Corp		XX	(GB:CD789012)			/GB35XXXC648120901XX104	Pathmark Stores Inc.	291 Old York Road Arlington Heights, IL 69994	NO													EUR	215487,94	EUR	215487,94	INVOICES 72046/72080/72081/7213,159,		2015-11-02 14.30.02	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/009999561941/2018-10-15-14.49.27.147420</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9561XX1	2015XXX25568	SWIFT	103	DNDK	080XX276188	12090199112			CA		/12090100449	Occidental Petroleum Corp		CA	(GB:CD789012)			/GB35NABC64812090999112	Paychex Inc	20 Sherman Street East Brunswick, NJ 99916	CA													CZK	999487,94	CZK	995487,94	INVOICES 72046/99980/72081/7213,159,		2015-11-02 14.30.03	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/099909561941/2018-10-15-14.49.51.152334</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9XX1941	2015XX025568	SWIFT	103	DNFI	030XXX90529	12090199252			XX		/12090199589	On Semiconductor Corp		XX	(GB:CD789012)			/GB35NABC648120901XX252	Performance Food Group Co.	352 Willow Avenue Reisterstown, MD 21136	XX													XXX	365487,99	CZK	365487,99	INVOICES 72046/99999/72081/7213,159,		2015-11-02 14.30.15	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/0XXX09561941/2018-10-15-14.49.51.152335</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9991941	201511XXX568	SWIFT	103	DNFI	18010299970	12090XX0260			XX		/12090199597	XXXXX Ibrahim XXXXX		XX	(GB:CD789012)			/GB35NABC64812090100260	Perini Corp	442 Oxford Road Norman, OK XXX72	PK													USD	375487,94	USD	375487,94	INVOICES 72046/XXXXX/72081/7213,159,		2015-11-02 14.30.16	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/00XX09561941/2018-10-15-14.49.51.152336</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9XX1941	2015110XXX68	SWIFT	103	DNFI	07010299997	12090199279			XX		/12090100600	Oracle Corp		XX	(GB:CD789012)			/GB35NABC648120901XX279	PerkinElmer Inc	104 East Avenue Flemington, NJ 08822	XX													NOK	385997,94	NOK	385487,94	INVOICES 72046/72080/99999/7213,159,		2015-11-02 14.30.17	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/0XX00956XX41/2018-10-15-14.49.51.152337</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	XXX1941	201519995568	SWIFT	103	DNFI	22010XX1163	120901XX287			XX		/120901XX619	Oshkosh Truck Corp		XX	(GB:CD789012)			/GB35NABC648120901XX287	Perot Systems Corp	65 Church Street North Port Saint Lucie, XX XXX52	XX													EUR	399487,94	EUR	399487,99	INVOICES 72046/XXXXX/72081/7213,159,		2015-11-02 14.30.18	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/00XXX9561941/2018-10-15-14.49.51.152338</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9561XXX	2015XXX25568	SWIFT	XXX	DNFI	0401XXX0991	120901XX295			XX		/12090100627	Outback Steakhouse Inc.		XX	(GB:CD789012)			/GB35NABC648120901XX295	Petco Animal Supplies Inc.	399 Spruce  Cumberland, XX 02864	XX													XXX	405487,94	XXX	405487,94	INVOICES 72046/99999/72081/7213,159,		2015-11-02 14.30.19	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/00XX09561941/2018-10-15-11.12.39.142204</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9561999	2015110XXX68	SWIFT	103	DNGB	29010275XX0	12090199982			XX		/12090100414	Nvidia Corp		US	(GB:CD789012)			/GB35NABC648120901XX082	Park Place Entertainment Corp	4 5th Street South Garden City, XX 11530	XX													USD	195487,94	XXX	195487,94	INVOICES 72046/72080/72081/7213,159,		2015-11-02 14.30.00	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/000009561941/2018-10-15-11.12.39.142205</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	95XX941	2015XX025568	SWIFT	XXX	DNGB	08010995041	12090100090			AU		/12090100422	NVR Inc		XX	(GB:CD789012)			/GB35NABC64812090199090	XXXXX Corp.	412 Riverside Drive Hampton, VA 23666	XX													NOK	205487,94	NOK	205487,94	INVOICES 72046/99999/72081/7213,159,		2015-11-02 14.30.01	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/00XX09561941/2018-10-15-11.12.39.142206</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	95XX941	2015XX025568	SWIFT	XXX	DNGB	270102758XX	12090199104			XX		/120901XX430	Northwest Airlines Corp		XX	(GB:CD789012)			/GB35NABC648120901XX104	Pathmark  Inc.	291 Old York Road Arlington Heights, IL 60994	NO													EUR	215487,94	EUR	215487,94	INVOICES 72046/99999/72081/7213,159,		2015-11-02 14.30.02	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/009999561941/2018-10-15-11.12.39.142207</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9561941	2015XXX25568	SWIFT	XXX	DNGB	08010276188	12090999112			XX		/12090100449	Occidental Petroleum Corp		XX	(GB:CD789012)			/GB35NABC648120901XX112	Paychex Inc	20 XXX Street East Brunswick, NJ 08816	XX													XXX	225487,94	CZK	225487,94	INVOICES 72046/99999/72081/7213,159,		2015-11-02 14.30.03	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/XX0009561941/2018-10-15-14.50.44.163181</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9561941	201511025568	SWIFT	103	DNSE	14010290962	12090100228			SA		/12090100554	OM Group Inc		SA	(GB:CD789012)			/GB35NABC64812090100228	Pepsi Bottling Group Inc.	930 Cemetery Road Enterprise, AL 36330	SA													USD	335487,94	USD	335487,94	INVOICES 72046/72080/72081/7213,159,		2015-11-02 14.30.12	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/000009561941/2018-10-15-14.50.44.163182</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9561941	201511025568	SWIFT	103	DNSE	13010290761	12090100236			NZ		/12090100562	Omnicare Inc		NZ	(GB:CD789012)			/GB35NABC64812090100236	PepsiAmericas Inc.	705 Spruce Avenue Waterbury, CT 06705	NZ													NOK	345487,94	NOK	345487,94	INVOICES 72046/72080/72081/7213,159,		2015-11-02 14.30.13	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/000009561941/2018-10-15-14.50.44.163183</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9561941	201511025568	SWIFT	103	DNSE	24010290348	12090100244			US		/12090100570	Omnicom Group		US	(GB:CD789012)			/GB35NABC64812090100244	PepsiCo Inc.	561 Taylor Street Harrison Township, MI 48045	US													EUR	355487,94	EUR	355487,94	INVOICES 72046/72080/72081/7213,159,		2015-11-02 14.30.14	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/000009561941/2018-10-15-14.50.44.163184</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9561941	201511025568	SWIFT	103	DNSE	03010290529	12090100252			AU		/12090100589	On Semiconductor Corp		AU	(GB:CD789012)			/GB35NABC64812090100252	Performance Food Group Co.	352 Willow Avenue Reisterstown, MD 21136	AU													CZK	365487,94	CZK	365487,94	INVOICES 72046/72080/72081/7213,159,		2015-11-02 14.30.15	
+]]></Data>
+  </Message>
+  <Message>
+    <Id>LON/000009561941/2018-10-15-14.50.44.163185</Id>
+    <Type>FOT</Type>
+    <Sequence>DS_GB</Sequence>
+    <Data><![CDATA[Dir	InternalRef	NetworkRef	NetworkID	NetworkTxType	OrgUnit	CustNo	AcctNo	Name	Addr	Country	OtherCustNo	OtherAcctNo	OtherName	OtherAddr	OtherCountry	OtherBankBIC	OtherBankName	OrdCustNo	OrdAcctNo	OrdCustName	OrdCustAddr	OrdCustCountry	OrdCustBankBIC	OrdCustBankName	SCorrBankBIC	SCorrBankName	RCorrBankBIC	RCorrBankName	TRIBankBIC	TRIBankName	IntBankBIC	IntBankName	BenBankBIC	BenBankName	Currency	Amount	BaseCurrency	BaseAmount	Narrative	SendRecInfo	CutOffTime	
+O	9561941	201511025568	SWIFT	103	DNSE	18010290070	12090100260			SY		/12090100597	Sadi Tuma Abbas AL-JABBURI		SY	(GB:CD789012)			/GB35NABC64812090100260	Perini Corp	442 Oxford Road Norman, OK 73072	PK													USD	375487,94	USD	375487,94	INVOICES 72046/72080/72081/7213,159,		2015-11-02 14.30.16	
+]]></Data>
+  </Message>
+</Messages>

@@ -70,6 +70,12 @@ public class SimpleSupport {
         return calendar.getTime();
     }
 
+    public Date dateOneYearAgo() {
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.MONTH, -12);
+        return calendar.getTime();
+    }
+
     public String getDateString(Date date) {
         DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
         return dateFormat.format(date);

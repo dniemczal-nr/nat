@@ -49,7 +49,7 @@ Feature: [AML][P2] Screen - Standard List Manager
     And I do not see any value in column name: "List Name" in section: "Lists"
     And I type a value: "Test" to filter field with id: "wlm_field_listName_filterCell"
     And I do not see any value in column name: "List Name" in section: "Lists"
-#    DNBPLATMIG-668 I do not see manu "Historical Alerts Screen"
+#    DNBPLATMIG-668 I do not see menu "Historical Alerts Screen"
     When I run test for following jira stories: "DNBPLATMIG-668"
 #    And I select menu option: "Group Work" to call screen
 #    And I do not see any value in column name: "<string>" in section: "<string>"

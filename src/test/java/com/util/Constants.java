@@ -71,4 +71,8 @@ public class Constants {
     public static final String sUserDataItAdministratorMonitoringPassword = "userDataItAdministratorMonitoringPassword";
     public static final String sUserDataItAdministratorDispositivePassword
             = "userDataItAdministratorDispositivePassword";
+    public static final String sBatchServerUserName = "batchServerUserName";
+    public static final String sBatchServerHost = "batchServerHost";
+    public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
+    public static final String sBatchServerPort = "batchServerPort";
 }
