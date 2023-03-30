@@ -11,7 +11,7 @@ Feature: Check if Batch alerts were generated as expected
   @NetRevealAlertFromBatch_CustomerFileCheck
   Scenario Outline: A test to check if Batch alerts have the same parameters in both the source file and the DB
     When I get from DB and store list of alerts that have been generated on "2023-03-16" from CUSTOMERS file "01_CUSTOMERS_$CountryCode$_YYYYMMDD.txt"
-    And I assert that selected data for generated Batch alert in the DB is the same as that in the XML CUSTOMER file "01_CUSTOMERS_$CountryCode$_YYYYMMDD.txt"
+    Then I assert that selected data for generated Batch alert in the DB is the same as that in the XML CUSTOMER file "01_CUSTOMERS_$CountryCode$_YYYYMMDD.txt"
 
     Examples:
       | user  |
