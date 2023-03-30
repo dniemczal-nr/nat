@@ -14,13 +14,13 @@ public class ServicesManagerStepDefs {
     }
 
     /* Use when the message is needed to be sent in the middle of the test case. Before that place your message
-     * under the path TestFiles/Messages/
+     * under the path testFiles/messages/
      * @param number - number of messages
      * @param name - Message name with sort of extend (.xml, .txt ...)
      */
     @And("^I send \"([^\"]*)\" number of messages with name: \"([^\"]*)\"$")
     public void iSendNumberOfMessagesWithName(String number, String name) throws Throwable {
-        String path = "TestFiles/Messages/" + name;
+        String path = "testFiles/messages/" + name;
         String content = new String(Files.readAllBytes(Paths.get(path)));
 
         genericStepDefs.iSelectMenuOptionToCallScreen("Services Manager->Send Test Message");

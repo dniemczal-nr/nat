@@ -655,7 +655,6 @@ public class Utils extends BasePage<Utils> {
         } catch (Exception ex) {
             throw new RuntimeException("Error converting to String", ex);
         }
-
         return messages;
     }
 

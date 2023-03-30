@@ -618,7 +618,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         documentNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File("TestFiles/attachments/BEAST.png");
+        File file = new File("testFiles/attachments/BEAST.png");
         String absolutePath = file.getAbsolutePath();
         System.out.println(absolutePath);
         WebElement addFile = driver.findElement(By.xpath("//input[contains(@name,'DOCUMENT_URL')]"));
@@ -638,7 +638,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             waits.waitForElementVisibility(documentNameField);
             String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
             documentNameField.sendKeys(uniqueText);
-            File file = new File("TestFiles/attachments/BEAST.png");
+            File file = new File("testFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
             WebElement addFile = driver.findElement(By.xpath("//input[contains(@name,'DOCUMENT_URL')]"));
             ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());

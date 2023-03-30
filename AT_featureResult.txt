@@ -1,1 +1,2 @@
-file:///C:/Users/aneta.giziewska/DNB/AutomatedTestsNEST/DNB_UPGRADE_LOT3/tags/3.14/framework/src/test/resources/features/aml/processing/AML_Test.feature:56	Passed	1	0
+file:///C:/Users/aneta.giziewska/Repo/beast/src/test/resources/features/project_specific/casesMigration/screen/CASESMIGRATION_Screen_AddPostSubmissionDataScreen.feature:43	Passed	1	0
+file:///C:/Users/aneta.giziewska/Repo/beast/src/test/resources/features/project_specific/casesMigration/screen/CASESMIGRATION_Screen_AddPostSubmissionDataScreen.feature:76	Failed	0	1
