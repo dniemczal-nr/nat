@@ -48,14 +48,14 @@ public class Addons {
     @After
     public void embedDsExcellRaport(Scenario scenario) throws IOException {
         if (scenario.getSourceTagNames().contains("@DS") && scenario.getSourceTagNames().contains("@api")) {
-            saveDsXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\DS_Scenarios_Result.xlsm");
+            saveDsXlsAttachment(".\\testFiles\\DataAquisition\\Newest\\DS_Scenarios_Result.xlsm");
         }
     }
 
     @After
     public void embedCbExcellRaport(Scenario scenario) throws IOException {
         if (scenario.getSourceTagNames().contains("@CB") && scenario.getSourceTagNames().contains("@api")) {
-            saveCbXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\CB_Scenarios_Result.xlsx");
+            saveCbXlsAttachment(".\\testFiles\\DataAquisition\\Newest\\CB_Scenarios_Result.xlsx");
         }
     }
 

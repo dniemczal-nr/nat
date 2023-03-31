@@ -1821,7 +1821,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String fileName = "BEAST.jpg";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File("TestFiles/attachments/" + fileName + "");
+        File file = new File("testFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
         uploadFileButton.sendKeys(absolutePath);
         attachedDocumentComment.sendKeys(uniqueText);
@@ -1845,7 +1845,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void attachDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
-            File file = new File("TestFiles/attachments/BEAST.png");
+            File file = new File("testFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
             WebElement addFile = driver.findElement(By.xpath("//label[contains(@name,'Attach')]/input"));
             ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
@@ -1859,7 +1859,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             String fileName = "BEAST.jpg";
             String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
             scenarioDataContainer.putValue("documentName", uniqueText);
-            File file = new File("TestFiles/attachments/" + fileName + "");
+            File file = new File("testFiles/attachments/" + fileName + "");
             String absolutePath = file.getAbsolutePath();
             uploadFileButton.sendKeys(absolutePath);
             attachedDocumentComment.sendKeys(uniqueText);
@@ -1870,7 +1870,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void attachWlmSlDocumentIfThereIsNoAttachmentAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(uploadFileButton);
-            File file = new File("TestFiles/attachments/BEAST.png");
+            File file = new File("testFiles/attachments/BEAST.png");
             String absolutePath = file.getAbsolutePath();
             WebElement addFile = driver.findElement(By.xpath("//label[contains(@name,'Attach')]/input"));
             ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());

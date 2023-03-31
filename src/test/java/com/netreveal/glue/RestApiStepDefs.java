@@ -19,7 +19,7 @@ public class RestApiStepDefs {
             String messagesFile,
             String testingEnvironment) {
         terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
-        terminalCommandExecutor.runCommand("cmd.exe /c (cd TestFiles/ExternalScripts) "
+        terminalCommandExecutor.runCommand("cmd.exe /c (cd testFiles/externalScripts) "
                 + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
     }
 
