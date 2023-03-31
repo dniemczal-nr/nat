@@ -22,10 +22,18 @@ public class StepDefs {
         loginPage = LoginPage.open(getLoginURL());
     }
 
-    @Then("^I am on the NetReveal LoginPage$")
+    //FORBEASTCORE
+    @Then("^I assert that I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
-        assertThat(loginPage.getLoginFormTitle())
+        assertThat(loginPage.getLoginButtonText())
                 .contains("Login");
+    }
+
+    //FORBEASTCORE
+    @Then("I assert that Home header is available")
+    public void iAssertThatHomeHeaderIsAvailable() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isHomeSpanAvailable());
     }
 
     @Step
@@ -57,8 +65,10 @@ public class StepDefs {
         }
     }
 
+    //FORBEASTCORE
     @When("^I am logging out")
     public void iLogOut() {
+        mainMenuPage = MainMenuPage.initMainMenuPage();
         loginPage = mainMenuPage.clickOnLogout();
     }
 

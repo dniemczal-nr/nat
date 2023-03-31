@@ -2,23 +2,25 @@
 
 @NetReveal
 @NetRevealSanity
+@NetRevealLogin
 
 Feature: NetReveal login permission procedure tests per user
 
   Background:
     Given I open NetReveal Environment
 
-  @NetRevealLogin
   Scenario Outline: A test for NetReveal Login and Logout
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
+    Then I assert that Home header is available
+    When I am logging out
+    Then I assert that I am on the NetReveal LoginPage
 
     Examples:
       | user                        |
       | admin                       |
       | test_master_1l_investigator |
       | test_master_2l_compliance   |
-      | test_fcrs_supperadmin       |
+      | test_fcrs_superadmin        |
       | test_fcrs_admin             |
       | test_fcrs_techteam          |
       | test_fcrs_supportteam       |
