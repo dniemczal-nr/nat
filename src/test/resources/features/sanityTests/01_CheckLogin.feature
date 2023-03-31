@@ -22,3 +22,4 @@ Feature: NetReveal login permission procedure tests per user
       | test_fcrs_admin             |
       | test_fcrs_techteam          |
       | test_fcrs_supportteam       |
+      | test_master_adhoc_lookup    |
