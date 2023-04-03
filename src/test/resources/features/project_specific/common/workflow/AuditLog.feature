@@ -8,7 +8,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     Given I open environment
 
   @DNBPLATMIG-2742
-  Scenario Outline: [AC S2] Audit log has duplicate record for Mass Assign to me CDD/ODD alert having status Under investigation
+  Scenario Outline: [AC S2][DNBPLATMIG-2742] Audit log has duplicate record for Mass Assign to me CDD/ODD alert having status Under investigation
     When I log into application by login: "admin" and password: "password"
     And I go to any active alert with type: "<domain>" and status: "New"
     And I click element with label: "Alert Management"
@@ -40,7 +40,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
       | CDD - Customer Acceptance |
 
   @DNBPLATMIG-2742
-  Scenario: [AC S2] Audit log has duplicate record for Mass close WLM alerts - Under Investigation
+  Scenario: [AC S2][DNBPLATMIG-2742] Audit log has duplicate record for Mass close WLM alerts - Under Investigation
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -80,7 +80,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I logout from application
 
   @DNBPLATMIG-2742
-  Scenario Outline: [AC S2] Audit log has duplicate record for Mass assign to me CDD/ODD alerts Linked
+  Scenario Outline: [AC S2][DNBPLATMIG-2742] Audit log has duplicate record for Mass assign to me CDD/ODD alerts Linked
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -128,7 +128,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
 
   @DNBPLATMIG-3076
   @DNBPLATMIG-3279
-  Scenario: [AC S2][AC S3] CDD - Audit log related Observation for CDD and WLM Case and Alert and exclusions
+  Scenario: [AC S2][AC S3][DNBPLATMIG-3076][DNBPLATMIG-3279] CDD - Audit log related Observation for CDD and WLM Case and Alert and exclusions
     When I log into application by login: "admin" and password: "password"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click Key Action button with label: "Assign To Me"
@@ -163,7 +163,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
   @DNBPLATMIG-3076
   @DNBPLATMIG-3254
   @DNBPLATMIG-3279
-  Scenario: [AC S2][AC S3] WLM - Audit log related Observation for CDD and WLM Case and Alert and exclusions
+  Scenario: [AC S2][AC S3][DNBPLATMIG-3076][DNBPLATMIG-3254][DNBPLATMIG-3279] WLM - Audit log related Observation for CDD and WLM Case and Alert and exclusions
     When I log into application by login: "admin" and password: "password"
     And I click element with label: "WLM Alerts CDD/ODD"
     And I enter value: "New" to filter field: "Status"
@@ -234,7 +234,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
 
   @DNBPLATMIG-2742
   @DNBPLATMIG-3279
-  Scenario: [AC S2][AC S3] Audit log has duplicate record for Mass assign to me CDD alerts Recommend To Reject
+  Scenario: [AC S2][AC S3][DNBPLATMIG-2742][DNBPLATMIG-3279] Audit log has duplicate record for Mass assign to me CDD alerts Recommend To Reject
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -278,7 +278,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I logout from application
 
   @DNBPLATMIG-2779
-  Scenario: [AC S5] Mass assign and mass close should only be available where the workflow charts (alert
+  Scenario: [AC S5][DNBPLATMIG-2779] Mass assign and mass close should only be available where the workflow charts (alert
   lifecycle) allows single-action assign or -close (WLM New/Under Investigation)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -321,7 +321,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
 
   @DNBPLATMIG-2742
   @DNBPLATMIG-2779
-  Scenario: [AC S2][AC S5] Audit log has duplicate record for Mass assign to me CDD/ODD alerts Linked
+  Scenario: [AC S2][AC S5][DNBPLATMIG-2742][DNBPLATMIG-2779] Audit log has duplicate record for Mass assign to me CDD/ODD alerts Linked
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -359,7 +359,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I logout from application
 
   @DNBPLATMIG-2742
-  Scenario: [AC S2] Audit log has duplicate record for Mass assign to me CDD/ODD alerts Linked
+  Scenario: [AC S2][DNBPLATMIG-2742] Audit log has duplicate record for Mass assign to me CDD/ODD alerts Linked
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -401,7 +401,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I logout from application
 
   @DNBPLATMIG-2779
-  Scenario: [AC S5] Mass assign and mass close should only be available where the workflow charts (alert
+  Scenario: [AC S5][DNBPLATMIG-2779] Mass assign and mass close should only be available where the workflow charts (alert
   lifecycle) allows single-action assign or -close (WLM Awaiting Information)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -434,7 +434,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I logout from application
 
   @DNBPLATMIG-3399
-  Scenario: [AC S7] The Reason value populated in Audit log for mass close action is not displayed correctly
+  Scenario: [AC S7][DNBPLATMIG-3399] The Reason value populated in Audit log for mass close action is not displayed correctly
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -457,4 +457,3 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I select tab: "Audit" in Assemble and View Alert Information menu
     And I see value: "Mass Close" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I logout from application
-    Then I am on login page

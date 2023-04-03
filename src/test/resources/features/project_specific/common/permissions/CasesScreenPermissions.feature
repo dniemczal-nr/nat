@@ -8,7 +8,7 @@ Feature: [Case][P2] Case Screen Permission
     Given I open environment
 
   @DNBPLATMIG-3197
-  Scenario: [AC S1] Case Screen Permission - Save button is missing in Narrative section
+  Scenario: [AC S1][DNBPLATMIG-3197] Save button is missing in Narrative section
     When I log into application by login: "user_case_all_dom" and password: "Password1"
     And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway LC"
     And I enter value: "Test123" to text field: "CASE_NARRATIVE"
@@ -22,43 +22,31 @@ Feature: [Case][P2] Case Screen Permission
     And I logout from application
 
   @DNBPLATMIG-3006
-  Scenario Outline: [AC S2] AML Controller Users with access to %ReadOnly_Case% groups are able to view Altinn Information section in a Case
+  Scenario Outline: [AC S2][DNBPLATMIG-3006] AML Controller Users with access to %ReadOnly_Case% groups are able to view Altinn Information section in a Case
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
-    When I log into application by login: "case_read_only" and password: "Password1"
+    When I log into application by login: "<secondUser>" and password: "<password>"
     And I go to Case with id: "[CASE_NAME]"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
     Then I see warning containing message: "Your privileges do not allow you to view this screen."
 
     Examples:
-      | domain                    |
-      | AML - Suspicious Activity |
-      | AML - External            |
-      | CDD - Customer Acceptance |
-      | CDD - ODD                 |
-      | WLM - Sanctions & PEP     |
+      | domain                    | secondUser         | password  |
+      | AML - Suspicious Activity | case_read_only     | Password1 |
+      | AML - External            | case_read_only     | Password1 |
+      | CDD - Customer Acceptance | case_read_only     | Password1 |
+      | CDD - ODD                 | case_read_only     | Password1 |
+      | WLM - Sanctions & PEP     | case_read_only     | Password1 |
+      | AML - Employee            | case_emp_read_only | Password1 |
+      | AML - External Employee   | case_emp_read_only | Password1 |
+      | CDD - Employee            | case_emp_read_only | Password1 |
+      | CDD - Employee            | case_emp_read_only | Password1 |
+      | WLM - Employee            | case_emp_read_only | Password1 |
 
-  @DNBPLATMIG-3006
-  Scenario Outline: [AC S2] AML Controller Users with access to %ReadOnly_Case% groups are able to view Altinn Information section in a Case
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
-    And I store value in field: "CASE_NAME"
-    When I log into application by login: "case_emp_read_only" and password: "Password1"
-    And I go to Case with id: "[CASE_NAME]"
-    And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
-    Then I see warning containing message: "Your privileges do not allow you to view this screen."
-
-    Examples:
-      | domain                  |
-      | AML - Employee          |
-      | AML - External Employee |
-      | CDD - Employee          |
-      | CDD - Employee          |
-      | WLM - Employee          |
 
   @DNBPLATMIG-2971
-  Scenario Outline: [AC S2] Incorrect Case details are displayed when User creates Employee Case on Org Unit to
+  Scenario Outline: [AC S2][DNBPLATMIG-2971] Incorrect Case details are displayed when User creates Employee Case on Org Unit to
   which it does not have permission to Case_Employee group
     When I log into application by login: "case_emp_denmark" and password: "Password1"
     And I click button with label: "Create New Case"
@@ -96,7 +84,7 @@ Feature: [Case][P2] Case Screen Permission
 
   @DNBPLATMIG-2971
   @DNBPLATMIG-3215
-  Scenario: [AC S4] Type/Sub-type to be default set as AML - Manual
+  Scenario: [AC S4][DNBPLATMIG-2971][DNBPLATMIG-3215] Type/Sub-type to be default set as AML - Manual
     When I log into application by login: "3215a" and password: "Password1"
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
     And I see value: "AML - Manual" in field: "DOMAIN_ID"

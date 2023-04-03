@@ -6,12 +6,11 @@ Feature: [BAU][P2] Customer Detail Search Screen
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBES-204
-  Scenario: Customer Detail Search Screen - Add Org.Unit in the Subject section (Link Case to Customer)
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+  Scenario: [DNBES-204] Add Org.Unit in the Subject section (Link Case to Customer)
+    When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click icon button with hint: "Link Customer To Case"
     And I enter value: "* " to text field: "csr.CUSTOMER_NAME"
@@ -22,10 +21,8 @@ Feature: [BAU][P2] Customer Detail Search Screen
     And I logout from application
 
   @DNBES-204
-  Scenario: Customer Detail Search Screen - Add Org.Unit in the Subject section (Link Alert to Customer)
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
+  Scenario: [DNBES-204] Add Org.Unit in the Subject section (Link Alert to Customer)
+    When I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I click icon button with hint: "Link Customer To Alert"
     And I enter value: "* " to text field: "csr.CUSTOMER_NAME"
@@ -36,26 +33,22 @@ Feature: [BAU][P2] Customer Detail Search Screen
     And I logout from application
 
   @DNBES-204
-  Scenario: Customer Detail Search Screen - Add Org.Unit in the Correspondence section (Link Alert to Customer)
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+  Scenario: [DNBES-204] Add Org.Unit in the Correspondence section (Link Alert to Customer)
+    When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "ABDERRAHMANE JABALI"
     And I select Content tab in Assemble and View Case Information menu and go to: "Correspondence"
     And I click on link with text: "Send to Customer"
     And I enter value: "* " to text field: "csr.CUSTOMER_NAME"
     And I select value: "Norway PB" from dropdown list with name: "csr.ORGUNIT_ID"
     And I click button with label: "Search"
-    And I see value: "Norway PB" in field: "ORG_UNIT" in row: "1" in section name: "Matching Customers"
-    And I click on link in row: "1" in field "SELECT_CUSTOMER" in section name: "Matching Customers"
+    Then I see value: "Norway PB" in field: "ORG_UNIT" in row: "1" in section name: "Matching Customers"
+    When I click on link in row: "1" in field "SELECT_CUSTOMER" in section name: "Matching Customers"
     And I logout from application
 
   @DNBES-43
-  Scenario: Accounts - Counterparty bank country visible in Contributing Transactions overview «+/- Columns» and in the
+  Scenario: [DNBES-43] Counterparty bank country visible in Contributing Transactions overview «+/- Columns» and in the
   «Transactions» tab in Subject view
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Back Office->Accounts" to call screen
+    When I select menu option: "Back Office->Accounts" to call screen
     And I enter value: "REFACCTEST32120090105" to text field: "ACCOUNT_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "Matching Accounts"

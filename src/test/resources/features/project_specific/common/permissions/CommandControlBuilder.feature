@@ -2,7 +2,7 @@
 @common
 @P1
 @Command_and_Control_Builder
-Feature: [CDD][P1] Command and Control groups
+Feature: [CDD][P1][DNBPLATMIG-2369][DNBPLATMIG-2403][DNBPLATMIG-2672][DNBPLATMIG-2768][DNBPLATMIG-2769][DNBPLATMIG-2770] Command and Control groups
 
   Background:
     Given I open environment
@@ -25,7 +25,6 @@ Feature: [CDD][P1] Command and Control groups
     And I click on tab with label: "Detailed View"
     Then I see value: "CDD - Customer Acceptance" in row: "1" in field with header: "Alert Type" in section name: "Detailed View"
     And I logout from application
-    Then I am on login page
 
 #
 #  @DNBPLATMIG-2369

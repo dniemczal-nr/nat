@@ -4,7 +4,7 @@
 @common
 @P2
 @Login
-Feature: [BASE][P2] Login verification
+Feature: [BASE][P2][DNBPLATMIG-34] Login verification
 
   Background:
     Given I open environment

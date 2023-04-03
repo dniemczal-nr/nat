@@ -9,7 +9,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
 
   @DNBPLATMIG-34
   @DNBPLATMIG-1012
-  Scenario: Case details - Check new functionality in Case: counter, Subject-tree, External Comment, new reasons codes, close case and add new internal document
+  Scenario: [DNBPLATMIG-34][DNBPLATMIG-1012] Case details - Check new functionality in Case: counter, Subject-tree, External Comment, new reasons codes, close case and add new internal document
     When I run test for following jira stories: "DNBPLATMIG-802"
     And I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Test Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
@@ -92,7 +92,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
 
   @DNBPLATMIG-1077
   @DNBPLATMIG-2335
-  Scenario: Case details - Check new functionality in Case: counter, Subject-tree, External Comment, new reasons codes, close case and add new internal document
+  Scenario: [DNBPLATMIG-1077][DNBPLATMIG-2335] Case details - Check new functionality in Case: counter, Subject-tree, External Comment, new reasons codes, close case and add new internal document
     When I run test for following jira stories: "DNBPLATMIG-802"
     And I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
@@ -124,7 +124,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
   @DNBPLATMIG-389
   @DNBPLATMIG-839
   @DNBPLATMIG-959
-  Scenario: [AC S2] Case details -  Length of case name, containing implicated person
+  Scenario: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959] Case details -  Length of case name, containing implicated person
     When I run test for following jira stories: "DNBPLATMIG-761"
     And I log into application by login: "admin" and password: "password"
     And I go to Customer with name: "GUS KOUWENHOVEN"
@@ -265,7 +265,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
 #    Then I am on login page
 
   @DNBPLATMIG-1051
-  Scenario: Case details - The main customer is not set as main customer on case (case has only one main customer)
+  Scenario: [DNBPLATMIG-1051] Case details - The main customer is not set as main customer on case (case has only one main customer)
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "TestCase", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CURRENT_CASE_IDENTIFIER"
@@ -284,7 +284,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     Then I am on login page
 
   @DNBPLATMIG-1080
-  Scenario:   Case details -  AML - Manual cases should be reported to regulator by International Investigator
+  Scenario: [DNBPLATMIG-1080] Case details -  AML - Manual cases should be reported to regulator by International Investigator
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "TestCase", type: "AML - Manual", organizationUnit: "UK LC"
     And I click AML Key Action button with label: "Report to Regulator"
@@ -296,7 +296,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     Then I am on login page
 
   @DNBPLATMIG-2965
-  Scenario:   Case details -  External Employee Case being reported to Regulator
+  Scenario: [DNBPLATMIG-2965] Case details -  External Employee Case being reported to Regulator
     When I log into application by login: "dnb_aml_uk_invest" and password: "Password1"
     And I create new Case with narrativeCase: "TestCase", type: "AML - Manual", organizationUnit: "UK LC"
     And I click AML Key Action button with label: "Report to Regulator"

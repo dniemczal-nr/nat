@@ -3,7 +3,7 @@
 @P2
 @AML_MassCloseNotWorking
 
-Feature: [AML][P2] Workflow - Mass Close not working for AML Alerts
+Feature: [AML][P2][DNBPLATMIG-4442] Workflow - Mass Close not working for AML Alerts
 
   Background:
     Given I open environment

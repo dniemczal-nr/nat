@@ -6,12 +6,11 @@ Feature: [BAU][P2] Alert Workflow
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBES-17
-  Scenario: Alert Workflow - Home Page - The text field and reason drop down must not be mandatory in following mass actions: reassigning an alert, Linking to an existing case
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+  Scenario: [DNBES-17] Home Page - The text field and reason drop down must not be mandatory in following mass actions: reassigning an alert, Linking to an existing case
+    When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
     And I go to Home Page
     And I click element with label: "AML Alerts"
@@ -31,12 +30,9 @@ Feature: [BAU][P2] Alert Workflow
     And I logout from application
     Then I am on login page
 
-
   @DNBES-17
-  Scenario: Alert Workflow - The text field and reason drop down must not be mandatory in following key actions: reassigning an alert, Request for information, Reopening an alert, Linking to an existing case
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+  Scenario: [DNBES-17] The text field and reason drop down must not be mandatory in following key actions: reassigning an alert, Request for information, Reopening an alert, Linking to an existing case
+    When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
     And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
 #    And I reassign alert with username: "userek test"
@@ -64,10 +60,8 @@ Feature: [BAU][P2] Alert Workflow
     Then I am on login page
 
   @DNBES-17
-  Scenario: Alert Workflow - Searching Alerts screen - The text field and reason drop down must not be mandatory in following key actions: reassigning an alert, Linking to an existing case
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+  Scenario: [DNBES-17] Searching Alerts screen - The text field and reason drop down must not be mandatory in following key actions: reassigning an alert, Linking to an existing case
+    When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
     And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway SME", score: "99"
     And I store value in field: "ALERT_IDENTIFIER"
@@ -97,10 +91,8 @@ Feature: [BAU][P2] Alert Workflow
     Then I am on login page
 
   @DNBES-17
-  Scenario: Alert Workflow - Open AML Alerts section - The text field and reason drop down must not be mandatory in following key actions: reassigning an alert, Linking to an existing case
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+  Scenario: [DNBES-17] Open AML Alerts section - The text field and reason drop down must not be mandatory in following key actions: reassigning an alert, Linking to an existing case
+    When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
     And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "%RUDD%"
@@ -152,10 +144,8 @@ Feature: [BAU][P2] Alert Workflow
 #    Then I am on login page
 
   @DNBES-305
-  Scenario: Alert Workflow -New reason code for closing of Transaction Monitoring Alerts
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+  Scenario: [DNBES-305] New reason code for closing of Transaction Monitoring Alerts
+    When I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I click Key Action button with label: "Reassign"
     And I select value: "Suspicious activity unrelated to scenario triggers." from dropdown list with name: "REASON_CODE"
     And I click button with label: "Save"

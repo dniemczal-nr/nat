@@ -8,7 +8,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     Given I open environment
 
   @DNBPLATMIG-34
-  Scenario:  User - AML Investigator and Control Home Pages
+  Scenario: [DNBPLATMIG-34] User - AML Investigator and Control Home Pages
     When I run test for following jira stories: "DNBPLATMIG-747"
     And I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Auditing->Audit Log Search" to call screen
@@ -96,7 +96,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     Then I am on login page
 
   @DNBPLATMIG-917
-  Scenario:  User - Officer Role - User
+  Scenario: [DNBPLATMIG-917] User - Officer Role
     And I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I hove over element with title: "Case Details"
@@ -129,9 +129,9 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     Then I am on login page
 
   @DNBPLATMIG-954
-  Scenario:  User - Read-only access user is not able to edit the details in case like change implicated on customers’ tab and document classification on attached files
+  Scenario: [DNBPLATMIG-954] User - Read-only access user is not able to edit the details in case like change implicated on customers’ tab and document classification on attached files
     When I log into application by login: "admin" and password: "password"
-  And I create new Case with narrativeCase: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC"
+    And I create new Case with narrativeCase: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC"
     And I store value in field: "CASE_NAME"
     And I link Case to New Customer with customer id: "11701050000"
     And I go to Case with id: "[CASE_NAME]"
@@ -151,7 +151,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I logout from application
 
   @DNBPLATMIG-481
-  Scenario:  User - Read access for business to basic Cases info and external case comment
+  Scenario: [DNBPLATMIG-481] User - Read access for business to basic Cases info and external case comment
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Users" to call screen
     When I log into application by login: "test_aml_control" and password: "Password1"
@@ -162,7 +162,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     Then I am on login page
 
   @DNBPLATMIG-1068
-  Scenario:  User - Controller can not link an alert to Existing case
+  Scenario: [DNBPLATMIG-1068] User - Controller can not link an alert to Existing case
     When I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "testControl", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
     And I store value in field: "ALERT_IDENTIFIER"
@@ -187,7 +187,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     Then I am on login page
 
   @DNBPLATMIG-2053
-  Scenario:  Status for AML alerts consist of triage
+  Scenario: [DNBPLATMIG-2053] Status for AML alerts consist of triage
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -212,7 +212,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     Then I am on login page
 
   @DNBPLATMIG-2269
-  Scenario: Check default All Alerts view if user was previously in another tab
+  Scenario: [DNBPLATMIG-2269] Check default All Alerts view if user was previously in another tab
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "AML Alerts"
     And I enter value: "AML - Suspicious Activity" to filter field: "Type/Sub-Type"
@@ -239,10 +239,8 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I logout from application
     Then I am on login page
 
-
   @DNBPLATMIG-3085
-  Scenario: [AC S1] Check Investigator permissions ability to see "comments from previous investigations"
-    Then I am on login page
+  Scenario: [AC S1][DNBPLATMIG-3085] Check Investigator permissions ability to see "comments from previous investigations"
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I create new Case from Home Page by toolbar button with caseNarrative: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I hove over element with title: "Case Details"

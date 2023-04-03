@@ -8,7 +8,7 @@ Feature: [BASE][P2] Customer Details Screen
     Given I open environment
 
   @DNBPLATMIG-1882
-  Scenario: Screening of customer contacts disponents and RCAs (close associates)
+  Scenario: [DNBPLATMIG-1882] Screening of customer contacts disponents and RCAs (close associates)
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "WLM Batch Alerts"
     And I store value in field: " CUSTOMER_CATEGORY" in row: "1" in section name: "WLM Batch Alerts"
@@ -18,7 +18,7 @@ Feature: [BASE][P2] Customer Details Screen
     Then I am on login page
 
   @DNBPLATMIG-3008
-  Scenario: [AC S1] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers
+  Scenario: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers
   Screen in Alerts section (AML)
     When I log into application by login: "aml_dnb" and password: "Password1"
     And I go to Customer with name: "%A%"
@@ -35,9 +35,9 @@ Feature: [BASE][P2] Customer Details Screen
     And I logout from application
 
   @DNBPLATMIG-3008
-  Scenario: [AC S1] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
-  section (CDD)
-    When I log into application by login: "cdd_dnb" and password: "Password1"
+  Scenario Outline: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
+  section (CDD and ODD)
+    When I log into application by login: "<user>" and password: "<password>"
     And I go to Customer with name: "%A%"
     And I click on tab with label: "Alerts"
     And I click element with label: "All Alerts"
@@ -47,29 +47,18 @@ Feature: [BASE][P2] Customer Details Screen
     And I click on tab with label: "Alerts - All Orgs"
     And I do not see tab with label: "Open AML Alerts"
     And I click element with label: "Open CDD/KYC Alerts"
-    And I click element with label: "CDD - All Orgs"
+    And I click element with label: "<label>"
     And I do not see tab with label: "Open WLM Alerts"
     And I logout from application
 
-  @DNBPLATMIG-3008
-  Scenario: [AC S1] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
-  section (ODD)
-    When I log into application by login: "odd_dnb" and password: "Password1"
-    And I go to Customer with name: "%A%"
-    And I click on tab with label: "Alerts"
-    And I click element with label: "All Alerts"
-    And I do not see tab with label: "Open AML Alerts"
-    And I click element with label: "Open CDD/KYC Alerts"
-    And I do not see tab with label: "Open WLM Alerts"
-    And I click on tab with label: "Alerts - All Orgs"
-    And I do not see tab with label: "Open AML Alerts"
-    And I click element with label: "Open CDD/KYC Alerts"
-    And I click element with label: "ODD - All Orgs"
-    And I do not see tab with label: "Open WLM Alerts"
-    And I logout from application
+    Examples:
+      | user    | password  | label          |
+      | cdd_dnb | Password1 | CDD - All Orgs |
+      | odd_dnb | Password1 | ODD - All Orgs |
+
 
   @DNBPLATMIG-3008
-  Scenario: [AC S1] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers
+  Scenario: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers
   Screen in Alerts section (WLM Batch)
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I go to Customer with name: "%A%"
@@ -86,7 +75,7 @@ Feature: [BASE][P2] Customer Details Screen
     And I logout from application
 
   @DNBPLATMIG-3008
-  Scenario: [AC S1] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
+  Scenario: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
   section (Cases)
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
     And I go to Customer with name: "%A%"
@@ -95,7 +84,7 @@ Feature: [BASE][P2] Customer Details Screen
     And I logout from application
 
   @DNBPLATMIG-3297
-  Scenario: [AC S3] Customer Screen : 'Account List' should be the default tab and not 'Account Summary'
+  Scenario: [AC S3][DNBPLATMIG-3297] Customer Screen : 'Account List' should be the default tab and not 'Account Summary'
     When I log into application by login: "admin" and password: "password"
 #  1. From an Alert 2. From a Case 3. From Back Office -> Subjects.
     And I go to Customer with id: "26501050000"
@@ -114,8 +103,8 @@ Feature: [BASE][P2] Customer Details Screen
     Then I see at least: "1" rows in section name: "Accounts List"
     And I logout from application
 
-    @DNBPLATMIG-2689
-  Scenario: [AC S2] Changes to default view in screens (Alert details screen, Summary page, CDD risk history screen, Risk Score Analysis view)
+  @DNBPLATMIG-2689
+  Scenario: [AC S2][DNBPLATMIG-2689] Changes to default view in screens (Alert details screen, Summary page, CDD risk history screen, Risk Score Analysis view)
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "CDD Alerts"
     And I enter value: "Hanna GRONKIEWICZ WALTZ" to filter field: "Customer Name"
@@ -131,7 +120,7 @@ Feature: [BASE][P2] Customer Details Screen
     And I logout from application
 
   @DNBPLATMIG-3239
-  Scenario: [AC S3] Filtering option “Value (>0)” in Transactions-tab is not working as expected.
+  Scenario: [AC S3][DNBPLATMIG-3239] Filtering option “Value (>0)” in Transactions-tab is not working as expected.
     When I log into application by login: "admin" and password: "password"
     And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_ID_WITH_TRA" where "1=1"
     And I go to Customer with id: "[CUSTOMER_ID]"
@@ -151,7 +140,7 @@ Feature: [BASE][P2] Customer Details Screen
     And I logout from application
 
   @DNBPLATMIG-3397
-  Scenario: [AC S7] CustomerId needs to be stored in AlertHeader table for WLM Payment alerts against DS_XX datasources
+  Scenario: [AC S7][DNBPLATMIG-3397] CustomerId needs to be stored in AlertHeader table for WLM Payment alerts against DS_XX datasources
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"

@@ -6,12 +6,12 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-571
   @DNBPLATMIG-981
-  Scenario:  Activities section - invisible to non-Norwegian status
-    And I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+  Scenario: [DNBPLATMIG-571][DNBPLATMIG-981] Activities section - invisible to non-Norwegian status
+    When I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
 #    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
     And I link Case to New Customer as Main Subject with customerId: "12401050000"
     And I store value in field: " CUSTOMER_NAME" in row: "1" in section name: "Customers"
@@ -120,9 +120,8 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
     Then I am on login page
 
   @DNBPLATMIG-1070
-  Scenario:  Activities section - There is possibility to choose change Account Role of a account that we add to a case
-    And I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test for Activities tab2", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+  Scenario: [DNBPLATMIG-1070] Activities section - There is possibility to choose change Account Role of a account that we add to a case
+    When I create new Case with narrativeCase: "Test for Activities tab2", type: "AML - Manual", organizationUnit: "Norway Eiendom"
 #    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
     And I link Case to New Customer as Main Subject with customerId: "22901050000"
     And I store value in field: " CUSTOMER_NAME" in row: "1" in section name: "Customers"
@@ -158,10 +157,9 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
 
   @DNBPLATMIG-3007
     @DNBPLATMIG-1012
-  Scenario Outline: [AC S2] Accounts-AML Case is getting submitted to Altinn with empty Account Roles when Accounts are linked
+  Scenario Outline: [AC S2][DNBPLATMIG-3007][DNBPLATMIG-1012] Accounts-AML Case is getting submitted to Altinn with empty Account Roles when Accounts are linked
   to a Case in 'Altinn Review' status
-    And I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "HILAL MUSA"
     And I store value in field: " CUSTOMER_NAME" in row: "1" in section name: "Customers"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
@@ -206,10 +204,9 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
 
   @DNBPLATMIG-3007
     @DNBPLATMIG-1012
-  Scenario Outline: [AC S2] Accounts-CDD Case is getting submitted to Altinn with empty Account Roles when Accounts are linked
+  Scenario Outline: [AC S2][DNBPLATMIG-3007][DNBPLATMIG-1012] Accounts-CDD Case is getting submitted to Altinn with empty Account Roles when Accounts are linked
   to a Case in 'Altinn Review' status
-    And I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "HILAL MUSA"
     And I store value in field: " CUSTOMER_NAME" in row: "1" in section name: "Customers"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
@@ -251,10 +248,9 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
 
   @DNBPLATMIG-3007
     @DNBPLATMIG-1012
-  Scenario Outline: [AC S2] Accounts-WLM Case is getting submitted to Altinn with empty Account Roles when Accounts are linked
+  Scenario Outline: [AC S2][DNBPLATMIG-3007][DNBPLATMIG-1012] Accounts-WLM Case is getting submitted to Altinn with empty Account Roles when Accounts are linked
   to a Case in 'Altinn Review' status
-    And I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I create new Case with narrativeCase: "Test", type: "<domain>", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "HILAL MUSA"
     And I store value in field: " CUSTOMER_NAME" in row: "1" in section name: "Customers"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"

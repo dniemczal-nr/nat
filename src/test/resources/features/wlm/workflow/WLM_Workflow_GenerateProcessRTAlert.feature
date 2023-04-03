@@ -3,7 +3,7 @@
 @wlm
 @P2
 @GenerateWLMAlerts
-Feature: [WLM][P2] Workflow - Generate and process single WLM RT alerts
+Feature: [WLM][P2][DNBPLATMIG-34] Workflow - Generate and process single WLM RT alerts
 
   Background:
     Given I open environment

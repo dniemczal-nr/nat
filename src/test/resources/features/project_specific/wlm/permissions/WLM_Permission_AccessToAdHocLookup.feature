@@ -3,15 +3,14 @@
 @P2
 @S13
 @WLM_AccessToAdhocLookup
-Feature: [WLM][P2] Permission - Access to AdHoc lookup
+Feature: [WLM][P2][DNBPLATMIG-4638] Permission - Access to AdHoc lookup
 
   Background:
     Given I open environment
     When I log into application by login: "test_lookup" and password: "Password1"
 
-  @DNBPLATMIG-4638
     @DNBPLATMIG-4638_1
-  Scenario Outline: [AC S13] Access to AdHoc lookup - validating pages
+  Scenario Outline: [AC S13] Validating pages
     When I select menu option: "<menuPath>" to call screen
     Then I see page with title: "<pageTitle>"
     And I see following values in dropdown field
@@ -40,7 +39,7 @@ Feature: [WLM][P2] Permission - Access to AdHoc lookup
       | Watchlist Manager->Processing->Single Lookup | Single Lookup |
 
   @DNBPLATMIG-4638_2
-  Scenario Outline: [AC S13] Access to AdHoc lookup - generating alert
+  Scenario Outline: [AC S13] Generating alert
     When I select menu option: "Watchlist Manager->Ad hoc Lookup" to call screen
     And I select value: "<alertSort>" from dropdown list: "DS_ID"
     And I click button with label: "Change"
@@ -60,7 +59,7 @@ Feature: [WLM][P2] Permission - Access to AdHoc lookup
       | SWIFT_US  | REVOLUTIONARY ORGANIZATION 17 | REVOLUTIONARY ORGANIZATION 17 | REVOLUTIONARY ORGANIZATION 17 | 50_na      | 50b        | 50l        |
 
   @DNBPLATMIG-4638_3
-  Scenario Outline: [AC S13] Access to AdHoc lookup - Alert validation
+  Scenario Outline: [AC S13] Alert validation
     When I go to Alert with id: "WSS*"
     Then I see following values in field
       | VALUE    | FIELD NAME   |

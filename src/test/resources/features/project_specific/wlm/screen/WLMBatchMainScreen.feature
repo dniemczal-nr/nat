@@ -11,7 +11,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
   @DNBPLATMIG-3046
   @DNBPLATMIG-1256
   @DNBPLATMIG-3102
-  Scenario: [AC S1][AC S3] WLM Open Alert Assign To Me button is not working properly - status remain NEW
+  Scenario: [AC S1][AC S3][DNBPLATMIG-3046][DNBPLATMIG-1256][DNBPLATMIG-3102] WLM Open Alert Assign To Me button is not working properly - status remain NEW
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "WLM Alerts CDD/ODD"
     And I enter value: "New" to filter field: "Status"
@@ -96,8 +96,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
 
   @DNBPLATMIG-1202
   @DNBPLATMIG-1207
-  Scenario: Check counters in WLM Batch Alert main screen.
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1202][DNBPLATMIG-1207] Check counters in WLM Batch Alert main screen.
     When I log into application by login: "wlm_batch_workflow" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -119,7 +118,6 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     When I run test for following jira stories: "DNBPLATMIG-1209,DNBPLATMIG-1238"
     And I store numeric value from tab with part of the label: "for Alert"
     And I logout from application
-    Then I am on login page
 
 #  @DNBPLATMIG-1205
 #  Scenario: Count on BO relations tab
@@ -186,8 +184,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
 
   @DNBPLATMIG-2056
     @DNBPLATMIG-1757
-  Scenario Outline: Exclude button should be visible in WLM Batch alert detail page for Investigator user
-    Then I am on login page
+  Scenario Outline: [DNBPLATMIG-2056][DNBPLATMIG-1757] Exclude button should be visible in WLM Batch alert detail page for Investigator user
     When I log into application by login: "<user>" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -234,7 +231,6 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I click button with label: "Exclude"
     And I see success containing message: "Workflow action completed"
     And I logout from application
-    Then I am on login page
 
     Examples:
       | user                         | user2                          |
@@ -248,7 +244,8 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
   @DNBPLATMIG-2722
   @DNBPLATMIG-3067
   @DNBPLATMIG-3087
-  Scenario: [AC S2] Relationship in PEP relationship evaluation tab on WLM alert details page
+  Scenario: [AC S2][DNBPLATMIG-2653][DNBPLATMIG-2254][DNBPLATMIG-1341][DNBPLATMIG-2246][DNBPLATMIG-2722][DNBPLATMIG-3067][DNBPLATMIG-3087]
+  Relationship in PEP relationship evaluation tab on WLM alert details page
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -328,7 +325,6 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     Then I see value: "[CUSTOMER_SOURCE_REF_ID]" in field: "CUSTOMER2_SRC_ID" in row: "1" in section id: "DNB_Customer_ActiveRelations_interactiveListTable"
     And I clear step specific jiras
     Then I logout from application
-    Then I am on login page
 
 
 

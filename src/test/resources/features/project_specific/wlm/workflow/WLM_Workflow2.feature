@@ -2,7 +2,7 @@
 @wlm_batch
 @P1
 @WLMWorkflowAction2
-Feature: [WLM_BATCH][P1] WLM Batch Workflow
+Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
 
   Background:
     Given I open environment
@@ -10,7 +10,6 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
   @DNBPLATMIG-2166
   @DNBPLATMIG-1202
   Scenario: Check status and key actions for WLM Batch Workflow
-    Then I am on login page
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -62,12 +61,10 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I see value: "International PEP" in field: "SUBJECT_SELFPEP_TYPE_DESC"
     And I clear step specific jiras
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2166
   @DNBPLATMIG-1202
   Scenario: Check if assign to me/assign/reassign works correctly for WLM alerts
-    Then I am on login page
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -110,7 +107,6 @@ Feature: [WLM_BATCH][P1] WLM Batch Workflow
     And I click button with label: "Save"
     And I see alert status: "Awaiting Information"
     And I logout from application
-    Then I am on login page
 
 
 

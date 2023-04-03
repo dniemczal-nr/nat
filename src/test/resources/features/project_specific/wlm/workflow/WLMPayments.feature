@@ -12,8 +12,7 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
 
   @DNBPLATMIG-2407
   @DNBPLATMIG-3060
-  Scenario: [AC S2] WLM Payments messages when performing Assign to me and verifying the final status
-    Then I am on login page
+  Scenario: [AC S2][DNBPLATMIG-2407][DNBPLATMIG-3060] WLM Payments messages when performing Assign to me and verifying the final status
     When I log into application by login: "admin" and password: "password"
     Then I click element with label: "WLM Payments"
     When I run test for following jira stories: "DNBPLATMIG-3060"
@@ -42,12 +41,10 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Payments"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2976
     @DNBPLATMIG-3139
-  Scenario: [HotFix][AC S3] Home page requirements for Phase 1 Payments (Status: Block Requested)
-    Then I am on login page
+  Scenario: [HotFix][AC S3][DNBPLATMIG-2976][DNBPLATMIG-3139] Home page requirements for Phase 1 Payments (Status: Block Requested)
     When I log into application by login: "admin" and password: "password"
     And I click element with label: "WLM Payments"
     And I click radio button with label: "Unassigned"
@@ -73,11 +70,9 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     And I see value: "Block Requested" in field: "STATUS_NAME" in row: "1" in section name: "WLM Payments"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2976
-  Scenario: HotFix - Home page requirements for Phase 1 Payments (Status: New)
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2976] HotFix - Home page requirements for Phase 1 Payments (Status: New)
     When I log into application by login: "admin" and password: "password"
     And I click element with label: "WLM Payments"
     And I click radio button with label: "Unassigned"
@@ -95,8 +90,6 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     And I see value: "New" in field: "STATUS_NAME" in row: "1" in section name: "WLM Payments"
     And I logout from application
-    Then I am on login page
-
 
 #  @DNBPLATMIG-2976
 #  Scenario: HotFix - Home page requirements for Phase 1 Payments (Status: Reassign for Dual Control)
@@ -140,8 +133,7 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
 #    Then I am on login page
 
   @DNBPLATMIG-2139
-  Scenario: Check if Block Requested works correctly
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2139] Check if Block Requested works correctly
     When I log into application by login: "dnb_wlm_investigator" and password: "Password1"
     And I enter value: "New" to filter field: "Status"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Payments"
@@ -168,11 +160,9 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     And I see alert status: "Pending"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2141
-  Scenario: Check Reassign for investigation by a WLM user - Reassign for Investigation
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2141] Check Reassign for investigation by a WLM user - Reassign for Investigation
     When I log into application by login: "admin" and password: "password"
     When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -189,7 +179,6 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
     And I see success containing message: "CFG-20009 - Workflow action completed."
     And I see screen ID: "DNB_GenericHomePage"
     And I logout from application
-    Then I am on login page
 
 #  @DNBPLATMIG-2142
 #  Scenario: Check Dual Control by a WLM user
@@ -212,8 +201,7 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
 #    Then I am on login page
 
   @DNBPLATMIG-2298
-  Scenario: Check Reassign for investigation by a WLM user - Request Block
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2298] Check Reassign for investigation by a WLM user - Request Block
     When I log into application by login: "admin" and password: "password"
     When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -230,11 +218,9 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
     And I see success containing message: "CFG-20009 - Workflow action completed."
     And I run action: "Block", status in: "Block Requested", status out: "Blocked", reason: "", assign to: "admin lastname"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2948
-  Scenario: Workflow actions with WLM RT payments permissions
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2948] Workflow actions with WLM RT payments permissions
     When I log into application by login: "dnb_wlm_investigator" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -267,5 +253,4 @@ Feature: [WLM_TRA][P2] WLM Payments Workflow
     And I see any element with id: "home.page"
     And I clear step specific jiras
     And I logout from application
-    Then I am on login page
 

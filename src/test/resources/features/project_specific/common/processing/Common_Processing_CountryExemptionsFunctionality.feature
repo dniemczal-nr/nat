@@ -3,7 +3,7 @@
 @P2
 @Common_CountryExemptionsFunctionality
 
-Feature: [COMMON][P2] Processing - Additional changes regarding Country Exemptions functionality
+Feature: [COMMON][P2][DNBPLATMIG-4604] Processing - Additional changes regarding Country Exemptions functionality
 
   Background:
     Given I open environment

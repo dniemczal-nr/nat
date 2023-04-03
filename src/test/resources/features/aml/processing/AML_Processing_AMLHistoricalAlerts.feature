@@ -2,7 +2,7 @@
 @common
 @P1
 @AMLHistoricalAlerts
-Feature: [AML][P1] Processing - AML Historical Alerts
+Feature: [AML][P1][DNBPLATMIG-931][DNBPLATMIG-3199][DNBPLATMIG-3280][DNBPLATMIG-3327] Processing - AML Historical Alerts
 
   Background:
     Given I open environment

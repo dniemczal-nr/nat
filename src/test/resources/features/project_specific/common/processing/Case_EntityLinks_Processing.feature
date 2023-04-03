@@ -2,16 +2,16 @@
 @common
 @P1
 @CaseEntityLinksProcessing
-Feature: [BASE][P1] Case Entity Links
+Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-3174
   Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed before
   Create Altinn Report)
-    When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
+    When I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "SAMI ELSSEID"
     And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "SAMI ELSSEID"
@@ -59,8 +59,7 @@ Feature: [BASE][P1] Case Entity Links
   @DNBPLATMIG-3174
   Scenario Outline: Case Entity Links - Customer removed from CDD Case but still visible in Entity link (removed before
   Create Altinn Report)
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
@@ -107,8 +106,7 @@ Feature: [BASE][P1] Case Entity Links
   @DNBPLATMIG-3174
   Scenario Outline: Case Entity Links - Customer removed from WLM Case but still visible in Entity link (removed before
   Create Altinn Report)
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
@@ -150,8 +148,7 @@ Feature: [BASE][P1] Case Entity Links
   @DNBPLATMIG-3174
   Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed after
   Create Altinn Report)
-    When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
+    When I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "SAMI ELSSEID"
     And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "SAMI ELSSEID"
@@ -206,8 +203,7 @@ Feature: [BASE][P1] Case Entity Links
   @DNBPLATMIG-3174
   Scenario Outline: Case Entity Links - Customer removed from CDD Case but still visible in Entity link (removed after
   Create Altinn Report)
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
@@ -251,8 +247,7 @@ Feature: [BASE][P1] Case Entity Links
   @DNBPLATMIG-3174
   Scenario Outline: Case Entity Links - Customer removed from Case but still visible in Entity link (removed after
   Create Altinn Report)
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to

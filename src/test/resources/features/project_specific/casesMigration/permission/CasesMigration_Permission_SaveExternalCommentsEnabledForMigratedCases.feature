@@ -3,7 +3,7 @@
 @P2
 @CasesMigration_SaveExternalCommentsEnablesForMigratedCases
 
-Feature: [CASESMIGRATION][P2] Permission - 'Save' External Comments button is Enabled for read-only users for Migrated Cases from Version 6.5
+Feature: [CASESMIGRATION][P2][DNBPLATMIG-4318] Permission - 'Save' External Comments button is Enabled for read-only users for Migrated Cases from Version 6.5
 
   Background:
     Given I open environment

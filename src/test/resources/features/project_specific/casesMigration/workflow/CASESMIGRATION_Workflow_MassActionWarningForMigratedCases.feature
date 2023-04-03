@@ -3,15 +3,14 @@
 @P2
 @CasesMigration_MassActionWarningForMigratedCases
 
-Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warning for migrated Cases
+Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should give expected Warning for migrated Cases
 
   Background:
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-4327
     @DNBPLATMIG-4327_1_AddNote
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - All Cases Page - Add Note for both variants
+  Scenario Outline: [AC S12] All Cases Page - Add Note for both variants
     When I create new Case from Customer: "92010500000" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I create new Case from Customer: "92010500000" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I create new Case from Customer: "92010500000" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway Eiendom"
@@ -34,7 +33,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_1_RestMixedLinkingCase
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - All Cases Page - Clicking rest of icons for mixed cases and Link to Current Case for both variants
+  Scenario Outline: [AC S12] All Cases Page - Clicking rest of icons for mixed cases and Link to Current Case for both variants
     When I select menu option: "My Work->My Cases->My Active Cases" to call screen
     And I click on first link in field "CASE_NAME" in section name: "My Cases"
     And I select menu option: "Group Work->All Cases" to call screen
@@ -57,7 +56,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | Link selected cases to current case | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_1_SendNotification77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - All Cases Page - Send Notification only 7.7
+  Scenario Outline: [AC S12] All Cases Page - Send Notification only 7.7
     When I select menu option: "Group Work->All Cases" to call screen
     And I select following checkboxes with identifiers in fieldnames
       | IDENTIFIER | FIELDNAME | ITERATOR |
@@ -72,7 +71,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A |
 
   @DNBPLATMIG-4327_1_SendNotification77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - All Cases Page - Send Notification only 7.7
+  Scenario Outline: [AC S12] All Cases Page - Send Notification only 7.7
     When I select menu option: "Group Work->All Cases" to call screen
     And I select following checkboxes with identifiers in fieldnames
       | IDENTIFIER | FIELDNAME | ITERATOR |
@@ -87,7 +86,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A |
 
   @DNBPLATMIG-4327_1_SendEmail77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - All Cases Page - Send Email only 7.7
+  Scenario Outline: [AC S12] All Cases Page - Send Email only 7.7
     When I select menu option: "Group Work->All Cases" to call screen
     And I select following checkboxes with identifiers in fieldnames
       | IDENTIFIER | FIELDNAME | ITERATOR |
@@ -102,7 +101,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A |
 
   @DNBPLATMIG-4327_1_CreateNewTask77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - All Cases Page - Create New Task only 7.7
+  Scenario Outline: [AC S12] All Cases Page - Create New Task only 7.7
     When I select menu option: "Group Work->All Cases" to call screen
     And I select following checkboxes with identifiers in fieldnames
       | IDENTIFIER | FIELDNAME | ITERATOR |
@@ -118,7 +117,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
 
     # False failed on first execution. Shows Workflow Action completed. Manually works fine
   @DNBPLATMIG-4327_2_AddNote
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Case Details->Related Cases - Add Note both variants
+  Scenario Outline: [AC S12] Case Details->Related Cases - Add Note both variants
     When I go to Case with name: "<baseCaseName>"
     And I click on tab with part of label: "Related Cases"
     And I select following checkboxes with identifiers in fieldnames
@@ -139,7 +138,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_2_RestMixedLinkingCase
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Case Details->Related Cases - Clicking rest of icons for mixed cases and Link to Current Case for both variants
+  Scenario Outline: [AC S12] Case Details->Related Cases - Clicking rest of icons for mixed cases and Link to Current Case for both variants
     When I go to Case with name: "<baseCaseName>"
     And I click on tab with part of label: "Related Cases"
     And I select following checkboxes with identifiers in fieldnames
@@ -161,7 +160,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS | Link selected cases to current case | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_2_SendNotification77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Case Details->Related Cases - Send Notification only 7.7
+  Scenario Outline: [AC S12] Case Details->Related Cases - Send Notification only 7.7
     When I go to Case with name: "<baseCaseName>"
     And I click on tab with part of label: "Related Cases"
     And I select following checkboxes with identifiers in fieldnames
@@ -177,7 +176,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS |
 
   @DNBPLATMIG-4327_2_SendEmail77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Case Details->Related Cases - Send Email only 7.7
+  Scenario Outline: [AC S12] Case Details->Related Cases - Send Email only 7.7
     When I go to Case with name: "<baseCaseName>"
     And I click on tab with part of label: "Related Cases"
     And I select following checkboxes with identifiers in fieldnames
@@ -193,7 +192,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS |
 
   @DNBPLATMIG-4327_2_CreateNewTask77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Case Details->Related Cases - Create New Task only 7.7
+  Scenario Outline: [AC S12] Case Details->Related Cases - Create New Task only 7.7
     When I go to Case with name: "<baseCaseName>"
     And I click on tab with part of label: "Related Cases"
     And I select following checkboxes with identifiers in fieldnames
@@ -210,7 +209,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
 
     # False failed on second execution. Shows One of the selected Cases is a Migrated Case. Manually works fine
   @DNBPLATMIG-4327_3_AddNote
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Case Details->Entities->Related Cases - Add Note both variants
+  Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Add Note both variants
     When I go to Case with name: "<baseCaseName>"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
@@ -232,7 +231,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_3_RestMixedLinkingCase
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Case Details->Entities->Related Cases - Clicking rest of icons for mixed cases and Link to Current Case for both variants
+  Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Clicking rest of icons for mixed cases and Link to Current Case for both variants
     When I go to Case with name: "<baseCaseName>"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
@@ -255,7 +254,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS | Link selected cases to current case | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_3_SendNotification77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Case Details->Entities->Related Cases - Send Notification only 7.7
+  Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Send Notification only 7.7
     When I go to Case with name: "<baseCaseName>"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
@@ -272,7 +271,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS |
 
   @DNBPLATMIG-4327_3_SendEmail77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Case Details->Entities->Related Cases - Send Email only 7.7
+  Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Send Email only 7.7
     When I go to Case with name: "<baseCaseName>"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
@@ -289,7 +288,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS |
 
   @DNBPLATMIG-4327_3_CreateNewTask77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Case Details->Entities->Related Cases - Create New Task only 7.7
+  Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Create New Task only 7.7
     When I go to Case with name: "<baseCaseName>"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
@@ -306,7 +305,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS |
 
   @DNBPLATMIG-4327_4_AddNote
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Alert->Entities->Related Cases - Add Note both variants
+  Scenario Outline: [AC S12] Alert->Entities->Related Cases - Add Note both variants
     When I create "AML" alert on customer with id: "92010500000"
     And I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
@@ -329,7 +328,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | 92010500000 | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_4_RestMixedLinkingCase
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Alert->Entities->Related Cases - Clicking rest of icons for mixed cases and Link to Current Case for both variants
+  Scenario Outline: [AC S12] Alert->Entities->Related Cases - Clicking rest of icons for mixed cases and Link to Current Case for both variants
     When I select menu option: "My Work->My Cases->My Active Cases" to call screen
     And I click on first link in field "CASE_NAME" in section name: "My Cases"
     And I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
@@ -354,7 +353,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | 92010500000 | Link selected cases to current case | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_4_SendNotification77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Alert->Entities->Related Cases - Send Notification only 7.7
+  Scenario Outline: [AC S12] Alert->Entities->Related Cases - Send Notification only 7.7
     When I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
@@ -371,7 +370,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | 92010500000 |
 
   @DNBPLATMIG-4327_4_SendEmail77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Alert->Entities->Related Cases - Send Email only 7.7
+  Scenario Outline: [AC S12] Alert->Entities->Related Cases - Send Email only 7.7
     When I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
@@ -388,7 +387,7 @@ Feature: [CasesMigration][P2] Workflow - Mass Actions should give expected Warni
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | 92010500000 |
 
   @DNBPLATMIG-4327_4_CreateNewTask77
-  Scenario Outline: [AC S12] Mass Actions should give expected Warning for migrated Cases - Alert->Entities->Related Cases - Create New Task only 7.7
+  Scenario Outline: [AC S12] Alert->Entities->Related Cases - Create New Task only 7.7
     When I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"

@@ -154,7 +154,7 @@ Feature: [WLM][P3] Home page configuration
 #    Then I am on login page
 
   @DNBPLATMIG-316
-  Scenario:  Blocked alerts should not be shown on the homepage
+  Scenario: [DNBPLATMIG-316] Blocked alerts should not be shown on the homepage
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I set variable: "MESSAGE_ID" with value: "AT#T#2019#HomePage_BlockedAlert"
@@ -172,7 +172,7 @@ Feature: [WLM][P3] Home page configuration
     Then I am on login page
 
   @DNBPLATMIG-316
-  Scenario:  Released alerts should not be shown on the homepage
+  Scenario: [DNBPLATMIG-316] Released alerts should not be shown on the homepage
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I set variable: "MESSAGE_ID" with value: "AT#T#2019#HomePage_ReleasedAlert"

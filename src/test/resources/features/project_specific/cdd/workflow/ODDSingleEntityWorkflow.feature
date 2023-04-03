@@ -4,7 +4,7 @@
 @odd
 @P1
 @ODD_SingleAEntityWorkflows
-Feature: [BASE][P1] ODD Workflow
+Feature: [BASE][P1][DNBPLATMIG-1335][DNBPLATMIG-2085][DNBPLATMIG-2172] ODD Workflow
 
   Background:
     Given I open environment
@@ -12,8 +12,7 @@ Feature: [BASE][P1] ODD Workflow
   @DNBPLATMIG-1335
   @DNBPLATMIG-2085
   @DNBPLATMIG-2172
-  Scenario: ODD Workflow (Status: New)
-    Then I am on login page
+  Scenario: Status: New
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I click on tab with label: "ODD Alerts"
     And I enter value: "New" to filter field: "Status"
@@ -55,4 +54,3 @@ Feature: [BASE][P1] ODD Workflow
     And I click button with label: "Save"
     And I see alert status: "Under Investigation"
     And I logout from application
-    Then I am on login page

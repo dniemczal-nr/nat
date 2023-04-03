@@ -9,7 +9,7 @@ Feature: [CDD][P2] CDD_ODD Home Page
 
   @DNBPLATMIG-636
   @DNBPLATMIG-2089
-  Scenario: I check HomePage for CDD Alerts
+  Scenario: [DNBPLATMIG-636][DNBPLATMIG-2089] I check HomePage for CDD Alerts
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I enter value: "New" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "CDD Alerts"
@@ -36,7 +36,7 @@ Feature: [CDD][P2] CDD_ODD Home Page
 
   @DNBPLATMIG-636
   @DNBPLATMIG-2089
-  Scenario: I check HomePage for ODD Alerts
+  Scenario: [DNBPLATMIG-636][DNBPLATMIG-2089] I check HomePage for ODD Alerts
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "ODD Alerts"
     And I enter value: "New" to filter field: "Status"
@@ -67,9 +67,8 @@ Feature: [CDD][P2] CDD_ODD Home Page
     And I see warning containing message: "You are able to Close alerts only in status New or Under Investigation."
     Then I logout from application
 
-
   @DNBPLATMIG-1704
-  Scenario: mass assign in CDD/ODD homepage
+  Scenario: [DNBPLATMIG-1704] Mass assign in CDD/ODD homepage
     When I log into application by login: "admin" and password: "password"
     And I enter value: "New" to filter field: "Status"
     And I enter value: "Norway SME" to filter field: "Org. Unit"
@@ -134,31 +133,26 @@ Feature: [CDD][P2] CDD_ODD Home Page
     Then I logout from application
 
   @DNBPLATMIG-1704
-  @DNBPLATMIG-2467
-  Scenario: mass assign in CDD/ODD homepage - Assign To Me
+    @DNBPLATMIG-2467
+  Scenario Outline: [DNBPLATMIG-1704][DNBPLATMIG-2467] Mass assign in CDD/ODD homepage - Assign To Me
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
-#    CDD
-    And I click on tab with label: "CDD Alerts"
+    And I click on tab with label: "<tab>"
     And I enter value: "New" to filter field: "Status"
-    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "CDD Alerts"
-    And I click on select check box in row: "1" in section name: "CDD Alerts"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "<tab>"
+    And I click on select check box in row: "1" in section name: "<tab>"
     And I click button with label: "Assign To Me"
     And I enter value: "Under Investigation" to filter field: "Status"
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
-    And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section: "CDD Alerts"
-#    ODD
-    And I click on tab with label: "ODD Alerts"
-    And I enter value: "New" to filter field: "Status"
-    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "ODD Alerts"
-    And I click on select check box in row: "1" in section name: "ODD Alerts"
-    And I click button with label: "Assign To Me"
-    And I enter value: "Under Investigation" to filter field: "Status"
-    And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
-    And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section: "ODD Alerts"
+    And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section: "<tab>"
     Then I logout from application
 
+    Examples:
+      | tab        |
+      | CDD Alerts |
+      | ODD Alerts |
+
   @DNBPLATMIG-2033
-  Scenario: Case ID being hyperlink
+  Scenario: [DNBPLATMIG-2033] Case ID being hyperlink
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "CDD Alerts"
     And I enter value: "New" to filter field: "Status"

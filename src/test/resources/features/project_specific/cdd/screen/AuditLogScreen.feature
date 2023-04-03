@@ -6,11 +6,11 @@ Feature: [CDD][P1] Test Cases for Audit Log screen
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-1189
-  Scenario: Check if all needed sections are visible in “Audit Log” screen
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Scenario Manager - CDD->Conditions for Generating Alerts" to call screen
+  Scenario: [DNBPLATMIG-1189] Check if all needed sections are visible in “Audit Log” screen
+    When I select menu option: "Scenario Manager - CDD->Conditions for Generating Alerts" to call screen
     And I click element by id: "DNB_CDD_MatchingConditionsDNB_CDD_DeleteAlertRules_AuditLog2_spanicon"
     And I see section with name: "Search Audit Log"
     And I see section with name: "Audit Log"
@@ -74,10 +74,8 @@ Feature: [CDD][P1] Test Cases for Audit Log screen
 #    Then I am on login page
 
   @DNBPLATMIG-2724
-  Scenario: Check comments in Customer Audit Log
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I click on tab with label: "CDD Alerts"
+  Scenario: [DNBPLATMIG-2724] Check comments in Customer Audit Log
+    When I click on tab with label: "CDD Alerts"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click Key Action button with label: "Assign To Me"

@@ -2,7 +2,7 @@
 @common
 @P2
 @COMMON_DiscrepancyOnAddressDisplay
-Feature: [COMMON][P2] Screen - Discrepancy on Address display in UI on 2 different screens
+Feature: [COMMON][P2][DNBPLATMIG-3193] Screen - Discrepancy on Address display in UI on 2 different screens
 
   Background:
     Given I open environment

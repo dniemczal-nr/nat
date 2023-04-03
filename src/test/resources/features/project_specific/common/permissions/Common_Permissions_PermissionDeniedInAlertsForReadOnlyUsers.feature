@@ -3,7 +3,7 @@
 @P2
 @Common_PermissionDeniedInAlertsReadOnlyUsers
 
-Feature: [Common][P2] Permissions - Users with Read Only access to Alerts are able to see User Name in the "Last Updated By" field in "Other Details" in Group Work -> All Alerts.
+Feature: [Common][P2][DNBPLATMIG-3989] Permissions - Users with Read Only access to Alerts are able to see User Name in the "Last Updated By" field in "Other Details" in Group Work -> All Alerts.
 
   Background:
     Given I open environment

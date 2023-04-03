@@ -8,8 +8,7 @@ Feature: [BASE][P1] CDD Workflow
     Given I open environment
 
   @DNBPLATMIG-3065
-  Scenario: [AC S1] Create Case: Narrative field should be pre-populated with comment from investigator (CDD)
-    Then I am on login page
+  Scenario: [AC S1][DNBPLATMIG-3065] Create Case: Narrative field should be pre-populated with comment from investigator (CDD)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -94,8 +93,7 @@ Feature: [BASE][P1] CDD Workflow
 #    Then I am on login page
 
   @DNBPLATMIG-2138
-  Scenario: Check if Link to New Case works correctly for CDD Cases
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2138] Check if Link to New Case works correctly for CDD Cases
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -126,11 +124,9 @@ Feature: [BASE][P1] CDD Workflow
     And I clear step specific jiras
     And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2290
-  Scenario: Check if Link to Link to New Case works correctly for CDD Cases for Controller user
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2290] Check if Link to Link to New Case works correctly for CDD Cases for Controller user
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -163,11 +159,9 @@ Feature: [BASE][P1] CDD Workflow
     And I click Key Action button with label: "Assign"
     And I click button with label: "Cancel"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2847
-  Scenario: Check if Case permission only is able to see the Comments from previous Investigation tab
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2847] Check if Case permission only is able to see the Comments from previous Investigation tab
     When I log into application by login: "user_case_all_dom" and password: "Password1"
     And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
@@ -177,4 +171,3 @@ Feature: [BASE][P1] CDD Workflow
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I do not see tab with label: "Comments from previous investigations"
     And I logout from application
-    Then I am on login page

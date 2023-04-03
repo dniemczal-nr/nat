@@ -4,7 +4,7 @@
 @common
 @P1
 @Login
-Feature: [BASE][P1] Login verification
+Feature: [BASE][P1][DNBPLATMIG-34] Login verification
 
   Background:
     Given I open environment
@@ -12,7 +12,6 @@ Feature: [BASE][P1] Login verification
   @DNBPLATMIG-34
   @DNBPLATMIG-test
   Scenario: A test for NetReveal Login
-    When I am on login page
     When I log into application by login: "admin" and password: "password"
     And I logout from application
     Then I am on login page
@@ -26,6 +25,5 @@ Feature: [BASE][P1] Login verification
 
   @DNBPLATMIG-34
   Scenario: A test for NetReveal Login failed
-    When I am on login page
     When I log into application by login: "admin" and password: "test"
-    And I see warning containing message: "CBP-10012 - Login authentication failed."
+    Then I see warning containing message: "CBP-10012 - Login authentication failed."

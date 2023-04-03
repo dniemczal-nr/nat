@@ -2,7 +2,7 @@
 @common
 @P2
 @AMLHomePage
-Feature: [AML][P2] Processing - AML Investigator and Control AML Home Page
+Feature: [AML][P2][DNBPLATMIG-486][DNBPLATMIG-198] Processing - AML Investigator and Control AML Home Page
 
   Background:
     Given I open environment

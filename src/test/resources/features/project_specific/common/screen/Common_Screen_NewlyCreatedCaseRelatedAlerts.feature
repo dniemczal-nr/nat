@@ -2,7 +2,7 @@
 @common
 @P2
 @Common_NewlyCreatedCaseRelatedAlerts
-Feature: [Common][P2] Screen - Newly created 7.7 case should display related alerts
+Feature: [Common][P2][DNBPLATMIG-4107] Screen - Newly created 7.7 case should display related alerts
 
   Background:
     Given I open environment

@@ -6,13 +6,13 @@ Feature: [BASE][P2] Screen - Check All Alerts/My Active Alerts search screen
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-988
   @DNBPLATMIG-2718
   @DNBPLATMIG-3157
-  Scenario: [AC S3] Check All Alerts/My Active Alerts search screen
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
+  Scenario: [AC S3][DNBPLATMIG-988][DNBPLATMIG-2718][DNBPLATMIG-3157] Check All Alerts/My Active Alerts search screen
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
@@ -76,8 +76,7 @@ Feature: [BASE][P2] Screen - Check All Alerts/My Active Alerts search screen
     Then I am on login page
 
   @DNBPLATMIG-3169
-  Scenario: [AC S2] Error message when viewing audit log from alerts through All Alerts, My Active alerts
-    And I log into application by login: "admin" and password: "password"
+  Scenario: [AC S2][DNBPLATMIG-3169] Error message when viewing audit log from alerts through All Alerts, My Active alerts
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"

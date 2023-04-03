@@ -2,35 +2,18 @@
 @common
 @P2
 @CDD_PerformedBy
-Feature: [CDD][P2] Processing - Performed By
+Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG-3126][DNBPLATMIG-3303] Processing - Performed By
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-2418
-    @DNBPLATMIG-3125
-  @DNBPLATMIG-3279
-    @DNBPLATMIG-3126
-    @DNBPLATMIG-3303
-  Scenario: [AC S1][AC S3] Performed by in the score history should hold the right user name
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I go to Customer with id: "0101070010B"
-    And I click element with label: "CDD Risk"
-    When I run test for following jira stories: "DNBPLATMIG-1865"
-    And I see value: "View" in field: "cell_DNB_XML_Report" in row: "1" in section name: "Customer CDD Risk History"
-    And I clear step specific jiras
-    And I click button with label: "Rescore"
-    When I run test for following jira stories: "DNBPLATMIG-2962"
-    And I see element with label: "Warning: A new score will be calculated one minute after you click the submit button."
-    And I see v  @DNBPLATMIG-2418
   @DNBPLATMIG-3125
   @DNBPLATMIG-3279
   @DNBPLATMIG-3126
   @DNBPLATMIG-3303
   Scenario: [AC S1][AC S3] Performed by in the score history should hold the right user name
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "0101070010B"
     And I click element with label: "CDD Risk"
     When I run test for following jira stories: "DNBPLATMIG-1865"

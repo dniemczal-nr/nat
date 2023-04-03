@@ -8,8 +8,8 @@ Feature: [COMMON][P2] Permissions - Change in Org structure for Markets
   Background:
     Given I open environment
 
-    @DNBPLATMIG-4595_1
-  Scenario Outline: [AC S13] Change in Org structure for Markets - only one value selected in dropdown Organization Unit
+  @DNBPLATMIG-4595_1
+  Scenario Outline: [AC S13][DNBPLATMIG-4595] Only one value selected in dropdown Organization Unit
     When I log into application by login: "<user>" and password: "<password>"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I open section with text: "Supplementary Attributes" if it is not opened
@@ -27,7 +27,8 @@ Feature: [COMMON][P2] Permissions - Change in Org structure for Markets
       | test_norway  | Password1 | Norway Markets |
 
   @DNBPLATMIG-4595_2
-  Scenario: [AC S13] Change in Org structure for Markets - all values (empty field) selected in dropdown Organization Unit
+  @DNBPLATMIG-4826_1
+  Scenario: [AC S13][DNBPLATMIG-4595][DNBPLATMIG-4826] All values (empty field) selected in dropdown Organization Unit
     When I log into application by login: "test_markets" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I enter value: "* " to text field: "ALERT_IDENTIFIER"
@@ -43,11 +44,11 @@ Feature: [COMMON][P2] Permissions - Change in Org structure for Markets
     And I logout from application
 
   @DNBPLATMIG-4595_3
-  Scenario: [AC S13] Change in Org structure for Markets - orgunits validation for creating alert
+  @DNBPLATMIG-4826_2
+  Scenario: [AC S13][DNBPLATMIG-4595][DNBPLATMIG-4826] Orgunits validation for creating alert
     When I log into application by login: "test_markets" and password: "Password1"
     And I select menu option: "My Work->My Alerts->Create Alert" to call screen
     Then I see page with title: "EIM: Create Alert"
-    And I run test for following jira stories: "DNBPLATMIG-4826"
     And I see following values in dropdown field
       | VALUE                   | DROPDOWN FIELD NAME |
       | Inactive Norway Markets | ORGUNIT_ID          |
@@ -57,9 +58,8 @@ Feature: [COMMON][P2] Permissions - Change in Org structure for Markets
       | Singapore Markets       | ORGUNIT_ID          |
       | Sweden Markets          | ORGUNIT_ID          |
       | UK Markets              | ORGUNIT_ID          |
-      | USA MINC                | ORGUNIT_ID          |
+      | MINC USA                | ORGUNIT_ID          |
       | USA Markets             | ORGUNIT_ID          |
-    And I clear step specific jiras
     And I logout from application
 
 

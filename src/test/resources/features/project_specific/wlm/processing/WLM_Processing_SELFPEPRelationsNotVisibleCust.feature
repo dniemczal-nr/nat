@@ -2,14 +2,13 @@
 @common
 @P2
 @WLM_SELFPEPRelationsCust
-Feature: [WLM][P2] Processing - SELFPEP Relations not visible on Customer details ->PEP Risk Evaluation Tab
+Feature: [WLM][P2][DNBPLATMIG-4325] Processing - SELFPEP Relations not visible on Customer details
 
   Background:
     Given I open environment
 
-  @DNBPLATMIG-4325
     @DNBPLATMIG-4325_1
-  Scenario Outline: [AC S12] SELFPEP Relations not visible on Customer details ->Scenario #1 - PEP Matches
+  Scenario Outline: [AC S12] Scenario #1 - PEP Matches
     When I log into application by login: "<user>" and password: "<password>"
     And I assign to me Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic" and go to it
     Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
@@ -36,7 +35,7 @@ Feature: [WLM][P2] Processing - SELFPEP Relations not visible on Customer detail
       | admin | password | WCR%    | 111111 | PEP Matches | Confirmed PEP list | International PEP | 1        | 1      |
 
 
-  Scenario Outline: [AC S12] SELFPEP Relations not visible on Customer details ->Scenario #1 - SELF PEP Matches
+  Scenario Outline: [AC S12] Scenario #1 - SELF PEP Matches
     When I log into application by login: "<user>" and password: "<password>"
     And I go to Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic"
     Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
@@ -64,7 +63,7 @@ Feature: [WLM][P2] Processing - SELFPEP Relations not visible on Customer detail
       | admin | password | WCR%    | 111111 | SELF PEP Matches | Confirmed Self Declared PEP list | International PEP | 1        | 3      |
 
   @DNBPLATMIG-4325_2
-  Scenario Outline: [AC S12] SELFPEP Relations not visible on Customer details ->Scenario #2 - SELF PEP Matches
+  Scenario Outline: [AC S12] Scenario #2 - SELF PEP Matches
     When I log into application by login: "<user>" and password: "<password>"
     And I assign to me Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic" and go to it
     Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
@@ -97,7 +96,7 @@ Feature: [WLM][P2] Processing - SELFPEP Relations not visible on Customer detail
       | user  | password | alertID | custID   | PEPlabel         | PEPExclList                      | Category          | rowBegin | rowEnd |
       | admin | password | WCR%    | 11111111 | SELF PEP Matches | Confirmed Self Declared PEP list | International PEP | 1        | 3      |
 
-  Scenario Outline: [AC S12] SELFPEP Relations not visible on Customer details ->Scenario #2 - PEP Matches
+  Scenario Outline: [AC S12] Scenario #2 - PEP Matches
     When I log into application by login: "<user>" and password: "<password>"
     And I go to Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic"
     Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
@@ -135,7 +134,7 @@ Feature: [WLM][P2] Processing - SELFPEP Relations not visible on Customer detail
       | admin | password | WCR%    | 11111111 | PATRICK CHINAMASA | PEP Matches | Confirmed PEP list | International PEP | 5        | 5      |
 
   @DNBPLATMIG-4325_3
-  Scenario Outline: [AC S12] SELFPEP Relations not visible on Customer details ->Scenario #3 - SELF PEP Matches
+  Scenario Outline: [AC S12] Scenario #3 - SELF PEP Matches
     When I log into application by login: "<user>" and password: "<password>"
     And I assign to me Alert with id: "<alertID>" relating customerId: "<custID>" with view: "Generic" and go to it
     Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"

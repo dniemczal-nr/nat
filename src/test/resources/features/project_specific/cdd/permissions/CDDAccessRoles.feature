@@ -6,11 +6,10 @@ Feature: [BASE][P1] CDD Access Roles
 
   Background:
     Given I open environment
-    Then I am on login page
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
-  Scenario:  CDD Case Write Access
+  Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011] CDD Case Write Access
     When I log into application by login: "user_case_all_dom" and password: "Password1"
     Then I see menu option: "My Work->Home"
     Then I see menu option: "My Work->My Cases->My Active Cases"
@@ -35,11 +34,10 @@ Feature: [BASE][P1] CDD Access Roles
     Then I see menu option: "Back Office->Search Customer Score"
     Then I see menu option: "Help->About"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
-  Scenario:  CDD Case Write Access
+  Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011] CDD Case Write Access
     When I log into application by login: "cdd_dnb" and password: "Password1"
     Then I see menu option: "Home Page"
     Then I see menu option: "Change Password"
@@ -65,11 +63,10 @@ Feature: [BASE][P1] CDD Access Roles
     Then I see menu option: "Back Office->Search Customer Score"
     Then I see menu option: "Help->About"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
-  Scenario: Permissions to Investigator Home Page: Case Lists
+  Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011] Permissions to Investigator Home Page: Case Lists
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
     Then I see section with name: "Case List"
     And I logout from application
@@ -77,18 +74,17 @@ Feature: [BASE][P1] CDD Access Roles
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
-  Scenario:  Search Cases CDD write access
+  Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011] Search Cases CDD write access
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
-  Scenario:  Key Actions for CDD Cases
+  Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011] Key Actions for CDD Cases
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
     When I create new Case with narrativeCase: "test", type: "CDD - Customer Acceptance", organizationUnit: "Norway Eiendom"
     Then I select menu option: "Group Work->All Cases" to call screen
@@ -114,14 +110,14 @@ Feature: [BASE][P1] CDD Access Roles
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
-  Scenario:  Functions
+  Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011] Functions
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
     And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
-    And I hove over icon element with id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon"
+    And I hove over element with title: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon"
     And I click button with label: "Add Note"
     And I click element by id: "EIM_CaseSummaryAddNotesEIM_PopupAddNoteCancelButton2_spanicon"
     And I click icon button with hint: "Export to CSV"
@@ -130,7 +126,7 @@ Feature: [BASE][P1] CDD Access Roles
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
-  Scenario:  Assign - CDD Write Access
+  Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011] Assign - CDD Write Access
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
@@ -157,7 +153,7 @@ Feature: [BASE][P1] CDD Access Roles
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
-  Scenario: Create Case
+  Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011] Create Case
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
@@ -173,7 +169,7 @@ Feature: [BASE][P1] CDD Access Roles
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
   @DNBPLATMIG-2650
-  Scenario: Send email, notification, Add document
+  Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011][DNBPLATMIG-2650] Send email, notification, Add document
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
@@ -216,7 +212,7 @@ Feature: [BASE][P1] CDD Access Roles
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
   @DNBPLATMIG-2878
-  Scenario: Risk Score Analysis
+  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011][DNBPLATMIG-2878] Risk Score Analysis
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
     Then I select menu option: "Back Office->Subjects->Customers" to call screen
     And I click button with label: "Clear"

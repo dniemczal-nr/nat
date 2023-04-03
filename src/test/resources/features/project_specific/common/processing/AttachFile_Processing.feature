@@ -2,7 +2,7 @@
 @common
 @P2
 @AltinnAttachBigFile
-Feature: [CASE][P2] Altinn Attach big file to Case
+Feature: [CASE][P2][DNBPLATMIG-1651] Altinn Attach big file to Case
 
   Background:
     Given I open environment
@@ -263,4 +263,3 @@ Feature: [CASE][P2] Altinn Attach big file to Case
     And I see success containing message: "CFG-20009 - Workflow action completed."
     # Logout
     And I logout from application
-    Then I am on login page

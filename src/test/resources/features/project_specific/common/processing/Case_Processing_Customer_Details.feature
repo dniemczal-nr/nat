@@ -2,7 +2,7 @@
 @common
 @P1
 @CaseNameCustomerDetails
-Feature: [BASE][P1] Admin Permissions
+Feature: [BASE][P1][DNBPLATMIG-3002] Admin Permissions
 
   Background:
     Given I open environment

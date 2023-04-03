@@ -2,7 +2,7 @@
 @common
 @P2
 @WLM_DuplicatedFieldsSwiftISO
-Feature: [WLM][P2] Screen - Two new fields related to Swift ISO
+Feature: [WLM][P2][DNBPLATMIG-3983] Screen - Two new fields related to Swift ISO
 
   Background:
     Given I open environment

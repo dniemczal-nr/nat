@@ -8,9 +8,8 @@ Feature: Alert Users Permissions
     Given I open environment
 
   @DNBPLATMIG-3341
-  Scenario Outline: [AC S7][INTERNAL] Read Only Alert user is able to see user name in fields: Assigned To, Last
-  Updated By
-  and Assigned By in Alert Management (AML)
+  Scenario Outline: [AC S7][INTERNAL][DNBPLATMIG-3341] Read Only Alert user is able to see user name in fields: Assigned To, Last
+  Updated By and Assigned By in Alert Management (AML)
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I create new Alert with alertDescription: "Test data", type: "<domain>", organizationUnit: "Norway Markets", score: "95"
     And I store value in field: "ALERT_IDENTIFIER"
@@ -35,7 +34,7 @@ Feature: Alert Users Permissions
       | AML - Manual              | aml_readonly |
 
   @DNBPLATMIG-3341
-  Scenario: [AC S7][INTERNAL] Read Only Alert user is able to see user name in fields: Assigned To, Last Updated By
+  Scenario: [AC S7][INTERNAL][DNBPLATMIG-3341] Read Only Alert user is able to see user name in fields: Assigned To, Last Updated By
   and Assigned By in Alert Management (ODD)
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I create new ODD Alert with alertDescription: "Test data", organizationUnit: "Norway Markets", score: "95"
@@ -53,11 +52,9 @@ Feature: Alert Users Permissions
     And I see value: "Permission denied" in field: "fieldspan_CDD_LastUpdatedBy"
     And I see value: "Permission denied" in field: "fieldspan_EIM_SMAlertSummaryAssignedBy"
     And I logout from application
-    Then I am on login page
-
 
   @DNBPLATMIG-3341
-  Scenario: [AC S7][INTERNAL] Read Only Alert user is able to see user name in fields: Assigned To, Last Updated By and
+  Scenario: [AC S7][INTERNAL][DNBPLATMIG-3341] Read Only Alert user is able to see user name in fields: Assigned To, Last Updated By and
   Assigned By in Alert Management (CDD)
     When I log into application by login: "cdd_readonly" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -81,7 +78,7 @@ Feature: Alert Users Permissions
     Then I am on login page
 
   @DNBPLATMIG-3341
-  Scenario: [AC S7][INTERNAL] Read Only Alert user is able to see user name in fields: Assigned To, Last Updated By and
+  Scenario: [AC S7][INTERNAL][DNBPLATMIG-3341] Read Only Alert user is able to see user name in fields: Assigned To, Last Updated By and
   Assigned By in Alert Management (WLM)
     When I log into application by login: "testuser_wlm_readonly" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -100,10 +97,9 @@ Feature: Alert Users Permissions
     And I see value: "Permission denied" in field: "fieldspan_WLM_assignedBy_Name_v47"
     And I see value: "Permission denied" in field: "fieldspan_WLM_Alert_LastUpdatedBy_v47"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-3429
-  Scenario: [AC S7] Searching by top domain on All Alerts/My Active Alerts screens is not working
+  Scenario: [AC S7][DNBPLATMIG-3429] Searching by top domain on All Alerts/My Active Alerts screens is not working
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -197,4 +193,3 @@ Feature: Alert Users Permissions
       | CDD - ODD                 | DOMAIN_ID |
       | ODD - Employee            | DOMAIN_ID |
     And I logout from application
-    Then I am on login page

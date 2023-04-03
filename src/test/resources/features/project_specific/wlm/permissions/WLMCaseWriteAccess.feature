@@ -2,11 +2,10 @@
 @common
 @P1
 @WriteAccessAlertPermissionWLM
-Feature: [BASE][P1] Write Access Alert Permissions WLM
+Feature: [BASE][P1][DNBPLATMIG-2358] Write Access Alert Permissions WLM
 
   Background:
     Given I open environment
-    Then I am on login page
 
   @DNBPLATMIG-2358
   Scenario: Norwegian groups: WLM Case Write Access
@@ -19,4 +18,3 @@ Feature: [BASE][P1] Write Access Alert Permissions WLM
     And I click button with label: "Save"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Activities"
     And I logout from application
-    Then I am on login page

@@ -2,14 +2,13 @@
 @common
 @P2
 @CaseScreenActiveInactiveStatuses
-Feature: [BAU][P2] Case Screen
+Feature: [BAU][P2][DNBES-16] Case Screen
 
   Background:
     Given I open environment
 
   @DNBES-16
-  Scenario: Case Screen - The Change Case Type and Change Reported By buttons must be active, but inactive when status is Altinn Accepted and Closed
-    Then I am on login page
+  Scenario: The Change Case Type and Change Reported By buttons must be active, but inactive when status is Altinn Accepted and Closed
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Denmark LC"
     And I link Case to New Customer as Main Subject with customerName: "* "

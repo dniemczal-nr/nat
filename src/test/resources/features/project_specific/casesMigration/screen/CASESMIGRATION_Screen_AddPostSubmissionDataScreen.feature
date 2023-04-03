@@ -2,7 +2,7 @@
 @common
 @P2
 @CM_AddPostSubmissionDataScreen
-Feature: [CASESMIGRATION][P2] Screen - Add Post Submission Data screen - the current list of Decision Okokrim should be displayed
+Feature: [CASESMIGRATION][P2][DNBPLATMIG-4424] Screen - Add Post Submission Data screen - the current list of Decision Okokrim should be displayed
 
   Background:
     Given I open environment
@@ -10,7 +10,7 @@ Feature: [CASESMIGRATION][P2] Screen - Add Post Submission Data screen - the cur
     # wait for DNBPLATMIG-4603 to be in QA
 
   @DNBPLATMIG-4424_1
-  Scenario Outline: [AC S12] Add Post Submission Data screen - the current list of Decision Okokrim should be displayed - Maintain Legal Altinn Values Page
+  Scenario Outline: [AC S12] Maintain Legal Altinn Values Page
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Altinn->Legal Values" to call screen
     And I see page with title: "Maintain Legal Altinn Values"
@@ -43,7 +43,7 @@ Feature: [CASESMIGRATION][P2] Screen - Add Post Submission Data screen - the cur
       | Decision Økokrim | Test new value |
 
   @DNBPLATMIG-4424_2
-  Scenario Outline: [AC S12] Add Post Submission Data screen - the current list of Decision Okokrim should be displayed - Add Post Submission Data
+  Scenario Outline: [AC S12] Add Post Submission Data
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I go to Case with name: "(H)%" and status: "Altinn Accepted"
     And I click on tab with label: "Add"

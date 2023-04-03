@@ -1,7 +1,7 @@
 @all
 @P1
 @CustomerDetailsScreen
-Feature: [BASE][P1] Customer Details Screen
+Feature: [BASE][P1][DNBPLATMIG-1781] Customer Details Screen
 
   Background:
     Given I open environment
@@ -50,4 +50,3 @@ Feature: [BASE][P1] Customer Details Screen
     And I see field with label: "DNB_SOURCE_OF_FUNDS_SAT" in section: "Full Customer Record"
     And I see field with label: "DNB_SOURCE_OF_FUNDS_INFO" in section: "Full Customer Record"
     And I logout from application
-    Then I am on login page

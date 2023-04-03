@@ -8,7 +8,7 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
     Given I open environment
 
   @DNBPLATMIG-1995
-  Scenario:  ODD ReadOnly
+  Scenario: [DNBPLATMIG-1995] ODD ReadOnly
     When I log into application by login: "testuser_oddreadonly" and password: "Password1"
     Then I see menu option: "Logout"
     Then I see menu option: "Group Work->All Alerts"
@@ -23,63 +23,35 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
     Then I see menu option: "Back Office->Search Customer Score"
     Then I see menu option: "Help->About"
     And I select menu option: "Logout" to call screen
-#    And I logout from application
-    Then I am on login page
+    And I logout from application
 
   @DNBPLATMIG-1995
-  Scenario: Test for Home Page: DNB_WLM_HomePage
-    Then I am on login page
+    @DNBPLATMIG-2038
+  Scenario Outline: [DNBPLATMIG-1995][DNBPLATMIG-2038] Test for Home Page
     And I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Users" to call screen
     And I enter value: "testuser_oddreadonly" to filter field: "Login"
     And I click on link in row: "1" in field "LOGIN" in section name: "Users"
     And I click on tab with label: "Details"
-    And I select value: "DNB_WLM_HomePage" from dropdown list with name: "HOME_PAGE_ID"
+    And I select value: "<homePage>" from dropdown list with name: "HOME_PAGE_ID"
     And I click button with label: "Save"
     And I logout from application
     Then I am on login page
-    And I log into application by login: "testuser_oddreadonly" and password: "Password1"
+    And I log into application by login: "<secondUser>" and password: "<secondUserPass>"
     And I see warning containing message: "Your privileges do not allow you to view this screen."
     And I logout from application
-    Then I am on login page
+
+    Examples:
+      | homePage                 | secondUser           | secondUserPass |
+      | DNB_WLM_HomePage         | testuser_oddreadonly | Password1      |
+      | DNB_WLM_HomePage         | cdd_readonly         | Password1      |
+      | DNB_GenericHomePage      | testuser_oddreadonly | Password1      |
+      | DNB_GenericHomePage      | cdd_readonly         | Password1      |
+      | DNB_InvestigatorHomePage | testuser_oddreadonly | Password1      |
+      | DNB_InvestigatorHomePage | cdd_readonly         | Password1      |
 
   @DNBPLATMIG-1995
-  Scenario: Test for Home Page: DNB_GenericHomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
-    And I enter value: "testuser_oddreadonly" to filter field: "Login"
-    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
-    And I click on tab with label: "Details"
-    And I select value: "DNB_GenericHomePage" from dropdown list with name: "HOME_PAGE_ID"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-    And I log into application by login: "testuser_oddreadonly" and password: "Password1"
-    And I see warning containing message: "Your privileges do not allow you to view this screen."
-    And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-1995
-  Scenario: Test for Home Page: DNB_InvestigatorHomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
-    And I enter value: "testuser_oddreadonly" to filter field: "Login"
-    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
-    And I click on tab with label: "Details"
-    And I select value: "DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-    And I log into application by login: "testuser_oddreadonly" and password: "Password1"
-    And I see warning containing message: "Your privileges do not allow you to view this screen."
-    And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-1995
-  Scenario: Test for invisibility of key actions in any Alert
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1995] Test for invisibility of key actions in any Alert
     And I log into application by login: "testuser_oddreadonly" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
@@ -88,13 +60,11 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I do not see any key actions
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1995
   @DNBPLATMIG-2146
   @DNBPLATMIG-2777
-  Scenario: Test for no functionality for Cases and Alerts
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1995][DNBPLATMIG-2146][DNBPLATMIG-2777] Test for no functionality for Cases and Alerts
     And I log into application by login: "testuser_casereadonly" and password: "Password1"
     And I select menu option: "Back Office->Subjects->Customers" to call screen
     And I do not see icon button with hint: "Link customer(s) to an existing case"
@@ -121,8 +91,7 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
 
   @DNBPLATMIG-2038
   @DNBPLATMIG-2146
-  Scenario:  Test for no Cases screen in navigation
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2038][DNBPLATMIG-2146] Test for no Cases screen in navigation
     And I log into application by login: "cdd_readonly" and password: "Password1"
     Then I see menu option: "Group Work->All Alerts"
     Then I see menu option: "Group Work->All Minor Groups"
@@ -136,29 +105,10 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
     Then I see menu option: "Back Office->Search Customer Score"
     Then I see menu option: "Help->About"
     And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-2038
-  Scenario: Test for Home Page: DNB_WLM_HomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
-    And I enter value: "cdd_readonly" to filter field: "Login"
-    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
-    And I click on tab with label: "Details"
-    And I select value: "DNB_WLM_HomePage" from dropdown list with name: "HOME_PAGE_ID"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-    And I log into application by login: "cdd_readonly" and password: "Password1"
-    And I see warning containing message: "Your privileges do not allow you to view this screen."
-    And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2968
-  Scenario: Test for Employee domain only
-    Then I am on login page
-    And I log into application by login: "employee" and password: "Password1"
+  Scenario: [DNBPLATMIG-2968] Test for Employee domain only
+    Then I log into application by login: "employee" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -188,83 +138,28 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
       | WLM - Employee          | DOMAIN_ID           |
     And I do not see menu option: "Dashboards"
     And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-2038
-  Scenario: Test for Home Page: DNB_GenericHomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
-    And I enter value: "cdd_readonly" to filter field: "Login"
-    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
-    And I click on tab with label: "Details"
-    And I select value: "DNB_GenericHomePage" from dropdown list with name: "HOME_PAGE_ID"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-    And I log into application by login: "cdd_readonly" and password: "Password1"
-    And I see warning containing message: "Your privileges do not allow you to view this screen."
-    And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-2038
-  Scenario: Test for Home Page: DNB_InvestigatorHomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
-    And I enter value: "cdd_readonly" to filter field: "Login"
-    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
-    And I click on tab with label: "Details"
-    And I select value: "DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-    And I log into application by login: "cdd_readonly" and password: "Password1"
-    And I see warning containing message: "Your privileges do not allow you to view this screen."
-    And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2040
-  Scenario: Test for no functionality for Cases and Alerts
-    Then I am on login page
-    And I log into application by login: "testuser_wlmbatchreadonly" and password: "Password1"
-    And I select menu option: "Back Office->Subjects->Customers" to call screen
-    And I do not see icon button with hint: "Link customer(s) to an existing case"
-    And I do not see icon button with hint: "Create Alert on selected customer(s)"
-    And I select menu option: "Back Office->Accounts" to call screen
-    And I do not see icon button with hint: "Link selected Account(s) to an existing case"
-    And I do not see icon button with hint: "Create Alert on selected account(s)"
-    And I select menu option: "Back Office->Transactions" to call screen
-    And I do not see icon button with hint: "Link selected Transaction(s) to an existing case"
-    And I do not see icon button with hint: "Create Alert on selected Transaction(s)"
-    And I select menu option: "Back Office->Cards" to call screen
-    And I do not see icon button with hint: "Link selected cards(s) to an existing case"
-    And I do not see icon button with hint: "Create Alert on selected cards(s)"
-    And I logout from application
+  Scenario Outline: [DNBPLATMIG-2040][DNBPLATMIG-2038][DNBPLATMIG-2146] Test for no functionality for Cases and Alerts
+    When I log into application by login: "<user>" and password: "<password>"
+    And I select menu option: "<menuOption>" to call screen
+    And I do not see icon button with hint: "<iconBtn1>"
+    And I do not see icon button with hint: "<iconBtn2>"
     Then I am on login page
 
-  @DNBPLATMIG-2038
-  @DNBPLATMIG-2146
-  Scenario: Test for no functionality for Cases and Alerts
-    Then I am on login page
-    And I log into application by login: "cdd_readonly" and password: "Password1"
-    And I select menu option: "Back Office->Subjects->Customers" to call screen
-    And I do not see icon button with hint: "Link customer(s) to an existing case"
-    And I do not see icon button with hint: "Create Alert on selected customer(s)"
-    And I select menu option: "Back Office->Accounts" to call screen
-    And I do not see icon button with hint: "Link selected Account(s) to an existing case"
-    And I do not see icon button with hint: "Create Alert on selected account(s)"
-    And I select menu option: "Back Office->Transactions" to call screen
-    And I do not see icon button with hint: "Link selected Transaction(s) to an existing case"
-    And I do not see icon button with hint: "Create Alert on selected Transaction(s)"
-    And I select menu option: "Back Office->Cards" to call screen
-    And I do not see icon button with hint: "Link selected cards(s) to an existing case"
-    And I do not see icon button with hint: "Create Alert on selected cards(s)"
-    And I logout from application
-    Then I am on login page
+    Examples:
+      | user                      | password  | menuOption                       | iconBtn1                                         | iconBtn2                                |
+      | testuser_wlmbatchreadonly | Password1 | Back Office->Subjects->Customers | Link customer(s) to an existing case             | Create Alert on selected customer(s)    |
+      | testuser_wlmbatchreadonly | Password1 | Back Office->Accounts            | Link selected Account(s) to an existing case     | Create Alert on selected account(s)     |
+      | testuser_wlmbatchreadonly | Password1 | Back Office->Transactions        | Link selected Transaction(s) to an existing case | Create Alert on selected Transaction(s) |
+      | testuser_wlmbatchreadonly | Password1 | Back Office->Cards               | Link selected cards(s) to an existing case       | Create Alert on selected cards(s)       |
+      | cdd_readonly              | Password1 | Back Office->Subjects->Customers | Link customer(s) to an existing case             | Create Alert on selected customer(s)    |
+      | cdd_readonly              | Password1 | Back Office->Accounts            | Link selected Account(s) to an existing case     | Create Alert on selected account(s)     |
+      | cdd_readonly              | Password1 | Back Office->Transactions        | Link selected Transaction(s) to an existing case | Create Alert on selected Transaction(s) |
+      | cdd_readonly              | Password1 | Back Office->Cards               | Link selected cards(s) to an existing case       | Create Alert on selected cards(s)       |
 
   @DNBPLATMIG-3119
-  Scenario: [AC S3] Change of presentation in audit log and group work-all alerts for permission read only on alerts: Name of controller/investigator to be hidden
+  Scenario: [AC S3][DNBPLATMIG-3119] Change of presentation in audit log and group work-all alerts for permission read only on alerts: Name of controller/investigator to be hidden
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -296,7 +191,7 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
     Then I am on login page
 
   @DNBPLATMIG-3119
-  Scenario Outline: [AC S3] Change of presentation in audit log and group work-all alerts for permission read only on alerts: Name of controller/investigator to be hidden
+  Scenario Outline: [AC S3][DNBPLATMIG-3119] Change of presentation in audit log and group work-all alerts for permission read only on alerts: Name of controller/investigator to be hidden
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"

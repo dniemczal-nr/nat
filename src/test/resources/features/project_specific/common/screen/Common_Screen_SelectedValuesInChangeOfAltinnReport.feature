@@ -3,7 +3,7 @@
 @P2
 @Common_SelectedValuesInChangeOfAltinnReport
 
-Feature: [Common][P2] Screen - Previously selected values are not showing as selected by default while Change Altinn Case Reason
+Feature: [Common][P2][DNBPLATMIG-3434] Screen - Previously selected values are not showing as selected by default while Change Altinn Case Reason
 
   Background:
     Given I open environment
@@ -18,7 +18,7 @@ Feature: [Common][P2] Screen - Previously selected values are not showing as sel
       | Sendt avvikling            | Sendt anbefaling FO | INTERNAL_CASE_REASON_TILTAK  |
 
   @DNBPLATMIG-3434_1
-  Scenario: [AC S12] Previously selected values are not showing as selected by default while Change Altinn Case Reason - SC3434_01 Change Altinn Case Reason
+  Scenario: [AC S12] SC3434_01 Change Altinn Case Reason
     When I hove over Key Actions
     And I click button with label: "Change Altinn Case Reason"
     Then I see following selected values in dropdown
@@ -48,7 +48,7 @@ Feature: [Common][P2] Screen - Previously selected values are not showing as sel
     And I logout from application
 
   @DNBPLATMIG-3434_2
-  Scenario: [AC S12] Previously selected values are not showing as selected by default while Change Altinn Case Reason - SC3434_02 Return for Update
+  Scenario: [AC S12] SC3434_02 Return for Update
     When I perform Return for Update key action
     And I hove over Key Actions
     And I click button with label: "Create Altinn Report"

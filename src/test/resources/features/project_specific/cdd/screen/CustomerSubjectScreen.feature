@@ -4,7 +4,7 @@
 @common
 @P2
 @CustomerSubjectScreen
-Feature: [CDD][P2] Customer Subject Screen
+Feature: [CDD][P2][DNBPLATMIG-1563][DNBPLATMIG-2095][DNBPLATMIG-3128] Customer Subject Screen
 
   Background:
     Given I open environment

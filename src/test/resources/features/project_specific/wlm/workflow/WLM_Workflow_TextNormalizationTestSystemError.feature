@@ -3,7 +3,7 @@
 @P2
 @WLM_TextNormalizationTestLinkSystemError
 
-Feature: [WLM][P2] Workflow - System Error while clicking on Text Normalization Test link
+Feature: [WLM][P2][DNBPLATMIG-4652] Workflow - System Error while clicking on Text Normalization Test link
 
   Background:
     Given I open environment

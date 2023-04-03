@@ -2,7 +2,7 @@
 @common
 @P1
 @AML_Case_Workflows
-Feature: [AML][P1] AML Case Workflow
+Feature: [AML][P1][DNBPLATMIG-2218] AML Case Workflow
 
   Background:
     Given I open environment

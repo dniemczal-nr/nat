@@ -6,13 +6,12 @@ Feature: [BAU][P2] Case Workflow
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBES-24
     @DNBPLATMIG-2989
-  Scenario Outline: [BAU] [AC S1] Case Workflow - Altinn review status case can be closed and reopened in key actions
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+  Scenario Outline: [AC S1][DNBES-24][DNBPLATMIG-2989] Altinn review status case can be closed and reopened in key actions
+    When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "%RUDD%"
     And I create Altinn Report with caseReasons: "Annet"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.AML.CASE.STATUS.ALTINN_REVIEW.ACTIONS"
@@ -50,10 +49,8 @@ Feature: [BAU][P2] Case Workflow
       | WLM - Employee            |
 
   @DNBES-17
-  Scenario: Case Workflow - The text field and reason drop down must not be mandatory in following key actions: Return for update, Closing a case, Reassigning a case, Reopening case
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+  Scenario: [DNBES-17] The text field and reason drop down must not be mandatory in following key actions: Return for update, Closing a case, Reassigning a case, Reopening case
+    When I create new Case with narrativeCase: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "%RUDD%"
     And I reassign case with username: "userek test"
     And I click AML Key Action button with label: "Close"
@@ -90,10 +87,8 @@ Feature: [BAU][P2] Case Workflow
     Then I am on login page
 
   @DNBES-17
-  Scenario: Case Workflow - The text field and reason drop down must not be mandatory in following multiple actions: Reassigning a case
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+  Scenario: [DNBES-17] The text field and reason drop down must not be mandatory in following multiple actions: Reassigning a case
+    When I create new Case with narrativeCase: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
     And I select menu option: "Group Work->All Cases" to call screen
     And I enter value: "[CASE_NAME]" to text field: "CASE_IDENTIFIER"
@@ -109,11 +104,9 @@ Feature: [BAU][P2] Case Workflow
     And I logout from application
     Then I am on login page
 
-
   @DNBES-23
-  Scenario: Case Workflow - Altinn accepted timestamp should be present
-    When I log into application by login: "admin" and password: "password"
-    And I create case with type: "AML - Suspicious Activity" and Submit to Altinn
+  Scenario: [DNBES-23] Altinn accepted timestamp should be present
+    When I create case with type: "AML - Suspicious Activity" and Submit to Altinn
     And I click element with label: "Case Details"
     And I store value in field: "STATUS_TIMESTAMP"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Altinn Status"

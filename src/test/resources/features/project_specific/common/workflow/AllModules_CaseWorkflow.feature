@@ -8,7 +8,7 @@ Feature: [AML][P1] All modules - Case workflows
     Given I open environment
 
   @DNBPLATMIG-1651
-  Scenario: WLM - Case workflows
+  Scenario: [DNBPLATMIG-1651] WLM - Case workflows
     When I log into application by login: "wlm_case" and password: "Password1"
     And I create new Case with narrativeCase: "WLM Case", type: "WLM - Sanctions & PEP", organizationUnit: "Norway Eiendom"
     And I see that active workflow item has following status: "Under Investigation"
@@ -42,7 +42,7 @@ Feature: [AML][P1] All modules - Case workflows
     Then I logout from application
 
   @DNBPLATMIG-1651
-  Scenario: CDD - Case workflows
+  Scenario: [DNBPLATMIG-1651] CDD - Case workflows
     When I log into application by login: "admin" and password: "password"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
@@ -97,7 +97,7 @@ Feature: [AML][P1] All modules - Case workflows
     Then I logout from application
 
   @DNBPLATMIG-1651
-  Scenario: ODD - Case workflows
+  Scenario: [DNBPLATMIG-1651] ODD - Case workflows
     When I log into application by login: "wlm_case" and password: "Password1"
     And I create new Case with narrativeCase: "ODD Case", type: "CDD - ODD", organizationUnit: "Norway Eiendom"
     And I see that active workflow item has following status: "Under Investigation"
@@ -124,7 +124,7 @@ Feature: [AML][P1] All modules - Case workflows
     Then I logout from application
 
   @DNBPLATMIG-1651
-  Scenario: Alerts - Case workflows
+  Scenario: [DNBPLATMIG-1651] Alerts - Case workflows
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -157,7 +157,7 @@ Feature: [AML][P1] All modules - Case workflows
     Then I logout from application
 
   @DNBPLATMIG-1651
-  Scenario: toolbar button - Create Case by toolbar button
+  Scenario: [DNBPLATMIG-1651] Toolbar button - Create Case by toolbar button
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
 #    Create AML - Suspicious Activity Case by toolbar button
@@ -179,8 +179,9 @@ Feature: [AML][P1] All modules - Case workflows
     And I see value: "WLM" in field: "DOMAIN_ID"
     Then I logout from application
 
+
   @DNBPLATMIG-2102
-  Scenario: Toolbar on investigator home page
+  Scenario: [DNBPLATMIG-2102] Toolbar on investigator home page
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I hove over icon element with id: "DNB_WLM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button_120_dd_icon"
     And I click on link with text: "AML - Manual"
@@ -188,7 +189,7 @@ Feature: [AML][P1] All modules - Case workflows
     Then I logout from application
 
   @DNBPLATMIG-3091
-  Scenario Outline: [AC S1] Reason codes for «Close Case» are not as requested for all phase 3 alerts
+  Scenario Outline: [AC S1][DNBPLATMIG-3091] Reason codes for «Close Case» are not as requested for all phase 3 alerts
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "<customer>"

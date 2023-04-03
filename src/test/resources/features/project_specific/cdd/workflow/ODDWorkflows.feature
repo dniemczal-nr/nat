@@ -8,8 +8,7 @@ Feature: [BASE][P1] ODD Workflow
     Given I open environment
 
   @DNBPLATMIG-1254
-  Scenario: ODD Workflow - Check Assign action (Status: New)
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1254] Check Assign action (Status: New)
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     Then I click on tab with label: "ODD Alerts"
     When I enter value: "New" to filter field: "Status"
@@ -46,13 +45,11 @@ Feature: [BASE][P1] ODD Workflow
     And I click on tab with label: "Alert Management"
     And I see value: "userek test" in field: "ASSIGNED_TO"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2190
-  Scenario: Check if re-open works correctly for ODD alerts
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2190] Check if re-open works correctly for ODD alerts
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
-    Then I click on tab with label: "ODD Alerts"
+    And I click on tab with label: "ODD Alerts"
     When I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I click Key Action button with label: "Close"
@@ -64,11 +61,9 @@ Feature: [BASE][P1] ODD Workflow
     And I click on tab with label: "Alert Management"
     And I see value: "aml controller" in field: "ASSIGNED_TO"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1572
-  Scenario: Check if ODD SAR Section works correctly on Homepage
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1572] Check if ODD SAR Section works correctly on Homepage
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     Then I click on tab with label: "ODD SAR flagged"
     When I enter value: "New" to filter field: "Status"
@@ -76,11 +71,9 @@ Feature: [BASE][P1] ODD Workflow
     When I enter value: "Alert_Identifier" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_AlertIdentifier_filterCell_0"
     When I enter value: "Cust_Id" to filter field: "DNB_AML_HMPG_ODD_SAR_interactiveListTable_DNB_AML_HMPG_CDD_CustomerId_filterCell_0"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2290
-  Scenario: Check if Link to Link to New Case works correctly for ODD Cases for Investigator user
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2290] Check if Link to Link to New Case works correctly for ODD Cases for Investigator user
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -110,11 +103,9 @@ Feature: [BASE][P1] ODD Workflow
     And I see case status: "Altinn Review"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_ALTINN_REVIEW.ACTIONS"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1922
-  Scenario: Updated reason codes for ODD alerts
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1922] Updated reason codes for ODD alerts
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "ODD Alerts"
     When I enter value: "New" to filter field: "Status"
@@ -127,11 +118,9 @@ Feature: [BASE][P1] ODD Workflow
     And I see value: "Red flag identified" in dropdown list with name: "REASON_CODE"
     And I click button with label: "Cancel"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2894
-  Scenario: Assign To Me action in status New for Manual ODD Employee
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2894] Assign To Me action in status New for Manual ODD Employee
     When I log into application by login: "admin" and password: "password"
     And I click icon button with hint: "Create New Alert"
     And I select value: "ODD - Employee" from dropdown list with name: "DOMAIN_ID"
@@ -142,11 +131,9 @@ Feature: [BASE][P1] ODD Workflow
     And I click button with label: "Save"
     And I do not see button with label: "Assign To Me"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2324
-  Scenario: Customer is implicated automatically on case created on ODD alert
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2324] Customer is implicated automatically on case created on ODD alert
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "ODD Alerts"
     When I enter value: "Under Investigation" to filter field: "Status"
@@ -157,13 +144,11 @@ Feature: [BASE][P1] ODD Workflow
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section name: "Customers"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2856
   @DNBPLATMIG-2745
   @DNBPLATMIG-3099
-  Scenario: [AC S2][AC S3] I check Mass Close for ODD Alerts (All Alerts)
-    Then I am on login page
+  Scenario: [AC S2][AC S3][DNBPLATMIG-2856][DNBPLATMIG-2745][DNBPLATMIG-3099] I check Mass Close for ODD Alerts (All Alerts)
     When I log into application by login: "odd_dnb" and password: "Password1"
     Then I select menu option: "Group Work->All Alerts" to call screen
 #    And I select View with name: "Generic"
@@ -227,8 +212,7 @@ Feature: [BASE][P1] ODD Workflow
     Then I logout from application
 
   @DNBPLATMIG-1878
-  Scenario: Check if assign to me mass action works correctly for ODD alerts
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1878] Check if assign to me mass action works correctly for ODD alerts
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     Then I click on tab with label: "ODD Alerts"
     When I enter value: "New" to filter field: "Status"
@@ -250,4 +234,3 @@ Feature: [BASE][P1] ODD Workflow
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I see alert status: "Under Investigation"
     And I logout from application
-    Then I am on login page

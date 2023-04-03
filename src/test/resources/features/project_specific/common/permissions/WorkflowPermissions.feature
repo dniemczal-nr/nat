@@ -2,16 +2,16 @@
 @common
 @P2
 @WorkflowPermission
-Feature: [BASE][P2] WLM Permission
+Feature: [BASE][P2][DNBPLATMIG-2468] WLM Permission - From AML analyst login, Application should through proper understandable warning for
+  Assign international unit alert to investigator user
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-2468
-  Scenario: [AC S1] WLM Permission - From AML analyst login, Application should through proper understandable  warning for
-  Assign international unit alert to investigator user. (CDD)
-    When I log into application by login: "admin" and password: "password"
-    And I create random user with firstName: "Test_CDD", lastName: "Tester", groups: "Prg-NR_Norway_SME_CDD-DNB|Prg-NR_Login-DNB"
+  Scenario: [AC S1] CDD
+    When I create random user with firstName: "Test_CDD", lastName: "Tester", groups: "Prg-NR_Norway_SME_CDD-DNB|Prg-NR_Login-DNB"
     And I go to Home Page
     And I click on tab with label: "CDD Alerts"
     And I enter value: "Norway PM" to filter field: "Org. Unit"
@@ -27,10 +27,8 @@ Feature: [BASE][P2] WLM Permission
     And I logout from application
 
   @DNBPLATMIG-2468
-  Scenario: [AC S1] WLM Permission - From AML analyst login,Application should through proper understandable  warning for
-  Assign international unit alert to investigator user. (ODD)
-    When I log into application by login: "admin" and password: "password"
-    And I create random user with firstName: "Test_ODD", lastName: "Tester", groups: "Prg-NR_Norway_SME_ODD-DNB|Prg-NR_Login-DNB"
+  Scenario: [AC S1] ODD
+    When I create random user with firstName: "Test_ODD", lastName: "Tester", groups: "Prg-NR_Norway_SME_ODD-DNB|Prg-NR_Login-DNB"
     And I go to Home Page
     And I click on tab with label: "ODD Alerts"
     And I enter value: "Singapore" to filter field: "Org. Unit"
@@ -46,10 +44,8 @@ Feature: [BASE][P2] WLM Permission
     And I logout from application
 
   @DNBPLATMIG-2468
-  Scenario: [AC S1] WLM Permission - From AML analyst login,Application should through proper understandable  warning for
-  Assign international unit alert to investigator user. (AML)
-    When I log into application by login: "admin" and password: "password"
-    And I create random user with firstName: "Test_AML", lastName: "Tester", groups: "Prg-NR_Norway_Eiendom_AML-DNB|Prg-NR_Login-DNB"
+  Scenario: [AC S1] AML
+    When I create random user with firstName: "Test_AML", lastName: "Tester", groups: "Prg-NR_Norway_Eiendom_AML-DNB|Prg-NR_Login-DNB"
     And I go to Home Page
     And I click on tab with label: "AML Alerts"
     And I enter value: "Norway LC" to filter field: "Org. Unit"
@@ -66,10 +62,8 @@ Feature: [BASE][P2] WLM Permission
 
 
   @DNBPLATMIG-2468
-  Scenario: [AC S1] WLM Permission - From AML analyst login,Application should through proper understandable  warning for
-  Assign international unit alert to investigator user. (WLM)
-    When I log into application by login: "admin" and password: "password"
-    And I create random user with firstName: "Test_WLM", lastName: "Tester", groups: "Prg-NR_Norway_SME_WLMBatch-DNB|Prg-NR_Login-DNB"
+  Scenario: [AC S1] WLM
+    When I create random user with firstName: "Test_WLM", lastName: "Tester", groups: "Prg-NR_Norway_SME_WLMBatch-DNB|Prg-NR_Login-DNB"
     And I go to Home Page
     And I click on tab with label: "WLM Batch Alerts"
     And I enter value: "WLM Norway" to filter field: "Org. Unit"

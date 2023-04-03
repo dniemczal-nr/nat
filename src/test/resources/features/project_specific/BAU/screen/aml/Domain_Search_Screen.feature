@@ -8,8 +8,7 @@ Feature: [BAU][P2] Domains Search Details
     Given I open environment
 
   @DNBES-13
-  Scenario: Domains Search Details - AML - Employee in My Active Alerts
-    Then I am on login page
+  Scenario: [DNBES-13] AML - Employee in My Active Alerts
     When I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
@@ -22,8 +21,7 @@ Feature: [BAU][P2] Domains Search Details
     And I logout from application
 
   @DNBES-13
-  Scenario: Domains Search Details - AML - Employee in All Alerts Screen
-    Then I am on login page
+  Scenario: [DNBES-13] AML - Employee in All Alerts Screen
     When I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -39,8 +37,7 @@ Feature: [BAU][P2] Domains Search Details
 
 
   @DNBES-13
-  Scenario: Domains Search Details - AML - Employee in My Active Cases
-    Then I am on login page
+  Scenario: [DNBES-13] AML - Employee in My Active Cases
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom"
     And I select menu option: "My Work->My Cases->My Active Cases" to call screen
@@ -51,8 +48,7 @@ Feature: [BAU][P2] Domains Search Details
     And I logout from application
 
   @DNBES-13
-  Scenario: Domains Search Details - AML - Employee in All Cases Screen
-    Then I am on login page
+  Scenario: [DNBES-13] AML - Employee in All Cases Screen
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom"
     And I select menu option: "Group Work->All Cases" to call screen
@@ -65,8 +61,7 @@ Feature: [BAU][P2] Domains Search Details
     And I logout from application
 
   @DNBES-13
-  Scenario: Domains Search Details - AML - Employee in My Minor Group
-    Then I am on login page
+  Scenario: [DNBES-13] AML - Employee in My Minor Group
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom"
     And I select menu option: "My Work->My Minor Groups->Create Minor Group" to call screen
@@ -82,8 +77,7 @@ Feature: [BAU][P2] Domains Search Details
     And I logout from application
 
   @DNBES-13
-  Scenario: Domains Search Details - AML - Employee in Alerts Dashboard
-    Then I am on login page
+  Scenario: [DNBES-13] AML - Employee in Alerts Dashboard
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Dashboards->Alerts dashboards->Alerts Dashboard" to call screen
     And I click button with label: "Clear"
@@ -95,8 +89,7 @@ Feature: [BAU][P2] Domains Search Details
     And I logout from application
 
   @DNBES-13
-  Scenario: Domains Search Details - AML - Employee in Cases Dashboard
-    Then I am on login page
+  Scenario: [DNBES-13] AML - Employee in Cases Dashboard
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I click button with label: "Clear"
@@ -109,8 +102,7 @@ Feature: [BAU][P2] Domains Search Details
     And I logout from application
 
   @DNBES-13
-  Scenario Outline: Domains Search Details - AML - Employee groups
-    Then I am on login page
+  Scenario Outline: [DNBES-13] AML - Employee groups
     When I log into application by login: "<user>" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "<group>" to filter field: "Group Name"
@@ -159,8 +151,7 @@ Feature: [BAU][P2] Domains Search Details
 #      | admin | Prg-NR_USA_SME_AML_Employee-DNB                |
 
   @DNBES-13
-  Scenario Outline: Domains Search Details - AML - Employee Cases groups
-    Then I am on login page
+  Scenario Outline: [DNBES-13] AML - Employee Cases groups
     When I log into application by login: "<user>" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "<group>" to filter field: "Group Name"
@@ -209,8 +200,7 @@ Feature: [BAU][P2] Domains Search Details
 #      | admin | Prg-NR_Norway_Other_Case_Employee-DNB           |
 
   @DNBES-13
-  Scenario Outline: Domains Search Details - AML - Employee Cases Read Only groups
-    Then I am on login page
+  Scenario Outline: [DNBES-13] AML - Employee Cases Read Only groups
     When I log into application by login: "<user>" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "<group>" to filter field: "Group Name"
@@ -260,8 +250,7 @@ Feature: [BAU][P2] Domains Search Details
 
   @DNBES-200
   @DNBES-296
-  Scenario: Domains Search Details - AML investigator role should not be able to create cases on Domains or Org units
-    Then I am on login page
+  Scenario: [DNBES-200][DNBES-296] AML investigator role should not be able to create cases on Domains or Org units
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I hove over element with title: "Create New Case"
     And I click element with label: "AML - Suspicious Activity"

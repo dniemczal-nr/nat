@@ -2,7 +2,7 @@
 @common
 @P2
 @CDDRiskScore
-Feature: [CDD][P2] CDD Risk Score
+Feature: [CDD][P2][DNBPLATMIG-2765][DNBPLATMIG-2018][DNBPLATMIG-3170][DNBPLATMIG-2219][DNBPLATMIG-3101] CDD Risk Score
 
   Background:
     Given I open environment
@@ -13,7 +13,6 @@ Feature: [CDD][P2] CDD Risk Score
   @DNBPLATMIG-2219
   @DNBPLATMIG-3101
   Scenario: [AC S1][AC S2][AC S3] Score is rounded off inside Alerts tab on Customer page
-    Then I am on login page
     When I log into application by login: "admin" and password: "password"
     And I enter value: "New" to filter field: "Status"
     And I enter value: "a" to filter field: "Customer Name"

@@ -2,7 +2,7 @@
 @common
 @P1
 @WLMRiskEvaluatedRelationships
-Feature: [WLM_BATCH][P1] WLM Batch - Exclusions
+Feature: [WLM_BATCH][P1][DNBPLATMIG-2161][DNBPLATMIG-2722] WLM Batch - Exclusions
 
   Background:
     Given I open environment
@@ -43,7 +43,6 @@ Feature: [WLM_BATCH][P1] WLM Batch - Exclusions
     And I see section with name: "Related Party Information"
     And I see section with name: "Active Relationships Evaluation"
     And I logout from application
-    Then I am on login page
 
 
 

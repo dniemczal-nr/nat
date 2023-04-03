@@ -2,7 +2,7 @@
 @common
 @P3
 @GroupsRolesPermissions2
-Feature: [BASE][P3] UserPermissions - ITAndGroupSecurityGroupUser
+Feature: [BASE][P3][DNBPLATMIG-34] UserPermissions - ITAndGroupSecurityGroupUser
 
   Background:
     Given I open environment

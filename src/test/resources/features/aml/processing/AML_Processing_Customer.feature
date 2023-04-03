@@ -6,15 +6,15 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-1766
   @DNBPLATMIG-2875
   @DNBPLATMIG-3118
   @DNBPLATMIG-3117
   @DNBPLATMIG-2765
-  Scenario: [AC S1][AC S3] I check Holistic Customer View
-    And I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "Test Holistic Alert 1", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
+  Scenario: [AC S1][AC S3][DNBPLATMIG-1766][DNBPLATMIG-2875][DNBPLATMIG-3118][DNBPLATMIG-3117][DNBPLATMIG-2765] I check Holistic Customer View
+    When I create new Alert with alertDescription: "Test Holistic Alert 1", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerId: "0101076079B"
     And I click on link with text: "Make Main"
     And I create new Alert with alertDescription: "Test Holistic Alert 2", type: "AML - Suspicious Activity", organizationUnit: "Denmark PB", score: "99"
@@ -161,9 +161,8 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
 
 
   @DNBPLATMIG-2875
-  Scenario: [AC S3] Alerts from multiple Org units are not populated under Alerts-All Orgs tab in Customer detail screen
-    When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "UK LC", score: "99"
+  Scenario: [AC S3][DNBPLATMIG-2875] Alerts from multiple Org units are not populated under Alerts-All Orgs tab in Customer detail screen
+    When I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "UK LC", score: "99"
     And I link Alert to New Customer as Main Subject with customerId: "123456789"
     And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Asset Management", score: "99"
     And I link Alert to New Customer as Main Subject with customerId: "123456789"

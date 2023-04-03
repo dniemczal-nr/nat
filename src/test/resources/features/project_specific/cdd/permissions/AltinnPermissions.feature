@@ -10,7 +10,7 @@ Feature: [CDD][P1] Altinn Permissions CDD and ODD
   @DNBPLATMIG-2400
   @DNBPLATMIG-2228
   @DNBPLATMIG-2150
-  Scenario: Norwegian groups: CDD Case Write Access (Altinn)
+  Scenario: [DNBPLATMIG-2400][DNBPLATMIG-2228][DNBPLATMIG-2150] Norwegian groups: CDD Case Write Access (Altinn)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -50,7 +50,7 @@ Feature: [CDD][P1] Altinn Permissions CDD and ODD
   @DNBPLATMIG-2400
   @DNBPLATMIG-2228
   @DNBPLATMIG-2150
-  Scenario: Norwegian groups: ODD Case Write Access
+  Scenario: [DNBPLATMIG-2400][DNBPLATMIG-2228][DNBPLATMIG-2150] Norwegian groups: ODD Case Write Access
     When I log into application by login: "test_nor_oddcase" and password: "Password1"
     And I create new Case with narrativeCase: "Test", type: "CDD - ODD", organizationUnit: "Norway Eiendom"
 #  I do not see button with label: "Report to Regulator"
@@ -64,7 +64,7 @@ Feature: [CDD][P1] Altinn Permissions CDD and ODD
   @DNBPLATMIG-2400
   @DNBPLATMIG-2228
   @DNBPLATMIG-2150
-  Scenario: Non Norwegian groups: ODD Case Write Access (Report to Regulator)
+  Scenario: [DNBPLATMIG-2400][DNBPLATMIG-2228][DNBPLATMIG-2150] Non Norwegian groups: ODD Case Write Access (Report to Regulator)
     When I log into application by login: "test_non_nor_oddcase" and password: "Password1"
     And I create new Case with narrativeCase: "Test", type: "CDD - ODD", organizationUnit: "Germany PB"
 #  I see button with label: "Report to Regulator"
@@ -90,7 +90,7 @@ Feature: [CDD][P1] Altinn Permissions CDD and ODD
   @DNBPLATMIG-2400
   @DNBPLATMIG-2228
   @DNBPLATMIG-2150
-  Scenario: Non Norwegian groups: ODD Case Write Access
+  Scenario: [DNBPLATMIG-2400][DNBPLATMIG-2228][DNBPLATMIG-2150] Non Norwegian groups: ODD Case Write Access
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "ODD Alerts"
     And I enter value: "New" to filter field: "Status"
@@ -123,7 +123,7 @@ Feature: [CDD][P1] Altinn Permissions CDD and ODD
 
   @DNBPLATMIG-2281
   @DNBPLATMIG-2150
-  Scenario: "Report to Regulator" should not be visible for non norwegian Org_untit
+  Scenario: [DNBPLATMIG-2281][DNBPLATMIG-2150] "Report to Regulator" should not be visible for non norwegian Org_untit
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -156,7 +156,7 @@ Feature: [CDD][P1] Altinn Permissions CDD and ODD
 
   @DNBPLATMIG-2783
   @DNBPLATMIG-2944
-  Scenario: Post submission data on case the post submission tab
+  Scenario: [DNBPLATMIG-2783][DNBPLATMIG-2944] Post submission data on case the post submission tab
     When I log into application by login: "admin" and password: "password"
     And I create case with type: "AML - Suspicious Activity" and Submit to Altinn
     Then I select menu option: "Group Work->All Cases" to call screen

@@ -6,11 +6,10 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
 
   Background:
     Given I open environment
-    Then I am on login page
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
-  Scenario:  CDD ReadOnly
+  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] CDD ReadOnly
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I see menu option: "Group Work->All Cases"
     Then I see menu option: "Group Work->All Minor Groups"
@@ -27,63 +26,29 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     Then I am on login page
 
   @DNBPLATMIG-1990
-  Scenario: Test for Home Page: DNB_WLM_HomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
+  Scenario Outline: [DNBPLATMIG-1990][DNBPLATMIG-2367][DNBPLATMIG-2011] Test for Home Page
+    When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Users" to call screen
     And I enter value: " test_user_case_cddreadonly" to filter field: "Login"
     And I click on link in row: "1" in field "LOGIN" in section name: "Users"
     And I click on tab with label: "Details"
-    And I select value: "DNB_WLM_HomePage" from dropdown list with name: "HOME_PAGE_ID"
+    And I select value: "<homePage>" from dropdown list with name: "HOME_PAGE_ID"
     And I click button with label: "Save"
     And I logout from application
     Then I am on login page
     And I log into application by login: " test_user_case_cddreadonly" and password: "Password1"
     And I see warning containing message: "Your privileges do not allow you to view this screen."
     And I logout from application
-    Then I am on login page
 
-
-  @DNBPLATMIG-1990
-  Scenario: Test for Home Page: DNB_GenericHomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
-    And I enter value: "test_user_case_cddreadonly" to filter field: "Login"
-    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
-    And I click on tab with label: "Details"
-    And I select value: "DNB_GenericHomePage" from dropdown list with name: "HOME_PAGE_ID"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-    And I log into application by login: " test_user_case_cddreadonly" and password: "Password1"
-    And I see warning containing message: "Your privileges do not allow you to view this screen."
-    And I logout from application
-    Then I am on login page
-
-
-  @DNBPLATMIG-2367
-  @DNBPLATMIG-1990
-  @DNBPLATMIG-2011
-  Scenario:  Test for Home Page: DNB_InvestigatorHomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
-    And I enter value: " test_user_case_cddreadonly" to filter field: "Login"
-    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
-    And I click on tab with label: "Details"
-    And I select value: "DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-    When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
-    Then I see warning containing message: "Your privileges do not allow you to view this screen"
-    And I logout from application
-    Then I am on login page
+    Examples:
+      | homePage                 |
+      | DNB_WLM_HomePage         |
+      | DNB_GenericHomePage      |
+      | DNB_InvestigatorHomePage |
 
   @DNBPLATMIG-3088
-    @DNBPLATMIG-2700
-  Scenario: [AC S1] Check default view page when viewing CDD historic 6.5 scores
+  @DNBPLATMIG-2700
+  Scenario: [AC S1][DNBPLATMIG-3088][DNBPLATMIG-2700] Check default view page when viewing CDD historic 6.5 scores
     When I log into application by login: "admin" and password: "password"
     Then I select menu option: "Back Office->Subjects->Customers" to call screen
     And I click button with label: "Clear"
@@ -105,18 +70,17 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
-  Scenario:  Search Cases CDD Read Only
+  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] Search Cases CDD Read Only
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
-  Scenario: CDD - Unlinking permission denied
+  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] CDD - Unlinking permission denied
     When I log into application by login: "admin" and password: "password"
 ######    Preparing Test Data
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -184,12 +148,11 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
 #    And I select Content tab in Assemble and View Case Information menu and go to: "Attached Files"
 #    And I see value: "Permission denied" in row: "1" in column with text: "Delete" in section name: "Attached Files"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-1990
   @DNBPLATMIG-2011
-  Scenario: Key Actions no permission
+  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-1990][DNBPLATMIG-2011] Key Actions no permission
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
@@ -202,7 +165,7 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
-  Scenario: CDD Case - Add Note, export to csv, Audit log
+  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] CDD Case - Add Note, export to csv, Audit log
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "CDD - Customer Acceptance", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
@@ -220,13 +183,10 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     And I see section with name: "Audit Log"
     Then I logout from application
 
-
-
-
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
   @DNBPLATMIG-1859
-  Scenario: Risc Score Analysis
+  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011][DNBPLATMIG-1859] Risk Score Analysis
     When I log into application by login: "test_user_case_cddreadonly" and password: "Password1"
     Then I select menu option: "Back Office->Subjects->Customers" to call screen
     And I click button with label: "Clear"
@@ -243,7 +203,6 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
     And I see section with name: "Historic CDD Scores"
     And I see section with name: "Historic Score Contributions"
     And I logout from application
-    Then I am on login page
 
 
 

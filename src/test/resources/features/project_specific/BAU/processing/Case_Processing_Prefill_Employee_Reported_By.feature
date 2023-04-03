@@ -2,7 +2,7 @@
 @common
 @P2
 @CasePrefillEmployeeBAU
-Feature: [BAU][P2] Case Prefill Employee
+Feature: [BAU][P2][DNBES-18] Case Prefill Employee
 
   Background:
     Given I open environment

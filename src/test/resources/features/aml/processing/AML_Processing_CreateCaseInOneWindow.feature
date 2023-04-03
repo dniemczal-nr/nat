@@ -6,13 +6,13 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-477
   @DNBPLATMIG-761
   @DNBPLATMIG-687
-  Scenario:  Create Case in one window -  Check that every basic information are include in one window "Create case" landing page (manually)
+  Scenario: [DNBPLATMIG-477][DNBPLATMIG-761][DNBPLATMIG-687] Manually
     When I run test for following jira stories: "DNBPLATMIG-392"
-    And I log into application by login: "admin" and password: "password"
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
     And I see value: "New Case" in text field: "CASE_NAME"
     When I run test for following jira stories: "DNBPLATMIG-387"
@@ -63,9 +63,8 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
 
   @DNBPLATMIG-761
   @DNBPLATMIG-477
-  Scenario:  Create Case in one window - Check that every basic information are include in one window "Create case" landing page (from an alert- toolbar button)
-    When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "Test for case", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+  Scenario: [DNBPLATMIG-761][DNBPLATMIG-477] From an alert- toolbar button
+    When I create new Alert with alertDescription: "Test for case", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I click icon button with hint: "Create New Case"
     And I see value: "New Case" in text field: "CASE_NAME"
     When I run test for following jira stories: "DNBPLATMIG-387"
@@ -110,9 +109,8 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
 
   @DNBPLATMIG-761
   @DNBPLATMIG-477
-  Scenario:  Create Case in one window - Check that every basic information are include in one window "Create case" landing page (from an alert- Link to New Case)"
-    When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "Test for case1", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+  Scenario: [DNBPLATMIG-761][DNBPLATMIG-477] From an alert- Link to New Case
+    When I create new Alert with alertDescription: "Test for case1", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I click AML Key Action button with label: "Link To New Case"
     And I see value: "New Case" in text field: "CASE_NAME"
     When I run test for following jira stories: "DNBPLATMIG-387,DNBPLATMIG-477"
@@ -158,9 +156,8 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
   @DNBPLATMIG-477
   @DNBPLATMIG-797
   @DNBPLATMIG-987
-  Scenario:  Create Case in one window - Check that every basic information are include in one window "Create case" landing page (from Customer- Create a new case on customer)"
-    When I log into application by login: "admin" and password: "password"
-    And I go to Customer with name: "PATRICK CHINAMASA"
+  Scenario: [DNBPLATMIG-761][DNBPLATMIG-477][DNBPLATMIG-797][DNBPLATMIG-987] From Customer - Create a new case on customer
+    When I go to Customer with name: "PATRICK CHINAMASA"
     And I click icon button with hint: "Create a new AML case on Customer"
     And I see value: "CHINAMASA, PATRICK" in field: "CASE_NAME"
     And I enter value: "Test test" to text field: "CASE_NARRATIVE"
@@ -207,9 +204,8 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
   @DNBPLATMIG-477
   @DNBPLATMIG-797
   @DNBPLATMIG-987
-  Scenario:  Create Case in one window - Check that every basic information are include in one window "Create case" landing page (from Customer- Link to New AML Case)"
-    When I log into application by login: "admin" and password: "password"
-    And I go to Customer with name: "ABDELGHANI MAZUTI"
+  Scenario: [DNBPLATMIG-761][DNBPLATMIG-477][DNBPLATMIG-797][DNBPLATMIG-987] From Customer- Link to New AML Case
+    When I go to Customer with name: "ABDELGHANI MAZUTI"
     And I click arrow icon button with hint: "MainActionButton" and choose text link: "Link to New AML Case"
     And I see value: "MAZUTI, ABDELGHANI" in field: "CASE_NAME"
     And I enter value: "Test test" to text field: "CASE_NARRATIVE"

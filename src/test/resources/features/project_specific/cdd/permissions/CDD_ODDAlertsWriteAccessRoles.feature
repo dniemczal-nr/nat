@@ -9,7 +9,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
 
 ########## 1986 Test Case 1 ##########
   @DNBPLATMIG-1986
-  Scenario: CDD - Test for visibility of key actions in any alert
+  Scenario: [DNBPLATMIG-1986] CDD - Test for visibility of key actions in any alert
     And I log into application by login: "cdd_dnb" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
@@ -26,7 +26,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
 
 ########## 1986 Test Case 2,3 ##########
   @DNBPLATMIG-1986
-  Scenario: CDD - Test for no functionality for Cases
+  Scenario Outline: [DNBPLATMIG-1986] CDD - Test for no functionality for Cases
     And I log into application by login: "cdd_dnb" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
@@ -37,24 +37,11 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
       | Permission denied | CASE_NAME    | 1          | Matching Alerts |
       | Permission denied | RELATED_CASE | 1          | Matching Alerts |
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    # Customers
-    And I select menu option: "Back Office->Subjects->Customers" to call screen
-    Then I do not see icon button with hint: "Link customer(s) to an existing case"
-    And I do not see icon button with hint: "Create Case on selected customer(s)"
-    And I do not see icon button with hint: "Link customer(s) to the current case"
-    Then I see icon button with hint: "Link to Current Alert"
-    # Accounts
-    And I select menu option: "Back Office->Accounts" to call screen
-    Then I do not see icon button with hint: "Link selected Account(s) to an existing case"
-    And I do not see icon button with hint: "Create Case on selected account(s)"
-    And I do not see icon button with hint: "Link selected Account(s) to the current case"
-    Then I see icon button with hint: "Link selected account(s) to the current alert"
-    # Transaction
-    And I select menu option: "Back Office->Transactions" to call screen
-    Then I do not see icon button with hint: "Link selected Transaction(s) to an existing case"
-    And I do not see icon button with hint: "Create Case on selected Transaction(s)"
-    And I do not see icon button with hint: "Link selected Transaction(s) to the current case"
-    Then I see icon button with hint: "Link transaction(s) to current alert"
+    And I select menu option: "<menuOption>" to call screen
+    Then I do not see icon button with hint: "<iconBtn1>"
+    And I do not see icon button with hint: "<iconBtn2>"
+    And I do not see icon button with hint: "<iconBtn3>"
+    Then I see icon button with hint: "<iconBtn4>"
     # Cards
     And I select menu option: "Back Office->Cards" to call screen
 #    Then Icon Button with title: "Link selected cards(s) to an existing case" is disabled
@@ -63,9 +50,18 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I logout from application
     Then I am on login page
 
+    Examples:
+      | menuOption                       | iconBtn1                                         | iconBtn2                               | iconBtn3                                         | iconBtn4                                      |
+      # Customers
+      | Back Office->Subjects->Customers | Link customer(s) to an existing case             | Create Case on selected customer(s)    | Link customer(s) to the current case             | Link to Current Alert                         |
+      # Accounts
+      | Back Office->Accounts            | Link selected Account(s) to an existing case     | Create Case on selected account(s)     | Link selected Account(s) to the current case     | Link selected account(s) to the current alert |
+      # Transaction
+      | Back Office->Transactions        | Link selected Transaction(s) to an existing case | Create Case on selected Transaction(s) | Link selected Transaction(s) to the current case | Link transaction(s) to current alert          |
+
 ########## 1997 Test Case 1 ##########
   @DNBPLATMIG-1997
-  Scenario: ODD - Test for visibility of key actions in any alert
+  Scenario: [DNBPLATMIG-1997] ODD - Test for visibility of key actions in any alert
     And I log into application by login: "odd_dnb" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
@@ -82,7 +78,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
 
 ########## 1997 Test Case 2,3 ##########
   @DNBPLATMIG-1997
-  Scenario: ODD - Test for no functionality for Cases
+  Scenario Outline: [DNBPLATMIG-1997] ODD - Test for no functionality for Cases
     And I log into application by login: "odd_dnb" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
@@ -94,24 +90,11 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
       | Permission denied | RELATED_CASE | 1          | Matching Alerts |
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     Then I do not see any element with id: "DNB_CDD_AlertRelatedCasestab"
-    # Customers
-    And I select menu option: "Back Office->Subjects->Customers" to call screen
-    Then I do not see icon button with hint: "Link customer(s) to an existing case"
-    And I do not see icon button with hint: "Create Case on selected customer(s)"
-    And I do not see icon button with hint: "Link customer(s) to the current case"
-    Then I see icon button with hint: "Link to Current Alert"
-    # Accounts
-    And I select menu option: "Back Office->Accounts" to call screen
-    Then I do not see icon button with hint: "Link selected Account(s) to an existing case"
-    And I do not see icon button with hint: "Create Case on selected account(s)"
-    And I do not see icon button with hint: "Link selected Account(s) to the current case"
-    Then I see icon button with hint: "Link selected account(s) to the current alert"
-    # Transaction
-    And I select menu option: "Back Office->Transactions" to call screen
-    Then I do not see icon button with hint: "Link selected Transaction(s) to an existing case"
-    And I do not see icon button with hint: "Create Case on selected Transaction(s)"
-    And I do not see icon button with hint: "Link selected Transaction(s) to the current case"
-    Then I see icon button with hint: "Link transaction(s) to current alert"
+    And I select menu option: "<menuOption>" to call screen
+    Then I do not see icon button with hint: "<iconBtn1>"
+    And I do not see icon button with hint: "<iconBtn2>"
+    And I do not see icon button with hint: "<iconBtn3>"
+    Then I see icon button with hint: "<iconBtn4>"
     # Cards
     And I select menu option: "Back Office->Cards" to call screen
 #    Then Icon Button with title: "Link selected cards(s) to an existing case" is disabled
@@ -120,9 +103,18 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I logout from application
     Then I am on login page
 
+    Examples:
+      | menuOption                       | iconBtn1                                         | iconBtn2                               | iconBtn3                                         | iconBtn4                                      |
+      # Customers
+      | Back Office->Subjects->Customers | Link customer(s) to an existing case             | Create Case on selected customer(s)    | Link customer(s) to the current case             | Link to Current Alert                         |
+      # Accounts
+      | Back Office->Accounts            | Link selected Account(s) to an existing case     | Create Case on selected account(s)     | Link selected Account(s) to the current case     | Link selected account(s) to the current alert |
+      # Transaction
+      | Back Office->Transactions        | Link selected Transaction(s) to an existing case | Create Case on selected Transaction(s) | Link selected Transaction(s) to the current case | Link transaction(s) to current alert          |
+
 ########## Test Case 1 ##########
   @DNBPLATMIG-2168
-  Scenario: CDD Alerts Write Access
+  Scenario: [DNBPLATMIG-2168] CDD Alerts Write Access
     When I log into application by login: "cdd_dnb" and password: "Password1"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
@@ -134,7 +126,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
 
 ########## Test Case 2 ##########
   @DNBPLATMIG-2168
-  Scenario: ODD Alerts Write Access
+  Scenario: [DNBPLATMIG-2168] ODD Alerts Write Access
     When I log into application by login: "odd_dnb" and password: "Password1"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
@@ -145,7 +137,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     Then I am on login page
 
   @DNBPLATMIG-2426
-  Scenario: DNB CDD Write Access should not see Cases
+  Scenario: [DNBPLATMIG-2426] DNB CDD Write Access should not see Cases
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
 ######    Preparing Test Data
     And I enter value: "New" to filter field: "Status"
@@ -225,8 +217,8 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     Then I do not see any element with id: "EIM_CustAccountCasesPersonaltab"
     When I click element with label: "Alerts"
     Then I see following values in table
-      | VALUE             | FIELD NAME | ROW NUMBER | SECTION NAME    |
-      | Permission denied | CASE_NAME  | 1          | All Alerts |
+      | VALUE             | FIELD NAME | ROW NUMBER | SECTION NAME |
+      | Permission denied | CASE_NAME  | 1          | All Alerts   |
 #    Associated Parties
     When I select menu option: "Back Office->Subjects->Associated Parties" to call screen
     And I enter value: "LastNameCDD" to text field: "ASSOCIATED_PARTY_NAME"

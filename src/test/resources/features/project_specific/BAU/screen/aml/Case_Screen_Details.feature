@@ -8,8 +8,7 @@ Feature: [BAU][P2] Case Screen Details
     Given I open environment
 
   @DNBES-19
-  Scenario: Case Screen - Want related cases present if the same customer is linked to other cases
-    Then I am on login page
+  Scenario: [DNBES-19] Want related cases present if the same customer is linked to other cases
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerId: "98010500000"
@@ -26,8 +25,7 @@ Feature: [BAU][P2] Case Screen Details
   @DNBES-51
   @DNBES-282
   @DNBES-22
-  Scenario: Case Screen - The Accounts should have tick boxes before the Account ID
-    Then I am on login page
+  Scenario: [DNBES-15][DNBES-51][DNBES-282][DNBES-22] The Accounts should have tick boxes before the Account ID
     When I log into application by login: "admin" and password: "password"
     And I create new Case from Home Page by toolbar button with caseNarrative: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
@@ -58,8 +56,7 @@ Feature: [BAU][P2] Case Screen Details
 
   @DNBES-15
   @DNBES-51
-  Scenario: Case Screen - The Accounts should have tick boxes before the Account ID (Link to existing Case)
-    Then I am on login page
+  Scenario: [DNBES-15][DNBES-51] The Accounts should have tick boxes before the Account ID (Link to existing Case)
     When I log into application by login: "admin" and password: "password"
     And I create new Case from Home Page by toolbar button with caseNarrative: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
@@ -85,8 +82,7 @@ Feature: [BAU][P2] Case Screen Details
 
   @DNBES-15
   @DNBES-51
-  Scenario: Case Screen - The Accounts should have tick boxes before the Account ID (Link to current Case)
-    Then I am on login page
+  Scenario: [DNBES-15][DNBES-51] The Accounts should have tick boxes before the Account ID (Link to current Case)
     When I log into application by login: "admin" and password: "password"
     And I create new Case from Home Page by toolbar button with caseNarrative: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
@@ -112,8 +108,7 @@ Feature: [BAU][P2] Case Screen Details
 
   @DNBES-15
   @DNBES-51
-  Scenario: Case Screen - The Accounts should have tick boxes before the Account ID (Create Case on selected accounts)
-    Then I am on login page
+  Scenario: [DNBES-15][DNBES-51] The Accounts should have tick boxes before the Account ID (Create Case on selected accounts)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Back Office->Accounts" to call screen
     And I click button with label: "Clear"
@@ -137,8 +132,7 @@ Feature: [BAU][P2] Case Screen Details
     And I logout from application
 
   @DNBES-99
-  Scenario: Case Screen - For all users, Timestamp column must be presented in External comment screen
-    Then I am on login page
+  Scenario: [DNBES-99] For all users, Timestamp column must be presented in External comment screen
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
@@ -164,8 +158,7 @@ Feature: [BAU][P2] Case Screen Details
     And I logout from application
 
   @DNBES-95
-  Scenario: Case Screen - Changes in the Audit Log
-    Then I am on login page
+  Scenario: [DNBES-95] Changes in the Audit Log
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I click on tab with label: "Audit Log"
@@ -180,16 +173,14 @@ Feature: [BAU][P2] Case Screen Details
     And I logout from application
 
   @DNBES-252
-  Scenario: Case Screen - New domain AML - External Employee (Create Case Manually)
-    Then I am on login page
+  Scenario: [DNBES-252] New domain AML - External Employee (Create Case Manually)
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - External Employee", organizationUnit: "Norway Eiendom"
     And I see value: "AML - External Employee" in field: "DOMAIN_CODE"
     And I logout from application
 
   @DNBES-252
-  Scenario: Case Screen - New domain AML - External Employee (Create Minor Group)
-    Then I am on login page
+  Scenario: [DNBES-252] New domain AML - External Employee (Create Minor Group)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "My Work->My Minor Groups->Create Minor Group" to call screen
     And I enter value: "Test Minor Group" to text field: "NAME"
@@ -203,11 +194,9 @@ Feature: [BAU][P2] Case Screen Details
     And I see value: "AML - External Employee" in field: "cell_EIM_TypeSubTypeCode_Internationalized" in row: "1" in section: "Matching Minor Groups"
     And I logout from application
 
-
   @DNBES-286
     @DNBPLATMIG-3338
-  Scenario: [AC S4] Case Screen - Extend character limit to external comment section
-    Then I am on login page
+  Scenario: [AC S4][DNBES-286][DNBPLATMIG-3338] Extend character limit to external comment section
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I select tab: "External Comment" in Assemble and View Case Information menu
@@ -219,8 +208,7 @@ Feature: [BAU][P2] Case Screen Details
     And I logout from application
 
   @DNBES-273
-  Scenario: Case Screen - Add an auto search on audit log page on alerts/cases
-    Then I am on login page
+  Scenario: [DNBES-273] Add an auto search on audit log page on alerts/cases
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "%RUDD%"
@@ -229,7 +217,7 @@ Feature: [BAU][P2] Case Screen Details
     And I logout from application
 
   @DNBES-261
-  Scenario: Case Screen - The account overview must be visible on the Search accounts page itself    Then I am on login page
+  Scenario: [DNBES-261] The account overview must be visible on the Search accounts page itself    Then I am on login page
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Narrative"

@@ -2,7 +2,7 @@
 @wlm
 @P3
 @ScreenTransaction
-Feature: [WLM][P3] Transaction screen configuration
+Feature: [WLM][P3][DNBPLATMIG-34] Transaction screen configuration
 
   Background:
     Given I open environment

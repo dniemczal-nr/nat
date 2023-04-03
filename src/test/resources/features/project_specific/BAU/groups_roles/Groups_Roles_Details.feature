@@ -9,8 +9,7 @@ Feature: [BAU][P2] Groups and Roles Details
 
   @DNBES-232
     @DNBES-252
-  Scenario Outline: Groups and Roles Details - Groups ReadOnly_Case_Employee-DNB should be created for Norway Org Units
-    Then I am on login page
+  Scenario Outline: [DNBES-232][DNBES-252] Groups ReadOnly_Case_Employee-DNB should be created for Norway Org Units
     When I log into application by login: "<user>" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "<group>" to filter field: "Group Name"
@@ -78,8 +77,7 @@ Feature: [BAU][P2] Groups and Roles Details
 
   @DNBES-219
     @DNBES-252
-  Scenario Outline: Groups and Roles Details - Groups ReadOnly_Case_Employee-DNB should be created for Norway Org Units
-    Then I am on login page
+  Scenario Outline: [DNBES-219][DNBES-252] Groups ReadOnly_Case_Employee-DNB should be created for Norway Org Units
     When I log into application by login: "<user>" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "<group>" to filter field: "Group Name"
@@ -159,8 +157,7 @@ Feature: [BAU][P2] Groups and Roles Details
 
 
   @DNBES-252
-  Scenario Outline: Groups and Roles Details - For External Alerts, we would like a new domain on the same level (i.e. not a sub-domain) for example AML-EXTERNAL-EMPLOYEE.
-    Then I am on login page
+  Scenario Outline: [DNBES-252] For External Alerts, we would like a new domain on the same level (i.e. not a sub-domain) for example AML-EXTERNAL-EMPLOYEE.
     When I log into application by login: "<user>" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "<group>" to filter field: "Group Name"
@@ -233,8 +230,7 @@ Feature: [BAU][P2] Groups and Roles Details
 #      | admin | Prg-NR_USA_PB_AML_Employee-DNB                 |
 
   @DNBES-252
-  Scenario Outline: Groups and Roles Details - For External Alerts, we would like a new domain on the same level (i.e. not a sub-domain) for example AML-EXTERNAL-EMPLOYEE.
-    Then I am on login page
+  Scenario Outline: [DNBES-252] For External Alerts, we would like a new domain on the same level (i.e. not a sub-domain) for example AML-EXTERNAL-EMPLOYEE.
     When I log into application by login: "<user>" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "<group>" to filter field: "Group Name"
@@ -326,8 +322,7 @@ Feature: [BAU][P2] Groups and Roles Details
 
 
   @DNBES-243
-  Scenario Outline: Groups and Roles Details - Groups ReadOnly_Case_Employee-DNB should be created for Norway Org Units
-    Then I am on login page
+  Scenario Outline: [DNBES-243] Groups ReadOnly_Case_Employee-DNB should be created for Norway Org Units
     When I log into application by login: "<user>" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "<group>" to filter field: "Group Name"
@@ -458,8 +453,7 @@ Feature: [BAU][P2] Groups and Roles Details
 
   @DNBPLATMIG-3251
   @DNBPLATMIG-3300
-  Scenario: [AC S2][AC S3] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_WLMRT_Approver_Payment-DNB
-    Then I am on login page
+  Scenario: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_WLMRT_Approver_Payment-DNB
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "Prg-NR_Agrmt_Banks_Approver_Payment-DNB" to filter field: "Group Name"
@@ -495,8 +489,7 @@ Feature: [BAU][P2] Groups and Roles Details
 
   @DNBPLATMIG-3251
   @DNBPLATMIG-3300
-  Scenario: [AC S2][AC S3] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB
-    Then I am on login page
+  Scenario: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "Prg-NR_Agrmt_Banks_Payment-DNB" to filter field: "Group Name"
@@ -572,8 +565,7 @@ Feature: [BAU][P2] Groups and Roles Details
 
   @DNBPLATMIG-3251
   @DNBPLATMIG-3300
-  Scenario: [AC S2][AC S3] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_Report_Builder_Payment-DNB
-    Then I am on login page
+  Scenario: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_Report_Builder_Payment-DNB
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "Prg-NR_Agrmt_Banks_Report_Builder_Payment-DNB" to filter field: "Group Name"
@@ -615,8 +607,7 @@ Feature: [BAU][P2] Groups and Roles Details
 
   @DNBPLATMIG-3251
   @DNBPLATMIG-3300
-  Scenario: [AC S2] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_WLMRT_Single_Lookup-DNB
-    Then I am on login page
+  Scenario: [AC S2][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_WLMRT_Single_Lookup-DNB
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "Prg-NR_Agrmt_Banks_Single_Lookup_Payment-DNB" to filter field: "Group Name"

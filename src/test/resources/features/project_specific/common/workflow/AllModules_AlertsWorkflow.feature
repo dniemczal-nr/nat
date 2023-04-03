@@ -9,7 +9,7 @@ Feature: [AML][P1] All modules - Alerts workflows
 
   ########## Test Case 1 ##########
   @DNBPLATMIG-1702
-  Scenario: Controller can see Assign and Assign to Me buttons
+  Scenario: [DNBPLATMIG-1702] Controller can see Assign and Assign to Me buttons
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -22,7 +22,7 @@ Feature: [AML][P1] All modules - Alerts workflows
 
 ########## Test Case 2 ##########
   @DNBPLATMIG-1702
-  Scenario: Controller can use Mass Close button - AML
+  Scenario: [DNBPLATMIG-1702] Controller can use Mass Close button - AML
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -43,16 +43,16 @@ Feature: [AML][P1] All modules - Alerts workflows
     And I see success containing message: "CFG-20009 - Workflow action completed."
     And I logout from application
 
-########## Test Case 3 ##########
+########## Test Case 3 and 4 ##########
   @DNBPLATMIG-1702
-  Scenario: Controller can use Mass Close button - CDD
+  Scenario Outline: [DNBPLATMIG-1702] Controller can use Mass Close button - CDD and ODD
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "<value>" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
@@ -63,36 +63,17 @@ Feature: [AML][P1] All modules - Alerts workflows
     And I click element by id: "EIM_AlertsSearchResultsDNB_ODD_MassCloseAlertDNB_AllAlerts_MassCLoseAlert3_spanicon"
     And I wait here for: "5" seconds
     And I click element by id: "DNB_ODD_AllAlerts_MassClosePopUpDNB_ODD_MassClose_SaveMassAction10_spanicon"
-    And I see warning containing message: "WRN5604 - You are able to Close alerts only in ODD domain."
+    And I see message with text: "<message>"
     And I logout from application
 
-
-########## Test Case 4 ##########
-  @DNBPLATMIG-1702
-  Scenario: Controller can use Mass Close button - ODD
-    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "CDD - ODD" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
-    And I click button with label: "Search"
-    And I wait for end of the processing
-    And I see icon button with hint: "Mass Close"
-    And I click on select check box in row: "1" in section name: "Matching Alerts"
-    And I hove over icon element with id: "EIM_AlertsSearchResultsDNB_AllAlerts_MassCLoseAlert11_dd_icon"
-    And I click element by id: "EIM_AlertsSearchResultsDNB_ODD_MassCloseAlertDNB_AllAlerts_MassCLoseAlert3_spanicon"
-    And I wait here for: "5" seconds
-    And I click element by id: "DNB_ODD_AllAlerts_MassClosePopUpDNB_ODD_MassClose_SaveMassAction10_spanicon"
-    And I see success containing message: "CFG-20009 - Workflow action completed."
-    And I logout from application
+    Examples:
+      | value                     | message                                                   |
+      | CDD - Customer Acceptance | RN5604 - You are able to Close alerts only in ODD domain. |
+      | CDD - ODD                 | CFG-20009 - Workflow action completed.                    |
 
 ########## Test Case 5 ##########
   @DNBPLATMIG-1702
-  Scenario: Controller can use Mass Close button - WLM
+  Scenario: [DNBPLATMIG-1702] Controller can use Mass Close button - WLM
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     Then I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -128,7 +109,7 @@ Feature: [AML][P1] All modules - Alerts workflows
     And I logout from application
 
   @DNBPLATMIG-1762
-  Scenario: Alert automatically assigned to the last user (Norwegian Controller)
+  Scenario: [DNBPLATMIG-1762] Alert automatically assigned to the last user (Norwegian Controller)
     When I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
     And I store value in field: "ALERT_IDENTIFIER"
@@ -160,7 +141,7 @@ Feature: [AML][P1] All modules - Alerts workflows
 
   @DNBPLATMIG-1762
   @DNBPLATMIG-3147
-  Scenario:[AC S3] Alert automatically assigned to the last user
+  Scenario:[AC S3][DNBPLATMIG-1762][DNBPLATMIG-3147] Alert automatically assigned to the last user
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -202,7 +183,7 @@ Feature: [AML][P1] All modules - Alerts workflows
 
   @DNBPLATMIG-3073
     @DNBPLATMIG-3147
-  Scenario Outline: [AC S2][AC S3] Change of WLM and WLM- Employee reason codes
+  Scenario Outline: [AC S2][AC S3][DNBPLATMIG-3073][DNBPLATMIG-3147] Change of WLM and WLM- Employee reason codes
     When I log into application by login: "admin" and password: "password"
     And I go to any active Alert with status: "New", type: "<domain>" and with main customer name: "* "
     And I click WLM Key Action button with label: "Assign"

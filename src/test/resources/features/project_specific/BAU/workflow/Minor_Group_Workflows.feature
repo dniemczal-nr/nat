@@ -2,14 +2,13 @@
 @common
 @P2
 @MinorGroupWorkflowsBAU
-Feature: [BAU][P2] Minor Group Workflow
+Feature: [BAU][P2][DNBES-259] Minor Group Workflow
 
   Background:
     Given I open environment
 
   @DNBES-259
-  Scenario: Minor Group Workflow - Key Actions in Minor Group
-    Then I am on login page
+  Scenario: Key Actions in Minor Group
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "My Work->My Minor Groups->Create Minor Group" to call screen
     And I enter value: "TestMinorGroup" to text field: "NAME"

@@ -2,15 +2,14 @@
 @common
 @P1
 @WLM_SeparateReasonCodesForNewYork
-Feature: [WLM][P1] Workflow - Separate reason codes for new york
+Feature: [WLM][P1][DNBPLATMIG-4682] Workflow - Separate reason codes for new york
 
   Background:
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-4682
   @DNBPLATMIG-4682_1
-  Scenario: [AC S13] Separate reason codes for new york - proofing Reason Codes
+  Scenario: [AC S13] Proofing Reason Codes
     When I select menu option: "Workflow Configurator->Workflows" to call screen
     And I click on tab with part of label: "Reason Codes"
     And I enter value: "DNB_WLM_US" to text field: "ELEMENT_CODE"
@@ -30,7 +29,7 @@ Feature: [WLM][P1] Workflow - Separate reason codes for new york
     And I logout from application
 
   @DNBPLATMIG-4682_2
-  Scenario Outline: [AC S13] Separate reason codes for new york- Message:Biden in Rzeszow
+  Scenario Outline: [AC S13] Message:Biden in Rzeszow
     When I go to alert details related to message "<messageID>" and store alert ID in ALERT_IDENTIFIER
     And I select value: "Request Block" from dropdown list with name: "workflowActionId"
     And I click button with label: "Perform"
@@ -61,7 +60,7 @@ Feature: [WLM][P1] Workflow - Separate reason codes for new york
       | Biden in Rzesz* | True Match, Transaction to be Blocked, S4 |
 
   @DNBPLATMIG-4682_3
-  Scenario Outline: [AC S13] Separate reason codes for new york - Message:Bodo vs Lech
+  Scenario Outline: [AC S13] Message:Bodo vs Lech
     When I go to alert details related to message "<messageID>" and store alert ID in ALERT_IDENTIFIER
     And I select value: "Request Block" from dropdown list with name: "workflowActionId"
     And I click button with label: "Perform"
@@ -88,7 +87,7 @@ Feature: [WLM][P1] Workflow - Separate reason codes for new york
       | Bodo vs Lech | Positive/true sanction or embargo hit - transaction frozen |
 
   @DNBPLATMIG-4682_4
-  Scenario Outline: [AC S13] Separate reason codes for new york - Message:New York-Chicago-Seattle
+  Scenario Outline: [AC S13] Message:New York-Chicago-Seattle
     When I go to alert details related to message "<messageID>" and store alert ID in ALERT_IDENTIFIER
     And I select value: "Release" from dropdown list with name: "workflowActionId"
     Then I see following values in dropdown field
@@ -111,7 +110,7 @@ Feature: [WLM][P1] Workflow - Separate reason codes for new york
       | New York-Chicago-Seattle | False Positive, clearly resolvable, S1 |
 
   @DNBPLATMIG-4682_5
-  Scenario Outline: [AC S13] Separate reason codes for new york - Message:Oslo-Bergen-Trondheim
+  Scenario Outline: [AC S13] Message:Oslo-Bergen-Trondheim
     When I go to alert details related to message "<messageID>" and store alert ID in ALERT_IDENTIFIER
     And I select value: "Release" from dropdown list with name: "workflowActionId"
     Then I do not see following values in dropdown field

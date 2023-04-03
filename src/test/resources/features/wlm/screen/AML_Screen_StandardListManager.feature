@@ -2,7 +2,7 @@
 @common
 @P2
 @StandardListManager
-Feature: [AML][P2] Screen - Standard List Manager
+Feature: [AML][P2][DNBPLATMIG-685] Screen - Standard List Manager
 
   Background:
     Given I open environment

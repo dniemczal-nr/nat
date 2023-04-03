@@ -7,12 +7,10 @@ Feature: [BASE][P1] CDD Workflow
   Background:
     Given I open environment
 
-
   @DNBPLATMIG-1254
-  Scenario: CDD Workflow - Check Assign action (Status: New)
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1254] CDD Workflow - Check Assign action (Status: New)
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
-    When I enter value: "New" to filter field: "Status"
+    And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I see alert status: "New"
     And I click Key Action button with label: "Assign"
@@ -46,8 +44,7 @@ Feature: [BASE][P1] CDD Workflow
     Then I am on login page
 
   @DNBPLATMIG-1878
-  Scenario: Check if assign to me mass action works correctly for CDD alerts
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1878] Check if assign to me mass action works correctly for CDD alerts
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     When I enter value: "New" to filter field: "Status"
     And I store value in field: "ALERT_IDENTIFIER" in row: "2" in section name: "CDD Alerts"
@@ -68,8 +65,7 @@ Feature: [BASE][P1] CDD Workflow
 
   @DNBPLATMIG-1922
     @DNBPLATMIG-3147
-  Scenario: [AC S3] Updated reason codes for CDD alerts
-    Then I am on login page
+  Scenario: [AC S3][DNBPLATMIG-1922][DNBPLATMIG-3147] Updated reason codes for CDD alerts
     When I log into application by login: "admin" and password: "password"
     When I enter value: "New" to filter field: "Status"
     And I store value in field: "ALERT_IDENTIFIER" in row: "2" in section name: "CDD Alerts"
@@ -99,8 +95,7 @@ Feature: [BASE][P1] CDD Workflow
   @DNBPLATMIG-3031
     @DNBPLATMIG-3048
     @DNBPLATMIG-3047
-  Scenario Outline: [AC S1][AC S3] Key Action "Request for information" has to be removed from CDD Employee in status new
-    Then I am on login page
+  Scenario Outline: [AC S1][AC S3][DNBPLATMIG-3031][DNBPLATMIG-3048][DNBPLATMIG-3047] Key Action "Request for information" has to be removed from CDD Employee in status new
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -136,8 +131,7 @@ Feature: [BASE][P1] CDD Workflow
   @DNBPLATMIG-2856
   @DNBPLATMIG-2747
     @DNBPLATMIG-3145
-  Scenario: [AC S2][AC S3] I check Mass Close for CDD Alerts (All Alerts)
-    Then I am on login page
+  Scenario: [AC S2][AC S3][DNBPLATMIG-2856][DNBPLATMIG-2747][DNBPLATMIG-3145] I check Mass Close for CDD Alerts (All Alerts)
     When I log into application by login: "admin" and password: "password"
     Then I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -210,8 +204,7 @@ Feature: [BASE][P1] CDD Workflow
   @DNBPLATMIG-3032
     @DNBPLATMIG-3114
     @DNBPLATMIG-3147
-  Scenario Outline: [AC S1][AC S2][AC S3] Change of reason codes in CDD employee alerts
-    Then I am on login page
+  Scenario Outline: [AC S1][AC S2][AC S3][DNBPLATMIG-3032][DNBPLATMIG-3114][DNBPLATMIG-3147] Change of reason codes in CDD employee alerts
     When I log into application by login: "admin" and password: "password"
     And I go to any active Alert with status: "New", type: "<domain>" and with main customer name: "* "
     And I click Key Action button with label: "Assign To Me"

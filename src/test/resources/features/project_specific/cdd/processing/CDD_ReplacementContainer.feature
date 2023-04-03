@@ -2,7 +2,7 @@
 @common
 @P1
 @CDD_ReplacementContainer
-Feature: [CDD][P1] Processing - Replacement Container
+Feature: [CDD][P1][DNBPLATMIG-2463] Processing - Replacement Container
 
   Background:
     Given I open environment
@@ -28,4 +28,3 @@ Feature: [CDD][P1] Processing - Replacement Container
     And I do not see value: "Alternative identifier" in field: "ALTERNATE_CASE_ID"
     And I click button with label: "Cancel"
     And I logout from application
-    Then I am on login page

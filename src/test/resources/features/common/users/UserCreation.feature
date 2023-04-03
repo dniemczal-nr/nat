@@ -5,7 +5,7 @@
 @common
 @P1
 @UserCreation
-Feature: [BASE][P1] New user creation
+Feature: [BASE][P1][DNBPLATMIG-34] New user creation
 
   Background:
     Given I open environment

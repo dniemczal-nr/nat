@@ -8,8 +8,7 @@ Feature: [BASE][P2] Watchlist Manager
     Given I open environment
 
   @DNBPLATMIG-3022
-  Scenario: [AC S1] Check PEP Category Column value correct and PEP category index in self PEP exclusion lists
-    Then I am on login page
+  Scenario: [AC S1][DNBPLATMIG-3022] Check PEP Category Column value correct and PEP category index in self PEP exclusion lists
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Watchlist Manager->Lists->Standard Lists" to call screen
     And I enter value: "Confirmed Self Declared PEP list" to text field with Id: "sys_wlm_section_leftbar_interactiveListTable_sys_wlm_field_listName_filterCell_0"
@@ -43,7 +42,7 @@ Feature: [BASE][P2] Watchlist Manager
     Then I am on login page
 
   @DNBPLATMIG-3390
-  Scenario: [AC S7] Comments entered in PEP Risk Evaluation (WLM Alerts) are validated and get cleared when validation
+  Scenario: [AC S7][DNBPLATMIG-3390] Comments entered in PEP Risk Evaluation (WLM Alerts) are validated and get cleared when validation
   warning is thrown
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -64,7 +63,7 @@ Feature: [BASE][P2] Watchlist Manager
     Then I am on login page
 
   @DNBPLATMIG-3436
-  Scenario: [AC S7] Screen for Single Lookup alerts in WLM Filtering Transactions contains incorrect section with Key Actions
+  Scenario: [AC S7][DNBPLATMIG-3436] Screen for Single Lookup alerts in WLM Filtering Transactions contains incorrect section with Key Actions
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I select menu option: "Watchlist Manager->Processing->Single Lookup" to call screen
     And I select value: "DS_NO" from dropdown list with name: "DS_ID"
@@ -108,4 +107,3 @@ Feature: [BASE][P2] Watchlist Manager
     And I click on link in row: "1" in field "cell_DNB_WLM_AlertUserNameResults" in section name: "Matching Users"
     And I see success containing message: "Workflow action completed."
     And I logout from application
-    Then I am on login page

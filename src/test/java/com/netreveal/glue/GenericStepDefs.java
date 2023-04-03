@@ -3859,6 +3859,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iClickElementWithLabel(value);
     }
 
+    /**
+     * It hoves over element to open e.g view menu
+     * <p>HTML snippet to inspect: {@code
+     * <a title="Select View" class="menuClickPoint" id="EIM_buttonSection_14_Item_ContextSwitch_Alert0_dd_icon">
+     * <img src="/netreveal/imgs/empty.gif" "="" border="0" alt="Select View">
+     * </a>}</p>
+     *
+     * @param id e.g. id="EIM_buttonSection_14_context_alertEIM_Toolbar_Item_ContextSwitch_Alert0_dd_icon"
+     * @throws Throwable exception
+     */
+    @And("^I hove over icon element with id: \"([^\"]*)\"$")
+    public void iHoveOverIconElementWithId(String id) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_ICON_BUTTON_WITH_ID"), id);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        Actions action = new Actions(driver);
+        action.moveToElement(element).pause(3000).perform();
+    }
+
     // ----------- DATE METHODS -----------
     /**
      * It selects current date (TODAY) in date field with given name

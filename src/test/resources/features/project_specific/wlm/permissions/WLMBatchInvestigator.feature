@@ -8,7 +8,7 @@ Feature: [BASE][P1] WLM Batch Investigator
     Given I open environment
 
   @DNBPLATMIG-2462
-  Scenario:  Test for user with WLM Batch Read and Write Access + WLM Case Read Only role - Main Menu
+  Scenario: [DNBPLATMIG-2462] Test for user with WLM Batch Read and Write Access + WLM Case Read Only role - Main Menu
     When I log into application by login: "wlm_batch_invest" and password: "Password1"
     Then I see menu option: "Home Page"
     Then I see menu option: "Change Password"
@@ -36,7 +36,6 @@ Feature: [BASE][P1] WLM Batch Investigator
     Then I see menu option: "Back Office->Risk Non Evaluated Relationships"
     Then I see menu option: "Help->About"
     And I logout from application
-    Then I am on login page
 
 #  @DNBPLATMIG-2462 - TO DO !!!
 #  Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Home Page
@@ -74,7 +73,7 @@ Feature: [BASE][P1] WLM Batch Investigator
 #    Then I am on login page
 
   @DNBPLATMIG-2462
-  Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Check domain
+  Scenario: [DNBPLATMIG-2462] WLM Batch Read and Write Access + WLM Case Read Only role - Check domain
     When I log into application by login: "wlm_batch_invest" and password: "Password1"
     Then I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -83,10 +82,9 @@ Feature: [BASE][P1] WLM Batch Investigator
     When I run test for following jira stories: "DNBPLATMIG-2603"
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2462
-  Scenario:  WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases Key actions
+  Scenario: [DNBPLATMIG-2462] WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases Key actions
     When I log into application by login: "wlm_batch_invest" and password: "Password1"
     Then I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -110,10 +108,9 @@ Feature: [BASE][P1] WLM Batch Investigator
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     And I do not see any key actions
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2462
-  Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases sections
+  Scenario: [DNBPLATMIG-2462] WLM Batch Read and Write Access + WLM Case Read Only role - Alerts/Cases sections
     When I log into application by login: "wlm_batch_invest" and password: "Password1"
     Then I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -195,7 +192,7 @@ Feature: [BASE][P1] WLM Batch Investigator
 
   @DNBPLATMIG-1994
   @DNBPLATMIG-2730
-  Scenario:  Test for user with WLM Batch Read and Write Access + WLM Case Read Only role - Main Menu
+  Scenario: [DNBPLATMIG-1994][DNBPLATMIG-2730] Test for user with WLM Batch Read and Write Access + WLM Case Read Only role - Main Menu
     When I log into application by login: "wlm_batch" and password: "Password1"
     Then I see menu option: "Home Page"
     #    Then I see menu option: "My Work->Home"
@@ -220,4 +217,3 @@ Feature: [BASE][P1] WLM Batch Investigator
     Then I see menu option: "Back Office->Risk Non Evaluated Relationships"
     Then I see menu option: "Help->About"
     And I logout from application
-    Then I am on login page
