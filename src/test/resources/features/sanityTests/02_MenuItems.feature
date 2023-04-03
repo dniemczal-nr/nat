@@ -45,10 +45,10 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | My Work->My Tasks->Weekly View                                           | My Tasks                                 | is              | is           |
       | test_master_1l_investigator | My Work->My Tasks->Overdue                                               | My Tasks                                 | is              | is           |
              # My Delegated Tasks
-      | test_master_1l_investigator | My Work->My Delegated Tasks                                              |                                          | is              | is not       |
-      | test_master_1l_investigator | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                       | is              | is           |
-      | test_master_1l_investigator | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                       | is              | is           |
-      | test_master_1l_investigator | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                       | is              | is           |
+      | test_master_1l_investigator | My Work->My Delegated Tasks                                              |                                          | is not          | is not       |
+      | test_master_1l_investigator | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                       | is not          | is not       |
+      | test_master_1l_investigator | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                       | is not          | is not       |
+      | test_master_1l_investigator | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                       | is not          | is not       |
              # My Notifications
       | test_master_1l_investigator | My Work->My Notifications                                                |                                          | is              | is not       |
       | test_master_1l_investigator | My Work->My Notifications->Inbox                                         | Notifications                            | is              | is           |
@@ -398,7 +398,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Administration->Operations->Database Release History                     | Database Release History                 | is not          | is not       |
       | test_master_2l_compliance | Administration->Operations->Login Notices                                | Login Notices                            | is not          | is not       |
                   # Batch Process Monitor
-      | test_master_2l_compliance | Administration->Batch Process Monitor                                    | Batch Processes                          | is not          | is not       |
+      | test_master_2l_compliance | Administration->Batch Process Monitor                                    | Batch Processes                          | is              | is           |
                   # Queuing and Routing
       | test_master_2l_compliance | Administration->Queuing and Routing                                      |                                          | is not          | is not       |
       #| test_master_2l_compliance | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is not          | is not       |
@@ -473,7 +473,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager - Select List     | is not          | is not       |
       | test_master_2l_compliance | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager - Select List       | is not          | is not       |
              # Administration
-      | test_master_2l_compliance | Watchlist Manager->Administration                                        |                                          | is              | is           |
+      | test_master_2l_compliance | Watchlist Manager->Administration                                        |                                          | is              | is not       |
       | test_master_2l_compliance | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                              | is              | is           |
       | test_master_2l_compliance | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report                  | is              | is           |
       | test_master_2l_compliance | Watchlist Manager->Administration->Model Repository                      | Model Repository                         | is not          | is not       |
@@ -517,7 +517,7 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Email Admin Table
       | test_master_2l_compliance | Watchlist Manager->Email Admin Table                                     | Email Request Admin Table                | is              | is           |
                   # Test Message
-      | test_master_2l_compliance | Watchlist Manager->Test Message                                          | Test Message                             | is              | is           |
+      | test_master_2l_compliance | Watchlist Manager->Test Message                                          | Test Message                             | is not          | is not       |
     #Compliance Simulation
       | test_master_2l_compliance | Compliance Simulation                                                    |                                          | is not          | is not       |
       | test_master_2l_compliance | Compliance Simulation->CDD Simulation                                    |                                          | is not          | is not       |
@@ -581,15 +581,15 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is not          | is not       |
       | test_fcrs_superadmin | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
-      | test_fcrs_superadmin | Administration                                                           |                                          | is not          | is not       |
+      | test_fcrs_superadmin | Administration                                                           |                                          | is              | is not       |
                   # Authentication
-      | test_fcrs_superadmin | Administration->Authentication                                           |                                          | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Authentication                                           |                                          | is              | is not       |
       | test_fcrs_superadmin | Administration->Authentication->Users                                    | Users                                    | is              | is           |
       | test_fcrs_superadmin | Administration->Authentication->Create User                              | Create User                              | is              | is           |
       | test_fcrs_superadmin | Administration->Authentication->Groups                                   | Groups                                   | is              | is           |
       | test_fcrs_superadmin | Administration->Authentication->Create Group                             | Create Group                             | is              | is           |
       | test_fcrs_superadmin | Administration->Authentication->Home Page Editor                         | Home Page Editor                         | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is              | is           |
                   # User Monitoring
       | test_fcrs_superadmin | Administration->User Monitoring                                          |                                          | is not          | is not       |
       | test_fcrs_superadmin | Administration->User Monitoring->User Trace Results                      | User Trace Results                       | is not          | is not       |
@@ -681,7 +681,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Services Manager->Services Configuration                                 | Services Manager                         | is              | is           |
       | test_fcrs_superadmin | Services Manager->Import Configuration                                   | Import Configuration                     | is              | is           |
       | test_fcrs_superadmin | Services Manager->Export Configuration                                   | Services Manager                         | is              | is           |
-      | test_fcrs_superadmin | Services Manager->Reload Configuration                                   |                                          | is              | is           |
+      | test_fcrs_superadmin | Services Manager->Reload Configuration                                   |                                          | is              | is not       |
       | test_fcrs_superadmin | Services Manager->Send Test Message                                      | Send Real-Time Message                   | is              | is           |
       | test_fcrs_superadmin | Services Manager->Error Log                                              | Services Manager Error Log               | is              | is           |
       | test_fcrs_superadmin | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details            | is              | is           |
@@ -726,7 +726,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager - Select List     | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager - Select List       | is              | is           |
              # Administration
-      | test_fcrs_superadmin | Watchlist Manager->Administration                                        |                                          | is              | is           |
+      | test_fcrs_superadmin | Watchlist Manager->Administration                                        |                                          | is              | is not       |
       | test_fcrs_superadmin | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                              | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report                  | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Administration->Model Repository                      | Model Repository                         | is              | is           |
@@ -834,15 +834,15 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is not          | is not       |
       | test_fcrs_admin | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
-      | test_fcrs_admin | Administration                                                           |                                          | is not          | is not       |
+      | test_fcrs_admin | Administration                                                           |                                          | is              | is           |
                   # Authentication
-      | test_fcrs_admin | Administration->Authentication                                           |                                          | is not          | is not       |
+      | test_fcrs_admin | Administration->Authentication                                           |                                          | is              | is not       |
       | test_fcrs_admin | Administration->Authentication->Users                                    | Users                                    | is              | is           |
       | test_fcrs_admin | Administration->Authentication->Create User                              | Create User                              | is              | is           |
       | test_fcrs_admin | Administration->Authentication->Groups                                   | Groups                                   | is              | is           |
       | test_fcrs_admin | Administration->Authentication->Create Group                             | Create Group                             | is              | is           |
       | test_fcrs_admin | Administration->Authentication->Home Page Editor                         | Home Page Editor                         | is not          | is not       |
-      | test_fcrs_admin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is not          | is not       |
+      | test_fcrs_admin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is              | is           |
                   # User Monitoring
       | test_fcrs_admin | Administration->User Monitoring                                          |                                          | is not          | is not       |
       | test_fcrs_admin | Administration->User Monitoring->User Trace Results                      | User Trace Results                       | is not          | is not       |
@@ -979,7 +979,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager - Select List     | is              | is           |
       | test_fcrs_admin | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager - Select List       | is              | is           |
              # Administration
-      | test_fcrs_admin | Watchlist Manager->Administration                                        |                                          | is              | is           |
+      | test_fcrs_admin | Watchlist Manager->Administration                                        |                                          | is              | is not       |
       | test_fcrs_admin | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                              | is              | is           |
       | test_fcrs_admin | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report                  | is              | is           |
       | test_fcrs_admin | Watchlist Manager->Administration->Model Repository                      | Model Repository                         | is              | is           |
@@ -1087,7 +1087,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is not          | is not       |
       | test_fcrs_techteam | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
-      | test_fcrs_techteam | Administration                                                           |                                          | is not          | is not       |
+      | test_fcrs_techteam | Administration                                                           |                                          | is              | is not       |
                   # Authentication
       | test_fcrs_techteam | Administration->Authentication                                           |                                          | is not          | is not       |
       | test_fcrs_techteam | Administration->Authentication->Users                                    | Users                                    | is not          | is not       |
@@ -1232,7 +1232,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager - Select List     | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager - Select List       | is              | is           |
              # Administration
-      | test_fcrs_techteam | Watchlist Manager->Administration                                        |                                          | is              | is           |
+      | test_fcrs_techteam | Watchlist Manager->Administration                                        |                                          | is              | is not       |
       | test_fcrs_techteam | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                              | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report                  | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Administration->Model Repository                      | Model Repository                         | is              | is           |
