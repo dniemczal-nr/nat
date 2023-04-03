@@ -10,7 +10,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     Given I open NetReveal Environment
 
   @MenuItemsAreAvailableAsExpected
-  Scenario Outline: A test for asserting that all of the menu items are available as expected
+  Scenario Outline: A test for asserting that the menu item: "<page>" is available or not, as expected for user:  "<user>"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I assert that menu item: "<page>" "<isItemAvailable>" available
