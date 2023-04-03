@@ -18,7 +18,7 @@ Feature: 180 Smbd regression
     Then I assert that jobs are finished and I am able to see detection in SMBD_detection DB table
       | CHECK_NAME   | VIEW_ID   | CHECK_TIME_PERIOD   | VALID   | DATASOURCE_ID   | EVENT_TIMESTAMP   | CHECK_GROUP   |
       | <CHECK_NAME> | <VIEW_ID> | <CHECK_TIME_PERIOD> | <VALID> | <DATASOURCE_ID> | <EVENT_TIMESTAMP> | <CHECK_GROUP> |
-    And I open menu item: "Back Office->Subjects->Customers"
+    When I open menu item: "Back Office->Subjects->Customers"
     And I provide and submit a delta search criteria on EIM Search Subjects screen:
       | field        | value    |
       | Customer Id  | <Id>     |
@@ -26,10 +26,10 @@ Feature: 180 Smbd regression
     And I open first customer from search results list on EIM Search Subjects screen
     And I click on tab with label: "Alerts"
     And I click on the first Alert Identifier
-    And I assert that the following detection with reason in Alert Score section on AML Alert Details screen:
+    Then I assert that the following detection with reason in Alert Score section on AML Alert Details screen:
       | Scenario Name   | Account ID   | Reason   | Transaction ID   | Scenario Group   |
       | <Scenario Name> | <Account ID> | <Reason> | <Transaction ID> | <Scenario Group> |
-    And I am on Main Menu
+    When I am on Main Menu
     And I log out
     Then I am on the NetReveal LoginPage
 
@@ -155,7 +155,7 @@ Feature: 180 Smbd regression
     Then I assert that jobs are finished and I am not able to see detection in SMBD_detection DB table
       | CHECK_NAME   | VIEW_ID   | CHECK_TIME_PERIOD   | VALID   | DATASOURCE_ID   | EVENT_TIMESTAMP   | CHECK_GROUP   |
       | <CHECK_NAME> | <VIEW_ID> | <CHECK_TIME_PERIOD> | <VALID> | <DATASOURCE_ID> | <EVENT_TIMESTAMP> | <CHECK_GROUP> |
-    And I log out
+    When I log out
     Then I am on the NetReveal LoginPage
 
 
@@ -268,7 +268,7 @@ Feature: 180 Smbd regression
     And I open Currently In Production configuration on Shared Lists Management screen
     Then I assert that folder "Info Lists in AML - Suspicious Activity" is visible in Shared Lists section on Shared Lists Management screen
     And I check that "NRD_AML_RISK_SCORE" column exists in "CountryFlagList" list in "Info Lists in AML - Suspicious Activity" folder
-    And I am on Main Menu
+    When I am on Main Menu
     And I log out
 
   @180-7
@@ -276,16 +276,8 @@ Feature: 180 Smbd regression
   Scenario: 180-7 Smbd regression EBE000320-1688 results set not detected
     When I log into NetReveal as "admin"
     And I am on Main Menu
-    And I assert that I am not able to see any detection in SMBD_detection DB table
+    Then I assert that I am not able to see any detection in SMBD_detection DB table
       | CHECK_NAME |
       | %SUP01%    |
-
-
-
-
-
-
-
-
-
-
+    When I am on Main Menu
+    And I log out

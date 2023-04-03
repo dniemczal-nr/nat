@@ -14,88 +14,88 @@ import static com.util.Config.getIsCurrentIterationDelta;
 
 public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
-    @FindBy(xpath = "//input[contains(@id,\"Account\")]")
+    @FindBy(xpath = "//input[contains(@id,'Account')]")
     private WebElement accountIdFilter;
 
-    @FindBy(xpath = "//span[contains(@id,\"Notes\")][contains(@id,\"AddNote\")]")
+    @FindBy(xpath = "//span[contains(@id,'Notes')][contains(@id,'AddNote')]")
     private WebElement addNoteIcon;
 
-    @FindBy(xpath = "//textarea[contains(@id,\"Note\")][contains(@id,\"AddNote\")]")
+    @FindBy(xpath = "//textarea[contains(@id,'Note')][contains(@id,'AddNote')]")
     private WebElement addNotePopupText;
 
-    @FindBy(xpath = "//a[contains(@id,\"AML__SMAlertManagement\")][contains(@id,\"tab\")]")
+    @FindBy(xpath = "//a[contains(@id,'AML__SMAlertManagement')][contains(@id,'tab')]")
     private WebElement alertManagementTab;
 
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Identifier\")]")
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan')][contains(@class, 'Identifier')]")
     private WebElement alertsId;
 
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"Status\")]")
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan')][contains(@class, 'Status')]")
     private WebElement alertsStatus;
 
     @FindBy(xpath = "//table[contains(@id, 'AMLOpenForCust')]")
     private WebElement amlAlertsTabTable;
 
-    @FindBy(xpath = "//span[contains(@class, \"fieldspan\")][contains(@class, \"AssignedTo\")]")
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan')][contains(@class, 'AssignedTo')]")
     private WebElement assignedTo;
 
-    @FindBy(xpath = "//span[contains(@class,\"fieldspan\")][contains(@class,\"CaseName\")]")
+    @FindBy(xpath = "//span[contains(@class,'fieldspan')][contains(@class,'CaseName')]")
     private WebElement caseName;
 
-    @FindBy(xpath = "//input[@name=\"DUE_DATE\")]")
+    @FindBy(xpath = "//input[@name='DUE_DATE')]")
     private WebElement dueDate;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"ACCOUNT_SOURCE_REF_ID\")]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]")
     private WebElement firstMatchingAccountId;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_GROUP\")]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'REASON_GROUP')]")
     private WebElement firstMatchingScenarioGroup;
 
     @FindBy(xpath = "//table[contains(@id,'ContributingTransactions')]//td[contains(@class,'check')]/input")
     private WebElement firstMatchingContributingTransactionsCheckbox;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"TRANSACTIONS\")]//a")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'TRANSACTIONS')]//a")
     private WebElement firstMatchingContributingTransactionsView;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"SOURCE_TXN_NUM\") or contains(@class,\"TXN_ID\")]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'SOURCE_TXN_NUM') or contains(@class,'TXN_ID')]")
     private WebElement firstMatchingIdFromContributingTransactions;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"LINK_TYPE\")]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'LINK_TYPE')]")
     private WebElement firstMatchingLinkedAsFromContributingTransactions;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_NAME\")]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'REASON_NAME')]")
     private WebElement firstMatchingScenarioName;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_DESCRIPTION\")]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'REASON_DESCRIPTION')]")
     private WebElement firstMatchingReason;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"DATASOURCE_RECORD_ID\")]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'DATASOURCE_RECORD_ID')]")
     private WebElement firstMatchingTransactionId;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"REASON_TIME_PERIOD\")]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'REASON_TIME_PERIOD')]")
     private WebElement firstMatchingTimePeriod;
 
-    @FindBy(xpath = "//tr[1]/td[contains(@class,\"UNLINK_IMG_SRC_IMG\")]")
+    @FindBy(xpath = "//tr[1]/td[contains(@class,'UNLINK_IMG_SRC_IMG')]")
     private WebElement firstMatchingUnlinkFromContributingTransactions;
 
-    @FindBy(xpath = "//span[contains(@id,\"LinkTransactionsToCurrentAlert\")]")
+    @FindBy(xpath = "//span[contains(@id,'LinkTransactionsToCurrentAlert')]")
     private WebElement linkTransactionsToCurrentAlert;
 
-    @FindBy(xpath = "//a[contains(@id, \"Notes\")][contains(@id, \"tab\")]")
+    @FindBy(xpath = "//a[contains(@id, 'Notes')][contains(@id, 'tab')]")
     private WebElement notesTab;
 
-    @FindBy(xpath = "//table[contains(@id,\"Notes\")]//tbody")
+    @FindBy(xpath = "//table[contains(@id,'Notes')]//tbody")
     private WebElement notesTable;
 
     @FindBy(xpath = "//span[contains(@class, 'OrgUnit') and not(label)]")
     private WebElement orgUnitValue;
 
-    @FindBy(xpath = "//a[contains(@id,\"PeopleAndDates\")]")
+    @FindBy(xpath = "//a[contains(@id,'PeopleAndDates')]")
     private WebElement peopleAndDatesDivider;
 
-    @FindBy(xpath = "//span[contains(@id,\"Note\")][text()=\"Save\"]")
+    @FindBy(xpath = "//span[contains(@id,'Note')][text()='Save']")
     private WebElement saveNoteButton;
 
-    @FindBy(xpath = "//input[contains(@id,\"ScenarioName\")]")
+    @FindBy(xpath = "//input[contains(@id,'ScenarioName')]")
     private WebElement scenarioNameFilter;
 
     @FindBy(id = "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Work10")
@@ -119,7 +119,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     @FindBy(id = "EIM_buttonSection_14_AlertsEIM_Toolbar_Item_1683_button50_spanicon")
     private WebElement toolbarMyCases;
 
-    @FindBy(xpath = "//img[contains(@id,\"Unlink\")]")
+    @FindBy(xpath = "//img[contains(@id,'Unlink')]")
     private WebElement unlinkTransactionFromAlertIcon;
 
     @FindBy(xpath = "//a[contains(@id,'AddNote')]//img")
@@ -326,8 +326,8 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
     }
 
     private void openPeopleAndDatesSection() {
-        if (utils.isElementPresent(By.xpath("//a[contains(@id,\"AML__PeopleAndDates_RO\")]"
-                + "//img[contains(@src, \"plus\")]"))) {
+        if (utils.isElementPresent(By.xpath("//a[contains(@id,'AML__PeopleAndDates_RO')]"
+                + "//img[contains(@src, 'plus')]"))) {
             peopleAndDatesDivider.click();
         }
     }
@@ -426,7 +426,7 @@ public class AlertDetailsAmlPage extends AlertDetailsPage<AlertDetailsAmlPage> {
 
     @Override
     public boolean findProvidedNotesText(String text) {
-        String sNotesTableXpath = "//table[contains(@id,\"AML__Notes\")][contains(@id,\"listTable\")]";
+        String sNotesTableXpath = "//table[contains(@id,'AML__Notes')][contains(@id,'listTable')]";
         waits.waitForElementVisibility(By.xpath(sNotesTableXpath));
         int rowNum = 2;
         boolean found = false;

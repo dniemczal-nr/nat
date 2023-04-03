@@ -347,7 +347,6 @@ public class Queries {
         return resultCount;
     }
 
-
     public void waitForCustomerWithSourceUniqueIdFromCustomersTable(String customerId) {
         await()
                 .atMost(2, TimeUnit.MINUTES)
