@@ -23,6 +23,10 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "menu-item.group_work.path")
     private WebElement buttonGroupWork;
 
+    //FORBEASTCORE
+    @FindBy(xpath = "//header//span[contains(text(),'Home')]")
+    private WebElement homeHeaderSpan;
+
     public boolean isCreateNewAlertOptionPresent() {
         try {
             return linkCreateAlert.isEnabled();
@@ -41,5 +45,9 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
 
     public boolean isGroupWorkOptionPresent() {
         return utils.isElementPresent(buttonGroupWork);
+    }
+
+    public boolean isHomeSpanAvailable() {
+        return utils.isElementPresent(homeHeaderSpan);
     }
 }

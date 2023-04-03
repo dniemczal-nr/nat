@@ -55,7 +55,7 @@ Feature: NetReveal sanity tests for version 7.6
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
     And I am logging out
-    Then I am on the NetReveal LoginPage
+    Then I assert that I am on the NetReveal LoginPage
 
  #Scenario with steps with multiline arguments - sometimes you have to define steps with many parameters
  # it is easier to create it with multiline arguments than to write those parameters in one line
@@ -71,7 +71,7 @@ Feature: NetReveal sanity tests for version 7.6
     When I log into NetReveal application by login: "<user>" and password: "<password>"
     And I am on Main Menu
     And I am logging out
-    Then I am on the NetReveal LoginPage
+    Then I assert that I am on the NetReveal LoginPage
 
     Examples:
       | user  | password   |

@@ -1,0 +1,40 @@
+package com.netreveal.glue;
+
+import com.netreveal.support.*;
+
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import static com.google.common.truth.Truth.assertThat;
+
+//FORBEASTCORE
+public class RestApiStepDefs {
+    private ScenarioDataContainer scenarioDataContainer;
+    private TerminalCommandExecutor terminalCommandExecutor;
+
+
+    @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
+            + "to generate new Real Time Alerts")
+    public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(
+            String messagesFile,
+            String testingEnvironment) {
+        terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
+        terminalCommandExecutor.runCommand("cmd.exe /c (cd testFiles/externalScripts) "
+                + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
+    }
+
+    @When("I send xml RT messages via REST API from file {string} and store Response Info")
+    public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFilePath) {
+        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
+        restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
+    }
+
+    @Then("I assert that response to RT messages sent is as expected")
+    public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        TestDataHandler testDataHandler = new TestDataHandler();
+        assertThat(testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
+                scenarioDataContainer.getMapOfMaps("expectedRtMessagesResultsFromFile"),
+                scenarioDataContainer.getMapOfMaps("responseInfo"))).isTrue();
+    }
+}

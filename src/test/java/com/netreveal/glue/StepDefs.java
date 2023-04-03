@@ -2,14 +2,10 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.*;
 import com.netreveal.support.*;
-import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Step;
-
-import java.util.List;
-import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.util.Config.getLoginURL;
@@ -20,51 +16,24 @@ public class StepDefs {
     private LoginPage loginPage;
     private MainMenuPage mainMenuPage;
     private SimpleSupport simpleSupport;
-    private ScenarioDataContainer scenarioDataContainer;
-    private DatabaseDataGetter databaseDataGetter;
-    private TerminalCommandExecutor terminalCommandExecutor;
 
     @Given("^I open NetReveal Environment$")
     public void iOpenNetRevealEnvironment() {
         loginPage = LoginPage.open(getLoginURL());
     }
 
-    @Given("I get and store NetReveal users data from DB")
     //FORBEASTCORE
-    public void iGetAndStoreNetRevealUsersDataFromDb() {
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.storeAllUsersData();
-    }
-
-    @Given("I get and store example WLM alerts from DB")
-    //FORBEASTCORE
-    public void iGetAndStoreExampleWlmAlertsFromDb() {
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.storeExampleWlmAlertsData();
-    }
-
-    @When("I search in DB and store an Alert Id that meets the following conditions:")
-    //FORBEASTCORE
-    public void iSearchInDbAndStoreAlertsThatMeetsTheFollowingConditions(DataTable dataTable) {
-        List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
-    }
-
-    @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
-            + "to generate new Real Time Alerts")
-    //FORBEASTCORE
-    public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(String messagesFile,
-                                                                                 String testingEnvironment) {
-        terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
-        terminalCommandExecutor.runCommand("cmd.exe /c (cd TestFiles/ExternalScripts) "
-                + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
-    }
-
-    @Then("^I am on the NetReveal LoginPage$")
+    @Then("^I assert that I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
-        assertThat(loginPage.getLoginFormTitle())
+        assertThat(loginPage.getLoginButtonText())
                 .contains("Login");
+    }
+
+    //FORBEASTCORE
+    @Then("I assert that Home header is available")
+    public void iAssertThatHomeHeaderIsAvailable() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isHomeSpanAvailable());
     }
 
     @Step
@@ -96,8 +65,10 @@ public class StepDefs {
         }
     }
 
+    //FORBEASTCORE
     @When("^I am logging out")
     public void iLogOut() {
+        mainMenuPage = MainMenuPage.initMainMenuPage();
         loginPage = mainMenuPage.clickOnLogout();
     }
 
@@ -149,14 +120,5 @@ public class StepDefs {
     public void iAmNotAbleToAccessAllCasesAsBusinessGroupAccessedFromAHomePage() {
         homePage = HomePage.initHomePage();
         assertThat(homePage.isAllCasesOptionPresent()).isFalse();
-    }
-
-    @Then("I send xml RT messages via REST API from file {string} and I assert that response is as expected")
-    public void iSendXmlRtMessagesViaRestApiFromFileAndIAssertThatResponseIsAsExpected(String messagesFilePath) {
-        RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
-        TestDataHandler testDataHandler = new TestDataHandler();
-        assertThat(testDataHandler.isRtMessagesProcessingResultAsExpected(
-                testDataHandler.getExpectedRtMessagesResults(messagesFilePath),
-                restApiOperations.sendRtMessagesFileViaRest(messagesFilePath))).isTrue();
     }
 }

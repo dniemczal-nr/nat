@@ -125,6 +125,7 @@ public class Config {
     public static String getRestApiUrlToGetToken()  {
         return sRestApiUrlToGetToken;
     }
+
     public static String getRestApiUrlToProcessRtMessage()  {
         return sRestApiUrlToProcessRtMessage;
     }

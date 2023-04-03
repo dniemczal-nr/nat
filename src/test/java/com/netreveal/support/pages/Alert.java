@@ -3,33 +3,57 @@ package com.netreveal.support.pages;
 //FORBEASTCORE
 public class Alert {
 
-    private String id;
+    private String alertId;
     private String status;
     private String numberOfMatches;
     private String typeSubType;
     private String actionInAuditLog;
     private String actionNotInAuditLog;
 
+    private String matchScore;
+    private String subjectName;
+    private String subjectId;
+    private String listName;
+    private String checkName;
+    private String allMatchData;
+    private String sourceSystem;
+
     public Alert() {
     }
 
-    public Alert(String id, String status, String numberOfMatches) {
-        this.id = id;
+    public Alert(String alertId, String status, String numberOfMatches) {
+        this.alertId = alertId;
         this.status = status;
         this.numberOfMatches = numberOfMatches;
     }
 
-    public Alert(String id, String status, String numberOfMatches, String actionInAuditLog,
+    public Alert(String alertId, String status, String numberOfMatches, String actionInAuditLog,
                  String actionNotInAuditLog) {
-        this.id = id;
+        this.alertId = alertId;
         this.status = status;
         this.numberOfMatches = numberOfMatches;
         this.actionInAuditLog = actionInAuditLog;
         this.actionNotInAuditLog = actionNotInAuditLog;
     }
 
-    public String getId() {
-        return id;
+    public String getAllMatchData() {
+        return allMatchData;
+    }
+
+    public Alert(String alertId, String matchScore, String subjectName, String subjectId, String listName,
+                 String checkName, String allMatchData, String sourceSystem) {
+        this.alertId = alertId;
+        this.matchScore = matchScore;
+        this.subjectName = subjectName;
+        this.subjectId = subjectId;
+        this.listName = listName;
+        this.checkName = checkName;
+        this.allMatchData = allMatchData;
+        this.sourceSystem = sourceSystem;
+    }
+
+    public String getAlertId() {
+        return alertId;
     }
 
     public String getStatus() {
@@ -52,8 +76,32 @@ public class Alert {
         return actionNotInAuditLog;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public String getMatchScore() {
+        return matchScore;
+    }
+
+    public String getSubjectName() {
+        return subjectName;
+    }
+
+    public String getSubjectId() {
+        return subjectId;
+    }
+
+    public String getListName() {
+        return listName;
+    }
+
+    public String getCheckName() {
+        return checkName;
+    }
+
+    public String getSourceSystem() {
+        return sourceSystem;
+    }
+
+    public void setAlertId(String alertId) {
+        this.alertId = alertId;
     }
 
     public void setStatus(String status) {
@@ -78,8 +126,8 @@ public class Alert {
 
     public void setValues(String field, String value) {
         switch (field) {
-            case "Id":
-                id = value;
+            case "Alert Id":
+                alertId = value;
                 break;
             case "Status":
                 status = value;
@@ -95,6 +143,27 @@ public class Alert {
                 break;
             case "Action Not In AuditLog":
                 actionNotInAuditLog = value;
+                break;
+            case "Match Score":
+                matchScore = value;
+                break;
+            case "Subject Name":
+                subjectName = value;
+                break;
+            case "Subject Id":
+                subjectId = value;
+                break;
+            case "List Name":
+                listName = value;
+                break;
+            case "Check Name":
+                checkName = value;
+                break;
+            case "All Match Data":
+                allMatchData = value;
+                break;
+            case "Source System":
+                sourceSystem = value;
                 break;
             default:
                 System.out.println("Alert.setValues() - NO SUCH FIELD");

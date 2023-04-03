@@ -21,13 +21,13 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
     public void storeAllUsersData() {
         netRevealDatabase.loadQueryResultSet("select * from USERS");
 
-        ArrayList<String> loginList = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(
+        ArrayList<String> loginList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "login");
-        ArrayList<String> userDbIdList = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(
+        ArrayList<String> userDbIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "id");
-        ArrayList<String> userFirstNameList = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(
+        ArrayList<String> userFirstNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "first_name");
-        ArrayList<String> userLastNameList = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(
+        ArrayList<String> userLastNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "last_name");
         List<User> usersList = new ArrayList<>();
         for (int i = 0; i < userDbIdList.size(); i++) {
@@ -55,11 +55,11 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 + "join workflow_statuses ws on ws.id = ah.ww_status_id\n"
                 + "where ww_domain_code = 'WLM_PEP' limit 5000");
 
-        ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(
+        ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "wl_counts");
-        ArrayList<String> statusesList = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(
+        ArrayList<String> statusesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_status");
-        ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(
+        ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_identifier");
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
@@ -91,8 +91,8 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 + "join workflow_actions wa on wa.id = wal.workflow_action_id\n" : joins;
 
         String conditions = "";
-        conditions = phantomAlert.getId() != null ? conditions + " and alert_identifier = '"
-                + phantomAlert.getId() + "'\n" : conditions;
+        conditions = phantomAlert.getAlertId() != null ? conditions + " and alert_identifier = '"
+                + phantomAlert.getAlertId() + "'\n" : conditions;
         conditions = phantomAlert.getStatus() != null ? conditions + " and ws.name = '"
                 + phantomAlert.getStatus() + "'\n" : conditions;
         conditions = phantomAlert.getNumberOfMatches() != null ? conditions + " and wl_counts = "
@@ -125,20 +125,140 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
         System.out.println(query);
         netRevealDatabase.loadQueryResultSet(query);
 
-        ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(
+        ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "wl_counts");
-        ArrayList<String> statusesList = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(
+        ArrayList<String> statusesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_status");
-        ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesExecutingSelectQuery(
+        ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_identifier");
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
             alertList.add(new Alert(alertIdList.get(i), statusesList.get(i), numberOfMatchesList.get(i)));
         }
 
-        String alertId = alertList.size() > 0 ? alertList.get(0).getId() : "ALERT NOT FOUND";
+        String alertId = alertList.size() > 0 ? alertList.get(0).getAlertId() : "ALERT NOT FOUND";
         logger.info("--- ALERT ID THAT WAS FOUND: " + alertId + " ----");
         scenarioDataContainer.putValue("alertId", alertId);
+    }
+
+    //FORBEASTCORE
+    public void getFromDbAndStoreAlertsFromAtTransactionGroupIdList(List<String> aTTransactionGroupIdList) {
+
+        String inCondition = null;
+
+        for (String atTransactionGroupId : aTTransactionGroupIdList) {
+            inCondition = inCondition == null ? "'" + atTransactionGroupId + "'" : inCondition + ",'"
+                    + atTransactionGroupId + "'";
+        }
+
+        String query = "SELECT \n"
+                + "  AH.alert_identifier as alert_id,\n"
+                + "  AR.reason_score as match_score,\n"
+                + "  AH.subject_name as subject_name,\n"
+                + "  AH.subject_id as subject_id,\n"
+                + "  AR.reason_raised_on_list_name as list_name,\n"
+                + "  AR.reason_group AS check_name,\n"
+                + "  ARC.context as all_match_data,\n"
+                + "  ARC.source_system as source_system\n"
+                + "FROM alert_reasons AR\n"
+                + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
+                + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
+                + "where AH.at_transaction_group_id in (" + inCondition + ")";
+
+        System.out.println(query);
+        netRevealDatabase.loadQueryResultSet(query);
+
+        ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "alert_id");
+        ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "match_score");
+        ArrayList<String> subjectNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "subject_name");
+        ArrayList<String> subjectIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "subject_id");
+        ArrayList<String> listNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "list_name");
+        ArrayList<String> checkNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "check_name");
+        ArrayList<String> allMatchDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "all_match_data");
+        ArrayList<String> sourceSystemDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "source_system");
+
+        List<Alert> alertList = new ArrayList<>();
+        for (int i = 0; i < alertIdList.size(); i++) {
+            alertList.add(new Alert(alertIdList.get(i),
+                    matchScoreList.get(i),
+                    subjectNameList.get(i),
+                    subjectIdList.get(i),
+                    listNameList.get(i),
+                    checkNameList.get(i),
+                    allMatchDataList.get(i),
+                    sourceSystemDataList.get(i)
+            ));
+        }
+        scenarioDataContainer.putAlerts(alertList);
+    }
+
+    //FORBEASTCORE
+    public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(List<String> subjectIdSourceList,
+                                                                                  String alertsGenerationDate) {
+        String inCondition = null;
+
+        for (String subjectId : subjectIdSourceList) {
+            inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
+                    + subjectId + "'";
+        }
+
+        String query = "SELECT \n"
+                + "  AH.alert_identifier as alert_id,\n"
+                + "  AR.reason_score as match_score,\n"
+                + "  AH.subject_name as subject_name,\n"
+                + "  AH.subject_id as subject_id,\n"
+                + "  AR.reason_raised_on_list_name as list_name,\n"
+                + "  AR.reason_group AS check_name,\n"
+                + "  ARC.context as all_match_data,\n"
+                + "  AH.source_system as source_system\n"
+                + "FROM alert_reasons AR\n"
+                + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
+                + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
+                + "where AH.subject_id in (" + inCondition + ")\n"
+                + "and source_system = 'WLM BATCH'\n"
+                + "and date(ww_creation_timestamp) = '" + alertsGenerationDate + "'";
+
+        System.out.println(query);
+        netRevealDatabase.loadQueryResultSet(query);
+
+        ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "alert_id");
+        ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "match_score");
+        ArrayList<String> subjectNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "subject_name");
+        ArrayList<String> subjectIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "subject_id");
+        ArrayList<String> listNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "list_name");
+        ArrayList<String> checkNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "check_name");
+        ArrayList<String> allMatchDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "all_match_data");
+        ArrayList<String> sourceSystemDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "source_system");
+
+        List<Alert> alertList = new ArrayList<>();
+        for (int i = 0; i < alertIdList.size(); i++) {
+            alertList.add(new Alert(alertIdList.get(i),
+                    matchScoreList.get(i),
+                    subjectNameList.get(i),
+                    subjectIdList.get(i),
+                    listNameList.get(i),
+                    checkNameList.get(i),
+                    allMatchDataList.get(i),
+                    sourceSystemDataList.get(i)
+            ));
+        }
+        scenarioDataContainer.putAlerts(alertList);
     }
 }
 

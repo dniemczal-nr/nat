@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
-import com.util.Constants;
 
 import java.io.*;
 import java.net.URI;
@@ -72,11 +71,15 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         String extractedWlmResult = testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
                 "/results//function[@name='ADD-TO-RESPONSE']//value");
         Map<String, String> wlmResultValues = new HashMap<>();
+
+        wlmResultValues.put("atTransactionGroupId", testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
+                "/results//key[text()='trxId']//following-sibling::value"));
         wlmResultValues.put("hitOrNot", testDataHandler.getElementTextFromXmlByXpath(extractedWlmResult, "//code"));
+
         return wlmResultValues;
     }
 
-    public Map<String, Map<String, String>> sendRtMessagesFileViaRest(String xmlMessagesFileName) {
+    public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
         BufferedReader reader;
         Map<String, Map<String, String>> responseInfo = new HashMap<>();
 
@@ -86,6 +89,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
             while (line != null && !line.equals("")) {
                 String responseBody = sendRequestToProcessRtMessage(line);
+                System.out.println(responseBody);
                 String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
                 responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
                 line = reader.readLine();
@@ -94,6 +98,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        return responseInfo;
+        scenarioDataContainer.putMapOfMaps("responseInfo", responseInfo);
     }
 }
