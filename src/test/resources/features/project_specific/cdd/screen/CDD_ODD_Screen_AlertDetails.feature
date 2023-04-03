@@ -9,7 +9,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
 
   @DNBPLATMIG-1285
   @DNBPLATMIG-2734
-  Scenario: [AC S3] I check sections: BO Relationships and UID
+  Scenario: [AC S3][DNBPLATMIG-1285][DNBPLATMIG-2734] I check sections: BO Relationships and UID
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I click on tab with label: "CDD Alerts"
     And I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
@@ -59,7 +59,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
   @DNBPLATMIG-1281
     @DNBPLATMIG-3125
     @DNBPLATMIG-3202
-  Scenario: [AC S1] CDD Alert - SAR count (Reported)
+  Scenario: [AC S1][DNBPLATMIG-1281][DNBPLATMIG-3125][DNBPLATMIG-3202] CDD Alert - SAR count (Reported)
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I go to Customer with id: "999999"
     And I see value: "Denmark SME" in field: "ORGUNIT"
@@ -106,7 +106,6 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
 #    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
 #    And I see value: "1" in field: "SAR_TOTAL"
     And I logout from application
-    Then I am on login page
 
 #  @DNBPLATMIG-1281
 #  @DNBPLATMIG-3125
@@ -149,7 +148,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
 
 
   @DNBPLATMIG-2213
-  Scenario: Check pop up when clicked on Rescore
+  Scenario: [DNBPLATMIG-2213] Check pop up when clicked on Rescore
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Back Office->Search Customer Score" to call screen
     And I enter value: "%0%" to text field: "CUSTOMER_SOURCE_REF_ID"
@@ -179,12 +178,11 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
     And I click button with label: "Rescore"
     And I click element by id: "cancel_spanicon"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-3077
     @DNBPLATMIG-3114
     @DNBPLATMIG-3147
-  Scenario: [AC S1][AC S2][AC S3] Comment in request for information and information received is missing from audit log in CDD alerts
+  Scenario: [AC S1][AC S2][AC S3][DNBPLATMIG-3077][DNBPLATMIG-3114][DNBPLATMIG-3147] Comment in request for information and information received is missing from audit log in CDD alerts
     When I log into application by login: "admin" and password: "password"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
@@ -209,4 +207,3 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
     And I click on tab with label: "Audit Log"
     And I see value: "Alert status changed to Information Received, Comment Entered: Information Received Comment" in field: "cell_EIM_AuditComment" in row: "1" in section name: "Audit Log"
     And I logout from application
-    Then I am on login page

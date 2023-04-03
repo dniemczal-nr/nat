@@ -6,6 +6,7 @@ Feature: [BAU][P2] Case Dashboard
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
 #  @DNBES-16
 #  Scenario: Case Dashboard - Extended date range on case dash board
@@ -23,10 +24,8 @@ Feature: [BAU][P2] Case Dashboard
 
   @DNBES-16
   @DNBES-224
-  Scenario: Case Dashboard - Extended date range on case dashboard
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Other"
+  Scenario: [DNBES-16][DNBES-224] Extended date range on case dashboard
+    When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Other"
     And I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I select current date to
     And I select value: "OTHR Other" from tokenized list with name: "CasesDashboardOrgunitId"
@@ -38,12 +37,9 @@ Feature: [BAU][P2] Case Dashboard
       | 000018   | DNB_REPORTING_BRANCH_ID     | 1          | List View    |
     And I logout from application
 
-
   @DNBES-190
-  Scenario: Altinn Case Dashboard - Search functionality on Altinn Accepted Timestamp in case dashboard
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create case with type: "AML - Suspicious Activity" and Submit to Altinn
+  Scenario: [DNBES-190] Search functionality on Altinn Accepted Timestamp in case dashboard
+    When I create case with type: "AML - Suspicious Activity" and Submit to Altinn
     And I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I click button with label: "Clear"
     And I enter value: "10/09/2020" to text field: "ALTINN_ACCEPTED_SEARCH_TO"
@@ -79,21 +75,19 @@ Feature: [BAU][P2] Case Dashboard
     And I click icon button with hint: "Altinn Accepted Timestamp From Calendar Control"
     And I click button with label: "Today"
     And I click button with label: "Search"
-    And I see value: "Altinn Accepted" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "List View"
+    Then I see value: "Altinn Accepted" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "List View"
     And I logout from application
 
   @DNBPLATMIG-2381
-  Scenario: [AC S1] Altinn Case Dashboard - Internal reason codes in Cases overview
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I create case with type: "AML - Suspicious Activity" and Submit to Altinn
+  Scenario: [AC S1][DNBPLATMIG-2381] Internal reason codes in Cases overview
+    When I create case with type: "AML - Suspicious Activity" and Submit to Altinn
     And I select menu option: "Dashboards->Cases dashboards->Case Overview - Case Reason" to call screen
     And I click button with label: "Clear"
     And I select value: "Altinn Accepted" from tokenized list with name: "DNB_EIM__CasesDashboardStatus_1_tokenised_dropdown_DNB_EIM_CasesDashboardSearch_1"
     And I select current date to
     And I select current date from
     And I click button with label: "Search"
-    And I see element with label: " Straffebestemmelser"
+    Then I see element with label: " Straffebestemmelser"
     And I see element with label: " Modus"
     And I see element with label: " Produkt"
     And I see element with label: " Tiltak"

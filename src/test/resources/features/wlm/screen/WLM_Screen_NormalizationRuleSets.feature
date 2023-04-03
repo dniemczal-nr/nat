@@ -2,13 +2,13 @@
 @wlm
 @P3
 @NormalizationRuleSets
-Feature: [WLM][P3] Normalization Rule Sets
+Feature: [WLM][P3][DNBPLATMIG-607] Normalization Rule Sets
 
   Background:
     Given I open environment
 
   @DNBPLATMIG-607
-  Scenario:  Normalization Rule Sets
+  Scenario: Normalization Rule Sets
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Watchlist Manager->Administration->Text Normalization Rule Sets" to call screen
     And I select value: "INSAE-WC:key=1247908:ALIASES" from dropdown list with name: "nrs.ID"

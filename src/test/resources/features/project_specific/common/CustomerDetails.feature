@@ -8,17 +8,16 @@ Feature: [BASE][P1] Customer Details Screen
     Given I open environment
 
   @DNBPLATMIG-1882
-  Scenario: Screening of customer contacts disponents and RCAs (close associates)
+  Scenario: [DNBPLATMIG-1882] Screening of customer contacts disponents and RCAs (close associates)
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "WLM Batch Alerts"
     And I store value in field: " CUSTOMER_CATEGORY" in row: "1" in section name: "WLM Batch Alerts"
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "WLM Batch Alerts"
     And I see value: "[ CUSTOMER_CATEGORY]" in field: "CUSTOMER_CATEGORY_DESC"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-3008
-  Scenario: [AC S1] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers
+  Scenario: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers
   Screen in Alerts section (AML)
     When I log into application by login: "aml_dnb" and password: "Password1"
     And I go to Customer with name: "%A%"
@@ -35,9 +34,9 @@ Feature: [BASE][P1] Customer Details Screen
     And I logout from application
 
   @DNBPLATMIG-3008
-  Scenario: [AC S1] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
-  section (CDD)
-    When I log into application by login: "cdd_dnb" and password: "Password1"
+  Scenario Outline: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
+  section (CDD and ODD)
+    When I log into application by login: "<user>" and password: "<password>"
     And I go to Customer with name: "%A%"
     And I click on tab with label: "Alerts"
     And I click element with label: "All Alerts"
@@ -47,29 +46,17 @@ Feature: [BASE][P1] Customer Details Screen
     And I click on tab with label: "Alerts - All Orgs"
     And I do not see tab with label: "Open AML Alerts"
     And I click element with label: "Open CDD/KYC Alerts"
-    And I click element with label: "CDD - All Orgs"
+    And I click element with label: "<label>"
     And I do not see tab with label: "Open WLM Alerts"
     And I logout from application
 
-  @DNBPLATMIG-3008
-  Scenario: [AC S1] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
-  section (ODD)
-    When I log into application by login: "odd_dnb" and password: "Password1"
-    And I go to Customer with name: "%A%"
-    And I click on tab with label: "Alerts"
-    And I click element with label: "All Alerts"
-    And I do not see tab with label: "Open AML Alerts"
-    And I click element with label: "Open CDD/KYC Alerts"
-    And I do not see tab with label: "Open WLM Alerts"
-    And I click on tab with label: "Alerts - All Orgs"
-    And I do not see tab with label: "Open AML Alerts"
-    And I click element with label: "Open CDD/KYC Alerts"
-    And I click element with label: "ODD - All Orgs"
-    And I do not see tab with label: "Open WLM Alerts"
-    And I logout from application
+    Examples:
+      | user    | password  | label          |
+      | cdd_dnb | Password1 | CDD - All Orgs |
+      | odd_dnb | Password1 | ODD - All Orgs |
 
   @DNBPLATMIG-3008
-  Scenario: [AC S1] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers
+  Scenario: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers
   Screen in Alerts section (WLM Batch)
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I go to Customer with name: "%A%"
@@ -86,7 +73,7 @@ Feature: [BASE][P1] Customer Details Screen
     And I logout from application
 
   @DNBPLATMIG-3008
-  Scenario: [AC S1] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
+  Scenario: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers Screen in Alerts
   section (Cases)
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
     And I go to Customer with name: "%A%"
@@ -98,7 +85,7 @@ Feature: [BASE][P1] Customer Details Screen
   @DNBPLATMIG-3200
   @DNBPLATMIG-2361
   @DNBPLATMIG-3344
-  Scenario: [AC S3] Contributions Pop Up does not have data when Risk is changed
+  Scenario: [AC S3][DNBPLATMIG-2157][DNBPLATMIG-3200][DNBPLATMIG-2361][DNBPLATMIG-3344] Contributions Pop Up does not have data when Risk is changed
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "CDD Alerts"
     And I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
@@ -224,7 +211,7 @@ Feature: [BASE][P1] Customer Details Screen
     And I logout from application
 
   @DNBPLATMIG-3362
-  Scenario Outline: [AC S7] Interrogation sign is displaying with ‘Sanctioned’ Label for any corporate/Retail customer
+  Scenario Outline: [AC S7][DNBPLATMIG-3362] Interrogation sign is displaying with ‘Sanctioned’ Label for any corporate/Retail customer
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "<customer>"
     Then I see field with label: "Sanctioned:" in section: "Main KYC/CDD Risk Factors"

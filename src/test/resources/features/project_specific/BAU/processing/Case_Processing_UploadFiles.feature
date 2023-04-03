@@ -2,7 +2,7 @@
 @common
 @P2
 @CaseScreenUploadFilesBAU
-Feature: [BAU][P2] Case Upload files
+Feature: [BAU][P2][DNBES-11][DNBES-166] Case Upload files
 
   Background:
     Given I open environment

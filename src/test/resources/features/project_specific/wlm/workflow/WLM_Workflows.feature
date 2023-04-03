@@ -13,8 +13,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   @DNBPLATMIG-1832
   @DNBPLATMIG-1202
   @DNBPLATMIG-2448
-  Scenario: Check if assign to me/assign works correctly for WLM alerts (admin)
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1254][DNBPLATMIG-1832][DNBPLATMIG-1202][DNBPLATMIG-2448] Check if assign to me/assign works correctly for WLM alerts (admin)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -66,13 +65,11 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I clear step specific jiras
     And I see alert status: "Awaiting Information"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1254
   @DNBPLATMIG-1832
   @DNBPLATMIG-1202
-  Scenario: Check if assign to me/assign works correctly for WLM alerts (aml_analyst)
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1254][DNBPLATMIG-1832][DNBPLATMIG-1202] Check if assign to me/assign works correctly for WLM alerts (aml_analyst)
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -116,12 +113,10 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click WLM Key Action button with label: "Assign To Me"
     And I see alert status: "Awaiting Information"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2166
   @DNBPLATMIG-1202
-  Scenario: Check if assign to me/assign works correctly for WLM alerts (aml_controller)
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2166][DNBPLATMIG-1202] Check if assign to me/assign works correctly for WLM alerts (aml_controller)
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -177,15 +172,13 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click button with label: "Save"
     And I see alert status: "Under Investigation"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1202
   @DNBPLATMIG-2469
   @DNBPLATMIG-1832
   @DNBPLATMIG-2190
   @DNBPLATMIG-2998
-  Scenario: [AC S1] Check workflow actions
-    Then I am on login page
+  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -267,14 +260,12 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I see alert status: "Under Investigation"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1847
   @DNBPLATMIG-1202
   @DNBPLATMIG-2154
     @DNBPLATMIG-2917
-  Scenario: [AC S1] Check if Link To New/Link to Existing case works correctly for WLM alerts
-    Then I am on login page
+  Scenario: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917] Check if Link To New/Link to Existing case works correctly for WLM alerts
     When I log into application by login: "admin" and password: "password"
     And I run test for following jira stories: "DNBPLATMIG-2899"
     Then I click on tab with label: "WLM Batch Alerts"
@@ -354,15 +345,13 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click WLM Key Action button with label: "Unlink"
     And I click button with label: "Save"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1257
   @DNBPLATMIG-2690
   @DNBPLATMIG-2828
   @DNBPLATMIG-2733
   @DNBPLATMIG-2410
-  Scenario: Check Mass close WLM Action on Homepage
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1257][DNBPLATMIG-2690][DNBPLATMIG-2828][DNBPLATMIG-2733][DNBPLATMIG-2410] Check Mass close WLM Action on Homepage
     When I log into application by login: "admin" and password: "password"
     Then I click on tab with label: "WLM Batch Alerts"
     When I enter value: "Under Investigation" to filter field: "Status"
@@ -386,7 +375,6 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I clear step specific jiras
     And I see alert status: "Closed"
     And I logout from application
-    Then I am on login page
 
 #  @DNBPLATMIG-1257
 #  @DNBPLATMIG-2690
@@ -468,7 +456,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   @DNBPLATMIG-2469
   @DNBPLATMIG-1832
   @DNBPLATMIG-2998
-  Scenario: [AC S1] WLM PEP & Sanctions alerts - workflow changes
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes
     When I log into application by login: "wlm_batch" and password: "Password1"
     Then I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -557,11 +545,9 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I see alert status: "Under Investigation"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1922
-  Scenario: Updated reason codes for WLM alerts
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1922] Updated reason codes for WLM alerts
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "AT_2_BATCH_000004"
     And I click element with label: "Alerts"
@@ -596,11 +582,9 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I see value: "Not the same person/entity/vessel" in dropdown list with name: "REASON_CODE"
     And I click button with label: "Cancel"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2617
-  Scenario: WLM Case: Re open button should not appear twice for Closed WLM case
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2617] WLM Case: Re open button should not appear twice for Closed WLM case
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "WLM - Sanctions & PEP", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
@@ -609,11 +593,9 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click button with label: "Save"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.CLOSED.ACTIONS"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2835
-  Scenario: WLM Case: Related case tab, user is directed to the case detail screen
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2835] WLM Case: Related case tab, user is directed to the case detail screen
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "WLM - Sanctions & PEP", organizationUnit: "Norway LC"
     And I store value in field: "CASE_NAME"
@@ -634,7 +616,6 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click on link in row: "1" in field "ASSOC_CASE_NAME" in section name: "Related Cases (1)"
     And I see value: "[CASE_NAME]" in field: "CASE_NAME"
     And I logout from application
-    Then I am on login page
 
 #  @DNBPLATMIG-2940
 #  Scenario: [AC S2] Check Columns: Identification_Type, Identification_Numbers and Identification_Country Visibility from UKSANC List in Worldcheck.
@@ -646,8 +627,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
 
   @DNBPLATMIG-1847
   @DNBPLATMIG-1202
-  Scenario: Check if Link To New/Link to Existing case works correctly for WLM alerts (aml norwegian)
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1847][DNBPLATMIG-1202] Check if Link To New/Link to Existing case works correctly for WLM alerts (aml norwegian)
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -704,7 +684,6 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click WLM Key Action button with label: "Unlink"
     And I click button with label: "Save"
     And I logout from application
-    Then I am on login page
 
 #    Requirement has changed !!!
 #  @DNBPLATMIG-2190
@@ -733,7 +712,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
 #    Then I am on login page
 
   @DNBPLATMIG-2820
-  Scenario: Case linking when selected the Link to Existing case key action on a WLM alert
+  Scenario: [DNBPLATMIG-2820] Case linking when selected the Link to Existing case key action on a WLM alert
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
@@ -753,11 +732,9 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I see success containing message: "Workflow action completed."
     And I see section with name: "Case Details"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2167
-  Scenario: Check comments in Audit Logs for WLM Batch alert
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2167] Check comments in Audit Logs for WLM Batch alert
     When I log into application by login: "admin" and password: "password"
     Then I click on tab with label: "WLM Alerts CDD/ODD"
     When I enter value: "New" to filter field: "Status"
@@ -772,11 +749,9 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click button with label: "Save"
     And I see value: "Assign" in field: "cell_WLM_actionDescription_New_47" in row: "1" in section name: "Audit Logs"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2998
-  Scenario: [AC S1] Missing Closed on date for WLM alerts
-    Then I am on login page
+  Scenario: [AC S1][DNBPLATMIG-2998] Missing Closed on date for WLM alerts
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I click on tab with label: "WLM Alerts CDD/ODD"
     And I enter value: "New" to filter field: "Status"
@@ -796,7 +771,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I logout from application
 
   @DNBPLATMIG-2856
-  Scenario: I check Mass Close for WLM Batch Alerts (All Alerts)
+  Scenario: [DNBPLATMIG-2856] I check Mass Close for WLM Batch Alerts (All Alerts)
     When I log into application by login: "admin" and password: "password"
     Then I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -832,7 +807,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     Then I logout from application
 
   @DNBPLATMIG-2819
-  Scenario: Test for blank option available under Case reason dropdown
+  Scenario: [DNBPLATMIG-2819] Test for blank option available under Case reason dropdown
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -871,13 +846,11 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click button with label: "Save"
     And I see success containing message: "Workflow action completed."
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2215
   @DNBPLATMIG-1878
   @DNBPLATMIG-2720
-  Scenario: Check if assign to me mass action works correctly for WLM alerts (admin)
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2215][DNBPLATMIG-1878][DNBPLATMIG-2720] Check if assign to me mass action works correctly for WLM alerts (admin)
     When I log into application by login: "admin" and password: "password"
     And I click element with label: "WLM Alerts CDD/ODD"
     And I enter value: "New" to filter field: "Status"
@@ -902,6 +875,5 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I see value: "Assign To Me (Mass Action)" in dropdown list with name: "DNB_ACTION_ALERT"
     And I clear step specific jiras
     And I logout from application
-    Then I am on login page
 
 

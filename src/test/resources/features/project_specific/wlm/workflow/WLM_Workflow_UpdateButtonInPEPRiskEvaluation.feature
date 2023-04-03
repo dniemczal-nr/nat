@@ -2,7 +2,7 @@
 @common
 @P2
 @WLM_UpdateButtonInPEPRiskEvaluation
-Feature: [WLM][P2] Workflow - Error is showing first click on Update button without making any changes on PEP risk evaluation screens Though it works fine on second click
+Feature: [WLM][P2][DNBPLATMIG-3979] Workflow - Error is showing first click on Update button without making any changes on PEP risk evaluation screens Though it works fine on second click
 
   Background:
     Given I open environment

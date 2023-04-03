@@ -7,15 +7,13 @@ Feature: [Case][P3] Create Case - For Cash Category
 
   Background:
     Given I open environment
-
-  @DNBPLATMIG-2917
-  Scenario Outline: [AC S1] Create Case - For Cash Category : Sub -category : Large case Deposit and Unusual Foreign exchange
-  is missing
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
+    And I log into application by login: "admin" and password: "password"
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
     And I enter value: "test" to text field: "CASE_NARRATIVE"
-    And I select value: "<domain>" from dropdown list: "DOMAIN_ID"
+
+  @DNBPLATMIG-2917
+  Scenario Outline: [AC S1][DNBPLATMIG-2917] Sub -category : Large case Deposit and Unusual Foreign exchange is missing
+    When I select value: "<domain>" from dropdown list: "DOMAIN_ID"
     And I select value: "Cash" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
     And I see following values in dropdown field
       | VALUE                           | DROPDOWN FIELD NAME |
@@ -74,12 +72,9 @@ Feature: [Case][P3] Create Case - For Cash Category
       | WLM - Employee               |
 
   @DNBPLATMIG-1012
-  Scenario: [AC S7] Want to be able to search for employees in DNB when filling out a name (would like suggestions of
+  Scenario: [AC S7][DNBPLATMIG-1012] Want to be able to search for employees in DNB when filling out a name (would like suggestions of
   AB number candidates)
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "My Work->My Cases->Create AML Case" to call screen
-    And I enter value: "test" to text field: "CASE_NARRATIVE"
-    And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
+    When I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Denmark PB" from dropdown list with name: "ORGANIZATION_UNIT"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I select value: "Elnaz Åge-WillyLystad, AB Number: BA86761" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"

@@ -4,7 +4,7 @@
 @ignore
 @LOT3
 @WLMListConfiguration
-Feature: [WLM][P1] Configuration - Check list configuration
+Feature: [WLM][P1][DNBPLATMIG-1047] Configuration - Check list configuration
 
 #  @DNBPLATMIG-1047
 #  Scenario: Check List to List Groups Assignments

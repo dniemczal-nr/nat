@@ -2,7 +2,7 @@
 @common
 @P2
 @MinorGroupProcessingBAU
-Feature: [BAU][P2] Minor Group Upload files
+Feature: [BAU][P2][DNBES-186] Minor Group Upload files
 
   Background:
     Given I open environment

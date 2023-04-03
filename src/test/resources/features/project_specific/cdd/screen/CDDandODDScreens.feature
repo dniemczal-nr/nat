@@ -4,7 +4,7 @@
 @common
 @P2
 @CDDODD_MainAlertScreen
-Feature: [CDD][P2] CDD-ODD - Main Alert Screen
+Feature: [CDD][P2][DNBPLATMIG-34] CDD-ODD - Main Alert Screen
 
   Background:
     Given I open environment

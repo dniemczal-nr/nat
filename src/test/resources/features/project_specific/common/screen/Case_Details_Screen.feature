@@ -6,11 +6,11 @@ Feature: [BASE][P2] Admin Permissions
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-3002
-  Scenario: [AC S1] Case Name - Case UI change to Old UI when open case from Alert by click on Case name on Alert Management tab
-    When I log into application by login: "admin" and password: "password"
-    And I click on tab with label: "CDD Alerts"
+  Scenario: [AC S1][DNBPLATMIG-3002] Case Name - Case UI change to Old UI when open case from Alert by click on Case name on Alert Management tab
+    When I click on tab with label: "CDD Alerts"
     And I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
@@ -26,9 +26,8 @@ Feature: [BASE][P2] Admin Permissions
     And I logout from application
 
   @DNBPLATMIG-3189
-  Scenario Outline: [AC S1] Case Name - Case Name is not displayed correctly (Create a new AML Case on Customer via one click)
-    When I log into application by login: "admin" and password: "password"
-    And I go to Customer with name: "FREYA ALLAN"
+  Scenario Outline: [AC S1][DNBPLATMIG-3189] Case Name - Case Name is not displayed correctly (Create a new AML Case on Customer via one click)
+    When I go to Customer with name: "FREYA ALLAN"
     And I hove toolbar button with name: "Create a new AML case on Customer" and select value: "<domain>"
     And I see value: "ALLAN, FREYA" in field: "CASE_NAME"
     And I logout from application
@@ -41,9 +40,8 @@ Feature: [BASE][P2] Admin Permissions
 
 
   @DNBPLATMIG-3189
-  Scenario Outline: [AC S1] Case Name - Case Name is not displayed correctly (Create a new AML Case on Customer via toolbar button)
-    When I log into application by login: "admin" and password: "password"
-    And I go to Customer with name: "<customer>"
+  Scenario Outline: [AC S1][DNBPLATMIG-3189] Case Name - Case Name is not displayed correctly (Create a new AML Case on Customer via toolbar button)
+    When I go to Customer with name: "<customer>"
     And I click icon button with hint: "Create a new AML case on Customer"
     And I see value: "<caseName>" in field: "CASE_NAME"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
@@ -68,9 +66,8 @@ Feature: [BASE][P2] Admin Permissions
       | WLM - Filtering Transactions | CYRIL ALLEN CYRIL       | ALLEN CYRIL, CYRIL       |
 
   @DNBPLATMIG-3189
-  Scenario: [AC S1] Case Name - Case Name is not displayed correctly (Link To New Case)
-    When I log into application by login: "admin" and password: "password"
-    And I go to any active Alert with status: "New", type: "CDD - Customer Acceptance" and with main customer name: "PATRICK CHINAMASA"
+  Scenario: [AC S1][DNBPLATMIG-3189] Case Name - Case Name is not displayed correctly (Link To New Case)
+    When I go to any active Alert with status: "New", type: "CDD - Customer Acceptance" and with main customer name: "PATRICK CHINAMASA"
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Link To New Case"
     And I see value: "CHINAMASA, PATRICK" in field: "CASE_NAME"
@@ -80,9 +77,8 @@ Feature: [BASE][P2] Admin Permissions
     And I logout from application
 
   @DNBPLATMIG-2901
-  Scenario: [AC S1] Check case details, For subjects tree, while on Person -> Customer -> Addresses or Accounts plus sign
-    When I log into application by login: "admin" and password: "password"
-    Then I select menu option: "Back Office->Subjects->Customers" to call screen
+  Scenario: [AC S1][DNBPLATMIG-2901] Check case details, For subjects tree, while on Person -> Customer -> Addresses or Accounts plus sign
+    When I select menu option: "Back Office->Subjects->Customers" to call screen
     And I click button with label: "Clear"
     And I enter value: "%SCOTT LANG%" to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
@@ -98,10 +94,8 @@ Feature: [BASE][P2] Admin Permissions
     And I logout from application
 
   @DNBPLATMIG-2970
-  Scenario Outline: [AC S1] Check drop-down values in 'Category' and 'Sub-category' fields
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "My Work->My Cases->Create AML Case" to call screen
+  Scenario Outline: [AC S1][DNBPLATMIG-2970] Check drop-down values in 'Category' and 'Sub-category' fields
+    When I select menu option: "My Work->My Cases->Create AML Case" to call screen
     And I enter value: "test" to text field: "CASE_NARRATIVE"
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Cash" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
@@ -162,10 +156,9 @@ Feature: [BASE][P2] Admin Permissions
 
 
   @DNBPLATMIG-3361
-  Scenario Outline: [AC S5] The Permission should not change, only the name of Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB
+  Scenario Outline: [AC S5][DNBPLATMIG-3361] The Permission should not change, only the name of Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB
   group
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I enter value: "* " to text field: "ALERT_IDENTIFIER"

@@ -6,11 +6,11 @@ Feature: [AML][P3] Screen - Check Read Only User
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-34
-  Scenario: Read Only Functionalities - Check if Narrative and External Comment fields are disabled for readonly user
+  Scenario: [DNBPLATMIG-34] Read Only Functionalities - Check if Narrative and External Comment fields are disabled for readonly user
     When I run test for following jira stories: "DNBPLATMIG-980"
-    And I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Read Only Narrative text field", type: "AML - Suspicious Activity", organizationUnit: "Norway LC"
     And I store value in field: "CASE_NAME"
     And I hove over element with title: "Case Details"
@@ -45,9 +45,8 @@ Feature: [AML][P3] Screen - Check Read Only User
     Then I am on login page
 
   @DNBPLATMIG-1115
-  Scenario: User - Read access user able to link employee in Alert
-    When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
+  Scenario: [DNBPLATMIG-1115] User - Read access user able to link employee in Alert
+    When I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
     And I logout from application
     And I log into application by login: "user_readonlyalertcase" and password: "Password1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"

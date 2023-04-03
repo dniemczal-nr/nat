@@ -2,15 +2,15 @@
 @common
 @P2
 @CM_CreateNewRelatedCasesTab
-Feature: [CASESMIGRATION][P2] Screen - Create new "related cases" tab in case migration cases
+Feature: [CASESMIGRATION][P2][DNBPLATMIG-4110] Screen - Create new "related cases" tab in case migration cases
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-4110
   Scenario Outline: [AC S12] Create new "related cases" tab in case migration cases
-    When I log into application by login: "<user>" and password: "<password>"
-    And I go to Case with name: "<caseName>"
+    When I go to Case with name: "<caseName>"
     Then I see page with title: "<caseName>"
     When I click on tab with part of label: "Related cases"
     Then I see following headers in table in section
@@ -40,6 +40,6 @@ Feature: [CASESMIGRATION][P2] Screen - Create new "related cases" tab in case mi
     And I logout from application
 
     Examples:
-      | user  | password | caseName          | tabName       | fieldTabName                                      | rowNo |
-      | admin | password | (H) Leiv Erdal    | Persons       | cell_H_ALTINN_field_Pers_CLst_PersName_n_text_DNB | 3     |
-      | admin | password | (H) Haavi, Emilie | Organizations | cell_H_ALTINN_field_Org_CLst_OrgName_n_text_DNB   | 1     |
+      | caseName          | tabName       | fieldTabName                                      | rowNo |
+      | (H) Leiv Erdal    | Persons       | cell_H_ALTINN_field_Pers_CLst_PersName_n_text_DNB | 3     |
+      | (H) Haavi, Emilie | Organizations | cell_H_ALTINN_field_Org_CLst_OrgName_n_text_DNB   | 1     |

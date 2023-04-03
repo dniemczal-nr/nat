@@ -1,14 +1,13 @@
 @JMS
 @common
 @P2
-Feature: [JMS] Message response queues
+Feature: [JMS][DNBPLATMIG-3396] Message response queues
 
   Background:
     Given I open environment
 
   @DNBPLATMIG-3396
   Scenario: [AC S7] Send a copy of the response message to KVH and FELIX for requests from Fenergo
-    When I am on login page
     And I log into application by login: "admin" and password: "password"
     And I clear MQ queue: "RESPONSEQUEUEKVH"
     And I clear MQ queue: "RESPONSEQUEUEKYC"

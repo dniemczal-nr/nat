@@ -2,7 +2,7 @@
 @wlm
 @P2
 @BatchWLMAlerts
-Feature: [WLM][P2] Processing - Batch alerts
+Feature: [WLM][P2][DNBPLATMIG-34][DNBPLATMIG-123] Processing - Batch alerts
 
   Background:
     Given I open environment

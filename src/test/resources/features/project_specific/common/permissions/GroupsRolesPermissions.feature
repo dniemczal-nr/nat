@@ -3,7 +3,7 @@
 @P1
 @GroupRolesPermissions
 
-Feature: [BASE][P3] UserPermissions - AMLGroupUserPermissions
+Feature: [BASE][P3][DNBPLATMIG-3034] UserPermissions - AMLGroupUserPermissions
 
   Background:
     Given I open environment
@@ -21,7 +21,6 @@ Feature: [BASE][P3] UserPermissions - AMLGroupUserPermissions
       | DNB WLM Transaction Worklist    | ROLE_NAME |
       | DNB Link to Foreign Branch Case | ROLE_NAME |
     And I logout from application
-    Then I am on login page
 
 
 

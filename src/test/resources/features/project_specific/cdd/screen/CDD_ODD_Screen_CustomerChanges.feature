@@ -6,10 +6,10 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-2733
-  Scenario: New fields in Search for Customers screen
-    When I log into application by login: "admin" and password: "password"
+  Scenario: [DNBPLATMIG-2733] New fields in Search for Customers screen
     When I run test for following jira stories: "DNBPLATMIG-1627"
     And I select menu option: "Back Office->Subjects->Customers" to call screen
     When I run test for following jira stories: "DNBPLATMIG-2733"
@@ -42,10 +42,9 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
     And I logout from application
 
   @DNBPLATMIG-34
-  Scenario: Check functionalities in CDD Risk tab and CDD Risk All Orgs tab
-    When I log into application by login: "admin" and password: "password"
-    And I go to Customer with id: "999999"
-    When I run test for following jira stories: "DNBPLATMIG-1629,DNBPLATMIG-1669"
+  Scenario: [DNBPLATMIG-34] Check functionalities in CDD Risk tab and CDD Risk All Orgs tab
+    When I go to Customer with id: "999999"
+    And I run test for following jira stories: "DNBPLATMIG-1629,DNBPLATMIG-1669"
     And I click on tab with label: "CDD Risk"
     And I store value in field: "SCENARIO_MODEL_ID"
     When I run test for following jira stories: "DNBPLATMIG-1570,DNBPLATMIG-1933,DNBPLATMIG-1714,DNBPLATMIG-1354"
@@ -149,9 +148,8 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
 
   @DNBPLATMIG-1306
   @DNBPLATMIG-3125
-  Scenario: [AC S1] Check Pillar / Overrides risk score
-    When I log into application by login: "admin" and password: "password"
-    And I go to Customer with id: "02096044844_TEST_67"
+  Scenario: [AC S1][DNBPLATMIG-1306][DNBPLATMIG-3125] Check Pillar / Overrides risk score
+    When I go to Customer with id: "02096044844_TEST_67"
     And I click element with label: "CDD Risk"
     When I run test for following jira stories: "DNBPLATMIG-2752,DNBPLATMIG-3125"
     And I check override risk level column
@@ -199,4 +197,3 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
     And I click column: "Score" in section: "Override"
     And I clear step specific jiras
     And I logout from application
-    Then I am on login page

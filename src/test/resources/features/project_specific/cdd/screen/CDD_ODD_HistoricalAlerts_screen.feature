@@ -2,7 +2,7 @@
 @cdd
 @P1
 @CDD_ODD_HistoricalAlerts
-Feature: [CDD][P1] Test Cases for Audit Log screen
+Feature: [CDD][P1][DNBPLATMIG-1858][DNBPLATMIG-3280][DNBPLATMIG-3327] Test Cases for Audit Log screen
 
   Background:
     Given I open environment

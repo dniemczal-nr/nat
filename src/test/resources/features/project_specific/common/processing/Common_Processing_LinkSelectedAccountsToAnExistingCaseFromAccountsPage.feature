@@ -2,7 +2,7 @@
 @common
 @P2
 @Common_LinkSelectedAccountsToAnExistingCaseFromAccountsPage
-Feature: [COMMON][P2] Processing - User is able to link customer from mass action 'Link selected account(s) to an existing case' in back office under account section
+Feature: [COMMON][P2][DNBPLATMIG-4332] Processing - User is able to link customer from mass action 'Link selected account(s) to an existing case' in back office under account section
 
   Background:
     Given I open environment

@@ -9,7 +9,7 @@ Feature: [AML][P2] Processing - Dashboard
 
   @DNBPLATMIG-493
   @DNBPLATMIG-866
-  Scenario:  Dashboards - New functionality on Cases Dashboard
+  Scenario: [DNBPLATMIG-493][DNBPLATMIG-866] New functionality on Cases Dashboard
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I create new Case with narrativeCase: "test for dashboard AML - Manual", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
@@ -37,7 +37,7 @@ Feature: [AML][P2] Processing - Dashboard
     Then I am on login page
 
   @DNBPLATMIG-1061
-  Scenario: Dashboards - New functionality on Alerts Dashboard
+  Scenario: [DNBPLATMIG-1061] New functionality on Alerts Dashboard
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Dashboards->Alerts dashboards->Alerts Dashboard" to call screen
     And I click section with label: "Alert Attributes"
@@ -49,7 +49,7 @@ Feature: [AML][P2] Processing - Dashboard
     Then I am on login page
 
   @DNBPLATMIG-2673
-  Scenario:  Dashboards - Field value access denied in Main customer column
+  Scenario: [DNBPLATMIG-2673] Field value access denied in Main customer column
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I do not see certain value: "field.value.access.denied" in column name: "Main Subject Name" in section: "Cases Dashboard"

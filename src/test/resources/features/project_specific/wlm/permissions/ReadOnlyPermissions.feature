@@ -9,9 +9,8 @@ Feature: [BASE][P1] Read Only Permissions WLM
     Given I open environment
 
   @DNBPLATMIG-2040
-  Scenario:  Test for visibility of key actions in any alert
-    Then I am on login page
-    And I log into application by login: "testuser_wlmbatchreadonly" and password: "Password1"
+  Scenario: [DNBPLATMIG-2040] Test for visibility of key actions in any alert
+    When I log into application by login: "testuser_wlmbatchreadonly" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -20,62 +19,29 @@ Feature: [BASE][P1] Read Only Permissions WLM
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I do not see any key actions
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2040
-  Scenario: Test for Home Page: DNB_WLM_HomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
+  Scenario Outline: [DNBPLATMIG-2040] Test for Home Page: DNB_WLM_HomePage, DNB_GenericHomePage and DNB_InvestigatorHomePage
+    When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Users" to call screen
     And I enter value: "testuser_wlmbatchreadonly" to filter field: "Login"
     And I click on link in row: "1" in field "LOGIN" in section name: "Users"
     And I click on tab with label: "Details"
-    And I select value: "DNB_WLM_HomePage" from dropdown list with name: "HOME_PAGE_ID"
+    And I select value: "<homePage>" from dropdown list with name: "HOME_PAGE_ID"
     And I click button with label: "Save"
     And I logout from application
-    Then I am on login page
     And I log into application by login: "testuser_wlmbatchreadonly" and password: "Password1"
     And I see warning containing message: "Your privileges do not allow you to view this screen."
     And I logout from application
-    Then I am on login page
 
-
-  @DNBPLATMIG-2040
-  Scenario: Test for Home Page: DNB_GenericHomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
-    And I enter value: "testuser_wlmbatchreadonly" to filter field: "Login"
-    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
-    And I click on tab with label: "Details"
-    And I select value: "DNB_GenericHomePage" from dropdown list with name: "HOME_PAGE_ID"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-    And I log into application by login: "testuser_wlmbatchreadonly" and password: "Password1"
-    And I see warning containing message: "Your privileges do not allow you to view this screen."
-    And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-2040
-  Scenario: Test for Home Page: DNB_InvestigatorHomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
-    And I enter value: "testuser_wlmbatchreadonly" to filter field: "Login"
-    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
-    And I click on tab with label: "Details"
-    And I select value: "DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-    And I log into application by login: "testuser_wlmbatchreadonly" and password: "Password1"
-    And I see warning containing message: "Your privileges do not allow you to view this screen."
-    And I logout from application
-    Then I am on login page
+    Examples:
+      | homePage                 |
+      | DNB_WLM_HomePage         |
+      | DNB_GenericHomePage      |
+      | DNB_InvestigatorHomePage |
 
   @DNBPLATMIG-3119
-  Scenario: [AC S3] Change of presentation in WLM audit log and group work-all alerts for permission read only on alerts: Name of controller/investigator to be hidden
+  Scenario: [AC S3][DNBPLATMIG-3119] Change of presentation in WLM audit log and group work-all alerts for permission read only on alerts: Name of controller/investigator to be hidden
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -110,4 +76,3 @@ Feature: [BASE][P1] Read Only Permissions WLM
     And I click button with label: "Search"
     Then I see value: "Permission denied" in field: "cell_DNB_AuditAlertPerformedBy" in row: "1" in section name: "Audit Log"
     And I logout from application
-    Then I am on login page

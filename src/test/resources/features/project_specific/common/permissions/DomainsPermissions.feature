@@ -2,7 +2,7 @@
 @common
 @P2
 @DomainPermission
-Feature: [DOMAINS][P2] Processing - Domains permissions
+Feature: [DOMAINS][P2][DNBPLATMIG-2981] Processing - Domains permissions
 
   Background:
     Given I open environment

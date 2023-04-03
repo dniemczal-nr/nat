@@ -3,7 +3,7 @@
 @P3
 @ignore
 @GroupsRolesPermissions4
-Feature: [BASE][P3] UserPermissions - AMLGroupUserPermissions
+Feature: [BASE][P3][DNBPLATMIG-34] UserPermissions - AMLGroupUserPermissions
 
   Background:
     Given I open environment

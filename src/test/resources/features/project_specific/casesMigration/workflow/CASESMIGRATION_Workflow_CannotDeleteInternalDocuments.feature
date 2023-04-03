@@ -2,16 +2,15 @@
 @common
 @P2
 @CM_CannotDeleteInternalDocuments
-Feature: [CASESMIGRATION][P2] Workflow - Cannot delete internal documents uploaded on migrated cases
+Feature: [CASESMIGRATION][P2][DNBPLATMIG-4551] Workflow - Cannot delete internal documents uploaded on migrated cases
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-4551
-    @DNBPLATMIG-4551_1
-  Scenario Outline: [AC S12] Cannot delete internal documents uploaded on migrated cases - Status: Altinn Accepted
-    When I log into application by login: "<user>" and password: "<password>"
-    And I go to Case with name: "<caseName>" and status: "Altinn Accepted"
+  @DNBPLATMIG-4551_1
+  Scenario Outline: [AC S12] Status: Altinn Accepted
+    When I go to Case with name: "<caseName>" and status: "Altinn Accepted"
     Then I see page with title: "Case Details"
     When I click on tab with part of label: "Documents"
     Then I do not see any element with id: "<deleteElementID>"
@@ -33,16 +32,14 @@ Feature: [CASESMIGRATION][P2] Workflow - Cannot delete internal documents upload
       | Add Internal Document    | actionDescription | 2          | Audit logs   |
     And I logout from application
 
-
     Examples:
-      | user  | password | caseName          | fileName | deleteElementID                                                                                                                    |
-      | admin | password | (H) Haavi, Emilie | test.txt | imgH_ALTINN_section_Details_LST_Documents_DNB__H_ALTINN_field_Docs_CLst_Delete_DNB__H_ALTINN_section_Details_LST_Documents_DNBrow0 |
+      | caseName          | fileName | deleteElementID                                                                                                                    |
+      | (H) Haavi, Emilie | test.txt | imgH_ALTINN_section_Details_LST_Documents_DNB__H_ALTINN_field_Docs_CLst_Delete_DNB__H_ALTINN_section_Details_LST_Documents_DNBrow0 |
 
 
   @DNBPLATMIG-4551_2
-  Scenario Outline: [AC S12] Cannot delete internal documents uploaded on migrated cases - Status: Closed (Not Altinn)
-    When I log into application by login: "<user>" and password: "<password>"
-    And I go to Case with name: "<caseName>" and status: "Closed"
+  Scenario Outline: [AC S12] Status: Closed (Not Altinn)
+    When I go to Case with name: "<caseName>" and status: "Closed"
     Then I see page with title: "Case Details"
     When I click on tab with part of label: "Documents"
     Then I do not see any element with id: "<deleteElementID>"
@@ -63,7 +60,6 @@ Feature: [CASESMIGRATION][P2] Workflow - Cannot delete internal documents upload
       | Add Internal Document    | actionDescription | 2          | Audit Log    |
     And I logout from application
 
-
     Examples:
-      | user  | password | caseName        | fileName | deleteElementID                                                                                                         |
-      | admin | password | (H) CASE_LF_002 | test.txt | imgH_CASES_section_Details_Documents_DNB__H_CASES_field_Documents_Delete_DNB__H_CASES_section_Details_Documents_DNBrow2 |
+      | caseName        | fileName | deleteElementID                                                                                                         |
+      | (H) CASE_LF_002 | test.txt | imgH_CASES_section_Details_Documents_DNB__H_CASES_field_Documents_Delete_DNB__H_CASES_section_Details_Documents_DNBrow2 |

@@ -2,7 +2,7 @@
 @common
 @P2
 @CaseProcessingCustomerAccountBAU
-Feature: [BAU][P2] Case Processing Customer Account
+Feature: [BAU][P2][DNBES-88] Case Processing Customer Account
 
   Background:
     Given I open environment

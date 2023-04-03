@@ -2,7 +2,7 @@
 @common
 @P2
 @EmailScreenBAU
-Feature: [BAU][P2] Email Screen Details
+Feature: [BAU][P2][DNBES-216][DNBES-208][DNBES-239] Email Screen Details
 
   Background:
     Given I open environment
@@ -11,7 +11,6 @@ Feature: [BAU][P2] Email Screen Details
   @DNBES-208
   @DNBES-239
   Scenario: Email Screen - 3rd party email application and another email option (Apart form EIM form) is not working
-    Then I am on login page
     When I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
     And I store value in field: "ALERT_IDENTIFIER"

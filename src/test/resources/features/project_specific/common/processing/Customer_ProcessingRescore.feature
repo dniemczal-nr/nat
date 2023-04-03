@@ -2,7 +2,7 @@
 @customer
 @P3
 @CustomerRescore
-Feature: [CUSTOMER][P3] Customer Processing Rescore/Change Risk
+Feature: [CUSTOMER][P3][DNBPLATMIG-3304] Customer Processing Rescore/Change Risk
 
   Background:
     Given I open environment

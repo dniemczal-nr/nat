@@ -6,14 +6,14 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
+    And I create new Alert with alertDescription: "Automated Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+    And I click AML Key Action button with label: "Reassign"
 
   @DNBPLATMIG-459
   @DNBPLATMIG-2154
-  Scenario:  Alert Comment - Alert comment copied to Case (Link to New Case)
-    When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "Automated Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I click AML Key Action button with label: "Reassign"
-    And I select value: "Other" from dropdown list with name: "REASON_CODE"
+  Scenario: [DNBPLATMIG-459][DNBPLATMIG-2154] Link to New Case
+    When I select value: "Other" from dropdown list with name: "REASON_CODE"
     And I enter value: "Test assign" to text field: "COMMENT"
     And I click button with label: "Save"
     And I enter value: "%test 1%" to text field: "USER_NAME"
@@ -84,11 +84,8 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     Then I am on login page
 
   @DNBPLATMIG-459
-  Scenario:  Alert Comment - Alert comment copied to Case (toolbar button)
-    And I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "Automated Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I click AML Key Action button with label: "Reassign"
-    And I select value: "Re-assign in absence" from dropdown list with name: "REASON_CODE"
+  Scenario: [DNBPLATMIG-459] Toolbar button
+    When I select value: "Re-assign in absence" from dropdown list with name: "REASON_CODE"
     And I enter value: "Re-assign in absence test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I enter value: "%test 1%" to text field: "USER_NAME"
@@ -121,11 +118,8 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     Then I am on login page
 
   @DNBPLATMIG-622
-  Scenario:  Alert Comment - Alert comment copied to Case (one click)
-    When I log into application by login: "admin" and password: "password"
-    And I create new Alert with alertDescription: "Automated Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I click AML Key Action button with label: "Reassign"
-    And I select value: "Other" from dropdown list with name: "REASON_CODE"
+  Scenario: [DNBPLATMIG-622] One click
+    When I select value: "Other" from dropdown list with name: "REASON_CODE"
     And I enter value: "other test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I enter value: "%test 1%" to text field: "USER_NAME"

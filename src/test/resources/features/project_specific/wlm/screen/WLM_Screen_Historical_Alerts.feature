@@ -8,7 +8,7 @@ Feature: [WLM][P2] WLM Screen
     Given I open environment
 
   @DNBPLATMIG-3084
-  Scenario: [AC S1] WLM Screen - Controller with WLMBatch permission is not able to view WLM Historical alerts
+  Scenario: [AC S1][DNBPLATMIG-3084] WLM Screen - Controller with WLMBatch permission is not able to view WLM Historical alerts
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->WLM Historical Alerts" to call screen
     And I click button with label: "Clear"
@@ -21,9 +21,9 @@ Feature: [WLM][P2] WLM Screen
 
   @DNBPLATMIG-3097
   @DNBPLATMIG-3199
-    @DNBPLATMIG-3280
+  @DNBPLATMIG-3280
   @DNBPLATMIG-3327
-  Scenario: [AC S3][AC S4] Check WLM historical Alert screen
+  Scenario: [AC S3][AC S4][DNBPLATMIG-3097][DNBPLATMIG-3199][DNBPLATMIG-3280][DNBPLATMIG-3327] Check WLM historical Alert screen
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->WLM Historical Alerts" to call screen
     And I click button with label: "Clear"
@@ -63,7 +63,7 @@ Feature: [WLM][P2] WLM Screen
 
 
   @DNBPLATMIG-3581
-  Scenario: [AC S7] Historical WLM alert search not working
+  Scenario: [AC S7][DNBPLATMIG-3581] Historical WLM alert search not working
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->WLM Historical Alerts" to call screen
     Then I do not see column with name: "Best Matches"
@@ -125,5 +125,4 @@ Feature: [WLM][P2] WLM Screen
     And I click button with label: "Search"
     Then I do not see warning containing message: "The allowed difference of 1 year between Created Between From and To dates is exceeded"
     And I logout from application
-    Then I am on login page
 

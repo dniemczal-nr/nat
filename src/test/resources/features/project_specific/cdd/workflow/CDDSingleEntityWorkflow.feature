@@ -15,8 +15,7 @@ Feature: [BASE][P1] CDD Workflow
   @DNBPLATMIG-2172
   @DNBPLATMIG-2855
   @DNBPLATMIG-2841
-  Scenario: CDD Workflow - Check Assign action (Status: New, Status: Under Investigation)
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1335][DNBPLATMIG-2085][DNBPLATMIG-2089][DNBPLATMIG-2172][DNBPLATMIG-2855][DNBPLATMIG-2841] Check Assign action (Status: New, Status: Under Investigation)
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
@@ -26,7 +25,6 @@ Feature: [BASE][P1] CDD Workflow
     And I see that active workflow item has following status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.CDD.ALERT.STATUS.ASSIGNED_TO_ME_UNDER_INVESTIGATION.ACTIONS"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1335
   @DNBPLATMIG-2085
@@ -34,7 +32,7 @@ Feature: [BASE][P1] CDD Workflow
   @DNBPLATMIG-2172
   @DNBPLATMIG-2841
   @DNBPLATMIG-3147
-  Scenario: [AC S3] CDD Workflow - Check Request Information action (Status: Awaiting Information)
+  Scenario: [AC S3][DNBPLATMIG-1335][DNBPLATMIG-2085][DNBPLATMIG-2089][DNBPLATMIG-2172][DNBPLATMIG-2841][DNBPLATMIG-3147] Check Request Information action (Status: Awaiting Information)
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I enter value: "New" to filter field: "Status"
     And I click on link in row: "2" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
@@ -145,4 +143,3 @@ Feature: [BASE][P1] CDD Workflow
     And I see no rows in section name: "All Cases"
     And I clear step specific jiras
     And I logout from application
-    Then I am on login page

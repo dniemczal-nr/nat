@@ -150,8 +150,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Exclusions
   @DNBPLATMIG-2010
   @DNBPLATMIG-1202
   @DNBPLATMIG-2268
-  Scenario: Change Pep risk for Contact person Related customer Screen test (PEP list)
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2010][DNBPLATMIG-1202][DNBPLATMIG-2268] Change PEP risk for Contact person Related customer Screen test (PEP list)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -205,14 +204,11 @@ Feature: [WLM_BATCH][P2] WLM Batch - Exclusions
     And I click button with label: "Save"
     And I see alert status: "Under Investigation"
     And I logout from application
-    Then I am on login page
-
 
   @DNBPLATMIG-2387
   @DNBPLATMIG-3180
-    @DNBPLATMIG-2781
-  Scenario: [AC S1] Check Excluding only one Match in alert with matches with different UID
-    Then I am on login page
+  @DNBPLATMIG-2781
+  Scenario: [AC S1][DNBPLATMIG-2387][DNBPLATMIG-3180][DNBPLATMIG-2781] Check Excluding only one Match in alert with matches with different UID
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     When I go to Customer with name: "OSAMA BIN LADEN"
     And I click on tab with label: "Alerts"
@@ -254,12 +250,10 @@ Feature: [WLM_BATCH][P2] WLM Batch - Exclusions
     And I see checkbox with name: "SANCTIONED_FLAG" is selected
     And I clear step specific jiras
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2010
   @DNBPLATMIG-1202
-  Scenario: Change Pep risk for Contact person Related customer Screen test (PEP Exclusion list)
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2010][DNBPLATMIG-1202] Change PEP risk for Contact person Related customer Screen test (PEP Exclusion list)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -290,7 +284,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Exclusions
       | VALUE     | DROPDOWN FIELD NAME |
       | HIGH_RISK | ROLE_PEP_TYPE       |
       | LOW_RISK  | ROLE_PEP_TYPE       |
-      | NON_PEP    | ROLE_PEP_TYPE       |
+      | NON_PEP   | ROLE_PEP_TYPE       |
       | UNKNOWN   | ROLE_PEP_TYPE       |
     And I select value: "HIGH RISK" from dropdown list with name: "ROLE_PEP_TYPE"
     And I click button with label: "Update"
@@ -303,4 +297,3 @@ Feature: [WLM_BATCH][P2] WLM Batch - Exclusions
     And I click button with label: "Save"
     And I see alert status: "Under Investigation"
     And I logout from application
-    Then I am on login page

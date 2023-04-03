@@ -6,14 +6,12 @@ Feature: [Dasboard][P1] Dashboard Screen
 
   Background:
     Given I open environment
-
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-3036
-  Scenario Outline: [AC S1] Dashboard Screen - Case Name is editable and Case Details screen is not in correct format when CDD
+  Scenario Outline: [AC S1][DNBPLATMIG-3036] Case Name is editable and Case Details screen is not in correct format when CDD
   and WLM Cases opened ONLY from Cases Dashboard
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I click on tab with label: "CDD Alerts"
+    When I click on tab with label: "CDD Alerts"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click Key Action button with label: "Assign To Me"
@@ -38,11 +36,9 @@ Feature: [Dasboard][P1] Dashboard Screen
       | CDD - Customer Acceptance |
 
   @DNBPLATMIG-3036
-  Scenario Outline: [AC S1] Dashboard Screen - Case Name is editable and Case Details screen is not in correct format when CDD
+  Scenario Outline: [AC S1][DNBPLATMIG-3036] Case Name is editable and Case Details screen is not in correct format when CDD
   and WLM Cases opened ONLY from Cases Dashboard
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I go to Customer with id: "0101070003B"
+    When I go to Customer with id: "0101070003B"
     And I click element with label: "Alerts"
     And I enter value: "WLM - Sanctions & PEP" to filter field: "Type/Sub-Type"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "All Alerts"
@@ -66,9 +62,8 @@ Feature: [Dasboard][P1] Dashboard Screen
       | WLM - Sanctions & PEP |
 
   @DNBPLATMIG-2644
-  Scenario Outline: Application through an error on Alert Dashboard while Searching a alert type as WLM
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Dashboards->Alerts dashboards->Alerts Dashboard" to call screen
+  Scenario Outline: [DNBPLATMIG-2644] Application through an error on Alert Dashboard while Searching a alert type as WLM
+    When I select menu option: "Dashboards->Alerts dashboards->Alerts Dashboard" to call screen
     And I select current date to
     And I click section with label: "Alert Attributes"
     And I select value: "<domain>" from tokenized list with name: "EIM__AlertsDashboardTypeSubType_tokenised_dropdown_EIM_AlertsDashboardSearch_select_tokenised_chosen"
@@ -95,9 +90,8 @@ Feature: [Dasboard][P1] Dashboard Screen
       | WLM - Sanctions & PEP        |
 
   @DNBPLATMIG-1282
-  Scenario: [AC S3] More historic data available in dashboard
+  Scenario: [AC S3][DNBPLATMIG-1282] More historic data available in dashboard
     #Test 1
-    When I log into application by login: "admin" and password: "password"
    # And I select menu option: "Application Builder->Application Parameters" to call screen
    # And I select value: "DNB_MAIN" from dropdown list with name: "APPLICATION_ID"
    # And I enter value: "%MaxMonthsSpan" to text field: "APP_PARAM_NAME"

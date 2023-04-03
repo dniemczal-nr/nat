@@ -2,7 +2,7 @@
 @cdd
 @P1
 @ConditionsForGeneratingAlertsScreen
-Feature: [CDD][P1] Test Cases for Conditions for Generating Alerts screen
+Feature: [CDD][P1][DNBPLATMIG-1186] Test Cases for Conditions for Generating Alerts screen
 
   Background:
     Given I open environment
@@ -37,8 +37,7 @@ Feature: [CDD][P1] Test Cases for Conditions for Generating Alerts screen
     And I see any element with id: "DNB_CDD_MatchingConditionsDNB_CDD_DeleteAlertRules_AuditLog2_spanicon"
     And I see any element with id: "DNB_CDD_MatchingConditionsDNB_CDD_AlertSearchExportToExcel_71_spanicon"
     And I logout from application
-    Then I am on login page
-#
+
 #  @DNBPLATMIG-1186
 #  Scenario: Check if “Risk Model” section works properly
 #    When I log into application by login: "admin" and password: "password"

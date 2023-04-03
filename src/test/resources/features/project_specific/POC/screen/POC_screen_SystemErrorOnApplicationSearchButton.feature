@@ -2,7 +2,7 @@
 @common
 @P2
 @POC_SystemErrorOnAppSearchBtn
-Feature: [POC][P2] Screen - System Error on application search button - button should be disabled across the entire application
+Feature: [POC][P2][DNBPLATMIG-3154] Screen - System Error on application search button - button should be disabled across the entire application
 
   Background:
     Given I open environment

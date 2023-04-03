@@ -3,7 +3,7 @@
 @P2
 @WLM_ChangeRiskScoreAutomaticallyUpdatedOnCust
 
-Feature: [WLM][P2] Workflow - Change risk score assessed on confirmed PEP should be automatically updated on the customer score.
+Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on confirmed PEP should be automatically updated on the customer score.
 
   Background:
     Given I open environment

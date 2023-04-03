@@ -2,13 +2,13 @@
 @common
 @P2
 @WLM_AssignToMeMassActionOnWLMPayments
-Feature: [WLM][P2] Processing - Assign To Me mass action on WLM payments (HomePage) doesn't assign Alerts to any User.
+Feature: [WLM][P2][DNBPLATMIG-4448] Processing - Assign To Me mass action on WLM payments (HomePage) doesn't assign Alerts to any User.
 
   Background:
     Given I open environment
 
-  @DNBPLATMIG-4448
-  Scenario Outline: [AC S12] Assign To Me mass action on WLM payments (HomePage) doesn't assign Alerts to any User - Assigning from WLM Payments
+  @DNBPLATMIG-4448_1
+  Scenario Outline: [AC S12] Assigning from WLM Payments
     When I log into application by login: "<user>" and password: "<password>"
     Then I see page with title: "Home Page"
     When I click on tab with label: "WLM Payments"
@@ -26,7 +26,8 @@ Feature: [WLM][P2] Processing - Assign To Me mass action on WLM payments (HomePa
       | user  | password | username       | numberOfCheckboxes |
       | admin | password | admin lastname | 2                  |
 
-  Scenario Outline: [AC S12] Assign To Me mass action on WLM payments (HomePage) doesn't assign Alerts to any User - Assigning from All Alerts
+  @DNBPLATMIG-4448_1
+  Scenario Outline: [AC S12] Assigning from All Alerts
     When I log into application by login: "<user>" and password: "<password>"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"

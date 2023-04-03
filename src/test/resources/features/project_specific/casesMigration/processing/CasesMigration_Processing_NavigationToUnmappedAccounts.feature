@@ -3,14 +3,14 @@
 @P2
 @CasesMigration_NavigationToUnmappedAccounts
 
-Feature: [CASES MIGRATION][P2] Processing - User should not be able to navigate to Unmapped Accounts
+Feature: [CASESMIGRATION][P2][DNBPLATMIG-4296] Processing - User should not be able to navigate to Unmapped Accounts
 
   Background:
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
     @DNBPLATMIG-4296_1
-  Scenario Outline: [AC S12] User should not be able to navigate to Unmapped Accounts - executing SQL Queries
+  Scenario Outline: [AC S12] Executing SQL Queries
     When I run DB update: "<query>"
     And I select value: "<selectedValues>" from "<fromValues>" where "1=1"
     And I logout from application
@@ -24,7 +24,7 @@ Feature: [CASES MIGRATION][P2] Processing - User should not be able to navigate 
 
 
   @DNBPLATMIG-4296_2
-  Scenario Outline: [AC S12] User should not be able to navigate to Unmapped Accounts - navigating Accounts - NO customer in DB
+  Scenario Outline: [AC S12] Navigating Accounts - NO customer in DB
     And I go to Case with name: "<caseName>"
     And I click on tab with part of label: "Accounts"
     And I click on link with text: "<accountNo>"
@@ -40,7 +40,7 @@ Feature: [CASES MIGRATION][P2] Processing - User should not be able to navigate 
       | (H) CASE_LF_002 | 10        |
 
   @DNBPLATMIG-4296_3
-  Scenario Outline: [AC S12] User should not be able to navigate to Unmapped Accounts - navigating Accounts - Customer in DB
+  Scenario Outline: [AC S12] Navigating Accounts - Customer in DB
     When I go to Case with name: "<caseName>"
     And I click on tab with part of label: "Accounts"
     And I click on link with text: "<accountNo>"

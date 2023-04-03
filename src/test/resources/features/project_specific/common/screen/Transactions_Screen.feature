@@ -2,7 +2,7 @@
 @common
 @P2
 @TransactionScreen
-Feature: [BAU][P2] Transaction Screen
+Feature: [BAU][P2][DNBPLATMIG-1078] Transaction Screen
 
   Background:
     Given I open environment

@@ -3,15 +3,14 @@
 @UNDONE
 @P2
 @WLM_ReasonCodesForBlockPayment
-Feature: [WLM][P2] Workflow - Reason codes for Block Payment workflow
+Feature: [WLM][P2][DNBPLATMIG-4548] Workflow - Reason codes for Block Payment workflow
 
   Background:
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-4548
     @DNBPLATMIG-4548_1
-  Scenario Outline: [AC S12] Reason codes for Block Payment workflow - Request Block
+  Scenario Outline: [AC S12] Request Block
     When I send "1" number of messages with name: "DNBPLATMIG-4548_WLMTransaction.xml"
     And I go to alert details related to message "<messageID>" and store alert ID in ALERT_IDENTIFIER
     And I see value: "<accountNo>" in field: "AccountNo"
@@ -28,7 +27,7 @@ Feature: [WLM][P2] Workflow - Reason codes for Block Payment workflow
       | 103#0#50055D5GGGFFFEFD#0#2 | REFACCTEST36120090105 |
 
   @DNBPLATMIG-4548_2
-  Scenario Outline: [AC S12] Reason codes for Block Payment workflow - Customer rescoring
+  Scenario Outline: [AC S12] Customer rescoring
     When I go to Customer with id: "<custID>"
     Then I see page with title: "EIM: Customer: <custName>"
     When I run rescore on current customer

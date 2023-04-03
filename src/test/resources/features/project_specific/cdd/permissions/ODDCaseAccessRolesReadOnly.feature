@@ -6,11 +6,10 @@ Feature: [BASE][P1] ODD Case Read Only
 
   Background:
     Given I open environment
-    Then I am on login page
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
-  Scenario: Risk Score Analysis and Score Contribution
+  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] Risk Score Analysis and Score Contribution
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
     Then I select menu option: "Back Office->Subjects->Customers" to call screen
     And I click button with label: "Clear"
@@ -22,28 +21,32 @@ Feature: [BASE][P1] ODD Case Read Only
     When I run test for following jira stories: "DNBPLATMIG-1859"
     And I click on link with text: "Score Contributions"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1990
-  Scenario: Test for Home Page: DNB_GenericHomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
+  @DNBPLATMIG-2367
+  @DNBPLATMIG-2011
+  Scenario Outline: [DNBPLATMIG-1990][DNBPLATMIG-2367][DNBPLATMIG-2011] Test for Home Page
+    When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Users" to call screen
     And I enter value: "testuser_casereadonly" to filter field: "Login"
     And I click on link in row: "1" in field "LOGIN" in section name: "Users"
     And I click on tab with label: "Details"
-    And I select value: "DNB_GenericHomePage" from dropdown list with name: "HOME_PAGE_ID"
+    And I select value: "<homePage>" from dropdown list with name: "HOME_PAGE_ID"
     And I click button with label: "Save"
     And I logout from application
-    Then I am on login page
     And I log into application by login: "testuser_casereadonly" and password: "Password1"
     And I see warning containing message: "Your privileges do not allow you to view this screen."
     And I logout from application
-    Then I am on login page
+
+    Examples:
+      | homePage                 |
+      | DNB_GenericHomePage      |
+      | DNB_WLM_HomePage         |
+      | DNB_InvestigatorHomePage |
 
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
-  Scenario:  ODD ReadOnly
+  Scenario: [DNBPLATMIG-2367][DNBPLATMIG-2011] ODD ReadOnly
     When I log into application by login: "testuser_casereadonly" and password: "Password1"
     Then I see menu option: "Group Work->All Cases"
     Then I see menu option: "Group Work->All Minor Groups"
@@ -56,43 +59,6 @@ Feature: [BASE][P1] ODD Case Read Only
     Then I see menu option: "Back Office->Events"
     Then I see menu option: "Help->About"
     And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-1990
-  Scenario: Test for Home Page: DNB_WLM_HomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
-    And I enter value: "testuser_casereadonly" to filter field: "Login"
-    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
-    And I click on tab with label: "Details"
-    And I select value: "DNB_WLM_HomePage" from dropdown list with name: "HOME_PAGE_ID"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-    And I log into application by login: "testuser_casereadonly" and password: "Password1"
-    And I see warning containing message: "Your privileges do not allow you to view this screen."
-    And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-2367
-  @DNBPLATMIG-1990
-  @DNBPLATMIG-2011
-  Scenario:  Test for Home Page: DNB_InvestigatorHomePage
-    Then I am on login page
-    And I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
-    And I enter value: " testuser_casereadonly" to filter field: "Login"
-    And I click on link in row: "1" in field "LOGIN" in section name: "Users"
-    And I click on tab with label: "Details"
-    And I select value: "DNB_InvestigatorHomePage" from dropdown list with name: "HOME_PAGE_ID"
-    And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
-    When I log into application by login: "testuser_casereadonly" and password: "Password1"
-    Then I see warning containing message: "Your privileges do not allow you to view this screen"
-    And I logout from application
-    Then I am on login page
 
 #  @DNBPLATMIG-2367
 #  @DNBPLATMIG-2011
@@ -123,7 +89,7 @@ Feature: [BASE][P1] ODD Case Read Only
   @DNBPLATMIG-2367
   @DNBPLATMIG-2011
   @DNBPLATMIG-3033
-  Scenario: [AC S1] ODD Case - Add Note, export to csv, Audit log
+  Scenario: [AC S1][DNBPLATMIG-2367][DNBPLATMIG-2011][DNBPLATMIG-3033] ODD Case - Add Note, export to csv, Audit log
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "CDD - ODD", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
@@ -147,7 +113,6 @@ Feature: [BASE][P1] ODD Case Read Only
     And I click element with label: "Commentary"
     And I do not see icon button with hint: "Add a New Note to the Case"
     And I logout from application
-    Then I am on login page
 
 #  @DNBPLATMIG-2367
 #  @DNBPLATMIG-2011

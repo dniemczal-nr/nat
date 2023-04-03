@@ -2,16 +2,16 @@
 @wlm
 @P1
 @WLM_AlertWorkflow123
-Feature: [WLM][P1] Final workflow verification
+Feature: [WLM][P1][DNBPLATMIG-145][DNBPLATMIG-299] Final workflow verification
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-145
   @DNBPLATMIG-299
   Scenario:  Check actions Reassign for Investigation and Request Block on alert in status New
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I set variable: "MESSAGE_ID" with value: "%0%"
     And I go to alert details related to message "[MESSAGE_ID]" and store alert ID in ALERT_IDENTIFIER
     And I run action: "Reassign for Investigation", status in: "New", status out: "New", reason: "", assign to: "admin lastname"
@@ -22,9 +22,8 @@ Feature: [WLM][P1] Final workflow verification
 
   @DNBPLATMIG-145
   @DNBPLATMIG-299
-  Scenario:  Check actions Request Block, Reassign for Investigation and Request Transaction Information on alert in status New
-    When I log into application by login: "admin" and password: "password"
-    And I click on tab with label: "WLM Payments"
+  Scenario: Check actions Request Block, Reassign for Investigation and Request Transaction Information on alert in status New
+    When I click on tab with label: "WLM Payments"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "WLM Payments"
     And I click on tab with label: "Alert Details"

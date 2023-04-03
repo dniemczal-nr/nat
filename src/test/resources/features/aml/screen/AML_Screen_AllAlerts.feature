@@ -2,7 +2,7 @@
 @screen
 @P2
 @AllAlerts
-Feature: [AML][P3] Screen - Check All Alerts screen
+Feature: [AML][P3][DNBPLATMIG-988][DNBPLATMIG-2718] Screen - Check All Alerts screen
 
   Background:
     Given I open environment

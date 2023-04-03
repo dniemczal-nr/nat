@@ -6,6 +6,7 @@ Feature: [BAU][P2] Transaction Type
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
 #  @DNBES-37
 #  @DNBES-187
@@ -30,10 +31,8 @@ Feature: [BAU][P2] Transaction Type
 #    And I logout from application
 
   @DNBES-187
-  Scenario: Transaction Type Screen - not filtering
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Back Office->Transactions" to call screen
+  Scenario: [DNBES-187] Not filtering
+    When I select menu option: "Back Office->Transactions" to call screen
     And I click button with label: "Clear"
     And I enter value: "* " to text field: "SOURCE_TXN_NUM"
     And I open section with text: "OTHER TRANSACTION ATTRIBUTES" if it is not opened
@@ -56,11 +55,9 @@ Feature: [BAU][P2] Transaction Type
     And I logout from application
 
   @DNBES-192
-  Scenario: Customer Screen - Failure in Customers Interface of Tab Transactions
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
+  Scenario: [DNBES-192] Failure in Customers Interface of Tab Transactions
 #    And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_ID_WITH_TRA" having "COUNT(TXN_ID) > 1"
-    And I go to Customer with id: "12401050000"
+    When I go to Customer with id: "12401050000"
     And I click element with label: "Transactions"
     And I click button with label: "Clear"
     And I click icon button with hint: "Transaction Date Between To Calendar Control"
@@ -74,11 +71,9 @@ Feature: [BAU][P2] Transaction Type
     And I logout from application
 
   @DNBPLATMIG-2942
-  Scenario: [AC S1] Check Filtering for 'Instrument' field in the Transaction tab in Customer Screen
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
+  Scenario: [AC S1][DNBPLATMIG-2942] Check Filtering for 'Instrument' field in the Transaction tab in Customer Screen
 #    And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_ID_WITH_TRA" having "COUNT(TXN_ID) > 3"
-    And I go to Customer with id: "20601050000"
+    When I go to Customer with id: "20601050000"
     And I click element with label: "Transactions"
     And I click button with label: "Clear"
     When I select value: "CASH" from tokenized list with name: "EIM_TxnSearchInstrument_tokenised_dropdown_EIM_CustTransSearchPersonal"
@@ -102,11 +97,9 @@ Feature: [BAU][P2] Transaction Type
     And I logout from application
 
   @DNBES-274
-  Scenario: Customer Screen - Show account list before account summary on the customer details page
-    Then I am on login page
-    When I log into application by login: "admin" and password: "password"
+  Scenario: [DNBES-274] Show account list before account summary on the customer details page
 #    And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_ID_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
-    And I go to Customer with id: "10801050000"
+    When I go to Customer with id: "10801050000"
     And I click element with label: "Accounts List"
     And I click element with label: "Accounts Summary"
     And I logout from application

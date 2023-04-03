@@ -2,7 +2,7 @@
 @common
 @P1
 @SearchCustomerScore
-Feature: [WLM_BATCH][P1] Search Customer Score
+Feature: [WLM_BATCH][P1][DNBPLATMIG-1872][DNBPLATMIG-2219] Search Customer Score
 
   Background:
     Given I open environment
@@ -32,4 +32,3 @@ Feature: [WLM_BATCH][P1] Search Customer Score
     And I see value: "[SCENARIO_MODEL_ID]" in field: "SCENARIO_MODEL_ID"
     And I click on tab with label: "Summary"
     And I logout from application
-    Then I am on login page

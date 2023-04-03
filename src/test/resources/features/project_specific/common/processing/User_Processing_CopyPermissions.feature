@@ -2,7 +2,7 @@
 @common
 @P2
 @UserCopyingPermissions
-Feature: [USER][P2] Processing - Copying Groups from User
+Feature: [USER][P2][DNBPLATMIG-1628] Processing - Copying Groups from User
 
   Background:
     Given I open environment
@@ -174,4 +174,3 @@ Feature: [USER][P2] Processing - Copying Groups from User
     And I see part of value: "Prg-NR_admin-DNB" in field: " ROLE_GROUP_INFO" in row: "1" in section: "Audit Log"
     And I clear filters on interactive section
     And I logout from application
-    Then I am on login page

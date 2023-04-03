@@ -11,8 +11,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
 
   @DNBPLATMIG-1202
     @DNBPLATMIG-1772
-  Scenario: Check CDD Risk Popup on WLM Home Page in WLM Batch Alert main screen.
-    Then I am on login page
+  Scenario: [DNBPLATMIG-1202][DNBPLATMIG-1772] Check CDD Risk Popup on WLM Home Page in WLM Batch Alert main screen.
     When I log into application by login: "admin" and password: "password"
     Then I click on tab with label: "WLM Batch Alerts"
     Then I run test for following jira stories: "DNBPLATMIG-1237"
@@ -40,11 +39,9 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
 #    And I see part of value: "[LAST_SCORE_DATE]" in field: "LAST_SCORE_DATE"
     And I click icon button with hint: "Close"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2346
-  Scenario: Watch List Manager View
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2346] Watch List Manager View
     When I log into application by login: "wlm_batch_workflow" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -62,11 +59,9 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
     And I click button with label: "Search"
     And I see any value in field: "ALERT_IDENTIFIER" in row: "1" in section: "outerSectionWLM_AlertsSearchResults"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2346
-  Scenario: Check Type/subtype in All alerts
-    Then I am on login page
+  Scenario: [DNBPLATMIG-2346] Check Type/subtype in All alerts
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -76,11 +71,9 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2775
-  Scenario: [AC S3] All alerts screen: For WLM RT alerts source should be displayed  as Real Time (not Batch)
-    Then I am on login page
+  Scenario: [AC S3][DNBPLATMIG-2775] All alerts screen: For WLM RT alerts source should be displayed  as Real Time (not Batch)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"

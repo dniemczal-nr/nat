@@ -6,11 +6,11 @@ Feature: [AML][P2] Processing - Changes on Alert
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-34
-  Scenario:  Changes on Alert
+  Scenario: [DNBPLATMIG-34] Changes on Alert
     When I run test for following jira stories: "DNBPLATMIG-529"
-    And I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "Test request information", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     When I run test for following jira stories: "DNBPLATMIG-789"
     And I see value: "admin lastname" in field: "LAST_UPDATED_BY"
@@ -154,9 +154,8 @@ Feature: [AML][P2] Processing - Changes on Alert
 
   @DNBPLATMIG-417
   @DNBPLATMIG-853
-  Scenario: Changes on Alert - Find Alert by Scenario
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
+  Scenario: [DNBPLATMIG-417][DNBPLATMIG-853] Find Alert by Scenario
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I enter value: "01/01/2000" to text field: "CREATION_TIMESTAMP_FROM"
@@ -189,9 +188,8 @@ Feature: [AML][P2] Processing - Changes on Alert
 
   @DNBPLATMIG-1116
   @DNBPLATMIG-1327
-  Scenario: Changes on Alert - PEP RCA Sanction status On other watch list is editable for all the users on any alert
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
+  Scenario: [DNBPLATMIG-1116][DNBPLATMIG-1327] PEP RCA Sanction status On other watch list is editable for all the users on any alert
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
