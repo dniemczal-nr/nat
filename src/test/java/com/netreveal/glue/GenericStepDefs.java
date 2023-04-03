@@ -2457,26 +2457,4 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
         driver.switchTo().window(tabs.get(value));
     }
-
-    @When("^I click on link with text: \"([^\"]*)\" and switch to \"(.*)\" next tab$")
-    public void iClickOnLinkWithTextAndSwitchToNextTab(String linkText, Integer value) throws Throwable {
-        waits.waitForElementVisibility(By.partialLinkText(utils.getOrConvertValue(linkText)));
-        try {
-            try {
-                driver.findElement(By.linkText(utils.getOrConvertValue(linkText))).click();
-            } catch (StaleElementReferenceException ex) {
-                driver.findElement(By.linkText(utils.getOrConvertValue(linkText))).click();
-            }
-        } catch (Exception e) {
-            try {
-                driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
-            } catch (StaleElementReferenceException ex) {
-                driver.findElement(By.partialLinkText(utils.getOrConvertValue(linkText))).click();
-            }
-        }
-        iWaitForProcessingEnd();
-        driver.get(linkText);
-        ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
-        driver.switchTo().window(tabs.get(value));
-    }
 }
