@@ -4,13 +4,14 @@
 @NetRevealSanity
 @ZurichNetRevealMenuItems
 
+#FORBEASTCORE
 Feature: Test of accessibility of NetReveal menu items for users
 
   Background:
     Given I open NetReveal Environment
 
   @MenuItemsAreAvailableAsExpected
-  Scenario Outline: A test for asserting that the menu item: "<page>" is available or not, as expected for user:  "<user>"
+  Scenario Outline: A test for asserting that the menu item: "<page>" "<isItemAvailable>" available, as expected for user: "<user>"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     Then I assert that menu item: "<page>" "<isItemAvailable>" available
@@ -341,10 +342,10 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Administration->User Monitoring->User Trace Results                      | User Trace Results                       | is not          | is not       |
                   # Authorisation
       | test_master_2l_compliance | Administration->Authorisation                                            |                                          | is not          | is not       |
-      | test_master_2l_compliance | Administration->Authorisation->Roles                                     | Roles                                    | is              | is           |
-      | test_master_2l_compliance | Administration->Authorisation->Permission Editor                         | Permission Editor                        | is              | is           |
-      | test_master_2l_compliance | Administration->Authorisation->Domains                                   | Domains                                  | is              | is           |
-      | test_master_2l_compliance | Administration->Authorisation->Organizational Units                      | Organizational Units                     | is              | is           |
+      | test_master_2l_compliance | Administration->Authorisation->Roles                                     | Roles                                    | is not          | is not       |
+      | test_master_2l_compliance | Administration->Authorisation->Permission Editor                         | Permission Editor                        | is not          | is not       |
+      | test_master_2l_compliance | Administration->Authorisation->Domains                                   | Domains                                  | is not          | is not       |
+      | test_master_2l_compliance | Administration->Authorisation->Organizational Units                      | Organizational Units                     | is not          | is not       |
                   # Auditing
       | test_master_2l_compliance | Administration->Auditing                                                 |                                          | is not          | is not       |
       | test_master_2l_compliance | Administration->Auditing->Audit Log Search                               | Audit Log Search                         | is not          | is not       |
