@@ -123,8 +123,9 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             WebElement parent = driver.findElement(lowestStackLevel);
             waits.waitForElementToBeClickableAndClick(parent);
             popValue = stackOfMenuLevels.pop();
-            lowestStackLevelXpath = "//nav//a[text()='" + popValue + "']//parent::li"
-                    + " | //nav//span[text()='" + popValue + "']//parent::li";
+            lowestStackLevelXpath = "(" + lowestStackLevelXpath + ")//a[text()='" + popValue
+                    + "']//parent::li | " + "(" + lowestStackLevelXpath + ")//span[text()='"
+                    + popValue + "']//parent::li";
             lowestStackLevel = By.xpath(lowestStackLevelXpath);
             isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel)
                     ? driver.findElement(lowestStackLevel).isDisplayed() : false;
