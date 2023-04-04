@@ -2451,4 +2451,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         textbox.sendKeys(Keys.ENTER);
         iWaitForProcessingEnd();
     }
+
+    @When("^I switch to \"(.*)\" next tab$")
+    public void iSwitchToNextTab(Integer value) throws Throwable {
+        ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
+        driver.switchTo().window(tabs.get(value));
+    }
 }
