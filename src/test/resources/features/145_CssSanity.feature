@@ -58,13 +58,13 @@ Feature: 145 CSS Workflow Sanity actions
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
 
   @CssUser
-  @CssSanity
-  @CssL2User
-  @Sanity
-  @Sanity145-1
-  @EBE000320-7071
-  @EBE00320-7073
-  @Batch
+    @CssSanity
+    @CssL2User
+    @Sanity
+    @Sanity145-1
+    @EBE000320-7071
+    @EBE00320-7073
+    @Batch
 
   Scenario Outline: 145 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3
 
@@ -108,13 +108,13 @@ Feature: 145 CSS Workflow Sanity actions
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
 
   @CssUser
-  @CssSanity
-  @CssL3User
-  @Sanity
-  @Sanity145-2
-  @EBE000320-7071
-  @EbBE00320-7073
-  @Batch
+    @CssSanity
+    @CssL3User
+    @Sanity
+    @Sanity145-2
+    @EBE000320-7071
+    @EbBE00320-7073
+    @Batch
 
   Scenario Outline: 145 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3
 
@@ -193,13 +193,13 @@ Feature: 145 CSS Workflow Sanity actions
   #KYC flow with alerts escalation from L1 to L3
 
   @CssUser
-  @CssSanity
-  @CssL1KycUser
-  @Sanity
-  @Sanity145-3
-  @EBE000320-7071
-  @EbBE00320-7073
-  @Batch
+    @CssSanity
+    @CssL1KycUser
+    @Sanity
+    @Sanity145-3
+    @EBE000320-7071
+    @EbBE00320-7073
+    @Batch
 
   Scenario Outline: 145 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 1 to level 2
 
@@ -246,13 +246,13 @@ Feature: 145 CSS Workflow Sanity actions
       | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
 
   @CssUser
-  @CssSanity
-  @CssL2KycUser
-  @Sanity
-  @Sanity145-4
-  @EBE000320-7071
-  @EBE00320-7073
-  @Batch
+    @CssSanity
+    @CssL2KycUser
+    @Sanity
+    @Sanity145-4
+    @EBE000320-7071
+    @EBE00320-7073
+    @Batch
 
   Scenario Outline: 145 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 2 to level 3
 
@@ -299,13 +299,13 @@ Feature: 145 CSS Workflow Sanity actions
       | L2 CSS Investigator | L2 Pending    | Escalate   | Escalate to L3 | L3 Pending   | Comment save and stay  |
 
   @CssUser
-  @CssSanity
-  @CssL3KycUser
-  @Sanity
-  @Sanity145-5
-  @EBE000320-7071
-  @EbBE00320-7073
-  @Batch
+    @CssSanity
+    @CssL3KycUser
+    @Sanity
+    @Sanity145-5
+    @EBE000320-7071
+    @EbBE00320-7073
+    @Batch
 
   Scenario Outline: 145 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user
 
@@ -344,21 +344,21 @@ Feature: 145 CSS Workflow Sanity actions
     @EbBE00320-7073
     @Batch
     Examples:
-      | User Role               | Status Before | Key action  | Outcome                           | Status After   | Action Comment Section   |
+      | User Role               | Status Before | Key action  | Outcome                           | Status After   | Action Comment Section |
 #      | L3 CSS KYC Investigator | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-      | L3 CSS KYC Investigator | L3 Pending    | Permissible | KYC: Permissible - PEP Identified | L3 Permissible | Comment with list choice |
-      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Pass - False Positive        | L3 Closed      | Comment and save         |
+      | L3 CSS KYC Investigator | L3 Pending    | Permissible | KYC: Permissible - PEP Identified | L3 Permissible | Comment and save       |
+      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Pass - False Positive        | L3 Closed      | Comment and save       |
 
     #Real time KYC User flow
 
   @CssUser
-  @CssSanity
-  @CssL1KycUser
-  @Sanity
-  @Sanity145-6
-  @EBE000320-7071
-  @EbBE00320-7073
-  @RealTime
+    @CssSanity
+    @CssL1KycUser
+    @Sanity
+    @Sanity145-6
+    @EBE000320-7071
+    @EbBE00320-7073
+    @RealTime
 
   Scenario Outline: 145 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 1 to level 2
 
@@ -501,7 +501,7 @@ Feature: 145 CSS Workflow Sanity actions
     @EbBE00320-7073
     @RealTime
     Examples:
-      | User Role               | Status Before | Key action  | Outcome                           | Status After   | Action Comment Section   |
+      | User Role               | Status Before | Key action  | Outcome                           | Status After   | Action Comment Section |
 #      | L3 CSS KYC Investigator | L3 Pending    | Entry/Re-entry Decline | KYC: Decline - Prevention of Entry/ Re-entry | L3 Entry/Re-entry Declined | Comment and save       |
-      | L3 CSS KYC Investigator | L3 Pending    | Permissible | KYC: Permissible - PEP Identified | L3 Permissible | Comment with list choice |
-      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Pass - False Positive        | L3 Closed      | Comment and save         |
+      | L3 CSS KYC Investigator | L3 Pending    | Permissible | KYC: Permissible - PEP Identified | L3 Permissible | Comment and save       |
+      | L3 CSS KYC Investigator | L3 Pending    | Close       | KYC: Pass - False Positive        | L3 Closed      | Comment and save       |

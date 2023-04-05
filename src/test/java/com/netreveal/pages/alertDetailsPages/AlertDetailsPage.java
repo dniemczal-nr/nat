@@ -139,7 +139,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     private WebElement adminUserSearchResultField;
 
     @FindBy(xpath = "//h1[contains(text(), 'Search EIM User')]")
-    private  WebElement searchEimUserTitle;
+    private WebElement searchEimUserTitle;
 
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
@@ -174,6 +174,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
             case "WLM__SelectReasonCommentFlags":
             case "NORDWLM_CSSSelectReasonAndComment_ConfirmEmail":
             case "WLM__SelectReasonAndComment_GetNext":
+            case "NORDWLM_CSSSelectReasonMandatoryAndCommentMandatory":
             case "NORDWLM_CSSSelectReasonMandatoryAndCommentMandatory_GetNext":
             case "EIM_Alert_Assign":
             case "WLMCSS__AlertSearch":
