@@ -10,7 +10,7 @@ Feature: Test of existence User Groups as expected
     Given I open NetReveal Environment
 
   Scenario Outline: Verify that the "<group>" group is enabled in the Groups table on the Groups screen
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_fcrs_superadmin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
     And I search group "<group>" on Groups Page
