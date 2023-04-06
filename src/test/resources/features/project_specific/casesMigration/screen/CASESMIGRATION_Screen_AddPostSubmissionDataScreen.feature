@@ -7,9 +7,8 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4424] Screen - Add Post Submission Data
   Background:
     Given I open environment
 
-    # wait for DNBPLATMIG-4603 to be in QA
-
   @DNBPLATMIG-4424_1
+  @DNBPLATMIG-4603_1
   Scenario Outline: [AC S12] Maintain Legal Altinn Values Page
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Altinn->Legal Values" to call screen
@@ -43,6 +42,7 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4424] Screen - Add Post Submission Data
       | Decision Økokrim | Test new value |
 
   @DNBPLATMIG-4424_2
+  @DNBPLATMIG-4603_2
   Scenario Outline: [AC S12] Add Post Submission Data
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I go to Case with name: "(H)%" and status: "Altinn Accepted"
@@ -59,16 +59,13 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4424] Screen - Add Post Submission Data
       | <description>  | cell_H_DNB_ALT_FullList_AltinnDecisionStatic      | 1          | Post Submission Data |
       | aml controller | cell_H_DNB_PostSubmission_AuditLog_PerformedBy    | 1          | Post Submission Data |
     When I click on tab with label: "Audit logs"
-    # TO DO in S13
-    And I run test for following jira stories: "DNBPLATMIG-4603"
     Then I see following values in table
       | VALUE                | FIELD NAME                                 | ROW NUMBER | SECTION NAME |
       | Post Submission Data | cell_H_ALTINN_field_actionDescription_DNB  | 1          | Audit logs   |
       | aml controller       | cell_H_ALTINN_field_performedBy_n_text_DNB | 1          | Audit logs   |
       | Altinn Accepted      | cell_H_ALTINN_field_statusName_n_text_DNB  | 1          | Audit logs   |
-    And I clear step specific jiras
-    Then I see part of value: "<value>" in field: "<commentFieldName>" in row: "1" in section: "Audit logs"
-    Then I see part of value: "<description>" in field: "<commentFieldName>" in row: "1" in section: "Audit logs"
+    And I see part of value: "<value>" in field: "<commentFieldName>" in row: "1" in section: "Audit logs"
+    And I see part of value: "<description>" in field: "<commentFieldName>" in row: "1" in section: "Audit logs"
     And I logout from application
 
     Examples:

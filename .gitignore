@@ -61,7 +61,7 @@ test-output/
 logs/
 screenshots/
 temp/
-AT_featureResult.txt
+*AT_featureResult.txt
 src/test/resources/features/aml/processing/AML_Test.feature
-testResults.txt
-test_results.json
+*testResults.txt
+*test_results.json
