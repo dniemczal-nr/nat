@@ -3,56 +3,92 @@
 @P2
 @Test13
 
-Feature: [?][P2][DNBPLATMIG-4140] ? - SC312d - New Score Contribution – Transactions to regulatory high-risk countries
+Feature: [?][P2][DNBPLATMIG-4463] ? - SC001 Detection contains incorrect data label and applicable for All Org Units after S11
 
   Background:
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-  @DNBPLATMIG-4140_Queries
-  Scenario: [AC S12] Running queries
-    When I run DB update: "INSERT INTO DNB_EXT_SCORE_CONTRIB_AML (CUSTOMER_SOURCE_UNIQUE_ID, DNB_PARTYID, SCORE_CONTRIBUTION, DESCRIPTION, DATA_LAST_CHANGED) values ('PMNOtestQA1','testQA1','SC312d','PMNO SWEDEN/IRAQ, 11 000 NOK; PMNO IRAN/SWEDEN, 8 000 NOK; PMNO IRAN/IRAQ, 35 000 NOK',CURRENT_TIMESTAMP)"
-    And I run DB update: "INSERT INTO DNB_EXT_SCORE_CONTRIB_AML (CUSTOMER_SOURCE_UNIQUE_ID, DNB_PARTYID, SCORE_CONTRIBUTION, DESCRIPTION, DATA_LAST_CHANGED) values ('PBNOtestQA1','testQA1','SC312d','PBNO SWEDEN/IRAQ, 211 000 NOK; PBNO IRAN/IRAQ, 5 000 NOK',CURRENT_TIMESTAMP)"
+  @DNBPLATMIG-4463_1
+  Scenario: [AC S12] Configuration validation
+    When I select menu option: "Scenario Manager - CDD->Scenario Manager" to call screen
+    And I click on first configuration in production
+    And I wait here for several seconds
+    And I click on tab with part of label: "Detection"
+    And I select value: "CustomerCDD" from dropdown list with id: "detection-form-entity"
+    And I click on link with text: "SC001 AML SAR (Customer)"
+    Then I see following org units on the list
+      | FIRST ELEMENT | ORGUNIT |
+      | PBNO          | PBNO    |
+      | PBNO          | PBDK    |
+      | PBNO          | PBFI    |
+      | PBNO          | PBDE    |
+      | PBNO          | PBSE    |
+      | PBNO          | PMNO    |
+      | PBNO          | PMSE    |
+      | PBNO          | LCSE    |
+      | PBNO          | LCDK    |
+      | PBNO          | LCFI    |
+      | PBNO          | LCDE    |
+      | PBNO          | SMNO    |
+      | PBNO          | SMSE    |
+      | PBNO          | SMDK    |
+      | PBNO          | SMFI    |
+      | PBNO          | SMDE    |
+      | PBNO          | LINO    |
+      | PBNO          | AMNO    |
+      | PBNO          | MAXX    |
+      | PBNO          | OTHR    |
+    And I logout from application
 
-  @DNBPLATMIG-4140
-  Scenario Outline: [AC S12] SC312d - New Score Contribution – Transactions to regulatory high-risk countries
-    When I select menu option: "Scenario Manager - CDD->Shared List Management - Long Lists->ExternalScoreContribAML" to call screen
-    Then I see following columns in section
-      | COLUMN NAME               | SECTION NAME |
-      | CUSTOMER_SOURCE_UNIQUE_ID | Results      |
-      | DNB_PARTYID               | Results      |
-      | SCORE_CONTRIBUTION        | Results      |
-      | DESCRIPTION               | Results      |
-      | DATA_LAST_CHANGED         | Results      |
-    And I see following values in table
-      | VALUE         | FIELD NAME                | ROW NUMBER | SECTION NAME |
-      | <sourceID>    | CUSTOMER_SOURCE_UNIQUE_ID | <row>      | Results      |
-      | testQA1       | DNB_PARTYID               | <row>      | Results      |
-      | SC312d        | SCORE_CONTRIBUTION        | <row>      | Results      |
-      | <description> | DESCRIPTION               | <row>      | Results      |
-    When I go to Customer with id: "<custID>"
+  @DNBPLATMIG-4463_2
+  Scenario Outline: [AC S12] Configuration validation - orgunit: <orgUnit> included in configuration
+    When I go to Customer with org unit: "<orgUnit>"
+    And I click on tab with part of label: "CDD Risk"
     And I run rescore on current customer
-    Then I see value: "SC312d Transactions involving EU-regulatory high-risk countries" in field: "pairRight fieldspan_DNB_CDD_GEO_OverridesActived  platformRedBackground"
-    When I click on tab with part of label: "Geography"
-    Then I see value: "A summary of the largest sums of transactions (in NOK) " in field: "ContributionInfo" in row: "1" in section id: "DNB_CDD_PillarGeoDetails_listTable"
-    Then I see following values in table in section with following id
-      | VALUE                                                                     | FIELD NAME            | ROW NUMBER | SECTION ID                         |
-      | SC312d Transactions involving EU-regulatory high-risk countries           | ContributionCheckName | 1          | DNB_CDD_PillarGeoDetails_listTable |
-      | 100                                                                       | ContributionScore     | 1          | DNB_CDD_PillarGeoDetails_listTable |
-      | A summary of the largest sums of transactions (in NOK)                    | ContributionInfo      | 1          | DNB_CDD_PillarGeoDetails_listTable |
-      | involving EU-regulatory high-risk countries as counter party              | ContributionInfo      | 1          | DNB_CDD_PillarGeoDetails_listTable |
-      | address country/counter party bank address country in the last 12 months: | ContributionInfo      | 1          | DNB_CDD_PillarGeoDetails_listTable |
-      | PMNO SWEDEN/IRAQ, 11 000 NOK                                              | ContributionInfo      | 1          | DNB_CDD_PillarGeoDetails_listTable |
-      | PMNO IRAN/SWEDEN, 8 000 NOK                                               | ContributionInfo      | 1          | DNB_CDD_PillarGeoDetails_listTable |
-      | PMNO IRAN/IRAQ, 35 000 NOK                                                | ContributionInfo      | 1          | DNB_CDD_PillarGeoDetails_listTable |
-      | PBNO SWEDEN/IRAQ, 211 000 NOK                                             | ContributionInfo      | 1          | DNB_CDD_PillarGeoDetails_listTable |
-      | PBNO IRAN/IRAQ, 5 000 NOK                                                 | ContributionInfo      | 1          | DNB_CDD_PillarGeoDetails_listTable |
+    And I click on tab with part of label: "Override"
+    Then I see value: "SC001 AML SAR (Customer)" in field: "ContributionCheckName"
     And I logout from application
 
     Examples:
-      | custID   | description                                                                           | row | sourceID    |
-      | test1QA1 | PBNO SWEDEN/IRAQ, 211 000 NOK; PBNO IRAN/IRAQ, 5 000 NOK                              | 1   | PBNOtestQA1 |
-      | test2QA1 | PMNO SWEDEN/IRAQ, 11 000 NOK; PMNO IRAN/SWEDEN, 8 000 NOK; PMNO IRAN/IRAQ, 35 000 NOK | 2   | PMNOtestQA1 |
+      | orgUnit                 |
+      | Norway PB               |
+      | Denmark PB              |
+      | Finland PB              |
+      | Germany PB              |
+      | Sweden PB               |
+      | Norway PM               |
+      | Sweden PM               |
+      | Sweden LC               |
+      | Denmark LC              |
+      | Finland LC              |
+      | Germany LC              |
+      | Norway SME              |
+      | Sweden SME              |
+      | Denmark SME             |
+      | Finland SME             |
+      | Germany SME             |
+      | Norway Livsforsikring   |
+      | Norway Asset Management |
+      | Norway Markets          |
+      | Other                   |
 
-    
+  @DNBPLATMIG-4463_3
+  Scenario Outline: [AC S12] Configuration validation - orgunit: <orgUnit> not included in configuration
+    When I go to Customer with org unit: "<orgUnit>"
+    And I click on tab with label: "CDD Risk"
+    And I run rescore on current customer
+    And I click on tab with part of label: "Override"
+    Then I do not see value: "SC001 AML SAR (Customer)" in field: "ContributionCheckName"
+    And I logout from application
+
+    Examples:
+      | orgUnit           |
+      | UK SME            |
+      | UK LC             |
+      | UK PB             |
+      | WLM UK            |
+      | UK Markets        |
+      | Singapore Markets |
+
 
