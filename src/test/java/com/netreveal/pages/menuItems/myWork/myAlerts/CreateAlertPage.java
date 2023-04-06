@@ -20,8 +20,14 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
     @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")
     private WebElement organizationUnitDropDown;
 
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
+    private WebElement alertScore;
+
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
+
+    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    private WebElement saveButton;
 
     private void selectElementByVisibleText(WebElement elementDropdown, String value) {
         new Select(elementDropdown).selectByVisibleText(value);
@@ -33,5 +39,11 @@ public class CreateAlertPage extends CommonNetRevealPage<CreateAlertPage> {
         selectElementByVisibleText(domainType, createAlert.getDomainType());
         selectElementByVisibleText(organizationUnitDropDown, createAlert.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
+    }
+
+    public void fillCreateAlertSecondFields(CreateAlert createAlert) {
+        waits.waitForElementVisibility(alertScore);
+        alertScore.sendKeys(createAlert.getScore());
+        waits.waitForElementToBeClickableAndClick(saveButton);
     }
 }

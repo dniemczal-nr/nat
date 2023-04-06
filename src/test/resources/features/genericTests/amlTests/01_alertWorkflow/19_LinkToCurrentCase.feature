@@ -21,6 +21,7 @@ Feature: AML - 019 - Alert - Link an Alert to current Case
       | field           | value      |
       | Date From       | 01/01/2000 |
       | Active/Inactive | Active     |
+      | Type/Sub-Type   | AML - Suspicious Activity |
       | Status          | <status>   |
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page

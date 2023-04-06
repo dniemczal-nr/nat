@@ -25,6 +25,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
     private WebElement alertStatus;
 
+    @FindBy(xpath = "//span[contains(@id,'OpenAMLALertsKeyActions')]/img")
+    private WebElement keyActionHover;
+
+    @FindBy(xpath = "//span[contains(@id,'SuspiciousSave')]")
+    private WebElement closeAsSuspiciousSavePopupButton;
+
     @FindBy(xpath = "//select[contains(@name,'REASON_OUTCOME')]")
     private WebElement outcomeDropdown;
 
@@ -51,6 +57,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
     private WebElement attachedDocumentComment;
+
+    @FindBy(xpath = "(//a[contains(@id,'RelatedAlertAssigned')])[1]")
+    private WebElement assignToMe;
 
     @FindBy(xpath = "//input[contains(@name,'ALERT_IDENTIFIER')]")
     private WebElement alertIdentifier;
@@ -123,7 +132,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//label[contains(text(),'Assigned To:')]")
     private WebElement assignedToText;
 
-    @FindBy(xpath = "//a[contains(@id,'PeopleAndDates')]/img")
+    @FindBy(xpath = "//a[contains(@id,'PeopleAndDates')]")
     private WebElement peopleAndDatesSection;
 
     @FindBy(xpath = "//textarea[contains(@id,'Description')]")
@@ -302,6 +311,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
     private WebElement firstAvailableCheckbox;
+
+    @FindBy(xpath = "(//table[contains(@id,'AMLOpenForCust')]//"
+            + "td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
+    private WebElement firstOpenAmlAvailableCheckbox;
 
     @FindBy(xpath = "(//td[contains(@class,'EMPLOYEE_NAME')]/a)[1]")
     private WebElement firstAvailableEmployeeName;
@@ -812,6 +825,21 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         int userListResult = userList.size();
         if (userListResult == 1) {
             waits.waitForElementToBeClickableAndClick(systemUser);
+        } else {
+            System.out.println("No users found, try another user");
+        }
+    }
+
+    public void selectUserFromUserSearchResults(String username) {
+        waits.waitForElementToBeClickableAndClick(userNameInput);
+        userNameInput.sendKeys(username);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        searchButton.click();
+        List<WebElement> userList = driver.findElements(By.xpath("//tr[contains(@id, 'Resultsrow')]"));
+        int userListResult = userList.size();
+        if (userListResult == 1) {
+            waits.waitForElementToBeClickableAndClick(By
+                    .xpath("//span[contains(text(), '" + username + "')]"));
         } else {
             System.out.println("No users found, try another user");
         }
@@ -1592,6 +1620,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void selectFirstCheckbox() {
         waits.waitForElementToBeClickable(firstAvailableCheckbox);
         firstAvailableCheckbox.click();
+    }
+
+    public void selectFirstOpenAmlCheckbox() {
+        waits.waitForElementToBeClickable(firstOpenAmlAvailableCheckbox);
+        firstOpenAmlAvailableCheckbox.click();
     }
 
     public void getFirstAvailableEmployeeName() {
@@ -2402,6 +2435,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(path));
     }
 
+    public void clickAssignToMe() {
+        waits.waitForElementToBeClickableAndClick(assignToMe);
+    }
+
     public void clickAuditButton() {
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
@@ -2517,5 +2554,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void fillAndRememberCommentField(String comment) {
         commentField.sendKeys(comment);
         scenarioDataContainer.putValue("Comment", comment);
+    }
+
+    public void selectMassKeyAction(String keyAction) {
+        Actions action = new Actions(driver);
+        action.moveToElement(keyActionHover)
+                .build()
+                .perform();
+        waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(),'" + keyAction + "')]"));
+        fillCommentField();
+        waits.waitForElementToBeClickableAndClick(closeAsSuspiciousSavePopupButton);
     }
 }

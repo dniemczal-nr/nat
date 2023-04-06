@@ -1560,6 +1560,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectFirstCheckbox();
     }
 
+    @When("^I select first open AML Alerts checkbox on Alert Details Page$")
+    public void iSelectFirstOpenAmlAlertsCheckboxOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstCheckbox();
+    }
+
     @When("I select first matching Alert checkbox on Alert Details Page")
     public void iSelectFirstMatchingAlertCheckboxOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -2142,5 +2148,17 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
         assertThat(alertDetailsManualPage.doesAuditLogsTabContainSuchEntry(auditLogRowToFind)).isTrue();
+    }
+
+    @When("I select specific user: {string} from user result list on the User Search page")
+    public void iSelectSpecificUserFromUserResultListOnTheUserSearchPage(String username) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectUserFromUserSearchResults(username);
+    }
+
+    @When("I use Key Mass Action {string} on All Details Page")
+    public void iUseKeyMassActionOnAllDetailsPage(String action) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectMassKeyAction(action);
     }
 }

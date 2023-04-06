@@ -227,4 +227,22 @@ public class AlertStepDefs {
         alertAuditLogPage = AlertAuditLogPage.initAlertAuditLogPage();
         assertThat(alertAuditLogPage.getLastReason().contains(message)).isTrue();
     }
+
+    @When("I assign first not locked Alert using first Related Cases hyperlink on Alert Details Page")
+    public void iAssignFirstNotLockedAlertUsingFirstRelatedCasesHyperlinkOnAlertDetailsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignAlertUsingFirstRelatedCasesHyperlink();
+    }
+
+    @When("^I assign alert to \"(.*)\" using Mass Action Assign on All Alerts Page$")
+    public void iAssignAlertToUsingMassActionAssignOnAllAlertsPage(String username) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.assignAlertUsingMassActionAssign(username);
+    }
+
+    @When("I assign Alert to me \\(using hyperlink) on Alert Details Page")
+    public void iAssignAlertToMeUsingHyperlinkOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickAssignToMe();
+    }
 }
