@@ -3021,18 +3021,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String expectedEditable;
-
-        String baseXpath;
+        String baseXpath = "(//td[contains(@class, '" + fieldName + "')])[" + rowNumber + "]//child::*[@disabled]";
 
         try {
-            baseXpath = "(//td[contains(@class, '" + fieldName + "')]/textarea)[" + rowNumber + "]";
-            row.findElement(By.xpath(baseXpath));
-            expectedEditable = "Y";
-        } catch (NoSuchElementException e) {
-            baseXpath = "(//td[contains(@class, '" + fieldName + "')])[" + rowNumber + "] | //textarea[contains"
-                    + "(@name,'" + fieldName + "') and @disabled]";
             row.findElement(By.xpath(baseXpath));
             expectedEditable = "N";
+        } catch (Exception e) {
+            expectedEditable = "Y";
         }
         assertThat(expectedEditable).isEqualTo(isEditable);
     }
@@ -5428,8 +5423,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
      */
-    @And("^I check if following values are editable$")
-    public void iCheckIfFollowingValuesAreEditable(List<Map<String, String>> valueList) throws Throwable {
+    @And("^I check if following fields are editable$")
+    public void iCheckIfFollowingFieldsAreEditable(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
                 iCheckIfFieldIsEditable(utils.getOrConvertValue(valueRow.get("FIELD NAME")),
