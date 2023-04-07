@@ -19,7 +19,6 @@ Feature: AML - 012 - Alert - Close an Alert as suspicious
       | Active/Inactive | Active     |
       | Type/Sub-Type   | AML - Suspicious Activity |
       | Status          | <status>   |
-      | Alert Source    | SM         |
     And I select the first not locked alert on All Alerts Page
     And I open AML Alerts Tab on Alert Details Page
     And I select first open AML Alerts checkbox on Alert Details Page
@@ -28,4 +27,4 @@ Feature: AML - 012 - Alert - Close an Alert as suspicious
 
     Examples:
       | user  | status   |
-      | admin | Assigned |
+      | admin | New |

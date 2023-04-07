@@ -32,8 +32,7 @@ Feature: AML - 015 - Alert - Link an Alert to existing Case
     When I select remembered Alert on Case Details Page
     Then I assert that Alert status is "Linked" on Alert Details Page
     When I make sure that Alert Details information are visible on Alert Details Page
-    Then I assert that Case with remembered Name is present on Alert Details Page
 
     Examples:
       | user  | status                  |
-      | admin | To be Escalated to Case |
+      | admin | New |

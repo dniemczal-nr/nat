@@ -19,6 +19,7 @@ Feature: AML - 023 - Alert - Reopen an Alert
       | Active/Inactive | Inactive   |
       | Type/Sub-Type   | AML - Suspicious Activity |
       | Status          | <status>   |
+    And I enter value: "<status>" to filter field: "Status"
     And I select the first not locked alert on All Alerts Page
     And I select key action "Reopen" on Alert Details Page
     And I continue reopening action "without" removing from Exclusion List & reason "Other" on Alert Details Page

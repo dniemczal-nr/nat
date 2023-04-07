@@ -742,7 +742,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void getAlertIdFromMainContent() {
         waits.waitForElementVisibility(getHeader());
         String alertId = alertIdentifier.getAttribute("value");
-        scenarioDataContainer.putValue("alertId", alertId);
+        Thread currentThread = Thread.currentThread();
+        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
     }
 
     public void comeBackToAllAlertsPage() {
@@ -992,7 +993,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
-        waits.waitForElementToBeClickableAndClick(updateAlertDetailsButton);
     }
 
     public void fillDescription() {
@@ -2561,7 +2561,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         action.moveToElement(keyActionHover)
                 .build()
                 .perform();
-        waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(),'" + keyAction + "')]"));
+        waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(),'" + keyAction + "')]"
+                + "[contains(@id,'OpenAMLALertsKeyActions')]"));
         fillCommentField();
         waits.waitForElementToBeClickableAndClick(closeAsSuspiciousSavePopupButton);
     }

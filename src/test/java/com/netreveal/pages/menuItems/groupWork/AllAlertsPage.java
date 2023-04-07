@@ -706,6 +706,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(linkAlertToNewCaseButton);
     }
 
+    public void linkAlertToExistingCase() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToExistingCaseButton);
+    }
+
     public void fillSearchCaseIdField(String id) {
         searchCaseId.clear();
         searchCaseId.sendKeys(id);
@@ -800,6 +804,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(firstAlert);
         String alertId = firstAlert.getText();
         scenarioDataContainer.putValue("alertId", alertId);
+        Thread currentThread = Thread.currentThread();
+        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
     }
 
     public String getAssignment() {

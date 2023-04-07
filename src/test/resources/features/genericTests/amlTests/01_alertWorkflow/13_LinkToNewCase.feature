@@ -34,4 +34,4 @@ Feature: AML - 013 - Alert - Link an Alert to new Case
 
     Examples:
       | user  | status                  |
-      | admin | To be Escalated to Case |
+      | admin | New |

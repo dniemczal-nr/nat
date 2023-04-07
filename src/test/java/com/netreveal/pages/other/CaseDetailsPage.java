@@ -1615,7 +1615,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         alertIdFilterCell.clear();
         Thread currentThread = Thread.currentThread();
         alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId" + currentThread.getId()));
-        clickRefreshButton();
     }
 
     public void selectRememberedAlert() {
