@@ -428,7 +428,6 @@ public class TestDataHandler {
             case "TAX":
                 return "subject_tax_number";
             default:
-                logger.warn("No SUCH watchlist field code.");
                 return null;
         }
     }
@@ -457,20 +456,20 @@ public class TestDataHandler {
             logger.warn("Db alerts list is EMPTY - check if getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDate "
                     + "Specified() was performed properly");
         }
-        boolean result = true;
+        boolean result = false;
         for (Alert alertFromDb : alertsFromDbList) {
             String[] watchlistFieldsToCheck = extractWatchlistFieldNamesFromSubjectId(alertFromDb.getSubjectId());
             String corporateIndividual = getInformationFromSubjectId(currentSubjectId, "individualCorporate");
-            if (alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[0] != null
+            if ( !result && alertFromDb.getSubjectId().equals(phantomAlertToCompare.getSubjectId())
+                    && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[0] != null
                     ? watchlistFieldsToCheck[0] : "")
                     && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[1] != null
                     ? watchlistFieldsToCheck[1] : "")
                     && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[2] != null
                     ? watchlistFieldsToCheck[2] : "")
-                    && alertFromDb.getSubjectId().equals(phantomAlertToCompare.getSubjectId())
                     && alertFromDb.getCheckName().toLowerCase().contains(corporateIndividual.equals("I")
                     ? "individual" : "corporate")) {
-
+                result = true;
                 result = phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName()) && result;
                 result = phantomAlertToCompare.getMatchScore().equals(alertFromDb.getMatchScore()) && result;
                 result = phantomAlertToCompare.getListName().equals(alertFromDb.getListName()) && result;

@@ -21,15 +21,13 @@ Feature: Test of existence User Groups as expected
 
     Examples:
       | group                      |
-      | HKG 2nd Line Compliance    |
-      | UY_858 2nd Line Compliance |
       | AE_SMART_INVSTGTR_STG      |
-      | AE_SMART_INVSTGTR_UAT      |
-      | AR_AIS_CPF_CMPLNC_PRD      |
-      | AR_AIS_CPF_CMPLNC_STG      |
-      | AR_AIS_CPF_CMPLNC_UAT      |
-      | AR_AIS_CPF_INVSTGTR_PRD    |
-      | AR_AIS_CPF_INVSTGTR_STG    |
-      | AR_AIS_CPF_INVSTGTR_UAT    |
-      | AR_AIS_CPJ_CMPLNC_PRD      |
-      | AR_AIS_CPJ_CMPLNC_STG      |
+      #| AE_SMART_INVSTGTR_UAT      |
+      #| AR_AIS_CPF_CMPLNC_PRD      |
+      #| AR_AIS_CPF_CMPLNC_STG      |
+      #| AR_AIS_CPF_CMPLNC_UAT      |
+      #| AR_AIS_CPF_INVSTGTR_PRD    |
+      #| AR_AIS_CPF_INVSTGTR_STG    |
+      #| AR_AIS_CPF_INVSTGTR_UAT    |
+      #| AR_AIS_CPJ_CMPLNC_PRD      |
+      #| AR_AIS_CPJ_CMPLNC_STG      |

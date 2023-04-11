@@ -199,6 +199,6 @@ public class TestFilesStepDefs {
             String customerFileName) {
         testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
-                "2023-03-16")).isTrue();
+                "2023-04-05")).isTrue();
     }
 }
