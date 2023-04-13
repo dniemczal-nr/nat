@@ -40,11 +40,11 @@ public class Constants {
     public static final String sBatchServerHost = "batchServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sBatchServerPort = "batchServerPort";
-    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition";
-    public static final String sAcquisitionWaitingFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition/"
-            + "waiting";
-    public static final String sAcquisitionDoneFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition/done";
-    public static final String sAcquisitionBadFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition/bad";
+    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/data/acquisition";
+    public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
+            + "/waiting";
+    public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
+    public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
 
     public static final String sBeastTestFilesPath = "./testFiles/watchlist/testDataAcquisition";
     public static final String sBeastTransactTestFilesPath = "./testFiles/watchlist/testDataAcquisition/TRANSACTIONS";

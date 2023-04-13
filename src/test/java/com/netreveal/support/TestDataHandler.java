@@ -131,12 +131,24 @@ public class TestDataHandler {
         return new File(entityType.getDefaultTestFilesPath() + "/" + fileName);
     }
 
+    //FORBEASTCORE
     public void renameTestFile(EntityType entityType, String sourceFileName, String newFileName) {
-        String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
-        String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
+        String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName + ".txt";
+        String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName + ".txt";
         File file = new File(fullInputPath);
         if (file.renameTo(new File(fullOutputPath))) {
             System.out.println(fullInputPath + " RENAMED TO: " + fullOutputPath);
+        }
+    }
+
+    //FORBEASTCORE
+    public void copyFile(EntityType entityType, String sourceFileName, String newFileName) {
+        String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
+        String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName;
+        try {
+            Files.copy(new File(fullInputPath).toPath(), new File(fullOutputPath).toPath());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -460,7 +472,7 @@ public class TestDataHandler {
         for (Alert alertFromDb : alertsFromDbList) {
             String[] watchlistFieldsToCheck = extractWatchlistFieldNamesFromSubjectId(alertFromDb.getSubjectId());
             String corporateIndividual = getInformationFromSubjectId(currentSubjectId, "individualCorporate");
-            if ( !result && alertFromDb.getSubjectId().equals(phantomAlertToCompare.getSubjectId())
+            if (!result && alertFromDb.getSubjectId().equals(phantomAlertToCompare.getSubjectId())
                     && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[0] != null
                     ? watchlistFieldsToCheck[0] : "")
                     && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[1] != null
