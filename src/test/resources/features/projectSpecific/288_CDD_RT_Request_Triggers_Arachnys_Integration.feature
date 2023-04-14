@@ -24,7 +24,7 @@ Feature: Project Specific - 288 - CDD RT Request triggers Arachnys integration
     And I see text: "Investigation Outcome:" in: "pairLeft captionspan_ArachnysBHFS_InvestigationOutcome"
     And I see text: "Hits pending investigation" in: "pairRight fieldspan_ArachnysBHFS_InvestigationOutcome "
     And I see link with text: "https://app.arachnys.com/workflow/#/project/122807"
-    And I click on link with text: "https://app.arachnys.com/workflow/#/project/122807"
+    When I click on link with text: "https://app.arachnys.com/workflow/#/project/122807"
     And I wait here for: "120" seconds
     And I enter value: "aa" to text field with ValueName: "username"
     And I enter value: "aa" to text field with ValueName: "password"
