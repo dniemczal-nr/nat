@@ -22,6 +22,7 @@ public class RemoteServerConnection {
     private static final Logger logger = LogManager.getLogger();
     private Session session = null;
     private ChannelSftp sftpChannel = null;
+    private TestDataHandler testDataHandler = new TestDataHandler();
 
     public void setConnection(String username, String host, int port, String privKeyPath) {
         try {
@@ -93,14 +94,18 @@ public class RemoteServerConnection {
             sftpChannel.cd(remoteDirectoryPath);
             int i = 0;
             while (!result && i < listOfFilesInRemoteDir.size()) {
-                InputStream inputStream = sftpChannel.get(remoteDirectoryPath + "/"
-                        + listOfFilesInRemoteDir.get(i));
-                File currentFile = new File(Config.getBeastCustomerTestFilesPath() + "/temp.txt");
-                FileUtils.copyInputStreamToFile(inputStream, currentFile);
-                if (Files.mismatch(new File(localFilePath).toPath(), currentFile.toPath()) == -1) {
+                String remoteFileName = listOfFilesInRemoteDir.get(i);
+                InputStream inputStream = sftpChannel.get(remoteDirectoryPath + "/" + remoteFileName);
+                String tempPathForRemoteFile = Config.getBeastCustomerTestFilesPath() + "/"
+                        + remoteFileName.replace(".txt", "_temp.txt");
+                File tempFileFromRemoteDir = new File(tempPathForRemoteFile);
+                FileUtils.copyInputStreamToFile(inputStream, tempFileFromRemoteDir);
+
+                if (Files.mismatch(new File(localFilePath).toPath(), tempFileFromRemoteDir.toPath()) == -1) {
                     result = true;
                 }
                 inputStream.close();
+                Files.delete(tempFileFromRemoteDir.toPath());
                 i++;
             }
         } catch (SftpException | IOException e) {

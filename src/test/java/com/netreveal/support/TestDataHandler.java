@@ -456,6 +456,28 @@ public class TestDataHandler {
         return codesTranslated;
     }
 
+    //FORBEASTCORE
+    public String readLocalFile(String localFilePath) {
+        InputStream inputStream = null;
+        try {
+            String result = "";
+            inputStream = new FileInputStream(new File(localFilePath));
+            Scanner s = new Scanner(inputStream);
+            while (s.hasNextLine()) {
+                result = result + "\n" + s.nextLine();
+            }
+            inputStream.close();
+            return result.equals("") ? null : result;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    //FORBEASTCORE
+    public boolean haveTxtFilesSameContent(File file1, File file2) {
+        return readLocalFile(file1.getPath()).equals(readLocalFile(file2.getPath()));
+    }
+
     //ONLYZURICH
     //ZICGEP-664
     public void isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {

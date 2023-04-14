@@ -21,7 +21,7 @@ public class TestFilesStepDefs {
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private TestDataHandler testDataHandler = new TestDataHandler();
     private ScenarioDataContainer scenarioDataContainer;
-    private DatabaseDataGetter databaseDataGetter;
+    private DatabaseDataHandler databaseDataHandler;
 
 
     @Given("I set connection with BATCH server")
@@ -61,9 +61,16 @@ public class TestFilesStepDefs {
     }
 
     @When("I copy file {string} and name it using orgUnit {string} and stored endofday date and remember it")
-    public void iCopyFileAndNameItUsingOrgunitAndStoredEndoffileDateAndRememberIt(String fileName, String orgUnitCode) {
-        String newFileName = fileName.replace("ORGCODE", orgUnitCode).replace("DATE",
+    public void iCopyFileAndNameItUsingOrgunitAndStoredEndofdayDateAndRememberIt(String fileName, String orgUnitCode) {
+        String newFileName = fileName.replace("ORGCODE", orgUnitCode).replace("YYYYMMDD",
                 utils.getVariable("endofday"));
+        testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
+        utils.putVariable("newTestFileName", newFileName);
+    }
+
+    @When("I copy file {string} and name it using stored endofday date and remember it")
+    public void iCopyFileAndNameItUsingStoredEndofdayDateAndRememberIt(String fileName) {
+        String newFileName = fileName.replace("YYYYMMDD", utils.getVariable("endofday"));
         testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
         utils.putVariable("newTestFileName", newFileName);
     }
