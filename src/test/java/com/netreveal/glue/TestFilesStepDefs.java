@@ -68,6 +68,7 @@ public class TestFilesStepDefs {
         utils.putVariable("newTestFileName", newFileName);
     }
 
+    //FORBEASTCORE
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
         if (!remoteServerConnection.doesTxtFileWithIdenticalContentExistInRemoteDirectory(
