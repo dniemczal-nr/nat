@@ -2,7 +2,7 @@
 
 @NetReveal
 @NetRevealSanity
-@NetRevealBatchAcquisition
+@NetRevealCustomersBatchAcquisition
 
 Feature: Put data to be processed by BatchBridge Data Acquisition
 
