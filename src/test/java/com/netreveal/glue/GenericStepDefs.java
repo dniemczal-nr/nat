@@ -2457,4 +2457,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         ArrayList<String> tabs = new ArrayList<String>(driver.getWindowHandles());
         driver.switchTo().window(tabs.get(value));
     }
+
+    @When("I click element with title: \"(.*)\"$")
+    public void iClickElementWithTitle(String title) {
+        By elementXpath = By.xpath("//button[contains(@title,'" + title + "')]");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+    }
 }
