@@ -18,7 +18,7 @@ Feature: Project Specific - 291 - 8.3.0.16 Upgrade Tests
     And I click element by id: "search-button"
     And I enter value: "<search>" to text field with Id: "ftsSearchInput"
     And I click element by id: "search-submit-button"
-    Then I click on link with text: "Donald S Trump"
+    And I click on link with text: "Donald S Trump"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I enter value: "CDDRT%" to text field with ValueName: "ALERT_IDENTIFIER"
@@ -33,7 +33,7 @@ Feature: Project Specific - 291 - 8.3.0.16 Upgrade Tests
     And I open menu item: "Administration->System->System Parameters"
     And I enter value: "bhfs.%" to text field with ValueName: "PARAMETER_KEY"
     And I click element by id: "Submit"
-    And I see link with text: "System Parameters (12)"
+    Then I see link with text: "System Parameters (12)"
 
     Examples:
       | user  | search                 |
