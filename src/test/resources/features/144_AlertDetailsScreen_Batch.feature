@@ -1,15 +1,16 @@
-#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@144" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 # You can use AlertStatusUpdater.feature to generate alerts in required status
-
-@20
+  
+@144
+@Batch
 
 Feature: 20 Alert Details Screen
 
   Background:
     Given I open NetReveal Environment
 
-  @20-15
+  @144-15
     @WLM
     @Permissions
     @Workflows
@@ -43,7 +44,7 @@ Feature: 20 Alert Details Screen
       | Cpl Requestor Role | Batch         |        | SWIFT       |
       | Cpl Requestor Role | Batch         |        | SWIFT_MX    |
 
-  @20-102
+  @144-102
     @Functional
     @Positive
     @WLM
@@ -90,7 +91,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Fraud Investigator NO group    | L3 Information Received | L3 Disproved | Fraud: Pass - False Positive     | %L3-IR%    | tss_g_fraud_iban    | Fraud      |
       | L3 TSS Fraud Investigator NO group    | L3 Advice Received      | L3 Disproved | Fraud: Pass - False Positive     | %L3-AR%    | tss_g_fraud_iban    | Fraud      |
 
-  @20-103
+  @144-103
     @Functional
     @Positive
     @WLM
@@ -130,7 +131,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Sanction Investigator NO group | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive | %L3-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
       | L3 TSS Fraud Investigator NO group    | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive     | %L3-RR%    | tss_g_fraud_iban    | Fraud      | Off    |
 
-  @20-104
+  @144-104
     @Functional
     @Positive
     @WLM
@@ -173,7 +174,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Fraud Investigator NO group    | L3 Information Received | L3 Concern   | Fraud: Concern – Fraud              | %L3-IR%    | tss_g_fraud_iban    | Fraud      |
       | L3 TSS Fraud Investigator NO group    | L3 Advice Received      | L3 Concern   | Fraud: Concern – Fraud              | %L3-AR%    | tss_g_fraud_iban    | Fraud      |
 
-  @20-105
+  @144-105
     @Functional
     @Positive
     @WLM
@@ -211,7 +212,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Sanction Investigator NO group | L3 Review Requested | L3 Concern   | Sanctions: Concern - Company Policy | %L3-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | Off    |
       | L3 TSS Fraud Investigator NO group    | L3 Review Requested | L3 Concern   | Fraud: Concern – Fraud              | %L3-RR%    | tss_g_fraud_iban    | Fraud      | Off    |
 
-  @20-106
+  @144-106
     @Functional
     @Negative
     @WLM
@@ -279,7 +280,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Fraud Investigator NO group    | Seize   | L3 Advice Received      | tss_g_fraud_iban    | Off    |
       | L3 TSS Fraud Investigator NO group    | Seize   | L3 Review Requested     | tss_g_fraud_iban    | Off    |
 
-  @20-107
+  @144-107
     @Functional
     @Positive
     @WLM
@@ -319,7 +320,7 @@ Feature: 20 Alert Details Screen
       | admin                                 | L3 Advice Received      |
       | L3 TSS Sanction Investigator NO group | L3 Review Requested     |
 
-  @20-108
+  @144-108
     @Functional
     @Positive
     @WLM
@@ -357,7 +358,7 @@ Feature: 20 Alert Details Screen
       | admin                                 | L3 Advice Received      |
       | L3 TSS Sanction Investigator NO group | L3 Review Requested     |
 
-  @20-109
+  @144-109
     @Functional
     @Negative
     @WLM
@@ -399,7 +400,7 @@ Feature: 20 Alert Details Screen
       | admin                                 | L3 Advice Received      |
       | L3 TSS Sanction Investigator NO group | L3 Review Requested     |
 
-  @20-110
+  @144-110
     @Functional
     @Negative
     @WLM
@@ -438,7 +439,7 @@ Feature: 20 Alert Details Screen
       | admin                                 | L3 Advice Received      |
       | L3 TSS Sanction Investigator NO group | L3 Review Requested     |
 
-  @20-111
+  @144-111
     @Functional
     @Positive
     @WLM
@@ -474,7 +475,7 @@ Feature: 20 Alert Details Screen
       | Nordea Bank Shanghai | tss_g_sanc_ent_bic6 | Sanctions  | %L3-P%     |
       | Nordea Bank Shanghai | tss_g_fraud_iban    | Fraud      | %L3-P%     |
 
-  @20-112
+  @144-112
     @Functional
     @Positive
     @WLM
@@ -519,7 +520,7 @@ Feature: 20 Alert Details Screen
       | User                                  | Action  | Status After | Outcome                             | Message ID | Check Reason        | Comment                                                                 |
       | L3 TSS Sanction Investigator NO group | Concern | L3 Concern   | Sanctions: Concern - Company Policy | %L3-P%     | tss_g_sanc_ent_bic6 | Request adding to CPL / Concern / L3 TSS Sanction Investigator NO group |
 
-  @20-113
+  @144-113
     @Functional
     @Negative
     @WLM
@@ -555,7 +556,7 @@ Feature: 20 Alert Details Screen
       | User                               | Action  | Outcome                | Message ID | Check Reason     |
       | L3 TSS Fraud Investigator NO group | Concern | Fraud: Concern – Fraud | %L3-P%     | tss_g_fraud_iban |
 
-  @20-115
+  @144-115
     @Functional
     @Positive
     @Workflows
@@ -604,7 +605,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Fraud Investigator NO group    | Disprove       | L3 Information Received | L3 Disproved        | Nordea Bank Norway | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-IR%    | Batch     | Fraud     | Off    |
       | L3 TSS Fraud Investigator NO group    | Disprove       | L3 Advice Received      | L3 Disproved        | Nordea Bank Norway | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-AR%    | Batch     | Fraud     | Off    |
 
-  @20-116
+  @144-116
     @Functional
     @Positive
     @Workflows
@@ -647,7 +648,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Fraud Investigator NO group    | Disprove | L3 Review Requested | L3 Disproved | Nordea Bank Norway | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | Off    |
 
 
-  @20-117
+  @144-117
     @Functional
     @Positive
     @Workflows
@@ -691,7 +692,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Fraud Investigator NO group    | Concern | L3 Advice Received      | L3 Concern   | Nordea Bank Norway | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-AR%    | Batch     | Fraud     | Off    |
 
 
-  @20-118
+  @144-118
     @Functional
     @Positive
     @Workflows
@@ -729,7 +730,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Sanction Investigator NO group | Concern | L3 Review Requested | L3 Concern   | Nordea Bank Norway | Sanctions: Concern - Company Policy | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Sanctions | Off    |
       | L3 TSS Fraud Investigator NO group    | Concern | L3 Review Requested | L3 Concern   | Nordea Bank Norway | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | Off    |
 
-  @20-122
+  @144-122
     @Functional
     @Negative
     @Workflows
@@ -781,7 +782,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Fraud Trainee NO group    | Concern  | L3 Advice Received      | Nordea Bank Norway | tss_g_fraud_iban    |            | Batch     | Off    |
       | L3 TSS Fraud Trainee NO group    | Concern  | L3 Review Requested     | Nordea Bank Norway | tss_g_fraud_iban    |            | Batch     | Off    |
 
-  @20-123
+  @144-123
     @Functional
     @Positive
     @Workflows
@@ -816,7 +817,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS International Units Investigator CN group | Nordea Bank Shanghai | tss_g_sanc_ind_name |            | Batch     | Sanctions |
       | L3 TSS International Units Investigator CN group | Nordea Bank Shanghai | tss_g_fraud_iban    |            | Batch     | Fraud     |
 
-  @20-124
+  @144-124
     @Functional
     @Positive
     @Workflows
@@ -861,7 +862,7 @@ Feature: 20 Alert Details Screen
       | User                                  | Action  | Status After | Outcome                             | Message ID | Check Reason        | Source    | Comment                                                                 |
       | L3 TSS Sanction Investigator NO group | Concern | L3 Concern   | Sanctions: Concern - Company Policy |            | tss_g_sanc_ind_name | Batch     | Request adding to CPL / Concern / L3 TSS Sanction Investigator NO group |
 
-  @20-125
+  @144-125
     @Functional
     @Negative
     @Workflows
@@ -897,7 +898,7 @@ Feature: 20 Alert Details Screen
       | User                               | Action  | Outcome                       | Message ID | Check Reason     | Source    |
       | L3 TSS Fraud Investigator NO group | Concern | Fraud: Concern – Fraud        |            | tss_g_fraud_iban | Batch     |
 
-  @20-126
+  @144-126
     @Functional
     @Positive
     @Workflows
@@ -944,7 +945,7 @@ Feature: 20 Alert Details Screen
       | L1 New              |            | Batch     |
       | L1 Review Requested |            | Batch     |
 
-  @20-127
+  @144-127
     @Functional
     @Positive
     @Workflows
@@ -980,7 +981,7 @@ Feature: 20 Alert Details Screen
       | L2 Awaiting Information |            | Batch     |
       | L2 Information Received |            | Batch     |
 
-  @20-129
+  @144-129
     @Functional
     @Positive
     @Workflows
@@ -1029,7 +1030,7 @@ Feature: 20 Alert Details Screen
       | L3 Advice Received      |
 
 
-  @20-131
+  @144-131
     @Functional
     @Positive
     @Workflows

@@ -1,15 +1,16 @@
-#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="145" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 # You can use AlertStatusUpdater.feature to generate alerts in required status
 
-@20
+@145
+@Batch_4eye
 
 Feature: 20 Alert Details Screen
 
   Background:
     Given I open NetReveal Environment
 
-  @20-103
+  @145-103
     @Functional
     @Positive
     @WLM
@@ -49,7 +50,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Sanction Investigator NO group | L3 Review Requested | L3 Disproved | Sanctions: Pass - False Positive | %L3-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | On     |
       | L3 TSS Fraud Investigator NO group    | L3 Review Requested | L3 Disproved | Fraud: Pass - False Positive     | %L3-RR%    | tss_g_fraud_iban    | Fraud      | On     |
 
-  @20-105
+  @145-105
     @Functional
     @Positive
     @WLM
@@ -87,7 +88,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Sanction Investigator NO group | L3 Review Requested | L3 Concern   | Sanctions: Concern - Company Policy | %L3-RR%    | tss_g_sanc_ent_bic6 | Sanctions  | On     |
       | L3 TSS Fraud Investigator NO group    | L3 Review Requested | L3 Concern   | Fraud: Concern – Fraud              | %L3-RR%    | tss_g_fraud_iban    | Fraud      | On     |
 
-  @20-106
+  @145-106
     @Functional
     @Negative
     @WLM
@@ -147,7 +148,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Fraud Investigator NO group    | Cancel   | L3 Review Requested     | tss_g_fraud_iban    | On     |
       | L3 TSS Fraud Investigator NO group    | Seize    | L3 Review Requested     | tss_g_fraud_iban    | On     |
 
-  @20-116
+  @145-116
     @Functional
     @Positive
     @Workflows
@@ -190,7 +191,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Fraud Investigator NO group    | Disprove | L3 Review Requested | L3 Disproved | Nordea Bank Norway | Fraud: Pass - False Positive       | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | On     |
 
 
-  @20-118
+  @145-118
     @Functional
     @Positive
     @Workflows
@@ -228,7 +229,7 @@ Feature: 20 Alert Details Screen
       | L3 TSS Sanction Investigator NO group | Concern | L3 Review Requested | L3 Concern   | Nordea Bank Norway | Sanctions: Concern - Company Policy | tss_g_sanc_ind_name | %L3-RR%    | Batch     | Sanctions | On     |
       | L3 TSS Fraud Investigator NO group    | Concern | L3 Review Requested | L3 Concern   | Nordea Bank Norway | Fraud: Concern – Fraud              | tss_g_fraud_iban    | %L3-RR%    | Batch     | Fraud     | On     |
 
-  @20-122
+  @145-122
     @Functional
     @Negative
     @Workflows

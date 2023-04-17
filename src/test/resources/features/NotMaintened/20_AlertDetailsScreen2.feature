@@ -36,8 +36,8 @@ Feature: 20 Alert Details Screen
     And I log out
 
     @EBE000320-1036
-    @Sanity
-    @Sanity20-6
+   # @Sanity
+   # @Sanity20-6
     Examples:
       | User Role             | Active/Inactive | Status Before | Action              | Status After      |
       | AML Investigator Role | Active          | New           | Close as Suspicious | Closed Suspicious |
@@ -202,8 +202,8 @@ Feature: 20 Alert Details Screen
     And I am on Main Menu
     And I log out
 
-    @Sanity
-    @Sanity20-15
+  #  @Sanity
+  #  @Sanity20-15
     @CPL
     @EBE000320-4680
     Examples:
@@ -272,8 +272,8 @@ Feature: 20 Alert Details Screen
 #      | L1 TSS Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_fraud_iban    |            | Fraud      | On     |
 #      | L1 TSS Investigator NO group | L1 Review Requested | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 |            | Sanctions  | On     |
 
-    @Sanity
-    @Sanity20-27
+  #  @Sanity
+  #  @Sanity20-27
     Examples:
       | User Role                    | Status Before       | Status After | Org Unit           | Outcome        | Check Reason        | Message ID | Match Type | 4-eyes |
        | L1 TSS Investigator NO group | L1 New              | L2 Pending   | Nordea Bank Norway | Escalate to L2 | tss_g_sanc_ent_bic6 |            | Sanctions  | Off    |

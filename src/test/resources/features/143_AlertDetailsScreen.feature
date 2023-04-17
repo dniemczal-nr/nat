@@ -1,15 +1,15 @@
-#mvn clean verify -Dtags="@20" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dtags="@143" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 # You can use AlertStatusUpdater.feature to generate alerts in required status
 
-@WIP
+@143
 
 Feature: 20 Alert Details Screen
 
 Background:
     Given I open NetReveal Environment
 
-    @20-6
+    @143-6
         @AML
         @Workflows
         @BasePlat
@@ -37,7 +37,7 @@ Background:
 
         @EBE000320-1036
         @Sanity
-        @Sanity20-6
+       @Sanity143-6
         Examples:
             | User Role             | Active/Inactive | Status Before | Action              | Status After      |
             | AML Investigator Role | Active          | New           | Close as Suspicious | Closed Suspicious |
@@ -61,7 +61,7 @@ Background:
             | AML Supervisor Role   | Active          | Triage        | Escalate         | Escalated    |
             | AML Supervisor Role   | Active          | Escalated     | Revert to Triage | Triage       |
 
-    @20-10
+    @143-10
         @AML
         @Workflows
         @BasePlat
@@ -128,7 +128,7 @@ Background:
             | AML Read-Only Nordea Bank group | Inactive        | Closed Non Suspicious | AML           |
             | AML Read-Only Nordea Bank group | Inactive        | Linked Closed         | AML           |
 
-    @20-14
+    @143-14
         @WLM
         @Permissions
         @Workflows
@@ -175,7 +175,7 @@ Background:
             | AML Supervisor Role | Inactive        | AML           |        | Closed Suspicious     | Re-open                 |
             | AML Supervisor Role | Inactive        | AML           |        | Closed Non Suspicious | Re-open                 |
 
-    @20-15
+    @143-15
         @WLM
         @Permissions
         @Workflows
@@ -209,7 +209,7 @@ Background:
             | Cpl Requestor Role | Single Lookup |        | SWIFT       |
             | Cpl Requestor Role | Single Lookup |        | SWIFT_MX    |
 
-    @20-50
+    @143-50
         @WLM
         @Permissions
         @Functional
@@ -239,7 +239,7 @@ Background:
             | L3 TSS Fraud Investigator group    | L3 Review Requested |
             | L3 TSS Sanction Investigator group | L3 Review Requested |
 
-    @20-51
+    @143-51
         @WLM
         @Permissions
         @Functional
@@ -337,7 +337,7 @@ Background:
             | L3 TSS Supervisor group            | Inactive        | L3 Seized               |
 
 
-    @20-64
+    @143-64
         @WLM
         @Sepa
         @Outcomes
@@ -393,7 +393,7 @@ Background:
             | L3 TSS Fraud Investigator NO group    | L3 Pending | %SWIFT_MX_L3-P% | Fraud: Seize, Request Advice, Request Information                                                                                                                                                                                      | L3    | Fraud      |
 
 
-    @20-65
+    @143-65
         @WLM
         @Sepa
         @Outcomes
@@ -445,7 +445,7 @@ Background:
             | L1 New              | %SWIFT_MX_L1-N%  |
             | L1 Review Requested | %SWIFT_MX_L1-RR% |
 
-    @20-66
+    @143-66
         @WLM
         @Sepa
         @Outcomes
@@ -488,7 +488,7 @@ Background:
             | L2 Pending              | %SWIFT_MX_L2-P%  |
             | L2 Review Requested     | %SWIFT_MX_L2-RR% |
 
-    @20-66
+    @143-66
         @WLM
         @Sepa
         @Outcomes
@@ -531,7 +531,7 @@ Background:
             | L2 Pending              | %SWIFT_MX_L2-P%  |
             | L2 Review Requested     | %SWIFT_MX_L2-RR% |
 
-    @20-68
+    @143-68
         @WLM
         @Sepa
         @Outcomes
@@ -581,7 +581,7 @@ Background:
             | L3 Pending              | %SWIFT_MX_L3-P% |
             | L3 Review Requested     | %SWIFT_MX_L3-RR% |
 
-    @20-70
+    @143-70
         @WLM
         @Sepa
         @Permissions
@@ -612,7 +612,7 @@ Background:
             | User Role                                        |
             | L3 TSS International Units Investigator CN group |
 
-    @20-71
+    @143-71
         @WLM
         @Sepa
         @Permissions
@@ -663,7 +663,7 @@ Background:
             | User Role                                        | Organization Unit    | DS Field    | DS Value      |
             | L3 TSS International Units Investigator CN group | Nordea Bank Shanghai | debtor_name | Robert Mugabe |
 
-    @20-72
+    @143-72
         @WLM
         @Sepa
         @Permissions
@@ -714,7 +714,7 @@ Background:
             | L3 TSS Sanction Investigator NO group | Freeze                          | L3 Pending | %SWIFT_MX_L3-P% | Sanctions: Pass - False Positive, Sanctions: Pass - No US Nexus | Sanctions: Freeze   | NORDWLM012 - Action cannot be performed because none of Matches have the 'Freeze' Outcome added.              | 2 Sanctions |
             | L3 TSS Fraud Investigator NO group    | Seize                           | L3 Pending | %SWIFT_MX_L3-P% | Fraud: Pass - False Positive, Fraud: Cancel - Fraud Concern     | Fraud: Seize        | NORDWLM013 - Action cannot be performed because none of Matches have the 'Seize' Outcome added.               | 2 Fraud     |
 
-    @20-73
+    @143-73
         @WLM
         @Sepa
         @Permissions
@@ -759,7 +759,7 @@ Background:
             | L1 TSS Investigator NO group                     | Release        | L1 New     | %SWIFT_MX_L1-N% | NSI - Vessel not Individual      |
             | L3 TSS International Units Investigator CN group | Release        | L3 Pending | %SWIFT_MX_L3-P% | Sanctions: Pass - False Positive |
 
-    @20-74
+    @143-74
         @WLM
         @Sepa
         @Permissions
@@ -835,7 +835,7 @@ Background:
             | L3 TSS Fraud Investigator NO group    | Seize          | L3 Pending | %SWIFT_MX_L3-P% | Fraud: Seize                       | Request Advice              | 200000001 | 200000001 | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.  | 2 Fraud                 |
 
 
-    @20-75
+    @143-75
         @WLM
         @Sepa
         @Permissions
@@ -897,7 +897,7 @@ Background:
 #      | L3 TSS Sanction Investigator NO group | Freeze  | L3 Review Requested | %SWIFT_MX_L3-RR% | Sanctions: Freeze                  | 624689    | 2 Sanctions | On     |
 #      | L3 TSS Fraud Investigator NO group    | Seize   | L3 Review Requested | %SWIFT_MX_L3-RR% | Fraud: Seize                       | 200000001 | 2 Fraud     | On     |
 
-    @20-76
+    @143-76
         @WLM
         @Sepa
         @Permissions
@@ -954,7 +954,7 @@ Background:
             | L1 TSS Investigator NO group | L2 TSS Investigator NO group          | Escalate       | Release        | L1 New         | L2 Pending   | %SWIFT_MX_L1-N% | Escalate to L2, Escalate to L2 | Pass - Permissible Sectoral      |
             | L2 TSS Investigator NO group | L3 TSS Sanction Investigator NO group | Escalate       | Release        | L2 Pending     | L3 Pending   | %SWIFT_MX_L2-P% | Escalate to L3, Escalate to L3 | Sanctions: Pass - False Positive |
 
-    @20-77
+    @143-77
         @WLM
         @Sepa
         @Permissions
@@ -1003,7 +1003,7 @@ Background:
             | L3 TSS Fraud Investigator NO group    | Cancel  | L3 Pending | %SWIFT_MX_L3-P% | Fraud: Cancel - Fraud Concern      | Sanctions: Cancel - Company Policy | 200000001 | 624689    | Sanctions      |
             | L3 TSS Fraud Investigator NO group    | Seize   | L3 Pending | %SWIFT_MX_L3-P% | Fraud: Seize                       | Sanctions: Pass - False Positive   | 200000001 | 624689    | Sanctions      |
 
-    @20-78
+    @143-78
         @WLM
         @Sepa
         @Permissions
@@ -1065,7 +1065,7 @@ Background:
             | L3 TSS Fraud Investigator NO group    | L3 TSS Sanction Investigator NO group | Release | L3 Pending | %SWIFT_MX_L3-P% | Fraud: Seize                       | Sanctions: Pass - False Positive   | Release           | Seize         | 200000001 | 624689    | NORDWLM002 - Action cannot be performed because at least one of Matches have blocking Outcome added.            |
             | L3 TSS Fraud Investigator NO group    | L3 TSS Sanction Investigator NO group | Cancel  | L3 Pending | %SWIFT_MX_L3-P% | Fraud: Seize                       | Sanctions: Cancel - Company Policy | Cancel            | Seize         | 200000001 | 624689    | NORDWLM010 - Action cannot be performed because at least one of Matches have 'Freeze' or 'Seize' Outcome added. |
 
-    @20-79
+    @143-79
         @WLM
         @Sepa
         @Permissions
@@ -1137,7 +1137,7 @@ Background:
             | L3 TSS Fraud Investigator NO group    | L3 TSS Sanction Investigator NO group | Freeze  | L3 Pending    | L3 Frozen    | %SWIFT_MX_L3-P% | Fraud: Seize                       | Sanctions: Freeze                  | Freeze            | Seize         | 200000001 | 624689    |
 
 
-    @20-80
+    @143-80
         @WLM
         @Sepa
         @Permissions
@@ -1191,7 +1191,7 @@ Background:
             | 1st Investigator             | 2nd Investigator             | Message ID      |
             | L1 TSS Investigator NO group | L2 TSS Investigator NO group | %SWIFT_MX_L1-N% |
 
-    @20-81
+    @143-81
         @WLM
         @Sepa
         @Permissions
@@ -1245,7 +1245,7 @@ Background:
             | 1st Investigator             | 2nd Investigator                      | Message ID      |
             | L2 TSS Investigator NO group | L3 TSS Sanction Investigator NO group | %SWIFT_MX_L2-P% |
 
-    @20-82
+    @143-82
         @WLM
         @Sepa
         @Permissions
@@ -1316,7 +1316,7 @@ Background:
             | 1st Investigator             | 2nd Investigator             | 3rd Investigator                      | Message ID      |
             | L1 TSS Investigator NO group | L2 TSS Investigator NO group | L3 TSS Sanction Investigator NO group | %SWIFT_MX_L1-N% |
 
-    @20-84
+    @143-84
         @WLM
         @Sepa
         @Permissions
@@ -1389,7 +1389,7 @@ Background:
             | 1st Investigator             | 2nd Investigator             | 3rd Investigator                      | Message ID      |
             | L1 TSS Investigator NO group | L2 TSS Investigator NO group | L3 TSS Sanction Investigator NO group | %SWIFT_MX_L1-N% |
 
-    @20-91
+    @143-91
         @WLM
         @SingleLookup
         @EBE000320-2926
@@ -1421,7 +1421,7 @@ Background:
             | organisation:Nordea Bank Denmark,remittance_additional_information:Transflot 02                       | [{'Check Name': 'Remittance Additional Information against Global Sanctions Ship Name', 'Match Data': 'remittance_additional_information = Transflot 02 Free Text Match >= 85% Transflot-02', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
             | organisation:Nordea Bank London,remittance_additional_information:Djebel Amilah                       | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Jebel Amilah', 'Outcome Comment': 'Not presented for review'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
-    @20-92
+    @143-92
         @WLM
         @Sepa
         @EBE000320-2926
@@ -1455,7 +1455,7 @@ Background:
             | organisation:Nordea Bank London,remittance_additional_information:Djebel Amilah                       | [{'Check Name': 'Remittance Additional Information against Local Sanctions Ship Name', 'Match Data': 'organisation = GB Restrictive Exact Match (Evaluate last) GB remittance_additional_information = Djebel Amilah Free Text Match >= 85% Djebel Amilah', 'Outcome Comment': ''}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 
-    @20-133
+    @143-133
         @WLM
         @Sepa
         @Outcome
@@ -1492,7 +1492,7 @@ Background:
             | L3 Pending              |
             | L3 Review Requested     |
 
-    @20-134
+    @143-134
     @WLM
     @Sepa
     @Outcome
@@ -1539,7 +1539,7 @@ Background:
         And I am on Main Menu
         And I log out
 
-    @20-135
+    @143-135
     @WLM
     @Sepa
     @Outcome
@@ -1586,7 +1586,7 @@ Background:
         And I am on Main Menu
         And I log out
 
-    @20-136
+    @143-136
     @WLM
     @Sepa
     @Outcome
@@ -1630,7 +1630,7 @@ Background:
         And I am on Main Menu
         And I log out
 
-    @20-137
+    @143-137
     @WLM
     @Sepa
     @Outcome
@@ -1677,7 +1677,7 @@ Background:
         And I am on Main Menu
         And I log out
 
-    @20-138
+    @143-138
     @WLM
     @Sepa
     @Outcome
@@ -1725,7 +1725,7 @@ Background:
         And I am on Main Menu
         And I log out
 
-    @20-139
+    @143-139
     @WLM
     @Sepa
     @Outcome
@@ -1756,7 +1756,7 @@ Background:
         And I am on Main Menu
         And I log out
 
-    @20-140
+    @143-140
         @WLM
         @Sepa
         @Outcome
@@ -1798,7 +1798,7 @@ Background:
             | L2 TSS Trainee SE group      | L2 Pending              | %EBE000320-2996%negative#trainee% |
             | L2 TSS Trainee SE group      | L2 Review Requested     | %EBE000320-2996%negative#trainee% |
 
-    @20-141
+    @143-141
         @WLM
         @Sepa
         @Outcome
