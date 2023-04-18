@@ -15,6 +15,7 @@ Feature: Project Specific - 094 - Free Text Search Verification - Customers
   Scenario Outline: Free Text Search Verification - Customers
     When I log into NetReveal as "<user>"
     And I am on Main Menu
+    And I wait here for: "2" seconds
     And I click element by id: "search-button"
     And I enter value: "cdd" to text field with Id: "ftsSearchInput"
     And I click element by id: "search-submit-button"
