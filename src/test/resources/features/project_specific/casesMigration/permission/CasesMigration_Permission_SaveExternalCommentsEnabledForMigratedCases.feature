@@ -19,7 +19,3 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4318] Permission - 'Save' External Comm
       | EXTERNAL_COMMENT | N           | 1          | External Comment |
     And I see html attribute: disabledButton in button with label: "Save"
     And I logout from application
-
-
-
-

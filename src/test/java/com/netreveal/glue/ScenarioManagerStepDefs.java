@@ -2,7 +2,8 @@ package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
-import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 
 import java.util.Arrays;
@@ -23,7 +24,7 @@ public class ScenarioManagerStepDefs extends BasePage<ScenarioManagerStepDefs> {
     /**
      * It clicks on the first link, where configuration is in production
      */
-    @And("^I click on first configuration in production$")
+    @When("^I click on first configuration in production$")
     public void iClickOnFirstConfigurationInProduction() {
         String xpath = "//span[text()='In production']//ancestor::span//ancestor::td//preceding-sibling::td[1]//a";
         utils.waitForElementVisibility(By.xpath(xpath));
@@ -35,7 +36,7 @@ public class ScenarioManagerStepDefs extends BasePage<ScenarioManagerStepDefs> {
      * @param firstElement - it helps to navigate correct xpath
      * @param orgUnit - orgUnit, which presence we want to validate
      */
-    @And("^I see org unit: \"([^\"]*)\" with first element: \"([^\"]*)\" on the list$")
+    @Then("^I see org unit: \"([^\"]*)\" with first element: \"([^\"]*)\" on the list$")
     public void iSeeOrgUnitWithFirstElementOnTheList(String firstElement, String orgUnit) {
         String xpath = "//span[contains(text(), '" + firstElement + "')]";
         String [] orgUnitsSplit = driver.findElement(By.xpath(xpath)).getText().split("\\s+");
@@ -50,7 +51,7 @@ public class ScenarioManagerStepDefs extends BasePage<ScenarioManagerStepDefs> {
      * | PBNO          | PBNO    |
      * | PBNO          | PBDK    |
      */
-    @And("^I see following org units on the list$")
+    @Then("^I see following org units on the list$")
     public void iSeeFollowingOrgUnitsOnTheList(List<Map<String, String>> valueList) {
         for (Map<String, String> valueRow : valueList) {
             iSeeOrgUnitWithFirstElementOnTheList(valueRow.get("FIRST ELEMENT"), valueRow.get("ORGUNIT"));

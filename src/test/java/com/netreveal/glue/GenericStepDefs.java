@@ -5460,9 +5460,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It checks if the value is displayed in the given table. Step (scenario) will fail if value is not displayed. Step
-     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME |  ROW
-     * NUMBER |-- this row will be omitted | Test           | cell_EIM_AuditComment    |      1      | | Add Comment |
-     * STATUS_ID                |     1       |
+     * bases on dataTable so first row is treated as header and it is omitted, e.g.
+     * | VALUE    | FIELD NAME               |  ROW NUMBER |-- this row will be omitted
+     * | Test    | cell_EIM_AuditComment    |      1      |
+     * | STATUS_ID | cell_EIM_AuditComment    |    1       |
      *
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception

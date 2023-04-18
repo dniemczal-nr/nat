@@ -90,5 +90,3 @@ Feature: [CDD][P1][DNBPLATMIG-4463] Configuration - SC001 Detection contains inc
       | WLM UK            |
       | UK Markets        |
       | Singapore Markets |
-
-

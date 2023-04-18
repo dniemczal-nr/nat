@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
@@ -1017,7 +1018,7 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
      *
      * @throws Throwable exception
      */
-    @And("^I go to Customer with org unit: \"([^\"]*)\"$")
+    @When("^I go to Customer with org unit: \"([^\"]*)\"$")
     public void iGoToCustomerWithOrgUnit(String orgUnit) throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Back Office->Subjects->Customers");
         genericStep.iClickButtonWithLabel("Clear");
