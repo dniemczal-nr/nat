@@ -234,12 +234,18 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @When("^I am linking Alert to new Case \\(Mass Action\\)$")
+    @When("^I am linking Alert to new Case Mass Action$")
     public void iAmLinkingAlertToNewCaseMassAction() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.chooseFirstAlertCheckBox();
         allAlertsPage.linkAlertToNewCase();
-        allAlertsPage.provideActionComment();
+    }
+
+    @When("^I am linking Alert to Existing Case Mass Action$")
+    public void iAmLinkingAlertToNewExistingCaseMassAction() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.chooseFirstAlertCheckBox();
+        allAlertsPage.linkAlertToExistingCase();
     }
 
     @When("^I am linking Alert to Existing Case$")
@@ -1560,6 +1566,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectFirstCheckbox();
     }
 
+    @When("^I select first open AML Alerts checkbox on Alert Details Page$")
+    public void iSelectFirstOpenAmlAlertsCheckboxOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectFirstOpenAmlCheckbox();
+    }
+
     @When("I select first matching Alert checkbox on Alert Details Page")
     public void iSelectFirstMatchingAlertCheckboxOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1884,6 +1896,16 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickSave();
     }
 
+    @When("I continue linking to existing Case Mass action on Alert Details Page")
+    public void iContinueLinkingToExistingCaseMassActionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillSearchCaseIdField("%C%");
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.selectFirstNotLockedCase();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.clickSave();
+    }
+
     @When("I continue linking to existing Case with {string} reason and "
             + "{string} on Alert Details Page")
     public void iContinueLinkToExistCaseActWithReasonAndOnAlertDetPage(String reason, String actionOnSave) {
@@ -1903,6 +1925,17 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+        alertDetailsManualPage.fillCaseNameField();
+        alertDetailsManualPage.fillDescriptionField();
+        alertDetailsManualPage.clickContinue();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue linking to new Case Mass action on Alert Details Page")
+    public void iContinueLinkingToNewCaseMassActionOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.clickSave();
         alertDetailsManualPage.fillCaseNameField();
         alertDetailsManualPage.fillDescriptionField();
@@ -1931,6 +1964,14 @@ public class GroupWorkStepDefs {
 
     @When("I continue closing as non suspicious action with action on save {string} on Alert Details Page")
     public void iContinueClosingAsNonSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue closing as suspicious action with action on save {string} on Alert Details Page")
+    public void iContinueClosingAsSuspiciousActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.chooseActionOnSave(actionOnSave);
@@ -2142,5 +2183,17 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);
         assertThat(alertDetailsManualPage.doesAuditLogsTabContainSuchEntry(auditLogRowToFind)).isTrue();
+    }
+
+    @When("I select specific user: {string} from user result list on the User Search page")
+    public void iSelectSpecificUserFromUserResultListOnTheUserSearchPage(String username) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectUserFromUserSearchResults(username);
+    }
+
+    @When("I use Key Mass Action {string} on All Details Page")
+    public void iUseKeyMassActionOnAllDetailsPage(String action) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectMassKeyAction(action);
     }
 }

@@ -19,7 +19,7 @@ Feature: AML - 002 - Alert - Edit an Alert
       | Active/Inactive | Active                    |
       | Status          | Linked                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | source          | MANUAL                    |
+      | Alert Source    | MANUAL                    |
     And I select the first not locked alert on All Alerts Page
     And I edit Alert "description" field on Alert Details Page
     And I edit Alert "due date" field on Alert Details Page

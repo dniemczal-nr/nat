@@ -1,7 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@12_CloseAsSuspicious" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-  #todo
-
 @AmlSa
 @AmlSaAlerts
 @12_CloseAsSuspicious
@@ -11,7 +9,7 @@ Feature: AML - 012 - Alert - Close an Alert as suspicious
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can close an Alert as suspicious (key action)
+  Scenario Outline: Check if specified user can close an Alert as suspicious (Mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -19,13 +17,14 @@ Feature: AML - 012 - Alert - Close an Alert as suspicious
       | field           | value      |
       | Date From       | 01/01/2000 |
       | Active/Inactive | Active     |
+      | Type/Sub-Type   | AML - Suspicious Activity |
       | Status          | <status>   |
-      | Alert Source    | SM         |
     And I select the first not locked alert on All Alerts Page
-    And I get Alert ID from main content on Alert Details Page
-    And I select key action "Close as Suspicious" on Alert Details Page
+    And I open AML Alerts Tab on Alert Details Page
+    And I select first open AML Alerts checkbox on Alert Details Page
+    And I use Key Mass Action "Close as Suspicious" on All Details Page
     Then I assert that Alert status is "Closed Suspicious" on Alert Details Page
 
     Examples:
       | user  | status   |
-      | admin | Assigned |
+      | admin | New |

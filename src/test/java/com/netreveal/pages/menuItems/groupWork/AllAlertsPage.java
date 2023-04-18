@@ -68,6 +68,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
+    @FindBy(xpath = "(//td[contains(@class,'RELATED_CASE')]//img)[1]")
+    private WebElement firstRelatedCase;
+
+    @FindBy(xpath = "(//td[contains(@class,'RelatedCases_Assign')]//img)[1]")
+    private WebElement firstRelatedCaseAssignButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
+    private WebElement massAssignButton;
+
+    @FindBy(xpath = "//input[contains(@id,'searchEIMUser_userName')]")
+    private WebElement searchEimUsername;
+
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
     private WebElement alertSearchResultsTableProcessing;
 
@@ -694,6 +706,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(linkAlertToNewCaseButton);
     }
 
+    public void linkAlertToExistingCase() {
+        waits.waitForElementToBeClickableAndClick(linkAlertToExistingCaseButton);
+    }
+
     public void fillSearchCaseIdField(String id) {
         searchCaseId.clear();
         searchCaseId.sendKeys(id);
@@ -788,6 +804,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(firstAlert);
         String alertId = firstAlert.getText();
         scenarioDataContainer.putValue("alertId", alertId);
+        Thread currentThread = Thread.currentThread();
+        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
     }
 
     public String getAssignment() {
@@ -837,6 +855,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void searchRememberedAlert() {
         resetResultView();
+        clearButton.click();
         waits.waitForElementVisibility(searchAlertId);
         searchAlertId.clear();
         searchAlertId.sendKeys(scenarioDataContainer.getValue("alertId"));
@@ -1011,5 +1030,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             }
         }
         return result;
+    }
+
+    public void assignAlertUsingFirstRelatedCasesHyperlink() {
+        waits.waitForElementToBeClickableAndClick(firstRelatedCase);
+        waits.waitForElementToBeClickableAndClick(firstRelatedCaseAssignButton);
+    }
+
+    public void assignAlertUsingMassActionAssign(String username) {
+        waits.waitForElementToBeClickableAndClick(massAssignButton);
+        searchEimUsername.sendKeys(username);
+        waits.waitForElementToBeClickableAndClick(searchButton);
+        waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(),'" + username + "')]"));
+        provideActionComment();
     }
 }
