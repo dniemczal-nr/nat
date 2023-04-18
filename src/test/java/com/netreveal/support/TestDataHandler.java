@@ -22,7 +22,6 @@ import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
 
-//FORBEASTCORE
 public class TestDataHandler {
 
     private static final Logger logger = LogManager.getLogger();
@@ -66,7 +65,6 @@ public class TestDataHandler {
         }
     }
 
-    //FORBEASTCORE
     public LinkedHashMap<String, LinkedHashMap<String, String>> mapSpecFileColumnNamesWithTestFileData(
             EntityType entityType,
             String fileName) {

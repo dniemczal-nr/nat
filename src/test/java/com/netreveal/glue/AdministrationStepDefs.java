@@ -11,21 +11,18 @@ public class AdministrationStepDefs {
 
     private GroupsPage groupsPage;
 
-    //FORBEASTCORE
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
         groupsPage = GroupsPage.initGroupsPage();
         groupsPage.searchGroupWithName(expectedGroupName);
     }
 
-    //FORBEASTCORE
     @Then("I assert that group {string} is present in the Groups table on Groups Page")
     public void iAssertThatGroupIsPresentInTheGroupsTableOnGroupsPage(String expectedGroupName) {
         groupsPage = GroupsPage.initGroupsPage();
         assertThat(groupsPage.doesGroupExistOnPage(expectedGroupName)).isTrue();
     }
 
-    //FORBEASTCORE
     @When("^I select a group with name: \"(.*)\" on Groups Page$")
     public void iSelectAGroupWithNameOnTheGroupsPage(String groupName) {
         groupsPage = GroupsPage.initGroupsPage();

@@ -7,7 +7,6 @@ import io.cucumber.java.en.When;
 
 import static com.google.common.truth.Truth.assertThat;
 
-//FORBEASTCORE
 public class RestApiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private TerminalCommandExecutor terminalCommandExecutor;

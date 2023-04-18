@@ -9,7 +9,6 @@ import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
-//FORBEASTCORE
 public class WatchlistManagerStepDefs {
 
     private AdHocLookupPage adHocLookupPage;

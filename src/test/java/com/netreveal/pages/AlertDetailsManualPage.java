@@ -1419,7 +1419,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(path));
     }
 
-    //FORBEASTCORE
     public boolean isActionButtonPresented(String actionName) {
         String actionButtonXpath = "//div[contains(@id, 'eyAction')]//a[contains(@type,'button')]//"
                 + "span[contains(text(),'" + actionName + "')]";
@@ -2367,7 +2366,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return utils.isElementPresent(By.xpath(rowXpath));
     }
 
-    //FORBEASTCORE
     public void selectSpecifiedCheckboxInAllMatchesTab(String row) {
         String rowCheckboxXpath = "(//tr[contains(@id,'ListMatches')]//label[(contains(@for,'listrow'))])[" + row + "]";
         driver.findElement(By.xpath(rowCheckboxXpath)).click();
@@ -2443,7 +2441,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(auditButton);
     }
 
-    //FORBEASTCORE
     public boolean goToNextPageInAuditLogTabIfExists() {
         boolean nextPageArrowInAuditLogExists = utils.isElementPresent(nextPageArrowInAuditLogTab);
         if (nextPageArrowInAuditLogExists) {
@@ -2452,7 +2449,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return nextPageArrowInAuditLogExists;
     }
 
-    //FORBEASTCORE
     public void storeAlertAuditLogEntries() {
         List<Map<String, String>> listOfMaps = new ArrayList<>();
 
@@ -2498,7 +2494,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return scenarioDataContainer.getListOfMaps();
     }
 
-    //FORBEASTCORE
     public void clickTabOnAlertDetailsScreen(String tab) {
         switch (tab) {
             case "Audit Logs":
@@ -2509,7 +2504,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    //FORBEASTCORE
     public boolean doesAuditLogsTabContainSuchEntry(List<Map<String, String>> auditLogRowToFind) {
         Map<String, String> mapConvertedFromListOfMaps = utils.convertListOfMapsIntoMap(auditLogRowToFind);
 
@@ -2550,7 +2544,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    //FORBEASTCORE
     public void fillAndRememberCommentField(String comment) {
         commentField.sendKeys(comment);
         scenarioDataContainer.putValue("Comment", comment);

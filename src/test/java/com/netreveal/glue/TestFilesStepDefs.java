@@ -10,7 +10,6 @@ import io.cucumber.java.en.When;
 
 import static com.google.common.truth.Truth.assertThat;
 
-//FORBEASTCORE
 public class TestFilesStepDefs {
 
     private AllAlertsPage allAlertsPage;
@@ -160,7 +159,6 @@ public class TestFilesStepDefs {
     }
 
     @When("I check & store CURRENTDAY date in NetReveal DB")
-    //FORBEASTCORE
     public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
         netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
         String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);

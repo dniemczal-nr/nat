@@ -108,7 +108,6 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
-    //FORBEASTCORE
     public boolean isMenuItemPresent(String menuOption) {
         List<String> extractedMenuItemLevels = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         Deque<String> stackOfMenuLevels = new ArrayDeque<>(extractedMenuItemLevels);

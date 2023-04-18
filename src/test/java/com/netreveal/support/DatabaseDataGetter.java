@@ -7,7 +7,6 @@ import com.netreveal.support.pages.User;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-//FORBEASTCORE
 
 public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> {
 
@@ -68,7 +67,6 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    //FORBEASTCORE
     public void getAndStoreWlmAlertIdThatMeetsConditions(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setPhantomAlert(listOfFieldMaps);
@@ -141,7 +139,6 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
         scenarioDataContainer.putValue("alertId", alertId);
     }
 
-    //FORBEASTCORE
     public void getFromDbAndStoreAlertsFromAtTransactionGroupIdList(List<String> aTTransactionGroupIdList) {
 
         String inCondition = null;
@@ -200,7 +197,6 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    //FORBEASTCORE
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(List<String> subjectIdSourceList,
                                                                                   String alertsGenerationDate) {
         String inCondition = null;

@@ -9,7 +9,6 @@ import io.cucumber.java.en.When;
 import java.util.List;
 import java.util.Map;
 
-//FORBEASTCORE
 public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataGetter databaseDataGetter;
