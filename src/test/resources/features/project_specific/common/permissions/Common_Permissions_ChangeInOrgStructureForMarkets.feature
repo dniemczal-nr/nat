@@ -9,7 +9,7 @@ Feature: [COMMON][P2][DNBPLATMIG-4595] Permissions - Change in Org structure for
     Given I open environment
 
   @DNBPLATMIG-4595_1
-  Scenario Outline: [AC S13][DNBPLATMIG-4595] Only one value selected in dropdown Organization Unit
+  Scenario Outline: [AC S13] Only one value selected in dropdown Organization Unit
     When I log into application by login: "<user>" and password: "<password>"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I open section with text: "Supplementary Attributes" if it is not opened
@@ -27,8 +27,7 @@ Feature: [COMMON][P2][DNBPLATMIG-4595] Permissions - Change in Org structure for
       | test_norway  | Password1 | Norway Markets |
 
   @DNBPLATMIG-4595_2
-  @DNBPLATMIG-4826_1
-  Scenario: [AC S13][DNBPLATMIG-4595][DNBPLATMIG-4826] All values (empty field) selected in dropdown Organization Unit
+  Scenario: [AC S13] All values (empty field) selected in dropdown Organization Unit
     When I log into application by login: "test_markets" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I enter value: "* " to text field: "ALERT_IDENTIFIER"
@@ -44,8 +43,7 @@ Feature: [COMMON][P2][DNBPLATMIG-4595] Permissions - Change in Org structure for
     And I logout from application
 
   @DNBPLATMIG-4595_3
-  @DNBPLATMIG-4826_2
-  Scenario: [AC S13][DNBPLATMIG-4595][DNBPLATMIG-4826] Orgunits validation for creating alert
+  Scenario: [AC S13] Orgunits validation for creating alert
     When I log into application by login: "test_markets" and password: "Password1"
     And I select menu option: "My Work->My Alerts->Create Alert" to call screen
     Then I see page with title: "EIM: Create Alert"
@@ -58,7 +56,7 @@ Feature: [COMMON][P2][DNBPLATMIG-4595] Permissions - Change in Org structure for
       | Singapore Markets       | ORGUNIT_ID          |
       | Sweden Markets          | ORGUNIT_ID          |
       | UK Markets              | ORGUNIT_ID          |
-      | MINC USA                | ORGUNIT_ID          |
+      | USA MINC                | ORGUNIT_ID          |
       | USA Markets             | ORGUNIT_ID          |
     And I logout from application
 
