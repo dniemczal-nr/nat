@@ -22,7 +22,7 @@ Feature: [WLM][P2][DNBPLATMIG-4325] Processing - SELFPEP Relations not visible o
     When I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
     Then I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I check if following values are editable
+    And I check if following fields are editable
       | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                    |
       | CommentText | Y           | 1          | Active Relationships Evaluation |
       | CommentText | N           | 2          | Active Relationships Evaluation |
@@ -49,7 +49,7 @@ Feature: [WLM][P2][DNBPLATMIG-4325] Processing - SELFPEP Relations not visible o
     And I click on first link in field "cell_DNB_EIM_ActiveWLM_PEP_Alerts_AlertID_1" in section name: "Active WLM PEP Alerts"
     Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"
     And I click on tab with label: "PEP Risk Relationship Evaluation"
-    And I check if following values are editable
+    And I check if following fields are editable
       | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                     |
       | CommentText | Y           | 1          | PEP Risk Relationship Evaluation |
       | CommentText | Y           | 2          | PEP Risk Relationship Evaluation |
@@ -70,7 +70,7 @@ Feature: [WLM][P2][DNBPLATMIG-4325] Processing - SELFPEP Relations not visible o
     When I run PEP Exclusion with data: label: "<PEPlabel>", PEP Exclusion List: "<PEPExclList>", Category: "<Category>" and Comment
     Then I verify if following values are in the table PEP Risk Relationship Evaluation
     And I run PEP Risk Relationship Evaluation with data: rows: "<rowBegin>" - "<rowEnd>", PEP Risk: "LOW RISK" and Comment
-    And I check if following values are editable
+    And I check if following fields are editable
       | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                     |
       | CommentText | Y           | 1          | PEP Risk Relationship Evaluation |
       | CommentText | Y           | 2          | PEP Risk Relationship Evaluation |
@@ -83,7 +83,7 @@ Feature: [WLM][P2][DNBPLATMIG-4325] Processing - SELFPEP Relations not visible o
     When I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
     Then I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I check if following values are editable
+    And I check if following fields are editable
       | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                    |
       | CommentText | Y           | 1          | Active Relationships Evaluation |
       | CommentText | Y           | 2          | Active Relationships Evaluation |
@@ -109,7 +109,7 @@ Feature: [WLM][P2][DNBPLATMIG-4325] Processing - SELFPEP Relations not visible o
     When I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
     And I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I check if following values are editable
+    And I check if following fields are editable
       | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                    |
       | CommentText | Y           | 1          | Active Relationships Evaluation |
       | CommentText | Y           | 2          | Active Relationships Evaluation |
@@ -121,7 +121,7 @@ Feature: [WLM][P2][DNBPLATMIG-4325] Processing - SELFPEP Relations not visible o
     And I click on link with text: "<custID>"
     Then I see page with title: "Relationships Evaluation for <custName>"
     And I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I check if following values are editable
+    And I check if following fields are editable
       | FIELD NAME | IS EDITABLE | ROW NUMBER | SECTION NAME                    |
       | Comment    | Y           | 1          | Active Relationships Evaluation |
       | Comment    | Y           | 2          | Active Relationships Evaluation |
@@ -147,7 +147,7 @@ Feature: [WLM][P2][DNBPLATMIG-4325] Processing - SELFPEP Relations not visible o
     When I click on tab with part of label: "PEP Risk Evaluation"
     Then I see page with title: "PEP Risk Evaluation"
     Then I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I check if following values are editable
+    And I check if following fields are editable
       | FIELD NAME  | IS EDITABLE | ROW NUMBER | SECTION NAME                    |
       | CommentText | Y           | 1          | Active Relationships Evaluation |
       | CommentText | N           | 2          | Active Relationships Evaluation |
@@ -156,7 +156,7 @@ Feature: [WLM][P2][DNBPLATMIG-4325] Processing - SELFPEP Relations not visible o
     And I click on link with text: "<custID>"
     Then I see page with title: "Relationships Evaluation for <custName>"
     And I verify if following values are in the table PEP Risk Relationship Evaluation
-    And I check if following values are editable
+    And I check if following fields are editable
       | FIELD NAME | IS EDITABLE | ROW NUMBER | SECTION NAME                    |
       | Comment    | Y           | 1          | Active Relationships Evaluation |
       | Comment    | N           | 2          | Active Relationships Evaluation |

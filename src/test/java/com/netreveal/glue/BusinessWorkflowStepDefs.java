@@ -124,11 +124,11 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
     public ProjectWorklowActions projectWorklowActions;
 
     public GenericProjectWorkflowActions genericProjectWorkflowActions;
-    public BusinessWorkflowAMLStepDefs businessWorkflowAMLStep;
+    public BusinessWorkflowAmlStepDefs businessWorkflowAMLStep;
 
     public BusinessWorkflowStepDefs(Utils utils) {
         this.genericStep = new GenericStepDefs(utils);
-        this.businessWorkflowAMLStep = new BusinessWorkflowAMLStepDefs(utils, this);
+        this.businessWorkflowAMLStep = new BusinessWorkflowAmlStepDefs(utils, this);
         this.projectWorklowActions = new ProjectWorklowActions(genericStep);
         this.genericProjectWorkflowActions = new GenericProjectWorkflowActions(genericStep, projectWorklowActions,
                 utils);

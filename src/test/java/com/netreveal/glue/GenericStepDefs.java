@@ -312,6 +312,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    /**
+     * It selects one value from the dropdown list having id
+     * @param id e.g. listName="detection-form-entity"
+     * @param value e.g. value which should be selected
+     * @throws Throwable exception
+     */
+    @And("^I select value: \"([^\"]*)\" from dropdown list with id: \"([^\"]*)\"$")
+    public void iSelectValueFromDropdownListWithId(String value, String id) throws Throwable {
+        utils.waitForElementVisibility(By.id(id));
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_DROPDOWN_LIST_ID"), id);
+        Select ddList = new Select(driver.findElement(By.xpath(xpath)));
+        ddList.selectByVisibleText(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
+
     @And("^I select value: \"([^\"]*)\" from dropdown list: \"([^\"]*)\" for \"(\\d*)\" row$")
     public void iSelectValueFromDropdownListForRow(String value, String listName, int iterator) throws Throwable {
         String i = Integer.toString(iterator);
@@ -2479,7 +2494,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = ".//input[@name='" + fieldName + "'] | .//td/textarea[@name='" + fieldName + "'] |"
-                + " .//select[@name='" + fieldName + "'] | .//select[@id='" + fieldName + "'] |"
                 + " .//span/input[@name='" + fieldName + "'] |" + " .//span/label[text()='" + fieldName + "'] |"
                 + " .//tbody//tr/td[@class='" + fieldName + "'] |" + " .//span[@class='" + fieldName + "' and text()='"
                 + value + "'] |" + " .//span/label[text()='" + fieldName + "'] |" + " .//span[contains(@class,'"
@@ -2544,18 +2558,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + value + "'] | .//span/label[text()='" + fieldName + "'] | .//span[contains(@class,'" + fieldName
                 + "')] | .//span/textarea[contains(@name,'" + fieldName + "')] | .//div/a[@class='" + fieldName
                 + "'] | .//div/a[@class='" + fieldName + "' and text()='" + value + "'] | .//span/label[text()='"
-                + value + "'] | .//span/label[@for='" + fieldName + "' and text()='" + value + "']";
+                + value + "'] | .//span/label[@for='" + fieldName + "' and text()='" + value + "'] | "
+                + ".//td[contains(@class,'" + fieldName + "')]";
         utils.waitForElementVisibility(By.xpath(xpath));
-        String convertedValue = utils.getOrConvertValue(value);
-        // Verification of the textarea type element
-        if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(
-                    ".//input[@name='" + fieldName + "']/ancestor::span " + "| .//span[@class='" + fieldName
-                            + "' and text()='" + value + "'] " + "| .//span/textarea[contains(@name,'" + fieldName
-                            + "')] | .//select[@name='" + fieldName + "']")).getText().contains(convertedValue)) {
-                assertThat(!(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue));
-            }
+        List<WebElement> elements = driver.findElements(By.xpath(xpath));
+        List<String> elementsStr = new ArrayList<>();
+        for (WebElement e: elements) {
+            elementsStr.add(e.getText());
         }
+        String convertedValue = utils.getOrConvertValue(value);
+        assertThat(elementsStr.contains(convertedValue)).isFalse();
         iWaitForProcessingEnd();
     }
 
@@ -2650,7 +2662,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 utils.getOrConvertValue(value));
         utils.waitForElementVisibility(By.xpath(xpath));
         section.findElements(By.xpath(xpath));
-
     }
 
 
@@ -3010,18 +3021,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         String expectedEditable;
-
-        String baseXpath;
+        String baseXpath = "(//td[contains(@class, '" + fieldName + "')])[" + rowNumber + "]//child::*[@disabled]";
 
         try {
-            baseXpath = "(//td[contains(@class, '" + fieldName + "')]/textarea)[" + rowNumber + "]";
-            row.findElement(By.xpath(baseXpath));
-            expectedEditable = "Y";
-        } catch (NoSuchElementException e) {
-            baseXpath = "(//td[contains(@class, '" + fieldName + "')])[" + rowNumber + "] | //textarea[contains"
-                    + "(@name,'" + fieldName + "') and @disabled]";
             row.findElement(By.xpath(baseXpath));
             expectedEditable = "N";
+        } catch (Exception e) {
+            expectedEditable = "Y";
         }
         assertThat(expectedEditable).isEqualTo(isEditable);
     }
@@ -4109,7 +4115,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickOnTabWithLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
         utils.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
+        WebElement element = driver.findElement(By.xpath(xpath));
+        try {
+            element.click();
+        } catch (ElementNotInteractableException e) {
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].click();", element);
+        }
         iWaitForProcessingEnd();
     }
 
@@ -4154,7 +4166,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iClickOnTabWithPartOfLabel(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_PART_OF_TAB"), utils.getOrConvertValue(label));
         utils.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
+        WebElement element = driver.findElement(By.xpath(xpath));
+        try {
+            element.click();
+        } catch (ElementNotInteractableException e) {
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].click();", element);
+        }
         iWaitForProcessingEnd();
     }
 
@@ -5405,8 +5423,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
      */
-    @And("^I check if following values are editable$")
-    public void iCheckIfFollowingValuesAreEditable(List<Map<String, String>> valueList) throws Throwable {
+    @And("^I check if following fields are editable$")
+    public void iCheckIfFollowingFieldsAreEditable(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
             try {
                 iCheckIfFieldIsEditable(utils.getOrConvertValue(valueRow.get("FIELD NAME")),
@@ -5442,9 +5460,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It checks if the value is displayed in the given table. Step (scenario) will fail if value is not displayed. Step
-     * bases on dataTable so first row is treated as header and it is omitted, e.g. | VALUE          | FIELD NAME |  ROW
-     * NUMBER |-- this row will be omitted | Test           | cell_EIM_AuditComment    |      1      | | Add Comment |
-     * STATUS_ID                |     1       |
+     * bases on dataTable so first row is treated as header and it is omitted, e.g.
+     * | VALUE    | FIELD NAME               |  ROW NUMBER |-- this row will be omitted
+     * | Test    | cell_EIM_AuditComment    |      1      |
+     * | STATUS_ID | cell_EIM_AuditComment    |    1       |
      *
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception

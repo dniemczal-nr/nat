@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
@@ -15,7 +16,7 @@ import static com.google.common.truth.Truth.assertThat;
 
 /**
  * <h1>Handle all generic steps in BEAST</h1>
- * The BusinessWorkflowAMLStepDefs implements all Business Gherkin steps to build AT scenarios. Steps mimic the user-app
+ * The BusinessWorkflowAmlStepDefs implements all Business Gherkin steps to build AT scenarios. Steps mimic the user-app
  * interaction.
  *
  * <h2>List of steps </h2>
@@ -169,14 +170,14 @@ import static com.google.common.truth.Truth.assertThat;
  * </p>
  * @since 09 Aug 2019
  */
-public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLStepDefs> {
+public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlStepDefs> {
 
 
     private final GenericStepDefs genericStep;
     private final BusinessWorkflowStepDefs businessWorkflowStep;
 
 
-    public BusinessWorkflowAMLStepDefs(Utils utils, BusinessWorkflowStepDefs
+    public BusinessWorkflowAmlStepDefs(Utils utils, BusinessWorkflowStepDefs
             businessWorkflowStep) {
         this.genericStep = new GenericStepDefs(utils);
         this.businessWorkflowStep = businessWorkflowStep;
@@ -1007,6 +1008,23 @@ public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLSte
         genericStep.iSelectMenuOptionToCallScreen("Back Office->Subjects->Customers");
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(customerId, "CUSTOMER_SOURCE_REF_ID");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CUSTOMER_NAME", "Matching Customers");
+        genericStep.iWaitForProcessingEnd();
+    }
+
+    /**
+     * I go to Customer with Organization Unit (orgUnit)
+     *
+     * @throws Throwable exception
+     */
+    @When("^I go to Customer with org unit: \"([^\"]*)\"$")
+    public void iGoToCustomerWithOrgUnit(String orgUnit) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Back Office->Subjects->Customers");
+        genericStep.iClickButtonWithLabel("Clear");
+        genericStep.iEnterValueToTextField("* ", "CUSTOMER_SOURCE_REF_ID");
+        genericStep.iOpenSectionWithTextIfItIsNotOpened("Supplementary Attributes");
+        genericStep.iSelectValueFromDropdownList(orgUnit, "ORGUNIT_ID");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CUSTOMER_NAME", "Matching Customers");
         genericStep.iWaitForProcessingEnd();
