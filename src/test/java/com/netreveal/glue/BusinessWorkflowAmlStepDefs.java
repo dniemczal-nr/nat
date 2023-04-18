@@ -16,7 +16,7 @@ import static com.google.common.truth.Truth.assertThat;
 
 /**
  * <h1>Handle all generic steps in BEAST</h1>
- * The BusinessWorkflowAMLStepDefs implements all Business Gherkin steps to build AT scenarios. Steps mimic the user-app
+ * The BusinessWorkflowAmlStepDefs implements all Business Gherkin steps to build AT scenarios. Steps mimic the user-app
  * interaction.
  *
  * <h2>List of steps </h2>
@@ -170,14 +170,14 @@ import static com.google.common.truth.Truth.assertThat;
  * </p>
  * @since 09 Aug 2019
  */
-public class BusinessWorkflowAMLStepDefs extends BasePage<BusinessWorkflowAMLStepDefs> {
+public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlStepDefs> {
 
 
     private final GenericStepDefs genericStep;
     private final BusinessWorkflowStepDefs businessWorkflowStep;
 
 
-    public BusinessWorkflowAMLStepDefs(Utils utils, BusinessWorkflowStepDefs
+    public BusinessWorkflowAmlStepDefs(Utils utils, BusinessWorkflowStepDefs
             businessWorkflowStep) {
         this.genericStep = new GenericStepDefs(utils);
         this.businessWorkflowStep = businessWorkflowStep;
