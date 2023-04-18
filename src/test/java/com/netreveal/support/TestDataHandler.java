@@ -131,12 +131,24 @@ public class TestDataHandler {
         return new File(entityType.getDefaultTestFilesPath() + "/" + fileName);
     }
 
+    //FORBEASTCORE
     public void renameTestFile(EntityType entityType, String sourceFileName, String newFileName) {
-        String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
-        String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
+        String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName + ".txt";
+        String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName + ".txt";
         File file = new File(fullInputPath);
         if (file.renameTo(new File(fullOutputPath))) {
             System.out.println(fullInputPath + " RENAMED TO: " + fullOutputPath);
+        }
+    }
+
+    //FORBEASTCORE
+    public void copyFile(EntityType entityType, String sourceFileName, String newFileName) {
+        String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
+        String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName;
+        try {
+            Files.copy(new File(fullInputPath).toPath(), new File(fullOutputPath).toPath());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -428,7 +440,6 @@ public class TestDataHandler {
             case "TAX":
                 return "subject_tax_number";
             default:
-                logger.warn("No SUCH watchlist field code.");
                 return null;
         }
     }
@@ -445,6 +456,28 @@ public class TestDataHandler {
         return codesTranslated;
     }
 
+    //FORBEASTCORE
+    public String readLocalFile(String localFilePath) {
+        InputStream inputStream = null;
+        try {
+            String result = "";
+            inputStream = new FileInputStream(new File(localFilePath));
+            Scanner s = new Scanner(inputStream);
+            while (s.hasNextLine()) {
+                result = result + "\n" + s.nextLine();
+            }
+            inputStream.close();
+            return result.equals("") ? null : result;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    //FORBEASTCORE
+    public boolean haveTxtFilesSameContent(File file1, File file2) {
+        return readLocalFile(file1.getPath()).equals(readLocalFile(file2.getPath()));
+    }
+
     //ONLYZURICH
     //ZICGEP-664
     public void isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
@@ -457,20 +490,20 @@ public class TestDataHandler {
             logger.warn("Db alerts list is EMPTY - check if getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDate "
                     + "Specified() was performed properly");
         }
-        boolean result = true;
+        boolean result = false;
         for (Alert alertFromDb : alertsFromDbList) {
             String[] watchlistFieldsToCheck = extractWatchlistFieldNamesFromSubjectId(alertFromDb.getSubjectId());
             String corporateIndividual = getInformationFromSubjectId(currentSubjectId, "individualCorporate");
-            if (alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[0] != null
+            if (!result && alertFromDb.getSubjectId().equals(phantomAlertToCompare.getSubjectId())
+                    && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[0] != null
                     ? watchlistFieldsToCheck[0] : "")
                     && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[1] != null
                     ? watchlistFieldsToCheck[1] : "")
                     && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[2] != null
                     ? watchlistFieldsToCheck[2] : "")
-                    && alertFromDb.getSubjectId().equals(phantomAlertToCompare.getSubjectId())
                     && alertFromDb.getCheckName().toLowerCase().contains(corporateIndividual.equals("I")
                     ? "individual" : "corporate")) {
-
+                result = true;
                 result = phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName()) && result;
                 result = phantomAlertToCompare.getMatchScore().equals(alertFromDb.getMatchScore()) && result;
                 result = phantomAlertToCompare.getListName().equals(alertFromDb.getListName()) && result;
