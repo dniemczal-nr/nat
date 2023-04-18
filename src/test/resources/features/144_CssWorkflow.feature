@@ -230,7 +230,7 @@
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user
+#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the<Key action> action on level 3 for Kyc user
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -763,7 +763,7 @@
 #    And I log out
 #
 #    @CssUserSeGroup
-#    @CssL1SeGroupKycUser
+#    @CssL3SeGroupKycUser
 #    @Sanity
 #    @Sanity144-11
 #    @EBE000320-7071
