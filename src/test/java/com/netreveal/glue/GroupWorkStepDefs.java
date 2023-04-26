@@ -2196,4 +2196,47 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectMassKeyAction(action);
     }
+
+    @When("I click on Assign To Me button on the All Alerts Page")
+    public void iClickOnAssignToMeButtonOnTheAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectAssignToMeLink();
+    }
+
+    @Then("I assert that I am on the Watch List Manager screen on All Alerts Page")
+    public void iAssertThatIAmOnTheWatchListManagerScreenOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.assertThatIAmOnWatchListManagerScreen()).isTrue();
+    }
+
+    @When("I go to the the Audit Log on Alert Details Page")
+    public void iGoToTheTheAuditLogOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.goToAuditLogPage();
+    }
+
+    @Then("I assert that Audit log contains the following data on the Alert Details Page:")
+    public void iAssertThatAuditLogContainsTheFollowingDataOnTheAlertDetailsPage(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsManualPage
+                .getActionFromAuditLog());
+        assertThat(list.get(0).get("Status Before")).isEqualTo(alertDetailsManualPage
+                .getStatusBeforeFromAuditLog());
+        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsManualPage
+                .getStatusAfterFromAuditLog());
+    }
+
+    @When("I search and select for \"(.*)\" user in group on the Search EIM User Page")
+    public void iSearchForUserInGroupOnTheSearchEIMUserPage(String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchForUserToAssignTo(user);
+    }
+
+    @When("I add and save comment on the Reason and Comment page")
+    public void iAddAndSaveCommentOnTheReasonAndCommentPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.leaveAndSaveComment();
+    }
 }

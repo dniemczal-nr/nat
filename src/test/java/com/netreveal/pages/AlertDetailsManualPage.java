@@ -724,6 +724,27 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'udit')]")
     private WebElement auditButton;
 
+    @FindBy(xpath = "//td[@class='cell_EIM_AuditAction'][1]")
+    private WebElement auditAction;
+
+    @FindBy(xpath = "//td[@class='cell_EIM_AuditFromStatus'][1]")
+    private WebElement auditStatusFrom;
+
+    @FindBy(xpath = "//td[@class='cell_EIM_AuditToStatus'][1]")
+    private WebElement auditToStatus;
+
+    @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
+    private WebElement searchEimUserInput;
+
+    @FindBy(xpath = "//a[contains(@id,'Search')]")
+    private WebElement searchEimUserButton;
+
+    @FindBy(xpath = "//a[contains(@title, 'wlm investigator')]")
+    private WebElement wlmInvestigatorFromList;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'EIM_Comment')]")
+    private WebElement eimComentField;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -2565,5 +2586,40 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 + "[contains(@id,'OpenAMLALertsKeyActions')]"));
         fillCommentField();
         waits.waitForElementToBeClickableAndClick(closeAsSuspiciousSavePopupButton);
+    }
+
+    public void goToAuditLogPage() {
+        waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
+    }
+
+    public String getActionFromAuditLog() {
+        waits.waitForElementVisibility(auditAction);
+        return auditAction.getText();
+    }
+
+    public String getStatusBeforeFromAuditLog() {
+        waits.waitForElementVisibility(auditStatusFrom);
+        return auditStatusFrom.getText();
+    }
+
+    public String getStatusAfterFromAuditLog() {
+        waits.waitForElementVisibility(auditToStatus);
+        return auditToStatus.getText();
+    }
+
+    public void searchForUserToAssignTo(String user) {
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(user);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForElementVisibility(wlmInvestigatorFromList);
+        wlmInvestigatorFromList.click();
+    }
+
+    public void leaveAndSaveComment(){
+        waits.waitForElementToBeClickableAndClick(eimComentField);
+        eimComentField.clear();
+        eimComentField.sendKeys("Autotest Comment");
+        universalSaveButton.click();
     }
 }

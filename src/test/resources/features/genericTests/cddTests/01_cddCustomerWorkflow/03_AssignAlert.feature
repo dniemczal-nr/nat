@@ -8,50 +8,50 @@
 
 Feature: CDD - 003 - Customer - Assign alert to user
 
-Background:
-Given I open NetReveal Environment
+  Background:
+    Given I open NetReveal Environment
 
-Scenario: User can assign alert to himself
-When I log into NetReveal as "admin"
-And I am on Main Menu
-And I open menu item: "Group Work->All Alerts"
-Then I assert that I am on the Watch List Manager screen on All Alerts Page
-When I am providing and submitting a search criteria on All Alerts:
-| field | value |
-| Created Between/From | 01/01/2020 |
-| Active/Inactive | Active |
-| Status | New |
-| Type/Subtype | WLM |
-And I click on Assign To Me button on the All Alerts Page
-Then I assert that Workflow completion success message is visible on Alert Details Page
-When I go to the the Audit Log on Alert Details Page
-Then I assert that Audit log contains the following data on the Alert Details Page:
-| Action | Status From | To Status |
-| Assign to me | New | Under Investigation |
-And I logout from application
+  Scenario: User can assign alert to himself
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the Watch List Manager screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Status               | New        |
+      | Type/Subtype         | WLM        |
+    And I click on Assign To Me button on the All Alerts Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I go to the the Audit Log on Alert Details Page
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action       | Status From | To Status           |
+      | Assign to me | New         | Under Investigation |
+    And I logout from application
 
-@AssignAlert-01
-@003-01
-Scenario: CDD - 003-1 - User can assign alert to another user
+  @AssignAlert-01
+  @003-01
+  Scenario: CDD - 003-1 - User can assign alert to another user
 
-When I log into NetReveal as "admin"
-And I am on Main Menu
-And I open menu item: "Group Work->All Alerts"
-Then I assert that I am on the Watch List Manager screen on All Alerts Page
-When I am providing and submitting a search criteria on All Alerts:
-| field | value |
-| Created Between/From | 01/01/2020 |
-| Active/Inactive | Active |
-| Status | New |
-| Type/Subtype | WLM |
-And I select the first not assigned alert on All Alert Page
-And I select key action "Assign" on Alert Details Page
-Then I assert that the title of the page contains: "Search EIM User"
-When I search for user in group on the Search EIM User Page
-And I add and save comment on the Search EIM User Page
-Then I assert that Workflow completion success message is visible on Alert Details Page
-When I go to the the Audit Log on Alert Details Page
-Then I assert that Audit log contains the following data on the Alert Details Page:
-| Action | Status Before | Status After |
-| Assign | New | Under Investigation |
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the Watch List Manager screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Status               | New        |
+      | Type/Subtype         | WLM        |
+    And I select the first not assigned alert on All Alert Page
+    And I select key action "Assign" on Alert Details Page
+    Then I assert that the title of the page contains: "Search EIM User"
+    When I search and select for "wlm investigator" user in group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I go to the the Audit Log on Alert Details Page
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action | Status Before | Status After        |
+      | Assign | New           | Under Investigation |
 
