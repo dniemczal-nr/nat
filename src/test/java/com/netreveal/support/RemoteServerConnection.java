@@ -101,7 +101,7 @@ public class RemoteServerConnection {
                 File tempFileFromRemoteDir = new File(tempPathForRemoteFile);
                 FileUtils.copyInputStreamToFile(inputStream, tempFileFromRemoteDir);
 
-                if (Files.mismatch(new File(localFilePath).toPath(), tempFileFromRemoteDir.toPath()) == -1) {
+                if (FileUtils.contentEquals(new File(localFilePath), tempFileFromRemoteDir)) {
                     result = true;
                 }
                 inputStream.close();
