@@ -15,10 +15,7 @@ import java.math.BigInteger;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Hashtable;
-import java.util.List;
+import java.util.*;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -592,4 +589,16 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
 
     }
 
+    @Then("^I assert that SELECT query returned proper values: columnName: \"([^\"]*)\" and value: \"([^\"]*)\"$")
+    public void iAssertThatSelectQueryReturnedProperValuesColumnNameAndValue(String columnName, String value) {
+        assertThat(value.equals(utils.getVariable(columnName))).isTrue();
+    }
+
+    @Then("^I assert that SELECT query returned following values$")
+    public void iAssertThatSelectQueryReturnedFollowingValues(List<Map<String, String>> valueList) {
+        for (Map<String, String> valueRow : valueList) {
+            iAssertThatSelectQueryReturnedProperValuesColumnNameAndValue(valueRow.get("COLUMN NAME"), valueRow
+                    .get("VALUE"));
+        }
+    }
 }

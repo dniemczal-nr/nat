@@ -7,3 +7,4 @@ public class DashboardManagerPage extends CommonNetRevealPage<DashboardManagerPa
         return new DashboardManagerPage().get();
     }
 }
+
