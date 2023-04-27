@@ -22,7 +22,7 @@ Feature: CDD - 003 - Customer - Assign alert to user
       | Active/Inactive      | Active     |
       | Status               | New        |
       | Type/Subtype         | WLM        |
-    And I click on Assign To Me button on the All Alerts Page
+    And I click on Assign To Me link on the All Alerts Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     When I go to the the Audit Log on Alert Details Page
     Then I assert that Audit log contains the following data on the Alert Details Page:
@@ -54,4 +54,26 @@ Feature: CDD - 003 - Customer - Assign alert to user
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action | Status Before | Status After        |
       | Assign | New           | Under Investigation |
+    And I logout from application
 
+  Scenario: CDD - 003-2 - User can assign alert using Assign (Mass Action)
+
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the Watch List Manager screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Status               | New        |
+      | Type/Subtype         | WLM        |
+    When I select first alert checkbox on All Alerts Page
+    And I assign alert to "wlm investigator" using Mass Action Assign on All Alerts Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I select the first not locked alert on All Alerts Page
+    When I go to the the Audit Log on Alert Details Page
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action | Status Before | Status After        |
+      | Assign | New           | Under Investigation |
+    And I logout from application

@@ -2197,7 +2197,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectMassKeyAction(action);
     }
 
-    @When("I click on Assign To Me button on the All Alerts Page")
+    @When("I click on Assign To Me link on the All Alerts Page")
     public void iClickOnAssignToMeButtonOnTheAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectAssignToMeLink();
