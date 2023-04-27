@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import com.util.Config;
+
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -43,7 +44,7 @@ public class AdministrationStepDefs {
 
     //FORBEASTCORE
     @Then("I check if groups from file {string} exist and are enabled on Groups Page")
-    public void iCheckIfGroupsFromFileExistAndAreEnabledOnGroupPage(String groupNamesFile) {
+    public void iCheckIfGroupsFromFileExistAndAreEnabledOnGroupsPage(String groupNamesFile) {
         groupsPage = GroupsPage.initGroupsPage();
         List<String> groupsNamesList = testDataHandler.readLocalFileAndGetNotEmptyRows(
                 Config.getBeastGroupsTestFilesFolderPath() + "/" + groupNamesFile);
