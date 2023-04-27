@@ -4,30 +4,18 @@
 @NetRevealSanity
 @ZurichNetRevealUserGroup
 
-Feature: Test of existence User Groups as expected
+Feature: Test of existence User Groups in NetReveal as expected
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Verify that the "<group>" group is enabled in the Groups table on the Groups screen
+  Scenario Outline: Check if groups from file "<groupFileName>" exist and are enabled on Groups Page
     When I log into NetReveal as "test_fcrs_superadmin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
-    And I search group "<group>" on Groups Page
-    Then I assert that group "<group>" is present in the Groups table on Groups Page
-    When I select a group with name: "<group>" on Groups Page
-    Then I assert that the title of the page contains: "Group Details"
-    And I assert that button with label "Disable" is present on Common NetReveal screen
+    Then I check if groups from file "<groupFileName>" exist and are enabled on Groups Page
 
     Examples:
-      | group                      |
-      | AE_SMART_INVSTGTR_STG      |
-      #| AE_SMART_INVSTGTR_UAT      |
-      #| AR_AIS_CPF_CMPLNC_PRD      |
-      #| AR_AIS_CPF_CMPLNC_STG      |
-      #| AR_AIS_CPF_CMPLNC_UAT      |
-      #| AR_AIS_CPF_INVSTGTR_PRD    |
-      #| AR_AIS_CPF_INVSTGTR_STG    |
-      #| AR_AIS_CPF_INVSTGTR_UAT    |
-      #| AR_AIS_CPJ_CMPLNC_PRD      |
-      #| AR_AIS_CPJ_CMPLNC_STG      |
+      | groupFileName                 |
+      | zurichExpectedGroupsNames.txt |
+      

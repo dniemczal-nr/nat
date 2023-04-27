@@ -1,15 +1,24 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 
+import com.netreveal.support.TestDataHandler;
+import com.netreveal.support.Utils;
+import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+
+import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
 
 public class AdministrationStepDefs {
 
     private GroupsPage groupsPage;
+    private CommonNetRevealPage commonNetRevealPage;
+    private Utils utils = new Utils();
+    private TestDataHandler testDataHandler = new TestDataHandler();
 
     //FORBEASTCORE
     @When("I search group {string} on Groups Page")
@@ -30,5 +39,23 @@ public class AdministrationStepDefs {
     public void iSelectAGroupWithNameOnTheGroupsPage(String groupName) {
         groupsPage = GroupsPage.initGroupsPage();
         groupsPage.selectGroupWithName(groupName);
+    }
+
+    //FORBEASTCORE
+    @Then("I check if groups from file {string} exist and are enabled on Groups Page")
+    public void iCheckIfGroupsFromFileExistAndAreEnabledOnGroupPage(String groupNamesFile) {
+        groupsPage = GroupsPage.initGroupsPage();
+        List<String> groupsNamesList = testDataHandler.readLocalFileAndGetNotEmptyRows(
+                Config.getBeastGroupsTestFilesFolderPath() + "/" + groupNamesFile);
+        for (String groupName : groupsNamesList) {
+            groupsPage.searchGroupWithName(groupName);
+            assertThat(groupsPage.doesGroupExistOnPage(groupName)).isTrue();
+            groupsPage.selectGroupWithName(groupName);
+            commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+            assertThat(commonNetRevealPage.getPageHeader()).contains("Group Details");
+            assertThat(utils.isElementPresent(groupsPage.getDisableButton())).isTrue();
+            commonNetRevealPage.clickBackButton();
+        }
+
     }
 }

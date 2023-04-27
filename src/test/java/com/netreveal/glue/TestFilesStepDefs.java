@@ -198,7 +198,7 @@ public class TestFilesStepDefs {
 
     @When("I put new date in endofday file on BATCH server")
     public void iPutNewDateInEndofdayFileOnBatchServer() {
-        String filePath = Config.getBeastTestFilesFolderPath();
+        String filePath = Config.getBeastTestDataAcquisitionFolderPath();
         testDataHandler.createNewFile(filePath, "endofday.txt", utils.getVariable("CURRENTDAY"));
         remoteServerConnection.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
@@ -206,7 +206,7 @@ public class TestFilesStepDefs {
 
     @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")
     public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
-        String filePath = Config.getBeastTestFilesFolderPath();
+        String filePath = Config.getBeastTestDataAcquisitionFolderPath();
         String endofday = remoteServerConnection.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
         utils.putVariable("endofday", endofday);

@@ -473,6 +473,25 @@ public class TestDataHandler {
         }
     }
 
+    public List<String> readLocalFileAndGetNotEmptyRows(String localFilePath) {
+        InputStream inputStream = null;
+        List<String> rowsList = new ArrayList<>();
+        try {
+            inputStream = new FileInputStream(localFilePath);
+            Scanner s = new Scanner(inputStream);
+            while (s.hasNextLine()) {
+                String row = s.nextLine();
+                if (!row.equals("")) {
+                    rowsList.add(row);
+                }
+            }
+            inputStream.close();
+            return rowsList;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     //FORBEASTCORE
     public boolean haveTxtFilesSameContent(File file1, File file2) {
         return readLocalFile(file1.getPath()).equals(readLocalFile(file2.getPath()));

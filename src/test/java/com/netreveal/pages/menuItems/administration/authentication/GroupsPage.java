@@ -22,8 +22,15 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
     @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]/tbody/tr[1]/td[contains(@class, 'NAME')]/a")
     private WebElement firstGroupNameOnGroupsList;
 
+    @FindBy(xpath = "//span[text()='Disable']")
+    private WebElement disableButton;
+
     public static GroupsPage initGroupsPage() {
         return new GroupsPage().get();
+    }
+
+    public WebElement getDisableButton() {
+        return disableButton;
     }
 
     public void selectFirstGroupFromGroupsList() {
@@ -37,6 +44,7 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
     }
 
     public void searchGroupWithName(String groupName) {
+        logger.info("INFO  {}", "Group to be searched: " + groupName);
         utils.waitForTableProcessingToFinish();
         waits.waitForElementToBeClickable(groupNameTextbox);
         groupNameTextbox.clear();
@@ -57,5 +65,4 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         String xpath = "//td[contains(@class,'NAME')]//a[ contains(text(),'" + groupName + "')]";
         return utils.isElementPresent(By.xpath(xpath));
     }
-
 }

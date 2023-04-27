@@ -7,7 +7,7 @@ public class Constants {
     public static final String appPortKey = "application.port";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
-    public static final String sDefaultAppHostname = "ui.qa1.zurich.fs.caws.local";
+    public static final String sDefaultAppHostname = "ui.qa2.zurich.fs.caws.local";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
@@ -46,7 +46,8 @@ public class Constants {
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
 
-    public static final String sBeastTestFilesPath = "./testFiles/watchlist/testDataAcquisition";
-    public static final String sBeastTransactTestFilesPath = "./testFiles/watchlist/testDataAcquisition/TRANSACTIONS";
-    public static final String sBeastCustomerTestFilesPath = "./testFiles/watchlist/testDataAcquisition/CUSTOMERS";
+    public static final String sBeastTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
+    public static final String sBeastTransactTestFilesPath = sBeastTestDataAcquisitionFolderPath + "/TRANSACTIONS";
+    public static final String sBeastCustomerTestFilesPath = sBeastTestDataAcquisitionFolderPath +  "/CUSTOMERS";
+    public static final String sBeastGroupsTestFilesFolderPath = "./testFiles/groups";
 }
