@@ -274,7 +274,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id, 'ContextSwitch_Alert0')]")
     private WebElement allAlertPageViewButton;
 
-    @FindBy(xpath = "//a[contains(@title, 'SelectW Watch List Manager View')]")
+    @FindBy(xpath = "//a[contains(@title, 'Select Watch List Manager View')]")
     private WebElement switchToWatchListManager;
 
     @FindBy(xpath = "//input[contains(@id 'CreatedBetween__FROM')]")
@@ -1077,5 +1077,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementToBeClickableAndClick(switchToWatchListManager);
         }
         return true;
+    }
+
+    public void underInvestigationStatusPresent() {
+        if (!underInvestigationStatus.isDisplayd()){
+            nextResultPage.click();
+            waits.wa
+        }
     }
 }

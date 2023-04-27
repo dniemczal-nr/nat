@@ -2247,4 +2247,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectAuditButton();
     }
+
+    @Then("I filter the result by {string} status on All Alerts Page")
+    public void iFilterTheResultBySelectingStatusOnAllAlertsPage(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.filterByStatus(status);
+    }
 }

@@ -754,7 +754,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "/span[contains(@id, 'AuditLog60')]")
     private WebElement cddAuditButton;
 
-
+    @FindBy(xpath = "//input[contains(@title, 'Status')]")
+    private WebElement statusFilterInputField;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2638,14 +2639,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         wlmInvestigatorFromList.click();
     }
 
-    public void leaveAndSaveComment(){
+    public void leaveAndSaveComment() {
         waits.waitForElementToBeClickableAndClick(eimCommentField);
         eimCommentField.clear();
         eimCommentField.sendKeys("Autotest Comment");
         universalSaveButton.click();
     }
 
-    public void  selectAuditButton(){
+    public void selectAuditButton() {
         waits.waitForElementToBeClickableAndClick(cddAuditButton);
+    }
+
+    public void filterByStatus(String status) {
+        waits.waitForElementVisibility(statusFilterInputField);
+        statusFilterInputField.click();
+        driver.findElement(By.xpath("//a[contains(text()" + status + ")]")).click();
     }
 }
