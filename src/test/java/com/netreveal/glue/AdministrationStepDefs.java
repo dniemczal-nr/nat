@@ -13,6 +13,7 @@ import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.io.File;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -77,7 +78,8 @@ public class AdministrationStepDefs {
     @When("I choose Users configuration file {string} on Import Configuration Page")
     public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) {
         String filePath = Config.getBeastUsersTestFilesFolderPath() + "/" + usersConfigFileName;
+        File file = new File(filePath);
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
-        importConfigurationPage.chooseConfigFile(filePath);
+        importConfigurationPage.chooseConfigFile(file.getAbsolutePath());
     }
 }
