@@ -1,0 +1,35 @@
+#mvn clean verify -Dcucumber.filter.tags="@04_EditAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@Cdd
+@CddCustomers
+@04_EditAlert
+@EditAlert
+@TESTAUTOAI-577
+
+Feature: CDD - 004 - Customer - Edit alert
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: CDD - 004 - User can edit alert
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the Watch List Manager screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Type/Subtype         | CDD        |
+      | Type/Subtype         | CDD        |
+    And I select the first not locked alert on All Alerts Page
+    Then I navigate to Alert Management tab on Alert Details Page
+    When I edit Alert "dd alert due date" field on Alert Details Page
+    And I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action | Status Before | Status After | Reason          |
+      | Assign | New           | New          | Update Required |
+
+    Examples:
+      | user  |
+      | admin |

@@ -724,14 +724,17 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'udit')]")
     private WebElement auditButton;
 
-    @FindBy(xpath = "//td[@class='cell_EIM_AuditAction'][1]")
+    @FindBy(xpath = "//td[contains(@class,'ACTION_RESOURCE'][1]")
     private WebElement auditAction;
 
-    @FindBy(xpath = "//td[@class='cell_EIM_AuditFromStatus'][1]")
+    @FindBy(xpath = "//td[contains(@class,'FROM_STATUS'][1]")
     private WebElement auditStatusFrom;
 
-    @FindBy(xpath = "//td[@class='cell_EIM_AuditToStatus'][1]")
+    @FindBy(xpath = "//td[contains(@class,'TO_STATUS][1]")
     private WebElement auditToStatus;
+
+    @FindBy(xpath = "//td[contains(@class,'REASON_RESOURCE'][1]")
+    private WebElement auditReason;
 
     @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
     private WebElement searchEimUserInput;
@@ -743,7 +746,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement wlmInvestigatorFromList;
 
     @FindBy(xpath = "//textarea[contains(@id, 'EIM_Comment')]")
-    private WebElement eimComentField;
+    private WebElement eimCommentField;
+
+    @FindBy(xpath = "//input[contains(@id, 'AlertDueDate')]")
+    private WebElement cddDueDateField;
+
+    @FindBy(xpath = "/span[contains(@id, 'AuditLog60')]")
+    private WebElement cddAuditButton;
+
+
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2097,6 +2108,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 dueDateField.sendKeys(dueDate);
                 scenarioDataContainer.putValue("alertDueDate", dueDate);
                 break;
+            case "cdd alert due date":
+                String cddDueDate = getRandomDate();
+                cddDueDateField.clear();
+                cddDueDateField.sendKeys(cddDueDate);
+                scenarioDataContainer.putValue("cddAlertDueDate", cddDueDate);
+                break;
             default:
                 break;
         }
@@ -2607,6 +2624,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         return auditToStatus.getText();
     }
 
+    public String getAuditResonFromLog() {
+        waits.waitForElementVisibility(auditReason);
+        return auditReason.getText();
+    }
+
     public void searchForUserToAssignTo(String user) {
         waits.waitForElementToBeClickableAndClick(searchEimUserInput);
         searchEimUserInput.clear();
@@ -2617,9 +2639,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void leaveAndSaveComment(){
-        waits.waitForElementToBeClickableAndClick(eimComentField);
-        eimComentField.clear();
-        eimComentField.sendKeys("Autotest Comment");
+        waits.waitForElementToBeClickableAndClick(eimCommentField);
+        eimCommentField.clear();
+        eimCommentField.sendKeys("Autotest Comment");
         universalSaveButton.click();
+    }
+
+    public void  selectAuditButton(){
+        waits.waitForElementToBeClickableAndClick(cddAuditButton);
     }
 }

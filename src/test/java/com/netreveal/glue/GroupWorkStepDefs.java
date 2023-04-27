@@ -2226,6 +2226,8 @@ public class GroupWorkStepDefs {
                 .getStatusBeforeFromAuditLog());
         assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsManualPage
                 .getStatusAfterFromAuditLog());
+        assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsManualPage
+                .getAuditResonFromLog());
     }
 
     @When("I search and select for \"(.*)\" user in group on the Search EIM User Page")
@@ -2238,5 +2240,11 @@ public class GroupWorkStepDefs {
     public void iAddAndSaveCommentOnTheReasonAndCommentPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.leaveAndSaveComment();
+    }
+
+    @When("I select Audit button on the CDD Alert Details screen")
+    public void iSelectAuditButtonOnTheCDDAlertDetailsScreen() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectAuditButton();
     }
 }
