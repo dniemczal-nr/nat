@@ -20,7 +20,7 @@ Feature: CDD - 004 - Customer - Edit alert
       | field                | value      |
       | Created Between/From | 01/01/2020 |
       | Active/Inactive      | Active     |
-      | Type/Subtype         | CDD        |
+      | Status               | New        |
       | Type/Subtype         | CDD        |
     And I select the first not locked alert on All Alerts Page
     Then I navigate to Alert Management tab on Alert Details Page
