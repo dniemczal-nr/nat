@@ -43,8 +43,11 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
                 + "']")).click();
     }
 
+    public void waitForDisableButtonToBeClickable() {
+        waits.waitForElementToBeClickable(disableButton);
+    }
+
     public void searchGroupWithName(String groupName) {
-        logger.info("INFO  {}", "Group to be searched: " + groupName);
         utils.waitForTableProcessingToFinish();
         waits.waitForElementToBeClickable(groupNameTextbox);
         groupNameTextbox.clear();
@@ -64,5 +67,9 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         waits.waitForProcessingToFinish(processingTable);
         String xpath = "//td[contains(@class,'NAME')]//a[ contains(text(),'" + groupName + "')]";
         return utils.isElementPresent(By.xpath(xpath));
+    }
+
+    public void logProblemWithGroup(String groupName) {
+        logger.warn("{}", "There is a problem with group: " + groupName);
     }
 }

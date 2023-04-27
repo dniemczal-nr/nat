@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 
 import com.netreveal.support.TestDataHandler;
@@ -20,6 +21,7 @@ public class AdministrationStepDefs {
     private CommonNetRevealPage commonNetRevealPage;
     private Utils utils = new Utils();
     private TestDataHandler testDataHandler = new TestDataHandler();
+    private MainMenuPage mainMenuPage;
 
     //FORBEASTCORE
     @When("I search group {string} on Groups Page")
@@ -46,17 +48,25 @@ public class AdministrationStepDefs {
     @Then("I check if groups from file {string} exist and are enabled on Groups Page")
     public void iCheckIfGroupsFromFileExistAndAreEnabledOnGroupsPage(String groupNamesFile) {
         groupsPage = GroupsPage.initGroupsPage();
-        List<String> groupsNamesList = testDataHandler.readLocalFileAndGetNotEmptyRows(
+        List<String> groupNamesList = testDataHandler.readLocalFileAndGetNotEmptyRows(
                 Config.getBeastGroupsTestFilesFolderPath() + "/" + groupNamesFile);
-        for (String groupName : groupsNamesList) {
-            groupsPage.searchGroupWithName(groupName);
-            assertThat(groupsPage.doesGroupExistOnPage(groupName)).isTrue();
-            groupsPage.selectGroupWithName(groupName);
-            commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-            assertThat(commonNetRevealPage.getPageHeader()).contains("Group Details");
-            assertThat(utils.isElementPresent(groupsPage.getDisableButton())).isTrue();
-            commonNetRevealPage.clickBackButton();
+        boolean isThereAnyProblem = false;
+        for (String groupName : groupNamesList) {
+            try {
+                groupsPage.searchGroupWithName(groupName);
+                groupsPage.selectGroupWithName(groupName);
+                groupsPage.waitForDisableButtonToBeClickable();
+                commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+                commonNetRevealPage.clickBackButton();
+            } catch (Exception e) {
+                groupsPage.logProblemWithGroup(groupName);
+                e.printStackTrace();
+                isThereAnyProblem = true;
+                mainMenuPage = MainMenuPage.initMainMenuPage();
+                mainMenuPage.goToMainMenuSection();
+                mainMenuPage.goToPage("Administration->Authentication->Groups");
+            }
         }
-
+        assertThat(isThereAnyProblem).isFalse();
     }
 }
