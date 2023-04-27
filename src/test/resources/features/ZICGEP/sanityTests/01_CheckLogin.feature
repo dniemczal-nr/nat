@@ -17,7 +17,6 @@ Feature: NetReveal login and logout test
 
     Examples:
       | user                        |
-      | admin                       |
       | test_master_1l_investigator |
       | test_master_2l_compliance   |
       | test_fcrs_superadmin        |

@@ -11,7 +11,7 @@ Feature: Check if Ad Hoc Lookup works properly
 
   @AdHocLookupWithoutStoring
   Scenario Outline: Verify that Ad Hoc Lookup returns matches without storing Alert
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_fcrs_superadmin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Ad hoc Lookup"
     And I change Processing Group to "WLM Processing Group" on Ad Hoc Lookup Page
@@ -27,7 +27,7 @@ Feature: Check if Ad Hoc Lookup works properly
 
   @AdHocLookupWithStoring
   Scenario Outline: Verify that Ad Hoc Lookup returns matches with storing Alert
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "test_fcrs_superadmin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Ad hoc Lookup"
     And I change Processing Group to "WLM Processing Group" on Ad Hoc Lookup Page
