@@ -9,13 +9,13 @@ Feature: Test of existence User Groups in NetReveal as expected
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if groups from file "<groupFileName>" exist and are enabled on Groups Page
+  Scenario Outline: Check if groups from file "<groupNamesFile>" exist and are enabled on Groups Page
     When I log into NetReveal as "test_fcrs_superadmin"
     And I am on Main Menu
     And I open menu item: "Administration->Authentication->Groups"
-    Then I check if groups from file "<groupFileName>" exist and are enabled on Groups Page
+    Then I check if groups from file "<groupNamesFile>" exist and are enabled on Groups Page
 
     Examples:
-      | groupFileName                 |
+      | groupNamesFile               |
       | zurichExpectedGroupsNames.txt |
       
