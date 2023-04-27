@@ -55,4 +55,3 @@ Feature: [WLM][P2][DNBPLATMIG-4779] Permissions - Read only access gives access 
     Examples:
       | user                  | password  | username  | custID      |
       | testuser_wlm_readonly | Password1 | WLM Batch | 12901050000 |
-
