@@ -4,6 +4,8 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 
+import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
+import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -22,6 +24,8 @@ public class AdministrationStepDefs {
     private Utils utils = new Utils();
     private TestDataHandler testDataHandler = new TestDataHandler();
     private MainMenuPage mainMenuPage;
+    private UsersPage usersPage;
+    private ImportConfigurationPage importConfigurationPage;
 
     //FORBEASTCORE
     @When("I search group {string} on Groups Page")
@@ -68,5 +72,12 @@ public class AdministrationStepDefs {
             }
         }
         assertThat(isThereAnyProblem).isFalse();
+    }
+
+    @When("I choose Users configuration file {string} on Import Configuration Page")
+    public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) {
+        String filePath = Config.getBeastUsersTestFilesFolderPath() + "/" + usersConfigFileName;
+        importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.chooseConfigFile(filePath);
     }
 }

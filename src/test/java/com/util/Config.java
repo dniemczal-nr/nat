@@ -98,6 +98,10 @@ public class Config {
         return sBeastGroupsTestFilesFolderPath;
     }
 
+    public static String getBeastUsersTestFilesFolderPath() {
+        return sBeastUsersTestFilesFolderPath;
+    }
+
     public static String getProjectName() {
         return getProperty(sProjectName, false);
     }
