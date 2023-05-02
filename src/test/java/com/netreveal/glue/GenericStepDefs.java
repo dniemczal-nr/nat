@@ -2464,4 +2464,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath).click();
     }
+
+    @When("I click on search button$")
+    public void iClickOnSearchButton() {
+        By elementXpath = By.xpath("//button[contains(@id,'search-button')]/span");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+    }
+
+    @When("I click on maximise with id: \"(.*)\"$")
+    public void iClickMaximiseWithTitle(String title) {
+        By elementXpath = By.xpath("//*[@id='" + title + "']/div[1]/span");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+    }
 }
