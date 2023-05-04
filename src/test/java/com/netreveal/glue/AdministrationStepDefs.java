@@ -78,9 +78,9 @@ public class AdministrationStepDefs {
     @When("I choose Users configuration file {string} on Import Configuration Page")
     public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) {
         String filePath = Config.getBeastUsersTestFilesFolderPath() + "/" + usersConfigFileName;
-        File file = new File(filePath);
+        //File file = new File(filePath);
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
-        importConfigurationPage.chooseConfigFile(file.getAbsolutePath());
+        importConfigurationPage.chooseConfigFile(filePath);
     }
 
     @When("I click on Users checkbox as item to be imported on Import Configuration Page")
