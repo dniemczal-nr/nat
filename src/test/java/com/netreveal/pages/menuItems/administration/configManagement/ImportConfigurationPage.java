@@ -2,7 +2,10 @@ package com.netreveal.pages.menuItems.administration.configManagement;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
@@ -26,7 +29,11 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
     private WebElement importButton;
 
     public void chooseUsersConfigFile(String usersConfigFileName) {
+        RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
+                By.xpath("//input[contains(@name,'file')]"));
+        uploadInputElement.setFileDetector(new LocalFileDetector());
         File file = new File(Config.getBeastUsersTestFilesFolderPath() + File.separator + usersConfigFileName);
+        System.out.println("FILEEEEEE " + file.exists());
         String usersConfigFilePath = file.getAbsolutePath();
         chooseFileInput.sendKeys(usersConfigFilePath);
     }
