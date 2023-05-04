@@ -499,7 +499,7 @@ public class TestDataHandler {
 
     //ONLYZURICH
     //ZICGEP-664
-    public void isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
+    public boolean isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setPhantomAlert(listOfFieldMaps);
         Alert phantomAlertToCompare = simpleSupport.getPhantomAlert();
@@ -510,7 +510,9 @@ public class TestDataHandler {
                     + "Specified() was performed properly");
         }
         boolean result = false;
+        String finalMessage = "";
         for (Alert alertFromDb : alertsFromDbList) {
+            int counter = 1;
             String[] watchlistFieldsToCheck = extractWatchlistFieldNamesFromSubjectId(alertFromDb.getSubjectId());
             String corporateIndividual = getInformationFromSubjectId(currentSubjectId, "individualCorporate");
             if (!result && alertFromDb.getSubjectId().equals(phantomAlertToCompare.getSubjectId())
@@ -522,14 +524,44 @@ public class TestDataHandler {
                     ? watchlistFieldsToCheck[2] : "")
                     && alertFromDb.getCheckName().toLowerCase().contains(corporateIndividual.equals("I")
                     ? "individual" : "corporate")) {
-                result = true;
-                result = phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName()) && result;
+                result = phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName());
                 result = phantomAlertToCompare.getMatchScore().equals(alertFromDb.getMatchScore()) && result;
                 result = phantomAlertToCompare.getListName().equals(alertFromDb.getListName()) && result;
                 result = phantomAlertToCompare.getCheckName().equals(alertFromDb.getCheckName()) && result;
                 result = phantomAlertToCompare.getAllMatchData().equals(alertFromDb.getAllMatchData()) && result;
                 result = phantomAlertToCompare.getSourceSystem().equals(alertFromDb.getSourceSystem()) && result;
+
+                finalMessage = finalMessage + "========= For alert [" + counter++ + "] for subject Id: "
+                        + alertFromDb.getSubjectId() + " =========";
+                if (!phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName())) {
+                    finalMessage = finalMessage + "\n<<< subject_name in DB is: \"" + alertFromDb.getSubjectName()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getSubjectName() + "\" >>>";
+                }
+                if (!phantomAlertToCompare.getMatchScore().equals(alertFromDb.getMatchScore())) {
+                    finalMessage = finalMessage + "\n<<< match_score in DB is: \"" + alertFromDb.getMatchScore()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getMatchScore() + "\" >>>";
+                }
+                if (!phantomAlertToCompare.getListName().equals(alertFromDb.getListName())) {
+                    finalMessage = finalMessage + "\n<<< list_name in DB is: \"" + alertFromDb.getListName()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getListName() + "\" >>>";
+                }
+                if (!phantomAlertToCompare.getCheckName().equals(alertFromDb.getCheckName())) {
+                    finalMessage = finalMessage + "\n<<< check_name in DB is: \"" + alertFromDb.getCheckName()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getCheckName() + "\" >>>";
+                }
+                if (!phantomAlertToCompare.getAllMatchData().equals(alertFromDb.getAllMatchData())) {
+                    finalMessage = finalMessage + "\n<<< all_match_data in DB is: \"" + alertFromDb.getAllMatchData()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getAllMatchData() + "\" >>>";
+                }
+                if (!phantomAlertToCompare.getSourceSystem().equals(alertFromDb.getSourceSystem())) {
+                    finalMessage = finalMessage + "\n<<< source_system in DB is: \"" + alertFromDb.getSourceSystem()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getSourceSystem() + "\" >>>";
+                }
             }
         }
+        if (!result) {
+            logger.warn(finalMessage);
+        }
+        return result;
     }
 }

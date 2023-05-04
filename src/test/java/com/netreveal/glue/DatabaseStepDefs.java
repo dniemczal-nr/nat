@@ -66,7 +66,7 @@ public class DatabaseStepDefs {
         List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
         testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps);
+        assertThat(testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps)).isTrue();
     }
 
     @Then("I assert that zurich OrgUnit flags are properly changed in DB")
