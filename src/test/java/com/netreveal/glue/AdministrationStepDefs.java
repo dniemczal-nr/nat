@@ -14,6 +14,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -76,11 +77,11 @@ public class AdministrationStepDefs {
     }
 
     @When("I choose Users configuration file {string} on Import Configuration Page")
-    public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) {
+    public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) throws IOException {
         String filePath = Config.getBeastUsersTestFilesFolderPath() + "/" + usersConfigFileName;
         File file = new File(filePath);
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
-        importConfigurationPage.chooseConfigFile(file.getPath());
+        importConfigurationPage.chooseConfigFile(file.getCanonicalPath());
     }
 
     @When("I click on Users checkbox as item to be imported on Import Configuration Page")
