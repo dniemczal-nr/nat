@@ -1,8 +1,11 @@
 package com.netreveal.pages.menuItems.administration.configManagement;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.util.Config;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+
+import java.io.File;
 
 public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigurationPage> {
     public static ImportConfigurationPage initImportConfigurationPage() {
@@ -22,8 +25,10 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
     @FindBy(xpath = "//a[@type='button']/span[contains(text(),'Import')]")
     private WebElement importButton;
 
-    public void chooseConfigFile(String configFileLocalPath) {
-        chooseFileInput.sendKeys(configFileLocalPath);
+    public void chooseUsersConfigFile(String usersConfigFileName) {
+        File file = new File(Config.getBeastUsersTestFilesFolderPath() + File.separator + usersConfigFileName);
+        String usersConfigFilePath = file.getAbsolutePath();
+        chooseFileInput.sendKeys(usersConfigFilePath);
     }
 
     public void clickOnUsersToImportCheckbox() {
