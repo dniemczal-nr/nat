@@ -37,8 +37,8 @@ SELECT * FROM (
 FROM alert_header AH 
 where 1=1
 and input_type = 'WLM BATCH'
-and date(ww_creation_timestamp) = '2023-04-05'
-and ah.batch_name = 'WLM_FullSubjectsVsDeltaList - 05042023_06:00' 
+and date(ww_creation_timestamp) = '2023-05-04'
+and ah.batch_name = 'WLM_DeltaSubjectsVsFullList ITA - 04052023_15:00' 
 --and AH.alert_identifier = 'WSB230405000000001153'
 
 )
@@ -61,7 +61,7 @@ where 1=1
 and input_type = 'WLM BATCH'
 and date(ww_creation_timestamp) = '2023-04-05'
 and ARC.context like CONCAT('%', code1, '%') and ARC.context like CONCAT('%', code2, '%') and ARC.context like CONCAT('%', code3, '%')
-and ah.batch_name = 'WLM_FullSubjectsVsDeltaList - 05042023_06:00'
+and ah.batch_name = 'WLM_DeltaSubjectsVsFullList ITA - 04052023_15:00'
 --and AR.reason_group like '%Individual%'
 ) AS BIG
 WHERE row_no = 1
