@@ -13,7 +13,6 @@ import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-import java.io.File;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
