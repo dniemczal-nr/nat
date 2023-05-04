@@ -258,7 +258,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public void changeZurichOrgUnitFlags() {
-        String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/UPDATE_ZIC_ORGUNITS_FLAGS.sql");
+        String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/UPDATE_ZIC_ORGUNITS_FLAGS.txt");
         netRevealDatabase.loadQueryResultSet(query);
     }
 
