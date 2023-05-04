@@ -13,9 +13,10 @@ Feature: QA Data - Import Test Users to QA environment
     And I am on Main Menu
     And I open menu item: "Administration->Config Management->Import Configuration"
     And I choose Users configuration file "test_data-users.xml" on Import Configuration Page
-    And I click on checkbox with name: "Users"
-    And I click on checkbox with name: "User-Group Relations"
-
+    And I click on Users checkbox as item to be imported on Import Configuration Page
+    And I click on User-Group Relations checkbox as item to be imported on Import Configuration Page
+    And I click import button on Import Configuration Page
+    
     Examples:
       | user  |
       | admin |

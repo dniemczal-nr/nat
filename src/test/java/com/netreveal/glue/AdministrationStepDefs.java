@@ -82,4 +82,22 @@ public class AdministrationStepDefs {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         importConfigurationPage.chooseConfigFile(file.getAbsolutePath());
     }
+
+    @When("I click on Users checkbox as item to be imported on Import Configuration Page")
+    public void iClickOnUsersCheckboxAsItemToBeImportedOnImportConfigurationPage() {
+        importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.clickOnUsersToImportCheckbox();
+    }
+
+    @When("I click on User-Group Relations checkbox as item to be imported on Import Configuration Page")
+    public void iClickOnUserGroupRelationsCheckboxAsItemToBeImportedOnImportConfigurationPage() {
+        importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.clickOnUserGroupRelationsToImportCheckbox();
+    }
+
+    @When("I click import button on Import Configuration Page")
+    public void iClickOnImportButtonOnImportConfigurationPage() {
+        importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        importConfigurationPage.clickOnImportButton();
+    }
 }

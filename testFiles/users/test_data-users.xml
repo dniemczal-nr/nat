@@ -110,7 +110,7 @@
 			<disabled>false</disabled>
 			<never-disabled>true</never-disabled>
 			<deleted>false</deleted>
-			<home-page><![CDATA[06]]></home-page>
+			<home-page><![CDATA[]]></home-page>
 			<ldap_sync>false</ldap_sync>
 			<ldap_id></ldap_id>
 		</user>
@@ -419,7 +419,7 @@
 			<disabled>false</disabled>
 			<never-disabled>true</never-disabled>
 			<deleted>false</deleted>
-			<home-page><![CDATA[06]]></home-page>
+			<home-page><![CDATA[]]></home-page>
 			<ldap_sync>false</ldap_sync>
 			<ldap_id></ldap_id>
 		</user>
