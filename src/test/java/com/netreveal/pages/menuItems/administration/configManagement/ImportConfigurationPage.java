@@ -35,7 +35,7 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
         File file = new File(Config.getBeastUsersTestFilesFolderPath() + File.separator + usersConfigFileName);
         System.out.println("FILEEEEEE " + file.exists());
         String usersConfigFilePath = file.getAbsolutePath();
-        chooseFileInput.sendKeys(usersConfigFilePath);
+        uploadInputElement.sendKeys(usersConfigFilePath);
     }
 
     public void clickOnUsersToImportCheckbox() {
