@@ -33,7 +33,6 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
                 By.xpath("//input[contains(@name,'file')]"));
         uploadInputElement.setFileDetector(new LocalFileDetector());
         File file = new File(Config.getBeastUsersTestFilesFolderPath() + File.separator + usersConfigFileName);
-        System.out.println("FILEEEEEE " + file.exists());
         String usersConfigFilePath = file.getAbsolutePath();
         uploadInputElement.sendKeys(usersConfigFilePath);
     }
