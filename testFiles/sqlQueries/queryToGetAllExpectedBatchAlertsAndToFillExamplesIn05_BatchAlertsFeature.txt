@@ -30,7 +30,11 @@ SELECT * FROM (
              WHEN    'RES' THEN 'subject_country_of_residence'
               WHEN    'NID' THEN 'subject_national_id'
                WHEN    'PID' THEN 'subject_passport_id'
-               WHEN    'TAX' THEN 'subject_tax_number' END as code3 
+               WHEN    'TAX' THEN 'subject_tax_number' END as code3
+               , CASE substring(ah.subject_id, 7, 1)
+        WHEN   'I' THEN 'Individual' 
+          WHEN    'C' THEN 'Corporate'
+            END as corpIndiv 
                 , ah.subject_id
                 , ah.alert_key
         ,substring(ah.subject_id, 15, 9)
@@ -53,15 +57,20 @@ SELECT
   AR.reason_group AS check_name,
   --CONCAT(code1, '%', code2, '%',code3, '%'),
   ARC.context as all_match_data
+  --,corpIndiv
 FROM translated_codes tc
 join alert_reasons AR on tc.alert_key = ar.alert_key
 JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key
 JOIN alert_header AH on AR.alert_key = AH.alert_key
 where 1=1
 and input_type = 'WLM BATCH'
-and date(ww_creation_timestamp) = '2023-04-05'
+and date(ww_creation_timestamp) = '2023-05-04'
 and ARC.context like CONCAT('%', code1, '%') and ARC.context like CONCAT('%', code2, '%') and ARC.context like CONCAT('%', code3, '%')
+and AR.reason_group like CONCAT('%', corpIndiv, '%')
 and ah.batch_name = 'WLM_DeltaSubjectsVsFullList ITA - 04052023_15:00'
 --and AR.reason_group like '%Individual%'
+--and ah.subject_id = 'UT084_C_PEPA4_NAMDOBORI_1702765'
 ) AS BIG
-WHERE row_no = 1
+WHERE 1=1
+and row_no = 1
+order by subject_id

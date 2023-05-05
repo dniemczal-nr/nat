@@ -224,6 +224,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "and source_system = 'WLM BATCH'\n"
                 + "and date(ww_creation_timestamp) = '" + alertsGenerationDate + "'";
         netRevealDatabase.loadQueryResultSet(query);
+        System.out.println(query);
 
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
