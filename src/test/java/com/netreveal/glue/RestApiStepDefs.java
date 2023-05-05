@@ -5,7 +5,9 @@ import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-import static com.google.common.truth.Truth.assertThat;
+import java.util.List;
+
+import static com.google.common.truth.Truth.assertWithMessage;
 
 //FORBEASTCORE
 public class RestApiStepDefs {
@@ -33,8 +35,9 @@ public class RestApiStepDefs {
     public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         TestDataHandler testDataHandler = new TestDataHandler();
-        assertThat(testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
+        List<String> result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
                 scenarioDataContainer.getMapOfMaps("expectedRtMessagesResultsFromFile"),
-                scenarioDataContainer.getMapOfMaps("responseInfo"))).isTrue();
+                scenarioDataContainer.getMapOfMaps("responseInfo"));
+        assertWithMessage(result.get(0)).that(result.get(1)).contains("true");
     }
 }

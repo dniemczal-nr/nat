@@ -293,21 +293,27 @@ public class TestDataHandler {
         return resultMap;
     }
 
-    public boolean isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
-                                                                Map<String, Map<String, String>> result) {
-        boolean methodResult = true;
+    public List<String> isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
+                                                                Map<String, Map<String, String>> realResult) {
+        boolean finalResult = true;
+        String finalMessage = "";
         for (Map.Entry<String, Map<String, String>> entryOfExpectedResult : expectedResult.entrySet()) {
             String currentKey = entryOfExpectedResult.getKey();
             String expectedValue = entryOfExpectedResult.getValue().get("expected_response");
-            String receivedValueForCurrentKey = result.get(currentKey).get("hitOrNot");
+            String receivedValueForCurrentKey = realResult.get(currentKey).get("hitOrNot");
             if (!expectedValue.equals(receivedValueForCurrentKey)) {
-                methodResult = false;
-                logger.info("Response from REST API is not as expected for RT messageId: " + currentKey
+                finalResult = false;
+                String message = "Response from REST API is not as expected for RT messageId: " + currentKey
                         + " | >>>> expected: \""
-                        + expectedValue + "\" BUT is \"" + receivedValueForCurrentKey + "\" <<<<");
+                        + expectedValue + "\" BUT is \"" + receivedValueForCurrentKey + "\" <<<<";
+                finalMessage = finalMessage + "\n" + message;
+                logger.info(message);
             }
         }
-        return methodResult;
+        List<String> result = new ArrayList<>();
+        result.add(finalMessage);
+        result.add(String.valueOf(finalResult));
+        return result;
     }
 
     public void getAndStoreListOfAtTransactionGroupIdsFromResponseInfo() {
