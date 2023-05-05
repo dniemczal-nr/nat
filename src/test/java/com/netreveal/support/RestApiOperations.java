@@ -89,7 +89,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
             while (line != null && !line.equals("")) {
                 String responseBody = sendRequestToProcessRtMessage(line);
-                System.out.println(responseBody);
                 String messageId = testDataHandler.getElementTextFromXmlByXpath(line, "//Message/Id");
                 responseInfo.put(messageId, getRtMessageProcessInfoFromResponseBody(responseBody));
                 line = reader.readLine();
