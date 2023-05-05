@@ -23,7 +23,7 @@ Feature: Check if Ad Hoc Lookup works properly
 
     Examples:
       | data source | fields:values                                                                                                                    | value             |
-      | Subject     | delta_record_flag:Y,subject_advm_screen:Y,subject_name:Michael SPILLAN,subject_pep_screen:Y,subject_sanc_screen:Y,subject_type:P | SPILLAN Michael S |
+      | Subject     | delta_record_flag:Y,subject_advm_screen:Y,subject_name:Michael SPILLAN,subject_pep_screen:Y,subject_sanc_screen:Y,subject_type:P | Michael S SPILLAN |
 
   @AdHocLookupWithStoring
   Scenario Outline: Verify that Ad Hoc Lookup returns matches with storing Alert
@@ -41,5 +41,5 @@ Feature: Check if Ad Hoc Lookup works properly
 
     Examples:
       | data source | fields:values                                                                                                                    | value             |
-      | Subject     | delta_record_flag:Y,subject_advm_screen:Y,subject_name:Michael SPILLAN,subject_pep_screen:Y,subject_sanc_screen:Y,subject_type:P | SPILLAN Michael S |
+      | Subject     | delta_record_flag:Y,subject_advm_screen:Y,subject_name:Michael SPILLAN,subject_pep_screen:Y,subject_sanc_screen:Y,subject_type:P | Michael S SPILLAN |
 
