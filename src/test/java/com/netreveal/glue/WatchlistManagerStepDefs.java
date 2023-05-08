@@ -2,6 +2,9 @@ package com.netreveal.glue;
 
 import com.google.common.base.Splitter;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
+import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
+import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -13,6 +16,9 @@ import static com.google.common.truth.Truth.assertThat;
 public class WatchlistManagerStepDefs {
 
     private AdHocLookupPage adHocLookupPage;
+    private ModelRepositoryPage modelRepositoryPage;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private Utils utils = new Utils();
 
     @When("^I change Data Source to \"(.*)\" on Ad Hoc Lookup Page$")
     public void iChangeDataSourceToOnAdHocLookupPage(String dataSource) {
@@ -49,6 +55,30 @@ public class WatchlistManagerStepDefs {
         }
     }
 
+    @When("I Create Snapshot and remember model name on Model Repository Page")
+    public void iCreateSnapshotAndRememberModelNameOnModelRepositoryPage() {
+        modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
+        modelRepositoryPage.clickCreateSnapshotButton();
+        String testText = utils.getTextWithUniqueTimestamp("BEAST");
+        scenarioDataContainer.putValue("modelName", testText);
+        modelRepositoryPage.fillModelNameTextFieldInCreateSnapshotPopup(testText);
+        modelRepositoryPage.fillDescriptionTextFieldInCreateSnapshotPopup("Description: " + testText);
+        modelRepositoryPage.clickSaveButtonInCreateSnapshotPopup();
+    }
+
+    @Then("I publish Processing Group with remembered model from first row in 3 tries with"
+            + " a break of 5 min between them on Model Repository Page")
+    public void iPublishProcessingGroupWithRememberedModelFromFirstRowOnModelRepositoryPage() {
+        modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
+        boolean isPublished = modelRepositoryPage.publishModelToProcessingGroup(
+                scenarioDataContainer.getValue("modelName"));
+        int attempts = 1;
+        while (!isPublished && attempts < 4) {
+            modelRepositoryPage.waitFor(300000);
+            attempts++;
+        }
+    }
+
     @Then("^I assert that at least one alert was created on Ad Hoc Lookup Page$")
     public void iAssertThatAtLeastOneAlertWasCreatedOnAdHocLookupPage() {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
@@ -67,5 +97,11 @@ public class WatchlistManagerStepDefs {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         assertThat(adHocLookupPage.isValueVisibleInMatchesColumn(expectedHighlightedValue, "subject_name"))
                 .isTrue();
+    }
+
+    @Then("I assert that Workflow completion success message is visible on Model Repository Page")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnModelRepositoryPage() {
+        modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
+        assertThat(modelRepositoryPage.isActionCompletedMessageVisible()).isTrue();
     }
 }
