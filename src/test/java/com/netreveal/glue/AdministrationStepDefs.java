@@ -63,6 +63,7 @@ public class AdministrationStepDefs {
                 groupsPage.waitForDisableButtonToBeClickable();
                 commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
                 commonNetRevealPage.clickBackButton();
+                groupsPage.logSuccessfulGroupSearch(groupName);
             } catch (Exception e) {
                 groupsPage.logProblemWithGroup(groupName);
                 e.printStackTrace();

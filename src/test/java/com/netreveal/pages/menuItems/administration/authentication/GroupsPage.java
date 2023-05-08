@@ -72,4 +72,8 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
     public void logProblemWithGroup(String groupName) {
         logger.warn("{}", "There is a problem with group: " + groupName);
     }
+
+    public void logSuccessfulGroupSearch(String groupName) {
+        logger.info("SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED");
+    }
 }
