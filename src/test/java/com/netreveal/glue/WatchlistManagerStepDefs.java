@@ -74,7 +74,7 @@ public class WatchlistManagerStepDefs {
                 scenarioDataContainer.getValue("modelName"));
         int attempts = 1;
         while (!isPublished && attempts < 4) {
-            modelRepositoryPage.waitFor(300000);
+            modelRepositoryPage.waitFor("300");
             attempts++;
         }
     }

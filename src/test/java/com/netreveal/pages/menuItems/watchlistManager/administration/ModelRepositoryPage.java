@@ -74,7 +74,7 @@ public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage
 
     public boolean isActionCompletedMessageVisible() {
         waits.waitForProcessingToFinish(processingTable);
-        return workflowActionCompletedMessage.isDisplayed();
+        return utils.isElementPresent(workflowActionCompletedMessage);
     }
 
     public boolean publishModelToProcessingGroup(String modelName) {
@@ -85,9 +85,9 @@ public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage
         return isActionCompletedMessageVisible();
     }
 
-    public void waitFor(long milliseconds) {
+    public void waitFor(String seconds) {
         try {
-            waits.wait(milliseconds);
+            waits.waitForSeconds(seconds);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }

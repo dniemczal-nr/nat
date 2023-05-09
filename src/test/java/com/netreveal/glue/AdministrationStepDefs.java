@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class AdministrationStepDefs {
 
@@ -56,6 +57,7 @@ public class AdministrationStepDefs {
         List<String> groupNamesList = testDataHandler.readLocalFileAndGetNotEmptyRows(
                 Config.getBeastGroupsTestFilesFolderPath() + "/" + groupNamesFile);
         boolean isThereAnyProblem = false;
+        String finalMessage = "";
         for (String groupName : groupNamesList) {
             try {
                 groupsPage.searchGroupWithName(groupName);
@@ -63,9 +65,9 @@ public class AdministrationStepDefs {
                 groupsPage.waitForDisableButtonToBeClickable();
                 commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
                 commonNetRevealPage.clickBackButton();
-                groupsPage.logSuccessfulGroupSearch(groupName);
+                finalMessage = finalMessage + groupsPage.logSuccessfulGroupSearch(groupName) + "\n";
             } catch (Exception e) {
-                groupsPage.logProblemWithGroup(groupName);
+                finalMessage = finalMessage + groupsPage.logProblemWithGroup(groupName) + "\n";
                 e.printStackTrace();
                 isThereAnyProblem = true;
                 mainMenuPage = MainMenuPage.initMainMenuPage();
@@ -73,7 +75,7 @@ public class AdministrationStepDefs {
                 mainMenuPage.goToPage("Administration->Authentication->Groups");
             }
         }
-        assertThat(isThereAnyProblem).isFalse();
+        assertWithMessage(finalMessage).that(isThereAnyProblem).isFalse();
     }
 
     @When("I choose Users configuration file {string} on Import Configuration Page")
