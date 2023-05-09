@@ -37,8 +37,8 @@ Feature: Project Specific - 127 - ID&V Workflows: Active status remains same aft
     And I assert that due date available in audit log
 
     Examples:
-      | user                 | id | performed by         | status id           |
-      | test-cddinvestigator | c% | test-cddinvestigator | New                 |
-      | test-cddinvestigator | c% | test-cddinvestigator | Under Investigation |
-      | test-cddinvestigator | c% | test-cddinvestigator | Recommend to Pass   |
-      | test-cddinvestigator | c% | test-cddinvestigator | Recommend to Fail   |
+      | user                 | id | performed by         | status id                 |
+      | test-cddinvestigator | c% | test-cddinvestigator | New (IDV)                 |
+      | test-cddinvestigator | c% | test-cddinvestigator | Under Investigation (IDV) |
+      | test-cddinvestigator | c% | test-cddinvestigator | Recommend to Pass         |
+      | test-cddinvestigator | c% | test-cddinvestigator | Recommend to Fail         |

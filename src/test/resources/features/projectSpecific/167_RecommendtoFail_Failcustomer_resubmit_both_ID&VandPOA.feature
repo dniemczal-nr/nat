@@ -47,5 +47,5 @@ Feature: Project Specific - 167 - Recommend to Fail - 'Fail - customer to resubm
     And I see text: "Fail-customer to resubmit both ID&V and POA" in: " REASON_RESOURCE_KEY"
 
     Examples:
-      | user  | id | value               | text                             | assignid                  |
-      | admin |    | Under Investigation | Under Investigation: Key Actions | BHFSIDV__uRecommendToFail |
+      | user  | id | value                     | text                                   | assignid                  |
+      | admin |    | Under Investigation (IDV) | Under Investigation (IDV): Key Actions | BHFSIDV__uRecommendToFail |

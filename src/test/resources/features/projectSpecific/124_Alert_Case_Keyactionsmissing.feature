@@ -32,7 +32,7 @@ Feature: Project Specific - 124 - Alert/Case Key actions missing
 
     Examples:
       | user  | id | status id           | key actions                      | domain id                 | button |
-      | admin | c% | New                 | New: Key Actions                 | CDD - IDV                 |        |
+      | admin | c% | New (IDV)           | New (IDV): Key Actions           | CDD - IDV                 |        |
       | admin | c% | Under Investigation | Under Investigation: Key Actions | CDD - Customer Acceptance |        |
       | admin |    | New                 | New: Key Actions                 | CDD - ODD                 |        |
       | admin |    | Triage              | Triage: Key Actions              | AML                       |        |

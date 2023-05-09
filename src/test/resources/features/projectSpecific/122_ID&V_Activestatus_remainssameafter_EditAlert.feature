@@ -35,8 +35,8 @@ Feature: Project Specific - 122 - ID&V Workflows: Active status remains same aft
     And I see text: "New" in: " FROM_STATUS_RESOURCE_KEY"
 
     Examples:
-      | user               | id | performed by       | status id           |
-      | test-cddsupervisor | c% | test cddsupervisor | New                 |
-      | test-cddsupervisor | c% | test cddsupervisor | Under Investigation |
-      | test-cddsupervisor | c% | test cddsupervisor | Recommend to Pass   |
-      | test-cddsupervisor | c% | test cddsupervisor | Recommend to Fail   |
+      | user               | id | performed by       | status id                 |
+      | test-cddsupervisor | c% | test cddsupervisor | New (IDV)                 |
+      | test-cddsupervisor | c% | test cddsupervisor | Under Investigation (IDV) |
+      | test-cddsupervisor | c% | test cddsupervisor | Recommend to Pass         |
+      | test-cddsupervisor | c% | test cddsupervisor | Recommend to Fail         |

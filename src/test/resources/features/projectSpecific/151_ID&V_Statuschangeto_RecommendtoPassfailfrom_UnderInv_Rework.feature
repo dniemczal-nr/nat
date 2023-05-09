@@ -21,7 +21,7 @@ Feature: Project Specific - 151 - Status change to Recommend to Pass/Fail from U
     And I click on supplementary attributes : "ab-section-divider"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Under Investigation" from dropdown list with name: "STATUS_ID"
+    And I select value: "Under Investigation (IDV)" from dropdown list with name: "STATUS_ID"
     And I clear field with title: "Age in days From"
     And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
@@ -34,6 +34,6 @@ Feature: Project Specific - 151 - Status change to Recommend to Pass/Fail from U
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
 
     Examples:
-      | user  | id           | keyactions                       | statusid                       |
-      | admin | CDDIDV249656 | Under Investigation: Key Actions | BHFSIDV__uRecommentAlertToPass |
-      | admin | CDDIDV96288  | Under Investigation: Key Actions | BHFSIDV__uRecommendToFail      |
+      | user  | id           | keyactions                             | statusid                       |
+      | admin | CDDIDV249656 | Under Investigation (IDV): Key Actions | BHFSIDV__uRecommentAlertToPass |
+      | admin | CDDIDV96288  | Under Investigation (IDV): Key Actions | BHFSIDV__uRecommendToFail      |
