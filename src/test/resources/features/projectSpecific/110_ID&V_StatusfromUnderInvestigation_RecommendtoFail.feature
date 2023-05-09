@@ -20,11 +20,11 @@ Feature: Project Specific - 110 - ID&V Workflows: Status change from Under Inves
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Under Investigation" from dropdown list with name: "STATUS_ID"
+    And I select value: "Under Investigation (IDV)" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
-    Then I see link with text: "Under Investigation: Key Actions"
-    And I see value: "Recommend to Fail" in field: "textbutton left" in section name: "Under Investigation: Key Actions"
+    Then I see link with text: "Under Investigation (IDV): Key Actions"
+    And I see value: "Recommend to Fail" in field: "textbutton left" in section name: "Under Investigation (IDV): Key Actions"
     And I click element by id: "BHFSIDV__uRecommendToFail_spanicon"
     And I select value: "Fail-customer to resubmit ID&V" from dropdown list with name: "REASON_CODE"
     And I select value: "Fail-customer to resubmit POA" from dropdown list with name: "REASON_CODE"
@@ -39,7 +39,7 @@ Feature: Project Specific - 110 - ID&V Workflows: Status change from Under Inves
     When I click icon button with hint: "Alert Audit Log"
     Then I see text: "Recommend to Fail" in: " ACTION_RESOURCE_KEY"
     And I see text: "<performed by>" in: " PERFORMED_BY"
-    And I see text: "Under Investigation" in: " FROM_STATUS_RESOURCE_KEY"
+    And I see text: "Under Investigation (IDV)" in: " FROM_STATUS_RESOURCE_KEY"
     And I see text: "Recommend to Fail" in: " TO_STATUS_RESOURCE_KEY"
 
     Examples:
