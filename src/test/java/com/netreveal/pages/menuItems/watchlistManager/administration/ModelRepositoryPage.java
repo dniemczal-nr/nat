@@ -44,6 +44,7 @@ public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage
     }
 
     public void fillModelNameTextFieldInCreateSnapshotPopup(String text) {
+        waits.waitForElementToBeClickable(modelNameTextFieldInCreateSnapshotPopup);
         modelNameTextFieldInCreateSnapshotPopup.clear();
         modelNameTextFieldInCreateSnapshotPopup.sendKeys(text);
     }
@@ -91,6 +92,12 @@ public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public String logThatPublicationIsNotDone(int attempt) {
+        String message = "Publication has NOT been made in the attempt. " + attempt + " attempts left.";
+        logger.warn(message);
+        return message;
     }
 
 }

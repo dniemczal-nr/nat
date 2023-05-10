@@ -66,16 +66,18 @@ public class WatchlistManagerStepDefs {
         modelRepositoryPage.clickSaveButtonInCreateSnapshotPopup();
     }
 
-    @Then("I publish Processing Group with remembered model from first row in 3 tries with"
-            + " a break of 5 min between them on Model Repository Page")
+    @Then("I publish Processing Group with remembered model from first row on Model Repository Page")
     public void iPublishProcessingGroupWithRememberedModelFromFirstRowOnModelRepositoryPage() {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
-        boolean isPublished = modelRepositoryPage.publishModelToProcessingGroup(
-                scenarioDataContainer.getValue("modelName"));
-        int attempts = 1;
-        while (!isPublished && attempts < 4) {
-            modelRepositoryPage.waitFor("300");
-            attempts++;
+        boolean isPublished = false;
+        int attempts = 300;
+        while (!isPublished && attempts > 0) {
+            modelRepositoryPage.waitFor("1");
+            isPublished = modelRepositoryPage.publishModelToProcessingGroup(
+                    scenarioDataContainer.getValue("modelName"));
+            if (!isPublished) {
+                modelRepositoryPage.logThatPublicationIsNotDone(--attempts);
+            }
         }
     }
 
