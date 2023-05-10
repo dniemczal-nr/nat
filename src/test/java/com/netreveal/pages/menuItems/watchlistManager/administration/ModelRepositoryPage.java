@@ -40,6 +40,7 @@ public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage
     private WebElement publishModelButtonInPublishModelPopup;
 
     public void clickCreateSnapshotButton() {
+        waits.waitForProcessingToFinish(processingTable);
         createSnapshotButton.click();
     }
 
