@@ -263,6 +263,12 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         netRevealDatabase.loadQueryResultSet(query);
     }
 
+    public String getDateOfLastQaBuild() {
+        String query = "select max(last_updated_timestamp) from applications";
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
+    }
+
     public boolean isExampleZurichOrgUnitFlagSetToYes() {
         netRevealDatabase.loadQueryResultSet("select \n"
                 + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"

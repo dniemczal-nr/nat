@@ -8,7 +8,8 @@ Feature: Check if Batch alerts were generated as expected
 
   @NetRevealAlertFromBatch_DbCheck_ITA
   Scenario Outline: A test to check if Batch alerts have expected parameters in DB for Subject Id: "<subject_id>"
-    When I get from DB and store list of alerts that have been generated on "2023-05-04" from CUSTOMERS file "CUSTOMERS_ITA_YYYYMMDD.txt"
+    When I get and store the date of the last QA build from the DB
+    And I get from DB and store list of alerts that have been generated on date of last QA build from CUSTOMERS file "CUSTOMERS_ITA_YYYYMMDD.txt"
     Then I assert that data for generated Batch alert in DB is consistent with values below:
       | field          | value            |
       | Match Score    | <match_score>    |

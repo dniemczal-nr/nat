@@ -46,13 +46,23 @@ public class DatabaseStepDefs {
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
 
-    @When("I get from DB and store list of alerts that have been generated on {string} from CUSTOMERS file {string}")
-    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String date, String fileName) {
+    @When("I get from DB and store list of alerts that have been generated on date of last QA build"
+            + " from CUSTOMERS file {string}")
+    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String fileName) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String dateOfLastQaBuild = scenarioDataContainer.getValue("dateOfLastQaBuild");
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
-                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), date);
+                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), dateOfLastQaBuild);
+    }
+
+    @When("I get and store the date of the last QA build from the DB")
+    public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String date = databaseDataHandler.getDateOfLastQaBuild().substring(0, 10);
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue("dateOfLastQaBuild", date);
     }
 
     @When("I run an sql script to change some flags for the purposes of batch processing")
