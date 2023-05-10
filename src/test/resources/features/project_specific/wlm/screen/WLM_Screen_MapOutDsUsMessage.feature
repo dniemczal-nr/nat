@@ -19,6 +19,7 @@ Feature: [WLM][P1][DNBPLATMIG-4706] Screen - Map out whether the payment within 
     Then I see following values in table
       | VALUE       | FIELD NAME            | ROW NUMBER | SECTION NAME        |
       | <messageID> | AT_MESSAGE_IDENTIFIER | 1          | Matching WLM Alerts |
+    And I logout from application
 
     Examples:
       | messageID                      |
