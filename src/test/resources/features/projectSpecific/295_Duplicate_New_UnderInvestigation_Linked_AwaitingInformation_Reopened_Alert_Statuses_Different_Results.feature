@@ -17,9 +17,11 @@ Feature: Project Specific - 295 - Duplicate "New", "Under Investigation", "Linke
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I click on maximise with id: "outerSectionEIM_MyAlertsSearch"
+    And I enter value: "03/04/2014" to text field with ValueName: "CREATION_TIMESTAMP_FROM"
     And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
     And I select value: "<domain id>" from dropdown list with name: "DOMAIN_ID"
     And I click element by id: "Search"
+    And I select the first available alert on All Alerts Page
     Then I see link with text: "<keyactions>"
 
     Examples:
