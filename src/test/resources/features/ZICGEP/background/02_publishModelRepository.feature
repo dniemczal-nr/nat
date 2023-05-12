@@ -18,4 +18,4 @@ Feature: Publish model to Processing group
 
     Examples:
       | user  |
-      | test_fcrs_superadmin |
+      | admin |
