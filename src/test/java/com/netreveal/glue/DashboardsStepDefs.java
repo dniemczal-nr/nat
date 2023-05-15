@@ -1,7 +1,7 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import com.netreveal.pages.menuItems.Dashboards.AlertsDashboards.WlmCddPepAlertsSlaDashboardPage;
+import com.netreveal.pages.menuItems.dashboards.alertsDashboards.WlmCddPepAlertsSlaDashboardPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
