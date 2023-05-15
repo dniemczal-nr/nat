@@ -20,19 +20,19 @@ Feature: Project Specific - 105 - ID&V Workflows: Status change from New to Unde
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I select value: "New (IDV)" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     Then I do not see field: "Assign to Me"
     And I do not see button with label: "Assign to Me"
     And I select the first available alert on All Alerts Page
-    Then I see link with text: "New: Key Actions"
-    And I see value: "Assign To Me" in field: "textbutton left" in section name: "New: Key Actions"
+    Then I see link with text: "New (IDV): Key Actions"
+    And I see value: "Assign To Me" in field: "textbutton left" in section name: "New (IDV): Key Actions"
     And I click element by id: "back"
     When I select assign to "Assign to me" whom the alert will be assigned to from table
     And I click icon button with hint: "Alert Audit Log"
     Then I see text: "Assign To Me" in: " ACTION_RESOURCE_KEY"
     And I see text: "<performed by>" in: " PERFORMED_BY"
-    And I see text: "New" in: " FROM_STATUS_RESOURCE_KEY"
+    And I see text: "New (IDV)" in: " FROM_STATUS_RESOURCE_KEY"
     And I see text: "Under Investigation" in: " TO_STATUS_RESOURCE_KEY"
 
     Examples:

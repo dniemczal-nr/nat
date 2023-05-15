@@ -15,7 +15,7 @@ Feature: Project Specific - 291 - 8.3.0.16 Upgrade Tests
   Scenario Outline: 8.3.0.16 Upgrade Tests
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I click element by id: "search-button"
+    And I click on search button
     And I enter value: "<search>" to text field with Id: "ftsSearchInput"
     And I click element by id: "search-submit-button"
     And I click on link with text: "Donald S Trump"

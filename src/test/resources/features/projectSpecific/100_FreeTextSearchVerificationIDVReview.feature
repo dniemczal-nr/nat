@@ -15,7 +15,7 @@ Feature: Project Specific - 100 - Free Text Search Verification - Customers-IDV-
   Scenario Outline: Free Text Search Verification - Customers
     When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I click element by id: "search-button"
+    And I click on search button
     And I enter value: "CUS_1077_B629_002D" to text field with Id: "ftsSearchInput"
     And I click element by id: "search-submit-button"
     And I click on link with text: "CUS_1077_B_629_002D"

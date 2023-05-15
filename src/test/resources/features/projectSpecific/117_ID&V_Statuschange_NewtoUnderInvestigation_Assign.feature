@@ -20,10 +20,10 @@ Feature: Project Specific - 117 - ID&V Workflows: Status change from New to Unde
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I select value: "New (IDV)" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
-    Then I see link with text: "New: Key Actions"
+    Then I see link with text: "New (IDV): Key Actions"
     And I do not see field: "Assign"
 
     Examples:

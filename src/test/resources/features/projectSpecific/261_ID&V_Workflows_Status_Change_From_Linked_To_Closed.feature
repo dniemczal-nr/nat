@@ -39,8 +39,8 @@ Feature: Project Specific - 261 - ID&V Workflows: Status change from Closed - ID
     And I enter value: "28/02/2025" to text field with ValueName: "DUE_DATE"
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
-    And I see link with text: "Linked: Key Actions"
-    And I see value: "Unlink" in field: "textbutton left" in section name: "Linked: Key Actions"
+    And I see link with text: "Linked (IDV): Key Actions"
+    And I see value: "Unlink" in field: "textbutton left" in section name: "Linked (IDV): Key Actions"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     And I click icon button with hint: "Alert Audit Log"
 
