@@ -22,8 +22,8 @@ public class DatabaseConnection {
         InputStream inputStream = null;
         try {
             Properties prop = new Properties();
-            String propFileName = new File(System.getProperty("workspace")
-                    + "/beast/src/test/resources/properties/mainParameters.properties").getCanonicalPath();
+            String propFileName = new File("/src/test/resources/properties/mainParameters.properties")
+                    .getCanonicalPath();
 
             //inputStream = getClass().getClassLoader().getResourceAsStream(propFileName);
             inputStream = new FileInputStream(propFileName);
