@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@31_SendEmail" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @31_SendEmail

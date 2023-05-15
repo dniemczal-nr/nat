@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@22_ChangeRelationshipTypeOfAssociatedPartyToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true"
 
-@Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @22_ChangeRelationshipTypeOfAssociatedPartyToCase

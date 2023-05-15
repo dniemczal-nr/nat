@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@13_LinkAlertToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmSanAndPep
 @WlmSanAndPepAlerts

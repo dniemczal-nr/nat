@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@17_WLM_PreserveStatusAssign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmSanAndPep
 @WlmSanAndPepAlerts

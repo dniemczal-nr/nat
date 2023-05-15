@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@09_LinkToNewMinorGroup" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @09_LinkToNewMinorGroup

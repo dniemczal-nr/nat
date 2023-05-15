@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="28_AddDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @28_AddDocument

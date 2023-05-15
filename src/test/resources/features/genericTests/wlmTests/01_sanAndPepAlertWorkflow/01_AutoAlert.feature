@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_AutoAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@Wlm
+@OOTB_WLM
 #@WlmAlerts
 #@WlmSanAndPep
 #@WlmSanAndPepAlerts
@@ -21,7 +21,7 @@ Feature: WLM - S&P - 001 - Alert - Generate an Alert from data provided by Batch
     And I remove new created test file from Acquisition Done folder if exists
     And I put new created EntityType <entityType> test file into a waiting folder
     And I wait 30 seconds for new created test file in Acquisition Done folder
-    And I get & store "CustomerSourceRefId" column value from new created test file with EntityType <entityType>
+    And I get & store "CustomerSourceRefId" column value from row "1" from new created test file with EntityType "<entityType>"
     And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
