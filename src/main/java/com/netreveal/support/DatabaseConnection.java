@@ -27,6 +27,7 @@ public class DatabaseConnection {
             try {
                 propFileName = new File(workspaceProp.substring(0, workspaceProp.length() - 5)
                                 + "/src/test/resources/mainParameters.properties").getCanonicalPath();
+                System.out.println("PropFileName: " + propFileName);
                 inputStream = new FileInputStream(propFileName);
             } catch (FileNotFoundException e) {
                 propFileName = new File(workspaceProp
