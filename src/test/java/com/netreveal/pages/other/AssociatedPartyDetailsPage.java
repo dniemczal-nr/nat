@@ -637,7 +637,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public void fillRequiredToAttachFileFields() {
         String fileName = "BEAST.png";
         scenarioDataContainer.putValue("documentName", fileName);
-        File file = new File("TestFiles/attachments/" + fileName + "");
+        File file = new File("testFiles/attachments/" + fileName + "");
         String absolutePath = file.getAbsolutePath();
         WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
         ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
