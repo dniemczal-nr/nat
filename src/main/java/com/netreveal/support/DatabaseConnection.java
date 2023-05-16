@@ -22,20 +22,20 @@ public class DatabaseConnection {
         InputStream inputStream = null;
         try {
             Properties prop = new Properties();
-            String workspaceProp = System.getProperty("workspace");
+            String workspaceProp;
             String propFileName;
-            propFileName = new File(workspaceProp
-                    + "/src/test/resources/mainParameters.properties").getCanonicalPath();
-            inputStream = new FileInputStream(propFileName);
-            //try {
-            //    propFileName = new File(workspaceProp.substring(0, workspaceProp.length() - 5)
-            //                    + "/src/test/resources/mainParameters.properties").getCanonicalPath();
-            //    inputStream = new FileInputStream(propFileName);
-            //} catch (FileNotFoundException e) {
-            //    propFileName = new File(workspaceProp
-            //            + "/src/test/resources/mainParameters.properties").getCanonicalPath();
-            //    inputStream = new FileInputStream(propFileName);
-            //}
+
+            try {
+                workspaceProp = "/var/lib/jenkins/workspace/BEAST_Sanity/CLIENT_SERVER_NAME/beast/";
+                propFileName = new File(workspaceProp
+                                + "/src/test/resources/mainParameters.properties").getCanonicalPath();
+                inputStream = new FileInputStream(propFileName);
+            } catch (FileNotFoundException e) {
+                workspaceProp = System.getProperty("workspace");
+                propFileName = new File(workspaceProp
+                        + "/src/test/resources/mainParameters.properties").getCanonicalPath();
+                inputStream = new FileInputStream(propFileName);
+            }
 
             //inputStream = getClass().getClassLoader().getResourceAsStream(propFileName);
             if (inputStream != null) {
