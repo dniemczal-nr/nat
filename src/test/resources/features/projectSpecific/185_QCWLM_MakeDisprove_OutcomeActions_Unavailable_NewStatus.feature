@@ -26,7 +26,7 @@ Feature: Project Specific - 185 - QC WLM Alert workflow - make Disprove, Outcome
     And I click element by text: "Sanctions & PEP"
     Then I see value: "WLM - Sanction & PEP Actions" in field: "ui-dialog-title"
     When I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
-    And I select value: "Match Disproved and Excluded" from dropdown list with name: "REASON_CODE"
+    And I select value: "Matches Disproved" from dropdown list with name: "REASON_CODE"
     And I click element by id: "WLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10"
     Then I see notification text: "You have selected Alerts with incorrect Status to Exclude" in: "ab-notification warning"
     When I select the first not locked alert on All Alerts Page
@@ -60,7 +60,7 @@ Feature: Project Specific - 185 - QC WLM Alert workflow - make Disprove, Outcome
     And I click element by text: "Key Actions"
     And I click element by text: "Sanctions & PEP"
     And I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
-    And I select value: "Match Disproved and Excluded" from dropdown list with name: "REASON_CODE"
+    And I select value: "Matches Disproved" from dropdown list with name: "REASON_CODE"
     And I click element by id: "WLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10"
     Then I see notification text: "Workflow action completed." in: "ab-notification success"
 
