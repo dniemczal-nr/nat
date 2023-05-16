@@ -24,16 +24,18 @@ public class DatabaseConnection {
             Properties prop = new Properties();
             String workspaceProp = System.getProperty("workspace");
             String propFileName;
-            try {
-                propFileName = new File(workspaceProp.substring(0, workspaceProp.length() - 5)
-                                + "/src/test/resources/mainParameters.properties").getCanonicalPath();
-                System.out.println("PropFileName: " + propFileName);
-                inputStream = new FileInputStream(propFileName);
-            } catch (FileNotFoundException e) {
-                propFileName = new File(workspaceProp
-                        + "/src/test/resources/mainParameters.properties").getCanonicalPath();
-                inputStream = new FileInputStream(propFileName);
-            }
+            propFileName = new File(workspaceProp
+                    + "/src/test/resources/mainParameters.properties").getCanonicalPath();
+            inputStream = new FileInputStream(propFileName);
+            //try {
+            //    propFileName = new File(workspaceProp.substring(0, workspaceProp.length() - 5)
+            //                    + "/src/test/resources/mainParameters.properties").getCanonicalPath();
+            //    inputStream = new FileInputStream(propFileName);
+            //} catch (FileNotFoundException e) {
+            //    propFileName = new File(workspaceProp
+            //            + "/src/test/resources/mainParameters.properties").getCanonicalPath();
+            //    inputStream = new FileInputStream(propFileName);
+            //}
 
             //inputStream = getClass().getClassLoader().getResourceAsStream(propFileName);
             if (inputStream != null) {
