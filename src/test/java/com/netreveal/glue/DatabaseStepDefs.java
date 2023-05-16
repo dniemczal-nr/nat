@@ -589,7 +589,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
 
     }
 
-    @Then("^I assert that SELECT query returned proper values: columnName: \"([^\"]*)\" and value: \"([^\"]*)\"$")
+    @Then("^I assert that SELECT query returned proper values: columnName: \"(.*)\" and value: \"(.*)\"$")
     public void iAssertThatSelectQueryReturnedProperValuesColumnNameAndValue(String columnName, String value) {
         assertThat(value.equals(utils.getVariable(columnName))).isTrue();
     }

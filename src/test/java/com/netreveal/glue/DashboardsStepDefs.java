@@ -38,5 +38,4 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
                 WlmCddPepAlertsSlaDashboardPage.initWlmCddPepAlertsSlaDashboardPage();
         wlmCddPepAlertsSlaDashboardPage.getSecondSearchBtn().click();
     }
-
 }
