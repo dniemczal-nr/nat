@@ -4,6 +4,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.*;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -22,16 +24,18 @@ public class DatabaseConnection {
         InputStream inputStream = null;
         try {
             Properties prop = new Properties();
-            String workspaceProp;
+            Path workspaceProp;
             String propFileName;
 
             try {
-                workspaceProp = "/var/lib/jenkins/workspace/BEAST_Sanity/CLIENT_SERVER_NAME/beast/";
+                //for Jenkins; workaround for adding null to the path
+                workspaceProp = Paths.get(System.getProperty("workspace")).getParent();
                 propFileName = new File(workspaceProp
                                 + "/src/test/resources/mainParameters.properties").getCanonicalPath();
                 inputStream = new FileInputStream(propFileName);
             } catch (FileNotFoundException e) {
-                workspaceProp = System.getProperty("workspace");
+                //for local execution
+                workspaceProp = Paths.get(System.getProperty("workspace"));
                 propFileName = new File(workspaceProp
                         + "/src/test/resources/mainParameters.properties").getCanonicalPath();
                 inputStream = new FileInputStream(propFileName);
