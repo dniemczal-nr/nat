@@ -24,18 +24,19 @@ public class DatabaseConnection {
         InputStream inputStream = null;
         try {
             Properties prop = new Properties();
-            Path workspaceProp;
+            Path workspaceProp = Paths.get(System.getProperty("workspace"));
             String propFileName;
+            if (workspaceProp.endsWith("/null")) {
+                workspaceProp = workspaceProp.subpath(0,6);
+            }
 
             try {
                 //for Jenkins; workaround for adding null to the path
-                workspaceProp = Paths.get(System.getProperty("workspace")).getParent();
                 propFileName = new File(workspaceProp
                                 + "/src/test/resources/mainParameters.properties").getCanonicalPath();
                 inputStream = new FileInputStream(propFileName);
             } catch (FileNotFoundException e) {
                 //for local execution
-                workspaceProp = Paths.get(System.getProperty("workspace"));
                 propFileName = new File(workspaceProp
                         + "/src/test/resources/mainParameters.properties").getCanonicalPath();
                 inputStream = new FileInputStream(propFileName);
