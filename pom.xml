@@ -72,9 +72,9 @@
             <version>${cucumber.version}</version>
         </dependency>
         <dependency>
-            <groupId>com.oracle</groupId>
-            <artifactId>ojdbc8</artifactId>
-            <version>12.2.0.1</version>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc10</artifactId>
+            <version>19.15.0.0.1</version>
         </dependency>
         <dependency>
             <groupId>io.cucumber</groupId>
