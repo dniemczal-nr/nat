@@ -71,7 +71,7 @@ public class RemoteServerConnection {
         }
     }
 
-    //FORBEASTCORE
+    
     public String readFileFromRemoteDirectory(String fileName, String remoteDirectoryPath) {
         try {
             sftpChannel.cd(remoteDirectoryPath);
@@ -85,7 +85,7 @@ public class RemoteServerConnection {
         }
     }
 
-    //FORBEASTCORE
+    
     public boolean doesTxtFileWithIdenticalContentExistInRemoteDirectory(String localFilePath,
                                                                          String remoteDirectoryPath) {
         List<String> listOfFilesInRemoteDir = getListOfTxtFilesFromRemoteDirectory(remoteDirectoryPath);
@@ -114,7 +114,7 @@ public class RemoteServerConnection {
         return result;
     }
 
-    //FORBEASTCORE
+    
     private String readRemoteFile(InputStream inputStream) throws IOException {
         Scanner s = new Scanner(inputStream);
         String result = s.hasNext() ? s.next() : "";
@@ -159,7 +159,7 @@ public class RemoteServerConnection {
         }
     }
 
-    //FORBEASTCORE
+    
     public List<String> getListOfTxtFilesFromRemoteDirectory(String remoteDirectoryPath) {
         Vector filelist = null;
         List<String> filesNameList = new ArrayList<>();

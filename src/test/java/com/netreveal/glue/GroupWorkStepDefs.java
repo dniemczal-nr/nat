@@ -61,7 +61,7 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
-    //FORBEASTCORE
+    
     @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -73,14 +73,14 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I apply the following filters in WLM result view on All Alerts:$")
-    //FORBEASTCORE
+    
     public void iApplyTheFollowingFiltersInWlmResultViewOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.applyFiltersToWlmResultView(list);
     }
 
-    //FORBEASTCORE
+    
     @When("^I change search view to \"(.*)\" on All Alerts Page$")
     public void iChangeSearchViewToOnAllAlertsPage(String view) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -1025,14 +1025,14 @@ public class GroupWorkStepDefs {
     }
 
     @Then("I assert that there is no Key Action on Alert Details Page")
-    //FORBEASTCORE
+    
     public void iAssertThatThereIsNoKeyActionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isActionButtonPresented("")).isFalse();
     }
 
     @Then("I assert that Key Action {string} is not present on Alert Details Page")
-    //FORBEASTCORE
+    
     public void iAssertThatKeyActionIsNotPresentOnAlertDetailsPage(String actionName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isActionButtonPresented(actionName)).isFalse();
@@ -2130,14 +2130,14 @@ public class GroupWorkStepDefs {
     }
 
     @When("I store all entries from Audit Logs tab on Alert Details Page")
-    //FORBEASTCORE
+    
     public void iStoreAllEntriesFromAuditLogsTabOnAlertAuditLogPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.storeAlertAuditLogEntries();
     }
 
     @Then("^I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:$")
-    //FORBEASTCORE
+    
     public void iAssertThatThereIsARowInAuditLogsTabWithTheFollowingValuesOnAlertDetailsPage(DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);

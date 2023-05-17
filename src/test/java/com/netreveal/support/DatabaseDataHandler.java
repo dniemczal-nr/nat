@@ -7,7 +7,7 @@ import com.netreveal.support.pages.User;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-//FORBEASTCORE
+
 
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
 
@@ -69,7 +69,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    //FORBEASTCORE
+    
     public void getAndStoreWlmAlertIdThatMeetsConditions(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setPhantomAlert(listOfFieldMaps);
@@ -141,7 +141,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putValue("alertId", alertId);
     }
 
-    //FORBEASTCORE
+    
     public void getFromDbAndStoreAlertsFromAtTransactionGroupIdList(List<String> aTTransactionGroupIdList) {
 
         String inCondition = null;
@@ -198,7 +198,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    //FORBEASTCORE
+    
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(List<String> subjectIdSourceList,
                                                                                   String alertsGenerationDate) {
         String inCondition = null;
@@ -224,7 +224,6 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "and source_system = 'WLM BATCH'\n"
                 + "and date(ww_creation_timestamp) = '" + alertsGenerationDate + "'";
         netRevealDatabase.loadQueryResultSet(query);
-        System.out.println(query);
 
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
@@ -269,6 +268,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
     }
 
+    //zurichonly
     public boolean isExampleZurichOrgUnitFlagSetToYes() {
         netRevealDatabase.loadQueryResultSet("select \n"
                 + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"

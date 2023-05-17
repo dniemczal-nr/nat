@@ -6,7 +6,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-//FORBEASTCORE
 public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage> {
 
     public static ModelRepositoryPage initModelRepositoryPage() {
@@ -15,19 +14,19 @@ public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage
 
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
-    @FindBy(xpath = "//a[@type='button']//span[contains(text(),'reate Snap')]")
+    @FindBy(xpath = "//a[@type='button']//span[contains(text(),'Create Snap')]")
     private WebElement createSnapshotButton;
 
-    @FindBy(xpath = "//input[@type='text' and contains(@id,'odelName')]")
+    @FindBy(xpath = "//input[@type='text' and contains(@id,'ModelName')]")
     private WebElement modelNameTextFieldInCreateSnapshotPopup;
 
-    @FindBy(xpath = "//textarea[contains(@id,'odelDesc')]")
+    @FindBy(xpath = "//textarea[contains(@id,'ModelDesc')]")
     private WebElement modelDescriptionTextFieldInCreateSnapshotPopup;
 
-    @FindBy(xpath = "//div[contains(@id,'reate')]//a[@type='button']//span[contains(text(),'ave')]")
+    @FindBy(xpath = "//div[contains(@id,'Create')]//a[@type='button']//span[contains(text(),'Save')]")
     private WebElement saveButtonInCreateSnapshotPopup;
 
-    @FindBy(xpath = "//a[contains(@id,'ublishModel')and  contains(@id,'row0')]")
+    @FindBy(xpath = "//a[contains(@id,'PublishModel') and contains(@id,'row0')]")
     private WebElement publishButtonInFirstRowOfProcessingGroups;
 
     @FindBy(xpath = "//select[@name='MODEL_ID']")
@@ -36,7 +35,7 @@ public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage
     @FindBy(xpath = "//p[contains(text(),'Workflow action completed.')]")
     private WebElement workflowActionCompletedMessage;
 
-    @FindBy(xpath = "//span[contains(@id,'ublish') and contains(text(),'ublish')]")
+    @FindBy(xpath = "//span[contains(@id,'Publish') and contains(text(),'Publish')]")
     private WebElement publishModelButtonInPublishModelPopup;
 
     public void clickCreateSnapshotButton() {

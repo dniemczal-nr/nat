@@ -23,7 +23,7 @@ public class HomePage extends CommonNetRevealPage<HomePage> {
     @FindBy(id = "menu-item.group_work.path")
     private WebElement buttonGroupWork;
 
-    //FORBEASTCORE
+    
     @FindBy(xpath = "//header//span[contains(text(),'Home')]")
     private WebElement homeHeaderSpan;
 

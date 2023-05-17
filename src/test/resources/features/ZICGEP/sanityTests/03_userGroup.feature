@@ -16,6 +16,5 @@ Feature: Test of existence User Groups in NetReveal as expected
     Then I check if groups from file "<groupNamesFile>" exist and are enabled on Groups Page
 
     Examples:
-      | groupNamesFile               |
+      | groupNamesFile                |
       | zurichExpectedGroupsNames.txt |
-      

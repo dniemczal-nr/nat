@@ -1,6 +1,6 @@
 package com.netreveal.support.pages;
 
-//FORBEASTCORE
+
 public class Alert {
 
     private String alertId;

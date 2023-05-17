@@ -29,28 +29,28 @@ public class AdministrationStepDefs {
     private UsersPage usersPage;
     private ImportConfigurationPage importConfigurationPage;
 
-    //FORBEASTCORE
+    
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
         groupsPage = GroupsPage.initGroupsPage();
         groupsPage.searchGroupWithName(expectedGroupName);
     }
 
-    //FORBEASTCORE
+    
     @Then("I assert that group {string} is present in the Groups table on Groups Page")
     public void iAssertThatGroupIsPresentInTheGroupsTableOnGroupsPage(String expectedGroupName) {
         groupsPage = GroupsPage.initGroupsPage();
         assertThat(groupsPage.doesGroupExistOnPage(expectedGroupName)).isTrue();
     }
 
-    //FORBEASTCORE
+    
     @When("^I select a group with name: \"(.*)\" on Groups Page$")
     public void iSelectAGroupWithNameOnTheGroupsPage(String groupName) {
         groupsPage = GroupsPage.initGroupsPage();
         groupsPage.selectGroupWithName(groupName);
     }
 
-    //FORBEASTCORE
+    
     @Then("I check if groups from file {string} exist and are enabled on Groups Page")
     public void iCheckIfGroupsFromFileExistAndAreEnabledOnGroupsPage(String groupNamesFile) {
         groupsPage = GroupsPage.initGroupsPage();
@@ -96,7 +96,7 @@ public class AdministrationStepDefs {
         importConfigurationPage.clickOnUserGroupRelationsToImportCheckbox();
     }
 
-    @When("I click import button on Import Configuration Page")
+    @When("I click on import button on Import Configuration Page")
     public void iClickOnImportButtonOnImportConfigurationPage() {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         importConfigurationPage.clickOnImportButton();

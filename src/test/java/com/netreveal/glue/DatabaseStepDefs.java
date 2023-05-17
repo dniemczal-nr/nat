@@ -11,7 +11,6 @@ import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
-//FORBEASTCORE
 public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
@@ -65,6 +64,7 @@ public class DatabaseStepDefs {
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
     }
 
+    //zurichonly
     @When("I run an sql script to change some flags for the purposes of batch processing")
     public void iRunSqlScriptToChangeSomeFlagsForThePurposesOfBatchProcessing() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
@@ -79,6 +79,7 @@ public class DatabaseStepDefs {
         assertThat(testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps)).isTrue();
     }
 
+    //zurichonly
     @Then("I assert that zurich OrgUnit flags are properly changed in DB")
     public void iAssertThatZurichOrgUnitFlagsAreProperlyChangedInDb() {
         assertThat(databaseDataHandler.isExampleZurichOrgUnitFlagSetToYes()).isTrue();

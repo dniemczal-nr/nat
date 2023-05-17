@@ -9,11 +9,9 @@ import java.util.List;
 
 import static com.google.common.truth.Truth.assertWithMessage;
 
-//FORBEASTCORE
 public class RestApiStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private TerminalCommandExecutor terminalCommandExecutor;
-
 
     @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
             + "to generate new Real Time Alerts")

@@ -14,7 +14,7 @@ import java.net.http.HttpResponse;
 
 import java.util.*;
 
-//FORBEASTCORE
+
 public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
     public static RestApiOperations initRestApiOperations() {

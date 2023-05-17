@@ -22,7 +22,7 @@ import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
 
-//FORBEASTCORE
+
 public class TestDataHandler {
 
     private static final Logger logger = LogManager.getLogger();
@@ -66,7 +66,7 @@ public class TestDataHandler {
         }
     }
 
-    //FORBEASTCORE
+    
     public LinkedHashMap<String, LinkedHashMap<String, String>> mapSpecFileColumnNamesWithTestFileData(
             EntityType entityType,
             String fileName) {
@@ -131,7 +131,7 @@ public class TestDataHandler {
         return new File(entityType.getDefaultTestFilesPath() + "/" + fileName);
     }
 
-    //FORBEASTCORE
+    
     public void renameTestFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName + ".txt";
         String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName + ".txt";
@@ -141,7 +141,7 @@ public class TestDataHandler {
         }
     }
 
-    //FORBEASTCORE
+    
     public void copyFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
         String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName;
@@ -462,7 +462,7 @@ public class TestDataHandler {
         return codesTranslated;
     }
 
-    //FORBEASTCORE
+    
     public String readLocalFile(String localFilePath) {
         InputStream inputStream = null;
         try {
@@ -497,13 +497,11 @@ public class TestDataHandler {
             throw new RuntimeException(e);
         }
     }
-
-    //FORBEASTCORE
+    
     public boolean haveTxtFilesSameContent(File file1, File file2) {
         return readLocalFile(file1.getPath()).equals(readLocalFile(file2.getPath()));
     }
 
-    //ONLYZURICH
     //ZICGEP-664
     public boolean isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();

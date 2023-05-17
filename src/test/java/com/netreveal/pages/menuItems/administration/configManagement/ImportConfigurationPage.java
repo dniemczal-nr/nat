@@ -48,5 +48,4 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
     public void clickOnImportButton() {
         importButton.click();
     }
-
 }
