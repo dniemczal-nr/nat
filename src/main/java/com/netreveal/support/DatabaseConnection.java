@@ -25,19 +25,9 @@ public class DatabaseConnection {
         try {
             Properties prop = new Properties();
             Path workspaceProp = Paths.get(System.getProperty("user.dir"));
-            String propFileName;
-
-            try {
-                //for Jenkins; workaround for adding null to the path
-                propFileName = new File(workspaceProp
-                                + "/src/test/resources/mainParameters.properties").getCanonicalPath();
-                inputStream = new FileInputStream(propFileName);
-            } catch (FileNotFoundException e) {
-                //for local execution
-                propFileName = new File(workspaceProp
-                        + "/src/test/resources/mainParameters.properties").getCanonicalPath();
-                inputStream = new FileInputStream(propFileName);
-            }
+            String propFileName = new File(workspaceProp
+                    + "/src/test/resources/mainParameters.properties").getCanonicalPath();
+            inputStream = new FileInputStream(propFileName);
 
             //inputStream = getClass().getClassLoader().getResourceAsStream(propFileName);
             if (inputStream != null) {
