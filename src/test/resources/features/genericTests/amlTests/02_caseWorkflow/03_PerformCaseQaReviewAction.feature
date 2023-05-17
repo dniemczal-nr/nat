@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@03_AmlPerformCaseQaReviewAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
+@OOTB_AML
 @AmlSaCases
 @03_AmlPerformCaseQaReviewAction
 

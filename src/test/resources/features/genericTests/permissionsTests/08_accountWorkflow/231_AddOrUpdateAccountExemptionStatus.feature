@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAccount
 @All
+@OOTB_EIM
 @GEN_231_AddOrUpdateAccountExemptionStatus
 
 Feature: Permissions - 231 - Account - Add or Update Account Exemption Status

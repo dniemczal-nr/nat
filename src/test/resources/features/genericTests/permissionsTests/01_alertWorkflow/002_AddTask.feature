@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_002_AddTask
 
 Feature: Permissions - 002 - Alert - Add Task

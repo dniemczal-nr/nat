@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
+@OOTB_EIM
 @GEN_197_AddNote
 
 Feature: Permissions - 197 - Customer - Add Note

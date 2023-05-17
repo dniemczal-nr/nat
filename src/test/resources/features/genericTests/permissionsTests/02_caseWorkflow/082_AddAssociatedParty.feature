@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_082_AddAssociatedParty
 
 Feature: Permissions - 082 - Case - Add Associated Party

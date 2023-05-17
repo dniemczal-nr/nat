@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="16_RemoveDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@Wlm
 @OOTB_WLM
 @WlmAlerts
 @WlmSanAndPep

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
+@OOTB_EIM
 @GEN_210_UpdateAssociatedInformation
 
 Feature: Permissions - 210 - Associated Party - Update Associated Information

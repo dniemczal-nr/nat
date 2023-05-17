@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
+@OOTB_EIM
 @GEN_190_DeleteAssociatedInformation
 
 Feature: Permissions - 190 - Customer - Delete Associated Information

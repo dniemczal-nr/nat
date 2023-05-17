@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@03_OutcomeAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+@Wlm
 @OOTB_WLM
 @WlmAlerts
 @WlmSanAndPep
@@ -24,8 +25,7 @@ Feature: WLM - S&P - 003 - Alert - Set Alert as Disproved by Outcome action
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "New" on Alert Details Page
     When I select all checkboxes in All Matches tab on Alert Details Page
-    And I perform an Outcome action in All Matches tab on Alert Details Page
-    And I choose "Stay on this alert" checkbox on Alert Details Page
+    And I perform an Outcome action in All Matches tab and choose "stay on this alert" in Outcome window on Alert Details Page
     Then I assert that Alert status is "Disproved"
 
     Examples:

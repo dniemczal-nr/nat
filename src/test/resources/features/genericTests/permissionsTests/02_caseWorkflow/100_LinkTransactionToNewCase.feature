@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_100_LinkATransactionToNewCase
 
 Feature: Permissions - 100 - Case - Link A Transaction To New Case

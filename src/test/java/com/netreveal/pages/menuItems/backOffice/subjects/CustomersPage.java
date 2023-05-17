@@ -181,6 +181,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.sendKeys("BEAST comment");
         waits.waitForElementToBeClickableAndClick(continueButton);
+        waits.waitForElementVisibility(scoreField);
         scoreField.sendKeys("5");
         waits.waitForElementToBeClickableAndClick(saveButton);
         waits.waitForElementToBeClickableAndClick(goBackButton);

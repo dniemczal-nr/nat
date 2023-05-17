@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_007_AddNote
 
 Feature: Permissions - 007 - Alert - Add Note

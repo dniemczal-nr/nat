@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @All
+@OOTB_EIM
 @GEN_169_EditMinorGroup
 
 Feature: Permissions - 169 - Minor Groups - Edit Minor Group

@@ -777,7 +777,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Compliance Simulation->WLM Simulation                                    | WLM Simulation                           | is              | is           |
 
     @MenuItems_Admin
-    @OOTB_Sanity
+    @OOTB_Permissions
     Examples:
       | user            | page                                                                     | title                                    | isItemAvailable | isStepActive |
   #My Work

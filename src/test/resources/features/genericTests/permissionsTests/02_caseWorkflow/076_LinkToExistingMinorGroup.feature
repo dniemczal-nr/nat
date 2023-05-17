@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_076_LinkCaseToExistingMinorGroup
 
 Feature:  Permissions - 076 - Case - Link to a Existing Minor Group
