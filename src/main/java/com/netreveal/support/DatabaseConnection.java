@@ -24,11 +24,8 @@ public class DatabaseConnection {
         InputStream inputStream = null;
         try {
             Properties prop = new Properties();
-            Path workspaceProp = Paths.get(System.getProperty("workspace"));
+            Path workspaceProp = Paths.get(System.getProperty("user.dir"));
             String propFileName;
-            if (workspaceProp.endsWith("/null")) {
-                workspaceProp = workspaceProp.subpath(0,6);
-            }
 
             try {
                 //for Jenkins; workaround for adding null to the path
