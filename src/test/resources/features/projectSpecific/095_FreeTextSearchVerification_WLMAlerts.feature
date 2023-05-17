@@ -15,7 +15,6 @@ Feature: Project Specific - 095 - Free Text Search Verification - WLM Alerts
 
   Scenario Outline: Free Text Search Verification - WLM Alerts
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
     And I click element with title: "Search - ALT+/ "
     And I enter value: "wlm Alert" to text field with Id: "ftsSearchInput"
     And I click element by id: "search-submit-button"
