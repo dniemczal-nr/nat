@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_071_AddDocument
 
 Feature: Permissions - 071 - Case - Add Document

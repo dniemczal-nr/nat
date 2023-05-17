@@ -5,6 +5,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_037_LinkEmployeeToNewAlert
 @ignore
 

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_059_ChangeRelationshipTypeOfAccountToAlert
 
 Feature: Permissions - 059 - Alert - Change relationship type of Account to Alert

@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@13_LinkAccountToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @13_LinkAccountToCase

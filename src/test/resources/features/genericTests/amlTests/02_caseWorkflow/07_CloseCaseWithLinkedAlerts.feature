@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@07_AmlCloseCaseWithLinkedAlerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
+@OOTB_AML
 @AmlSaCases
 @07_AmlCloseCaseWithLinkedAlerts
 

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_030_LinkTransactionsToNewAlert
 
 Feature: Permissions - 030 - Alert - Link Transaction(s) To New Alert

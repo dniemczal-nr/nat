@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
+@OOTB_EIM
 @GEN_223_ChangeRelationshipBetweenAssociatedPartyAndAssociatedParty
 
 Feature: Permissions - 223 - Associated Party - Change Relationship between Associated Party and Associated Party

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_008_CreateAssociatedParty
 
 Feature: Permissions - 008 - Alert - Create Associated Party

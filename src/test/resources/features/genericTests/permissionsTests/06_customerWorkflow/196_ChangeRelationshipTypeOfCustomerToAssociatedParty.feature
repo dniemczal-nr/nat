@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
+@OOTB_EIM
 @GEN_196_ChangeRelationshipTypeOfCustomerToAssociatedParty
 
 Feature: Permissions - 196 - Customer - Change Relationship Type of Customer to Associated Party

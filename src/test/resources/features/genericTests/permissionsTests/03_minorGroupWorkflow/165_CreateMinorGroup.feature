@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @All
+@OOTB_EIM
 @GEN_165_CreateMinorGroup
 
 Feature: Permissions - 165 - Minor Groups - Create Minor Group

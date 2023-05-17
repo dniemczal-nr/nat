@@ -1,6 +1,7 @@
  #mvn clean verify -Dcucumber.filter.tags=" @22_CloseCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
  @Wlm
+@OOTB_WLM
  @WlmAlerts
  @WlmTf
  @WlmTfAlerts

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
+@OOTB_EIM
 @GEN_222_UnlinkAssociatedParty
 
 Feature: Permissions - 222 - Associated Party - Unlink Associated Party

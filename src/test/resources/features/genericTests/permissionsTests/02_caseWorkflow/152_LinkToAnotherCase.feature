@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_152_LinkToAnotherCase
 
 Feature: Permissions - 152 - Case - Link to Another Case

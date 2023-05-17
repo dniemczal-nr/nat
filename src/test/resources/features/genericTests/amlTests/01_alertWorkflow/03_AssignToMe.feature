@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@03_AssignToMe" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
+@OOTB_AML
 @AmlSaAlerts
 @03_AssignToMe
 

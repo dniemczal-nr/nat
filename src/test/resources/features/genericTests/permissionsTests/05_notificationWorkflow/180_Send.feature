@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
 @All
+@OOTB_EIM
 @GEN_180_SendNotification
 
 Feature:  Permissions - 180 - Notifications - Send

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_132_LinkAssociatedPartyToCurrentCase
 
 Feature: Permissions - 132 - Case - Link Associated Party(s) To Current Case

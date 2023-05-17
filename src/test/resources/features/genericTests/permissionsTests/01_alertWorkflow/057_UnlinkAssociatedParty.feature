@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_057_UnlinkAssociatedPartyFromAlert
 
 Feature: Permissions - 057 - Alert - Unlink Associated Party from Alert
