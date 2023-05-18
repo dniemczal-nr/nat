@@ -8,7 +8,7 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
   Background:
     Given I open NetReveal Environment
 
-  @generateTfAlerts
+  @GenerateTfAlerts
   Scenario Outline: Generate Single Lookup Transaction Filtering Alert for value: "<values>"
     When I log into NetReveal as "<users>"
     And I am on Main Menu
@@ -50,7 +50,7 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | admin | Jan Kowalski   |
       | admin | Jan Kowalski   |
 
-  @generateSanPepAlerts
+  @GenerateSanPepAlerts
   Scenario Outline: Generate Single Lookup San & PEP Alerts for QA environment
     When I log into NetReveal as "<users>"
     And I am on Main Menu
