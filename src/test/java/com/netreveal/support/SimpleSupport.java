@@ -195,10 +195,10 @@ public class SimpleSupport {
         }
     }
 
-    //FORBEASTCORE
+    
     private Alert phantomAlert;
 
-    //FORBEASTCORE
+    
     public void setPhantomAlert(List<Map<String, String>> listOfFieldMaps) {
         phantomAlert = new Alert();
         for (Map<String, String> fieldMap : listOfFieldMaps) {
@@ -208,7 +208,7 @@ public class SimpleSupport {
         }
     }
 
-    //FORBEASTCORE
+    
     public Alert getPhantomAlert() {
         return phantomAlert;
     }

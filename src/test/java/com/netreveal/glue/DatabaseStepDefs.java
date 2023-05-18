@@ -11,7 +11,6 @@ import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
-//FORBEASTCORE
 public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
@@ -46,15 +45,26 @@ public class DatabaseStepDefs {
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
 
-    @When("I get from DB and store list of alerts that have been generated on {string} from CUSTOMERS file {string}")
-    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String date, String fileName) {
+    @When("I get from DB and store list of alerts that have been generated on date of last QA build"
+            + " from CUSTOMERS file {string}")
+    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String fileName) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String dateOfLastQaBuild = scenarioDataContainer.getValue("dateOfLastQaBuild");
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
-                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), date);
+                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), dateOfLastQaBuild);
     }
 
+    @When("I get and store the date of the last QA build from the DB")
+    public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String date = databaseDataHandler.getDateOfLastQaBuild().substring(0, 10);
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue("dateOfLastQaBuild", date);
+    }
+
+    //zurichonly
     @When("I run an sql script to change some flags for the purposes of batch processing")
     public void iRunSqlScriptToChangeSomeFlagsForThePurposesOfBatchProcessing() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
@@ -66,9 +76,10 @@ public class DatabaseStepDefs {
         List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
         testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps);
+        assertThat(testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps)).isTrue();
     }
 
+    //zurichonly
     @Then("I assert that zurich OrgUnit flags are properly changed in DB")
     public void iAssertThatZurichOrgUnitFlagsAreProperlyChangedInDb() {
         assertThat(databaseDataHandler.isExampleZurichOrgUnitFlagSetToYes()).isTrue();

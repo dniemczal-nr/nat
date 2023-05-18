@@ -46,7 +46,9 @@ public class Constants {
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
 
-    public static final String sBeastTestFilesPath = "./testFiles/watchlist/testDataAcquisition";
-    public static final String sBeastTransactTestFilesPath = "./testFiles/watchlist/testDataAcquisition/TRANSACTIONS";
-    public static final String sBeastCustomerTestFilesPath = "./testFiles/watchlist/testDataAcquisition/CUSTOMERS";
+    public static final String sBeastTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
+    public static final String sBeastTransactTestFilesPath = sBeastTestDataAcquisitionFolderPath + "/TRANSACTIONS";
+    public static final String sBeastCustomerTestFilesPath = sBeastTestDataAcquisitionFolderPath +  "/CUSTOMERS";
+    public static final String sBeastGroupsTestFilesFolderPath = "./testFiles/groups";
+    public static final String sBeastUsersTestFilesFolderPath = "./testFiles/users";
 }

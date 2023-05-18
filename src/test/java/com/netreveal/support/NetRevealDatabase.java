@@ -6,7 +6,7 @@ import com.util.Config;
 import java.sql.*;
 import java.util.ArrayList;
 
-//FORBEASTCORE
+
 public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
 
     private ResultSet resultSet;

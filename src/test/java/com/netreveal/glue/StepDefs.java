@@ -22,14 +22,14 @@ public class StepDefs {
         loginPage = LoginPage.open(getLoginURL());
     }
 
-    //FORBEASTCORE
+    
     @Then("^I assert that I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
         assertThat(loginPage.getLoginButtonText())
                 .contains("Login");
     }
 
-    //FORBEASTCORE
+    
     @Then("I assert that Home header is available")
     public void iAssertThatHomeHeaderIsAvailable() {
         homePage = HomePage.initHomePage();
@@ -65,7 +65,7 @@ public class StepDefs {
         }
     }
 
-    //FORBEASTCORE
+    
     @When("^I am logging out")
     public void iLogOut() {
         mainMenuPage = MainMenuPage.initMainMenuPage();
@@ -77,7 +77,7 @@ public class StepDefs {
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
-    //FORBEASTCORE
+    
     @When("^I open menu item: \"(.*)\" - step \"(.*)\" active")
     public void iOpenMenuItemStepActive(String pageName, String isOrIsNotActive) {
         if (isOrIsNotActive.equals("is")) {
@@ -91,7 +91,7 @@ public class StepDefs {
         assertThat(commonNetRevealPage.getPageHeader()).contains(title);
     }
 
-    //FORBEASTCORE
+    
     @Then("^I assert that the title of the page contains: \"(.*)\" - step \"(.*)\" active")
     public void iAssertThatTheTitleOfThePageContainsStepActive(String title, String isOrIsNotActive) {
         if (isOrIsNotActive.equals("is")) {
@@ -100,7 +100,7 @@ public class StepDefs {
         }
     }
 
-    //FORBEASTCORE
+    
     @Then("^I assert that menu item: \"(.*)\" \"(.*)\" available$")
     public void iAssertThatMenuItemAvailable(String menuItem, String isOrIsNotAvailable) {
         if (isOrIsNotAvailable.startsWith("is not")) {

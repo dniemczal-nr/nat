@@ -4,7 +4,6 @@
 @NetRevealSanity
 @ZurichNetRevealMenuItems
 
-#FORBEASTCORE
 Feature: Test of accessibility of NetReveal menu items for users
 
   Background:

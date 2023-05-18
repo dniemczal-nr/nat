@@ -7,7 +7,7 @@ import com.netreveal.support.pages.User;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-//FORBEASTCORE
+
 
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
 
@@ -69,7 +69,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    //FORBEASTCORE
+    
     public void getAndStoreWlmAlertIdThatMeetsConditions(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setPhantomAlert(listOfFieldMaps);
@@ -141,7 +141,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putValue("alertId", alertId);
     }
 
-    //FORBEASTCORE
+    
     public void getFromDbAndStoreAlertsFromAtTransactionGroupIdList(List<String> aTTransactionGroupIdList) {
 
         String inCondition = null;
@@ -198,7 +198,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    //FORBEASTCORE
+    
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(List<String> subjectIdSourceList,
                                                                                   String alertsGenerationDate) {
         String inCondition = null;
@@ -258,10 +258,17 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public void changeZurichOrgUnitFlags() {
-        String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/UPDATE_ZIC_ORGUNITS_FLAGS.sql");
+        String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/UPDATE_ZIC_ORGUNITS_FLAGS.txt");
         netRevealDatabase.loadQueryResultSet(query);
     }
 
+    public String getDateOfLastQaBuild() {
+        String query = "select max(last_updated_timestamp) from applications";
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
+    }
+
+    //zurichonly
     public boolean isExampleZurichOrgUnitFlagSetToYes() {
         netRevealDatabase.loadQueryResultSet("select \n"
                 + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"

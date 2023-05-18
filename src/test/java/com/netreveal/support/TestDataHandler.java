@@ -22,7 +22,7 @@ import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
 
-//FORBEASTCORE
+
 public class TestDataHandler {
 
     private static final Logger logger = LogManager.getLogger();
@@ -66,7 +66,7 @@ public class TestDataHandler {
         }
     }
 
-    //FORBEASTCORE
+    
     public LinkedHashMap<String, LinkedHashMap<String, String>> mapSpecFileColumnNamesWithTestFileData(
             EntityType entityType,
             String fileName) {
@@ -131,7 +131,7 @@ public class TestDataHandler {
         return new File(entityType.getDefaultTestFilesPath() + "/" + fileName);
     }
 
-    //FORBEASTCORE
+    
     public void renameTestFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName + ".txt";
         String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName + ".txt";
@@ -141,7 +141,7 @@ public class TestDataHandler {
         }
     }
 
-    //FORBEASTCORE
+    
     public void copyFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
         String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName;
@@ -293,21 +293,27 @@ public class TestDataHandler {
         return resultMap;
     }
 
-    public boolean isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
-                                                                Map<String, Map<String, String>> result) {
-        boolean methodResult = true;
+    public List<String> isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
+                                                                Map<String, Map<String, String>> realResult) {
+        boolean finalResult = true;
+        String finalMessage = "";
         for (Map.Entry<String, Map<String, String>> entryOfExpectedResult : expectedResult.entrySet()) {
             String currentKey = entryOfExpectedResult.getKey();
             String expectedValue = entryOfExpectedResult.getValue().get("expected_response");
-            String receivedValueForCurrentKey = result.get(currentKey).get("hitOrNot");
+            String receivedValueForCurrentKey = realResult.get(currentKey).get("hitOrNot");
             if (!expectedValue.equals(receivedValueForCurrentKey)) {
-                methodResult = false;
-                logger.info("Response from REST API is not as expected for RT messageId: " + currentKey
+                finalResult = false;
+                String message = "Response from REST API is not as expected for RT messageId: " + currentKey
                         + " | >>>> expected: \""
-                        + expectedValue + "\" BUT is \"" + receivedValueForCurrentKey + "\" <<<<");
+                        + expectedValue + "\" BUT is \"" + receivedValueForCurrentKey + "\" <<<<";
+                finalMessage = finalMessage + "\n" + message;
+                logger.info(message);
             }
         }
-        return methodResult;
+        List<String> result = new ArrayList<>();
+        result.add(finalMessage);
+        result.add(String.valueOf(finalResult));
+        return result;
     }
 
     public void getAndStoreListOfAtTransactionGroupIdsFromResponseInfo() {
@@ -456,7 +462,7 @@ public class TestDataHandler {
         return codesTranslated;
     }
 
-    //FORBEASTCORE
+    
     public String readLocalFile(String localFilePath) {
         InputStream inputStream = null;
         try {
@@ -473,14 +479,31 @@ public class TestDataHandler {
         }
     }
 
-    //FORBEASTCORE
+    public List<String> readLocalFileAndGetNotEmptyRows(String localFilePath) {
+        InputStream inputStream = null;
+        List<String> rowsList = new ArrayList<>();
+        try {
+            inputStream = new FileInputStream(localFilePath);
+            Scanner s = new Scanner(inputStream);
+            while (s.hasNextLine()) {
+                String row = s.nextLine();
+                if (!row.equals("")) {
+                    rowsList.add(row);
+                }
+            }
+            inputStream.close();
+            return rowsList;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    
     public boolean haveTxtFilesSameContent(File file1, File file2) {
         return readLocalFile(file1.getPath()).equals(readLocalFile(file2.getPath()));
     }
 
-    //ONLYZURICH
     //ZICGEP-664
-    public void isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
+    public boolean isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setPhantomAlert(listOfFieldMaps);
         Alert phantomAlertToCompare = simpleSupport.getPhantomAlert();
@@ -491,7 +514,9 @@ public class TestDataHandler {
                     + "Specified() was performed properly");
         }
         boolean result = false;
+        String finalMessage = "";
         for (Alert alertFromDb : alertsFromDbList) {
+            int counter = 1;
             String[] watchlistFieldsToCheck = extractWatchlistFieldNamesFromSubjectId(alertFromDb.getSubjectId());
             String corporateIndividual = getInformationFromSubjectId(currentSubjectId, "individualCorporate");
             if (!result && alertFromDb.getSubjectId().equals(phantomAlertToCompare.getSubjectId())
@@ -503,14 +528,44 @@ public class TestDataHandler {
                     ? watchlistFieldsToCheck[2] : "")
                     && alertFromDb.getCheckName().toLowerCase().contains(corporateIndividual.equals("I")
                     ? "individual" : "corporate")) {
-                result = true;
-                result = phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName()) && result;
+                result = phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName());
                 result = phantomAlertToCompare.getMatchScore().equals(alertFromDb.getMatchScore()) && result;
                 result = phantomAlertToCompare.getListName().equals(alertFromDb.getListName()) && result;
                 result = phantomAlertToCompare.getCheckName().equals(alertFromDb.getCheckName()) && result;
                 result = phantomAlertToCompare.getAllMatchData().equals(alertFromDb.getAllMatchData()) && result;
                 result = phantomAlertToCompare.getSourceSystem().equals(alertFromDb.getSourceSystem()) && result;
+
+                finalMessage = finalMessage + "========= For alert [" + counter++ + "] for subject Id: "
+                        + alertFromDb.getSubjectId() + " =========";
+                if (!phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName())) {
+                    finalMessage = finalMessage + "\n<<< subject_name in DB is: \"" + alertFromDb.getSubjectName()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getSubjectName() + "\" >>>";
+                }
+                if (!phantomAlertToCompare.getMatchScore().equals(alertFromDb.getMatchScore())) {
+                    finalMessage = finalMessage + "\n<<< match_score in DB is: \"" + alertFromDb.getMatchScore()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getMatchScore() + "\" >>>";
+                }
+                if (!phantomAlertToCompare.getListName().equals(alertFromDb.getListName())) {
+                    finalMessage = finalMessage + "\n<<< list_name in DB is: \"" + alertFromDb.getListName()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getListName() + "\" >>>";
+                }
+                if (!phantomAlertToCompare.getCheckName().equals(alertFromDb.getCheckName())) {
+                    finalMessage = finalMessage + "\n<<< check_name in DB is: \"" + alertFromDb.getCheckName()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getCheckName() + "\" >>>";
+                }
+                if (!phantomAlertToCompare.getAllMatchData().equals(alertFromDb.getAllMatchData())) {
+                    finalMessage = finalMessage + "\n<<< all_match_data in DB is: \"" + alertFromDb.getAllMatchData()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getAllMatchData() + "\" >>>";
+                }
+                if (!phantomAlertToCompare.getSourceSystem().equals(alertFromDb.getSourceSystem())) {
+                    finalMessage = finalMessage + "\n<<< source_system in DB is: \"" + alertFromDb.getSourceSystem()
+                            + "\" BUT should be: \"" + phantomAlertToCompare.getSourceSystem() + "\" >>>";
+                }
             }
         }
+        if (!result) {
+            logger.warn(finalMessage);
+        }
+        return result;
     }
 }

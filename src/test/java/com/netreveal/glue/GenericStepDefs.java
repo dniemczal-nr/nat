@@ -2349,7 +2349,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    //FORBEASTCORE
+    
     @Then("^I assert that button with label \"(.*)\" is present on Common NetReveal screen$")
     public void iAssertThatButtonWithLabelIsPresentOnCommonNetRevealScreen(String label) {
         By xpath = By.xpath("//span[text()='" + label + "']");

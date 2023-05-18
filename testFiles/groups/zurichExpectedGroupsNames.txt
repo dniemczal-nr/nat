@@ -1,8 +1,8 @@
-FCRS_SUPER_ADMIN{Postfix}	
-{OrgunitCode}_CMPLNC{Postfix}	
+FCRS_SUPER_ADMIN{Postfix}
+{OrgunitCode}_CMPLNC{Postfix}
 FCRS_ADMIN{Postfix}
-{OrgunitCode}_INVSTGTR{Postfix}	
-FCRS_SUPPORT_TEAM{Postfix}	
+{OrgunitCode}_INVSTGTR{Postfix}
+FCRS_SUPPORT_TEAM{Postfix}
 FCRS_TECH_ADMIN{Postfix}
 ADHOC
 AE_SMART_CMPLNC_PRD
