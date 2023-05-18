@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@generateNewAlerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Background
-@generateNewAlerts
+@GenerateNewAlerts
 
 Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
 
@@ -9,7 +9,7 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     Given I open NetReveal Environment
 
   @generateTfAlerts
-  Scenario Outline: Generate Single Lookup Transaction Filtering Alerts for QA environment
+  Scenario Outline: Generate Single Lookup Transaction Filtering Alert for value: "<values>"
     When I log into NetReveal as "<users>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Ad hoc Lookup"

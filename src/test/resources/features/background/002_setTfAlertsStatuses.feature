@@ -1,8 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@setTfAlertsStatuses" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Background
-@setAlertsStatuses
-@setTfAlertsStatuses
+@SetAlertsStatuses
+@SetTfAlertsStatuses
 
 Feature: Workflow Actions to move Transaction Filtering alerts into required status in QA
 
@@ -10,7 +10,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Given I open NetReveal Environment
 
   @AlertBlockRequested
-  Scenario Outline: Switching Alerts from Status New to Block Requested
+  Scenario Outline: Switching Transaction Filtering Alert from Status "New" to "Block Requested"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -41,7 +41,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
       | Single Lookup |
 
   @AlertBlocked
-  Scenario Outline: Switching Alerts from Status Block Requested to Blocked
+  Scenario Outline: Switching Transaction Filtering Alert from Status "Block Requested" to "Blocked"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -69,7 +69,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
       | Single Lookup |
 
   @AlertReviewRequested
-  Scenario Outline: Switching Alerts from Status New to Review Requested
+  Scenario Outline: Switching Transaction Filtering Alert from Status "New" to "Review Requested"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -100,7 +100,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
       | Single Lookup |
 
   @AlertReviewCompleted
-  Scenario Outline: Switching Alerts from Status Review Requested to Review Completed
+  Scenario Outline: Switching Transaction Filtering Alert from Status "Review Requested" to "Review Completed"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -128,7 +128,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
       | Single Lookup |
 
   @AlertReleased
-  Scenario Outline: Switching Alerts from Status New to Released
+  Scenario Outline: Switching Transaction Filtering Alert from Status "New" to "Released"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -165,7 +165,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
       | Single Lookup |
 
   @AlertLinked
-  Scenario Outline: Switching Alerts from Status Released to Linked
+  Scenario Outline: Switching Transaction Filtering Alert from Status "Released" to "Linked"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -204,7 +204,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
       | Single Lookup |
 
   @AlertUnlinked
-  Scenario Outline: Switching Alerts from Status Linked to Unlinked
+  Scenario Outline: Switching Transaction Filtering Alert from Status "Linked" to "Unlinked"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -231,7 +231,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
       | Single Lookup |
 
   @AlertLinkedClosed
-  Scenario Outline: Switching Alerts from Status Released to Linked Closed (case action affects alert)
+  Scenario Outline: Switching Transaction Filtering Alert from Status "Released" to "Linked Closed" (case action affects alert)
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
