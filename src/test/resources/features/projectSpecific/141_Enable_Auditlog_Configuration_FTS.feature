@@ -13,7 +13,6 @@ Feature: Project Specific - 141 - Enable Audit log configuration for FTS
 
   Scenario Outline: Enable Audit log configuration for FTS
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
     And I click element by id: "search-button"
     And I enter value: "cddsupervisor" to text field with Id: "ftsSearchInput"
     And I click element by id: "search-submit-button"

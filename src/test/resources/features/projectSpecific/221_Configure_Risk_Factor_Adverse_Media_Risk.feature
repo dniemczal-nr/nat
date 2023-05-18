@@ -41,10 +41,10 @@ Feature: Project Specific - 221 - Configure Risk Factor -Adverse Media Risk
     And I click element by id: "SharedListDataSection_NS_2445_1676_SharedListDataSectionDiv_header_0"
     Then I see value: "HTS_PNDNG" in field: "shared-list-data-display"
     And I see value: "Hits pending investigation" in field: "shared-list-data-display"
-    And I see value: "100" in cell: "4" in row: "5" in section id: "SharedListDataSection_NS_2445_1676_SharedListDataSectionDiv_table_wrapper"
+    And I see value: "100" in cell: "4" in row: "6" in section id: "SharedListDataSection_NS_2445_1676_SharedListDataSectionDiv_table_wrapper"
     And I see value: "HT_RLVNT" in field: "shared-list-data-display"
     And I see value: "Relevant" in field: "shared-list-data-display"
-    And I see value: "100" in cell: "4" in row: "3" in section id: "SharedListDataSection_NS_2445_1676_SharedListDataSectionDiv_table_wrapper"
+    And I see value: "100" in cell: "4" in row: "4" in section id: "SharedListDataSection_NS_2445_1676_SharedListDataSectionDiv_table_wrapper"
 
     Examples:
       | user  |

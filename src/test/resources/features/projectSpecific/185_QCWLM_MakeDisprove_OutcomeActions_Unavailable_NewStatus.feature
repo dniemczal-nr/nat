@@ -28,7 +28,7 @@ Feature: Project Specific - 185 - QC WLM Alert workflow - make Disprove, Outcome
     When I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
     And I select value: "Matches Disproved" from dropdown list with name: "REASON_CODE"
     And I click element by id: "WLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10"
-    Then I see notification text: "You have selected Alerts with incorrect Status to Exclude" in: "ab-notification warning"
+    Then I see notification text: "You have selected Alerts with incorrect Status to Disprove" in: "ab-notification warning"
     When I select the first not locked alert on All Alerts Page
     Then I see link with text: "New: Key Actions"
     And I do not see link with text: "Disprove"
