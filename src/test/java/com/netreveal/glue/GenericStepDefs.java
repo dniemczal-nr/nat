@@ -4472,23 +4472,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement section = utils.getSectionByName(sectionName);
         int rows = section.findElements(By.xpath("//tr[@role='row' and ((contains(@class, 'odd') or "
                 + "(contains(@class, 'even'))))]")).size();
-        String[] allowedStatuses = {"New", "Pending", "Reassigned For Dual Control", "Block Requested"};
 
         for (int i = 1; i <= rows; i++) {
             String checkboxXpath = "(//td[contains(@class,'check')]//input[@type='checkbox'])[" + i + "]";
-            //there is no Assigned To column in My Alerts
+            //there is no Assigned To column in My Alerts and Matching Accounts
             if (sectionName.equals("My Alerts") || sectionName.equals("Matching Accounts")) {
                 section.findElement(By.xpath(checkboxXpath)).click();
             } else {
                 String assignedToxpath = "(//td[contains(@class, 'ASSIGNED_TO')])[" + i + "]";
-                String statusXpath = "(//td[contains(@class, 'STATUS')])[" + i + "]";
-
                 String assignedTovalue = driver.findElement(By.xpath(assignedToxpath)).getText();
-                String statusValue = driver.findElement(By.xpath(statusXpath)).getText();
 
-                if ((!(assignedTovalue.equals(username))) && (statusValue.equals(allowedStatuses[0])
-                        || statusValue.equals(allowedStatuses[1]) || statusValue.equals(allowedStatuses[2])
-                        || statusValue.equals(allowedStatuses[3]))) {
+                if (!(assignedTovalue.equals(username))) {
                     section.findElement(By.xpath(checkboxXpath)).click();
                 }
             }

@@ -8,7 +8,6 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 
-
 import java.util.*;
 
 import static com.google.common.truth.Truth.assertThat;
