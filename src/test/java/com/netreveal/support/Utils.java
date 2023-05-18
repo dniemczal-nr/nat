@@ -54,7 +54,6 @@ public class Utils extends BasePage<Utils> {
         String baseLocatorsFile = "config/generic/locators.properties";
         String projectTestPropertiesFile = "config/generic/projectConfiguration.properties";
         String projecttestPropertiesFile = "projectConfiguration.properties";
-        //String projectLocatorsFile = "projectLocators.properties";
         @SuppressWarnings("unused") String testPropertiesFile = "configuration.properties";
 
         try {
@@ -63,15 +62,6 @@ public class Utils extends BasePage<Utils> {
         } catch (Exception e) {
             logger.error("Base locators file was not found.");
         }
-
-        //try {
-        //    InputStream inputStream = getClass().getClassLoader().getResourceAsStream(projectLocatorsFile);
-        //    Properties projectDedicatedProperties = new Properties();
-        //    projectDedicatedProperties.load(inputStream);
-        //    locatorProperties.putAll(projectDedicatedProperties);
-        //} catch (Exception e) {
-        //    logger.info("Project locators file was not found.");
-        //}
 
         if (System.getProperty("appVersion") != null) {
             Properties appDedicatedProperties = new Properties();
