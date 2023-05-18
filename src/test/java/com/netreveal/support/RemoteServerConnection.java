@@ -53,6 +53,7 @@ public class RemoteServerConnection {
             sftpChannel.connect();
             logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
         } catch (JSchException e) {
+            e.printStackTrace();
             throw new RuntimeException(e);
         }
     }
