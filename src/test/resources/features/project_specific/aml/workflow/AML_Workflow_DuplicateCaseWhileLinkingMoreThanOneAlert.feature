@@ -18,7 +18,7 @@ Feature: [AML][P1][DNBPLATMIG-4622] Workflow - While using shortcut and linking 
     Examples:
       | user                           | password  | orgUnit   | score |
       | admin                          | password  | Group     | 55    |
-      | admin                          | password  | Markets    | 100   |
+      | admin                          | password  | Markets   | 100   |
       | admin                          | password  | Shared    | 101   |
       | dnb_norwegian_aml_investigator | Password1 | Other     | 101   |
       | dnb_norwegian_aml_investigator | Password1 | Norway LC | 50    |
@@ -44,7 +44,7 @@ Feature: [AML][P1][DNBPLATMIG-4622] Workflow - While using shortcut and linking 
     Examples:
       | user                           | password  | status | assignedUser     |
       | dnb_norwegian_aml_investigator | Password1 | Triage | admin lastname   |
-      #| admin                          | password  | Triage | Aml Investigator |
+      | admin                          | password  | Triage | Aml Investigator |
 
   @DNBPLATMIG-4622_2
   Scenario Outline: [AC S14] Validation
