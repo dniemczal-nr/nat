@@ -25,7 +25,7 @@ Feature: WLM - TF - 031 - Case - Send Email
     Then I see successfully created Case on case Details Page
     When I navigate to "Content" tab on Case Details Page
     And I navigate to "Email" Tab in Content Tab on Case Details Page
-    And I send Email to "user@baesystems.com" on on Case Details Page
+    And I send Email to "user@netreveal.ai" on on Case Details Page
     Then I assert that remembered email is present on Case Details Page
 
     Examples:
@@ -43,7 +43,7 @@ Feature: WLM - TF - 031 - Case - Send Email
       | Date From     | 01/05/2009            |
     And I store first available Case ID on All Cases Page
     And I select first available Case checkbox on all Cases Page
-    And I send Email to "user@baesystems.com" on all Cases Page
+    And I send Email to "user@netreveal.ai" on all Cases Page
     And I search for stored Case ID on All Cases Page
     And I select the first available case on All Cases Page
     And I navigate to "Content" tab on Case Details Page

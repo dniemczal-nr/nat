@@ -2,7 +2,7 @@
 #For more knowledge - here you can find more information about: http://docs.behat.org/en/v2.5/guides/1.gherkin.html
 
 #Below (at the beginning of the feature file) you should specify tag associated to
-# JIRA story in our (BAE) and client (Nordea) Jira project
+# JIRA story in our (NetReveal) and client (Nordea) Jira project
 #  @NORD_JIRA_XYZ - tag for our jira XYZ task
 #  @NORD_CLIENT_JIRA_XYZ - tag for client XYZ task
 

@@ -30,7 +30,7 @@ Latest versions of:
 2. Clone this project using GIT
 2.1. Open Git Bash
 2.1.1. Configure Git for the first time `git config --global user.name "LastName, FirstName (Country City)"`<br/>
-                                        `git config --global user.email "firstname.lastname@baesystems.com"`
+                                        `git config --global user.email "firstname.lastname@netreveal.ai"`
 2.2. Select location to which you want to clone the repository `cd folder-path`<br/>
 2.3. Clone this project `git clone https://yourfirstname.yourlastname@engineering/bitbucket/scm/testautoai/beast.git`<br/>
 3. Create your own package for your project under `src/test/java/com.netreveal`<br/>

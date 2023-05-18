@@ -2390,7 +2390,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         switch (mode) {
             case "Manually":
                 waits.waitForElementToBeClickableAndClick(emailTo);
-                emailTo.sendKeys("test@baesystems.com");
+                emailTo.sendKeys("test@netreveal.ai");
                 waits.waitForElementToBeClickableAndClick(emailBody);
                 emailBody.sendKeys("Beast message");
                 waits.waitForElementToBeClickableAndClick(universalSaveButton);
