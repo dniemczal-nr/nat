@@ -14,7 +14,6 @@ Feature: Project Specific - 094 - Free Text Search Verification - Customers
 
   Scenario Outline: Free Text Search Verification - Customers
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
     And I wait here for: "2" seconds
     And I click on search button
     And I click element by id: "ftsSearchInput"

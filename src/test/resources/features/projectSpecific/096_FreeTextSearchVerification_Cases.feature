@@ -14,7 +14,6 @@ Feature: Project Specific - 096 - Free Text Search Verification - Cases
 
   Scenario Outline: Free Text Search Verification - Cases
     When I log into NetReveal as "<user>"
-    And I am on Main Menu
     And I click on search button
     And I enter value: "cases" to text field with Id: "ftsSearchInput"
     And I click element by id: "search-submit-button"
