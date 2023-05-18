@@ -44,10 +44,10 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | My Work->My Tasks->Weekly View                                           | My Tasks                                 | is              | is           |
       | test_master_1l_investigator | My Work->My Tasks->Overdue                                               | My Tasks                                 | is              | is           |
              # My Delegated Tasks
-      | test_master_1l_investigator | My Work->My Delegated Tasks                                              |                                          | is              | is not       |
-      | test_master_1l_investigator | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                       | is              | is           |
-      | test_master_1l_investigator | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                       | is              | is           |
-      | test_master_1l_investigator | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                       | is              | is           |
+      | test_master_1l_investigator | My Work->My Delegated Tasks                                              |                                          | is not          | is not       |
+      | test_master_1l_investigator | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                       | is not          | is not       |
+      | test_master_1l_investigator | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                       | is not          | is not       |
+      | test_master_1l_investigator | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                       | is not          | is not       |
              # My Notifications
       | test_master_1l_investigator | My Work->My Notifications                                                |                                          | is              | is not       |
       | test_master_1l_investigator | My Work->My Notifications->Inbox                                         | Notifications                            | is              | is           |
@@ -178,18 +178,18 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | Services Manager->Send Test Message                                      | Send Real-Time Message                   | is not          | is not       |
       | test_master_1l_investigator | Services Manager->Error Log                                              | Services Manager Error Log               | is not          | is not       |
       | test_master_1l_investigator | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details            | is not          | is not       |
-      | test_master_1l_investigator | Services Manager->Operations->Monitoring                                 | Operational Monitoring                   | is not          | is not       |
+      | test_master_1l_investigator | Services Manager->Operations->Monitoring                                 | Operations Monitoring Details            | is not          | is not       |
       | test_master_1l_investigator | Services Manager->Acquisition Progress                                   | Acquisition Progress                     | is not          | is not       |
     #Scenario Manager - IETWLMSP
       | test_master_1l_investigator | Scenario Manager - IETWLMSP                                              |                                          | is not          | is not       |
       | test_master_1l_investigator | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_master_1l_investigator | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is not          | is not       |
+      | test_master_1l_investigator | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_master_1l_investigator | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is not          | is not       |
       | test_master_1l_investigator | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
     #Scenario Manager - IETWLMTF
       | test_master_1l_investigator | Scenario Manager - IETWLMTF                                              |                                          | is not          | is not       |
       | test_master_1l_investigator | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_master_1l_investigator | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is not          | is not       |
+      | test_master_1l_investigator | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_master_1l_investigator | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is not          | is not       |
       | test_master_1l_investigator | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
     #Application Builder
@@ -227,10 +227,10 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager                  | is not          | is not       |
       | test_master_1l_investigator | Watchlist Manager->Administration->Data Labels                           | Data Label Manager                       | is not          | is not       |
       | test_master_1l_investigator | Watchlist Manager->Administration->Detection Algorithm Manager           | Detection Algorithm Manager              | is not          | is not       |
-      | test_master_1l_investigator | Watchlist Manager->Administration->Export WLM Config                     | Export WLM Configuration                 | is not          | is not       |
-      | test_master_1l_investigator | Watchlist Manager->Administration->Import WLM Config                     | Import WLM Configuration                 | is not          | is not       |
+      | test_master_1l_investigator | Watchlist Manager->Administration->Export WLM config                     | Export WLM Configuration                 | is not          | is not       |
+      | test_master_1l_investigator | Watchlist Manager->Administration->Import WLM config                     | Import WLM Configuration                 | is not          | is not       |
       | test_master_1l_investigator | Watchlist Manager->Administration->Check Reason Manager                  | Check Reason Manager                     | is not          | is not       |
-      | test_master_1l_investigator | Watchlist Manager->Administration->Text Normalization Rule Sets          | Text Normalization Rule Sets             | is not          | is not       |
+      | test_master_1l_investigator | Watchlist Manager->Administration->Text Normalization Rule Sets          | Normalization Rule Sets                  | is not          | is not       |
       | test_master_1l_investigator | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules     | is not          | is not       |
       | test_master_1l_investigator | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules      | is not          | is not       |
       | test_master_1l_investigator | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test                  | is not          | is not       |
@@ -327,7 +327,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is              | is           |
       | test_master_2l_compliance | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
-      | test_master_2l_compliance | Administration                                                           |                                          | is not          | is not       |
+      | test_master_2l_compliance | Administration                                                           |                                          | is              | is not       |
                   # Authentication
       | test_master_2l_compliance | Administration->Authentication                                           |                                          | is not          | is not       |
       | test_master_2l_compliance | Administration->Authentication->Users                                    | Users                                    | is not          | is not       |
@@ -389,7 +389,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export       | is not          | is not       |
                   # Operations
       | test_master_2l_compliance | Administration->Operations                                               |                                          | is not          | is not       |
-      | test_master_2l_compliance | Administration->Operations->Lock Manager                                 | Lock Manager                             | is not          | is not       |
+      | test_master_2l_compliance | Administration->Operations->Lock Manager                                 | Lock Manager                             | is              | is           |
       | test_master_2l_compliance | Administration->Operations->System Metrics                               | System Metrics                           | is not          | is not       |
       | test_master_2l_compliance | Administration->Operations->Server States                                | Server States                            | is not          | is not       |
       | test_master_2l_compliance | Administration->Operations->User Activity Traces                         | User Activity Traces                     | is not          | is not       |
@@ -397,7 +397,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Administration->Operations->Database Release History                     | Database Release History                 | is not          | is not       |
       | test_master_2l_compliance | Administration->Operations->Login Notices                                | Login Notices                            | is not          | is not       |
                   # Batch Process Monitor
-      | test_master_2l_compliance | Administration->Batch Process Monitor                                    | Batch Processes                          | is not          | is not       |
+      | test_master_2l_compliance | Administration->Batch Process Monitor                                    | Batch Processes                          | is              | is           |
                   # Queuing and Routing
       | test_master_2l_compliance | Administration->Queuing and Routing                                      |                                          | is not          | is not       |
       #| test_master_2l_compliance | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                       | is not          | is not       |
@@ -431,18 +431,18 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Services Manager->Send Test Message                                      | Send Real-Time Message                   | is not          | is not       |
       | test_master_2l_compliance | Services Manager->Error Log                                              | Services Manager Error Log               | is not          | is not       |
       | test_master_2l_compliance | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details            | is not          | is not       |
-      | test_master_2l_compliance | Services Manager->Operations->Monitoring                                 | Operational Monitoring                   | is not          | is not       |
+      | test_master_2l_compliance | Services Manager->Operations->Monitoring                                 | Operations Monitoring Details            | is not          | is not       |
       | test_master_2l_compliance | Services Manager->Acquisition Progress                                   | Acquisition Progress                     | is not          | is not       |
     #Scenario Manager - IETWLMSP
       | test_master_2l_compliance | Scenario Manager - IETWLMSP                                              |                                          | is not          | is not       |
       | test_master_2l_compliance | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_master_2l_compliance | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is not          | is not       |
+      | test_master_2l_compliance | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_master_2l_compliance | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is not          | is not       |
       | test_master_2l_compliance | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
     #Scenario Manager - IETWLMTF
       | test_master_2l_compliance | Scenario Manager - IETWLMTF                                              |                                          | is not          | is not       |
       | test_master_2l_compliance | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_master_2l_compliance | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is not          | is not       |
+      | test_master_2l_compliance | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_master_2l_compliance | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is not          | is not       |
       | test_master_2l_compliance | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
     #Application Builder
@@ -472,7 +472,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager - Select List     | is not          | is not       |
       | test_master_2l_compliance | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager - Select List       | is not          | is not       |
              # Administration
-      | test_master_2l_compliance | Watchlist Manager->Administration                                        |                                          | is              | is           |
+      | test_master_2l_compliance | Watchlist Manager->Administration                                        |                                          | is              | is not       |
       | test_master_2l_compliance | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                              | is              | is           |
       | test_master_2l_compliance | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report                  | is              | is           |
       | test_master_2l_compliance | Watchlist Manager->Administration->Model Repository                      | Model Repository                         | is not          | is not       |
@@ -480,10 +480,10 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager                  | is not          | is not       |
       | test_master_2l_compliance | Watchlist Manager->Administration->Data Labels                           | Data Label Manager                       | is not          | is not       |
       | test_master_2l_compliance | Watchlist Manager->Administration->Detection Algorithm Manager           | Detection Algorithm Manager              | is not          | is not       |
-      | test_master_2l_compliance | Watchlist Manager->Administration->Export WLM Config                     | Export WLM Configuration                 | is not          | is not       |
-      | test_master_2l_compliance | Watchlist Manager->Administration->Import WLM Config                     | Import WLM Configuration                 | is not          | is not       |
+      | test_master_2l_compliance | Watchlist Manager->Administration->Export WLM config                     | Export WLM Configuration                 | is not          | is not       |
+      | test_master_2l_compliance | Watchlist Manager->Administration->Import WLM config                     | Import WLM Configuration                 | is not          | is not       |
       | test_master_2l_compliance | Watchlist Manager->Administration->Check Reason Manager                  | Check Reason Manager                     | is not          | is not       |
-      | test_master_2l_compliance | Watchlist Manager->Administration->Text Normalization Rule Sets          | Text Normalization Rule Sets             | is not          | is not       |
+      | test_master_2l_compliance | Watchlist Manager->Administration->Text Normalization Rule Sets          | Normalization Rule Sets                  | is not          | is not       |
       | test_master_2l_compliance | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules     | is not          | is not       |
       | test_master_2l_compliance | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules      | is not          | is not       |
       | test_master_2l_compliance | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test                  | is not          | is not       |
@@ -516,7 +516,7 @@ Feature: Test of accessibility of NetReveal menu items for users
                   # Email Admin Table
       | test_master_2l_compliance | Watchlist Manager->Email Admin Table                                     | Email Request Admin Table                | is              | is           |
                   # Test Message
-      | test_master_2l_compliance | Watchlist Manager->Test Message                                          | Test Message                             | is              | is           |
+      | test_master_2l_compliance | Watchlist Manager->Test Message                                          | Test Message                             | is not          | is not       |
     #Compliance Simulation
       | test_master_2l_compliance | Compliance Simulation                                                    |                                          | is not          | is not       |
       | test_master_2l_compliance | Compliance Simulation->CDD Simulation                                    |                                          | is not          | is not       |
@@ -580,15 +580,15 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is not          | is not       |
       | test_fcrs_superadmin | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
-      | test_fcrs_superadmin | Administration                                                           |                                          | is not          | is not       |
+      | test_fcrs_superadmin | Administration                                                           |                                          | is              | is not       |
                   # Authentication
-      | test_fcrs_superadmin | Administration->Authentication                                           |                                          | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Authentication                                           |                                          | is              | is not       |
       | test_fcrs_superadmin | Administration->Authentication->Users                                    | Users                                    | is              | is           |
       | test_fcrs_superadmin | Administration->Authentication->Create User                              | Create User                              | is              | is           |
       | test_fcrs_superadmin | Administration->Authentication->Groups                                   | Groups                                   | is              | is           |
       | test_fcrs_superadmin | Administration->Authentication->Create Group                             | Create Group                             | is              | is           |
       | test_fcrs_superadmin | Administration->Authentication->Home Page Editor                         | Home Page Editor                         | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is              | is           |
                   # User Monitoring
       | test_fcrs_superadmin | Administration->User Monitoring                                          |                                          | is not          | is not       |
       | test_fcrs_superadmin | Administration->User Monitoring->User Trace Results                      | User Trace Results                       | is not          | is not       |
@@ -680,22 +680,22 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Services Manager->Services Configuration                                 | Services Manager                         | is              | is           |
       | test_fcrs_superadmin | Services Manager->Import Configuration                                   | Import Configuration                     | is              | is           |
       | test_fcrs_superadmin | Services Manager->Export Configuration                                   | Services Manager                         | is              | is           |
-      | test_fcrs_superadmin | Services Manager->Reload Configuration                                   |                                          | is              | is           |
+      | test_fcrs_superadmin | Services Manager->Reload Configuration                                   |                                          | is              | is not       |
       | test_fcrs_superadmin | Services Manager->Send Test Message                                      | Send Real-Time Message                   | is              | is           |
       | test_fcrs_superadmin | Services Manager->Error Log                                              | Services Manager Error Log               | is              | is           |
       | test_fcrs_superadmin | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details            | is              | is           |
-      | test_fcrs_superadmin | Services Manager->Operations->Monitoring                                 | Operational Monitoring                   | is              | is           |
+      | test_fcrs_superadmin | Services Manager->Operations->Monitoring                                 | Operations Monitoring Details            | is              | is           |
       | test_fcrs_superadmin | Services Manager->Acquisition Progress                                   | Acquisition Progress                     | is              | is           |
     #Scenario Manager - IETWLMSP
       | test_fcrs_superadmin | Scenario Manager - IETWLMSP                                              |                                          | is              | is not       |
       | test_fcrs_superadmin | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is              | is           |
-      | test_fcrs_superadmin | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
+      | test_fcrs_superadmin | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is              | is           |
       | test_fcrs_superadmin | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is              | is           |
       | test_fcrs_superadmin | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is              | is           |
     #Scenario Manager - IETWLMTF
       | test_fcrs_superadmin | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
       | test_fcrs_superadmin | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
-      | test_fcrs_superadmin | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
+      | test_fcrs_superadmin | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is              | is           |
       | test_fcrs_superadmin | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is              | is           |
       | test_fcrs_superadmin | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is              | is           |
     #Application Builder
@@ -725,7 +725,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager - Select List     | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager - Select List       | is              | is           |
              # Administration
-      | test_fcrs_superadmin | Watchlist Manager->Administration                                        |                                          | is              | is           |
+      | test_fcrs_superadmin | Watchlist Manager->Administration                                        |                                          | is              | is not       |
       | test_fcrs_superadmin | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                              | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report                  | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Administration->Model Repository                      | Model Repository                         | is              | is           |
@@ -733,10 +733,10 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager                  | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Administration->Data Labels                           | Data Label Manager                       | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Administration->Detection Algorithm Manager           | Detection Algorithm Manager              | is              | is           |
-      | test_fcrs_superadmin | Watchlist Manager->Administration->Export WLM Config                     | Export WLM Configuration                 | is              | is           |
-      | test_fcrs_superadmin | Watchlist Manager->Administration->Import WLM Config                     | Import WLM Configuration                 | is              | is           |
+      | test_fcrs_superadmin | Watchlist Manager->Administration->Export WLM config                     | Export WLM Configuration                 | is              | is           |
+      | test_fcrs_superadmin | Watchlist Manager->Administration->Import WLM config                     | Import WLM Configuration                 | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Administration->Check Reason Manager                  | Check Reason Manager                     | is              | is           |
-      | test_fcrs_superadmin | Watchlist Manager->Administration->Text Normalization Rule Sets          | Text Normalization Rule Sets             | is              | is           |
+      | test_fcrs_superadmin | Watchlist Manager->Administration->Text Normalization Rule Sets          | Normalization Rule Sets                  | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules     | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules      | is              | is           |
       | test_fcrs_superadmin | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test                  | is              | is           |
@@ -1087,7 +1087,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is not          | is not       |
       | test_fcrs_techteam | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
-      | test_fcrs_techteam | Administration                                                           |                                          | is not          | is not       |
+      | test_fcrs_techteam | Administration                                                           |                                          | is              | is not       |
                   # Authentication
       | test_fcrs_techteam | Administration->Authentication                                           |                                          | is not          | is not       |
       | test_fcrs_techteam | Administration->Authentication->Users                                    | Users                                    | is not          | is not       |
@@ -1191,20 +1191,20 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Services Manager->Send Test Message                                      | Send Real-Time Message                   | is              | is           |
       | test_fcrs_techteam | Services Manager->Error Log                                              | Services Manager Error Log               | is              | is           |
       | test_fcrs_techteam | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details            | is              | is           |
-      | test_fcrs_techteam | Services Manager->Operations->Monitoring                                 | Operational Monitoring                   | is              | is           |
+      | test_fcrs_techteam | Services Manager->Operations->Monitoring                                 | Operations Monitoring Details            | is              | is           |
       | test_fcrs_techteam | Services Manager->Acquisition Progress                                   | Acquisition Progress                     | is              | is           |
     #Scenario Manager - IETWLMSP
       | test_fcrs_techteam | Scenario Manager - IETWLMSP                                              |                                          | is              | is not       |
       | test_fcrs_techteam | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is              | is           |
-      | test_fcrs_techteam | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
+      | test_fcrs_techteam | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is              | is           |
       | test_fcrs_techteam | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is              | is           |
-      | test_fcrs_techteam | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is              | is           |
+      | test_fcrs_techteam | Scenario Manager - IETWLMSP->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Scenario Manager - IETWLMTF
       | test_fcrs_techteam | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
       | test_fcrs_techteam | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
-      | test_fcrs_techteam | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is              | is           |
+      | test_fcrs_techteam | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is              | is           |
       | test_fcrs_techteam | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is              | is           |
-      | test_fcrs_techteam | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is              | is           |
+      | test_fcrs_techteam | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Application Builder
       | test_fcrs_techteam | Application Builder                                                      |                                          | is              | is not       |
       | test_fcrs_techteam | Application Builder->View All Applications                               | Application List                         | is              | is           |
@@ -1232,7 +1232,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Watchlist Manager->Lists->DowJones PFA                                   | Dow Jones List Manager - Select List     | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Lists->Accuity                                        | Accuity List Manager - Select List       | is              | is           |
              # Administration
-      | test_fcrs_techteam | Watchlist Manager->Administration                                        |                                          | is              | is           |
+      | test_fcrs_techteam | Watchlist Manager->Administration                                        |                                          | is              | is not       |
       | test_fcrs_techteam | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                              | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report                  | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Administration->Model Repository                      | Model Repository                         | is              | is           |
@@ -1240,10 +1240,10 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager                  | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Administration->Data Labels                           | Data Label Manager                       | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Administration->Detection Algorithm Manager           | Detection Algorithm Manager              | is              | is           |
-      | test_fcrs_techteam | Watchlist Manager->Administration->Export WLM Config                     | Export WLM Configuration                 | is              | is           |
-      | test_fcrs_techteam | Watchlist Manager->Administration->Import WLM Config                     | Import WLM Configuration                 | is              | is           |
+      | test_fcrs_techteam | Watchlist Manager->Administration->Export WLM config                     | Export WLM Configuration                 | is              | is           |
+      | test_fcrs_techteam | Watchlist Manager->Administration->Import WLM config                     | Import WLM Configuration                 | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Administration->Check Reason Manager                  | Check Reason Manager                     | is              | is           |
-      | test_fcrs_techteam | Watchlist Manager->Administration->Text Normalization Rule Sets          | Text Normalization Rule Sets             | is              | is           |
+      | test_fcrs_techteam | Watchlist Manager->Administration->Text Normalization Rule Sets          | Normalization Rule Sets                  | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules     | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules      | is              | is           |
       | test_fcrs_techteam | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test                  | is              | is           |
@@ -1444,18 +1444,18 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supportteam | Services Manager->Send Test Message                                      | Send Real-Time Message                   | is not          | is not       |
       | test_fcrs_supportteam | Services Manager->Error Log                                              | Services Manager Error Log               | is not          | is not       |
       | test_fcrs_supportteam | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details            | is not          | is not       |
-      | test_fcrs_supportteam | Services Manager->Operations->Monitoring                                 | Operational Monitoring                   | is not          | is not       |
+      | test_fcrs_supportteam | Services Manager->Operations->Monitoring                                 | Operations Monitoring Details            | is not          | is not       |
       | test_fcrs_supportteam | Services Manager->Acquisition Progress                                   | Acquisition Progress                     | is not          | is not       |
     #Scenario Manager - IETWLMSP
       | test_fcrs_supportteam | Scenario Manager - IETWLMSP                                              |                                          | is not          | is not       |
       | test_fcrs_supportteam | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_fcrs_supportteam | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is not          | is not       |
+      | test_fcrs_supportteam | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_fcrs_supportteam | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is not          | is not       |
       | test_fcrs_supportteam | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
     #Scenario Manager - IETWLMTF
       | test_fcrs_supportteam | Scenario Manager - IETWLMTF                                              |                                          | is not          | is not       |
       | test_fcrs_supportteam | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_fcrs_supportteam | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is not          | is not       |
+      | test_fcrs_supportteam | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_fcrs_supportteam | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is not          | is not       |
       | test_fcrs_supportteam | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
     #Application Builder
@@ -1493,10 +1493,10 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supportteam | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager                  | is not          | is not       |
       | test_fcrs_supportteam | Watchlist Manager->Administration->Data Labels                           | Data Label Manager                       | is not          | is not       |
       | test_fcrs_supportteam | Watchlist Manager->Administration->Detection Algorithm Manager           | Detection Algorithm Manager              | is not          | is not       |
-      | test_fcrs_supportteam | Watchlist Manager->Administration->Export WLM Config                     | Export WLM Configuration                 | is not          | is not       |
-      | test_fcrs_supportteam | Watchlist Manager->Administration->Import WLM Config                     | Import WLM Configuration                 | is not          | is not       |
+      | test_fcrs_supportteam | Watchlist Manager->Administration->Export WLM config                     | Export WLM Configuration                 | is not          | is not       |
+      | test_fcrs_supportteam | Watchlist Manager->Administration->Import WLM config                     | Import WLM Configuration                 | is not          | is not       |
       | test_fcrs_supportteam | Watchlist Manager->Administration->Check Reason Manager                  | Check Reason Manager                     | is not          | is not       |
-      | test_fcrs_supportteam | Watchlist Manager->Administration->Text Normalization Rule Sets          | Text Normalization Rule Sets             | is not          | is not       |
+      | test_fcrs_supportteam | Watchlist Manager->Administration->Text Normalization Rule Sets          | Normalization Rule Sets                  | is not          | is not       |
       | test_fcrs_supportteam | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules     | is not          | is not       |
       | test_fcrs_supportteam | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules      | is not          | is not       |
       | test_fcrs_supportteam | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test                  | is not          | is not       |
@@ -1697,18 +1697,18 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_adhoc_lookup | Services Manager->Send Test Message                                      | Send Real-Time Message                   | is not          | is not       |
       | test_master_adhoc_lookup | Services Manager->Error Log                                              | Services Manager Error Log               | is not          | is not       |
       | test_master_adhoc_lookup | Services Manager->Operations->Monitoring Configuration                   | Operations Monitoring Details            | is not          | is not       |
-      | test_master_adhoc_lookup | Services Manager->Operations->Monitoring                                 | Operational Monitoring                   | is not          | is not       |
+      | test_master_adhoc_lookup | Services Manager->Operations->Monitoring                                 | Operations Monitoring Details            | is not          | is not       |
       | test_master_adhoc_lookup | Services Manager->Acquisition Progress                                   | Acquisition Progress                     | is not          | is not       |
     #Scenario Manager - IETWLMSP
       | test_master_adhoc_lookup | Scenario Manager - IETWLMSP                                              |                                          | is not          | is not       |
       | test_master_adhoc_lookup | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_master_adhoc_lookup | Scenario Manager - IETWLMSP->Scenario Manager Lists                      | Top Level Configurations                 | is not          | is not       |
+      | test_master_adhoc_lookup | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_master_adhoc_lookup | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is not          | is not       |
       | test_master_adhoc_lookup | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
     #Scenario Manager - IETWLMTF
       | test_master_adhoc_lookup | Scenario Manager - IETWLMTF                                              |                                          | is not          | is not       |
       | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->Scenario Manager Lists                      | Top Level Configurations                 | is not          | is not       |
+      | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is not          | is not       |
       | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
     #Application Builder
@@ -1746,10 +1746,10 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_adhoc_lookup | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager                  | is not          | is not       |
       | test_master_adhoc_lookup | Watchlist Manager->Administration->Data Labels                           | Data Label Manager                       | is not          | is not       |
       | test_master_adhoc_lookup | Watchlist Manager->Administration->Detection Algorithm Manager           | Detection Algorithm Manager              | is not          | is not       |
-      | test_master_adhoc_lookup | Watchlist Manager->Administration->Export WLM Config                     | Export WLM Configuration                 | is not          | is not       |
-      | test_master_adhoc_lookup | Watchlist Manager->Administration->Import WLM Config                     | Import WLM Configuration                 | is not          | is not       |
+      | test_master_adhoc_lookup | Watchlist Manager->Administration->Export WLM config                     | Export WLM Configuration                 | is not          | is not       |
+      | test_master_adhoc_lookup | Watchlist Manager->Administration->Import WLM config                     | Import WLM Configuration                 | is not          | is not       |
       | test_master_adhoc_lookup | Watchlist Manager->Administration->Check Reason Manager                  | Check Reason Manager                     | is not          | is not       |
-      | test_master_adhoc_lookup | Watchlist Manager->Administration->Text Normalization Rule Sets          | Text Normalization Rule Sets             | is not          | is not       |
+      | test_master_adhoc_lookup | Watchlist Manager->Administration->Text Normalization Rule Sets          | Normalization Rule Sets                  | is not          | is not       |
       | test_master_adhoc_lookup | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules     | is not          | is not       |
       | test_master_adhoc_lookup | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules      | is not          | is not       |
       | test_master_adhoc_lookup | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test                  | is not          | is not       |

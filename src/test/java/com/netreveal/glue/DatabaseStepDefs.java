@@ -9,28 +9,30 @@ import io.cucumber.java.en.When;
 import java.util.List;
 import java.util.Map;
 
+import static com.google.common.truth.Truth.assertThat;
+
 public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
-    private DatabaseDataGetter databaseDataGetter;
+    private DatabaseDataHandler databaseDataHandler;
     private TestDataHandler testDataHandler;
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.storeAllUsersData();
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.storeAllUsersData();
     }
 
     @Given("I get and store example WLM alerts from DB")
     public void iGetAndStoreExampleWlmAlertsFromDb() {
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.storeExampleWlmAlertsData();
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.storeExampleWlmAlertsData();
     }
 
     @When("I search in DB and store an Alert Id that meets the following conditions:")
     public void iSearchInDbAndStoreAlertsThatMeetsTheFollowingConditions(DataTable dataTable) {
         List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
     }
 
     @When("I get from DB and store list of alerts that have just been generated from RT messages")
@@ -38,25 +40,35 @@ public class DatabaseStepDefs {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         testDataHandler = new TestDataHandler();
         testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
 
-    @When("I get from DB and store list of alerts that have been generated on {string} from CUSTOMERS file {string}")
-    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String date, String fileName) {
+    @When("I get from DB and store list of alerts that have been generated on date of last QA build"
+            + " from CUSTOMERS file {string}")
+    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String fileName) {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         testDataHandler = new TestDataHandler();
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        databaseDataGetter.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
-                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), date);
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String dateOfLastQaBuild = scenarioDataContainer.getValue("dateOfLastQaBuild");
+        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
+                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), dateOfLastQaBuild);
+    }
+
+    @When("I get and store the date of the last QA build from the DB")
+    public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String date = databaseDataHandler.getDateOfLastQaBuild().substring(0, 10);
+        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        scenarioDataContainer.putValue("dateOfLastQaBuild", date);
     }
 
     @Then("I assert that data for generated Batch alert in DB is consistent with values below:")
     public void iAssertThatDataForGeneratedBatchAlertInDbIsConsistentWithValuesBelow(DataTable dataTable) {
         List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
         testDataHandler = new TestDataHandler();
-        databaseDataGetter = DatabaseDataGetter.initDatabaseDataGetter();
-        testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps);
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps)).isTrue();
     }
 }
