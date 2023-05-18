@@ -5,9 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
 public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
     @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]")
     private WebElement groupsTable;
