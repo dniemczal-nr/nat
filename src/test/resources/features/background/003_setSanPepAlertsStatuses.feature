@@ -1,8 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@setSanPepAlertsStatuses" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Background
-@setAlertsStatuses
-@setSanPepAlertsStatuses
+@SetAlertsStatuses
+@SetSanPepAlertsStatuses
 
 Feature: Workflow Actions to move San & PEP alerts into required status in QA
 
@@ -10,7 +10,7 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
     Given I open NetReveal Environment
 
   @AlertReferred
-  Scenario Outline: Switching Alerts from Status New to Referred
+  Scenario Outline: Switching San & PEP Alert from Status "New" to "Referred"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -45,7 +45,7 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
       | Single Lookup |
 
   @AlertDisproved
-  Scenario Outline: Switching Alerts from Status New to Disproved
+  Scenario Outline: Switching San & PEP Alert from Status "New" to "Disproved"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -78,7 +78,7 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
       | Single Lookup |
 
   @AlertReopened
-  Scenario Outline: Switching Alerts from Status Disproved to Reopened
+  Scenario Outline: Switching San & PEP Alert from Status "Disproved" to "Reopened"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -106,7 +106,7 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
       | Single Lookup |
 
   @AlertAwaitingInformation
-  Scenario Outline: Switching Alerts from Status Referred to Awaiting Information
+  Scenario Outline: Switching San & PEP Alert from Status "Referred" to "Awaiting Information"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -134,7 +134,7 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
       | Single Lookup |
 
   @AlertSuspected
-  Scenario Outline: Switching Alerts from Status New to Suspected
+  Scenario Outline: Switching San & PEP Alert from Status "New" to "Suspected"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -164,7 +164,7 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
       | Single Lookup |
 
   @AlertConfirmed
-  Scenario Outline: Switching Alerts from Status Suspected to Confirmed
+  Scenario Outline: Switching San & PEP Alert from Status "Suspected" to "Confirmed"
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

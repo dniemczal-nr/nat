@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@createSanPepCases" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Background
-@createSanPepCases
+@CreateCases
+@CreateSanPepCases
 
 Feature: Workflow Actions that create San & PEP cases with relevant statuses
 

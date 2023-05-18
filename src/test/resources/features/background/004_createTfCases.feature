@@ -1,7 +1,8 @@
 #mvn clean verify -Dcucumber.filter.tags="@createTfCases" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Background
-@createTfCases
+@CreateCases
+@CreateTfCases
 
 Feature: Workflow Actions that create Transaction Filtering cases with relevant statuses
 
