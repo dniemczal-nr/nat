@@ -1,13 +1,13 @@
-# NetReveal BEAST - BAE Systems [![](http://beast.qa.ui.1.fs.caws.local:9090/buildStatus/icon?job=BEAST-Sanity-NRv8.4)]() [Build Status](http://beast.qa.ui.1.fs.caws.local:9090/buildStatus/icon?job=BEAST-Sanity-NRv8.4 "http://beast.qa.ui.1.fs.caws.local:9090/job/BEAST-Sanity-NRv8.4/")
+# NetReveal BEAST - Symphony AI [![](http://beast.qa.ui.1.fs.caws.local:9090/buildStatus/icon?job=BEAST-Sanity-NRv8.4)]() [Build Status](http://beast.qa.ui.1.fs.caws.local:9090/buildStatus/icon?job=BEAST-Sanity-NRv8.4 "http://beast.qa.ui.1.fs.caws.local:9090/job/BEAST-Sanity-NRv8.4/")
 
 ## Introduction
 
 NetReveal BEAST
-This is alpha version of NetReveal BEAST 4.0. Please report bugs to BEAST Team and we will fix them as soon as possible.
+This is NetReveal BEAST 4.0. Please report bugs to BEAST Team and we will fix them as soon as possible.
 
 The project unifies previously created NetReveal Technologies for Test Automation.
 
-[BEAST Confluence Page](https://engineering/confluence/display/TESTAUTOAI)
+[BEAST Confluence Page](https://netreveal-confluence.valiantys.net/display/TESTAUTOAI/BEAST+-+Test+Automation+Home)
 
 It is created on the basis of Cucumber implementation of Frameworkium v3 beta version,
 it utilises Core with an added BDD layer, provided by the Cucumber-JVM framework, to give you a BDD Automation solution.
