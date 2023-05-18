@@ -94,10 +94,9 @@ public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage
         }
     }
 
-    public String logThatPublicationIsNotDone(int attempt) {
+    public void logThatPublicationIsNotDone(int attempt) {
         String message = "Publication has NOT been made in the attempt. " + attempt + " attempts left.";
         logger.warn(message);
-        return message;
     }
 
 }

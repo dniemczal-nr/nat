@@ -12,7 +12,6 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private SimpleSupport simpleSupport;
-    private TestDataHandler testDataHandler = new TestDataHandler();
 
     public static DatabaseDataHandler initDatabaseDataHandler() {
         return new DatabaseDataHandler().get();
@@ -253,32 +252,9 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    public void changeZurichOrgUnitFlags() {
-        String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/UPDATE_ZIC_ORGUNITS_FLAGS.txt");
-        netRevealDatabase.loadQueryResultSet(query);
-    }
-
     public String getDateOfLastQaBuild() {
         String query = "select max(last_updated_timestamp) from applications";
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
     }
-
-    //zurichonly
-    public boolean isExampleZurichOrgUnitFlagSetToYes() {
-        netRevealDatabase.loadQueryResultSet("select \n"
-                + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"
-                + "WHERE ORGUNIT_CODE IN\n"
-                + "      (\n"
-                + "          SELECT ouc.ORGUNIT_CODE\n"
-                + "            FROM ORGANIZATION_UNITS ouc\n"
-                + "            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID\n"
-                + "            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID\n"
-                + "           WHERE oup.ORGUNIT_CODE='ITA'\n"
-                + "      )\n"
-                + "limit 1; ");
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("SANC_FLAG").get(0).equals("Y");
-    }
 }
-
-

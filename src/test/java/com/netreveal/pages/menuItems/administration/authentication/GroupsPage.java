@@ -32,11 +32,6 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         return disableButton;
     }
 
-    public void selectFirstGroupFromGroupsList() {
-        utils.waitForTableProcessingToFinish();
-        waits.waitForElementToBeClickableAndClick(firstGroupNameOnGroupsList);
-    }
-
     public void selectGroupWithName(String groupName) {
         groupsTable.findElement(By.xpath("//td[contains(@class, 'NAME')]/a[text()='" + groupName
                 + "']")).click();
@@ -52,14 +47,6 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         groupNameTextbox.clear();
         utils.fillTextField(groupNameTextbox, groupName);
         utils.waitForTableProcessingToFinish();
-    }
-
-    public List<String> getListOfNamesOfAvailableGroups() {
-        waits.waitForElementVisibility(groupsTable);
-        utils.waitForTableProcessingToFinish();
-        waits.waitForElementVisibility(groupsTableBody);
-        return groupsTable.findElements(By.xpath(".//tr/td[contains(@class,'NAME')]/a"))
-                .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
     public boolean doesGroupExistOnPage(String groupName) {

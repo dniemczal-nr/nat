@@ -204,7 +204,6 @@ public class TestFilesStepDefs {
 
     @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")
     public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
-        String filePath = Config.getBeastTestDataAcquisitionFolderPath();
         String endofday = remoteServerConnection.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
         utils.putVariable("endofday", endofday);

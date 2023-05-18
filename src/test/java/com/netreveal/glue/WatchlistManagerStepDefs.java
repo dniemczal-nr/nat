@@ -40,7 +40,7 @@ public class WatchlistManagerStepDefs {
 
     @When("I click first Alert Icon in result table on Ad Hoc Lookup Page")
     public void iClickFirstAlertIconInResultTableOnAdHocLookupPage() {
-        adHocLookupPage = adHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         adHocLookupPage.openFirstGeneratedAlertPopUp();
     }
 
