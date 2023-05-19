@@ -8,13 +8,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> {
+public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
 
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private SimpleSupport simpleSupport;
 
-    public static DatabaseDataGetter initDatabaseDataGetter() {
-        return new DatabaseDataGetter().get();
+    public static DatabaseDataHandler initDatabaseDataHandler() {
+        return new DatabaseDataHandler().get();
     }
 
     public void storeAllUsersData() {
@@ -120,7 +120,6 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 + "where ww_domain_code = 'WLM_PEP'\n"
                 + conditions
                 + "limit 1\n";
-        System.out.println(query);
         netRevealDatabase.loadQueryResultSet(query);
 
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -161,8 +160,6 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
                 + "where AH.at_transaction_group_id in (" + inCondition + ")";
-
-        System.out.println(query);
         netRevealDatabase.loadQueryResultSet(query);
 
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -221,8 +218,6 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
                 + "where AH.subject_id in (" + inCondition + ")\n"
                 + "and source_system = 'WLM BATCH'\n"
                 + "and date(ww_creation_timestamp) = '" + alertsGenerationDate + "'";
-
-        System.out.println(query);
         netRevealDatabase.loadQueryResultSet(query);
 
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -256,6 +251,10 @@ public class DatabaseDataGetter extends CommonNetRevealPage<DatabaseDataGetter> 
         }
         scenarioDataContainer.putAlerts(alertList);
     }
+
+    public String getDateOfLastQaBuild() {
+        String query = "select max(last_updated_timestamp) from applications";
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
+    }
 }
-
-

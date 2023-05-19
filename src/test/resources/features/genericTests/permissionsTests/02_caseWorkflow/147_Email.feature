@@ -16,7 +16,7 @@ Feature: Permissions - 147 - Case - Email
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I select first available Case checkbox on all Cases Page
-    And I send Email to "user@baesystems.com" on all Cases Page
+    And I send Email to "user@netreveal.ai" on all Cases Page
     Then I assert that "Workflow action completed" label is present on all Cases Page
     And I select the first available case on All Cases Page
     And I navigate to "Content" tab on Case Details Page

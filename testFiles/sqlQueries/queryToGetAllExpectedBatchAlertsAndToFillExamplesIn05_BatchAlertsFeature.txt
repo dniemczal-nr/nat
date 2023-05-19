@@ -1,0 +1,76 @@
+
+SELECT * FROM (
+ with translated_codes as (select 
+        substring(substring(ah.subject_id, 15, 9), 1, 3) 
+        ,substring(substring(ah.subject_id, 15, 9), 4, 3)
+        ,substring(substring(ah.subject_id, 15, 9), 7, 3) 
+        , CASE substring(substring(ah.subject_id, 15, 9), 1, 3)
+        WHEN   'NAM' THEN 'subject_name' 
+          WHEN    'DOB' THEN 'subject_dob'
+           WHEN  'NAT' THEN 'subject_nationality'
+            WHEN    'ORI' THEN 'subject_country_of_origin'
+             WHEN    'RES' THEN 'subject_country_of_residence'
+              WHEN    'NID' THEN 'subject_national_id'
+               WHEN    'PID' THEN 'subject_passport_id'
+               WHEN    'TAX' THEN 'subject_tax_number' END as code1
+         , CASE substring(substring(ah.subject_id, 15, 9), 4, 3)
+        WHEN   'NAM' THEN 'subject_name' 
+          WHEN    'DOB' THEN 'subject_dob'
+           WHEN  'NAT' THEN 'subject_nationality'
+            WHEN    'ORI' THEN 'subject_country_of_origin'
+             WHEN    'RES' THEN 'subject_country_of_residence'
+              WHEN    'NID' THEN 'subject_national_id'
+               WHEN    'PID' THEN 'subject_passport_id'
+               WHEN    'TAX' THEN 'subject_tax_number' END as code2
+         , CASE substring(substring(ah.subject_id, 15, 9), 7, 3)
+        WHEN   'NAM' THEN 'subject_name' 
+          WHEN    'DOB' THEN 'subject_dob'
+           WHEN  'NAT' THEN 'subject_nationality'
+            WHEN    'ORI' THEN 'subject_country_of_origin'
+             WHEN    'RES' THEN 'subject_country_of_residence'
+              WHEN    'NID' THEN 'subject_national_id'
+               WHEN    'PID' THEN 'subject_passport_id'
+               WHEN    'TAX' THEN 'subject_tax_number' END as code3
+               , CASE substring(ah.subject_id, 7, 1)
+        WHEN   'I' THEN 'Individual' 
+          WHEN    'C' THEN 'Corporate'
+            END as corpIndiv 
+                , ah.subject_id
+                , ah.alert_key
+        ,substring(ah.subject_id, 15, 9)
+FROM alert_header AH 
+where 1=1
+and input_type = 'WLM BATCH'
+and date(ww_creation_timestamp) = '2023-05-04'
+and ah.batch_name = 'WLM_DeltaSubjectsVsFullList ITA - 04052023_15:00' 
+--and AH.alert_identifier = 'WSB230405000000001153'
+
+)
+SELECT 
+  ROW_NUMBER() OVER(PARTITION BY AH.alert_identifier ORDER BY AH.alert_identifier) AS row_no,
+  AH.alert_identifier as alert_id,
+  AR.reason_score as match_score,
+  AH.source_system as source_system,
+  AH.subject_name as subject_name,
+  AH.subject_id as subject_id,
+  AR.reason_raised_on_list_name as list_name,
+  AR.reason_group AS check_name,
+  --CONCAT(code1, '%', code2, '%',code3, '%'),
+  ARC.context as all_match_data
+  --,corpIndiv
+FROM translated_codes tc
+join alert_reasons AR on tc.alert_key = ar.alert_key
+JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key
+JOIN alert_header AH on AR.alert_key = AH.alert_key
+where 1=1
+and input_type = 'WLM BATCH'
+and date(ww_creation_timestamp) = '2023-05-04'
+and ARC.context like CONCAT('%', code1, '%') and ARC.context like CONCAT('%', code2, '%') and ARC.context like CONCAT('%', code3, '%')
+and AR.reason_group like CONCAT('%', corpIndiv, '%')
+and ah.batch_name = 'WLM_DeltaSubjectsVsFullList ITA - 04052023_15:00'
+--and AR.reason_group like '%Individual%'
+--and ah.subject_id = 'UT084_C_PEPA4_NAMDOBORI_1702765'
+) AS BIG
+WHERE 1=1
+and row_no = 1
+order by subject_id
