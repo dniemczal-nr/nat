@@ -12,7 +12,6 @@ Feature: [AML][P1][DNBPLATMIG-4622] Workflow - While using shortcut and linking 
   @DNBPLATMIG-4622_Prerequisites
   Scenario Outline: [AC S14] Creating alerts
     When I log into application by login: "<user>" and password: "<password>"
-    And I create new Case with narrativeCase: "<string>", type: "<string>", organizationUnit: "<string>"
     And I create new Alert with alertDescription: "DNBPLATMIG-4622", type: "AML - Suspicious Activity", organizationUnit: "<orgUnit>", score: "<score>"
     And I logout from application
 

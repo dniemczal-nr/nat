@@ -406,10 +406,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      */
     @And("^I create new Case from Alert by one click with type: \"([^\"]*)\"$")
     public void iCreateNewCaseFromAlertByOneClick(String type) throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Create New Case");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickOnLinkWithText(type);
-        genericStep.iWaitHereForSeconds("1");
+        genericStep.iHoveOverToolbarButtonAndClickSelectedValue("Create New Case", type);
     }
 
     /**

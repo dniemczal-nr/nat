@@ -2779,7 +2779,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throws Throwable {
         String text = ".//td/textarea[contains(text(),'" + partOfValue + "')]";
         int finalRowNumber = utils.getRowNumber(rowNumber);
-        String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div | .//table[@id='" + sectionName + "']";
+        String xpath = ".//h3/a[contains(text(),'" + sectionName + "')]/ancestor::div | "
+                + ".//table[@id='" + sectionName + "']";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
