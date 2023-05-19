@@ -37,15 +37,15 @@ Feature: AML - Permissions - 02 - Case - Edit Case
       | Due Date               | 01/01/2030                          |
     And I wait for end of the processing
     Then I assert that case details have following data:
-      | field                  | value                       |
-      | Name                   | Case Name Update Test       |
-      | Description            | Beast Case Name Update Test |
-      | Organization Unit      | Shared                      |
-      | Category               | Mule Account                |
-      | Sub-Category           | High Velocity Transfers     |
-      | Risk                   | Medium                      |
-      | Alternative Identifier | Alternative Id Update Test  |
-      | Due Date               | 01/01/2030                  |
+      | field                  | value                               |
+      | Name                   | Case Name Update Test               |
+      | Description            | Beast Case Name Update Test         |
+      | Organization Unit      | Shared                              |
+      | Category               | Cheque                              |
+      | Sub-Category           | Large volume of cheque transactions |
+      | Risk                   | Medium                              |
+      | Alternative Identifier | Alternative Id Update Test          |
+      | Due Date               | 01/01/2030                          |
     When I click on Audit button on Case Details Page
     And I select date from on Case Audit Page
     And I wait for end of the processing

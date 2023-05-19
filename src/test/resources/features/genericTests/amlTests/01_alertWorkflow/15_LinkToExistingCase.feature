@@ -1,10 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@15_LinkToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-  #todo
 
 @AmlSa
 @AmlSaAlerts
 @15_LinkToExistingCase
+@ignore #path does not exist on the environment
 
 Feature: AML - 015 - Alert - Link an Alert to existing Case
 
