@@ -9,7 +9,6 @@ import com.netreveal.pages.other.MinorGroupDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
@@ -2255,7 +2254,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.filterByStatus(status);
     }
 
-    @And("I add and save comment on the Reason and Comment page staying on the current Alert")
+    @When("I add and save comment on the Reason and Comment page staying on the current Alert")
     public void iAddAndSaveCommentOnTheReasonAndCommentPageStayingOnTheCurrentAlert() {
             alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
             alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
