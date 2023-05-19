@@ -28,7 +28,8 @@ Feature: WLM - S&P - 004 - Alert - Refer Alert
     And I enter value: "wlm supervisor" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    Then I see warning containing message: "CFG-20009 - Workflow action completed."
+    Then I click save on Alert Details Page
+    And I see warning containing message: "CFG-20009 - Workflow action completed."
 
     Examples:
       | user  |
