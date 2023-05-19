@@ -531,14 +531,8 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iEnterValueToTextField(narrativeCase, "CASE_NARRATIVE");
         genericStep.iSelectValueFromDropdownListWithName(type, "DOMAIN_ID");
         genericStep.iSelectValueFromDropdownListWithName(organizationUnit, "ORGANIZATION_UNIT");
-        genericStep.iSelectValueFromMultiChoiceDropdownListWithName("Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763",
-                "DNB_REPORTING_EMPLOYEE");
         genericStep.iEnterValueToTextField("Internal", "DNB_REPORTING_EXTERNAL_INST");
         genericStep.iClickButtonWithLabel("Save");
-        //        genericStep.iStoreValueInField("CASE_NAME");
-        //        genericStep.iWaitHereForSeconds("1");
-        //        genericStep.iSelectValueFromDropdownListWithName("Low", "CASE_RISK");
-        //        genericStep.iClickButtonWithLabel("Update Case Details");
         genericStep.iWaitForProcessingEnd();
     }
 
