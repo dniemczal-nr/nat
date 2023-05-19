@@ -68,11 +68,11 @@ public class RemoteServerConnection {
             sftpChannel.put(sourceFilePath, remoteDirectoryPath);
             logger.info("Remote Server Connection: {}", "Put file in a remote directory - SUCCESS");
         } catch (SftpException e) {
-            e.printStackTrace();
+            logger.warn("Possible solution -> check sAcquisitionFolderOnBatchServerPath variable in Constants.java");
+            throw new RuntimeException(e.getMessage());
         }
     }
 
-    
     public String readFileFromRemoteDirectory(String fileName, String remoteDirectoryPath) {
         try {
             sftpChannel.cd(remoteDirectoryPath);
@@ -86,7 +86,6 @@ public class RemoteServerConnection {
         }
     }
 
-    
     public boolean doesTxtFileWithIdenticalContentExistInRemoteDirectory(String localFilePath,
                                                                          String remoteDirectoryPath) {
         List<String> listOfFilesInRemoteDir = getListOfTxtFilesFromRemoteDirectory(remoteDirectoryPath);
@@ -115,7 +114,6 @@ public class RemoteServerConnection {
         return result;
     }
 
-    
     private String readRemoteFile(InputStream inputStream) throws IOException {
         Scanner s = new Scanner(inputStream);
         String result = s.hasNext() ? s.next() : "";
@@ -160,7 +158,6 @@ public class RemoteServerConnection {
         }
     }
 
-    
     public List<String> getListOfTxtFilesFromRemoteDirectory(String remoteDirectoryPath) {
         Vector filelist = null;
         List<String> filesNameList = new ArrayList<>();
@@ -197,14 +194,9 @@ public class RemoteServerConnection {
             execChannel.disconnect();
             session.disconnect();
             return outputBuffer.toString();
-        } catch (JSchException ex) {
-            ex.printStackTrace();
-            return null;
-        } catch (IOException ex) {
+        } catch (JSchException | IOException ex) {
             ex.printStackTrace();
             return null;
         }
     }
 }
-
-

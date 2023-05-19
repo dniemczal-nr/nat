@@ -10,6 +10,7 @@ import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import com.util.Config;
 
+import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -28,6 +29,7 @@ public class AdministrationStepDefs {
     private MainMenuPage mainMenuPage;
     private UsersPage usersPage;
     private ImportConfigurationPage importConfigurationPage;
+    private JobSchedulesPage jobSchedulesPage;
 
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
@@ -45,6 +47,20 @@ public class AdministrationStepDefs {
     public void iSelectAGroupWithNameOnTheGroupsPage(String groupName) {
         groupsPage = GroupsPage.initGroupsPage();
         groupsPage.selectGroupWithName(groupName);
+    }
+
+    @When("I click on JOB with name {string} on Job Schedules Page")
+    public void iClickOnJobWithNameOnJobSchedulesPage(String jobName) {
+        jobSchedulesPage = JobSchedulesPage.initJobSchedulesPage();
+        jobSchedulesPage.iClickOnJobWithName(jobName);
+    }
+
+    @Then("I assert that Server Name in Job Configuration is {string} on Job Schedules Page")
+    public void iAssertThatServerNameInJobConfigurationIsOnJobSchedulesPage(String serverName) {
+        jobSchedulesPage = JobSchedulesPage.initJobSchedulesPage();
+        jobSchedulesPage.changeServerNameIfIsNotCorrect(serverName);
+        assertThat(jobSchedulesPage.isServerInJobConfigurationCorrect(serverName)).isTrue();
+        jobSchedulesPage.clickCancelButton();
     }
 
     @Then("I check if groups from file {string} exist and are enabled on Groups Page")
