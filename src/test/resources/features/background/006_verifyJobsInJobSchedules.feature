@@ -1,15 +1,15 @@
 #mvn clean verify -Dcucumber.filter.tags="@VerifyJobSchedules" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Background
-@VerifyJobSchedules
+@VerifyNetRevealJobSchedules
 
-Feature: Check if jobs are properly configured in JOB Schedules
+Feature: Check if jobs are properly configured in JOB Schedules in NetReveal
 
   Background:
     Given I open NetReveal Environment
 
   @VerifyEIMAutomatedWorkflowJob
-  Scenario Outline: Check if EIMAutomatedWorkflowJob is properly configured
+  Scenario Outline: Check if EIMAutomatedWorkflowJob is properly configured in Job Schedules
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Scheduler->Job Schedules"
