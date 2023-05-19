@@ -1078,11 +1078,4 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         return true;
     }
-
-    public void underInvestigationStatusPresent() {
-        if (!underInvestigationStatus.isDisplayd()){
-            nextResultPage.click();
-            waits.wa
-        }
-    }
 }

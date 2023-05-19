@@ -757,6 +757,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@title, 'Status')]")
     private WebElement statusFilterInputField;
 
+    @FindBy(xpath = "//span[contains(@id, 'CDD__uRecomentAlertToAccept')]")
+    private WebElement recommendToAccept;
+
+    @FindBy(xpath = "//span[contains(@id, 'CDD__uRecomendAlertToReject')])")
+    private WebElement recommendToReject;
+
+    @FindBy(xpath = "//a[contains(@id, 'CloseAccept)]")
+    private WebElement closeAcceptButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'CloseReject")
+    private WebElement closeRejectButton;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -2300,6 +2312,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "ReWork":
                 keyAction(falseCaseButton);
                 break;
+            case "Recommend to Accept":
+                keyAction(recommendToAccept);
+                break;
+            case "Recommend to Reject":
+                keyAction(recommendToReject);
+                break;
+            case "Close Accept":
+                keyAction(closeAcceptButton);
+                break;
+            case "Close Reject":
+                keyAction(closeRejectButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -2654,5 +2678,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(statusFilterInputField);
         statusFilterInputField.click();
         driver.findElement(By.xpath("//a[contains(text()" + status + ")]")).click();
+    }
+
+    public void addCommentSaveAndStayOnTheAlert() {
+        waits.waitForElementToBeClickableAndClick(eimCommentField);
+        eimCommentField.clear();
+        eimCommentField.sendKeys("Autotest Comment");
+        waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
+        universalSaveButton.click();
     }
 }

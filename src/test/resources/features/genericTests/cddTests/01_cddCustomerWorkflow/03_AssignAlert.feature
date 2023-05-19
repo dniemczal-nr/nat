@@ -5,6 +5,7 @@
 @03_AssignAlert
 @AssignAlert
 @TESTAUTOAI-577
+@OOTB_CDD
 
 Feature: CDD - 003 - Customer - Assign alert to user
 
@@ -64,6 +65,9 @@ Feature: CDD - 003 - Customer - Assign alert to user
       | user  |
       | admin |
 
+
+  @AssignAlert-02
+    @003-02
   Scenario Outline: CDD - 003-2 - User can assign alert using Assign (Mass Action)
 
     When I log into NetReveal as "<user>"

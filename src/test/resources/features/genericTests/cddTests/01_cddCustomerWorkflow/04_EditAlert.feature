@@ -5,6 +5,7 @@
 @04_EditAlert
 @EditAlert
 @TESTAUTOAI-577
+@OOTB_CDD
 
 Feature: CDD - 004 - Customer - Edit alert
 

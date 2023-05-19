@@ -5,6 +5,7 @@
 @05_ReassignAlert
 @ReassignAlert
 @TESTAUTOAI-577
+@OOTB_CDD
 
 Feature: CDD - 005 - Customer - Reassign alert
 
@@ -32,6 +33,33 @@ Feature: CDD - 005 - Customer - Reassign alert
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action | Status Before       | Status After        | Reason                    |
       | Assign | Under Investigation | Under Investigation | Alert Ready For Treatment |
+    And I logout from application
+
+    Examples:
+      | user  |
+      | admin |
+
+  @Cdd
+    @ReassignMassAction
+  Scenario Outline: CDD - 006 - User can Reassign Alert (Mass Action
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    Then I assert that I am on the Watch List Manager screen on All Alerts Page
+    When I am providing and submitting a search criteria on All Alerts:
+      | field                | value      |
+      | Created Between/From | 01/01/2020 |
+      | Active/Inactive      | Active     |
+      | Type/Subtype         | CDD        |
+    Then I filter the result by "Under Investigation" status on All Alerts Page
+    Then I select first checkbox on Alert Details Page
+    And I assign alert to "wlm investigator" using Mass Action Assign on All Alerts Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I select the first not locked alert on All Alerts Page
+    When I select Audit button on the CDD Alert Details screen
+    Then I assert that Audit log contains the following data on the Alert Details Page:
+      | Action | Status Before | Status After        | Reason              |
+      | Assign | New           | Under Investigation | Under Investigation |
     And I logout from application
 
     Examples:
