@@ -11,7 +11,7 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     And I click AML Key Action button with label: "Reassign"
 
   @DNBPLATMIG-459
-  @DNBPLATMIG-2154
+    @DNBPLATMIG-2154
   Scenario Outline: [DNBPLATMIG-459][DNBPLATMIG-2154] Link to New Case
     When I select value: "Other" from dropdown list with name: "REASON_CODE"
     And I enter value: "Test assign" to text field: "COMMENT"
@@ -78,7 +78,7 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     Then I am on login page
 
     Examples:
-      | value |
+      | value              |
       | Test for treatment |
 
   @DNBPLATMIG-459
@@ -113,7 +113,7 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     Then I am on login page
 
     Examples:
-      | value |
+      | value      |
       | other test |
 
   @DNBPLATMIG-622
@@ -144,5 +144,5 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     Then I am on login page
 
     Examples:
-      | value |
+      | value      |
       | other test |
