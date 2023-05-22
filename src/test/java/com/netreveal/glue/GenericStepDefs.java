@@ -340,7 +340,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
         Actions action = new Actions(driver);
-        action.moveToElement(element).pause(5000).perform();
+        action.moveToElement(element).build().perform();
     }
 
     @When("^I run action: \"([^\"]*)\"$")
