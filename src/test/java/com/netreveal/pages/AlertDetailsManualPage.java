@@ -1862,6 +1862,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String absolutePath = file.getAbsolutePath();
         uploadInputElement.sendKeys(absolutePath);
         attachedDocumentComment.sendKeys(uniqueText);
+        clickSave();
     }
 
     public void clickLinkEmployeeToCurrentCaseIcon() {
