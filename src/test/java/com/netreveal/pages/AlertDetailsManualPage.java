@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.util.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.JavascriptExecutor;
@@ -1853,7 +1854,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String fileName = "BEAST.jpg";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File("testFiles/attachments/" + fileName + "");
+        File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
         String absolutePath = file.getAbsolutePath();
         uploadFileButton.sendKeys(absolutePath);
         attachedDocumentComment.sendKeys(uniqueText);
