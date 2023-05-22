@@ -62,7 +62,7 @@ Feature: Standard lists screen
     When I log into NetReveal as "admin"
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
-    And I send this "StandardListsTestMessage[1].txt" through NetReveal SVN directory "http://iedc1csusvnv01.csu.local/svn/norkom/NEST/Projects/nordea__upgrade/branches/testData/ConfigRepository/7.1.XX/Messages/MessagesForAutoTests"
+    And I send this "StandardListsTestMessage[1].txt" through NetReveal SVN directory "http://svn.fs.caws.local/svn/norkom/NEST/Projects/nordea__upgrade/branches/testData/ConfigRepository/7.1.XX/Messages/MessagesForAutoTests"
     Then The message gets successfully processed
     When I am on Main Menu
     And I log out
@@ -92,7 +92,7 @@ Feature: Standard lists screen
     When I log into NetReveal as "admin"
     When I am on Main Menu
     And I open menu item: "Services Manager->Send Test Message"
-    And I send this "StandardListsTestMessage[2].txt" through NetReveal SVN directory "http://iedc1csusvnv01.csu.local/svn/norkom/NEST/Projects/nordea__upgrade/branches/testData/ConfigRepository/7.1.XX/Messages/MessagesForAutoTests"
+    And I send this "StandardListsTestMessage[2].txt" through NetReveal SVN directory "http://svn.fs.caws.local/svn/norkom/NEST/Projects/nordea__upgrade/branches/testData/ConfigRepository/7.1.XX/Messages/MessagesForAutoTests"
     Then The message gets successfully processed
     When I am on Main Menu
     And I log out
