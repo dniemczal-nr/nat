@@ -1863,6 +1863,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String absoluteSystemPath = null;
         try {
             absoluteSystemPath = file.getCanonicalPath();
+            System.out.println(absoluteSystemPath + "ttttttttttttttttttttttttttttttttttttttttttttt");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
