@@ -1851,11 +1851,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToAttachFileFields() {
+        waits.waitForProcessingToFinish(processingTable);
         String fileName = "BEAST.jpg";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentName", uniqueText);
         RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
-                By.xpath("//label[contains(@name,'Attach')]/input"));
+                By.xpath("//label[contains(@name,'Attach')]//input"));
         uploadInputElement.setFileDetector(new LocalFileDetector());
         File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
         String absolutePath = file.getAbsolutePath();
