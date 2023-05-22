@@ -12,6 +12,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -1852,15 +1853,20 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToAttachFileFields() {
         waits.waitForProcessingToFinish(processingTable);
-        String fileName = "BEAST.png";
+        String fileName = "BEAST.jpg";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentName", uniqueText);
         RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
                 By.xpath("//label[contains(@name,'Attach')]//input"));
         uploadInputElement.setFileDetector(new LocalFileDetector());
         File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
-        String absolutePath = file.getAbsolutePath();
-        uploadInputElement.sendKeys(absolutePath);
+        String absoluteSystemPath = null;
+        try {
+            absoluteSystemPath = file.getCanonicalPath();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        uploadInputElement.sendKeys(absoluteSystemPath);
         attachedDocumentComment.sendKeys(uniqueText);
         clickSave();
     }
