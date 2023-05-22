@@ -71,7 +71,7 @@ Background:
         And I switch All Alerts screen view to "Watch List Manager"
         And I provide and submit a search criteria on All Alerts screen:
             | field                  | value                  |
-            | Created Between (From) | 01/01/2018d             |
+            | Created Between (From) | 01/01/2018             |
             | Alert Source           | Real Time              |
             | Type/Sub-Type          | Filtering Transactions |
             | Organization Unit      | <Org Unit>             |
