@@ -1900,8 +1900,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                         + "document.body.appendChild(input);"
                         + "return input;";
 
-        WebElement input = (WebElement) jse.executeScript(jsDropFile, target, offsetX, offsetY);
-        input.sendKeys(filePath.getAbsoluteFile().toString());
+        RemoteWebElement input = (RemoteWebElement) jse.executeScript(jsDropFile, target, offsetX, offsetY);
+        input.sendKeys(filePath.getAbsolutePath().replace("\\", "/"));
         wait.until(ExpectedConditions.stalenessOf(input));
     }
 
