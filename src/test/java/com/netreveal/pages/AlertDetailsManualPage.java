@@ -1870,9 +1870,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
                 By.xpath("//label[contains(@name,'Attach')]//input"));
         uploadInputElement.setFileDetector(new LocalFileDetector());
-        File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName
-                + ".txt");
-        String usersConfigFilePath = file.getAbsolutePath();
+        File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
+        String usersConfigFilePath = "\"" + file.getAbsolutePath() + "\"";
         uploadInputElement.sendKeys(usersConfigFilePath);
         attachedDocumentComment.sendKeys(uniqueText);
         clickSave();
