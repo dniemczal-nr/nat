@@ -1861,12 +1861,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         attachedDocumentComment.sendKeys(uniqueText);
     }
 
-    public static void dropFile(File filePath, WebElement target, int offsetX, int offsetY) {
+    public static void dropFile(File filePath, WebElement dragAndDropField, int offsetX, int offsetY) {
         if (!filePath.exists()) {
             throw new WebDriverException("File not found: " + filePath);
         }
-        System.out.println("heheheheheheheheheehe");
-        WebDriver driver = ((RemoteWebElement) target).getWrappedDriver();
+
+        RemoteWebElement target = (RemoteWebElement) dragAndDropField;
+        target.setFileDetector(new LocalFileDetector());
+        WebDriver driver = target.getWrappedDriver();
         JavascriptExecutor jse = (JavascriptExecutor) driver;
         WebDriverWait wait = new WebDriverWait(driver, 30);
 
