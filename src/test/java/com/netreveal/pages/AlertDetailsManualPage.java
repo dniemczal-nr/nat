@@ -1867,7 +1867,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         //System.out.println(absoluteSystemPath + "aaaaaaaaaaaaaaaaaaaaaaa");
         //uploadInputElement.sendKeys(absoluteSystemPath);
         scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File("./testFiles/attachments/" + fileName);
+        File file = new File("testFiles/attachments/" + fileName);
         String absolutePath = file.getAbsolutePath();
         uploadFileButton.sendKeys(absolutePath);
         attachedDocumentComment.sendKeys(uniqueText);
