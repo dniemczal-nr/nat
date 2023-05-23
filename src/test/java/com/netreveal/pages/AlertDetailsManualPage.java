@@ -1871,7 +1871,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 By.xpath("//label[contains(@name,'Attach')]//input"));
         uploadInputElement.setFileDetector(new LocalFileDetector());
         File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
-        String usersConfigFilePath = "\"" + file.getAbsolutePath() + "\"";
+        String usersConfigFilePath = file.getAbsolutePath();
         uploadInputElement.sendKeys(usersConfigFilePath);
         attachedDocumentComment.sendKeys(uniqueText);
         clickSave();
