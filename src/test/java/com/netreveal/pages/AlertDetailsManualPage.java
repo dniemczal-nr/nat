@@ -1853,7 +1853,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToAttachFileFields() {
         waits.waitForProcessingToFinish(processingTable);
-        String fileName = "test.txt";
+        String fileName = "test";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentName", uniqueText);
         RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
