@@ -12,6 +12,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -1860,7 +1861,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         uploadInputElement.setFileDetector(new LocalFileDetector());
         File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
         String absoluteSystemPath = null;
-        absoluteSystemPath = file.getPath().replace("\\", "/");
+        try {
+            absoluteSystemPath = file.getCanonicalPath().replace("\\", "/");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         System.out.println(absoluteSystemPath + "aaaaaaaaaaaaaaaaaaaaaaa");
         uploadInputElement.sendKeys(absoluteSystemPath);
         attachedDocumentComment.sendKeys(uniqueText);
