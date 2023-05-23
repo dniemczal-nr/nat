@@ -1,5 +1,6 @@
 package com.netreveal.pages;
 
+import com.util.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.JavascriptExecutor;
@@ -1866,11 +1867,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         //}
         //System.out.println(absoluteSystemPath + "aaaaaaaaaaaaaaaaaaaaaaa");
         //uploadInputElement.sendKeys(absoluteSystemPath);
-        scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File("testFiles/attachments/" + fileName);
-        String absolutePath = file.getAbsolutePath();
-        uploadFileButton.sendKeys(absolutePath);
+        RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
+                By.xpath("//label[contains(@name,'Attach')]//input"));
+        uploadInputElement.setFileDetector(new LocalFileDetector());
+        File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName
+                + ".txt");
+        String usersConfigFilePath = file.getAbsolutePath();
+        uploadInputElement.sendKeys(usersConfigFilePath);
         attachedDocumentComment.sendKeys(uniqueText);
+        clickSave();
     }
 
     public void clickLinkEmployeeToCurrentCaseIcon() {
