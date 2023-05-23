@@ -1863,9 +1863,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public static void dropFile(File filePath, WebElement target, int offsetX, int offsetY) {
         if (!filePath.exists()) {
-            throw new WebDriverException("File not found: " + filePath.toString());
+            throw new WebDriverException("File not found: " + filePath);
         }
-
+        System.out.println("heheheheheheheheheehe");
         WebDriver driver = ((RemoteWebElement) target).getWrappedDriver();
         JavascriptExecutor jse = (JavascriptExecutor) driver;
         WebDriverWait wait = new WebDriverWait(driver, 30);
