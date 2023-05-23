@@ -12,6 +12,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -1854,27 +1855,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForProcessingToFinish(processingTable);
         String fileName = "test.txt";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
-        //scenarioDataContainer.putValue("documentName", uniqueText);
-        //RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
-        //        By.xpath("//label[contains(@name,'Attach')]//input"));
-        //uploadInputElement.setFileDetector(new LocalFileDetector());
-        //File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
-        //String absoluteSystemPath = null;
-        //try {
-        //    absoluteSystemPath = file.getCanonicalPath().replace("\\", "/");
-        //} catch (IOException e) {
-        //    throw new RuntimeException(e);
-        //}
-        //System.out.println(absoluteSystemPath + "aaaaaaaaaaaaaaaaaaaaaaa");
-        //uploadInputElement.sendKeys(absoluteSystemPath);
+        scenarioDataContainer.putValue("documentName", uniqueText);
         RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
                 By.xpath("//label[contains(@name,'Attach')]//input"));
         uploadInputElement.setFileDetector(new LocalFileDetector());
         File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
-        String usersConfigFilePath = file.getAbsolutePath();
-        uploadInputElement.sendKeys(usersConfigFilePath);
-        attachedDocumentComment.sendKeys(uniqueText);
-        clickSave();
+        String absoluteSystemPath = null;
+        try {
+            absoluteSystemPath = file.getCanonicalPath().replace("\\", "/");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        uploadInputElement.sendKeys(absoluteSystemPath);
     }
 
     public void clickLinkEmployeeToCurrentCaseIcon() {
