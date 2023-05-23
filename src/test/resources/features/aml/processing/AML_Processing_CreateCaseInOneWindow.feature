@@ -1,5 +1,6 @@
 @all
 @common
+@aml
 @P2
 @OneWindowForCreateCase
 Feature: [AML][P2] Processing - Check that every basic information are include in one window "Create case" landing page

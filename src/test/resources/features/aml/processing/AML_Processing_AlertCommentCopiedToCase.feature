@@ -1,5 +1,6 @@
 @all
 @common
+@aml
 @P2
 @AlertCommentCopiedToCase
 Feature: [AML][P2] Processing - Alert comment copied to Case

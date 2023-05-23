@@ -1,5 +1,6 @@
 @all
 @common
+@aml
 @P2
 @User
 Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User

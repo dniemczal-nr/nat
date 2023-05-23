@@ -1,7 +1,9 @@
 @all
 @common
+@aml
 @P2
 @AddEntityLinks
+
 Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing - check: add Entity Links for Altinn Cases
 
   Background:

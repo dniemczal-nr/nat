@@ -1,5 +1,6 @@
 @all
 @common
+@aml
 @P2
 @ChangesOnAlert
 Feature: [AML][P2] Processing - Changes on Alert

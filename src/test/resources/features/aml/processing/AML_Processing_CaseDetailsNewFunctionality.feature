@@ -1,5 +1,6 @@
 @all
 @common
+@aml
 @P2
 @CaseDetailsNewFunctionality
 Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subject-tree, External Comment, new reasons codes, close case and add new internal document

@@ -1,5 +1,6 @@
 @all
 @common
+@aml
 @P2
 @Dashboard
 Feature: [AML][P2] Processing - Dashboard

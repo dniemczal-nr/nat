@@ -1,5 +1,6 @@
 @all
 @common
+@aml
 @P3
 @AML_Alert_Workflows
 Feature: [AML][P1] AML Alert Workflow

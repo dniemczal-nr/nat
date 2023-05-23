@@ -1,5 +1,6 @@
 @all
 @common
+@aml
 @P3
 @Transactions
 Feature: [AML][P3] Processing - More details in the Transaction Search Screen

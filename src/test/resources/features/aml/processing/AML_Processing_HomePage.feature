@@ -1,5 +1,6 @@
 @all
 @common
+@aml
 @P2
 @AMLHomePage
 Feature: [AML][P2][DNBPLATMIG-486][DNBPLATMIG-198] Processing - AML Investigator and Control AML Home Page
