@@ -309,7 +309,8 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public static void dropFileInDragAndDropField(File filePath, WebElement dragAndDropField, int offsetX, int offsetY) {
+    public static void dropFileInDragAndDropField(File filePath, WebElement dragAndDropField, int offsetX,
+                                                  int offsetY) {
         if (!filePath.exists()) {
             throw new WebDriverException("File not found: " + filePath);
         }
