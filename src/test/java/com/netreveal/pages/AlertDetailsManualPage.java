@@ -1853,21 +1853,27 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToAttachFileFields() {
         waits.waitForProcessingToFinish(processingTable);
-        String fileName = "test";
+        String fileName = "test.txt";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
-        scenarioDataContainer.putValue("documentName", uniqueText);
+        //scenarioDataContainer.putValue("documentName", uniqueText);
+        //RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
+        //        By.xpath("//label[contains(@name,'Attach')]//input"));
+        //uploadInputElement.setFileDetector(new LocalFileDetector());
+        //File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
+        //String absoluteSystemPath = null;
+        //try {
+        //    absoluteSystemPath = file.getCanonicalPath().replace("\\", "/");
+        //} catch (IOException e) {
+        //    throw new RuntimeException(e);
+        //}
+        //System.out.println(absoluteSystemPath + "aaaaaaaaaaaaaaaaaaaaaaa");
+        //uploadInputElement.sendKeys(absoluteSystemPath);
         RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
                 By.xpath("//label[contains(@name,'Attach')]//input"));
         uploadInputElement.setFileDetector(new LocalFileDetector());
         File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
-        String absoluteSystemPath = null;
-        try {
-            absoluteSystemPath = file.getCanonicalPath().replace("\\", "/");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        System.out.println(absoluteSystemPath + "aaaaaaaaaaaaaaaaaaaaaaa");
-        uploadInputElement.sendKeys(absoluteSystemPath);
+        String usersConfigFilePath = file.getAbsolutePath();
+        uploadInputElement.sendKeys(usersConfigFilePath);
         attachedDocumentComment.sendKeys(uniqueText);
         clickSave();
     }
