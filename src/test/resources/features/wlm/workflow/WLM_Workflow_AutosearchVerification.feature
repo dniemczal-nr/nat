@@ -1,15 +1,15 @@
-#@all
+@ignore
 #@wlm
 #@P3
 #@Autosearch
-#Feature: [WLM][P3] User autosearch after run of particular actions
+Feature: [WLM][P3] User autosearch after run of particular actions
 #
-#  Background:
-#    Given I open environment
+  Background:
+    Given I open environment
 #
-#  @DNBPLATMIG-290
-#  Scenario: Test for autosearch on Home Page
-#    When I log into application by login: "admin" and password: "password"
+  @DNBPLATMIG-290
+  Scenario: Test for autosearch on Home Page
+    When I log into application by login: "admin" and password: "password"
 #    And I select menu option: "Administration->Authentication->Create User" to call screen
 #    And I enter value: "dualcontrol_autosearch_at_1" to text field: "LOGIN"
 #    And I enter value: "Password1" to text field: "PASSWORD"
@@ -28,7 +28,7 @@
 #    Then I log into application by login: "dualcontrol_autosearch_at_1" and password: "Password1"
 #    And I wait here for: "5" seconds
 ##    And I see at least: "1" rows in section name: "WLM Payments"
-#    And I logout from application
+    And I logout from application
 #
 ##  @DNBPLATMIG-290
 ##  Scenario: Test for autosearch after Reassign for Investigation and Dual Control

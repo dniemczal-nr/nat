@@ -103,7 +103,7 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     Then I see value: "<value>" in field: "cell_EIM_AuditComment" in row: "1" in section id: "EIM_AlertAuditLogResults"
     And I see value: "Other" in field: "cell_EIM_AuditReason" in row: "1" in section id: "EIM_AlertAuditLogResults"
     And I click on link with text: "Alert Details"
-    When I run test for following jira stories: "DNBPLATMIG-622"
+    When I run test for following jira stories: "DNBPLATMIG-5115"
     And I click icon button with hint: "Create New Case"
     Then I see value: "New Case" in text field: "CASE_NAME"
     When I enter value: "text" to text field: "CASE_NARRATIVE"
@@ -139,8 +139,10 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     And I see value: "Re-assign in absence" in field: "cell_EIM_AuditReason" in row: "1" in section id: "EIM_AlertAuditLogResults"
     And I click on link with text: "Alert Details"
     And I create new Case from Alert by one click with type: "AML - Manual"
+    And I run test for following jira stories: "DNBPLATMIG-5115"
     Then I see value: "Re-assign in absence test" in field: "CASE_NARRATIVE"
-    When I logout from application
+    When I clear step specific jiras
+    And I logout from application
     Then I am on login page
 
     Examples:
