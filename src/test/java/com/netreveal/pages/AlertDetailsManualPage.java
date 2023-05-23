@@ -1867,7 +1867,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
 
         RemoteWebElement target = (RemoteWebElement) dragAndDropField;
-        target.setFileDetector(new LocalFileDetector());
         WebDriver driver = target.getWrappedDriver();
         JavascriptExecutor jse = (JavascriptExecutor) driver;
         WebDriverWait wait = new WebDriverWait(driver, 30);
