@@ -1860,7 +1860,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         uploadInputElement.setFileDetector(new LocalFileDetector());
         File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
         String absoluteSystemPath = null;
-        absoluteSystemPath = file.getAbsolutePath().replace("\\", "/");
+        absoluteSystemPath = file.getPath().replace("\\", "/");
+        System.out.println(absoluteSystemPath + "aaaaaaaaaaaaaaaaaaaaaaa");
         uploadInputElement.sendKeys(absoluteSystemPath);
         attachedDocumentComment.sendKeys(uniqueText);
         clickSave();
