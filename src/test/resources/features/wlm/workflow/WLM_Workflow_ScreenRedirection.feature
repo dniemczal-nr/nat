@@ -36,7 +36,7 @@ Feature: [WLM][P3] Screen redirection after particular actions
 ##    And I run Release action with reason ""
 ##    And I see page with title: "Home page"
     And I logout from application
-#    Then I am on login page
+    Then I am on login page
 #
 ##  @DNBPLATMIG-34
 ##  Scenario:  Screen redirection after Release action
