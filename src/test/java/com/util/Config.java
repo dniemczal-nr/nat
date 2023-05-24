@@ -102,6 +102,10 @@ public class Config {
         return sBeastUsersTestFilesFolderPath;
     }
 
+    public static String getBeastAttachmentsTestFilesFolderPath() {
+        return sBeastAttachmentsTestFilesFolderPath;
+    }
+
     public static String getProjectName() {
         return getProperty(sProjectName, false);
     }

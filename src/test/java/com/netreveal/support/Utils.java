@@ -10,7 +10,11 @@ import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
@@ -303,6 +307,51 @@ public class Utils extends BasePage<Utils> {
                 loopAgain = false;
             }
         }
+    }
+
+    public static void dropFileInDragAndDropField(File filePath, WebElement dragAndDropField, int offsetX,
+                                                  int offsetY) {
+        if (!filePath.exists()) {
+            throw new WebDriverException("File not found: " + filePath);
+        }
+
+        RemoteWebElement target = (RemoteWebElement) dragAndDropField;
+        WebDriver driver = target.getWrappedDriver();
+        JavascriptExecutor jse = (JavascriptExecutor) driver;
+        WebDriverWait wait = new WebDriverWait(driver, 30);
+
+        String jsDropFile =
+                "var target = arguments[0],"
+                        + " offsetX = arguments[1],"
+                        + " offsetY = arguments[2],"
+                        + " document = target.ownerDocument || document,"
+                        + " window = document.defaultView || window;"
+                        + ""
+                        + "var input = document.createElement('INPUT');"
+                        + "input.type = 'file';"
+                        + "input.style.display = 'none';"
+                        + "input.onchange = function () {"
+                        + " var rect = target.getBoundingClientRect(),"
+                        + " x = rect.left + (offsetX || (rect.width >> 1)),"
+                        + " y = rect.top + (offsetY || (rect.height >> 1)),"
+                        + " dataTransfer = { files: this.files };"
+                        + ""
+                        + " ['dragenter', 'dragover', 'drop'].forEach(function (name) {"
+                        + " var evt = document.createEvent('MouseEvent');"
+                        + " evt.initMouseEvent(name, !0, !0, window, 0, 0, 0, x, y, !1, !1, !1, !1, 0, null);"
+                        + " evt.dataTransfer = dataTransfer;"
+                        + " target.dispatchEvent(evt);"
+                        + " });"
+                        + ""
+                        + " setTimeout(function () { document.body.removeChild(input); }, 25);"
+                        + "};"
+                        + "document.body.appendChild(input);"
+                        + "return input;";
+
+        RemoteWebElement input = (RemoteWebElement) jse.executeScript(jsDropFile, target, offsetX, offsetY);
+        input.setFileDetector(new LocalFileDetector());
+        input.sendKeys(filePath.getAbsolutePath().replace("\\", "/"));
+        wait.until(ExpectedConditions.stalenessOf(input));
     }
 
     public boolean isElementPresent(By by) {

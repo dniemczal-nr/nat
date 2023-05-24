@@ -1,9 +1,8 @@
 package com.netreveal.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.ElementClickInterceptedException;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
+import com.netreveal.support.Utils;
+import com.util.Config;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebElement;
@@ -487,7 +486,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Current Case')]")
     private WebElement linkToCurrentCaseKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Link to Existing Case')]")
+    @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Link to Existing Case')]")
     private WebElement linkToExistingCaseKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Link to New Case')]")
@@ -715,7 +714,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id, 'CloseCase')]")
     private WebElement closeCaseButton;
 
-    @FindBy(xpath = "//span[contains(@id, 'ReOpen')]")
+    @FindBy(xpath = "//span[contains(@id, 'Reopen')]")
     private WebElement reopenCaseButton;
 
     @FindBy(xpath = "//span[contains(@id, 'False')]")
@@ -1850,12 +1849,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToAttachFileFields() {
+        waits.waitForProcessingToFinish(processingTable);
         String fileName = "BEAST.jpg";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File("testFiles/attachments/" + fileName + "");
-        String absolutePath = file.getAbsolutePath();
-        uploadFileButton.sendKeys(absolutePath);
+        File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
+
+        WebElement droparea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
+        Utils.dropFileInDragAndDropField(file, droparea, 0, 0);
         attachedDocumentComment.sendKeys(uniqueText);
     }
 
