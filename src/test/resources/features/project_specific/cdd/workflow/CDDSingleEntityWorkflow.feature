@@ -2,6 +2,7 @@
 #
 @all
 @common
+@cdd_odd
 @P1
 @CDDWorkflow_SingleEntity
 Feature: [BASE][P1] CDD Workflow

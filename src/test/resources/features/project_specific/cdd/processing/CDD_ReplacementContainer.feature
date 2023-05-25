@@ -1,5 +1,6 @@
 @all
 @common
+@cdd_odd
 @P1
 @CDD_ReplacementContainer
 Feature: [CDD][P1][DNBPLATMIG-2463] Processing - Replacement Container

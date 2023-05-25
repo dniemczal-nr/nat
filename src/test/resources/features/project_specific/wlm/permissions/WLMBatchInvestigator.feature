@@ -1,5 +1,6 @@
 @all
 @common
+@wlm
 @P1
 @WLMBatchInvestigator
 Feature: [BASE][P1] WLM Batch Investigator

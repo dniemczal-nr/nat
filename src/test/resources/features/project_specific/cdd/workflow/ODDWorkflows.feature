@@ -1,5 +1,6 @@
 @all
 @common
+@cdd_odd
 @P1
 @ODD_Workflows
 Feature: [BASE][P1] ODD Workflow

@@ -1,5 +1,6 @@
 @all
 @common
+@cdd_odd
 @P2
 @CDDCaseWorkflows
 Feature: [CDD][P2] CDD Case Workflow

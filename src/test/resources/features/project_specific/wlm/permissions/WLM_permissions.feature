@@ -1,5 +1,6 @@
 @all
 @wlm_batch
+@wlm
 @P2
 @WLMPermissions
 Feature: [WLM_BATCH][P2][DNBPLATMIG-2883] WLM Permissions

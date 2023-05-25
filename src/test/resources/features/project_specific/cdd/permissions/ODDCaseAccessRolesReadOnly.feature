@@ -1,5 +1,6 @@
 @all
 @common
+@cdd_odd
 @P1
 @ODDCaseReadOnly
 Feature: [BASE][P1] ODD Case Read Only

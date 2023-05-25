@@ -1,5 +1,6 @@
 @all
 @common
+@cdd_odd
 @P1
 @ODDAccessRoles
 Feature: [BASE][P1] ODD Access Roles

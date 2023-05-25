@@ -1,5 +1,6 @@
 @all
 @common
+@cdd_odd
 @P1
 @CDDWorkflow_Case
 Feature: [BASE][P1] CDD Workflow

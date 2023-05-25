@@ -1,5 +1,6 @@
 @all
 @common
+@wlm
 @P2
 @WLMBatch_Exclusions
 Feature: [WLM_BATCH][P2] WLM Batch - Exclusions

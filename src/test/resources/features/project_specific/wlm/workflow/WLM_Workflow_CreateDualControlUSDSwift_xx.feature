@@ -1,5 +1,6 @@
 @all
 @common
+@wlm
 @P2
 @WLM_CreateDualControlUSDSwift_xx
 Feature: [WLM][P2][DNBPLATMIG-4549] Workflow - Create dual control for usd payments mt103 within swift_xx (workflow changes)

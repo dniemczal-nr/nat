@@ -2,6 +2,7 @@
 
 @all
 @wlm_batch
+@wlm
 @P1
 @WLMWorkflowAction
 Feature: [WLM_BATCH][P1] WLM Workflow

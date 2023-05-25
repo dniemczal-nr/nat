@@ -1,5 +1,6 @@
 @all
 @wlm_batch
+@wlm
 @P1
 @WLMWorkflowAction2
 Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow

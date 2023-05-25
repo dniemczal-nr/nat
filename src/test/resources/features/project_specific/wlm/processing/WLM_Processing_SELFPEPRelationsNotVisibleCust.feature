@@ -1,5 +1,6 @@
 @all
 @common
+@wlm
 @P2
 @WLM_SELFPEPRelationsCust
 Feature: [WLM][P2][DNBPLATMIG-4325] Processing - SELFPEP Relations not visible on Customer details
