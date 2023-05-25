@@ -25,7 +25,7 @@ Feature: WLM - S&P - 011 - Alert - Link To Existing Case action
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "<status>" on Alert Details Page
     When I hove over Key Actions button
-    And I select key action "Link to Existing Case" on Alert Details Page
+    And I select key action "Link to Existing Casee" on Alert Details Page
     And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Linked" on Alert Details Page
 
