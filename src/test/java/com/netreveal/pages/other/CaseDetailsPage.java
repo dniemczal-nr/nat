@@ -1815,6 +1815,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isCorrectAssociatedPartyOccupationPresent() {
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
