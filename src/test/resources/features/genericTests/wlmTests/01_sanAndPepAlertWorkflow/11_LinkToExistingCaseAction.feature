@@ -32,6 +32,6 @@ Feature: WLM - S&P - 011 - Alert - Link To Existing Case action
     Examples:
       | user  | status    | reason               |
       | admin | Suspected | Regrouping of Alerts |
-#      | admin | Suspected | Doubt Present        |
-#      | admin | Reopened  | Regrouping of Alerts |
-#      | admin | Reopened  | Doubt Present        |
+      | admin | Suspected | Doubt Present        |
+      | admin | Reopened  | Regrouping of Alerts |
+      | admin | Reopened  | Doubt Present        |
