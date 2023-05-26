@@ -740,7 +740,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isRememberedDocumentPresent() {
         String path = "//td[contains(@class,'CaseAttachedFile')]//textarea[contains(@name,'DESCRIPTION')"
-            + "and contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]";
+                + "and contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
