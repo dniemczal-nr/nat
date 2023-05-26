@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @TransactionScreen
 Feature: [BAU][P2][DNBPLATMIG-1078] Transaction Screen

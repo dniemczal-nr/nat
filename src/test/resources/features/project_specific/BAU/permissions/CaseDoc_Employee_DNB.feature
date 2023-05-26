@@ -1,5 +1,4 @@
 @ignore
-@common
 @P2
 @CaseDocEmployeeBAU
 Feature: [BAU][P2] CaseDoc_Employee-DNB

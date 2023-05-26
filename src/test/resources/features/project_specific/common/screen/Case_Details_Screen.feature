@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @CaseDetailsScreen
 Feature: [BASE][P2] Admin Permissions

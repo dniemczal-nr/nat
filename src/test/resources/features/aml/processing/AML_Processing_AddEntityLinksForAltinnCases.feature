@@ -1,5 +1,4 @@
 @all
-@common
 @aml
 @P2
 @AddEntityLinks

@@ -1,5 +1,4 @@
 @ignore
-@common
 @P2
 @WatchlistManager
 Feature: [BASE][P2] Watchlist Manager

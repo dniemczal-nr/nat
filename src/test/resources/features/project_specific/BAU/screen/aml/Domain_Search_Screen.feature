@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @DomainsBAU
 Feature: [BAU][P2] Domains Search Details

@@ -1,5 +1,5 @@
 @all
-@common
+@bau
 @P2
 @AlertWorkflowsBAU
 Feature: [BAU][P2] Alert Workflow

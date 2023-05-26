@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @CaseScreenActiveInactiveStatuses
 Feature: [BAU][P2][DNBES-16] Case Screen

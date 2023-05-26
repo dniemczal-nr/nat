@@ -1,6 +1,6 @@
 @REVIEW_ME
 @all
-@wlm
+#@wlm
 @P3
 @HomePage
 Feature: [WLM][P3] Home page configuration

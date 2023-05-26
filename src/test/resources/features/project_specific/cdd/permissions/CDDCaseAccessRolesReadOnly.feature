@@ -1,5 +1,4 @@
 @all
-@common
 @cdd_odd
 @P1
 @CDDCaseAccessRolesReadOnly

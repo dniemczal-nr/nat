@@ -1,4 +1,5 @@
 @all
+@screen
 @wlm_batch
 @P2
 @WLMCaseDetails

@@ -1,5 +1,4 @@
 @all
-@common
 @wlm
 @P2
 @WLM_ReadOnlyCanChangeRiskInPEPAlerts

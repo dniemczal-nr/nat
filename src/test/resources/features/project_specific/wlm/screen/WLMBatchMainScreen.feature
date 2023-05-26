@@ -1,5 +1,6 @@
 #mvn clean test -Denv="http://iedc1nkmdevv0624:9081/netreveal/login.do" -DbuildNo="-1"  -Dtags="@ReadOnlyPermissionCDD_ODD" -DappVersion="7.7" -Dworkspace="" -DgridURL=http://iedc1nkmdevv0694:4445/wd/hub -Dbrowser=Chrome -DprojectName="framework"
 @all
+@screen
 @wlm_batch
 @P2
 @WLMBatch_MainAlertScreen

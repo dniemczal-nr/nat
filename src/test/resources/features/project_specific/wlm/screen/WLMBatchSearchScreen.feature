@@ -1,6 +1,7 @@
 #mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
-#
+
 @all
+@screen
 @wlm_batch
 @P2
 @WLMBatch_SearchAlertScreen

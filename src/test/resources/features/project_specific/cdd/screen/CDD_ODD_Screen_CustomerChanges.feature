@@ -1,5 +1,5 @@
 @all
-@cdd_odd
+@screen
 @P2
 @CDD_ODD_AlertDetails
 Feature: [CDD_ODD][P2] CDD_ODD - Customer changes

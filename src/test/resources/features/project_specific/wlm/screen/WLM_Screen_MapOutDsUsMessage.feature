@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P1
 @WLM_MapOutDsUsMessage
 

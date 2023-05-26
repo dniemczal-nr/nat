@@ -1,5 +1,5 @@
 @all
-@common
+@casesMigration
 @P2
 @CM_AssignNotPossibleFor65Cust
 Feature: [CASESMIGRATION][P2][DNBPLATMIG-4330] Screen - Assign the selected alert for Case Owner' should be not possible to perform on migrated cases

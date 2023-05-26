@@ -1,8 +1,8 @@
 @all
-@common
 @aml
 @P2
 @AMLPermisions
+
 Feature: [AML][P2][DNBPLATMIG-2468] Permission - AML Permission for workflows in Home Page
 
   Background:

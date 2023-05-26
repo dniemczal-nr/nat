@@ -1,5 +1,5 @@
 @ignore
-@common
+@bau
 @P2
 @MinorGroupProcessingBAU
 Feature: [BAU][P2][DNBES-186] Minor Group Upload files

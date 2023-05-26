@@ -1,5 +1,4 @@
 @all
-@common
 @wlm
 @P1
 @WriteAccessAlertPermissionWLM

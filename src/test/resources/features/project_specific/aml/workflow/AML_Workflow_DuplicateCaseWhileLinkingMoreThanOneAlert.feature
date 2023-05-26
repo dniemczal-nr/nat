@@ -1,5 +1,4 @@
 @ignore
-@common
 @P1
 @UNDONE
 @AML_DuplicateCaseWhileLinkingMoreThanOneAlert

@@ -1,5 +1,5 @@
 @ignore
-@common
+#@common
 @P2
 @AltinnAttachBigFile
 Feature: [CASE][P2][DNBPLATMIG-1651] Altinn Attach big file to Case

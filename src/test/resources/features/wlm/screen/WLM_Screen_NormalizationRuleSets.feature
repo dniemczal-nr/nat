@@ -1,5 +1,5 @@
 @all
-@wlm
+@screen
 @P3
 @NormalizationRuleSets
 Feature: [WLM][P3][DNBPLATMIG-607] Normalization Rule Sets

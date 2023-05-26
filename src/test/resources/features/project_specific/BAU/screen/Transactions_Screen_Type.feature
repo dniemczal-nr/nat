@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @TransactionTypeBAU
 Feature: [BAU][P2] Transaction Type

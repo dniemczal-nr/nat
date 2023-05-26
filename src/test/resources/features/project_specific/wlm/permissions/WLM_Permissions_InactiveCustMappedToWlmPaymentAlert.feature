@@ -1,6 +1,5 @@
 @ignore
 @UNDONE
-@common
 @P1
 @WLM_InactiveCustMappedToWlmPaymentAlert
 

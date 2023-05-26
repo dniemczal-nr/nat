@@ -1,5 +1,5 @@
 @all
-@wlm
+@screen
 @P3
 @ScreenConfiguration
 Feature: [WLM][P3][DNBPLATMIG-198] General alert screen search configuration

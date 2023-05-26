@@ -1,5 +1,5 @@
 @all
-@common
+@bau
 @P2
 @CaseWorkflowsBAU
 Feature: [BAU][P2] Case Workflow

@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @AlertScreenDetailsBAU
 Feature: [BAU][P2] Alert Screen Details

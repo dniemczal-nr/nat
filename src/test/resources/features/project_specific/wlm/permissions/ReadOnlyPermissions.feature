@@ -1,6 +1,5 @@
 #mvn clean test -Dcucumber.filter.tags=@all and not @ignore -DreuseBrowser=true -Denv=http://iedc1nkmdevv0624:9081/netreveal/loginPerform.do -DgridURL=http://iedc1nkmdevv0694:4444/wd/hub -Dbrowser=Chrome -Dworkspace=/var/jenkins_home/workspace/AT_RunBAETests -DprojectName=DNB_UPGRADE_LOT3 -Dthreads=3 -Dmaximise=true -Dresolution=1920x1080 -DbuildNo=395 -DappVersion=7.7
 @all
-@common
 @wlm
 @P1
 @ReadOnlyPermissionWLM

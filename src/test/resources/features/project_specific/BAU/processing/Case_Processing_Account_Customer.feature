@@ -1,5 +1,5 @@
 @all
-@common
+@bau
 @P2
 @CaseProcessingCustomerAccountBAU
 Feature: [BAU][P2][DNBES-88] Case Processing Customer Account

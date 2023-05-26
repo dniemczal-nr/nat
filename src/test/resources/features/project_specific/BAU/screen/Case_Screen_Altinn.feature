@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @CaseAltinnBAU
 Feature: [BAU][P2] Case Altinn

@@ -1,5 +1,4 @@
 @all
-@common
 @cdd_odd
 @P2
 @CDD_PerformedBy

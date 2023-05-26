@@ -1,7 +1,6 @@
 #mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
 #
 @all
-@odd
 @cdd_odd
 @P1
 @ODD_SingleAEntityWorkflows

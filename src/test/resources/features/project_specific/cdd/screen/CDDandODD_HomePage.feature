@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @CDDODD_HomePage
 Feature: [CDD][P2] CDD_ODD Home Page

@@ -1,5 +1,5 @@
 @all
-@common
+@casesMigration
 @P2
 @CM_AddPostSubmissionDataScreen
 Feature: [CASESMIGRATION][P2][DNBPLATMIG-4424][DNBPLATMIG-4603] Screen - Add Post Submission Data screen - the current list of Decision Okokrim should be displayed

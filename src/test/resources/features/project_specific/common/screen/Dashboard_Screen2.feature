@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @DashboardScreen
 Feature: [Dashboard][P2] Dashboard Screen

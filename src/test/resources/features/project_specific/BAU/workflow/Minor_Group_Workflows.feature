@@ -1,5 +1,5 @@
 @all
-@common
+@bau
 @P2
 @MinorGroupWorkflowsBAU
 Feature: [BAU][P2][DNBES-259] Minor Group Workflow

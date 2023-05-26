@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @Common_RemoveRoleFieldFromCust
 Feature: [Common][P2][DNBPLATMIG-4486] Screen - Remove 'Roles' field from Customer Full View Screen

@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @SearchScreenDetailsBAU
 Feature: [BAU][P2] Search Screen Details

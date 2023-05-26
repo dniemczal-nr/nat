@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P3
 @Common_AddHyperlinkCDDRisk
 Feature: [Common][P3][DNBPLATMIG-4295] Screen - Add hyperlink CDD risk functionality on 'Company Overview' and 'Biographical Summary' page tab

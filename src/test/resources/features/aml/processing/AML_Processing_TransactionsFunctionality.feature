@@ -1,5 +1,4 @@
 @all
-@common
 @aml
 @P3
 @Transactions

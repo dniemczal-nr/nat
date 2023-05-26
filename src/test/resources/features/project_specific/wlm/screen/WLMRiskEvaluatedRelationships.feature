@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P1
 @WLMRiskEvaluatedRelationships
 Feature: [WLM_BATCH][P1][DNBPLATMIG-2161][DNBPLATMIG-2722] WLM Batch - Exclusions

@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @WLM_DisplayISO20022
 Feature: [WLM][P2][DNBPLATMIG-3923] Screen - Display ISO20022 Message Details on the screen

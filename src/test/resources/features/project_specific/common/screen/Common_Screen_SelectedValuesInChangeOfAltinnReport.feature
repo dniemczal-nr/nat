@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @Common_SelectedValuesInChangeOfAltinnReport
 

@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P1
 @WLMScreenHistoricalAlerts
 Feature: [WLM][P2] WLM Screen

@@ -1,5 +1,4 @@
 @all
-@common
 @aml
 @P1
 @SubmitToAltinn

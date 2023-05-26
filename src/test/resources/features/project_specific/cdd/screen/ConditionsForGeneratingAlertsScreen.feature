@@ -1,5 +1,5 @@
 @all
-@cdd
+@screen
 @P1
 @ConditionsForGeneratingAlertsScreen
 Feature: [CDD][P1][DNBPLATMIG-1186] Test Cases for Conditions for Generating Alerts screen

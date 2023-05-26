@@ -1,5 +1,5 @@
 @all
-@common
+@bau
 @P2
 @Groups_RolesBAU
 Feature: [BAU][P2] Groups and Roles Details

@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @CaseScreenDetailsBAU
 Feature: [BAU][P2] Case Screen Details

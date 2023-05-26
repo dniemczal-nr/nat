@@ -1,5 +1,5 @@
 @all
-@common
+@casesMigration
 @P2
 @CM_CreateNewRelatedCasesTab
 Feature: [CASESMIGRATION][P2][DNBPLATMIG-4110] Screen - Create new "related cases" tab in case migration cases
