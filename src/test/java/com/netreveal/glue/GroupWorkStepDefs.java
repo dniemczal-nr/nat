@@ -1498,7 +1498,6 @@ public class GroupWorkStepDefs {
     @When("^I attach document on Case Details Page$")
     public void iAttachDocumentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickAttachFileButton();
         caseDetailsPage.fillRequiredToAttachFileFields();
         caseDetailsPage.clickSave();
     }

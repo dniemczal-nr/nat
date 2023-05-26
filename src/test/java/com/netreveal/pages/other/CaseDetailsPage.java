@@ -1,7 +1,9 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Utils;
 import com.netreveal.support.pages.CaseDetails;
+import com.util.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -26,6 +28,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//a[contains(text(), 'Key Actions')]")
     private WebElement statusLabel;
+
+    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
+    private WebElement attachedDocumentComment;
 
     @FindBy(xpath = "//a[contains(@title,'Refresh')]")
     private WebElement refreshButton;
@@ -771,13 +776,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToAttachFileFields() {
+        waits.waitForProcessingToFinish(processingTable);
         String fileName = "BEAST.jpg";
-        scenarioDataContainer.putValue("documentName", fileName);
-        File file = new File("testFiles/attachments/" + fileName + "");
-        String absolutePath = file.getAbsolutePath();
-        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
-        ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-        addFile.sendKeys(absolutePath);
+        String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
+        scenarioDataContainer.putValue("documentName", uniqueText);
+        File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
+
+        WebElement droparea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
+        Utils.dropFileInDragAndDropField(file, droparea, 0, 0);
+        attachedDocumentComment.sendKeys(uniqueText);
     }
 
     public void clickContinue() {
