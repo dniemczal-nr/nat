@@ -514,8 +514,8 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.clickSaveInformationButton();
     }
 
-    @When("^I update Associated Information about Occupation Details on Associated Party Details Page$")
-    public void iUpdateAssociatedInformationAboutOccupationDetailsOnAssociatedPartyDetailsPage() {
+    @When("^I update Associated Information about Occupation Details and remember it on Associated Party Details Page$")
+    public void iUpdateAssociatedInformationAboutOccupationDetailsAndRememberItOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.updateOccupationField();
         associatedPartyDetailsPage.clickSaveAssociatedPartyInformationButton();

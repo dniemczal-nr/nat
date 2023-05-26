@@ -22,8 +22,8 @@ Feature: WLM - TF - 021 - Alert - Add Note
       | Type/Sub-Type   | Transaction Filtering |
       | Active/Inactive | Active                |
     And I select the first not locked alert on All Alerts Page
-    And I navigate to "Notes" tab on WLM SL Alert Details Page
-    And I add a note on WLM Batch Alert Details Page
+    And I navigate to "Notes" tab on TF Alert Details Page
+    And I add a note on TF Alert Details Page
     Then I assert that new Note is created on Alert Details Page
 
     Examples:

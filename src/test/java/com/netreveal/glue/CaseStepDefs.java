@@ -650,8 +650,8 @@ public class CaseStepDefs {
         caseDetailsPage.clickSend();
     }
 
-    @When("^I attach document if there is no documents attached on Case Details Page$")
-    public void iAttachDocumentIfThereIsNoDocumentsAttachedOnCaseDetailsPage() {
+    @When("^I attach document if there is no document attached on Case Details Page$")
+    public void iAttachDocumentIfThereIsNoDocumentAttachedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.attachDocumentIfThereIsNoDocumentsAdded();
     }

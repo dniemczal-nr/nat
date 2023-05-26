@@ -1,13 +1,13 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Utils;
 import com.netreveal.support.pages.CaseDetails;
+import com.util.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.remote.LocalFileDetector;
-import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -26,6 +26,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//a[contains(text(), 'Key Actions')]")
     private WebElement statusLabel;
+
+    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
+    private WebElement attachedDocumentComment;
 
     @FindBy(xpath = "//a[contains(@title,'Refresh')]")
     private WebElement refreshButton;
@@ -495,6 +498,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//td[contains(text(),'Edit Case')]")
     private WebElement editCaseActionRecord;
 
+    @FindBy(xpath = "//a[contains(@class,'disabled')]//span[contains(text(),'Next Page')]")
+    private WebElement disabledNextPageButton;
+
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
@@ -732,9 +738,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
     }
 
-    public boolean isRememberedDocumentPresent() {
-        String path = "//td[contains(@class,'CaseAttachedFile_DocumentName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]";
+    public boolean isRememberedDocumentPresentOnCasePage() {
+        String path = "//td[contains(@class,'CaseAttachedFile')]//textarea[contains(@name,'DESCRIPTION')"
+                + "and contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -768,13 +774,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToAttachFileFields() {
+        waits.waitForProcessingToFinish(processingTable);
         String fileName = "BEAST.jpg";
-        scenarioDataContainer.putValue("documentName", fileName);
-        File file = new File("testFiles/attachments/" + fileName + "");
-        String absolutePath = file.getAbsolutePath();
-        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
-        ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-        addFile.sendKeys(absolutePath);
+        String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
+        scenarioDataContainer.putValue("documentComment", uniqueText);
+        File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
+
+        WebElement droparea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
+        Utils.dropFileInDragAndDropField(file, droparea, 0, 0);
+        attachedDocumentComment.sendKeys(uniqueText);
     }
 
     public void clickContinue() {
@@ -827,42 +835,27 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isRememberedAssociatedPartyPresent() {
         waits.waitForProcessingToFinish(processingTable);
-        waits.waitForElementVisibility(associatedPartySection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
-            return false;
-        } else {
-            String associatedPartyName = scenarioDataContainer.getValue("associatedPartyName");
-            String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                    + associatedPartyName + "')]";
-            waits.waitForElementVisibility(firstEntitiesRow);
-            boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
-            if (!isNextPagePresent) {
-                return utils.isElementPresent(By.xpath(path));
-            } else {
-                while (isNextPagePresent) {
-                    waits.waitForProcessingToFinish(processingTable);
-                    try {
-                        Thread.sleep(2000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                    if (utils.isElementPresent(By.xpath(path))) {
-                        return utils.isElementPresent(By.xpath(path));
-                    }
-                    if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
-                        try {
-                            nextPageButton.click();
-                            Thread.sleep(2000);
-                            waits.waitForProcessingToFinish(processingTable);
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                    isNextPagePresent = utils.isElementPresent(nextPageButton);
-                }
-            }
-            return utils.isElementPresent(By.xpath(path));
+        String associatedPartyName = scenarioDataContainer.getValue("associatedPartyName");
+        return isAssociatedPartyPresentOnPage(associatedPartyName);
+    }
+
+    public boolean isAssociatedPartyPresentOnPage(String associatedPartyName) {
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + associatedPartyName + "')]";
+        boolean isPresent = utils.isElementPresent(By.xpath(path));
+        while (!isPresent && goToNextPageIfExists()) {
+            waits.waitForElementVisibility(getHeader());
+            isPresent = utils.isElementPresent(By.xpath(path));
         }
+        return isPresent;
+    }
+
+    public boolean goToNextPageIfExists() {
+        boolean disabledNextPageButtonNotExists = !utils.isElementPresent(disabledNextPageButton);
+        if (disabledNextPageButtonNotExists) {
+            nextPageButton.click();
+        }
+        return disabledNextPageButtonNotExists;
     }
 
     public void clickPersonIconToAddAssociatedParty(String option) {
@@ -1815,6 +1808,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isCorrectAssociatedPartyOccupationPresent() {
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }

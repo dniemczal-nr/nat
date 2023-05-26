@@ -741,8 +741,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void getAlertIdFromMainContent() {
         waits.waitForElementVisibility(getHeader());
         String alertId = alertIdentifier.getAttribute("value");
-        Thread currentThread = Thread.currentThread();
-        scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
+        scenarioDataContainer.putValue("alertId", alertId);
     }
 
     public void comeBackToAllAlertsPage() {
@@ -1209,7 +1208,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(universalSaveButton);
     }
 
-    public void clickUniversalWlmBatchSaveButton() {
+    public void clickUniversalTfSaveButton() {
         waits.waitForElementToBeClickableAndClick(universalWlmBatchSaveButton);
     }
 
@@ -1811,32 +1810,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(firstWlmSlDeleteTrashIcon);
     }
 
-    public boolean isRememberedDocumentPresent() {
-        waits.waitForElementVisibility(alertStatus);
+    public boolean isRememberedDocumentPresentOnAlertPage() {
         waits.waitForProcessingToFinish(processingTable);
-        By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]");
-        return utils.isElementPresent(locator);
-    }
-
-    public boolean isRememberedWlmBatchDocumentPresent() {
         waits.waitForElementVisibility(alertStatus);
-        By locator = By.xpath("//td[contains(@class,'escription')]/span[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]");
-        return utils.isElementPresent(locator);
-    }
-
-    public boolean isRememberedWlmSlDocumentPresent() {
-        waits.waitForElementVisibility(alertStatus);
-        By locator = By.xpath("//td[contains(@class,'WLM_AttachedFiles')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]");
-        return utils.isElementPresent(locator);
-    }
-
-    public boolean isRememberedWlmDocumentPresent() {
-        waits.waitForElementVisibility(alertStatus);
-        By locator = By.xpath("//td[contains(@class,'AlertAttachedFile_DocumentName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]");
+        By locator = By.xpath("//td[contains(@class,'documentDescription')]//span[contains(text(),'"
+                + scenarioDataContainer.getValue("documentComment")
+                + "')] | //td[contains(@class,'AttachedFile_Comment') and contains(text(),'"
+                + scenarioDataContainer.getValue("documentComment") + "')]");
         return utils.isElementPresent(locator);
     }
 
@@ -1852,7 +1832,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForProcessingToFinish(processingTable);
         String fileName = "BEAST.jpg";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
-        scenarioDataContainer.putValue("documentName", uniqueText);
+        scenarioDataContainer.putValue("documentComment", uniqueText);
         File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
 
         WebElement droparea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
