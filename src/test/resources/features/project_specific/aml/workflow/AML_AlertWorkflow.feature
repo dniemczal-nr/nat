@@ -98,7 +98,6 @@ Feature: [AML][P1] AML Alert Workflow
   Scenario: [AC S4][DNBPLATMIG-3328] The closed date on external alerts is missing
     When I log into application by login: "admin" and password: "password"
     And I go to any active alert with type: "AML - External" and status: "New"
-    And I select value: "DATE_TIME" from "SELECT_CURRENT_DATE" where "1=1"
     Then I do not see value: "[DATE_TIME]" in field: "CLOSED_ON"
     And I click AML Key Action button with label: "Close"
     And I select first value from dropdown list with name: "REASON_CODE"

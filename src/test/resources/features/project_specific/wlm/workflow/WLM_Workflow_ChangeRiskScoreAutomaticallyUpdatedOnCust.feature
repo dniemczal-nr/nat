@@ -13,7 +13,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
   @DNBPLATMIG-4297_Prerequirements
   Scenario Outline: [AC S12] Assigning alerts
     When I go to Customer with id: "<custID>"
-    And I click on tab with part of label: "Alerts"
+    And I click on tab with label: "Alerts"
     And I click on tab with part of label: "Open WLM Alerts"
     And I click on link with text: "Assign To Me"
     And I logout from application

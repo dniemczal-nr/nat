@@ -21,7 +21,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "allWlmAlerts.ACTIVE_FLAG"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
     And I enter value: "Norway PM" to filter field: "Organization Unit"
@@ -167,7 +167,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I enter value: "Hanna GRONKIEWICZ WALTZ" to text field: "SUBJECT_NAME"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "allWlmAlerts.ACTIVE_FLAG"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
@@ -361,7 +361,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I enter value: "Hanna GRONKIEWICZ WALTZ" to text field: "SUBJECT_NAME"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "allWlmAlerts.ACTIVE_FLAG"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
@@ -412,7 +412,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "allWlmAlerts.ACTIVE_FLAG"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
     And I enter value: "sanctions" to filter field: "Detection Check"

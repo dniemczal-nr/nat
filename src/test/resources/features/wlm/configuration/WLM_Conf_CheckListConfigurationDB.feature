@@ -1,5 +1,4 @@
-@all
-@wlm
+#@wlm
 @P1
 @ignore
 @LOT3

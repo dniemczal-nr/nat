@@ -97,7 +97,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
 
   @DNBPLATMIG-917
   Scenario: [DNBPLATMIG-917] User - Officer Role
-    And I log into application by login: "admin" and password: "password"
+    When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I hove over element with title: "Case Details"
     And I click on link with text: "External Comment"
@@ -107,25 +107,24 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I click element with label: "Case Details"
     And I store value in field: "CASE_NAME"
     And I logout from application
-    And I am on login page
-    And I log into application by login: "UserReadOnly" and password: "Password1"
+    Then I am on login page
+    When I log into application by login: "UserReadOnly" and password: "Password1"
     And I go to Customer with name: "CHADWICK BOSEMAN"
-    And I click element with label: "Comments from previous investigations"
-    And I see following values in table
+    And I click on tab with part of label: "Comments from previous investigations"
+    Then I see following values in table
       | VALUE               | FIELD NAME               | ROW NUMBER | SECTION NAME      |
       | [CASE_NAME]         | cell_DNB_CaseName        | 1          | External Comments |
       | Test                | cell_DNB_ExternalComment | 1          | External Comments |
       | EINO                | cell_DNB_CaseOrgUnit     | 1          | External Comments |
       | Under Investigation | cell_DNB_CaseStatus      | 1          | External Comments |
-    And I click element with label: "Summary"
-    And I see following values in field
+    When I click element with label: "Summary"
+    Then I see following values in field
       | VALUE                                | FIELD NAME             |
       | CHADWICK BOSEMAN                     | Cust_Name              |
       | 221298888                            | CUSTOMER_SOURCE_REF_ID |
-#      | Kolola Pushta Street City  555000 AF | ADDRESS_FULL           |
       | Norway LC                            | ORGUNIT                |
       | LOCAL GOVERNMENT                     | NACE_DESC              |
-    And I logout from application
+    When I logout from application
     Then I am on login page
 
   @DNBPLATMIG-954
@@ -152,11 +151,9 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
 
   @DNBPLATMIG-481
   Scenario: [DNBPLATMIG-481] User - Read access for business to basic Cases info and external case comment
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Users" to call screen
     When I log into application by login: "test_aml_control" and password: "Password1"
     And I go to Customer with name: "%JULIA ROBERTS%"
-    And I click element with label: "Comments from previous investigations"
+    And I click on tab with part of label: "Comments from previous investigations"
     And I click element with label: "Summary"
     And I logout from application
     Then I am on login page
@@ -202,13 +199,12 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click Key Action button with label: "Assign To Me"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
-    And I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I select current date to
     And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
-    And I see value: "Triage" in field: "STATUS_RESOURCE_KEY" in row: "1" in section name: "My Alerts"
-    And I logout from application
+    Then I see value: "Triage" in field: "STATUS_RESOURCE_KEY" in row: "1" in section name: "My Alerts"
+    When I logout from application
     Then I am on login page
 
   @DNBPLATMIG-2269
@@ -249,16 +245,15 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I click button with label: "Save"
     And I hove over element with title: "Case Details"
     And I click on link with text: "External Comment"
-    And I see value: "Test External Comment" in field: "DNB_EXTERNAL_COMMENT"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I see value: "Test External Comment" in field: "DNB_EXTERNAL_COMMENT"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click icon button with hint: "Link Customer To Case"
     And I enter value: "* " to text field: "csr.CUSTOMER_NAME"
     And I select value: "Norway Eiendom" from dropdown list with name: "csr.ORGUNIT_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CUSTOMER" in section name: "Matching Customers"
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Customers"
-    And I see tab with label: "Comments from previous investigations"
-    And I click on tab with label: "Comments from previous investigations"
-    And I see value: "Test External Comment" in field: "cell_DNB_ExternalComment" in row: "1" in section name: "External Comments"
-    And I logout from application
+    And I click on tab with part of label: "Comments from previous investigations"
+    Then I see value: "Test External Comment" in field: "cell_DNB_ExternalComment" in row: "1" in section name: "External Comments"
+    When I logout from application
     Then I am on login page
