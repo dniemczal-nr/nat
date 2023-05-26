@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_159_Partner_Payout_Callback_Customerscreens
 @BHFSGEP-4990
 @screenshot

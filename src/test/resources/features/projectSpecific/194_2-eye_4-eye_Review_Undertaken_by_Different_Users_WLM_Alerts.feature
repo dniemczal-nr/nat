@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_194_2-eye_4-eye_Review_Undertaken_by_Different_Users_WLM_Alerts
 @BHFSGEP-5836
 @screenshot

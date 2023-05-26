@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_170_QCWLMAlert_Updates_To_Assign_Workflow_Action
 @BHFSGEP-5375
 @screenshot

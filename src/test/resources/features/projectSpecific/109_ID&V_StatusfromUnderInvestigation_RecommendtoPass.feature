@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_109_ID&V_StatusfromUnderInvestigation_RecommendtoPass
 @BHFSGEP-3241
 @screenshot

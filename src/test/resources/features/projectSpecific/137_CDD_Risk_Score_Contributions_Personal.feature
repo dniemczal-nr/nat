@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_137_CDD_Risk_Score_Contributions_Personal
 @BHFSGEP-960
 @screenshot

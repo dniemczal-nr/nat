@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_128_CDDSupervisor_Assigntome_actions_not_allalertstatuses
 @BHFSGEP-3570
 @screenshot

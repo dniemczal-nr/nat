@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_240_User_Changing_QA_Review_Status_When_CDD_Alerts_Status_Closed_Accepted
 @BHFSGEP-6690
 @screenshot

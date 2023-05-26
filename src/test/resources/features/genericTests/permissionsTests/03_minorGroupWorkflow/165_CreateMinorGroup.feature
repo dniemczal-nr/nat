@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @All
+@Smoke_Tests
 @GEN_165_CreateMinorGroup
 
 Feature: Permissions - 165 - Minor Groups - Create Minor Group

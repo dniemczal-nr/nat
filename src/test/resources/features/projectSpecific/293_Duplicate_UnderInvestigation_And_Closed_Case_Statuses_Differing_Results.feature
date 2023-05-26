@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_293_Duplicate_UnderInvestigation_And_Closed_Case_Statuses_Differing_Results
 @BHFSGEP-7616
 @screenshot

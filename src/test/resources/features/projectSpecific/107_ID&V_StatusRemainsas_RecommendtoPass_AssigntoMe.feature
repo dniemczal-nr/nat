@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_107_ID&V_StatusRemainsas_RecommendtoPass_AssigntoMe
 @BHFSGEP-3236
 @screenshot

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_199_Visibility_BiometircConsentGiven_IDV_Section_PersonalCustomer_Value_Yes
 @BHFSGEP-5938
 @BHFSGEP-5954

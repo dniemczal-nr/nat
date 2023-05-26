@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @Smoke
+@Smoke_Tests
 @NetRevealGenericPermissionsCdd
 @PRO_154_CDDAlert_Updates_to_Assign_Workflowaction
 @BHFSGEP-4949

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_100_FreeTextSearchVerification
 @BHFSGEP-2744
 @screenshot

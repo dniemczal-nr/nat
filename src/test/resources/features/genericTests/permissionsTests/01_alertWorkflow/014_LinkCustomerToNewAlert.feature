@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@Smoke_Tests
 @GEN_014_LinkCustomerToNewAlert
 
 Feature: Permissions - 014 - Alert - Link Customer To New Alert
