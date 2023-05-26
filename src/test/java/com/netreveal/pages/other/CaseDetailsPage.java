@@ -846,11 +846,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean goToNextPageIfExists() {
-        boolean disableNextPageButtonNotExists = !utils.isElementPresent(disabledNextPageButton);
-        if (disableNextPageButtonNotExists) {
+        boolean disabledNextPageButtonNotExists = !utils.isElementPresent(disabledNextPageButton);
+        if (disabledNextPageButtonNotExists) {
             nextPageButton.click();
         }
-        return disableNextPageButtonNotExists;
+        return disabledNextPageButtonNotExists;
     }
 
     public void clickPersonIconToAddAssociatedParty(String option) {
