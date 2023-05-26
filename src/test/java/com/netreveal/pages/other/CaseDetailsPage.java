@@ -6,12 +6,15 @@ import com.netreveal.support.pages.CaseDetails;
 import com.util.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.util.List;
+import java.util.Map;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
@@ -20,6 +23,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
+
+    @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Name')]")
+    private WebElement caseNameFilterInputInRelatedCasesView;
+
+    @FindBy(xpath = "//span[contains(@class,'change') and contains(@class,'view')]//parent::a")
+    private WebElement changeOrResetViewDropdown;
+
+    @FindBy(xpath = "(//a[contains(@class,'reset') and contains(@class,'button')])[1]")
+    private WebElement resetResultViewButton;
 
     @FindBy(xpath = "//a[contains(@id,'back')]")
     private WebElement backButton;
@@ -1820,4 +1832,34 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public boolean isFirstCurrentAlertStatusCorrect(String status) {
         return firstCurrentAlertStatus.getText().equals(status);
     }
+
+    public void resetResultView() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
+        waits.waitForElementToBeClickableAndClick(resetResultViewButton);
+    }
+
+    public void applyFiltersToRelatedCasesView(List<Map<String, String>> mapList) {
+        resetResultView();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+
+            if (value != null) {
+                switch (field) {
+                    case "Name":
+                        value = value.equals("rememberedName")
+                                ? scenarioDataContainer.getValue("caseName") : value;
+                        waits.waitForProcessingToFinish(processingTable);
+                        caseNameFilterInputInRelatedCasesView.sendKeys(value);
+                        caseNameFilterInputInRelatedCasesView.sendKeys(Keys.ENTER);
+                        break;
+                    default:
+                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
+                        break;
+                }
+            }
+        }
+    }
 }
+
