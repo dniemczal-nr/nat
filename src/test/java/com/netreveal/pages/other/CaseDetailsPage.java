@@ -738,7 +738,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
     }
 
-    public boolean isRememberedDocumentPresent() {
+    public boolean isRememberedDocumentPresentOnCasePage() {
         String path = "//td[contains(@class,'CaseAttachedFile')]//textarea[contains(@name,'DESCRIPTION')"
                 + "and contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]";
         return utils.isElementPresent(By.xpath(path));

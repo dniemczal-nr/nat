@@ -524,14 +524,14 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickTabOnAlertDetailsScreen(tabName);
     }
 
-    @When("^I navigate to \"(.*)\" tab on WLM Batch Alert Details Page$")
-    public void iNavigateToTabOnWlmBatchAlertDetailsPage(String tabName) {
+    @When("^I navigate to \"(.*)\" tab on S&P Alert Details Page$")
+    public void iNavigateToTabOnSPAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.navigateToWlmBatchTab(tabName);
     }
 
-    @When("^I navigate to \"(.*)\" tab on WLM SL Alert Details Page$")
-    public void iNavigateToTabOnWlmSlAlertDetailsPage(String tabName) {
+    @When("^I navigate to \"(.*)\" tab on TF Alert Details Page$")
+    public void iNavigateToTabOnTFAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.navigateToWlmSlTab(tabName);
     }
@@ -621,8 +621,8 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickUniversalSaveButton();
     }
 
-    @When("^I add a note on WLM Batch Alert Details Page$")
-    public void iAddANoteOnWlmBatchAlertDetailsPage() {
+    @When("^I add a note on S&P Alert Details Page$")
+    public void iAddANoteOnSPAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickAddNoteToAlertButton();
         alertDetailsManualPage.fillRequiredToAddNoteFields();
@@ -1369,7 +1369,7 @@ public class GroupWorkStepDefs {
     public void iAssertThatRememberedDocumentIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
-        assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isFalse();
+        assertThat(alertDetailsManualPage.isRememberedDocumentPresentOnAlertPage()).isFalse();
     }
 
     @Then("^I assert that remembered document is deleted on WLM Batch Alert Details Page$")
@@ -1389,22 +1389,6 @@ public class GroupWorkStepDefs {
     @When("^I attach document on Alert Details Page$")
     public void iAttachDocumentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickAttachFileButton();
-        alertDetailsManualPage.fillRequiredToAttachFileFields();
-        alertDetailsManualPage.clickSave();
-    }
-
-    @When("^I attach document on WLM Batch Alert Details Page$")
-    public void iAttachDocumentOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.fillRequiredToAttachFileFields();
-        alertDetailsManualPage.clickSave();
-    }
-
-    @When("^I attach document on WLM SL Alert Details Page$")
-    public void iAttachDocumentOnWlmSlAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickUploadFileButton();
         alertDetailsManualPage.fillRequiredToAttachFileFields();
         alertDetailsManualPage.clickSave();
     }
@@ -1412,19 +1396,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is present on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isTrue();
-    }
-
-    @Then("^I assert that remembered document is present on WLM Batch Alert Details Page$")
-    public void iAssertThatRememberedDocumentIsPresentOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentPresent()).isTrue();
-    }
-
-    @Then("^I assert that remembered document is present on WLM SL Alert Details Page$")
-    public void iAssertThatRememberedDocumentIsPresentOnWlmSlAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedWlmSlDocumentPresent()).isTrue();
+        assertThat(alertDetailsManualPage.isRememberedDocumentPresentOnAlertPage()).isTrue();
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
@@ -1477,7 +1449,7 @@ public class GroupWorkStepDefs {
     public void iAssertThatRememberedDocumentIsDeletedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isThereSuccessLabel()).isTrue();
-        assertThat(caseDetailsPage.isRememberedDocumentPresent()).isFalse();
+        assertThat(caseDetailsPage.isRememberedDocumentPresentOnCasePage()).isFalse();
     }
 
     @When("^I get Case Type/Sub-Type on Case Details Page$")
@@ -1505,7 +1477,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is present on Case Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isRememberedDocumentPresent()).isTrue();
+        assertThat(caseDetailsPage.isRememberedDocumentPresentOnCasePage()).isTrue();
     }
 
     @Then("^I assert that Case has remembered Type/Sub-Type on Case Details Page$")
