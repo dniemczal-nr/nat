@@ -495,6 +495,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//td[contains(text(),'Edit Case')]")
     private WebElement editCaseActionRecord;
 
+    @FindBy(xpath = "//a[contains(@class,'disabled')]//span[contains(text(),'Next Page')]")
+    private WebElement disabledNextPageButton;
+
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
@@ -827,42 +830,27 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isRememberedAssociatedPartyPresent() {
         waits.waitForProcessingToFinish(processingTable);
-        waits.waitForElementVisibility(associatedPartySection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
-            return false;
-        } else {
-            String associatedPartyName = scenarioDataContainer.getValue("associatedPartyName");
-            String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
-                    + associatedPartyName + "')]";
-            waits.waitForElementVisibility(firstEntitiesRow);
-            boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
-            if (!isNextPagePresent) {
-                return utils.isElementPresent(By.xpath(path));
-            } else {
-                while (isNextPagePresent) {
-                    waits.waitForProcessingToFinish(processingTable);
-                    try {
-                        Thread.sleep(2000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                    if (utils.isElementPresent(By.xpath(path))) {
-                        return utils.isElementPresent(By.xpath(path));
-                    }
-                    if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
-                        try {
-                            nextPageButton.click();
-                            Thread.sleep(2000);
-                            waits.waitForProcessingToFinish(processingTable);
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                    isNextPagePresent = utils.isElementPresent(nextPageButton);
-                }
-            }
-            return utils.isElementPresent(By.xpath(path));
+        String associatedPartyName = scenarioDataContainer.getValue("associatedPartyName");
+        return isAssociatedPartyPresentOnPage(associatedPartyName);
+    }
+
+    public boolean isAssociatedPartyPresentOnPage(String associatedPartyName) {
+        String path = "//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a[contains(text(),'"
+                + associatedPartyName + "')]";
+        boolean isPresent = utils.isElementPresent(By.xpath(path));
+        while (!isPresent && goToNextPageIfExists()) {
+            waits.waitForElementVisibility(getHeader());
+            isPresent = utils.isElementPresent(By.xpath(path));
         }
+        return isPresent;
+    }
+
+    public boolean goToNextPageIfExists() {
+        boolean disableNextPageButtonNotExists = !utils.isElementPresent(disabledNextPageButton);
+        if (disableNextPageButtonNotExists) {
+            nextPageButton.click();
+        }
+        return disableNextPageButtonNotExists;
     }
 
     public void clickPersonIconToAddAssociatedParty(String option) {
