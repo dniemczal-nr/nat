@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_082_WLM_Checks_Config_FullSubjectName_DJNonApplicableSanctions
 @BHFSGEP-1477
 @screenshot

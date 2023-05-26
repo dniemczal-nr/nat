@@ -4,6 +4,7 @@
 @All
 @NetRevealGenericPermissionsCdd
 @PRO_135_CaseSummary_Content_Notes_CurrentCase_Notes
+@Smoke_Tests
 @BHFSGEP-4480
 @screenshot
 

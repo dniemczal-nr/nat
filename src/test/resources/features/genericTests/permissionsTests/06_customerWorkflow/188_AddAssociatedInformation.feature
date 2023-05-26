@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
+@Smoke_Tests
 @GEN_188_AddAssociatedInformation
 
 Feature: Permissions - 188 - Customer - Add Associated Information

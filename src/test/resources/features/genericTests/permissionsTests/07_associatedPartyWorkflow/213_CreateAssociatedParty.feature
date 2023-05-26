@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
+@Smoke_Tests
 @GEN_213_CreateAssociatedParty
 
 Feature: Permissions - 213 - Associated Party - Create Associated Party

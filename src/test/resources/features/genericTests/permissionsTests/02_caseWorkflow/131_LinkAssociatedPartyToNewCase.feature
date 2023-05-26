@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@Smoke_Tests
 @GEN_131_LinkAssociatedPartyToNewCase
 
 Feature: Permissions - 131 - Case - Link Associated Party To New Case

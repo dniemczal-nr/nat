@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_244_New_QA_Flag_Field_Populated_Alert_Moves_Into_AlertQA_Status
 @BHFSGEP-6704
 @screenshot

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_142_CDD_Config_Verification_CountryofOriginRisk
 @BHFSGEP-1254
 @screenshot

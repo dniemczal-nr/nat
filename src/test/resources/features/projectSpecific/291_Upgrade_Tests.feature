@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_291_Upgrade_Tests
 @BHFSGEP-7443
 @screenshot

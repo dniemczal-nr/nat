@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_284_Create_CDD_ID&V_Case_Dropdown
 @BHFSGEP-7352
 @screenshot

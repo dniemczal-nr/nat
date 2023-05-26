@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_155_CDDworkflow_RecommendtoReject_CloseReject_Permissions
 @BHFSGEP-4950
 @screenshot

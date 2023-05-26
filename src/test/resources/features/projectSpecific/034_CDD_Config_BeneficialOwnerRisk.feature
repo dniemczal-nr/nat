@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
+@Smoke_Tests
 @PRO_034_CDD_Config_BeneficialOwnerRisk
 @BHFSGEP-899
 @screenshot
