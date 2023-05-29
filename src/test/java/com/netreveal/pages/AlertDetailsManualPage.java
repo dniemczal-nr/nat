@@ -1825,8 +1825,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("documentComment", uniqueText);
         File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
 
-        WebElement droparea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
-        Utils.dropFileInDragAndDropField(file, droparea, 0, 0);
+        WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
+        Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
         attachedDocumentComment.sendKeys(uniqueText);
     }
 
@@ -1850,6 +1850,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForProcessingToFinish(processingTable);
         if (utils.isElementPresent(noRowsFoundLabel)) {
             fillRequiredToAttachFileFields();
+            clickSave();
         }
     }
 

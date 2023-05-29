@@ -1555,7 +1555,6 @@ public class GroupWorkStepDefs {
     public void iAttachDocumentIfThereIsNoAttachmentAddedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.attachDocumentIfThereIsNoAttachmentAdded();
-        alertDetailsManualPage.clickSave();
     }
 
     @When("^I link Customer if there is no Customer linked in Customers Tab on Alert Details Page$")
