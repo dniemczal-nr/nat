@@ -23,8 +23,8 @@ Feature: WLM - TF - 019 - Alert - Remove Document
       | Active/Inactive | Active                |
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Attached Files" tab on TF Alert Details Page
-    And I attach document if there is no attachment added on WLM SL Alert Details Page
-    And I delete first attached document using trash icon on WLM SL Alert Details Page
+    And I attach document if there is no attachment added on Alert Details Page
+    And I delete first attached document using trash icon on Alert Details Page
     Then I assert that remembered document is deleted on WLM SL Alert Details Page
 
     Examples:

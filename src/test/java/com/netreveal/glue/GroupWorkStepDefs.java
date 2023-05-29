@@ -1360,18 +1360,6 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.deleteFirstAttachedDocumentUsingTrashIcon();
     }
 
-    @When("^I delete first attached document using trash icon on WLM Batch Alert Details Page$")
-    public void iDeleteFirstAttachedDocumentUsingTrashIconOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.deleteFirstWlmBatchAttachedDocumentUsingTrashIcon();
-    }
-
-    @When("^I delete first attached document using trash icon on WLM SL Alert Details Page$")
-    public void iDeleteFirstAttachedDocumentUsingTrashIconOnWlmSlAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.deleteFirstWlmSlAttachedDocumentUsingTrashIcon();
-    }
-
     @Then("^I assert that remembered document is deleted on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1567,19 +1555,7 @@ public class GroupWorkStepDefs {
     public void iAttachDocumentIfThereIsNoAttachmentAddedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.attachDocumentIfThereIsNoAttachmentAdded();
-    }
-
-    @When("^I attach document if there is no attachment added on WLM Batch Alert Details Page$")
-    public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.attachWlmBatchDocumentIfThereIsNoAttachmentAdded();
         alertDetailsManualPage.clickSave();
-    }
-
-    @When("^I attach document if there is no attachment added on WLM SL Alert Details Page$")
-    public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmSlAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.attachWlmSlDocumentIfThereIsNoAttachmentAdded();
     }
 
     @When("^I link Customer if there is no Customer linked in Customers Tab on Alert Details Page$")

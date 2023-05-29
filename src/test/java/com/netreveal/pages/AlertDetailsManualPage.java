@@ -1802,14 +1802,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void deleteFirstWlmBatchAttachedDocumentUsingTrashIcon() {
-        waits.waitForElementToBeClickableAndClick(firstWlmBatchDeleteTrashIcon);
-    }
-
-    public void deleteFirstWlmSlAttachedDocumentUsingTrashIcon() {
-        waits.waitForElementToBeClickableAndClick(firstWlmSlDeleteTrashIcon);
-    }
-
     public boolean isRememberedDocumentPresentOnAlertPage() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(alertStatus);
@@ -1857,38 +1849,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void attachDocumentIfThereIsNoAttachmentAdded() {
+        waits.waitForProcessingToFinish(processingTable);
         if (utils.isElementPresent(noRowsFoundLabel)) {
-            File file = new File("testFiles/attachments/BEAST.png");
-            String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//label[contains(@name,'Attach')]/input"));
-            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-            addFile.sendKeys(absolutePath);
-            waits.waitForElementToBeClickableAndClick(saveButton);
-        }
-    }
-
-    public void attachWlmBatchDocumentIfThereIsNoAttachmentAdded() {
-        if (utils.isElementPresent(noRowsFoundLabel)) {
-            String fileName = "BEAST.jpg";
-            String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
-            scenarioDataContainer.putValue("documentName", uniqueText);
-            File file = new File("testFiles/attachments/" + fileName + "");
-            String absolutePath = file.getAbsolutePath();
-            uploadFileButton.sendKeys(absolutePath);
-            attachedDocumentComment.sendKeys(uniqueText);
-            waits.waitForElementToBeClickableAndClick(saveButton);
-        }
-    }
-
-    public void attachWlmSlDocumentIfThereIsNoAttachmentAdded() {
-        if (utils.isElementPresent(noRowsFoundLabel)) {
-            waits.waitForElementToBeClickableAndClick(uploadFileButton);
-            File file = new File("testFiles/attachments/BEAST.png");
-            String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//label[contains(@name,'Attach')]/input"));
-            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-            addFile.sendKeys(absolutePath);
-            waits.waitForElementToBeClickableAndClick(saveButton);
+            fillRequiredToAttachFileFields();
         }
     }
 
