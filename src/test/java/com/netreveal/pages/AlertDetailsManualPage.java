@@ -373,11 +373,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//tr[contains(@id,'row')])[1]")
     private WebElement firstAttachedFilesRow;
 
-    @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1]")
+    @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1] | (//img[contains(@title,'Remove')])[1]")
     private WebElement firstDeleteTrashIcon;
-
-    @FindBy(xpath = "(//img[contains(@title,'Remove')])[1]")
-    private WebElement firstWlmBatchDeleteTrashIcon;
 
     @FindBy(xpath = "(//img[contains(@alt,'Delete')])[1]")
     private WebElement firstWlmSlDeleteTrashIcon;
@@ -1824,10 +1821,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentComment", uniqueText);
         File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
-
+        attachedDocumentComment.sendKeys(uniqueText);
         WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
         Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
-        attachedDocumentComment.sendKeys(uniqueText);
     }
 
     public void clickLinkEmployeeToCurrentCaseIcon() {
