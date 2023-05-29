@@ -36,6 +36,12 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | admin | Kaitlyn Heaphy |
       | admin | Kaitlyn Heaphy |
       | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Kaitlyn Heaphy |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
+      | admin | Jan Kowalski   |
       | admin | Jan Kowalski   |
       | admin | Jan Kowalski   |
       | admin | Jan Kowalski   |
