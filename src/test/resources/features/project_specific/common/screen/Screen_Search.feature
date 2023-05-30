@@ -77,7 +77,7 @@ Feature: [BASE][P2] Screen - Check All Alerts/My Active Alerts search screen
 
   @DNBPLATMIG-3169
   Scenario: [AC S2][DNBPLATMIG-3169] Error message when viewing audit log from alerts through All Alerts, My Active alerts
-    And I select menu option: "Group Work->All Alerts" to call screen
+    When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
@@ -87,13 +87,14 @@ Feature: [BASE][P2] Screen - Check All Alerts/My Active Alerts search screen
     And I select value: "New" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click on tab with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER" in section name: "Alert Details"
     And I click AML Key Action button with label: "Assign To Me"
     And I select tab: "Audit" in Assemble and View Alert Information menu
     And I select value: "Assign To Me" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    And I see value: "Assign To Me" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+    Then I see value: "Assign To Me" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
+    When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
@@ -104,6 +105,6 @@ Feature: [BASE][P2] Screen - Check All Alerts/My Active Alerts search screen
     And I select tab: "Audit" in Assemble and View Alert Information menu
     And I select value: "Assign To Me" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    And I see value: "Assign To Me" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
+    Then I see value: "Assign To Me" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I logout from application
 

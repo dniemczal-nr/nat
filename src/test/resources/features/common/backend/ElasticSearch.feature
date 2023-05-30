@@ -1,5 +1,5 @@
 @all
-@common
+#@common
 @P1
 @ignore
 @ElasticSearch

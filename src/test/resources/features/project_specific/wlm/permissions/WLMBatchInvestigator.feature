@@ -8,34 +8,40 @@ Feature: [BASE][P1] WLM Batch Investigator
     Given I open environment
 
   @DNBPLATMIG-2462
-  Scenario: [DNBPLATMIG-2462] Test for user with WLM Batch Read and Write Access + WLM Case Read Only role - Main Menu
+  Scenario Outline: [DNBPLATMIG-2462] Test for user with WLM Batch Read and Write Access + WLM Case Read Only role - Main Menu
     When I log into application by login: "wlm_batch_invest" and password: "Password1"
-    Then I see menu option: "Home Page"
-    Then I see menu option: "Change Password"
-    Then I see menu option: "Logout"
-    Then I see menu option: "My Work->Home"
-    Then I see menu option: "My Work->My Alerts->My Active Alerts"
-    Then I see menu option: "My Work->My Tasks->Daily View"
-    Then I see menu option: "My Work->My Tasks->Weekly View"
-    Then I see menu option: "My Work->My Tasks->Overdue"
-    Then I see menu option: "My Work->My Notifications->Inbox"
-    Then I see menu option: "My Work->My Notifications->Sent Items"
-    Then I see menu option: "My Work->My Notifications->Deleted Items"
-    Then I see menu option: "Group Work->All Alerts"
-    Then I see menu option: "Group Work->WLM Historical Alerts"
-    Then I see menu option: "Group Work->All Cases"
-    Then I see menu option: "Group Work->All Minor Groups"
-    Then I see menu option: "Back Office->Subjects->Customers"
-    Then I see menu option: "Back Office->Subjects->Associated Parties"
-    Then I see menu option: "Back Office->Subjects->Counterparties"
-    Then I see menu option: "Back Office->Accounts"
-    Then I see menu option: "Back Office->Transactions"
-    Then I see menu option: "Back Office->Cards"
-    Then I see menu option: "Back Office->Events"
-    Then I see menu option: "Back Office->Risk Evaluated Relationships"
-    Then I see menu option: "Back Office->Risk Non Evaluated Relationships"
-    Then I see menu option: "Help->About"
+    Then I see menu option: "<menuOption>"
     And I logout from application
+
+    Examples:
+    | menuOption                                    |
+    | Home Page                                     |
+    | Change Password                               |
+    | Change Password                               |
+    | Logout                                        |
+    | My Work->Home                                 |
+    | My Work->My Alerts->My Active Alerts          |
+    | My Work->My Tasks->Daily View                 |
+    | My Work->My Tasks->Weekly View                |
+    | My Work->My Tasks->Weekly View                |
+    | My Work->My Tasks->Overdue                    |
+    | My Work->My Notifications->Inbox              |
+    | My Work->My Notifications->Sent Items         |
+    | My Work->My Notifications->Deleted Items      |
+    | Group Work->All Alerts                        |
+    | Group Work->WLM Historical Alerts             |
+    | Group Work->All Cases                         |
+    | Group Work->All Minor Groups                  |
+    | Back Office->Subjects->Customers              |
+    | Back Office->Subjects->Associated Parties     |
+    | Back Office->Subjects->Counterparties         |
+    | Back Office->Accounts                         |
+    | Back Office->Transactions                     |
+    | Back Office->Cards                            |
+    | Back Office->Events                           |
+    | Back Office->Risk Evaluated Relationships     |
+    | Back Office->Risk Non Evaluated Relationships |
+    | Help->About                                   |
 
 #  @DNBPLATMIG-2462 - TO DO !!!
 #  Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Home Page

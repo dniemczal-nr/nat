@@ -40,6 +40,6 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4110] Screen - Create new "related case
     And I logout from application
 
     Examples:
-      | caseName          | tabName       | fieldTabName                                      | rowNo |
-      | (H) Leiv Erdal    | Persons       | cell_H_ALTINN_field_Pers_CLst_PersName_n_text_DNB | 3     |
-      | (H) Haavi, Emilie | Organizations | cell_H_ALTINN_field_Org_CLst_OrgName_n_text_DNB   | 1     |
+      | caseName              | tabName       | fieldTabName                                      | rowNo |
+      | (H) Leiv Erdal        | Persons       | cell_H_ALTINN_field_Pers_CLst_PersName_n_text_DNB | 3     |
+      | (H) Kalland, Ragnhild | Organizations | cell_H_ALTINN_field_Org_CLst_OrgName_n_text_DNB   | 1     |

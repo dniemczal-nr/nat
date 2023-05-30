@@ -250,22 +250,18 @@ Feature: [BAU][P2] Domains Search Details
 
   @DNBES-200
   @DNBES-296
-  Scenario: [DNBES-200][DNBES-296] AML investigator role should not be able to create cases on Domains or Org units
+  Scenario Outline: [DNBES-200][DNBES-296] AML investigator role should not be able to create cases on Domains or Org units
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
-    And I hove over element with title: "Create New Case"
-    And I click element with label: "AML - Suspicious Activity"
-    And I see value: "AML - Suspicious Activity" in field: "DOMAIN_CODE"
-    And I hove over element with title: "Create New Case"
-    And I click element with label: "AML - Manual"
-    And I see value: "AML - Manual" in field: "DOMAIN_CODE"
-    And I hove over element with title: "Create New Case"
-    And I click element with label: "WLM - Sanctions & PEP screening"
-    And I see value: "WLM - Sanctions & PEP" in field: "DOMAIN_CODE"
-    And I hove over element with title: "Create New Alert"
-    And I click element with label: "AML - Manual"
-    And I see value: "AML - Manual" in field: "DOMAIN_CODE"
-    And I hove over element with title: "Create New Alert"
-    And I click element with label: "AML - Suspicious Activity"
-    And I see value: "AML - Suspicious Activity" in field: "DOMAIN_CODE"
+    And I hove over element with title: "<element>"
+    And I click element with label: "<dropdownLabel>"
+    Then I see value: "<visibleLabel>" in dropdown field: "DOMAIN_ID"
     And I logout from application
+
+    Examples:
+      | element          | dropdownLabel                   | visibleLabel              |
+      | Create New Case  | AML - Suspicious Activity       | AML - Suspicious Activity |
+      | Create New Case  | AML - Manual                    | AML - Manual              |
+      | Create New Case  | WLM - Sanctions & PEP screening | WLM - Sanctions & PEP     |
+      | Create New Alert | AML - Manual                    | AML - Manual              |
+      | Create New Alert | AML - Suspicious Activity       | AML - Suspicious Activity |
 

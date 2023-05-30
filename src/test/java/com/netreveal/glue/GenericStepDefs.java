@@ -2832,8 +2832,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + sectionName
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table//a[@id='"
                 + sectionName
-                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//h3/a[text()='"
-                + sectionName + "']/ancestor::div | .//div[@id='" + sectionName + "'] | .//tr/td/form[@name='"
+                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//h3/a[contains" +
+                "(text(),'" + sectionName + "')]/ancestor::div | .//div[@id='" + sectionName + "'] | .//tr/td/form[@name='"
                 + sectionName + "'] |  .//div[contains(@class,'" + sectionName + "')]/table";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);

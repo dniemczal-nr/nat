@@ -45,15 +45,17 @@ Feature: [Case][P2] WLM Case Details
     And I enter value: "Assign to dnb_norwegian_aml_investigator" to text field: "COMMENT"
     And I click button with label: "Save"
     And I click on tab with label: "Audit Logs"
-    And I see value: "Assigned to Aml Investigator. Comment: Assign to dnb_norwegian_aml_investigator" in field: "cell_WLM_comment_New_v47" in row: "1" in section: "Audit Logs"
-    And I logout from application
-    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
+    Then I see following values in table
+      | VALUE                                    | FIELD NAME                    | ROW NUMBER | SECTION NAME |
+      | Assigned to Aml Investigator             | cell_DNB_AuditAlertAssignedTo |     1      | Audit Logs   |
+      | Assign to dnb_norwegian_aml_investigator | cell_WLM_comment_New_v47      |     1      | Audit Logs   |
+    When I logout from application
+    And I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I click WLM Key Action button with label: "Link To New Case"
     Then I see value: "Assigned to Aml Investigator. Comment: Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
-    And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
     Then I see value: "Assigned to Aml Investigator. Comment: Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
-    And I click icon button with hint: "Create New Case"
-    And I do not see value: "Assigned to Aml Investigator. Comment: Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
+    When I click icon button with hint: "Create New Case"
+    But I do not see value: "Assigned to Aml Investigator. Comment: Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
     Then I logout from application

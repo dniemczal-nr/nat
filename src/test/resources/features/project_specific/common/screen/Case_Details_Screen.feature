@@ -21,8 +21,8 @@ Feature: [BASE][P2] Admin Permissions
     And I store value in field: "CASE_NAME"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
     And I click on tab with label: "Alert Management"
-    And I click on link with text: "[CASE_NAME]"
-    And I see value: "[CASE_NAME]" in field: "CASE_NAME"
+    And I click on link with text: "CHIMANASA, PATRICK"
+    Then I see value: "CHIMANASA, PATRICK" in field: "CASE_NAME"
     And I logout from application
 
   @DNBPLATMIG-3189

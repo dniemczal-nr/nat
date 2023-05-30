@@ -3,6 +3,7 @@ package com.netreveal.pages.menuItems.myWork.myAlerts;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.MyAlerts;
+import jdk.internal.org.jline.utils.Log;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -11,6 +12,7 @@ import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     public static MyAlertsPage initMyAlertsPage() {
@@ -189,7 +191,15 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void maximiseSearchWindow() {
-        waits.waitForElementToBeClickableAndClick(minMaxButton);
+        //TO DO - recognizion if section is opened
+        WebElement minMaxButton;
+        try {
+            minMaxButton = driver.findElement(By.xpath("//a[contains(@title,'Minimise')]"));
+            minMaxButton.click();
+        } catch (NoSuchElementException e) {
+            minMaxButton = driver.findElement(By.xpath("//a[contains(@title,'Maximise')]"));
+            Log.info("Page is already maximised.");
+        }
     }
 
     public void maximiseLinkedToSection() {

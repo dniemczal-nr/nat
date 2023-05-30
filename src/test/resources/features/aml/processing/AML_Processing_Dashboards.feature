@@ -16,24 +16,24 @@ Feature: [AML][P2] Processing - Dashboard
     And I click button with label: "Clear"
     And I enter value: "01/23/2020" to text field: "CREATION_DATE_FROM"
     And I select current date to
-    When I run test for following jira stories: "DNBPLATMIG-634"
+    And I run test for following jira stories: "DNBPLATMIG-634"
     And I select value: "Submission Failed" from tokenized list with name: "DNB_EIM__CasesDashboardStatus_tokenised_dropdown_DNB_EIM_CasesDashboardSearch"
     And I click button with label: "Search"
     And I click button with label: "Clear"
     And I select current date from
     And I select current date to
-    When I run test for following jira stories: "DNBPLATMIG-770,DNBPLATMIG-768"
+    And I run test for following jira stories: "DNBPLATMIG-770,DNBPLATMIG-768"
     And I select value: "AML - Manual" from tokenized list with name: "DNB_EIM__CasesDashboardDomain_tokenised_dropdown_DNB_EIM_CasesDashboardSearch"
     And I click button with label: "Search"
-    And I see value: "AML - Manual" in field: "dc-table-column _3" in row: "2" in form name: "DNB_EIM__CasesDashboardForm"
-    And I click button with label: "Clear"
-    When I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-770,DNBPLATMIG-768"
+    Then I see value: "AML - Manual" in field: "dc-table-column _3" in row: "2" in form name: "DNB_EIM__CasesDashboardForm"
+    When I click button with label: "Clear"
+    And I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-770,DNBPLATMIG-768"
     And I select current date from
     And I select current date to
     And I select value: "AML - Manual" from tokenized list with name: "DNB_EIM__CasesDashboardDomain_tokenised_dropdown_DNB_EIM_CasesDashboardSearch"
     And I click button with label: "Search"
-    And I see value: "AML - MANUAL" in field: "dc-table-column _3" in row: "2" in form name: "DNB_EIM__CasesDashboardForm"
-    And I logout from application
+    Then I see value: "AML - Manual" in field: "dc-table-column _3" in row: "2" in form name: "DNB_EIM__CasesDashboardForm"
+    When I logout from application
     Then I am on login page
 
   @DNBPLATMIG-1061

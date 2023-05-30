@@ -256,67 +256,67 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I enter value: "Hanna GRONKIEWICZ WALTZ" to text field: "SUBJECT_NAME"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "allWlmAlerts.ACTIVE_FLAG"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
     And I wait for end of the processing
     And I enter value: "Pep" to filter field: "Detection Check"
-    When I run test for following jira stories: "DNBPLATMIG-1288"
-    And I see column: "UID" in section: "Matching WLM Alerts"
-    And I clear step specific jiras
+    And I run test for following jira stories: "DNBPLATMIG-1288"
+    Then I see column: "UID" in section: "Matching WLM Alerts"
+    When I clear step specific jiras
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     And I store value in field: "SUBJECT_NAME"
     And I store value in field: "SUBJECT_SRC_REF_ID"
-    When I run test for following jira stories: "DNBPLATMIG-2445"
+    And I run test for following jira stories: "DNBPLATMIG-2445"
     And I click on link in row: "1" in field "cell_DNB_WLM_UID_1_1" in section name: "PEP Matches"
-    And I see value: "GENDER" in text field: "cell_WLM_EntityFields_v47"
-    And I clear step specific jiras
+    Then I see value: "GENDER" in text field: "cell_WLM_EntityFields_v47"
+    When I clear step specific jiras
     And I click element with label: "PEP Risk Relationship Evaluation"
-    And I see value: "OWNER" in field: "cell_DNB_WLM_PEPRiskRelEv_RoleDesc_1" in row: "1" in section: "PEP Risk Relationship Evaluation"
-    And I click WLM Key Action button with label: "Assign To Me"
+    Then I see value: "OWNER" in field: "cell_DNB_WLM_PEPRiskRelEv_RoleDesc_1" in row: "1" in section: "PEP Risk Relationship Evaluation"
+    When I click WLM Key Action button with label: "Assign To Me"
     And I click on tab with part of label: "PEP Matches"
     And I click button with label: "Clear Exclusion"
     And I select value: "Confirmed PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
     And I enter value: "Exclude 2" to text field: "COMMENT"
     And I click button with label: "Exclude"
     And I click element with label: "PEP Risk Relationship Evaluation"
-    And I see value: "OWNER" in field: "cell_DNB_WLM_PEPRiskRelEv_RoleDesc_1" in row: "1" in section: "PEP Risk Relationship Evaluation"
-    And I go to Home Page
+    Then I see value: "OWNER" in field: "cell_DNB_WLM_PEPRiskRelEv_RoleDesc_1" in row: "1" in section: "PEP Risk Relationship Evaluation"
+    When I go to Home Page
     And I click on tab with label: "New Relationships To Evaluate"
-    And I do not see warning containing message: "CBP-10200"
+    But I do not see warning containing message: "CBP-10200"
     When I enter value: "[SUBJECT_NAME]" to filter field: "Related Party Name"
-    When I enter value: "[SUBJECT_SRC_REF_ID]" to filter field: "Related Party Id"
-    And I see value: "[SUBJECT_NAME]" in field: " CP_CUSTOMER_NAME" in row: "1" in section name: "New Relationships To Evaluate"
-    And I click on link in row: "1" in field "P_CUSTOMER_SOURCE_REF_ID" in section name: "New Relationships To Evaluate"
-    And I see value: "[SUBJECT_NAME]" in field: "CP_CUSTOMER_NAME"
+    And I enter value: "[SUBJECT_SRC_REF_ID]" to filter field: "Related Party Id"
+    Then I see value: "[SUBJECT_NAME]" in field: " CP_CUSTOMER_NAME" in row: "1" in section name: "New Relationships To Evaluate"
+    When I click on link in row: "1" in field "P_CUSTOMER_SOURCE_REF_ID" in section name: "New Relationships To Evaluate"
+    Then I see value: "[SUBJECT_NAME]" in field: "CP_CUSTOMER_NAME"
     And I see value: "[SUBJECT_SRC_REF_ID]" in field: "CP_CUSTOMER_SOURCE_REF_ID"
-    And I select value: "LOW RISK" from dropdown list with name: "ROLE_PEP_TYPE"
+    When I select value: "LOW RISK" from dropdown list with name: "ROLE_PEP_TYPE"
     And I enter value: "Test Exclude" to text field: "COMMENT_TEXT"
     And I click button with label: "Update"
     And I store value in field: "CP_CUSTOMER_SOURCE_REF_ID"
     And I run test for following jira stories: "DNBPLATMIG-2688"
     And I click on link in row: "1" in field "cell_DNB_RelEvaluation_CustomerName" in section name: "Active Relationships Evaluation"
     And I click on tab with label: "PEP Risk Evaluation"
-    And I see value: "[CP_CUSTOMER_SOURCE_REF_ID]" in field: "CP_CUSTOMER_SOURCE_REF_ID"
-    And I select value: "HIGH RISK" from dropdown list with name: "ROLE_PEP_TYPE"
+    Then I see value: "[CP_CUSTOMER_SOURCE_REF_ID]" in field: "CP_CUSTOMER_SOURCE_REF_ID"
+    When I select value: "HIGH RISK" from dropdown list with name: "ROLE_PEP_TYPE"
     And I enter value: "Test Exclude" to text field: "COMMENT_TEXT"
     And I click button with label: "Update"
     And I select menu option: "Back Office->Risk Evaluated Relationships" to call screen
     And I enter value: "[SUBJECT_SRC_REF_ID]" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Submit"
-    And I see value: "HIGH_RISK" in field: " RISK_CLASS" in row: "1" in section: "Results"
-    And I click on link in row: "1" in field " CP_CUSTOMER_SOURCE_REF_ID" in section name: "Results"
+    Then I see value: "HIGH_RISK" in field: " RISK_CLASS" in row: "1" in section: "Results"
+    When I click on link in row: "1" in field " CP_CUSTOMER_SOURCE_REF_ID" in section name: "Results"
     And I click on link in row: "1" in field "cell_DNB_ActiveWLM_PEP_Alerts_AlertID_1" in section name: "Active WLM PEP Alerts"
     And I click element with label: "PEP Risk Relationship Evaluation"
-    And I see value: "HIGH_RISK" in dropdown list with name: "ROLE_PEP_TYPE"
-    And I click on link in row: "1" in field "cell_DNB_WLM_PEPRiskRelEv_CustomerName_1" in section name: "PEP Risk Relationship Evaluation"
+    Then I see value: "HIGH_RISK" in dropdown list with name: "ROLE_PEP_TYPE"
+    When I click on link in row: "1" in field "cell_DNB_WLM_PEPRiskRelEv_CustomerName_1" in section name: "PEP Risk Relationship Evaluation"
     And I click element with label: "PEP Risk Evaluation"
     And I select value: "LOW RISK" in row: "1" from dropdown list with name: "ROLE_PEP_TYPE"
     And I click button with label: "Update"
     And I click on link in row: "1" in field "cell_DNB_EIM_ActiveWLM_PEP_Alerts_AlertID_1" in section name: "Active WLM PEP Alerts"
     And I click element with label: "PEP Risk Relationship Evaluation"
-    And I see value: "LOW_RISK" in dropdown list with name: "ROLE_PEP_TYPE"
+    Then I see value: "LOW_RISK" in dropdown list with name: "ROLE_PEP_TYPE"
     When I run test for following jira stories: "DNBPLATMIG-3087"
     And I click on tab with part of label: "PEP Matches"
     And I click on link in row: "1" in field "cell_DNB_WLM_CustomerName_RealTime_1_1" in section name: "PEP Matches"
@@ -324,9 +324,5 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I click element with label: "Active Related Parties"
     And I wait for end of the processing
     Then I see value: "[CUSTOMER_SOURCE_REF_ID]" in field: "CUSTOMER2_SRC_ID" in row: "1" in section id: "DNB_Customer_ActiveRelations_interactiveListTable"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
-
-
-
-  
