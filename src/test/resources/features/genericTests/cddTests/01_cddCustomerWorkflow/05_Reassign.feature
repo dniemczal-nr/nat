@@ -60,7 +60,6 @@ Feature: CDD - 005 - Customer - Reassign alert
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action | Status Before | Status After        | Reason              |
       | Assign | New           | Under Investigation | Under Investigation |
-    And I logout from application
 
     Examples:
       | user  |

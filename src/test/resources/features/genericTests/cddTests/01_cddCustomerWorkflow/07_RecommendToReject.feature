@@ -31,7 +31,6 @@ Feature: CDD - 007 - Customer - Recommend to Reject
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action              | Status Before       | Status After        | Reason            |
       | Recommend To Reject | Under Investigation | Recommend To Reject | Client identified |
-    And I logout from application
 
     Examples:
       | user  |
