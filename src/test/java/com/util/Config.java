@@ -101,6 +101,7 @@ public class Config {
     public static String getBeastUsersTestFilesFolderPath() {
         return sBeastUsersTestFilesFolderPath;
     }
+
     public static String getBeastAttachmentsTestFilesFolderPath() {
         return sBeastAttachmentsTestFilesFolderPath;
     }
