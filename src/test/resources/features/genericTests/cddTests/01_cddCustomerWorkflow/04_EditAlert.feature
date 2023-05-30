@@ -25,7 +25,7 @@ Feature: CDD - 004 - Customer - Edit alert
       | Type/Subtype         | CDD        |
     And I select the first not locked alert on All Alerts Page
     Then I navigate to Alert Management tab on Alert Details Page
-    When I edit Alert "dd alert due date" field on Alert Details Page
+    When I edit Alert "cdd alert due date" field on Alert Details Page
     And I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action | Status Before | Status After | Reason          |

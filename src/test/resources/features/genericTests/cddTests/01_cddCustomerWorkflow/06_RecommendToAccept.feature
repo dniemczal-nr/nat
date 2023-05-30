@@ -13,7 +13,6 @@ Feature: CDD - 006 - Customer - Recommend to Accept
     Given I open NetReveal Environment
 
   Scenario Outline: CDD - 006 - User can Recommend to Accept the Alert
-
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
