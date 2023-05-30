@@ -51,4 +51,5 @@ public class Constants {
     public static final String sBeastCustomerTestFilesPath = sBeastTestDataAcquisitionFolderPath +  "/CUSTOMERS";
     public static final String sBeastGroupsTestFilesFolderPath = "./testFiles/groups";
     public static final String sBeastUsersTestFilesFolderPath = "./testFiles/users";
+    public static final String sBeastAttachmentsTestFilesFolderPath = "./testFiles/attachments";
 }
