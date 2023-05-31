@@ -54,7 +54,7 @@ public class TestDataHandler {
         LinkedHashMap<String, String[]> resultMap = new LinkedHashMap<>();
         Scanner myReader = null;
         try {
-            myReader = new Scanner(file);
+            myReader = new Scanner(file, "iso-8859-5");
             int i = 0;
             while (myReader.hasNext()) {
                 String[] rowData = myReader.nextLine().split("\\|", -1);
