@@ -5,7 +5,7 @@ public class Constants {
     public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
-    public static final String sDefaultAppHostname = "beast9.qa.ui.1.fs.caws.local";
+    public static final String sDefaultAppHostname = "dnb.v9.qa.ui.1.fs.caws.local";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
@@ -20,9 +20,10 @@ public class Constants {
     public static final String sRestApiPassword = "restApiPassword";
     public static final String sRestApiEnvironment = "qa1";
     public static final String sRestApiUrlToGetToken = "http://rt." + sRestApiEnvironment
-            + ".zurich.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
+            + ".dnb.v9.qa.ui.1.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
     public static final String sRestApiUrlToProcessRtMessage = "http://rt." + sRestApiEnvironment
-            + ".zurich.fs.caws.local:8080/netreveal/rest-external/eim-services/v1.0.0/servicesmanager/processMessage";
+            + ".dnb.v9.qa.ui.1.fs.caws.local:8080/netreveal/rest-external/"
+            + "eim-services/v1.0.0/servicesmanager/processMessage";
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";

@@ -9,6 +9,7 @@ Feature: Template feature
 
   Scenario Outline: NetReveal login and logout test for user: "<user>"
     When I log into NetReveal as "<user>"
+    And I get and store NetReveal users data from DB
     Examples:
       | user |
       | admin |
