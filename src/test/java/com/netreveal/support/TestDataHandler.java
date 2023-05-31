@@ -510,7 +510,7 @@ public class TestDataHandler {
         String currentSubjectId = phantomAlertToCompare.getSubjectId();
         List<Alert> alertsFromDbList = scenarioDataContainer.getAlerts();
         if (alertsFromDbList.size() == 0) {
-            logger.warn("Db alerts list is EMPTY - check if getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDate "
+            logger.warn("Db alerts list is EMPTY - check if getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDate"
                     + "Specified() was performed properly");
         }
         boolean result = false;
