@@ -565,6 +565,7 @@ public class TestDataHandler {
         }
         if (!result) {
             logger.warn(finalMessage);
+            scenarioDataContainer.putValue("finalMessage", finalMessage);
         }
         return result;
     }

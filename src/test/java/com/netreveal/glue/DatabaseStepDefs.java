@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
@@ -77,7 +78,8 @@ public class DatabaseStepDefs {
         List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
         testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        assertThat(testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps)).isTrue();
+        boolean result = testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps);
+        assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
     }
 
     //zurichonly
