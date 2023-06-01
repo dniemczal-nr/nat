@@ -61,7 +61,7 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String date = databaseDataHandler.getDateOfLastQaBuild().substring(0, 10);
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        scenarioDataContainer.putValue("dateOfLastQaBuild", "2023-05-30");//SHOULD BE "date" variable HERE
+        scenarioDataContainer.putValue("dateOfLastQaBuild", "2023-05-31");//SHOULD BE "date" variable HERE
         // - it is temporary solution
     }
 
