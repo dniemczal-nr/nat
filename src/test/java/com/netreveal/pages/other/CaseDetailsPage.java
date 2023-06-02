@@ -518,12 +518,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         return successLabel.getText().matches(successLabelCorrect);
     }
 
-    public boolean isThereSuccessLabel() {
-        waits.waitForElementVisibility(getHeader());
-        String succesLabelCorrect = "CFG-20009 - Workflow action completed.";
-        return successLabel.getText().contains(succesLabelCorrect);
-    }
-
     public String getAssignedToValue() {
         return assignedTo.getAttribute("value");
     }
@@ -713,6 +707,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
+    }
+
+    public boolean isWorkflowSuccessMsgPresent() {
+        String path = "//p[contains(text(), 'Workflow action completed')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void selectUserToWhomCaseWillBeAssigned(String userName) {

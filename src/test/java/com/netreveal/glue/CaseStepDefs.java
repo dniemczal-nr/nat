@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.SimpleSupport;
@@ -44,7 +45,7 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
-    @Then("I assert that first current linked S&P alert has status {string} on Case Details Page")
+    @Then("I assert that first current linked alert has status {string} on Case Details Page")
     public void iAssertThatFirstCurrentLinkedSpAlertHasStatusOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status));

@@ -1443,7 +1443,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is deleted on Case Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isThereSuccessLabel()).isTrue();
+        assertThat(caseDetailsPage.isWorkflowSuccessMsgPresent()).isTrue();
         assertThat(caseDetailsPage.isRememberedDocumentPresentOnCasePage()).isFalse();
     }
 
@@ -1451,6 +1451,12 @@ public class GroupWorkStepDefs {
     public void iGetCaseTypeSubTypeOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.getCaseTypeSubType();
+    }
+
+    @Then("I assert that Workflow completion success message is visible on Case Details Page")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isWorkflowSuccessMsgPresent()).isTrue();
     }
 
     @When("^I change Case Type on Case Details Page$")
