@@ -2194,6 +2194,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I select today date for field: \"(.*)\"$")
     public void iSelectTodayDateInField(String fieldName) throws Throwable {
+        String xpath = ".//input[@name='" + fieldName + "']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();
         iClickButtonWithLabel("Today");
     }

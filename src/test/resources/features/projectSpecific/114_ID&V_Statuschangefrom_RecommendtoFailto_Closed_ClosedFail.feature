@@ -21,6 +21,7 @@ Feature: Project Specific - 114 - ID&V Workflows: Status change from Recommend t
     And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Recommend to Fail" from dropdown list with name: "STATUS_ID"
+    And I select today date for field: "CREATION_TIMESTAMP_FROM"
     And I click element by id: "Search"
     And I wait here for: "2" seconds
     And I clear field with title: "Age in days From"
