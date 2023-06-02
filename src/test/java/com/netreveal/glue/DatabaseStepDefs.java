@@ -1,11 +1,13 @@
 package com.netreveal.glue;
 
 import com.netreveal.support.*;
+import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.io.File;
 import java.util.List;
 import java.util.Map;
 
@@ -52,9 +54,10 @@ public class DatabaseStepDefs {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String dateOfLastQaBuild = scenarioDataContainer.getValue("dateOfLastQaBuild");
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
-                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), dateOfLastQaBuild);
+                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), testDataHandler.readLocalFile(
+                        Config.getBeastCustomerTestFilesPath() + File.separator
+                                + "lastCustomersPutDate.txt"));
     }
 
     @When("I get and store the date of the last QA build from the DB")
@@ -62,8 +65,7 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String date = databaseDataHandler.getDateOfLastQaBuild().substring(0, 10);
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        scenarioDataContainer.putValue("dateOfLastQaBuild", "2023-05-31");//SHOULD BE "date" variable HERE
-        // - it is temporary solution
+        scenarioDataContainer.putValue("dateOfLastQaBuild", "date");
     }
 
     //zurichonly
