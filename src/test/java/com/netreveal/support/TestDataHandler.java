@@ -462,7 +462,6 @@ public class TestDataHandler {
         return codesTranslated;
     }
 
-    
     public String readLocalFile(String localFilePath) {
         InputStream inputStream = null;
         try {
