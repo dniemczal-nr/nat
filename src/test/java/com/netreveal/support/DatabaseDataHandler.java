@@ -201,7 +201,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(List<String> subjectIdSourceList,
                                                                                   String alertsGenerationDate) {
-        logger.info("I assume that alert were generated on: " + alertsGenerationDate);
+        logger.info("I assume that alerts were generated on: " + alertsGenerationDate);
         String inCondition = null;
 
         for (String subjectId : subjectIdSourceList) {
