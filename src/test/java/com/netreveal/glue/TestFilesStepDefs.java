@@ -75,7 +75,6 @@ public class TestFilesStepDefs {
         utils.putVariable("newTestFileName", newFileName);
     }
 
-    
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
         if (!remoteServerConnection.doesTxtFileWithIdenticalContentExistInRemoteDirectory(
@@ -85,6 +84,9 @@ public class TestFilesStepDefs {
                     utils.getVariable("newTestFileName")).getPath();
             remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
+            testDataHandler.createNewFile(Config.getBeastCustomerTestFilesPath(),
+                    "lastCustomersPutDate.txt", utils.getCurrentDateFormatted("YYYY-MM-DD"));
+            System.out.println(utils.getCurrentDateFormatted("YYYY-MM-DD"));
         }
     }
 

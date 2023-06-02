@@ -19,6 +19,7 @@ import org.w3c.dom.NodeList;
 import java.io.*;
 import java.nio.file.Path;
 import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -88,6 +89,12 @@ public class Utils extends BasePage<Utils> {
         } else {
             replacementContainer.put(variable, value);
         }
+    }
+
+    public String getCurrentDateFormatted(String pattern) {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+        Calendar c = Calendar.getInstance();
+        return simpleDateFormat.format(c.getTime());
     }
 
     public void goToMainMenuSection() throws InterruptedException {
@@ -170,14 +177,14 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    
+
     public Map<String, String> convertListOfMapsIntoMap(List<Map<String, String>> listOfMaps) {
         return listOfMaps
                 .stream()
                 .collect(Collectors.toMap(listEntry -> listEntry.get("field"), listEntry -> listEntry.get("value")));
     }
 
-    
+
     public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
         if (map1.size() != map2.size()) {
             return false;
@@ -403,13 +410,13 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickableAndClick(byElement);
     }
 
-    
+
     public void chooseValueFromAnyDropdown(WebElement dropdownElement, WebElement elementToChoose) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         waits.waitForElementToBeClickableAndClick(elementToChoose);
     }
 
-    
+
     public void clickElementUntilIsPresented(WebElement webElement) {
         while (isElementPresent(webElement)) {
             waits.waitForElementToBeClickableAndClick(webElement);
@@ -550,7 +557,7 @@ public class Utils extends BasePage<Utils> {
         return String.format("Configuration parameter with name %1$s was not found", configParameterName);
     }
 
-    
+
     public String getUserPeersBeginning(String user) {
         String peersNameBegining = "";
         switch (user) {
@@ -569,7 +576,7 @@ public class Utils extends BasePage<Utils> {
         return peersNameBegining;
     }
 
-    
+
     public String getUserSystemName(String user) {
         switch (user) {
             case "admin":
@@ -587,7 +594,7 @@ public class Utils extends BasePage<Utils> {
         return user;
     }
 
-    
+
     public void fillTextField(WebElement field, String text) {
         if (!text.isEmpty()) {
             field.clear();
