@@ -470,7 +470,7 @@ public class TestDataHandler {
             inputStream = new FileInputStream(new File(localFilePath));
             Scanner s = new Scanner(inputStream);
             while (s.hasNextLine()) {
-                result = result + "\n" + s.nextLine();
+                result = result + s.nextLine() + "\n";
             }
             inputStream.close();
             return result.equals("") ? null : result;
