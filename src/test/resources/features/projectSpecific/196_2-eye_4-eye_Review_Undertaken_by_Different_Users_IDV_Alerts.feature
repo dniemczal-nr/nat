@@ -23,7 +23,8 @@ Feature: Project Specific - 196 - 2-eye and 4-eye review must be undertaken by d
     And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
     And I clear field with title: "Age in days From"
     And I clear field with title: "Age in days To"
-    And I am searching for all alerts on All Alerts Page
+    And I select today date for field: "CREATION_TIMESTAMP_FROM"
+    And I click element by id: "Search"
     And I select the first available alert on All Alerts Page
     And I click icon button with hint: "Alert Audit Log"
     Then I see text: "<performed by>" in: " PERFORMED_BY"
