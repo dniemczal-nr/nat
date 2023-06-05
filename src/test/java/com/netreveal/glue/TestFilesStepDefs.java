@@ -136,13 +136,21 @@ public class TestFilesStepDefs {
     public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
         String outputFileName = testDataHandler.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
         utils.putVariable("newTestFileName", outputFileName);
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType,
+        String randomCustomerId = testDataHandler.generateRandomCustomerId();
+        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(
+                entityType,
                 entityType.getDefaultTestFileName(),
-                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
-                        .generateRandomCustomerId(), "");
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType, outputFileName,
-                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
-                        .generateRandomCustomerId(), "");
+                outputFileName,
+                EntityType.CUSTOMER.getDefaultTestFileIdName(),
+                randomCustomerId,
+                "");
+        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(
+                entityType,
+                outputFileName,
+                outputFileName,
+                "CustomerSourceUniqueId",
+                randomCustomerId,
+                "");
     }
 
     @When("I search for an Alert related with stored {string} value in {int} attempts")
