@@ -13,7 +13,7 @@
    Background:
      Given I open NetReveal Environment
 
-   Scenario Outline: Close Case with linked alerts
+   Scenario Outline: Close Case with linked alerts (affects alert status)
      When I log into NetReveal as "<user>"
      And I am on Main Menu
      And I open menu item: "Group Work->All Alerts"
