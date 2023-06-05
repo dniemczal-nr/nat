@@ -8,12 +8,12 @@
  @22_CloseCase
  @TESTAUTOAI-681
 
- Feature: WLM - TF - 022 - Alert - Close Case with linked transaction
+ Feature: WLM - TF - 022 - Alert - Close Case with linked transaction (affects alert status)
 
    Background:
      Given I open NetReveal Environment
 
-   Scenario Outline: Close Case with linked alerts
+   Scenario Outline: Close Case with linked alerts (affects alert status)
      When I log into NetReveal as "<user>"
      And I am on Main Menu
      And I open menu item: "Group Work->All Alerts"
@@ -28,8 +28,8 @@
      And I select the Case ID on the Alert Details subpage
      And I select key action "Close" on WLM Details Page
      And I enter the comment on Action Comment Section on Case Details Page
-     Then I assert that Workflow completion success message is visible on Alert Details Page
-     And I assert that Alert status is exactly "Linked Closed" on Alert Details Page
+     Then I assert that Workflow completion success message is visible on Case Details Page
+     And I assert that first current linked alert has status "Linked Closed" on Case Details Page
 
      Examples:
        | user  |

@@ -4,8 +4,6 @@ import com.netreveal.support.Utils;
 import com.util.Config;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.remote.LocalFileDetector;
-import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -375,11 +373,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//tr[contains(@id,'row')])[1]")
     private WebElement firstAttachedFilesRow;
 
-    @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1]")
+    @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1] | (//img[contains(@title,'Remove')])[1]")
     private WebElement firstDeleteTrashIcon;
-
-    @FindBy(xpath = "(//img[contains(@title,'Remove')])[1]")
-    private WebElement firstWlmBatchDeleteTrashIcon;
 
     @FindBy(xpath = "(//img[contains(@alt,'Delete')])[1]")
     private WebElement firstWlmSlDeleteTrashIcon;
@@ -473,6 +468,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//a[contains(@id,'WLM_BatchAlert')][contains(@id,'tab')]")
     private WebElement wmlAlertManagementTab;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span")
+    private WebElement anyKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
     private WebElement assignKeyActionButton;
@@ -1802,14 +1800,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void deleteFirstWlmBatchAttachedDocumentUsingTrashIcon() {
-        waits.waitForElementToBeClickableAndClick(firstWlmBatchDeleteTrashIcon);
-    }
-
-    public void deleteFirstWlmSlAttachedDocumentUsingTrashIcon() {
-        waits.waitForElementToBeClickableAndClick(firstWlmSlDeleteTrashIcon);
-    }
-
     public boolean isRememberedDocumentPresentOnAlertPage() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(alertStatus);
@@ -1834,10 +1824,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentComment", uniqueText);
         File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
-
-        WebElement droparea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
-        Utils.dropFileInDragAndDropField(file, droparea, 0, 0);
         attachedDocumentComment.sendKeys(uniqueText);
+        WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
+        Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
     }
 
     public void clickLinkEmployeeToCurrentCaseIcon() {
@@ -1857,38 +1846,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void attachDocumentIfThereIsNoAttachmentAdded() {
+        waits.waitForProcessingToFinish(processingTable);
         if (utils.isElementPresent(noRowsFoundLabel)) {
-            File file = new File("testFiles/attachments/BEAST.png");
-            String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//label[contains(@name,'Attach')]/input"));
-            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-            addFile.sendKeys(absolutePath);
-            waits.waitForElementToBeClickableAndClick(saveButton);
-        }
-    }
-
-    public void attachWlmBatchDocumentIfThereIsNoAttachmentAdded() {
-        if (utils.isElementPresent(noRowsFoundLabel)) {
-            String fileName = "BEAST.jpg";
-            String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
-            scenarioDataContainer.putValue("documentName", uniqueText);
-            File file = new File("testFiles/attachments/" + fileName + "");
-            String absolutePath = file.getAbsolutePath();
-            uploadFileButton.sendKeys(absolutePath);
-            attachedDocumentComment.sendKeys(uniqueText);
-            waits.waitForElementToBeClickableAndClick(saveButton);
-        }
-    }
-
-    public void attachWlmSlDocumentIfThereIsNoAttachmentAdded() {
-        if (utils.isElementPresent(noRowsFoundLabel)) {
-            waits.waitForElementToBeClickableAndClick(uploadFileButton);
-            File file = new File("testFiles/attachments/BEAST.png");
-            String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//label[contains(@name,'Attach')]/input"));
-            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-            addFile.sendKeys(absolutePath);
-            waits.waitForElementToBeClickableAndClick(saveButton);
+            fillRequiredToAttachFileFields();
+            clickSave();
         }
     }
 
@@ -2151,6 +2112,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectKeyActionWlm(String action) {
+        Actions actionLinkNewCase = new Actions(driver);
+        actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
         switch (action) {
             case "Assign":
                 keyAction(assignKeyActionButton);
@@ -2177,17 +2140,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(unlinkKeyActionButton);
                 break;
             case "Link to Current Case":
-                WebElement keyActionsLink = driver.findElement(By.xpath("//span[contains(text(),'Current Case')]"));
-                Actions actionLink = new Actions(driver);
-                actionLink.moveToElement(keyActionsLink).perform();
                 keyAction(linkToCurrentCaseKeyActionButton);
                 break;
             case "Link to Existing Case":
                 keyAction(linkToExistingCaseKeyActionButton);
                 break;
             case "Link to New Case":
-                Actions actionLinkNewCase = new Actions(driver);
-                actionLinkNewCase.moveToElement(firstAction).perform();
                 keyAction(linkToNewCaseKeyActionButton);
                 break;
             case "Close as Suspicious":
@@ -2218,9 +2176,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(confirmBlockKeyAction);
                 break;
             case "Request Transaction Information":
-                WebElement keyActions = driver.findElement(By.xpath("//a[contains(@id, 'Assign_EimInt')]"));
-                Actions actions = new Actions(driver);
-                actions.moveToElement(keyActions).perform();
                 keyAction(requestTxnInfoKeyAction);
                 break;
             case "Confirm not to report":
