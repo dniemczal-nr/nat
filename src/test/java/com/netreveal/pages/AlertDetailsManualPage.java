@@ -1805,7 +1805,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(alertStatus);
         By locator = By.xpath("//td[contains(@class,'documentDescription')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("documentComment")
-                + "')] | //td[contains(@class,'AttachedFile_Comment') and contains(text(),'"
+                + "')] | //td[contains(@class,'AttachedFiles_Comment') and contains(text(),'"
                 + scenarioDataContainer.getValue("documentComment") + "')]");
         return utils.isElementPresent(locator);
     }
