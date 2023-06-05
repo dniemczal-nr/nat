@@ -30,7 +30,6 @@ Feature: WLM - TF - 014 - Alert - Link Alert to existing Case
     And I select the first available case on All Cases Page
     And I continue linking to existing Case action with action on save "C*" on Alert Details Page
     Then I assert that Alert status is "Linked" on Alert Details Page
-    
 
     Examples:
       | user  |
