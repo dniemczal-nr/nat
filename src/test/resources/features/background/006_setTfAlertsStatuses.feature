@@ -163,6 +163,9 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
 
   @AlertLinked
   Scenario Outline: Switching Transaction Filtering Alert from Status "Released" to "Linked"
