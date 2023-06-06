@@ -2832,14 +2832,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + sectionName
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table//a[@id='"
                 + sectionName
-                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//h3/a[contains" +
-                "(text(),'" + sectionName + "')]/ancestor::div | .//div[@id='" + sectionName + "'] | .//tr/td/form[@name='"
-                + sectionName + "'] |  .//div[contains(@class,'" + sectionName + "')]/table";
+                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//h3/a[contains"
+                + "(text(),'" + sectionName + "')]/ancestor::div | .//div[@id='" + sectionName + "'] | "
+                + ".//tr/td/form[@name='" + sectionName + "'] |  .//div[contains(@class,'" + sectionName + "')]/table";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
-        String value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')] | .//td[@class="
-                + "'" + fieldName + "']")).getText();
+        String value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')] | "
+                + ".//td[@class='" + fieldName + "']")).getText();
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
