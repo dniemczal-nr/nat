@@ -2185,7 +2185,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(closeCaseButton);
                 break;
             case "Reopen":
-                keyAction(reopenCaseButton);
+                keyAction(reopenKeyActionButton);
                 break;
             case "False":
                 keyAction(falseCaseButton);
