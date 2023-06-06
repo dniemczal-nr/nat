@@ -24,7 +24,8 @@ Feature: Project Specific - 168 - Close to Fail - 'Fail - customer to resubmit b
     And I select value: "<value>" from dropdown list with name: "STATUS_ID"
     And I clear field with title: "Age in days From"
     And I clear field with title: "Age in days To"
-    And I am searching for all alerts on All Alerts Page
+    And I select today date for field: "CREATION_TIMESTAMP_FROM"
+    And I click element by id: "Search"
     And I select the first not locked alert on All Alerts Page
     Then I see link with text: "<text>"
     And I see value: "Close Fail" in field: "textbutton left" in section name: "<text>"
