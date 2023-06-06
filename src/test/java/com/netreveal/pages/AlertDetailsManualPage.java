@@ -478,6 +478,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Reopen')]")
     private WebElement reopenKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'False')]")
+    private WebElement falseKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Passed')]")
+    private WebElement passedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'ReWork')]")
+    private WebElement reworkKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Unlink')]")
     private WebElement unlinkKeyActionButton;
 
@@ -2188,13 +2197,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(reopenKeyActionButton);
                 break;
             case "False":
-                keyAction(falseCaseButton);
+                keyAction(falseKeyActionButton);
                 break;
             case "Passed":
-                keyAction(falseCaseButton);
+                keyAction(passedKeyActionButton);
                 break;
             case "ReWork":
-                keyAction(falseCaseButton);
+                keyAction(reopenKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
