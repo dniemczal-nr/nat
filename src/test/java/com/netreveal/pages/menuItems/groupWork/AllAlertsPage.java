@@ -914,17 +914,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         boolean found = false;
         while (!found) {
             for (int i = 1; i < 21; i++) {
-                String firstNotLockedAlertPath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]"
+                String firstNotLockedAlertIcon = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]"
                         + "/td[contains(@class,'ROW_LOCK')][not(.//img)]";
-                String firstNotLockedAssignToMePath = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr[" + i + "]"
-                        + "//a[contains(text(),'Assign to me')]";
+                String firstNotLockedAssignToMeHyperlink = "//table[contains(@id,'AlertsSearchResults')]/tbody/tr["
+                        + i + "]//a[contains(text(),'Assign to me')]";
                 waits.waitForElementToBeClickable(firstAlert);
-                if (!utils.isElementPresent(By.xpath(firstNotLockedAlertPath)) && i == 20) {
+                boolean isNotLockedAndReadyToAssign = (utils.isElementPresent(By.xpath(firstNotLockedAlertIcon))
+                        && utils.isElementPresent(By.xpath(firstNotLockedAssignToMeHyperlink)));
+                if (!isNotLockedAndReadyToAssign && i == 20) {
                     waits.waitForElementToBeClickableAndClick(nextResultPage);
-                } else if (utils.isElementPresent(By.xpath(firstNotLockedAlertPath))
-                        && utils.isElementPresent(By.xpath(firstNotLockedAssignToMePath))) {
+                } else if (isNotLockedAndReadyToAssign) {
                     getAlertId(i);
-                    waits.waitForElementToBeClickableAndClick(By.xpath(firstNotLockedAssignToMePath));
+                    waits.waitForElementToBeClickableAndClick(By.xpath(firstNotLockedAssignToMeHyperlink));
                     found = true;
                     break;
                 }
@@ -1025,7 +1026,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         String peersNameBeginning = utils.getUserPeersBeginning(user);
         boolean result = true;
         for (String name : getMatchingUsersNamesList()) {
-            if (! name.contains(peersNameBeginning)) {
+            if (!name.contains(peersNameBeginning)) {
                 result = false;
             }
         }
