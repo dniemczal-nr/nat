@@ -14,7 +14,8 @@ Feature: [BASE][P1][DNBPLATMIG-34] Login verification
   @DNBPLATMIG-test
   Scenario: A test for NetReveal Login
     When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "TEST", type: "AML - Manual", organizationUnit: "Bank"
+    And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+    And I maximize Search My Alerts section
     And I logout from application
     Then I am on login page
 
