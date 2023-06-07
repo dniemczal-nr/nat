@@ -30,5 +30,3 @@ Feature: [BASE][P1][DNBPLATMIG-34] Login verification
   Scenario: A test for NetReveal Login failed
     When I log into application by login: "admin" and password: "test"
     Then I see warning containing message: "CBP-10012 - Login authentication failed."
-
-

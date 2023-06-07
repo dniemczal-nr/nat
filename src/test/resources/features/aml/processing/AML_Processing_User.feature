@@ -192,6 +192,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I maximize Search My Alerts section
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
+    And I maximize Search My Alerts section
     And I select current date to
     And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
