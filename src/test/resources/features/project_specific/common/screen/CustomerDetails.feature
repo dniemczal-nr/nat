@@ -1,5 +1,5 @@
 @all
-@cdd_odd
+@screen
 @P2
 @CustomerDetailsScreen
 Feature: [BASE][P2] Customer Details Screen

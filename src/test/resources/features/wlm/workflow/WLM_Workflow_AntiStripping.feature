@@ -1,15 +1,15 @@
 #@wlm
-#@all
+@ignore
 #@P1
 #@WLM_AlertWorkflowAntiStripping
-#Feature: [WLM][P1] Verification of the anti stripping
+Feature: [WLM][P1] Verification of the anti stripping
 #
-#  Background:
-#    Given I open environment
+  Background:
+    Given I open environment
 #
-#  @DNBPLATMIG-78
-#  Scenario:  Verification of the anti stripping for USD alert
-#    When I log into application by login: "admin" and password: "password"
+  @DNBPLATMIG-78
+  Scenario:  Verification of the anti stripping for USD alert
+    When I log into application by login: "admin" and password: "password"
 #    And I go to alert details related to message "AT#T#2019#ANTISTRIPPING_FOT_NO_01" and store alert ID in ALERT_IDENTIFIER
 #    And I run Request Block action
 #    And I run Block action with reason ""
@@ -22,7 +22,7 @@
 #    And I enter value: "[ALERT_IDENTIFIER]" to text field: "COLUMN_VALUE"
 #    And I click button with label: "OK"
 #    And I search value: "[ALERT_IDENTIFIER]" in field "cell_4359" in section name "List Data" and store row number in ROW_NUMBER
-#    And I see value: "[ALERT_IDENTIFIER]" in row: "1" in field with header: "ALERT_IDENTIFIER" in section name: "List Data"
+    And I see value: "[ALERT_IDENTIFIER]" in row: "1" in field with header: "ALERT_IDENTIFIER" in section name: "List Data"
 #
 #  @DNBPLATMIG-78
 #  Scenario:  Verification of the anti stripping for USD alert

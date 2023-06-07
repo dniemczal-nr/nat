@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @CaseCommandControlBAU
 Feature: [BAU][P2][DNBES-8] Case Command and Control

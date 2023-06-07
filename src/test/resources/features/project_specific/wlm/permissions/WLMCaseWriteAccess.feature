@@ -1,5 +1,5 @@
 @all
-@common
+@wlm
 @P1
 @WriteAccessAlertPermissionWLM
 Feature: [BASE][P1][DNBPLATMIG-2358] Write Access Alert Permissions WLM

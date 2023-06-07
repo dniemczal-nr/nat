@@ -1,5 +1,4 @@
 @ignore
-@common
 @UNDONE
 @P2
 @WLM_ReasonCodesForBlockPayment

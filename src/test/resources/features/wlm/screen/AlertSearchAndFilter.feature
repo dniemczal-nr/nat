@@ -1,5 +1,5 @@
 @all
-@wlm
+@screen
 @P3
 @AlertSearchAndFilter
 Feature: [WLM][P3][DNBPLATMIG-34] All Alerts - Search_Filter 2

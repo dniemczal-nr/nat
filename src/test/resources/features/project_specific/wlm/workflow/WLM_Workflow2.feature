@@ -1,5 +1,6 @@
 @all
 @wlm_batch
+@wlm
 @P1
 @WLMWorkflowAction2
 Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
@@ -16,7 +17,7 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "allWlmAlerts.ACTIVE_FLAG"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I open section with text: "Linked To" if it is not opened
     And I enter value: "Jens Stoltenberg" to text field: "SUBJECT_NAME"
@@ -29,13 +30,13 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
 #    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
     And I see alert status: "New"
     And I run test for following jira stories: "DNBPLATMIG-2614"
-    And I see value: "Unknown" in field: "SUBJECT_PEP_DESC"
+    Then I see value: "Unknown" in field: "SUBJECT_PEP_DESC"
     And I see value: "Unknown" in field: "SUBJECT_SELF_PEP_DESC"
     And I see value: "Unknown" in field: "SUBJECT_SANCTIONED_DESC"
-    And I click WLM Key Action button with label: "Assign To Me"
-    And I see alert status: "Under Investigation"
-    And I do not see value: "Connected Party" in field: "CUSTOMER_CATEGORY"
-    And I run test for following jira stories: "DNBPLATMIG-2699"
+    When I click WLM Key Action button with label: "Assign To Me"
+    Then I see alert status: "Under Investigation"
+    But I do not see value: "Connected Party" in field: "CUSTOMER_CATEGORY"
+    When I run test for following jira stories: "DNBPLATMIG-2699"
     And I click on tab with part of label: "PEP Matches"
     And I select value: "Confirmed PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
     And I select value: "National PEP" from dropdown list with name: "CATEGORY"
@@ -53,13 +54,13 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I click button with label: "Save"
 #    And I click button with label: "Accept"
     When I run test for following jira stories: "DNBPLATMIG-2653"
-    And I see alert status: "Confirmed"
+    Then I see alert status: "Confirmed"
     And I see value: "Yes" in field: "SUBJECT_PEP_DESC"
     And I see value: "Yes" in field: "SUBJECT_SELF_PEP_DESC"
     And I see value: "Unknown" in field: "SUBJECT_SANCTIONED_DESC"
     And I see value: "National PEP" in field: "SUBJECT_PEP_TYPE_DESC"
     And I see value: "International PEP" in field: "SUBJECT_SELFPEP_TYPE_DESC"
-    And I clear step specific jiras
+    When I clear step specific jiras
     And I logout from application
 
   @DNBPLATMIG-2166

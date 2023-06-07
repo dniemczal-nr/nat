@@ -1,5 +1,5 @@
 @all
-@common
+@bau
 @P2
 @CasePrefillEmployeeBAU
 Feature: [BAU][P2][DNBES-18] Case Prefill Employee

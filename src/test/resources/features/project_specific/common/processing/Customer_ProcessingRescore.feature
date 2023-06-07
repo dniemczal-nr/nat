@@ -1,5 +1,5 @@
 @all
-@customer
+@common
 @P3
 @CustomerRescore
 Feature: [CUSTOMER][P3][DNBPLATMIG-3304] Customer Processing Rescore/Change Risk

@@ -1,5 +1,5 @@
 @all
-@common
+@casesMigration
 @P2
 @CasesMigration_NavigationToUnmappedAccounts
 

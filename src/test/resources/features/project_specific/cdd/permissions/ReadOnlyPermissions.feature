@@ -1,5 +1,5 @@
 @all
-@common
+@cdd_odd
 @P1
 @CDD_ODD_ReadOnly
 Feature: [BASE][P1]  ODD/CDD Alert Read Only

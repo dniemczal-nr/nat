@@ -1,5 +1,6 @@
 @all
 @common
+@cdd_odd
 @P1
 @DashboardPermissionCDD_ODD
 Feature: [BASE][P1] Dashboard Permissions

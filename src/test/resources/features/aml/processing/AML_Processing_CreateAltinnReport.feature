@@ -1,5 +1,5 @@
 @all
-@common
+@aml
 @P2
 @CreateAltinnReport
 Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-2982] Processing - In Create Altinn Report, there is possible to select many values from Reason-codes fields, check data in Reporting Institution

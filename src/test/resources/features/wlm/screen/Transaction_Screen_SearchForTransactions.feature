@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @SearchTransactionWorklist
 Feature: [WLM][P2][DNBPLATMIG-34] Verification of filtering on the transaction screen

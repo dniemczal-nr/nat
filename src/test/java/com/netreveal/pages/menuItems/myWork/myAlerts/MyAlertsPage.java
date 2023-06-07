@@ -189,7 +189,12 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
     }
 
     public void maximiseSearchWindow() {
-        waits.waitForElementToBeClickableAndClick(minMaxButton);
+        try {
+            driver.findElement(By.xpath("//a[contains(@title,'Minimise')]")).click();
+        } catch (org.openqa.selenium.NoSuchElementException e) {
+            driver.findElement(By.xpath("//a[contains(@title,'Maximise')]"));
+            System.out.println("Page is already maximised.");
+        }
     }
 
     public void maximiseLinkedToSection() {

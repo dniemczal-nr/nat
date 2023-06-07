@@ -1,7 +1,8 @@
 @all
-@common
+@aml
 @P3
 @AML_Alert_Workflows
+
 Feature: [AML][P1] AML Alert Workflow
 
   Background:
@@ -97,18 +98,18 @@ Feature: [AML][P1] AML Alert Workflow
   Scenario: [AC S4][DNBPLATMIG-3328] The closed date on external alerts is missing
     When I log into application by login: "admin" and password: "password"
     And I go to any active alert with type: "AML - External" and status: "New"
-    And I select value: "DATE_TIME" from "SELECT_CURRENT_DATE" where "1=1"
+    And I click on tab with label: "Alert Management"
     Then I do not see value: "[DATE_TIME]" in field: "CLOSED_ON"
-    And I click AML Key Action button with label: "Close"
+    When I click AML Key Action button with label: "Close"
     And I select first value from dropdown list with name: "REASON_CODE"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see alert status: "Closed"
-    Then I see value: "[DATE_TIME]" in field: "CLOSED_ON"
+    Then I see alert status: "Closed"
+    And I see value: "[DATE_TIME]" in field: "CLOSED_ON"
     When I click AML Key Action button with label: "Reopen"
     And I click button with label: "Save"
-    And I see alert status: "Triage"
-    Then I do not see value: "[DATE_TIME]" in field: "CLOSED_ON"
+    Then I see alert status: "Triage"
+    And I do not see value: "[DATE_TIME]" in field: "CLOSED_ON"
     When I click AML Key Action button with label: "Link To New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
@@ -116,17 +117,17 @@ Feature: [AML][P1] AML Alert Workflow
     Then I see value: "Linked" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Current Alerts"
     When I click Key Action button with label: "Close"
     And I click button with label: "Save"
-    And I see case status: "Closed"
-    Then I see value: "Linked Closed" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Current Alerts"
+    Then I see case status: "Closed"
+    And I see value: "Linked Closed" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Current Alerts"
     When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
-    And I see alert status: "Linked Closed"
-    Then I see value: "[DATE_TIME]" in field: "CLOSED_ON"
+    Then I see alert status: "Linked Closed"
+    And I see value: "[DATE_TIME]" in field: "CLOSED_ON"
     When I click on link with text: "[CASE_NAME]"
     And I click Key Action button with label: "Re-Open"
     And I click button with label: "Save"
-    And I see case status: "Under Investigation"
-    Then I see value: "Linked" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Current Alerts"
+    Then I see case status: "Under Investigation"
+    And I see value: "Linked" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Current Alerts"
     When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
-    And I see alert status: "Linked"
-    Then I do not see value: "[DATE_TIME]" in field: "CLOSED_ON"
+    Then I see alert status: "Linked"
+    But I do not see value: "[DATE_TIME]" in field: "CLOSED_ON"
     And I logout from application

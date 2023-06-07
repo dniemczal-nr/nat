@@ -1,5 +1,5 @@
 @all
-@common
+@cdd_odd
 @P1
 @WriteAccessCasePermissionCDD_ODD
 Feature: [BASE][P1][DNBPLATMIG-2358] Write Access Case Permissions CDD and ODD

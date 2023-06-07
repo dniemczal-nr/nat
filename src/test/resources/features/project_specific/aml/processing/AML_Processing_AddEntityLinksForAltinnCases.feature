@@ -1,7 +1,8 @@
 @all
-@common
+@aml
 @P2
 @AddEntityLinks
+
 Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing - check: add Entity Links for Altinn Cases
 
   Background:
@@ -11,7 +12,7 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
   @DNBPLATMIG-1033
     @DNBPLATMIG-3135
   Scenario: [AC S1] Entity section - Add Entity Links for Altinn Cases
-    And I log into application by login: "admin" and password: "password"
+    When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Test fo Entity Links", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "%AGNES TAYLOR%"
     And I link Case to New Customer with customerName: "IRIS SHORT"
@@ -19,7 +20,7 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     And I click element with label: "Case Details"
     And I create Altinn Report with caseReasons: "Annet"
     And I go to Add Altinn Entity Link
-    When I run test for following jira stories: "DNBPLATMIG-474"
+    And I run test for following jira stories: "DNBPLATMIG-474"
     And I select value: "13901050000 - TAYLOR, AGNES" from dropdown list with name: "PO_SELECTED_NUMBER_A"
     And I select value: "13901050000 - TAYLOR, AGNES" from dropdown list with name: "PO_SELECTED_NUMBER_B"
     And I enter value: "Test" to text field: "PO_DESCRIPTION"
@@ -28,12 +29,12 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     And I select value: "16001050000 - SHORT, IRIS" from dropdown list with name: "PO_SELECTED_NUMBER_B"
     And I enter value: "Test2" to text field: "PO_DESCRIPTION"
     And I click button with label: "Save and Continue"
-    When I run test for following jira stories: "DNBPLATMIG-847,DNBPLATMIG-474"
-    And I see header with name: "Internal ID" in field: "cell_DNB_ALT_EntityLinks_InternalNo"
+    And I run test for following jira stories: "DNBPLATMIG-847,DNBPLATMIG-474"
+    Then I see header with name: "Internal ID" in field: "cell_DNB_ALT_EntityLinks_InternalNo"
     When I run test for following jira stories: "DNBPLATMIG-1218"
-    And I see value: "13901050000 - AGNES, TAYLOR" in field: "cell_DNB_ALT_EntityLinks_PO_NameA" in row: "1" in section id: "DNB_ALT_InfoEntityLinksList"
-    And I click on link with text: "Add Entity Link"
-    And I see header with name: "Internal ID" in field: "cell_DNB_ALT_EntityLinks_InternalNo"
+    Then I see value: "13901050000 - AGNES, TAYLOR" in field: "cell_DNB_ALT_EntityLinks_PO_NameA" in row: "1" in section id: "DNB_ALT_InfoEntityLinksList"
+    When I click on link with text: "Add Entity Link"
+    Then I see header with name: "Internal ID" in field: "cell_DNB_ALT_EntityLinks_InternalNo"
     When I run test for following jira stories: "DNBPLATMIG-474"
     And I select value: "13901050000 - TAYLOR, AGNES" from dropdown list with name: "PO_SELECTED_NUMBER_A"
     And I select value: "16001050000 - SHORT, IRIS" from dropdown list with name: "PO_SELECTED_NUMBER_B"
@@ -55,11 +56,11 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     And I click button with label: "Save"
     And I click on icon button in row: "1" in field "Delete" in section name: "Entity Links"
     And I click button with label: "Save"
-    And I see Add, Edit and Delete audit logs for Entity Linking
+    Then I see Add, Edit and Delete audit logs for Entity Linking
     When I run test for following jira stories: "DNBPLATMIG-3135"
-    And I see case status: "Altinn Review"
-    And I click button with label: "Clear"
+    Then I see case status: "Altinn Review"
+    When I click button with label: "Clear"
     And I select value: "Add Entity Link" from dropdown list with name: "DNB_ACTION_CASE"
     And I click button with label: "Search"
-    And I see value: "Add link between case entities" in field: "cell_EIM_AuditLog_Reason" in row: "1" in section: "Audit Log"
-    Then I logout from application
+    Then I see value: "Add link between case entities" in field: "cell_EIM_AuditLog_Reason" in row: "1" in section: "Audit Log"
+    And I logout from application

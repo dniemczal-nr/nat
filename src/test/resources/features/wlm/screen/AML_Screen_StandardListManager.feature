@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @StandardListManager
 Feature: [AML][P2][DNBPLATMIG-685] Screen - Standard List Manager

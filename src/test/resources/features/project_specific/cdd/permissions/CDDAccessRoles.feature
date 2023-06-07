@@ -1,5 +1,5 @@
 @all
-@common
+@cdd_odd
 @P1
 @CDDAccessRoles
 Feature: [BASE][P1] CDD Access Roles

@@ -1,15 +1,15 @@
-#@all
+@ignore
 #@wlm
 #@P2
 #@WLM_AlertMassWorkflow
-#Feature: [WLM][P2] Final workflow verification for mass actions
+Feature: [WLM][P2] Final workflow verification for mass actions
 #
-#  Background:
-#    Given I open environment
+  Background:
+    Given I open environment
 #
-#  @DNBPLATMIG-34
-#  Scenario:  Test for workflow configuration
-#    When I log into application by login: "admin" and password: "password"
+  @DNBPLATMIG-34
+  Scenario:  Test for workflow configuration
+    When I log into application by login: "admin" and password: "password"
 #    And I select menu option: "Administration->Authentication->Create User" to call screen
 #    And I enter value: "dualcontrol_massaction_1" to text field: "LOGIN"
 #    And I enter value: "Password1" to text field: "PASSWORD"
@@ -39,7 +39,7 @@
 #    And I select values: "Prg-NR_Norway_Payment-DNB" from multi-choice list with name: "LIST_FROM"
 #    And I click button to move from left to right
 #    And I click button with label: "Save"
-#    And I logout from application
+    And I logout from application
 #
 ##  @DNBPLATMIG-34
 ##  Scenario Outline:  Reassign for Investigation Mass actions with reassignment

@@ -1,7 +1,6 @@
 #mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
 #
 @ignore
-@common
 @P2
 @CDDODD_MainAlertScreen
 Feature: [CDD][P2][DNBPLATMIG-34] CDD-ODD - Main Alert Screen

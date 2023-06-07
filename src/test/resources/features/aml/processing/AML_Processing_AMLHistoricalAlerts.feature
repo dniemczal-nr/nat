@@ -1,5 +1,5 @@
 @all
-@common
+@aml
 @P1
 @AMLHistoricalAlerts
 Feature: [AML][P1][DNBPLATMIG-931][DNBPLATMIG-3199][DNBPLATMIG-3280][DNBPLATMIG-3327] Processing - AML Historical Alerts

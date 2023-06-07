@@ -1,5 +1,5 @@
 @all
-@common
+@cdd_odd
 @P1
 @WriteAccessAlertPermissionCDD_ODD
 Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD

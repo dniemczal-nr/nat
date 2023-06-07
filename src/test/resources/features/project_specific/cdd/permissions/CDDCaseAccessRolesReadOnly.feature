@@ -1,5 +1,5 @@
 @all
-@common
+@cdd_odd
 @P1
 @CDDCaseAccessRolesReadOnly
 Feature: [BASE][P1] CDD Case Access Roles Read Only

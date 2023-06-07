@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P1
 @SearchCustomerScore
 Feature: [WLM_BATCH][P1][DNBPLATMIG-1872][DNBPLATMIG-2219] Search Customer Score

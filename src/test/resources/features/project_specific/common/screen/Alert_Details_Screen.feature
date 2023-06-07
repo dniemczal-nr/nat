@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @CaseDetailsScreen
 Feature: Alert Users Permissions

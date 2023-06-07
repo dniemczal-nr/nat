@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @Common_NewlyCreatedCaseRelatedAlerts
 Feature: [Common][P2][DNBPLATMIG-4107] Screen - Newly created 7.7 case should display related alerts
@@ -25,7 +25,8 @@ Feature: [Common][P2][DNBPLATMIG-4107] Screen - Newly created 7.7 case should di
     And I click Key Action button with label: "Close"
     And I close the Case from Key Action
     And I click on link with text: "<custID>"
-    And I enter today's date into the field with name "Created On From" from section with name "Cases"
+    And I select current date from
+    #And I enter today's date into the field with name "Created On From" from section with name "Cases"
     And I click on first link in field "CASE_NAME" in section name: "Cases"
     Then I see page with title: "EIM: <caseType> Case:"
     When I click on tab with part of label: "Related Alerts"

@@ -1,5 +1,5 @@
 @all
-@common
+@cdd_odd
 @P1
 @AltinnPermissionCDD_ODD
 Feature: [CDD][P1] Altinn Permissions CDD and ODD

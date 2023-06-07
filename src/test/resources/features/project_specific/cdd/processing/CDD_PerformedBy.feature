@@ -1,5 +1,5 @@
 @all
-@common
+@cdd_odd
 @P2
 @CDD_PerformedBy
 Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG-3126][DNBPLATMIG-3303] Processing - Performed By

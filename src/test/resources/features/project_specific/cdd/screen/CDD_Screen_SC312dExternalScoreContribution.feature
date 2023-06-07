@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @CDD_SC312dExtScoreContribution
 

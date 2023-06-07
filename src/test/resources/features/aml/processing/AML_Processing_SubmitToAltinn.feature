@@ -1,5 +1,5 @@
 @all
-@common
+@aml
 @P1
 @SubmitToAltinn
 Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data

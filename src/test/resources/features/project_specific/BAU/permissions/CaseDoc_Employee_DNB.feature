@@ -1,5 +1,4 @@
 @ignore
-@common
 @P2
 @CaseDocEmployeeBAU
 Feature: [BAU][P2] CaseDoc_Employee-DNB
@@ -7,9 +6,9 @@ Feature: [BAU][P2] CaseDoc_Employee-DNB
   Background:
     Given I open environment
 
-#  @DNBES-219
-#  Scenario: CaseDoc_Employee-DNB - Need an extra permission so that some people with AML Controllers, read access on cases can upload a document / and delete this particular document.
-#    Then I am on login page
+  @DNBES-219
+  Scenario: CaseDoc_Employee-DNB - Need an extra permission so that some people with AML Controllers, read access on cases can upload a document / and delete this particular document.
+    Then I am on login page
 #    When I log into application by login: "admin" and password: "password"
 #    And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
 #    And I store value in field: "CASE_NAME"
@@ -35,7 +34,7 @@ Feature: [BAU][P2] CaseDoc_Employee-DNB
 ##      | application/vnd.ms-excel.sheet.macroEnabled.12 | cell_DNB_AML_CaseAttachedFile_DocumentName | 1          | Attached Files |
 ##      | admin lastname                                 | cell_DNB_AML_CaseAttachedFile_AttachedBy   | 1          | Attached Files |
 ##    And I click icon button with hint: "Delete Attachment", in row: "1" in field "cell_DNB_AML_CaseAttachedFile_Delete" in section name: "Attached Files"
-#    And I logout from application
+    And I logout from application
 
 
 #  @DNBES-243

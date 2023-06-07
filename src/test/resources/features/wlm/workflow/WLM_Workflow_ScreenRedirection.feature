@@ -1,15 +1,15 @@
-#@all
+@ignore
 #@wlm
 #@P3
 #@WLM_AlertWorkflowRedirection
-#Feature: [WLM][P3] Screen redirection after particular actions
+Feature: [WLM][P3] Screen redirection after particular actions
 #
-#  Background:
-#    Given I open environment
+  Background:
+    Given I open environment
 #
-#  @DNBPLATMIG-34
-#  Scenario:  Screen redirection after particular actions
-#    When I log into application by login: "admin" and password: "password"
+  @DNBPLATMIG-34
+  Scenario:  Screen redirection after particular actions
+    When I log into application by login: "admin" and password: "password"
 #    And I select menu option: "Administration->Authentication->Create User" to call screen
 #    And I enter value: "dualcontrol_red_at_1" to text field: "LOGIN"
 #    And I enter value: "Password1" to text field: "PASSWORD"
@@ -35,8 +35,8 @@
 ##    And I click on link with text: "[ALERT_IDENTIFIER]"
 ##    And I run Release action with reason ""
 ##    And I see page with title: "Home page"
-#    And I logout from application
-#    Then I am on login page
+    And I logout from application
+    Then I am on login page
 #
 ##  @DNBPLATMIG-34
 ##  Scenario:  Screen redirection after Release action

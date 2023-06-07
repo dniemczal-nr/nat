@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @CaseDashboardsBAU
 Feature: [BAU][P2] Case Dashboard

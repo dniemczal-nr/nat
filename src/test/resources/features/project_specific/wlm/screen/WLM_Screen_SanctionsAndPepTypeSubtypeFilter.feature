@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P1
 @WLM_SanctionsAndPepTypeSubtypeFilter
 Feature: [WLM][P1] Screen - Sanctions & PEP type/subtype filter is not working

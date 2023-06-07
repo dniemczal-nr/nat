@@ -1,5 +1,5 @@
 @all
-@common
+@wlm
 @P1
 @WLM_SeparateReasonCodesForNewYork
 Feature: [WLM][P1][DNBPLATMIG-4682] Workflow - Separate reason codes for new york

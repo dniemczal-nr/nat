@@ -1,7 +1,7 @@
 #mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
 #
 @all
-@common
+@cdd_odd
 @P1
 @CDDWorkflow_SingleEntity
 Feature: [BASE][P1] CDD Workflow

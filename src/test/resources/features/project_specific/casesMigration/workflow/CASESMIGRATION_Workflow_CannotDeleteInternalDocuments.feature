@@ -1,5 +1,5 @@
 @all
-@common
+@casesMigration
 @P2
 @CM_CannotDeleteInternalDocuments
 Feature: [CASESMIGRATION][P2][DNBPLATMIG-4551] Workflow - Cannot delete internal documents uploaded on migrated cases

@@ -1,5 +1,4 @@
 @ignore
-@common
 @P2
 @EmailScreenBAU
 Feature: [BAU][P2][DNBES-216][DNBES-208][DNBES-239] Email Screen Details

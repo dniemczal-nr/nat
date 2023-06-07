@@ -11,9 +11,8 @@ Feature: [AML][P2][DNBPLATMIG-34] Processing - Create Case - Test for DRAGON LIT
   @DNBPLATMIG-34
   Scenario: Create Case by 1 step
     When I log into application by login: "admin" and password: "password"
-#    And I create new Case with name: "Case_1234", description: "Test", type: "AML - Manual", Organization Unit: "Europe" and risk: "Low"
     And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
-    And I logout
+    And I logout from application
 
 
 #  @DNBPLATMIG-34

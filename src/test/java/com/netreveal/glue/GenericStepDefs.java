@@ -11,8 +11,8 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.*;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -2779,7 +2779,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             throws Throwable {
         String text = ".//td/textarea[contains(text(),'" + partOfValue + "')]";
         int finalRowNumber = utils.getRowNumber(rowNumber);
-        String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div | .//table[@id='" + sectionName + "']";
+        String xpath = ".//h3/a[contains(text(),'" + sectionName + "')]/ancestor::div | "
+                + ".//table[@id='" + sectionName + "']";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
@@ -2831,14 +2832,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + sectionName
                 + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//table//a[@id='"
                 + sectionName
-                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//h3/a[text()='"
-                + sectionName + "']/ancestor::div | .//div[@id='" + sectionName + "'] | .//tr/td/form[@name='"
-                + sectionName + "'] |  .//div[contains(@class,'" + sectionName + "')]/table";
+                + "']//tbody/tr[not(contains(@id,'HeaderRow'))][not(contains(@id,'Limiter'))] | .//h3/a[contains"
+                + "(text(),'" + sectionName + "')]/ancestor::div | .//div[@id='" + sectionName + "'] | "
+                + ".//tr/td/form[@name='" + sectionName + "'] |  .//div[contains(@class,'" + sectionName + "')]/table";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
-        String value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')] | .//td[@class="
-                + "'" + fieldName + "']")).getText();
+        String value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')] | "
+                + ".//td[@class='" + fieldName + "']")).getText();
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
@@ -4472,23 +4473,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement section = utils.getSectionByName(sectionName);
         int rows = section.findElements(By.xpath("//tr[@role='row' and ((contains(@class, 'odd') or "
                 + "(contains(@class, 'even'))))]")).size();
-        String[] allowedStatuses = {"New", "Pending", "Reassigned For Dual Control", "Block Requested"};
 
         for (int i = 1; i <= rows; i++) {
             String checkboxXpath = "(//td[contains(@class,'check')]//input[@type='checkbox'])[" + i + "]";
-            //there is no Assigned To column in My Alerts
+            //there is no Assigned To column in My Alerts and Matching Accounts
             if (sectionName.equals("My Alerts") || sectionName.equals("Matching Accounts")) {
                 section.findElement(By.xpath(checkboxXpath)).click();
             } else {
                 String assignedToxpath = "(//td[contains(@class, 'ASSIGNED_TO')])[" + i + "]";
-                String statusXpath = "(//td[contains(@class, 'STATUS')])[" + i + "]";
-
                 String assignedTovalue = driver.findElement(By.xpath(assignedToxpath)).getText();
-                String statusValue = driver.findElement(By.xpath(statusXpath)).getText();
 
-                if ((!(assignedTovalue.equals(username))) && (statusValue.equals(allowedStatuses[0])
-                        || statusValue.equals(allowedStatuses[1]) || statusValue.equals(allowedStatuses[2])
-                        || statusValue.equals(allowedStatuses[3]))) {
+                if (!(assignedTovalue.equals(username))) {
                     section.findElement(By.xpath(checkboxXpath)).click();
                 }
             }

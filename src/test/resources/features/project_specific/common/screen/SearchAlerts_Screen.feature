@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @SearchAlerts_Screen
 Feature: [BASE][P2] Search Alerts Screen

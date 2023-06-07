@@ -1,5 +1,5 @@
 @ignore
-@cdd
+#@cdd
 @P1
 @AuditLogScreen
 Feature: [CDD][P1] Test Cases for Audit Log screen

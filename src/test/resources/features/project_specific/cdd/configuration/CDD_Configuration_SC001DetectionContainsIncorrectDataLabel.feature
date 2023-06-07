@@ -1,5 +1,5 @@
 @all
-@common
+@cdd_odd
 @P1
 @CDD_SC001DetectionContainsIncorrectDataLabel
 
@@ -13,7 +13,7 @@ Feature: [CDD][P1][DNBPLATMIG-4463] Configuration - SC001 Detection contains inc
   Scenario: [AC S12] Configuration validation
     When I select menu option: "Scenario Manager - CDD->Scenario Manager" to call screen
     And I click on first configuration in production
-    And I wait here for several seconds
+    And I wait here for: "30" seconds
     And I click on tab with part of label: "Detection"
     And I select value: "CustomerCDD" from dropdown list with id: "detection-form-entity"
     And I click on link with text: "SC001 AML SAR (Customer)"

@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P3
 @CreateCaseScreenCategory
 

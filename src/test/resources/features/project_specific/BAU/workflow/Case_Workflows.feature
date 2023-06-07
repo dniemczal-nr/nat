@@ -1,5 +1,5 @@
 @all
-@common
+@bau
 @P2
 @CaseWorkflowsBAU
 Feature: [BAU][P2] Case Workflow
@@ -95,13 +95,13 @@ Feature: [BAU][P2] Case Workflow
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Cases"
     And I click on link with text: "Assign"
-    And I enter value: "userek test" to text field: "USER_NAME"
+    And I enter value: "userek test" to text field: "allCases.ASSIGNED_TO"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AssignUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed."
+    Then I see success containing message: "Workflow action completed."
     And I see value: "userek test" in field: " ASSIGNED_TO" in row: "1" in section name: "Matching Cases"
-    And I logout from application
+    When I logout from application
     Then I am on login page
 
   @DNBES-23

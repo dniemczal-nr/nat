@@ -1,5 +1,4 @@
 @ignore
-@common
 @P1
 @UNDONE
 @AML_DuplicateCaseWhileLinkingMoreThanOneAlert
@@ -18,7 +17,7 @@ Feature: [AML][P1][DNBPLATMIG-4622] Workflow - While using shortcut and linking 
     Examples:
       | user                           | password  | orgUnit   | score |
       | admin                          | password  | Group     | 55    |
-      | admin                          | password  | Market    | 100   |
+      | admin                          | password  | Markets   | 100   |
       | admin                          | password  | Shared    | 101   |
       | dnb_norwegian_aml_investigator | Password1 | Other     | 101   |
       | dnb_norwegian_aml_investigator | Password1 | Norway LC | 50    |

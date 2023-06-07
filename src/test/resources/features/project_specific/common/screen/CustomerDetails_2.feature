@@ -1,4 +1,5 @@
 @all
+@screen
 @P1
 @CustomerDetailsScreen
 Feature: [BASE][P1][DNBPLATMIG-1781] Customer Details Screen

@@ -1,5 +1,5 @@
 @ignore
-@wlm
+#@wlm
 @P2
 @SingleLookupWLMAlerts
 Feature: [WLM][P2][DNBPLATMIG-34] Processing - Single Lookup

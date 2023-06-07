@@ -1,7 +1,7 @@
 #mvn clean test -Dtags="@common" -Denv="http://iedc1nkmdevv0645:9081/netreveal/login.do"
 #
 @all
-@odd
+@cdd_odd
 @P1
 @ODD_SingleAEntityWorkflows
 Feature: [BASE][P1][DNBPLATMIG-1335][DNBPLATMIG-2085][DNBPLATMIG-2172] ODD Workflow

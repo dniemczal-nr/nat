@@ -1,5 +1,5 @@
 @all
-@common
+@wlm
 @P2
 @WLM_AssignToMeMassActionOnWLMPayments
 Feature: [WLM][P2][DNBPLATMIG-4448] Processing - Assign To Me mass action on WLM payments (HomePage) doesn't assign Alerts to any User.

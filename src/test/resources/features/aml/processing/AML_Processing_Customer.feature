@@ -1,5 +1,5 @@
 @all
-@common
+@aml
 @P2
 @Customer
 Feature: [AML][P2] Processing - check all new functionality on Customer

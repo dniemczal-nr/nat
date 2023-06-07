@@ -1,5 +1,5 @@
 @all
-@wlm
+@screen
 @P3
 @ScreenTransaction
 Feature: [WLM][P3][DNBPLATMIG-34] Transaction screen configuration

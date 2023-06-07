@@ -1,6 +1,6 @@
 @ignore
 @REVIEW_ME
-@wlm
+#@wlm
 @P2
 @GenerateWLMAlerts
 Feature: [WLM][P2][DNBPLATMIG-34] Workflow - Generate and process single WLM RT alerts

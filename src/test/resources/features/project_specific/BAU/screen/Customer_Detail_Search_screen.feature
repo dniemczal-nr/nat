@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @CustomerDetailSearchScreenScreenBAU
 Feature: [BAU][P2] Customer Detail Search Screen

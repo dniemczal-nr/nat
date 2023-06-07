@@ -1,5 +1,5 @@
 @all
-@common
+@screen
 @P2
 @CaseScreenDetailsBAU
 Feature: [BAU][P2] Case Screen Details
@@ -145,16 +145,16 @@ Feature: [BAU][P2] Case Screen Details
     And I click button with label: "Today"
     And I store value in field: "ACTION_DATE_CASE_TO"
     And I click button with label: "Search"
-    And I see part of value: "[ACTION_DATE_CASE_TO]" in field: "cell_DNB_AuditLogCase_Date" in row: "1" in section: "Audit Log"
+    Then I see part of value: "[ACTION_DATE_CASE_TO]" in field: "cell_EIM_AuditLog_Date" in row: "1" in section: "Audit Log"
     And I see part of value: "External Comment updated: Test." in field: "cell_EIM_AuditLog_CommentText" in row: "1" in section: "Audit Log"
-    And I logout from application
-    When I log into application by login: "testuser_casereadonly" and password: "Password1"
+    When I logout from application
+    And I log into application by login: "testuser_casereadonly" and password: "Password1"
     And I go to Case with id: "[CASE_NAME]"
     And I select tab: "Audit" in Assemble and View Case Information menu
     And I select value: "External Comment Update" from dropdown list with name: "DNB_ACTION_CASE"
     And I click button with label: "Search"
 #    And I see part of value: "[ACTION_DATE_TO]" in field: "cell_DNB_AuditLogCase_Date" in row: "1" in section: "Audit Log"
-    And I see part of value: "External Comment updated: Test." in field: "cell_EIM_AuditLog_CommentText" in row: "1" in section: "Audit Log"
+    Then I see part of value: "External Comment updated: Test." in field: "cell_EIM_AuditLog_CommentText" in row: "1" in section: "Audit Log"
     And I logout from application
 
   @DNBES-95

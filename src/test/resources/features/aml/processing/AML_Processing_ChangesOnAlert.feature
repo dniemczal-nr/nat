@@ -1,5 +1,5 @@
 @all
-@common
+@aml
 @P2
 @ChangesOnAlert
 Feature: [AML][P2] Processing - Changes on Alert
@@ -12,59 +12,58 @@ Feature: [AML][P2] Processing - Changes on Alert
   Scenario: [DNBPLATMIG-34] Changes on Alert
     When I run test for following jira stories: "DNBPLATMIG-529"
     And I create new Alert with alertDescription: "Test request information", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    When I run test for following jira stories: "DNBPLATMIG-789"
-    And I see value: "admin lastname" in field: "LAST_UPDATED_BY"
+    And I run test for following jira stories: "DNBPLATMIG-789"
+    Then I see value: "admin lastname" in field: "LAST_UPDATED_BY"
     When I run test for following jira stories: "DNBPLATMIG-758"
-    #    And I click Key Action button with label: "Assign To Me"
     And I wait here for: "3" seconds
-    And I see value: "Triage" in field: "STATUS_RESOURCE_KEY"
+    Then I see value: "Triage" in field: "STATUS_RESOURCE_KEY"
     When I run test for following jira stories: "DNBPLATMIG-406"
     And I click AML Key Action button with label: "Request for Information"
     And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see value: "Awaiting Information" in field: "STATUS_RESOURCE_KEY"
+    Then I see value: "Awaiting Information" in field: "STATUS_RESOURCE_KEY"
     When I run test for following jira stories: "DNBPLATMIG-1703"
     And I click button with label: "Information Received"
     And I clear step specific jiras
     And I select value: "Further Information Received from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see value: "Triage" in field: "STATUS_RESOURCE_KEY"
+    Then I see value: "Triage" in field: "STATUS_RESOURCE_KEY"
     When I run test for following jira stories: "DNBPLATMIG-478,DNBPLATMIG-407,DNBPLATMIG-405,DNBPLATMIG-409"
     And I click AML Key Action button with label: "Close"
-    And I see following values in dropdown field
+    Then I see following values in dropdown field
       | VALUE                                                          | DROPDOWN FIELD NAME |
       | Customer behavior appears normal.                              | REASON_CODE         |
       | Suspicious activity. Sent to AMLU for further investigation.   | REASON_CODE         |
       | Previously MT-reported. Awaiting submitting additional report. | REASON_CODE         |
       | High-risk customer that warrants close follow-up.              | REASON_CODE         |
       | Customer behavior appears normal.                              | REASON_CODE         |
-    And I select value: "Customer behavior appears normal." from dropdown list with name: "REASON_CODE"
+    When I select value: "Customer behavior appears normal." from dropdown list with name: "REASON_CODE"
     And I enter value: "Test" to text field: "COMMENT"
-    When I run test for following jira stories: "DNBPLATMIG-540,DNBPLATMIG-478,DNBPLATMIG-407,DNBPLATMIG-676"
-    And I see selected value: "N" in radio button with name: "DNB_ERROR_IN_CUST_DATA"
-    And I click button with label: "Save"
-    And I see value: "Closed" in field: "STATUS_RESOURCE_KEY"
+    And I run test for following jira stories: "DNBPLATMIG-540,DNBPLATMIG-478,DNBPLATMIG-407,DNBPLATMIG-676"
+    Then I see selected value: "N" in radio button with name: "DNB_ERROR_IN_CUST_DATA"
+    When I click button with label: "Save"
+    Then I see value: "Closed" in field: "STATUS_RESOURCE_KEY"
     When I run test for following jira stories: "DNBPLATMIG-1063"
     And I select tab: "Audit" in Assemble and View Alert Information menu
     And I select value: "Close" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
     And I see value: "Close" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    And I see part of value: "Comments Entered: Test, Inspection reveal erroneous customer data: No" in field: "cell_EIM_AuditComment" in row: "1" in section: "Audit Log"
+    Then I see part of value: "Comments Entered: Test, Inspection reveal erroneous customer data: No" in field: "cell_EIM_AuditComment"
     When I run test for following jira stories: "DNBPLATMIG-540,DNBPLATMIG-478,DNBPLATMIG-407,DNBPLATMIG-676"
     And I click button with label: "Reopen"
     And I select value: "Justification Received" from dropdown list with name: "REASON_CODE"
     And I enter value: "Test reopen" to text field: "COMMENT"
     And I click button with label: "Save"
-    When I run test for following jira stories: "DNBPLATMIG-737,DNBPLATMIG-738"
+    And I run test for following jira stories: "DNBPLATMIG-737,DNBPLATMIG-738"
     And I click AML Key Action button with label: "Link To New Case"
     And I enter value: "Test Case" to text field: "CASE_NARRATIVE"
-    When I run test for following jira stories: "DNBPLATMIG-738,DNBPLATMIG-801"
-    And I see value: "Norway Eiendom" in dropdown list with name: "ORGANIZATION_UNIT"
-    And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
+    And I run test for following jira stories: "DNBPLATMIG-738,DNBPLATMIG-801"
+    Then I see value: "Norway Eiendom" in dropdown list with name: "ORGANIZATION_UNIT"
+    When I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I click button with label: "Save"
-    When I run test for following jira stories: "DNBPLATMIG-760"
+    And I run test for following jira stories: "DNBPLATMIG-760"
     And I create new Alert with alertDescription: "testAMLAlerts1", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I create new Alert with alertDescription: "testAMLAlerts2", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I create new Alert with alertDescription: "testAMLAlerts3", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
@@ -72,15 +71,15 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I click element with label: "Alert Details"
     And I store value in field: "ALERT_IDENTIFIER"
     And I wait here for: "4" seconds
-    And I see at least: "1" rows in section name: "Open AML Alerts"
+    Then I see at least: "1" rows in section name: "Open AML Alerts"
     When I run test for following jira stories: "DNBPLATMIG-548,DNBPLATMIG-717,DNBPLATMIG-577,DNBPLATMIG-791,DNBPLATMIG-834,DNBPLATMIG-878"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    When I run test for following jira stories: "DNBPLATMIG-548,DNBPLATMIG-717,DNBPLATMIG-577,DNBPLATMIG-791,DNBPLATMIG-834,DNBPLATMIG-878,DNBPLATMIG-938"
-    And I see following values in dropdown field
+    And I run test for following jira stories: "DNBPLATMIG-548,DNBPLATMIG-717,DNBPLATMIG-577,DNBPLATMIG-791,DNBPLATMIG-834,DNBPLATMIG-878,DNBPLATMIG-938"
+    Then I see following values in dropdown field
       | VALUE                       | DROPDOWN FIELD NAME |
       | Awaiting Information        | STATUS_RESOURCE_KEY |
       | Block Requested             | STATUS_RESOURCE_KEY |
@@ -98,8 +97,8 @@ Feature: [AML][P2] Processing - Changes on Alert
       | Suspected                   | STATUS_RESOURCE_KEY |
       | Triage                      | STATUS_RESOURCE_KEY |
       | Under Investigation         | STATUS_RESOURCE_KEY |
-    And I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
-    And I see following values in dropdown field
+    When I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
+    Then I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME |
       | Blocked                   | STATUS_RESOURCE_KEY |
       | Blocked - Not Reported    | STATUS_RESOURCE_KEY |
@@ -115,9 +114,9 @@ Feature: [AML][P2] Processing - Changes on Alert
       | Linked-Reported to Altinn | STATUS_RESOURCE_KEY |
       | Released                  | STATUS_RESOURCE_KEY |
       | Unlinked                  | STATUS_RESOURCE_KEY |
-    And I click button with label: "Clear"
-    When I run test for following jira stories: "DNBPLATMIG-416"
-    And I see following values in dropdown field
+    When I click button with label: "Clear"
+    And I run test for following jira stories: "DNBPLATMIG-416"
+    Then I see following values in dropdown field
       | VALUE                   | DROPDOWN FIELD NAME |
       | USA LC                  | ORGUNIT_ID          |
       | Denmark LC              | ORGUNIT_ID          |
@@ -136,20 +135,19 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I click on select check box in row: "1" in section name: "Matching Alerts"
     And I click on select check box in row: "2" in section name: "Matching Alerts"
     And I click on link with text: "Assign To Me"
-    #And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    When I run test for following jira stories: "DNBPLATMIG- 878,DNBPLATMIG-787,DNBPLATMIG-778"
+    And I run test for following jira stories: "DNBPLATMIG- 878,DNBPLATMIG-787,DNBPLATMIG-778"
     And I store value in field: "ALERT_IDENTIFIER"
-    And I see value: "admin lastname" in field: "ASSIGNED_TO"
-    And I click Key Action button with label: "Request for Information"
+    Then I see value: "admin lastname" in field: "ASSIGNED_TO"
+    When I click Key Action button with label: "Request for Information"
     And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see value: "Awaiting Information" in field: "STATUS_RESOURCE_KEY"
-    And I click on link with text: "My Alerts"
+    Then I see value: "Awaiting Information" in field: "STATUS_RESOURCE_KEY"
+    When I click on link with text: "My Alerts"
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
-    And I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "My Alerts"
-    And I logout from application
+    Then I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "My Alerts"
+    When I logout from application
     Then I am on login page
 
   @DNBPLATMIG-417
