@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@Smoke_Tests
 @GEN_084_LinkACustomerToNewCase
 
 Feature: Permissions - 084 - Case - Link Customer To New Case

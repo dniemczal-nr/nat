@@ -46,5 +46,5 @@ Feature: Project Specific - 292 - 'Assign to me' actions is available to be perf
     Then I see link with text: "Assign to me"
 
     Examples:
-      | user                 | id           |
-      | test-cddinvestigator | CDDIDV736252 |
+      | user                 | id      |
+      | test-cddinvestigator | CDDIDV% |
