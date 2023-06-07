@@ -498,7 +498,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement linkToCurrentCaseKeyActionButton;
 
     @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Link To Existing Case')] "
-            +"| //a[contains(@type, 'button')]//span[contains(text(), 'Link to Existing Case')]")
+            + "| //a[contains(@type, 'button')]//span[contains(text(), 'Link to Existing Case')]")
     private WebElement linkToExistingCaseKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Link to New Case')]")
