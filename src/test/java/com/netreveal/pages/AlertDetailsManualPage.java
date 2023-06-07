@@ -373,7 +373,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//tr[contains(@id,'row')])[1]")
     private WebElement firstAttachedFilesRow;
 
-    @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1] | (//img[contains(@title,'Remove')])[1]")
+    @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1] | (//img[contains(@title,'Remove')])[1]"
+            + "| (//img[contains(@title,'Delete')])[1]")
     private WebElement firstDeleteTrashIcon;
 
     @FindBy(xpath = "(//img[contains(@alt,'Delete')])[1]")
@@ -490,10 +491,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Unlink')]")
     private WebElement unlinkKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close')]")
+    private WebElement closeKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Current Case')]")
     private WebElement linkToCurrentCaseKeyActionButton;
 
-    @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Link To Existing Case')]")
+    @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Link To Existing Case')] "
+            + "| //a[contains(@type, 'button')]//span[contains(text(), 'Link to Existing Case')]")
     private WebElement linkToExistingCaseKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Link to New Case')]")
@@ -2120,7 +2125,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void selectKeyActionWlm(String action) {
+    public void selectAlertKeyActionWlm(String action) {
         Actions actionLinkNewCase = new Actions(driver);
         actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
         switch (action) {
@@ -2191,7 +2196,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(confirmNotToReportKeyAction);
                 break;
             case "Close":
-                keyAction(closeCaseButton);
+                keyAction(closeKeyActionButton);
                 break;
             case "Reopen":
                 keyAction(reopenKeyActionButton);

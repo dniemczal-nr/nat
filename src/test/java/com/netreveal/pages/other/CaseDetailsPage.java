@@ -24,6 +24,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close')]")
+    private WebElement closeKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span")
+    private WebElement anyKeyActionButton;
+
     @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Name')]")
     private WebElement caseNameFilterInputInRelatedCasesView;
 
@@ -688,6 +694,29 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         je.executeScript("arguments[0].scrollIntoView(true);", element);
         waits.waitForElementToBeClickable(element);
         je.executeScript("arguments[0].click();", element);
+    }
+
+    private void keyAction(WebElement action) {
+        waits.waitForElementToBeClickable(action);
+        new Actions(driver)
+                .moveToElement(action)
+                .pause(3000)
+                .click(action)
+                .build()
+                .perform();
+    }
+
+    public void selectCaseKeyAction(String action) {
+        Actions actionLinkNewCase = new Actions(driver);
+        actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
+        switch (action) {
+            case "Close":
+                keyAction(closeKeyActionButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
     }
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {

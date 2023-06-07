@@ -1738,23 +1738,17 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
-    @When("I select key action {string} on WLM Details Page")
-    public void iSelectKeyActionOnWlmDetailsPage(String keyAction) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectKeyActionWlm(keyAction);
-    }
-
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
-        alertDetailsManualPage.selectKeyActionWlm(keyAction);
+        alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
     }
 
-    @When("I select key action {string} on WLM Alert Details Page")
-    public void iSelectKeyActionOnWlmAlertDetailsPage(String keyAction) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectKeyActionWlm(keyAction);
+    @When("I select key action {string} on Case Details Page")
+    public void iSelectKeyActionOnCaseDetailsPage(String keyAction) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectCaseKeyAction(keyAction);
     }
 
     @Then("I assert that remembered Minor Group is assigned to {string} on All Minor Groups Page")
