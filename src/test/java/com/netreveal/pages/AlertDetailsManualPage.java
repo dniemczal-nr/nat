@@ -2124,7 +2124,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
-    public void selectKeyActionWlm(String action) {
+    public void selectAlertKeyActionWlm(String action) {
         Actions actionLinkNewCase = new Actions(driver);
         actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
         switch (action) {

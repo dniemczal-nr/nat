@@ -25,7 +25,7 @@ Feature: WLM - S&P - 005 - Alert - Match Action
       | Type/Sub-Type   | Sanctions & PEP |
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "New" on Alert Details Page
-    When I select key action "Match" on WLM Alert Details Page
+    When I select key action "Match" on Alert Details Page
     Then I assert that Alert status is "Suspected" on Alert Details Page
 
     Examples:

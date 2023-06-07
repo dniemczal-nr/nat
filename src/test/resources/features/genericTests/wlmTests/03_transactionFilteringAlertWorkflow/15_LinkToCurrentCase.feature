@@ -27,7 +27,7 @@ Feature: WLM - TF - 15 - Alert - Link Alert to Current Case
       | Active/Inactive | Inactive              |
       | Status          | Unlinked              |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to Current Case" on WLM Alert Details Page
+    And I select key action "Link to Current Case" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I assert that Alert status is "Under Investigation"
@@ -51,7 +51,7 @@ Feature: WLM - TF - 15 - Alert - Link Alert to Current Case
       | Active/Inactive | Inactive              |
       | Status          | Blocked               |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to Current Case" on WLM Alert Details Page
+    And I select key action "Link to Current Case" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I assert that Alert status is "Under Investigation"
@@ -75,7 +75,7 @@ Feature: WLM - TF - 15 - Alert - Link Alert to Current Case
       | Active/Inactive | Inactive              |
       | Status          | Released              |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to Current Case" on WLM Alert Details Page
+    And I select key action "Link to Current Case" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Alert status is "Under Investigation"
 

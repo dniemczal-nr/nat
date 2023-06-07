@@ -23,7 +23,7 @@ Feature: WLM - TF - 005 - Alert - Confirm release of the alert
       | Active/Inactive | Active                |
       | Status          | Review Completed      |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Confirm Release" on WLM Alert Details Page
+    And I select key action "Confirm Release" on Alert Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Released"
