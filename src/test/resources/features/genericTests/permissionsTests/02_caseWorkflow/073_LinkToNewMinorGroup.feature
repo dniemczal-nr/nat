@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
-@Smoke_Tests
 @GEN_073_LinkCaseToNewMinorGroup
 
 Feature:  Permissions - 073 - Case - Link to a New Minor Group

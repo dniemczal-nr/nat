@@ -16,7 +16,7 @@ Feature: Project Specific - 292 - 'Assign to me' actions is available to be perf
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I enter value: "<id1>" to text field with ValueName: "ALERT_IDENTIFIER"
+    And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I clear field with title: "Age in days From"
     And I clear field with title: "Age in days To"
     And I am searching for all alerts on All Alerts Page
@@ -46,5 +46,5 @@ Feature: Project Specific - 292 - 'Assign to me' actions is available to be perf
     Then I see link with text: "Assign to me"
 
     Examples:
-      | user                 | id           | id1     |
-      | test-cddinvestigator | CDDIDV736252 | CDDIDV% |
+      | user                 | id      |
+      | test-cddinvestigator | CDDIDV% |
