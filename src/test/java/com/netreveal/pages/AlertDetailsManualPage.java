@@ -478,13 +478,22 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Reopen')]")
     private WebElement reopenKeyActionButton;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'False')]")
+    private WebElement falseKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Passed')]")
+    private WebElement passedKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'ReWork')]")
+    private WebElement reworkKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Unlink')]")
     private WebElement unlinkKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Current Case')]")
     private WebElement linkToCurrentCaseKeyActionButton;
 
-    @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Link to Existing Case')]")
+    @FindBy(xpath = "//a[contains(@type, 'button')]//span[contains(text(), 'Link To Existing Case')]")
     private WebElement linkToExistingCaseKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Link to New Case')]")
@@ -2185,16 +2194,16 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 keyAction(closeCaseButton);
                 break;
             case "Reopen":
-                keyAction(reopenCaseButton);
+                keyAction(reopenKeyActionButton);
                 break;
             case "False":
-                keyAction(falseCaseButton);
+                keyAction(falseKeyActionButton);
                 break;
             case "Passed":
-                keyAction(falseCaseButton);
+                keyAction(passedKeyActionButton);
                 break;
             case "ReWork":
-                keyAction(falseCaseButton);
+                keyAction(reopenKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");

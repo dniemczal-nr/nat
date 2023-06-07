@@ -25,8 +25,6 @@ Feature: WLM - TF - 014 - Alert - Link Alert to existing Case
       | Status          | Released              |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link To Existing Case" on WLM Alert Details Page
-      | field         | value                 |
-      | Type/Sub-Type | Transaction Filtering |
     And I select the first available case on All Cases Page
     And I continue linking to existing Case action with action on save "C*" on Alert Details Page
     Then I assert that Alert status is "Linked" on Alert Details Page
