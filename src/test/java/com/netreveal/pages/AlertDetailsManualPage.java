@@ -2675,8 +2675,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void filterByStatus(String status) {
-        waits.waitForElementVisibility(statusFilterInputField);
-        statusFilterInputField.click();
+        waits.waitForElementToBeClickableAndClick(statusFilterInputField);
         statusFilterInputField.clear();
         statusFilterInputField.sendKeys(status);
     }
