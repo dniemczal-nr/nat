@@ -271,6 +271,18 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains (@id, 'WLM_OutcomeActionFrom')]")
     private WebElement outcomeButton;
 
+    @FindBy(xpath = "//span[contains(@id, 'ContextSwitch_Alert0')]")
+    private WebElement allAlertPageViewButton;
+
+    @FindBy(xpath = "//a[contains(@title, 'Select Watch List Manager View')]")
+    private WebElement switchToWatchListManager;
+
+    @FindBy(xpath = "//input[contains(@id 'CreatedBetween__FROM')]")
+    private WebElement createdBetweenFromInput;
+
+    @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
+    private WebElement assignToMeLink;
+
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
             searchButton.click();
@@ -312,6 +324,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    case "Created Between/From":
+                        waits.waitForElementVisibility(createdBetweenFromInput);
+                        createdBetweenFromInput.clear();
+                        createdBetweenFromInput.sendKeys(allAlerts.getCreatedBetweenFrom());
                         break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);
@@ -1044,5 +1061,22 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(),'" + username + "')]"));
         provideActionComment();
+    }
+
+    public void selectAssignToMeLink() {
+        if (!assignToMeLink.isDisplayed()) {
+            nextResultPage.click();
+            waits.waitForElementToBeClickableAndClick(assignToMeLink);
+        }
+        waits.waitForElementToBeClickableAndClick(assignToMeLink);
+    }
+
+    public boolean assertThatIAmOnWatchListManagerScreen() {
+        String pageView = allAlertPageViewButton.getText();
+        if(!pageView.equals("View: Watch List Manager")) {
+            waits.waitForElementToBeClickableAndClick(allAlertPageViewButton);
+            waits.waitForElementToBeClickableAndClick(switchToWatchListManager);
+        }
+        return true;
     }
 }

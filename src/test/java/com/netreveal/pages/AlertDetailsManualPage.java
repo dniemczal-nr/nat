@@ -735,6 +735,51 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'udit')]")
     private WebElement auditButton;
 
+    @FindBy(xpath = "//td[contains(@class,'ACTION_RESOURCE'][1]")
+    private WebElement auditAction;
+
+    @FindBy(xpath = "//td[contains(@class,'FROM_STATUS'][1]")
+    private WebElement auditStatusFrom;
+
+    @FindBy(xpath = "//td[contains(@class,'TO_STATUS][1]")
+    private WebElement auditToStatus;
+
+    @FindBy(xpath = "//td[contains(@class,'REASON_RESOURCE'][1]")
+    private WebElement auditReason;
+
+    @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
+    private WebElement searchEimUserInput;
+
+    @FindBy(xpath = "//a[contains(@id,'Search')]")
+    private WebElement searchEimUserButton;
+
+    @FindBy(xpath = "//a[contains(@title, 'wlm investigator')]")
+    private WebElement wlmInvestigatorFromList;
+
+    @FindBy(xpath = "//textarea[contains(@id, 'EIM_Comment')]")
+    private WebElement eimCommentField;
+
+    @FindBy(xpath = "//input[contains(@id, 'AlertDueDate')]")
+    private WebElement cddDueDateField;
+
+    @FindBy(xpath = "/span[contains(@id, 'AuditLog60')]")
+    private WebElement cddAuditButton;
+
+    @FindBy(xpath = "//input[contains(@title, 'Status')]")
+    private WebElement statusFilterInputField;
+
+    @FindBy(xpath = "//span[contains(@id, 'CDD__uRecomentAlertToAccept')]")
+    private WebElement recommendToAccept;
+
+    @FindBy(xpath = "//span[contains(@id, 'CDD__uRecomendAlertToReject')])")
+    private WebElement recommendToReject;
+
+    @FindBy(xpath = "//a[contains(@id, 'CloseAccept)]")
+    private WebElement closeAcceptButton;
+
+    @FindBy(xpath = "//a[contains(@id, 'CloseReject")
+    private WebElement closeRejectButton;
+
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
     }
@@ -2031,6 +2076,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 dueDateField.sendKeys(dueDate);
                 scenarioDataContainer.putValue("alertDueDate", dueDate);
                 break;
+            case "cdd alert due date":
+                String cddDueDate = getRandomDate();
+                cddDueDateField.clear();
+                cddDueDateField.sendKeys(cddDueDate);
+                scenarioDataContainer.putValue("cddAlertDueDate", cddDueDate);
+                break;
             default:
                 break;
         }
@@ -2209,6 +2260,18 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 break;
             case "ReWork":
                 keyAction(reopenKeyActionButton);
+                break;
+            case "Recommend to Accept":
+                keyAction(recommendToAccept);
+                break;
+            case "Recommend to Reject":
+                keyAction(recommendToReject);
+                break;
+            case "Close Accept":
+                keyAction(closeAcceptButton);
+                break;
+            case "Close Reject":
+                keyAction(closeRejectButton);
                 break;
             default:
                 System.out.println("Action not found");
@@ -2508,5 +2571,63 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 + "[contains(@id,'OpenAMLALertsKeyActions')]"));
         fillCommentField();
         waits.waitForElementToBeClickableAndClick(closeAsSuspiciousSavePopupButton);
+    }
+
+    public void goToAuditLogPage() {
+        waits.waitForElementToBeClickableAndClick(auditLogsTabInAlertDetailsScreen);
+    }
+
+    public String getActionFromAuditLog() {
+        waits.waitForElementVisibility(auditAction);
+        return auditAction.getText();
+    }
+
+    public String getStatusBeforeFromAuditLog() {
+        waits.waitForElementVisibility(auditStatusFrom);
+        return auditStatusFrom.getText();
+    }
+
+    public String getStatusAfterFromAuditLog() {
+        waits.waitForElementVisibility(auditToStatus);
+        return auditToStatus.getText();
+    }
+
+    public String getAuditResonFromLog() {
+        waits.waitForElementVisibility(auditReason);
+        return auditReason.getText();
+    }
+
+    public void searchForUserToAssignTo(String user) {
+        waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+        searchEimUserInput.clear();
+        searchEimUserInput.sendKeys(user);
+        waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+        waits.waitForElementVisibility(wlmInvestigatorFromList);
+        wlmInvestigatorFromList.click();
+    }
+
+    public void leaveAndSaveComment() {
+        waits.waitForElementToBeClickableAndClick(eimCommentField);
+        eimCommentField.clear();
+        eimCommentField.sendKeys("Autotest Comment");
+        universalSaveButton.click();
+    }
+
+    public void selectAuditButton() {
+        waits.waitForElementToBeClickableAndClick(cddAuditButton);
+    }
+
+    public void filterByStatus(String status) {
+        waits.waitForElementVisibility(statusFilterInputField);
+        statusFilterInputField.click();
+        driver.findElement(By.xpath("//a[contains(text()" + status + ")]")).click();
+    }
+
+    public void addCommentSaveAndStayOnTheAlert() {
+        waits.waitForElementToBeClickableAndClick(eimCommentField);
+        eimCommentField.clear();
+        eimCommentField.sendKeys("Autotest Comment");
+        waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
+        universalSaveButton.click();
     }
 }
