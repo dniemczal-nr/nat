@@ -2256,7 +2256,7 @@ public class GroupWorkStepDefs {
 
     @When("I add and save comment on the Reason and Comment page staying on the current Alert")
     public void iAddAndSaveCommentOnTheReasonAndCommentPageStayingOnTheCurrentAlert() {
-            alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-            alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
-        }
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
     }
+}
