@@ -790,6 +790,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("alertId", alertId);
     }
 
+    public void getFirstAvailableAlertId() {
+        waits.waitForElementVisibility(getHeader());
+        String alertId = firstAvailableAlert.getText();
+        scenarioDataContainer.putValue("alertId", alertId);
+    }
+
     public String getAssignment() {
         waits.waitForElementVisibility(getHeader());
         return assignment.getText();

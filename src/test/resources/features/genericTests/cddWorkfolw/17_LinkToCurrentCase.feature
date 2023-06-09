@@ -1,27 +1,36 @@
 #mvn clean verify -Dcucumber.filter.tags=" @17_LinkToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Cdd
-@CddCustomers
-@01_ReWork
+@OOTB_CDD
+@17_LinkToCurrentCase
 @TESTAUTOAI-577
 
-Feature: CDD - 001 - Customer - 17_LinkToCurrentCase
+Feature: CDD - 017 - Customer - 17_LinkToCurrentCase
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Perform Rescore Customer Action and log it on Audit Log
+  Scenario Outline: Perform Link To Current Case Action on Alert
     When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value                 |
+      | Date From     | 01/05/2009            |
+    And I select the first not locked Case on All Cases Page
+    And I get Case Name on Case Details Page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                     |
-      | Type/Sub-Type   | CDD - Customer Acceptance |
+      | Type/Sub-Type   | CDD                       |
       | Date From       | 01/01/2000                |
-      | Active/Inactive | Active                    |
-      | Status          | Recommend to Reject       |
+      | Active/Inactive | Inactive                  |
+      | Status          |                           |
+    And I filter results by "Status" column with "Closed - Rejected" value
     And I select the first available alert on All Alerts Page
-    And I select key action "Re-Work" on Alert Details Page
+    And I select key action "Link to Current Case" on Alert Details Page
+    And I continue linking to current Case action with action on save "stay on this alert" on Alert Details Page
+    And I assert that Alert status is "Linked"
 
 
     Examples:

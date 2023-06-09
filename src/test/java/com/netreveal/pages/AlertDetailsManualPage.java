@@ -79,6 +79,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'LinkCardToAlert')]")
     private WebElement linkCardToNewAlertButton;
 
+    @FindBy(xpath = "//span[contains(@class,'EIM_SMAlertSummaryCASE')]/a")
+    private WebElement linkedCase;
+
     @FindBy(xpath = "//input[contains(@name,'CARD_HOLDER_NAME')]")
     private WebElement searchCardName;
 
@@ -312,6 +315,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
+    @FindBy(xpath = "//span[contains(@id,'Continue')]")
+    private WebElement continueButtonOdd;
+
     @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
     private WebElement scoreField;
 
@@ -530,6 +536,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Match')]")
     private WebElement matchKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Rework')]")
+    private WebElement reworkKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Refer')]")
     private WebElement referKeyActionButton;
@@ -1079,6 +1088,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             }
         }
         waits.waitForElementInvisibility(todayHighlightedCalendarDayButton);
+    }
+
+    public void fillDescriptionFieldCdd() {
+        waits.waitForElementVisibility(descriptionField);
+        descriptionField.clear();
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        descriptionField.sendKeys(uniqueText);
+        scenarioDataContainer.putValue("sampleText", uniqueText);
+        waits.waitForElementToBeClickableAndClick(continueButtonOdd);
     }
 
     public boolean isCorrectTaskPresent() {
@@ -2234,6 +2252,44 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         }
     }
 
+    public void selectKeyActionCDD(String action) {
+        switch (action) {
+            case "Assign":
+                keyAction(assignKeyActionButton);
+                break;
+            case "Reopen":
+                keyAction(reopenKeyActionButton);
+                break;
+            case "Unlink":
+                keyAction(unlinkKeyActionButton);
+                break;
+            case "Link to Current Case":
+                keyAction(linkToCurrentCaseKeyActionButton);
+                break;
+            case "Link to Existing Case":
+                keyAction(linkToExistingCaseKeyActionButton);
+                break;
+            case "Link to New Case":
+                keyAction(linkToNewCaseKeyActionButton);
+                break;
+            case "Close as Suspicious":
+                keyAction(closeAsSuspiciousKeyActionButton);
+                break;
+            case "Close as Non Suspicious":
+                keyAction(closeAsNonSuspiciousKeyActionButton);
+                break;
+            case "Match":
+                keyAction(matchKeyActionButton);
+                break;
+            case "Rework":
+                keyAction(reworkKeyActionButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
     public void selectReason(String reason) {
         waits.waitForElementToBeClickableAndClick(reasonDropdown);
         String reasonOptionPath = "//select[contains(@name,'REASON_CODE')]/option[contains(text(),'" + reason + "')]";
@@ -2493,6 +2549,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             }
         }
         return result;
+    }
+
+    public void clickOnAlertManagementTabPage() {
+        waits.waitForElementToBeClickableAndClick(alertManagementTabPage);
+    }
+
+    public void clickOnLinkedCase() {
+        waits.waitForElementToBeClickable(linkedCase);
+        linkedCase.click();
     }
 
     public void selectOutcomeInOutcomeWindow(String outcome) {

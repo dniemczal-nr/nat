@@ -1,27 +1,30 @@
 #mvn clean verify -Dcucumber.filter.tags=" @16_LinkToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@Cdd
-@CddCustomers
-@01_ReWork
+@OOTB_CDD
+@16_LinkToExistingCase
 @TESTAUTOAI-577
 
-Feature: CDD - 001 - Customer - 16_LinkToExistingCase
+Feature: CDD - 016 - Customer - 16_LinkToExistingCase
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Perform Rescore Customer Action and log it on Audit Log
+  Scenario Outline: Perform Link To Existing Case Action on Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                     |
-      | Type/Sub-Type   | CDD - Customer Acceptance |
+      | Type/Sub-Type   | CDD                       |
       | Date From       | 01/01/2000                |
-      | Active/Inactive | Active                    |
-      | Status          | Recommend to Reject       |
-    And I select the first available alert on All Alerts Page
-    And I select key action "Re-Work" on Alert Details Page
+      | Active/Inactive | Inactive                  |
+      | Status          |                           |
+    And I filter results by "Status" column with "Closed - Rejected" value
+    And I select the first not locked alert on All Alerts Page
+    And I select key action "Link to Existing Case" on Alert Details Page
+    And I continue linking to existing Case action with action on save "stay on this alert" on Alert Details Page
+    And I assert that Alert status is "Linked"
+
 
 
     Examples:
