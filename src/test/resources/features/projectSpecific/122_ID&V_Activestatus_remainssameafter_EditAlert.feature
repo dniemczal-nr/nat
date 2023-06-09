@@ -27,7 +27,7 @@ Feature: Project Specific - 122 - ID&V Workflows: Active status remains same aft
     And I select multiple available checkbox on all Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I click element by text: "Due Date"
-    And I select today date for field: "Due Date"
+    And I select today date in alert details for field: "Today"
     And I click element by text: "Save"
     And I click icon button with hint: "Alert Audit Log"
     Then I see text: "Save" in: " ACTION_RESOURCE_KEY"
