@@ -3,7 +3,6 @@ package com.netreveal.glue;
 import com.google.common.base.Splitter;
 import com.google.common.reflect.TypeToken;
 import com.netreveal.pages.*;
-import com.netreveal.support.Utils;
 import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.accountPages.HistoricalAccountSummaryPage;
 import com.netreveal.pages.alertDetailsPages.*;
@@ -6781,7 +6780,26 @@ public class StepDefs {
     }
 
     @Then("^I assert that latest entry in the Audit Log contains the following data on the CSS Alert Details screen:$")
-    public void iAssertThatTheLatestEntryInTheAuditLogContainsTheFollowingDataOnTheCSSAlertDetailsScreen(
+    public void iAssertThatLatestEntryInTheAuditLogContainsTheFollowingDataOnTheCssAlertDetailsScreen(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
+                .getActionValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
+                .getFromStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
+                .getToStatusValueFromLatestAuditLogEntry());
+    }
+
+    @When("^I filter results by selecting the \"(.*)\" value from \"(.*)\" column$")
+    public void iFilterResultsBySelectingTheValueFromColumn(String value, String columnName) {
+        Utils utils = new Utils();
+        utils.selectResultFromTheColumnDropdown(columnName, value);
+    }
+
+    @Then("^I assert that Audit log contains following action, before and after statuses on Alert Details Page:$")
+    public void iAssertThatAuditLogContainsFollowingActionAndBeforeAfterStatusesOnAlertDetailsPage(
             DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
@@ -6801,11 +6819,3 @@ public class StepDefs {
                     .getToStatusValueFromLatestAuditLogEntry2());
         }
     }
-
-    @Then("^I check that \"(.*)\" column exists in \"(.*)\" list in \"(.*)\" folder$")
-    public void iCheckThatColumnExistsInListInFolder(String columnName, String listName, String folderName)
-            throws InterruptedException {
-        sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
-        assertThat(sharedListManagementPage.isColumnInList(columnName, listName, folderName)).isTrue();
-    }
-}
