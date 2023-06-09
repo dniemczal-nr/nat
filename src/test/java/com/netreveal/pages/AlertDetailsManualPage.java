@@ -463,7 +463,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//label/[contains(text(),'Score')]")
     private WebElement slAlertScoreTabSelected;
 
-    @FindBy(xpath = "//a[contains(text(),'Alert Management') and contains(@id,'tab')]")
+    @FindBy(xpath = "//a[contains(@id,'CDD_ManualAlertManagementtab')]")
     private WebElement alertManagementTab;
 
     @FindBy(xpath = "//a[contains(@id,'AlertDetails')][contains(text(),'Alert Details')]")
@@ -2677,7 +2677,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void filterByStatus(String status) {
         waits.waitForElementVisibility(statusFilterInputField);
         statusFilterInputField.click();
-        driver.findElement(By.xpath("//a[contains(text()" + status + ")]")).click();
+        statusFilterInputField.clear();
+        statusFilterInputField.sendKeys(status);
     }
 
     public void addCommentSaveAndStayOnTheAlert() {
