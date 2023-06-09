@@ -277,7 +277,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@title, 'Select Watch List Manager View')]")
     private WebElement switchToWatchListManager;
 
-    @FindBy(xpath = "//input[contains(@id 'CreatedBetween__FROM')]")
+    @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
     private WebElement createdBetweenFromInput;
 
     @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
