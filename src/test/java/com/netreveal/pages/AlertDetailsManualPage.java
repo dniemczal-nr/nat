@@ -751,7 +751,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@id, 'AlertDueDate')]")
     private WebElement cddDueDateField;
 
-    @FindBy(xpath = "/span[contains(@id, 'AuditLog60')]")
+    @FindBy(xpath = "//span[contains(@id, 'AuditLog60')]")
     private WebElement cddAuditButton;
 
     @FindBy(xpath = "//input[contains(@title, 'Status')]")
