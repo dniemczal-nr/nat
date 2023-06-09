@@ -221,10 +221,22 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableAlert();
     }
 
+    @When("^I will remember First Available Alert Id on All Alerts Page$")
+    public void iwillRememberFirstAvailableAlertIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.getFirstAvailableAlertId();
+    }
+
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlert();
+    }
+
+    @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
+    public void iFilterResultsByColumnWithValueOnCplRequestsScreen(String columnName, String filterValue) {
+        Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue(columnName, filterValue);
     }
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
@@ -353,6 +365,31 @@ public class GroupWorkStepDefs {
     public void iAssertThatAlertStatusIs(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @When("I select key action {string} on CDD Alert Details Page")
+    public void iSelectKeyActionOnCDDAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+        alertDetailsManualPage.selectKeyActionCDD(keyAction);
+    }
+
+    @When("I continue linking to new Case action with action on save {string} on CDD Alert Details Page")
+    public void iContinueLinkingToNewCaseActionWithActionOnSaveOnCddAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+        alertDetailsManualPage.fillCaseNameField();
+        alertDetailsManualPage.fillDescriptionFieldCdd();
+        alertDetailsManualPage.fillDueDateWithTodayDate();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue last action by clicking Save on Alert Details Page")
+    public void iContinueLastActionByClickingSaveOnAlertDetailsPage() {
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.clickSave();
     }
 
     @Then("^I assert that I am not able to select key action type: \"(.*)\" for Alert$")
@@ -523,6 +560,18 @@ public class GroupWorkStepDefs {
     public void iNavigateToTabOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.navigateToTab(tabName);
+    }
+
+    @When("^I navigate to Alert Management on Alert Details Page$")
+    public void iNavigateToAlertManagementOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAlertManagementTabPage();
+    }
+
+    @When("^I navigate to linked Case on Alert Details Page$")
+    public void iNavigateToLinkedCaseOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnLinkedCase();
     }
 
     @When("^I navigate to \"(.*)\" tab on Alert Details screen on Alert Details Page$")
