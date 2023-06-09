@@ -1,22 +1,22 @@
-##mvn clean verify -Dtags="@144" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64 -Dapplication.port=9090 -DisCurrentIterationDelta=true -DcurrentIterationNumber=44
+##mvn clean verify -Dtags="@141" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64 -Dapplication.port=9090 -DisCurrentIterationDelta=true -DcurrentIterationNumber=44
 #
 #
 #@Css
 #@CssUser
 #@CssSanity
-#@144
+#@141
 #@Sanity
-#@Sanity144
+#@Sanity141
 #@EBE000320-7071
 #@EbBE00320-7073
 #@Batch
 #
-#Feature: 144 CSS Workflow actions
+#Feature: 141 CSS Workflow actions
 #
 #  Background:
 #    Given I open NetReveal Environment
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -49,7 +49,7 @@
 #    @CssSanity
 #    @CssL1User
 #    @Sanity
-#    @Sanity144
+#    @Sanity141
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -77,12 +77,12 @@
 #  @CssSanity
 #  @CssL2User
 #  @Sanity
-#  @Sanity144-1
+#  @Sanity141-1
 #  @EBE000320-7071
 #  @EBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -115,7 +115,7 @@
 #    @CssSanity
 #    @CssL2User
 #    @Sanity
-#    @Sanity144-1
+#    @Sanity141-1
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -141,12 +141,12 @@
 #  @CssSanity
 #  @CssL3User
 #  @Sanity
-#  @Sanity144-2
+#  @Sanity141-2
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -181,7 +181,7 @@
 #    @CssSanity
 #    @CssL3User
 #    @Sanity
-#    @Sanity144-2
+#    @Sanity141-2
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -225,12 +225,12 @@
 #  @CssSanity
 #  @CssL3KycUser
 #  @Sanity
-#  @Sanity144-3
+#  @Sanity141-3
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the<Key action> action on level 3 for Kyc user
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the<Key action> action on level 3 for Kyc user
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -262,7 +262,7 @@
 #    @CssL3KycUser
 #    @CssSanity
 #    @Sanity
-#    @Sanity144-3
+#    @Sanity141-3
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -275,12 +275,12 @@
 #  @CssUserDkGroup
 #  @CssL1DkGroup
 #  @Sanity
-#  @Sanity144-4
+#  @Sanity141-4
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Dk Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Dk Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -312,7 +312,7 @@
 #    @CssUserDkGroup
 #    @CssL1DkGroupUser
 #    @Sanity
-#    @Sanity144-4
+#    @Sanity141-4
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -339,12 +339,12 @@
 #  @CssUserDkGroup
 #  @CssL2DkGroupUser
 #  @Sanity
-#  @Sanity144-5
+#  @Sanity141-5
 #  @EBE000320-7071
 #  @EBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Dk Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Dk Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -376,7 +376,7 @@
 #    @CssUserDkGroup
 #    @CssL2DkGroupUser
 #    @Sanity
-#    @Sanity144-5
+#    @Sanity141-5
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -388,12 +388,12 @@
 #  @CssUserDkGroup
 #  @CssL3DkGroupUser
 #  @Sanity
-#  @Sanity144-6
+#  @Sanity141-6
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Dk Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Dk Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -427,7 +427,7 @@
 #    @CssUserDkGroup
 #    @CssL3DkGroupUser
 #    @Sanity
-#    @Sanity144-6
+#    @Sanity141-6
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -470,12 +470,12 @@
 #  @CssUserDkGroup
 #  @CssL3DkGroupKycUser
 #  @Sanity
-#  @Sanity144-7
+#  @Sanity141-7
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc User from Dk Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc User from Dk Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -507,7 +507,7 @@
 #    @CssUserDkGroup
 #    @CssL1DkGroupKycUser
 #    @Sanity
-#    @Sanity144-7
+#    @Sanity141-7
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -520,12 +520,12 @@
 #  @CssUserSeGroup
 #  @CssL1SeGroup
 #  @Sanity
-#  @Sanity144-8
+#  @Sanity141-8
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Se Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Se Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -557,7 +557,7 @@
 #    @CssUserSeGroup
 #    @CssL1SeGroupUser
 #    @Sanity
-#    @Sanity144-8
+#    @Sanity141-8
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -584,12 +584,12 @@
 #  @CssUserSeGroup
 #  @CssL2SeGroupUser
 #  @Sanity
-#  @Sanity144-9
+#  @Sanity141-9
 #  @EBE000320-7071
 #  @EBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Se Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Se Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -621,7 +621,7 @@
 #    @CssUserSeGroup
 #    @CssL2SeGroupUser
 #    @Sanity
-#    @Sanity144-9
+#    @Sanity141-9
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -646,12 +646,12 @@
 #  @CssUserSeGroup
 #  @CssL3SeGroupUser
 #  @Sanity
-#  @Sanity144-10
+#  @Sanity141-10
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Se Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Se Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -685,7 +685,7 @@
 #    @CssUserSeGroup
 #    @CssL3SeGroupUser
 #    @Sanity
-#    @Sanity144-10
+#    @Sanity141-10
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -728,12 +728,12 @@
 #  @CssUserSeGroup
 #  @CssL3SeGroupKycUser
 #  @Sanity
-#  @Sanity144-11
+#  @Sanity141-11
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Se Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Se Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -765,7 +765,7 @@
 #    @CssUserSeGroup
 #    @CssL3SeGroupKycUser
 #    @Sanity
-#    @Sanity144-11
+#    @Sanity141-11
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -778,12 +778,12 @@
 #  @CssUserGbGroup
 #  @CssL1GbGroup
 #  @Sanity
-#  @Sanity144-12
+#  @Sanity141-12
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Gb Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Gb Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -815,7 +815,7 @@
 #    @CssUserGbGroup
 #    @CssL1GbGroupUser
 #    @Sanity
-#    @Sanity144-12
+#    @Sanity141-12
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -841,12 +841,12 @@
 #  @CssUserGbGroup
 #  @CssL2GbGroupUser
 #  @Sanity
-#  @Sanity144-13
+#  @Sanity141-13
 #  @EBE000320-7071
 #  @EBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Gb Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Gb Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -878,7 +878,7 @@
 #    @CssUserGbGroup
 #    @CssL2GbGroupUser
 #    @Sanity
-#    @Sanity144-13
+#    @Sanity141-13
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -904,12 +904,12 @@
 #  @CssUserGbGroup
 #  @CssL3GbGroupUser
 #  @Sanity
-#  @Sanity144-14
+#  @Sanity141-14
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Gb Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Gb Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -943,7 +943,7 @@
 #    @CssUserGbGroup
 #    @CssL3GbGroupUser
 #    @Sanity
-#    @Sanity144-14
+#    @Sanity141-14
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -986,12 +986,12 @@
 #  @CssUserGbGroup
 #  @CssL3GbGroupKycUser
 #  @Sanity
-#  @Sanity144-15
+#  @Sanity141-15
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Gb Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Gb Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1023,7 +1023,7 @@
 #    @CssUserGbGroup
 #    @CssL1GbGroupKycUser
 #    @Sanity
-#    @Sanity144-15
+#    @Sanity141-15
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -1036,12 +1036,12 @@
 #  @CssUserFiGroup
 #  @CssL1FiGroup
 #  @Sanity
-#  @Sanity144-16
+#  @Sanity141-16
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Fi Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Fi Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1073,7 +1073,7 @@
 #    @CssUserFiGroup
 #    @CssL1FiGroupUser
 #    @Sanity
-#    @Sanity144-16
+#    @Sanity141-16
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -1099,12 +1099,12 @@
 #  @CssUserFiGroup
 #  @CssL2FiGroupUser
 #  @Sanity
-#  @Sanity144-17
+#  @Sanity141-17
 #  @EBE000320-7071
 #  @EBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Fi Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Fi Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1136,7 +1136,7 @@
 #    @CssUserFiGroup
 #    @CssL2FiGroupUser
 #    @Sanity
-#    @Sanity144-17
+#    @Sanity141-17
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -1162,12 +1162,12 @@
 #  @CssUserFiGroup
 #  @CssL3FiGroupUser
 #  @Sanity
-#  @Sanity144-18
+#  @Sanity141-18
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Fi Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Fi Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1201,7 +1201,7 @@
 #    @CssUserFiGroup
 #    @CssL3FiGroupUser
 #    @Sanity
-#    @Sanity144-18
+#    @Sanity141-18
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -1244,12 +1244,12 @@
 #  @CssUserFiGroup
 #  @CssL3FiGroupKycUser
 #  @Sanity
-#  @Sanity144-19
+#  @Sanity141-19
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Fi Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Fi Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1281,7 +1281,7 @@
 #    @CssUserFiGroup
 #    @CssL1FiGroupKycUser
 #    @Sanity
-#    @Sanity144-19
+#    @Sanity141-19
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -1294,12 +1294,12 @@
 #  @CssUserNoGroup
 #  @CssL1NoGroup
 #  @Sanity
-#  @Sanity144-20
+#  @Sanity141-20
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for No Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for No Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1331,7 +1331,7 @@
 #    @CssUserNoGroup
 #    @CssL1NoGroupUser
 #    @Sanity
-#    @Sanity144-20
+#    @Sanity141-20
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -1357,12 +1357,12 @@
 #  @CssUserNoGroup
 #  @CssL2NoGroupUser
 #  @Sanity
-#  @Sanity144-21
+#  @Sanity141-21
 #  @EBE000320-7071
 #  @EBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for No Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for No Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1394,7 +1394,7 @@
 #    @CssUserNoGroup
 #    @CssL2NoGroupUser
 #    @Sanity
-#    @Sanity144-21
+#    @Sanity141-21
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -1420,12 +1420,12 @@
 #  @CssUserNoGroup
 #  @CssL3NoGroupUser
 #  @Sanity
-#  @Sanity144-22
+#  @Sanity141-22
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for No Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for No Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1459,7 +1459,7 @@
 #    @CssUserNoGroup
 #    @CssL3NoGroupUser
 #    @Sanity
-#    @Sanity144-22
+#    @Sanity141-22
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -1502,12 +1502,12 @@
 #  @CssUserNoGroup
 #  @CssL3NoGroupKycUser
 #  @Sanity
-#  @Sanity144-23
+#  @Sanity141-23
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @Batch
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from No Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from No Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1539,7 +1539,7 @@
 #    @CssUserNoGroup
 #    @CssL1NoGroupKycUser
 #    @Sanity
-#    @Sanity144-23
+#    @Sanity141-23
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -1550,14 +1550,14 @@
 #      | L3 CSS KYC Investigator NO Group | L3 Pending    | Close                  | KYC: Pass - False Positive                   | L3 Closed                  | Comment and save       |
 #
 #  @CssUser
-#  @144
+#  @141
 #  @Sanity
-#  @Sanity144
+#  @Sanity141
 #  @EBE000320-7071
 #  @EbBE00320-7073
 #  @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1589,7 +1589,7 @@
 #    @CssUser
 #    @CssL1User
 #    @Sanity
-#    @Sanity144
+#    @Sanity141
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -1616,12 +1616,12 @@
 #  @CssUser
 #    @CssL2User
 #    @Sanity
-#    @Sanity144-1
+#    @Sanity141-1
 #    @EBE000320-7071
 #    @EBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1653,7 +1653,7 @@
 #    @CssUser
 #    @CssL2User
 #    @Sanity
-#    @Sanity144-1
+#    @Sanity141-1
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -1678,12 +1678,12 @@
 #  @CssUser
 #    @CssL3User
 #    @Sanity
-#    @Sanity144-2
+#    @Sanity141-2
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1717,7 +1717,7 @@
 #    @CssUser
 #    @CssL3User
 #    @Sanity
-#    @Sanity144-2
+#    @Sanity141-2
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -1752,12 +1752,12 @@
 #  @CssUser
 #    @CssL3KycUser
 #    @Sanity
-#    @Sanity144-3
+#    @Sanity141-3
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1788,7 +1788,7 @@
 #
 #    @CssL3KycUser
 #    @Sanity
-#    @Sanity144-3
+#    @Sanity141-3
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -1801,12 +1801,12 @@
 #  @CssUserDkGroup
 #    @CssL1DkGroup
 #    @Sanity
-#    @Sanity144-4
+#    @Sanity141-4
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Dk Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Dk Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1838,7 +1838,7 @@
 #    @CssUserDkGroup
 #    @CssL1DkGroupUser
 #    @Sanity
-#    @Sanity144-4
+#    @Sanity141-4
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -1865,12 +1865,12 @@
 #  @CssUserDkGroup
 #    @CssL2DkGroupUser
 #    @Sanity
-#    @Sanity144-5
+#    @Sanity141-5
 #    @EBE000320-7071
 #    @EBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Dk Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Dk Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1902,7 +1902,7 @@
 #    @CssUserDkGroup
 #    @CssL2DkGroupUser
 #    @Sanity
-#    @Sanity144-5
+#    @Sanity141-5
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -1914,12 +1914,12 @@
 #  @CssUserDkGroup
 #    @CssL3DkGroupUser
 #    @Sanity
-#    @Sanity144-6
+#    @Sanity141-6
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Dk Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Dk Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -1953,7 +1953,7 @@
 #    @CssUserDkGroup
 #    @CssL3DkGroupUser
 #    @Sanity
-#    @Sanity144-6
+#    @Sanity141-6
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -1996,12 +1996,12 @@
 #  @CssUserDkGroup
 #    @CssL3DkGroupKycUser
 #    @Sanity
-#    @Sanity144-7
+#    @Sanity141-7
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc User from Dk Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc User from Dk Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2033,7 +2033,7 @@
 #    @CssUserDkGroup
 #    @CssL1DkGroupKycUser
 #    @Sanity
-#    @Sanity144-7
+#    @Sanity141-7
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2046,12 +2046,12 @@
 #  @CssUserSeGroup
 #    @CssL1SeGroup
 #    @Sanity
-#    @Sanity144-8
+#    @Sanity141-8
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Se Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Se Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2083,7 +2083,7 @@
 #    @CssUserSeGroup
 #    @CssL1SeGroupUser
 #    @Sanity
-#    @Sanity144-8
+#    @Sanity141-8
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2110,12 +2110,12 @@
 #  @CssUserSeGroup
 #    @CssL2SeGroupUser
 #    @Sanity
-#    @Sanity144-9
+#    @Sanity141-9
 #    @EBE000320-7071
 #    @EBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Se Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Se Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2147,7 +2147,7 @@
 #    @CssUserSeGroup
 #    @CssL2SeGroupUser
 #    @Sanity
-#    @Sanity144-9
+#    @Sanity141-9
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2172,12 +2172,12 @@
 #  @CssUserSeGroup
 #    @CssL3SeGroupUser
 #    @Sanity
-#    @Sanity144-10
+#    @Sanity141-10
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Se Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Se Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2211,7 +2211,7 @@
 #    @CssUserSeGroup
 #    @CssL3SeGroupUser
 #    @Sanity
-#    @Sanity144-10
+#    @Sanity141-10
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2254,12 +2254,12 @@
 #  @CssUserSeGroup
 #    @CssL3SeGroupKycUser
 #    @Sanity
-#    @Sanity144-11
+#    @Sanity141-11
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Se Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Se Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2291,7 +2291,7 @@
 #    @CssUserSeGroup
 #    @CssL1SeGroupKycUser
 #    @Sanity
-#    @Sanity144-11
+#    @Sanity141-11
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2304,12 +2304,12 @@
 #  @CssUserGbGroup
 #    @CssL1GbGroup
 #    @Sanity
-#    @Sanity144-12
+#    @Sanity141-12
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Gb Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Gb Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2341,7 +2341,7 @@
 #    @CssUserGbGroup
 #    @CssL1GbGroupUser
 #    @Sanity
-#    @Sanity144-12
+#    @Sanity141-12
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2367,12 +2367,12 @@
 #  @CssUserGbGroup
 #    @CssL2GbGroupUser
 #    @Sanity
-#    @Sanity144-13
+#    @Sanity141-13
 #    @EBE000320-7071
 #    @EBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Gb Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Gb Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2404,7 +2404,7 @@
 #    @CssUserGbGroup
 #    @CssL2GbGroupUser
 #    @Sanity
-#    @Sanity144-13
+#    @Sanity141-13
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2430,12 +2430,12 @@
 #  @CssUserGbGroup
 #    @CssL3GbGroupUser
 #    @Sanity
-#    @Sanity144-14
+#    @Sanity141-14
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Gb Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Gb Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2469,7 +2469,7 @@
 #    @CssUserGbGroup
 #    @CssL3GbGroupUser
 #    @Sanity
-#    @Sanity144-14
+#    @Sanity141-14
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2512,12 +2512,12 @@
 #  @CssUserGbGroup
 #    @CssL3GbGroupKycUser
 #    @Sanity
-#    @Sanity144-15
+#    @Sanity141-15
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Gb Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Gb Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2549,7 +2549,7 @@
 #    @CssUserGbGroup
 #    @CssL1GbGroupKycUser
 #    @Sanity
-#    @Sanity144-15
+#    @Sanity141-15
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2562,12 +2562,12 @@
 #  @CssUserFiGroup
 #    @CssL1FiGroup
 #    @Sanity
-#    @Sanity144-16
+#    @Sanity141-16
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Fi Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for Fi Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2599,7 +2599,7 @@
 #    @CssUserFiGroup
 #    @CssL1FiGroupUser
 #    @Sanity
-#    @Sanity144-16
+#    @Sanity141-16
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @Batch
@@ -2625,12 +2625,12 @@
 #  @CssUserFiGroup
 #    @CssL2FiGroupUser
 #    @Sanity
-#    @Sanity144-17
+#    @Sanity141-17
 #    @EBE000320-7071
 #    @EBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Fi Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for Fi Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2662,7 +2662,7 @@
 #    @CssUserFiGroup
 #    @CssL2FiGroupUser
 #    @Sanity
-#    @Sanity144-17
+#    @Sanity141-17
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2688,12 +2688,12 @@
 #  @CssUserFiGroup
 #    @CssL3FiGroupUser
 #    @Sanity
-#    @Sanity144-18
+#    @Sanity141-18
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Fi Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for Fi Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2727,7 +2727,7 @@
 #    @CssUserFiGroup
 #    @CssL3FiGroupUser
 #    @Sanity
-#    @Sanity144-18
+#    @Sanity141-18
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2770,12 +2770,12 @@
 #  @CssUserFiGroup
 #    @CssL3FiGroupKycUser
 #    @Sanity
-#    @Sanity144-19
+#    @Sanity141-19
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Fi Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from Fi Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2807,7 +2807,7 @@
 #    @CssUserFiGroup
 #    @CssL1FiGroupKycUser
 #    @Sanity
-#    @Sanity144-19
+#    @Sanity141-19
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2820,12 +2820,12 @@
 #  @CssUserNoGroup
 #    @CssL1NoGroup
 #    @Sanity
-#    @Sanity144-20
+#    @Sanity141-20
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for No Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2 for No Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2857,7 +2857,7 @@
 #    @CssUserNoGroup
 #    @CssL1NoGroupUser
 #    @Sanity
-#    @Sanity144-20
+#    @Sanity141-20
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2883,12 +2883,12 @@
 #  @CssUserNoGroup
 #    @CssL2NoGroupUser
 #    @Sanity
-#    @Sanity144-21
+#    @Sanity141-21
 #    @EBE000320-7071
 #    @EBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for No Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3 for No Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2920,7 +2920,7 @@
 #    @CssUserNoGroup
 #    @CssL2NoGroupUser
 #    @Sanity
-#    @Sanity144-21
+#    @Sanity141-21
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -2946,12 +2946,12 @@
 #  @CssUserNoGroup
 #    @CssL3NoGroupUser
 #    @Sanity
-#    @Sanity144-22
+#    @Sanity141-22
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for No Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3 for No Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -2985,7 +2985,7 @@
 #    @CssUserNoGroup
 #    @CssL3NoGroupUser
 #    @Sanity
-#    @Sanity144-22
+#    @Sanity141-22
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
@@ -3028,12 +3028,12 @@
 #  @CssUserNoGroup
 #    @CssL3NoGroupKycUser
 #    @Sanity
-#    @Sanity144-23
+#    @Sanity141-23
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
 #
-#  Scenario Outline: 144 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from No Group
+#  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user from No Group
 #
 #    When I log into NetReveal as "<User Role>"
 #    And I am on Main Menu
@@ -3065,7 +3065,7 @@
 #    @CssUserNoGroup
 #    @CssL1NoGroupKycUser
 #    @Sanity
-#    @Sanity144-23
+#    @Sanity141-23
 #    @EBE000320-7071
 #    @EbBE00320-7073
 #    @RT
