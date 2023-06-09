@@ -1042,7 +1042,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         String peersNameBeginning = utils.getUserPeersBeginning(user);
         boolean result = true;
         for (String name : getMatchingUsersNamesList()) {
-            if (! name.contains(peersNameBeginning)) {
+            if (!name.contains(peersNameBeginning)) {
                 result = false;
             }
         }
@@ -1072,7 +1072,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean assertThatIAmOnWatchListManagerScreen() {
         String pageView = allAlertPageViewButton.getText();
-        if(!pageView.equals("View: Watch List Manager")) {
+        if (!pageView.equals("View: Watch List Manager")) {
             waits.waitForElementToBeClickableAndClick(allAlertPageViewButton);
             waits.waitForElementToBeClickableAndClick(switchToWatchListManager);
         }
