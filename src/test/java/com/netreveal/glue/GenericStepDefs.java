@@ -2201,6 +2201,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iClickButtonWithLabel("Today");
     }
 
+    @When("^I select today date in alert details for field: \"(.*)\"$")
+    public void iSelectTodayDateInAlertDetailsField(String textName) throws Throwable {
+        String xpath = ".//button[text()='" + textName + "']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+    }
+
     @When("^I select the first available link on customer All Alerts Page$")
     public void iSelectTheFirstAvailableLinkOnCustomerAllAlertsPage() {
         String xpath = "(//td[contains(concat('',normalize-space(@class),' '),'CUSTOMER_NAME')]/a)[1]";
