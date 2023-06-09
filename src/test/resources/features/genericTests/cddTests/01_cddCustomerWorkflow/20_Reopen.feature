@@ -22,8 +22,8 @@ Feature: CDD - 020 - Customer - 20_Reopen
     And I filter results by "Status" column with "Linked Closed" value
     And I will remember First Available Alert Id on All Alerts Page
     And I select the first available alert on All Alerts Page
-    And I navigate to Alert Management
-    And I navigate to linked Case
+    And I navigate to Alert Management on Alert Details Page
+    And I navigate to linked Case on Alert Details Page
     And I click key action type: "Re-Open" on Case Details Page
     And I continue last action by clicking Save on Alert Details Page
     And I am on Main Menu
