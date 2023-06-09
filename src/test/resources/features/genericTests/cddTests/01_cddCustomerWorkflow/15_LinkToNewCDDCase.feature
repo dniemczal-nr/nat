@@ -23,7 +23,7 @@ Feature: CDD - 015 - Customer - 15_LinkToNewCDDCase
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to New Case" on CDD Alert Details Page
     And I continue linking to new Case action with action on save "stay on this alert" on CDD Alert Details Page
-    And I assert that Alert status is "Linked"
+    Then I assert that Alert status is "Linked"
 
     Examples:
       | user  |

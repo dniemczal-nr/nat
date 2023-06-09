@@ -23,9 +23,7 @@ Feature: CDD - 016 - Customer - 16_LinkToExistingCase
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to Existing Case" on Alert Details Page
     And I continue linking to existing Case action with action on save "stay on this alert" on Alert Details Page
-    And I assert that Alert status is "Linked"
-
-
+    Then I assert that Alert status is "Linked"
 
     Examples:
       | user  |

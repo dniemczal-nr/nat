@@ -23,8 +23,7 @@ Feature: CDD - 014 - Customer - Re-work
     And I select the first not locked alert on All Alerts Page
     And I select key action "Rework" on CDD Alert Details Page
     And I continue last action by clicking Save on Alert Details Page
-    And I assert that Alert status is "Under Investigation"
-
+    Then I assert that Alert status is "Under Investigation"
 
     Examples:
       | user  |

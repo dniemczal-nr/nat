@@ -30,8 +30,7 @@ Feature: CDD - 017 - Customer - 17_LinkToCurrentCase
     And I select the first available alert on All Alerts Page
     And I select key action "Link to Current Case" on Alert Details Page
     And I continue linking to current Case action with action on save "stay on this alert" on Alert Details Page
-    And I assert that Alert status is "Linked"
-
+    Then I assert that Alert status is "Linked"
 
     Examples:
       | user  |

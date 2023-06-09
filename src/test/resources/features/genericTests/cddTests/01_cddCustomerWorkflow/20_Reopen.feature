@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=" @20_Reopen" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@OOTB-CDD
+@OOTB_CDD
 @20_Reopen
 @TESTAUTOAI-577
 
@@ -37,8 +37,7 @@ Feature: CDD - 020 - Customer - 20_Reopen
     And I search remembered Alert on All Alerts Page
     And I filter results by "Status" column with "Linked" value
     And I select the first available alert on All Alerts Page
-    And I assert that Alert status is "Linked"
-
+    Then I assert that Alert status is "Linked"
 
     Examples:
       | user  |

@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=" @18_Unlink" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@OOTB-CDD
+@OOTB_CDD
 @18_Unlink
 @TESTAUTOAI-577
 
@@ -23,8 +23,7 @@ Feature: CDD - 018 - Customer - 18_Unlink
     And I select the first available alert on All Alerts Page
     And I select key action "Unlink" on Alert Details Page
     And I continue unlinking action on Alert Details Page
-    And I assert that Alert status is "Closed - Rejected"
-
+    Then I assert that Alert status is "Closed - Rejected"
 
     Examples:
       | user  |

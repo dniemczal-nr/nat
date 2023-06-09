@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags=" @19_Close" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@OOTB-CDD
+@OOTB_CDD
 @19_Close
 @TESTAUTOAI-577
 
@@ -37,9 +37,7 @@ Feature: CDD - 019 - Customer - 19_Close
     And I search remembered Alert on All Alerts Page
     And I filter results by "Status" column with "Linked Closed" value
     And I select the first available alert on All Alerts Page
-    And I assert that Alert status is "Linked Closed"
-
-
+    Then I assert that Alert status is "Linked Closed"
 
     Examples:
       | user  |
