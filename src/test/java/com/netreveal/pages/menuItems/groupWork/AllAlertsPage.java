@@ -326,7 +326,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         dateFrom.sendKeys(allAlerts.getDateFrom());
                         break;
                     case "Created Between/From":
-                        waits.waitForElementVisibility(createdBetweenFromInput);
+                        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
                         createdBetweenFromInput.clear();
                         createdBetweenFromInput.sendKeys(allAlerts.getCreatedBetweenFrom());
                         break;
