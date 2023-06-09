@@ -1,7 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags=" @01_ReWork" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @OOTB_CDD
-@01_ReWork
+@14_ReWork
 @TESTAUTOAI-577
 
 Feature: CDD - 014 - Customer - Re-work
