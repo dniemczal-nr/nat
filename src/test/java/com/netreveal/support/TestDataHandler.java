@@ -54,7 +54,7 @@ public class TestDataHandler {
         LinkedHashMap<String, String[]> resultMap = new LinkedHashMap<>();
         Scanner myReader = null;
         try {
-            myReader = new Scanner(file);
+            myReader = new Scanner(file, "iso-8859-5");
             int i = 0;
             while (myReader.hasNext()) {
                 String[] rowData = myReader.nextLine().split("\\|", -1);
@@ -462,7 +462,6 @@ public class TestDataHandler {
         return codesTranslated;
     }
 
-    
     public String readLocalFile(String localFilePath) {
         InputStream inputStream = null;
         try {
@@ -470,7 +469,7 @@ public class TestDataHandler {
             inputStream = new FileInputStream(new File(localFilePath));
             Scanner s = new Scanner(inputStream);
             while (s.hasNextLine()) {
-                result = result + "\n" + s.nextLine();
+                result = result + s.nextLine() + "\n";
             }
             inputStream.close();
             return result.equals("") ? null : result;
@@ -510,7 +509,7 @@ public class TestDataHandler {
         String currentSubjectId = phantomAlertToCompare.getSubjectId();
         List<Alert> alertsFromDbList = scenarioDataContainer.getAlerts();
         if (alertsFromDbList.size() == 0) {
-            logger.warn("Db alerts list is EMPTY - check if getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDate "
+            logger.warn("Db alerts list is EMPTY - check if getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDate"
                     + "Specified() was performed properly");
         }
         boolean result = false;
@@ -565,6 +564,7 @@ public class TestDataHandler {
         }
         if (!result) {
             logger.warn(finalMessage);
+            scenarioDataContainer.putValue("finalMessage", finalMessage);
         }
         return result;
     }

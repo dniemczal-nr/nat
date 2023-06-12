@@ -185,13 +185,13 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is not          | is not       |
       | test_master_1l_investigator | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_master_1l_investigator | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is not          | is not       |
-      | test_master_1l_investigator | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
+      | test_master_1l_investigator | Scenario Manager - IETWLMSP->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Scenario Manager - IETWLMTF
       | test_master_1l_investigator | Scenario Manager - IETWLMTF                                              |                                          | is not          | is not       |
       | test_master_1l_investigator | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_master_1l_investigator | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
+      | test_master_1l_investigator | Scenario Manager - IETWLMTF->Shared List Management                      | Transaction Filtering Configurations     | is not          | is not       |
       | test_master_1l_investigator | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is not          | is not       |
-      | test_master_1l_investigator | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
+      | test_master_1l_investigator | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Application Builder
       | test_master_1l_investigator | Application Builder                                                      |                                          | is not          | is not       |
       | test_master_1l_investigator | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
@@ -438,13 +438,13 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is not          | is not       |
       | test_master_2l_compliance | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_master_2l_compliance | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is not          | is not       |
-      | test_master_2l_compliance | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
+      | test_master_2l_compliance | Scenario Manager - IETWLMSP->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Scenario Manager - IETWLMTF
       | test_master_2l_compliance | Scenario Manager - IETWLMTF                                              |                                          | is not          | is not       |
       | test_master_2l_compliance | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_master_2l_compliance | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
+      | test_master_2l_compliance | Scenario Manager - IETWLMTF->Shared List Management                      | Transaction Filtering Configurations     | is not          | is not       |
       | test_master_2l_compliance | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is not          | is not       |
-      | test_master_2l_compliance | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
+      | test_master_2l_compliance | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Application Builder
       | test_master_2l_compliance | Application Builder                                                      |                                          | is not          | is not       |
       | test_master_2l_compliance | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
@@ -691,13 +691,13 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is              | is           |
       | test_fcrs_superadmin | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is              | is           |
       | test_fcrs_superadmin | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is              | is           |
-      | test_fcrs_superadmin | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is              | is           |
+      | test_fcrs_superadmin | Scenario Manager - IETWLMSP->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Scenario Manager - IETWLMTF
       | test_fcrs_superadmin | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
       | test_fcrs_superadmin | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
-      | test_fcrs_superadmin | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is              | is           |
+      | test_fcrs_superadmin | Scenario Manager - IETWLMTF->Shared List Management                      | Transaction Filtering Configurations     | is              | is           |
       | test_fcrs_superadmin | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is              | is           |
-      | test_fcrs_superadmin | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is              | is           |
+      | test_fcrs_superadmin | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Application Builder
       | test_fcrs_superadmin | Application Builder                                                      |                                          | is              | is not       |
       | test_fcrs_superadmin | Application Builder->View All Applications                               | Application List                         | is              | is           |
@@ -944,13 +944,13 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is              | is           |
       | test_fcrs_admin | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is              | is           |
       | test_fcrs_admin | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is              | is           |
-      | test_fcrs_admin | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is              | is           |
+      | test_fcrs_admin | Scenario Manager - IETWLMSP->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Scenario Manager - IETWLMTF
       | test_fcrs_admin | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
       | test_fcrs_admin | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
-      | test_fcrs_admin | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is              | is           |
+      | test_fcrs_admin | Scenario Manager - IETWLMTF->Shared List Management                      | Transaction Filtering Configurations     | is              | is           |
       | test_fcrs_admin | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is              | is           |
-      | test_fcrs_admin | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is              | is           |
+      | test_fcrs_admin | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Application Builder
       | test_fcrs_admin | Application Builder                                                      |                                          | is              | is not       |
       | test_fcrs_admin | Application Builder->View All Applications                               | Application List                         | is              | is           |
@@ -1201,7 +1201,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Scenario Manager - IETWLMTF
       | test_fcrs_techteam | Scenario Manager - IETWLMTF                                              |                                          | is              | is not       |
       | test_fcrs_techteam | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is              | is           |
-      | test_fcrs_techteam | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is              | is           |
+      | test_fcrs_techteam | Scenario Manager - IETWLMTF->Shared List Management                      | Transaction Filtering Configurations     | is              | is           |
       | test_fcrs_techteam | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is              | is           |
       | test_fcrs_techteam | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Application Builder
@@ -1450,13 +1450,13 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supportteam | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is not          | is not       |
       | test_fcrs_supportteam | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_fcrs_supportteam | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is not          | is not       |
-      | test_fcrs_supportteam | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
+      | test_fcrs_supportteam | Scenario Manager - IETWLMSP->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Scenario Manager - IETWLMTF
       | test_fcrs_supportteam | Scenario Manager - IETWLMTF                                              |                                          | is not          | is not       |
       | test_fcrs_supportteam | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_fcrs_supportteam | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
+      | test_fcrs_supportteam | Scenario Manager - IETWLMTF->Shared List Management                      | Transaction Filtering Configurations     | is not          | is not       |
       | test_fcrs_supportteam | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is not          | is not       |
-      | test_fcrs_supportteam | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
+      | test_fcrs_supportteam | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Application Builder
       | test_fcrs_supportteam | Application Builder                                                      |                                          | is not          | is not       |
       | test_fcrs_supportteam | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
@@ -1703,13 +1703,13 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_adhoc_lookup | Scenario Manager - IETWLMSP->Scenario Manager                            | Configurations                           | is not          | is not       |
       | test_master_adhoc_lookup | Scenario Manager - IETWLMSP->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
       | test_master_adhoc_lookup | Scenario Manager - IETWLMSP->System Log                                  | System Log                               | is not          | is not       |
-      | test_master_adhoc_lookup | Scenario Manager - IETWLMSP->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
+      | test_master_adhoc_lookup | Scenario Manager - IETWLMSP->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Scenario Manager - IETWLMTF
       | test_master_adhoc_lookup | Scenario Manager - IETWLMTF                                              |                                          | is not          | is not       |
       | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->Scenario Manager                            | Configurations                           | is not          | is not       |
-      | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->Shared List Management                      | Sanctions & PEP Configurations           | is not          | is not       |
+      | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->Shared List Management                      | Transaction Filtering Configurations     | is not          | is not       |
       | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->System Log                                  | System Log                               | is not          | is not       |
-      | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->Bulk Operations                             | Scenario Manager - Bulk Operations       | is not          | is not       |
+      | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Application Builder
       | test_master_adhoc_lookup | Application Builder                                                      |                                          | is not          | is not       |
       | test_master_adhoc_lookup | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
