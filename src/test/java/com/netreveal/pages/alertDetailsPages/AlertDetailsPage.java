@@ -102,7 +102,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//span[contains(@id, 'Save_Bottom')]")
     private WebElement outcomeSaveButton;
 
-    @FindBy(xpath = "//a[contains(@id,'Actions_EimInt_v47_1tab')]")
+    @FindBy(xpath = "//a[contains(@id, 'Actions_EimInt_v47_1tab')]")
     private WebElement cssAlertStatus;
 
     @FindBy(xpath = "//label[contains(text(), 'Stay')]")
