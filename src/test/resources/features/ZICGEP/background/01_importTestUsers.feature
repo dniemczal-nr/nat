@@ -16,6 +16,7 @@ Feature: QA Data - Import Test Users to QA environment
     And I click on Users checkbox as item to be imported on Import Configuration Page
     And I click on User-Group Relations checkbox as item to be imported on Import Configuration Page
     And I click on import button on Import Configuration Page
+    Then I assert that Workflow completion success message is visible on Configuration Page
 
     Examples:
       | user  |

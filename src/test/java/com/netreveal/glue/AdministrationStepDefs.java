@@ -101,4 +101,10 @@ public class AdministrationStepDefs {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         importConfigurationPage.clickOnImportButton();
     }
+
+    @Then("I assert that Workflow completion success message is visible on Configuration Page")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnConfigurationPage() {
+        importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
+        assertThat(importConfigurationPage.isActionCompletedMsgPresent()).isTrue();
+    }
 }
