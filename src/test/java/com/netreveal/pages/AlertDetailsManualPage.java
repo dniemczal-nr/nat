@@ -2153,6 +2153,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void goToAlertManagementTab() {
+        waits.waitForElementVisibility(alertManagementTab);
         waits.waitForElementToBeClickableAndClick(alertManagementTab);
     }
 
