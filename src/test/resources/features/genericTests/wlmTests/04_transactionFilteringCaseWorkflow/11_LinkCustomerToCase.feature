@@ -7,12 +7,12 @@
 @11_LinkCustomerToCase
 @TESTAUTOAI-632
 
-Feature: WLM - TF - 011 - Case - Link Customer to Case
+Feature: WLM - TF - 011 - Case - Link Customer Current to Case
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Link Customer to Case from Subject->Customers tab on Case Details Page
+  Scenario Outline: Link Customer to Current Case from Subject->Customers tab on Case Details Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"

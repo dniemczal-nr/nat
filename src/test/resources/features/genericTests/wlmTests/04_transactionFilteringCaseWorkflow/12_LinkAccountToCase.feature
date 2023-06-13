@@ -7,12 +7,12 @@
 @12_LinkAccountToCase
 @TESTAUTOAI-633
 
-Feature: WLM - TF - 012 - Case - Link Account to Case
+Feature: WLM - TF - 012 - Case - Link Account to Current Case
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Link Account to Case from Entities->Accounts tab on Case Details Page
+  Scenario Outline: Link Account to Current Case from Entities->Accounts tab on Case Details Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
