@@ -55,6 +55,7 @@ Feature: WLM - TF - 012 - Case - Link Account to Case
       | field         | value                 |
       | Date From     | 01/05/2009            |
       | Type/Sub-Type | Transaction Filtering |
+      | Status        | Under Investigation   |
     And I store first available Case Name on All Cases Page
     And I select the first available case on All Cases Page
     And I am on Main Menu
