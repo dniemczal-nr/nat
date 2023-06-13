@@ -854,6 +854,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickPlusIconToAddAssociatedParty(String option) {
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//span[contains(@id,'LinkNewParty')][contains(text(),'" + option + "')]";
         Actions action = new Actions(driver);
         action.moveToElement(plusIconHover)
