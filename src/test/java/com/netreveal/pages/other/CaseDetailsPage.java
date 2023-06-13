@@ -24,6 +24,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Re-Open')]")
+    private WebElement reopenKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close')]")
     private WebElement closeKeyActionButton;
 
@@ -712,6 +715,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         switch (action) {
             case "Close":
                 keyAction(closeKeyActionButton);
+                break;
+            case "Re-Open":
+                keyAction(reopenKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
