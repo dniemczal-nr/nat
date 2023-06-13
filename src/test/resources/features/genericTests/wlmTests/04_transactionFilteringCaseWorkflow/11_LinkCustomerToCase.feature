@@ -7,7 +7,7 @@
 @11_LinkCustomerToCase
 @TESTAUTOAI-632
 
-Feature: WLM - TF - 011 - Case - Link Customer Current to Case
+Feature: WLM - TF - 011 - Case - Link Customer to Current Case
 
   Background:
     Given I open NetReveal Environment
