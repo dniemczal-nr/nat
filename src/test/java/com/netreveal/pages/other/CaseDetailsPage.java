@@ -24,6 +24,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Re-Open')]")
+    private WebElement reopenKeyActionButton;
+
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close')]")
     private WebElement closeKeyActionButton;
 
@@ -713,6 +716,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             case "Close":
                 keyAction(closeKeyActionButton);
                 break;
+            case "Re-Open":
+                keyAction(reopenKeyActionButton);
+                break;
             default:
                 System.out.println("Action not found");
                 break;
@@ -854,6 +860,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickPlusIconToAddAssociatedParty(String option) {
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//span[contains(@id,'LinkNewParty')][contains(text(),'" + option + "')]";
         Actions action = new Actions(driver);
         action.moveToElement(plusIconHover)

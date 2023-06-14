@@ -677,14 +677,6 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickUniversalSaveButton();
     }
 
-    @When("^I add a note on TF Alert Details Page$")
-    public void iAddANoteOnTFAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickAddNoteToAlertButton();
-        alertDetailsManualPage.fillRequiredToAddNoteFields();
-        alertDetailsManualPage.clickUniversalTfSaveButton();
-    }
-
     @When("^I select \"(.*)\" checkbox in All Matches tab on Alert Details Page$")
     public void iSelectCheckboxInAllMatchesTabOnAlertDetailsPage(String checkboxNo) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
