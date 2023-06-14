@@ -17,12 +17,12 @@ Feature: CDD - 007 - Customer - Recommend to Reject
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that I am on the Watch List Manager screen on All Alerts Page
+    Then I filter the result by "Under Investigation" status on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field                | value      |
       | Created Between/From | 01/01/2020 |
       | Active/Inactive      | Active     |
-      | Type/Subtype         | CDD        |
-    Then I filter the result by "Under Investigation" status on All Alerts Page
+      | Type/Sub-Type        | CDD - ODD  |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Recommend to Reject" on Alert Details Page
     And I add and save comment on the Reason and Comment page staying on the current Alert

@@ -73,6 +73,9 @@ public class AllAlerts {
             case "Status Filter":
                 statusFilter = value;
                 break;
+            case "Created Between/From":
+                createdBetweenFrom = value;
+                break;
             default:
                 break;
         }
@@ -94,7 +97,9 @@ public class AllAlerts {
         return dateFrom;
     }
 
-    public String getCreatedBetweenFrom() { return createdBetweenFrom; }
+    public String getCreatedBetweenFrom() {
+        return createdBetweenFrom;
+    }
 
     public String getAssignedTo() {
         return assignedTo;

@@ -464,7 +464,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//label/[contains(text(),'Score')]")
     private WebElement slAlertScoreTabSelected;
 
-    @FindBy(xpath = "//a[contains(text(),'Alert Management') and contains(@id,'tab')]")
+    @FindBy(xpath = "//a[contains(@id,'CDD_ManualAlertManagementtab')]")
     private WebElement alertManagementTab;
 
     @FindBy(xpath = "//a[contains(@id,'AlertDetails')][contains(text(),'Alert Details')]")
@@ -744,13 +744,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'udit')]")
     private WebElement auditButton;
 
-    @FindBy(xpath = "//td[contains(@class,'ACTION_RESOURCE'][1]")
+    @FindBy(xpath = "//td[contains(@class,'ACTION_RESOURCE_KEY')][1]")
     private WebElement auditAction;
 
-    @FindBy(xpath = "//td[contains(@class,'FROM_STATUS'][1]")
+    @FindBy(xpath = "//td[contains(@class,'FROM_STATUS_RESOURCE_KEY')][1]")
     private WebElement auditStatusFrom;
 
-    @FindBy(xpath = "//td[contains(@class,'TO_STATUS][1]")
+    @FindBy(xpath = "//td[contains(@class,'TO_STATUS_RESOURCE_KEY')][1]")
     private WebElement auditToStatus;
 
     @FindBy(xpath = "//td[contains(@class,'REASON_RESOURCE'][1]")
@@ -771,7 +771,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@id, 'AlertDueDate')]")
     private WebElement cddDueDateField;
 
-    @FindBy(xpath = "/span[contains(@id, 'AuditLog60')]")
+    @FindBy(xpath = "//span[contains(@id, 'AuditLog60')]")
     private WebElement cddAuditButton;
 
     @FindBy(xpath = "//input[contains(@title, 'Status')]")
@@ -2126,6 +2126,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void goToAlertManagementTab() {
+        waits.waitForElementVisibility(alertManagementTab);
         waits.waitForElementToBeClickableAndClick(alertManagementTab);
     }
 
@@ -2683,9 +2684,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void filterByStatus(String status) {
-        waits.waitForElementVisibility(statusFilterInputField);
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", statusFilterInputField);
+
+        waits.waitForElementToBeClickableAndClick(statusFilterInputField);
         statusFilterInputField.click();
-        driver.findElement(By.xpath("//a[contains(text()" + status + ")]")).click();
+        statusFilterInputField.clear();
+        statusFilterInputField.sendKeys(status);
     }
 
     public void addCommentSaveAndStayOnTheAlert() {
