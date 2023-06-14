@@ -191,7 +191,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I enter value: \"([^\"]*)\" to filter field: \"([^\"]*)\"$")
     public void iEnterValueToFilterField(String value, String shortFieldName) throws Throwable {
-        String xpath = "//input[contains(@title,'" + shortFieldName + "')]";
+        String xpath = ".//input[contains(@id,'" + shortFieldName + "') and @placeholder='Type a value']";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
@@ -2349,7 +2349,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-    //FORBEASTCORE
     @Then("^I assert that button with label \"(.*)\" is present on Common NetReveal screen$")
     public void iAssertThatButtonWithLabelIsPresentOnCommonNetRevealScreen(String label) {
         By xpath = By.xpath("//span[text()='" + label + "']");

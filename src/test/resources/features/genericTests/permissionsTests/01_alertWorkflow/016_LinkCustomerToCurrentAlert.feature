@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_016_LinkCustomerToCurrentAlert
 
 Feature: Permissions - 016 - Alert - Link Customer To Current Alert

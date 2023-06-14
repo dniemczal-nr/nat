@@ -6,10 +6,10 @@ import com.util.Config;
 import java.sql.*;
 import java.util.ArrayList;
 
-//FORBEASTCORE
 public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
 
     private ResultSet resultSet;
+    private Connection connection;
 
     public static NetRevealDatabase initNetRevealDatabase() {
         return new NetRevealDatabase().get();
@@ -26,7 +26,7 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
 
     public void executeSqlUpdateQuery(String[] a) {
         try {
-            Connection connection = getConnection();
+            setConnection();
             Statement statement = connection.createStatement();
             for (int i = 0; i < a.length; i++) {
                 statement.executeUpdate(a[i]);
@@ -37,19 +37,32 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
         }
     }
 
-    public Connection getConnection() throws SQLException {
+    public void setConnection() {
         loadDbDriver();
-        return DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
-                Config.getDBPassword());
+        if (connection == null) {
+            try {
+                connection = DriverManager.getConnection(Config.getDBConnectString(), Config.getDBUserName(),
+                        Config.getDBPassword());
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    public void closeConnection() {
+        try {
+            connection.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     public void loadQueryResultSet(String query) {
         try {
-            Connection connection = getConnection();
+            setConnection();
             Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
                     ResultSet.CONCUR_UPDATABLE);
             resultSet = statement.executeQuery(query);
-            connection.close();
         } catch (Exception e) {
             ErrHandler.handleErr(e);
         }

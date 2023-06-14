@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_109_LinkCardsToCurrentCase
 
 Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action

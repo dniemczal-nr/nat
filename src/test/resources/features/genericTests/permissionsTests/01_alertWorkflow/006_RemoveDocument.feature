@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_006_RemoveDocument
 
 Feature: Permissions - 006 - Alert - Remove Document
@@ -18,11 +19,11 @@ Feature: Permissions - 006 - Alert - Remove Document
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Content" tab on Alert Details Page
     And I navigate to "Attached Files" Tab in Content Tab on Alert Details Page
-    And I attach document if there is no attachment added on Alert Details Page
-    And I get first attached document name on Alert Details Page
+    And I attach document on Alert Details Page
+    Then I assert that remembered document is present on Alert Details Page
     And I delete first attached document using trash icon on Alert Details Page
     Then I assert that remembered document is deleted on Alert Details Page
 
     Examples:
-      | user                 |
-      | admin                |
+      | user  |
+      | admin |

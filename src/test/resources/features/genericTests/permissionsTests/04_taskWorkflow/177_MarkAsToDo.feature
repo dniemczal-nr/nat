@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
+@OOTB_EIM
 @GEN_177_MarkTaskAsToDo
 
 Feature:  Permissions - 177 - Tasks - Mark as To Do

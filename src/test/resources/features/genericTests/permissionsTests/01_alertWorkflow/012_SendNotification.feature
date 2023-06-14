@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_012_SendNotification
 
 Feature: Permissions - 012 - Alert - Send Notification

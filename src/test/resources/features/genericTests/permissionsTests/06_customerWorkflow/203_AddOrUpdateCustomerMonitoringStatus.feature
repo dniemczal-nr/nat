@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
+@OOTB_EIM
 @GEN_203_AddOrUpdateCustomerMonitoringStatus
 
 Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status

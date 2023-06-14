@@ -5,20 +5,18 @@ import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-import static com.google.common.truth.Truth.assertThat;
+import java.util.List;
 
-//FORBEASTCORE
+import static com.google.common.truth.Truth.assertWithMessage;
+
 public class RestApiStepDefs {
-    private ScenarioDataContainer scenarioDataContainer;
-    private TerminalCommandExecutor terminalCommandExecutor;
-
 
     @When("I run script that sends messages from file {string} on {string} testing environment via REST API"
             + "to generate new Real Time Alerts")
     public void iRunScriptThatSendsMessagesFromFileOnTestEnvViaRestApiToGenerateNewRealTimeAlerts(
             String messagesFile,
             String testingEnvironment) {
-        terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
+        TerminalCommandExecutor terminalCommandExecutor = TerminalCommandExecutor.initTerminalCommandExecutor();
         terminalCommandExecutor.runCommand("cmd.exe /c (cd testFiles/externalScripts) "
                 + "&& (zurich_send_messages_via_rest.sh " + testingEnvironment + " " + messagesFile + ")");
     }
@@ -31,10 +29,11 @@ public class RestApiStepDefs {
 
     @Then("I assert that response to RT messages sent is as expected")
     public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
-        scenarioDataContainer = ScenarioDataContainer.getInstance();
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
         TestDataHandler testDataHandler = new TestDataHandler();
-        assertThat(testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
+        List<String> result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
                 scenarioDataContainer.getMapOfMaps("expectedRtMessagesResultsFromFile"),
-                scenarioDataContainer.getMapOfMaps("responseInfo"))).isTrue();
+                scenarioDataContainer.getMapOfMaps("responseInfo"));
+        assertWithMessage(result.get(0)).that(result.get(1)).contains("true");
     }
 }

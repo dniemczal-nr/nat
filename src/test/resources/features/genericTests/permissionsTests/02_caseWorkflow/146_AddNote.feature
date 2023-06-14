@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_146_AddNote
 
 Feature: Permissions - 146 - Case - Add Note

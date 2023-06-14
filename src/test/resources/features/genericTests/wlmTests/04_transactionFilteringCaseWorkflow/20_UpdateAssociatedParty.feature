@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@20_UpdateAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @20_UpdateAssociatedParty
@@ -23,8 +24,8 @@ Feature: WLM - TF - 020 - Case - Update Associated Party
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
     And I select the first available Associated Party on Associated Parties Page
-    And I update Associated Information about Occupation Details on Associated Party Details Page
-    Then I assert that Associated Party Occupation is updated on Associated Party Details Page
+    And I update Associated Information about Occupation Details and remember it on Associated Party Details Page
+    Then I assert that remembered Associated Party Occupation is changed on Case Details Page
 
     Examples:
       | user  |

@@ -61,7 +61,6 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
-    //FORBEASTCORE
     @When("^I am providing and submitting a search criteria in WLM view on All Alerts:$")
     public void iAmProvidingAndSubmittingASearchCriteriaInWlmViewOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -73,14 +72,19 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I apply the following filters in WLM result view on All Alerts:$")
-    //FORBEASTCORE
     public void iApplyTheFollowingFiltersInWlmResultViewOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.applyFiltersToWlmResultView(list);
     }
 
-    //FORBEASTCORE
+    @When("^I apply the following filters in Related Cases view on Case Details Page:$")
+    public void iApplyTheFollowingFiltersInRelatedCasesViewOnCaseDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.applyFiltersToRelatedCasesView(list);
+    }
+
     @When("^I change search view to \"(.*)\" on All Alerts Page$")
     public void iChangeSearchViewToOnAllAlertsPage(String view) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -217,10 +221,22 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableAlert();
     }
 
+    @When("^I will remember First Available Alert Id on All Alerts Page$")
+    public void iwillRememberFirstAvailableAlertIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.getFirstAvailableAlertId();
+    }
+
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlert();
+    }
+
+    @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
+    public void iFilterResultsByColumnWithValueOnCplRequestsScreen(String columnName, String filterValue) {
+        Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue(columnName, filterValue);
     }
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
@@ -349,6 +365,31 @@ public class GroupWorkStepDefs {
     public void iAssertThatAlertStatusIs(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @When("I select key action {string} on CDD Alert Details Page")
+    public void iSelectKeyActionOnCDDAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+        alertDetailsManualPage.selectKeyActionCDD(keyAction);
+    }
+
+    @When("I continue linking to new Case action with action on save {string} on CDD Alert Details Page")
+    public void iContinueLinkingToNewCaseActionWithActionOnSaveOnCddAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+        alertDetailsManualPage.fillCaseNameField();
+        alertDetailsManualPage.fillDescriptionFieldCdd();
+        alertDetailsManualPage.fillDueDateWithTodayDate();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue last action by clicking Save on Alert Details Page")
+    public void iContinueLastActionByClickingSaveOnAlertDetailsPage() {
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.clickSave();
     }
 
     @Then("^I assert that I am not able to select key action type: \"(.*)\" for Alert$")
@@ -521,20 +562,32 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.navigateToTab(tabName);
     }
 
+    @When("^I navigate to Alert Management on Alert Details Page$")
+    public void iNavigateToAlertManagementOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAlertManagementTabPage();
+    }
+
+    @When("^I navigate to linked Case on Alert Details Page$")
+    public void iNavigateToLinkedCaseOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnLinkedCase();
+    }
+
     @When("^I navigate to \"(.*)\" tab on Alert Details screen on Alert Details Page$")
     public void iNavigateToTabOnAlertDetailsScreenOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickTabOnAlertDetailsScreen(tabName);
     }
 
-    @When("^I navigate to \"(.*)\" tab on WLM Batch Alert Details Page$")
-    public void iNavigateToTabOnWlmBatchAlertDetailsPage(String tabName) {
+    @When("^I navigate to \"(.*)\" tab on S&P Alert Details Page$")
+    public void iNavigateToTabOnSPAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.navigateToWlmBatchTab(tabName);
     }
 
-    @When("^I navigate to \"(.*)\" tab on WLM SL Alert Details Page$")
-    public void iNavigateToTabOnWlmSlAlertDetailsPage(String tabName) {
+    @When("^I navigate to \"(.*)\" tab on TF Alert Details Page$")
+    public void iNavigateToTabOnTFAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.navigateToWlmSlTab(tabName);
     }
@@ -624,12 +677,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickUniversalSaveButton();
     }
 
-    @When("^I add a note on WLM Batch Alert Details Page$")
-    public void iAddANoteOnWlmBatchAlertDetailsPage() {
+    @When("^I add a note on TF Alert Details Page$")
+    public void iAddANoteOnTFAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickAddNoteToAlertButton();
         alertDetailsManualPage.fillRequiredToAddNoteFields();
-        alertDetailsManualPage.clickUniversalWlmBatchSaveButton();
+        alertDetailsManualPage.clickUniversalTfSaveButton();
     }
 
     @When("^I select \"(.*)\" checkbox in All Matches tab on Alert Details Page$")
@@ -1031,14 +1084,12 @@ public class GroupWorkStepDefs {
     }
 
     @Then("I assert that there is no Key Action on Alert Details Page")
-    //FORBEASTCORE
     public void iAssertThatThereIsNoKeyActionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isActionButtonPresented("")).isFalse();
     }
 
     @Then("I assert that Key Action {string} is not present on Alert Details Page")
-    //FORBEASTCORE
     public void iAssertThatKeyActionIsNotPresentOnAlertDetailsPage(String actionName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isActionButtonPresented(actionName)).isFalse();
@@ -1358,23 +1409,11 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.deleteFirstAttachedDocumentUsingTrashIcon();
     }
 
-    @When("^I delete first attached document using trash icon on WLM Batch Alert Details Page$")
-    public void iDeleteFirstAttachedDocumentUsingTrashIconOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.deleteFirstWlmBatchAttachedDocumentUsingTrashIcon();
-    }
-
-    @When("^I delete first attached document using trash icon on WLM SL Alert Details Page$")
-    public void iDeleteFirstAttachedDocumentUsingTrashIconOnWlmSlAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.deleteFirstWlmSlAttachedDocumentUsingTrashIcon();
-    }
-
     @Then("^I assert that remembered document is deleted on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
-        assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isFalse();
+        assertThat(alertDetailsManualPage.isRememberedDocumentPresentOnAlertPage()).isFalse();
     }
 
     @Then("^I assert that remembered document is deleted on WLM Batch Alert Details Page$")
@@ -1394,22 +1433,6 @@ public class GroupWorkStepDefs {
     @When("^I attach document on Alert Details Page$")
     public void iAttachDocumentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickAttachFileButton();
-        alertDetailsManualPage.fillRequiredToAttachFileFields();
-        alertDetailsManualPage.clickSave();
-    }
-
-    @When("^I attach document on WLM Batch Alert Details Page$")
-    public void iAttachDocumentOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.fillRequiredToAttachFileFields();
-        alertDetailsManualPage.clickSave();
-    }
-
-    @When("^I attach document on WLM SL Alert Details Page$")
-    public void iAttachDocumentOnWlmSlAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickUploadFileButton();
         alertDetailsManualPage.fillRequiredToAttachFileFields();
         alertDetailsManualPage.clickSave();
     }
@@ -1417,19 +1440,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is present on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isTrue();
-    }
-
-    @Then("^I assert that remembered document is present on WLM Batch Alert Details Page$")
-    public void iAssertThatRememberedDocumentIsPresentOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentPresent()).isTrue();
-    }
-
-    @Then("^I assert that remembered document is present on WLM SL Alert Details Page$")
-    public void iAssertThatRememberedDocumentIsPresentOnWlmSlAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedWlmSlDocumentPresent()).isTrue();
+        assertThat(alertDetailsManualPage.isRememberedDocumentPresentOnAlertPage()).isTrue();
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
@@ -1481,14 +1492,20 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is deleted on Case Details Page$")
     public void iAssertThatRememberedDocumentIsDeletedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isThereSuccessLabel()).isTrue();
-        assertThat(caseDetailsPage.isRememberedDocumentPresent()).isFalse();
+        assertThat(caseDetailsPage.isWorkflowSuccessMsgPresent()).isTrue();
+        assertThat(caseDetailsPage.isRememberedDocumentPresentOnCasePage()).isFalse();
     }
 
     @When("^I get Case Type/Sub-Type on Case Details Page$")
     public void iGetCaseTypeSubTypeOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.getCaseTypeSubType();
+    }
+
+    @Then("I assert that Workflow completion success message is visible on Case Details Page")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isWorkflowSuccessMsgPresent()).isTrue();
     }
 
     @When("^I change Case Type on Case Details Page$")
@@ -1503,7 +1520,6 @@ public class GroupWorkStepDefs {
     @When("^I attach document on Case Details Page$")
     public void iAttachDocumentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.clickAttachFileButton();
         caseDetailsPage.fillRequiredToAttachFileFields();
         caseDetailsPage.clickSave();
     }
@@ -1511,7 +1527,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is present on Case Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isRememberedDocumentPresent()).isTrue();
+        assertThat(caseDetailsPage.isRememberedDocumentPresentOnCasePage()).isTrue();
     }
 
     @Then("^I assert that Case has remembered Type/Sub-Type on Case Details Page$")
@@ -1594,19 +1610,6 @@ public class GroupWorkStepDefs {
     public void iAttachDocumentIfThereIsNoAttachmentAddedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.attachDocumentIfThereIsNoAttachmentAdded();
-    }
-
-    @When("^I attach document if there is no attachment added on WLM Batch Alert Details Page$")
-    public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.attachWlmBatchDocumentIfThereIsNoAttachmentAdded();
-        alertDetailsManualPage.clickSave();
-    }
-
-    @When("^I attach document if there is no attachment added on WLM SL Alert Details Page$")
-    public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmSlAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.attachWlmSlDocumentIfThereIsNoAttachmentAdded();
     }
 
     @When("^I link Customer if there is no Customer linked in Customers Tab on Alert Details Page$")
@@ -1784,23 +1787,17 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.getAlertIdFromMainContent();
     }
 
-    @When("I select key action {string} on WLM Details Page")
-    public void iSelectKeyActionOnWlmDetailsPage(String keyAction) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectKeyActionWlm(keyAction);
-    }
-
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
-        alertDetailsManualPage.selectKeyActionWlm(keyAction);
+        alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
     }
 
-    @When("I select key action {string} on WLM Alert Details Page")
-    public void iSelectKeyActionOnWlmAlertDetailsPage(String keyAction) {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectKeyActionWlm(keyAction);
+    @When("I select key action {string} on Case Details Page")
+    public void iSelectKeyActionOnCaseDetailsPage(String keyAction) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectCaseKeyAction(keyAction);
     }
 
     @Then("I assert that remembered Minor Group is assigned to {string} on All Minor Groups Page")
@@ -2171,14 +2168,12 @@ public class GroupWorkStepDefs {
     }
 
     @When("I store all entries from Audit Logs tab on Alert Details Page")
-    //FORBEASTCORE
     public void iStoreAllEntriesFromAuditLogsTabOnAlertAuditLogPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.storeAlertAuditLogEntries();
     }
 
     @Then("^I assert that there is a row in Audit Logs tab with the following values on Alert Details Page:$")
-    //FORBEASTCORE
     public void iAssertThatThereIsARowInAuditLogsTabWithTheFollowingValuesOnAlertDetailsPage(DataTable dataTable) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         List<Map<String, String>> auditLogRowToFind = dataTable.asMaps(String.class, String.class);

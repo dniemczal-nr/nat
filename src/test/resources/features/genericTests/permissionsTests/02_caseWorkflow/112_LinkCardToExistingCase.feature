@@ -6,6 +6,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_112_LinkCardToExistingCase
 @ignore
 

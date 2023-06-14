@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="15_AddDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmSanAndPep
 @WlmSanAndPepAlerts
@@ -22,9 +23,9 @@ Feature: WLM - S&P - 015 - Alert - Add Document
       | Type/Sub-Type   | Sanctions & PEP |
       | Active/Inactive | Active          |
     And I select the first not locked alert on All Alerts Page
-    And I navigate to "Documents" tab on WLM Batch Alert Details Page
-    And I attach document on WLM Batch Alert Details Page
-    Then I assert that remembered document is present on WLM Batch Alert Details Page
+    And I navigate to "Documents" tab on S&P Alert Details Page
+    And I attach document on Alert Details Page
+    Then I assert that remembered document is present on Alert Details Page
 
     Examples:
       | user  |

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_092_LinkAccountToNewCase
 
 Feature: Permissions - 092 - Case - Link Account(s) To New Case

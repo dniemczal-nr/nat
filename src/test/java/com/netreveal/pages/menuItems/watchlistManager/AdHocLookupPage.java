@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-//FORBEASTCORE
 public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
 
     @FindBy(xpath = "//span[contains(@id,'Change')]")

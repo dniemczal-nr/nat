@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@37_RemoveTask" -Dbrowser=chrome -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @37_RemoveTask

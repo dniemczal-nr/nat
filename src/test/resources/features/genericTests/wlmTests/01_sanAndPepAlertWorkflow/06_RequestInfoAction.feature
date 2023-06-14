@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@06_RequestInfoAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmSanAndPep
 @WlmSanAndPepAlerts
@@ -24,7 +25,7 @@ Feature: WLM - S&P - 006 - Alert - Request Info Action
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Referred" on Alert Details Page
     When I hove over Key Actions button
-    And I select key action "Request Info" on WLM Alert Details Page
+    And I select key action "Request Info" on Alert Details Page
     And I continue last action by clicking Save only on Alert Details Page
     Then I assert that Alert status is "Awaiting Information" on Alert Details Page
 

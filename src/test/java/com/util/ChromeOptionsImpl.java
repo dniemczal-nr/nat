@@ -16,7 +16,7 @@ public class ChromeOptionsImpl extends ChromeImpl {
         chromeOptions.addArguments("disable-infobars");
         chromeOptions.addArguments("--force-device-scale-factor=1");
         chromeOptions.addArguments("--high-dpi-support=0.5");
-        chromeOptions.addArguments("--window-size=1920,1080");
+        chromeOptions.addArguments("--window-size=2880,1200");
         chromeOptions.addArguments("--remote-debugging-port=9222");
         return chromeOptions;
     }

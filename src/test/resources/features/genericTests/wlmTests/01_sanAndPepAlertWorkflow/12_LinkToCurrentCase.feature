@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@12_WLMLinkToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmSanAndPep
 @WlmSanAndPepAlerts
@@ -34,7 +35,6 @@ Feature: WLM - S&P - 012 - Alert - Link an Alert to current Case action
     And I hove over Key Actions button
     And I select key action "Link to Current Case" on Alert Details Page
     And I choose "Stay on this alert" checkbox on Alert Details Page
-    And I wait here for: "3" seconds
     And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Confirmation page
     And I assert that remembered Alert is linked to the Case on Case Details Page

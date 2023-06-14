@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
+@OOTB_EIM
 @GEN_175_DeleteTask
 
 Feature:  Permissions - 175 - Tasks - Delete Task

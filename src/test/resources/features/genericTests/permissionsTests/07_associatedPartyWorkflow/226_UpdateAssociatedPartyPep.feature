@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAssociatedParty
 @All
+@OOTB_EIM
 @GEN_226_UpdateAssociatedPartyPep
 
 Feature: Permissions - 226 - Associated Party - Update Associated Party PEP

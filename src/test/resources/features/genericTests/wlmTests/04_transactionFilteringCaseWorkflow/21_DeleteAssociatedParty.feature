@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@21_DeleteAssociatedParty" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @21_DeleteAssociatedParty
@@ -22,7 +23,9 @@ Feature: WLM - TF - 021 - Case - Delete Associated Party
     And I select the first not locked Case on All Cases Page
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
-    And I get first Associated Party Name on Case Details Page
+    And I add personal Associated Party by clicking plus icon on Case Details Page
+    Then I assert that remembered Associated Party is present on Case Details Page
+    When I get first Associated Party Name on Case Details Page
     And I unlink first Entity on Case Details Page
     Then I assert that remembered Associated Party is not present on Case Details Page
 

@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@18_UnlinkCardFromCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @18_UnlinkCardFromCase

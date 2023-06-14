@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
+@OOTB_EIM
 @GEN_198_LinkToAnotherCustomer
 
 Feature: Permissions - 198 - Customer - Link To Another Customer

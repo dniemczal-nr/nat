@@ -2,6 +2,9 @@ package com.netreveal.glue;
 
 import com.google.common.base.Splitter;
 import com.netreveal.pages.menuItems.watchlistManager.AdHocLookupPage;
+import com.netreveal.pages.menuItems.watchlistManager.administration.ModelRepositoryPage;
+import com.netreveal.support.ScenarioDataContainer;
+import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -9,10 +12,12 @@ import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 
-//FORBEASTCORE
 public class WatchlistManagerStepDefs {
 
     private AdHocLookupPage adHocLookupPage;
+    private ModelRepositoryPage modelRepositoryPage;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private Utils utils = new Utils();
 
     @When("^I change Data Source to \"(.*)\" on Ad Hoc Lookup Page$")
     public void iChangeDataSourceToOnAdHocLookupPage(String dataSource) {
@@ -35,7 +40,7 @@ public class WatchlistManagerStepDefs {
 
     @When("I click first Alert Icon in result table on Ad Hoc Lookup Page")
     public void iClickFirstAlertIconInResultTableOnAdHocLookupPage() {
-        adHocLookupPage = adHocLookupPage.initAdHocLookupPage();
+        adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         adHocLookupPage.openFirstGeneratedAlertPopUp();
     }
 
@@ -46,6 +51,32 @@ public class WatchlistManagerStepDefs {
             adHocLookupPage.selectStoreAlertOptionAndPerform("Yes");
         } else {
             adHocLookupPage.selectStoreAlertOptionAndPerform("No");
+        }
+    }
+
+    @When("I Create Snapshot and remember model name on Model Repository Page")
+    public void iCreateSnapshotAndRememberModelNameOnModelRepositoryPage() {
+        modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
+        modelRepositoryPage.clickCreateSnapshotButton();
+        String testText = utils.getTextWithUniqueTimestamp("BEAST");
+        scenarioDataContainer.putValue("modelName", testText);
+        modelRepositoryPage.fillModelNameTextFieldInCreateSnapshotPopup(testText);
+        modelRepositoryPage.fillDescriptionTextFieldInCreateSnapshotPopup("Description: " + testText);
+        modelRepositoryPage.clickSaveButtonInCreateSnapshotPopup();
+    }
+
+    @Then("I publish Processing Group with remembered model from first row on Model Repository Page")
+    public void iPublishProcessingGroupWithRememberedModelFromFirstRowOnModelRepositoryPage() {
+        modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
+        boolean isPublished = false;
+        int attempts = 300;
+        while (!isPublished && attempts > 0) {
+            modelRepositoryPage.waitFor("1");
+            isPublished = modelRepositoryPage.publishModelToProcessingGroup(
+                    scenarioDataContainer.getValue("modelName"));
+            if (!isPublished) {
+                modelRepositoryPage.logThatPublicationIsNotDone(--attempts);
+            }
         }
     }
 
@@ -67,5 +98,11 @@ public class WatchlistManagerStepDefs {
         adHocLookupPage = AdHocLookupPage.initAdHocLookupPage();
         assertThat(adHocLookupPage.isValueVisibleInMatchesColumn(expectedHighlightedValue, "subject_name"))
                 .isTrue();
+    }
+
+    @Then("I assert that Workflow completion success message is visible on Model Repository Page")
+    public void iAssertThatWorkflowCompletionSuccessMessageIsVisibleOnModelRepositoryPage() {
+        modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
+        assertThat(modelRepositoryPage.isActionCompletedMessageVisible()).isTrue();
     }
 }

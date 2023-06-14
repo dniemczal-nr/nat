@@ -44,7 +44,7 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
-    @Then("I assert that first current linked S&P alert has status {string} on Case Details Page")
+    @Then("I assert that first current linked alert has status {string} on Case Details Page")
     public void iAssertThatFirstCurrentLinkedSpAlertHasStatusOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status));
@@ -650,8 +650,8 @@ public class CaseStepDefs {
         caseDetailsPage.clickSend();
     }
 
-    @When("^I attach document if there is no documents attached on Case Details Page$")
-    public void iAttachDocumentIfThereIsNoDocumentsAttachedOnCaseDetailsPage() {
+    @When("^I attach document if there is no document attached on Case Details Page$")
+    public void iAttachDocumentIfThereIsNoDocumentAttachedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.attachDocumentIfThereIsNoDocumentsAdded();
     }
@@ -760,12 +760,12 @@ public class CaseStepDefs {
 
     @When("I create test file {string} in deafult test files directory")
     public void iCreateTestFileInDefaultTestFilesDirectory(String fileName) {
-        testDataHandler.createNewFile(Config.getBeastTestFilesFolderPath(), fileName, "t");
+        testDataHandler.createNewFile(Config.getBeastTestDataAcquisitionFolderPath(), fileName, "t");
     }
 
     @Then("I remove test file from default test files directory")
     public void iRemoveTestFileFromDefaultTestFilesDirectory(String fileName) {
-        testDataHandler.removeFileFromLocalDirectory(Config.getBeastTestFilesFolderPath(), fileName);
+        testDataHandler.removeFileFromLocalDirectory(Config.getBeastTestDataAcquisitionFolderPath(), fileName);
     }
 
     @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier "

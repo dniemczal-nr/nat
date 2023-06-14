@@ -3,6 +3,7 @@
 #@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
+@OOTB_EIM
 @GEN_195_ChangeRelationshipTypeOfCustomerToCustomer
 @ignore
 

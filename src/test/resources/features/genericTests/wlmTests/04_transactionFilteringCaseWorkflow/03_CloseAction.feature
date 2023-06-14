@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@03_CloseAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @03_CloseAction
@@ -38,7 +39,7 @@ Feature: WLM - TF - 003 - Case - Close action
       | admin | Recipient Identified                |
       | admin | Client Identified                   |
       | admin | Origin of Funds Identified          |
-      | admin | Destination of Funds Identified     |
+      | admin | Destination Of Funds Identified     |
       | admin | Economic Justification              |
       | admin | Schema Identified                   |
       | admin | Other                               |

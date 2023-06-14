@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @All
+@OOTB_EIM
 @GEN_170_ReopenMinorGroup
 
 Feature: Permissions - 170 - Minor Groups - Reopen Minor Group
