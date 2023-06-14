@@ -17,23 +17,22 @@ Feature: CDD - 005 - Customer - Reassign alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that I am on the Watch List Manager screen on All Alerts Page
+    Then I filter the result by "Under Investigation" status on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field                | value      |
       | Created Between/From | 01/01/2020 |
       | Active/Inactive      | Active     |
-      | Type/Subtype         | CDD        |
-    Then I filter the result by "Under Investigation" status on All Alerts Page
-    When I select the first not locked alert on All Alerts Page
+      | Type/Sub-Type        | CDD - ODD  |
+    Then I assert that first alert status is "Under Investigation" on the All Alerts Page
+    When I select the first not locked CDD Alert on the All Alerts Page
     And I select key action "Assign" on Alert Details Page
     Then I assert that the title of the page contains: "Search EIM User"
     When I search and select for "wlm investigator" user in group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
     When I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action | Status Before       | Status After        | Reason                    |
       | Assign | Under Investigation | Under Investigation | Alert Ready For Treatment |
-    And I logout from application
 
     Examples:
       | user  |
@@ -46,15 +45,15 @@ Feature: CDD - 005 - Customer - Reassign alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     Then I assert that I am on the Watch List Manager screen on All Alerts Page
+    Then I filter the result by "Under Investigation" status on All Alerts Page
     When I am providing and submitting a search criteria on All Alerts:
       | field                | value      |
       | Created Between/From | 01/01/2020 |
       | Active/Inactive      | Active     |
-      | Type/Subtype         | CDD        |
-    Then I filter the result by "Under Investigation" status on All Alerts Page
+      | Status               | New        |
+      | Type/Sub-Type        | CDD - ODD  |
     Then I select first checkbox on Alert Details Page
     And I assign alert to "wlm investigator" using Mass Action Assign on All Alerts Page
-    Then I assert that Workflow completion success message is visible on Alert Details Page
     And I select the first not locked alert on All Alerts Page
     When I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:

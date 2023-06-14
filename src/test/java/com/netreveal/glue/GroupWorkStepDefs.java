@@ -2230,7 +2230,7 @@ public class GroupWorkStepDefs {
                 .getAuditResonFromLog());
     }
 
-    @When("I search and select for \"(.*)\" user in group on the Search EIM User Page")
+    @When("I search and select for {string} user in group on the Search EIM User Page")
     public void iSearchForUserInGroupOnTheSearchEIMUserPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchForUserToAssignTo(user);
@@ -2258,5 +2258,17 @@ public class GroupWorkStepDefs {
     public void iAddAndSaveCommentOnTheReasonAndCommentPageStayingOnTheCurrentAlert() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
+    }
+
+    @When("I select the first not locked CDD Alert on the All Alerts Page")
+    public void iSelectTheFirstNotLockedCDDAlertOnTheAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedCddAlert();
+    }
+
+    @Then("I assert that first alert status is {string} on the All Alerts Page")
+    public void iAssertThatFirstAlertStatusIsOnTheAllAlertsPage(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.assertThatFirstAlertStatus(status)).isTrue();
     }
 }

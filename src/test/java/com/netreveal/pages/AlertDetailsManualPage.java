@@ -724,13 +724,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@id,'udit')]")
     private WebElement auditButton;
 
-    @FindBy(xpath = "//td[contains(@class,'ACTION_RESOURCE'][1]")
+    @FindBy(xpath = "//td[contains(@class,'ACTION_RESOURCE_KEY')][1]")
     private WebElement auditAction;
 
-    @FindBy(xpath = "//td[contains(@class,'FROM_STATUS'][1]")
+    @FindBy(xpath = "//td[contains(@class,'FROM_STATUS_RESOURCE_KEY')][1]")
     private WebElement auditStatusFrom;
 
-    @FindBy(xpath = "//td[contains(@class,'TO_STATUS][1]")
+    @FindBy(xpath = "//td[contains(@class,'TO_STATUS_RESOURCE_KEY')][1]")
     private WebElement auditToStatus;
 
     @FindBy(xpath = "//td[contains(@class,'REASON_RESOURCE'][1]")
@@ -2676,7 +2676,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void filterByStatus(String status) {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", statusFilterInputField);
+
         waits.waitForElementToBeClickableAndClick(statusFilterInputField);
+        statusFilterInputField.click();
         statusFilterInputField.clear();
         statusFilterInputField.sendKeys(status);
     }

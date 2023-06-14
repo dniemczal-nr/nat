@@ -21,15 +21,15 @@ Feature: CDD - 004 - Customer - Edit alert
       | field                | value      |
       | Created Between/From | 01/01/2020 |
       | Active/Inactive      | Active     |
-      | Status               | New        |
-      | Type/Subtype         | CDD        |
-    And I select the first not locked alert on All Alerts Page
+      | Type/Sub-Type        | CDD - ODD  |
+    Then I filter the result by "Under Investigation" status on All Alerts Page
+    And I select the first not locked CDD Alert on the All Alerts Page
     Then I navigate to Alert Management tab on Alert Details Page
     When I edit Alert "cdd alert due date" field on Alert Details Page
     And I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:
-      | Action | Status Before | Status After | Reason          |
-      | Assign | New           | New          | Update Required |
+      | Action     | Status Before       | Status After        | Reason          |
+      | Edit Alert | Under Investigation | Under Investigation | Update Required |
 
     Examples:
       | user  |
