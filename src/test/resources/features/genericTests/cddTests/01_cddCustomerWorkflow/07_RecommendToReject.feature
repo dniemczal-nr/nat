@@ -24,7 +24,7 @@ Feature: CDD - 007 - Customer - Recommend to Reject
       | Active/Inactive      | Active     |
       | Type/Sub-Type        | CDD - ODD  |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Recommend to Reject" on Alert Details Page
+    And I select key action "Recommend to Reject" on CDD Alert Details Page
     And I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
     When I select Audit button on the CDD Alert Details screen
