@@ -35,7 +35,9 @@ Feature: CDD - 010 - Customer - Re-work
       | user  |
       | admin |
 
-  Scenario Outline: CDD - 010 - Customer - User can rework the CDD Alert
+    @10-Rework-02
+    @010-02
+  Scenario Outline: CDD - 010-02 - Customer - User can rework the CDD Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
