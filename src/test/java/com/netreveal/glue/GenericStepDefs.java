@@ -47,6 +47,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         driver.manage().timeouts().pageLoadTimeout(10, TimeUnit.MINUTES);
     }
 
+    public String randomValueGenerator() {
+        int capacity = 5;
+        String alphaNumericString = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" + "0123456789" + "abcdefghijklmnopqrstuvxyz";
+
+        StringBuilder sb = new StringBuilder(capacity);
+        for (int i = 0; i < capacity; i++) {
+            int index = (int)(alphaNumericString.length() * Math.random());
+            sb.append(alphaNumericString.charAt(index));
+        }
+        return sb.toString();
+    }
+
     // ----------- LOGIN AND LOGOUT METHODS -----------
 
     /**
@@ -790,6 +802,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         + "';", element);
     }
 
+    @When("^I enter random value to text field: \"([^\"]*)\" in popup section$")
+    public void iEnterValueToPopUpTextField(String fieldName) throws Throwable {
+        WebElement section = utils.getPopupSectionByName("");
+        By xpath = By.xpath(String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName));
+        utils.waitForElementVisibility(xpath);
+        WebElement element = section.findElement(xpath);
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript(
+                "arguments[0].value='" + utils.getOrConvertValue(randomValueGenerator())
+                        .replace("\n", "\\n").replace("\r", "\\r") + "';", element);
+    }
+
     /**
      * It enters given data to the field in the interactive filter section. Applicable only for columns having
      * possibility to enter single value in filter section.
@@ -1109,15 +1133,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @And("^I enter random value to text field: \"([^\"]*)\"$")
     public void iEnterRandomValueToTextField(String fieldName) throws Throwable {
-        int capacity = 5;
-        String alphaNumericString = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" + "0123456789" + "abcdefghijklmnopqrstuvxyz";
-
-        StringBuilder sb = new StringBuilder(capacity);
-        for (int i = 0; i < capacity; i++) {
-            int index = (int)(alphaNumericString.length() * Math.random());
-            sb.append(alphaNumericString.charAt(index));
-        }
-        iEnterValueToTextField(sb.toString(), fieldName);
+        String randomStr = randomValueGenerator();
+        iEnterValueToTextField(randomStr, fieldName);
     }
 
     // ----------- CLICKING ELEMENTS METHODS -----------

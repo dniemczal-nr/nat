@@ -174,7 +174,6 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     Then I am on login page
 
   @DNBPLATMIG-2053
-  @alamakota
   Scenario: [DNBPLATMIG-2053] Status for AML alerts consist of triage
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     #And I select menu option: "Group Work->All Alerts" to call screen
