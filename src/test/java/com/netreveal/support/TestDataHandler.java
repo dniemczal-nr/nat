@@ -82,15 +82,17 @@ public class TestDataHandler {
                                 .getNodeValue(),
                         rowData[i]);
             }
-            mappedData.put(singleRowMappedData.get(entityType.getDefaultTestFileIdName()), singleRowMappedData);
+            mappedData.put(singleRowMappedData.get(entityType.getDefaultIdNameOfTestFile()), singleRowMappedData);
         }
         return mappedData;
     }
 
-    public String getColumnValueFromTestFile(EntityType entityType, String fileName, String columnName,
-                                             String testFileIdForThisEntityType) {
-        return this.mapSpecFileColumnNamesWithTestFileData(entityType, fileName).get(testFileIdForThisEntityType)
-                .get(columnName);
+    public String getColumnValueFromTestFileRow(EntityType entityType, String fileName, String columnName,
+                                                int rowNo) {
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedData
+                = mapSpecFileColumnNamesWithTestFileData(entityType, fileName);;
+        String[] keyArray = mappedData.keySet().toArray(new String[1]);
+        return mappedData.get(keyArray[rowNo - 1]).get(columnName);
     }
 
     public void buildTestFileFromMappedData(LinkedHashMap<String, String> mappedData, String outputFilePath) {
@@ -115,20 +117,19 @@ public class TestDataHandler {
 
     public void copyTestFileRowChangingColumnValueInSpecifiedRow(EntityType entityType, String sourceFileName,
                                                                  String outputFileName, String columnName,
-                                                                 String newValue, String testFileIdForThisEntityType) {
+                                                                 String newValue, String idOfRowToBeChanged) {
         LinkedHashMap<String, LinkedHashMap<String, String>> mappedData
                 = this.mapSpecFileColumnNamesWithTestFileData(entityType,
                 sourceFileName);
         String fullPath = entityType.getDefaultTestFilesPath() + "/" + outputFileName;
-        mappedData.get(testFileIdForThisEntityType).replace(columnName, newValue);
+        mappedData.get(idOfRowToBeChanged).replace(columnName, newValue);
 
-        buildTestFileFromMappedData(mappedData.get(testFileIdForThisEntityType), fullPath);
+        buildTestFileFromMappedData(mappedData.get(idOfRowToBeChanged), fullPath);
     }
 
     public File getEntityTypeTestFile(EntityType entityType, String fileName) {
         return new File(entityType.getDefaultTestFilesPath() + "/" + fileName);
     }
-
 
     public void renameTestFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName + ".txt";
@@ -361,7 +362,7 @@ public class TestDataHandler {
                 customerFileName);
         List<String> subjectIdListFromXml = new ArrayList<>();
         for (Map.Entry<String, LinkedHashMap<String, String>> row : sourceXmlCustomersFileData.entrySet()) {
-            subjectIdListFromXml.add(row.getValue().get(EntityType.CUSTOMER.getDefaultTestFileIdName()));
+            subjectIdListFromXml.add(row.getValue().get(EntityType.CUSTOMER.getDefaultIdNameOfTestFile()));
         }
         return subjectIdListFromXml;
     }
