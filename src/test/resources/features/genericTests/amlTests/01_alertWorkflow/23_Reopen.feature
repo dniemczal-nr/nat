@@ -14,10 +14,10 @@ Feature: AML - 023 - Alert - Reopen an Alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field | value |
-      | Date From | 01/01/2000 |
-      | Active/Inactive | Inactive |
-      | Type/Sub-Type | AML - Suspicious Activity |
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
+      | Active/Inactive | Inactive                  |
+      | Type/Sub-Type   | AML - Suspicious Activity |
     And I enter value: "<status>" to filter field: "Status"
     And I select the first not locked alert on All Alerts Page
     And I select key action "Reopen" on Alert Details Page
@@ -25,6 +25,6 @@ Feature: AML - 023 - Alert - Reopen an Alert
     Then I assert that Alert status is "Assigned" on Alert Details Page
 
     Examples:
-      | user | status |
-      | admin | Closed Suspicious |
+      | user  | status                |
+      | admin | Closed Suspicious     |
       | admin | Closed Non Suspicious |
