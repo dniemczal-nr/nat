@@ -4,7 +4,7 @@
 @CddCustomers
 @06_RecommendedToAccept
 @RecommendToAccept
-@TESTAUTOAI-577
+@TESTAUTOAI_577
 @OOTB_CDD
 
 Feature: CDD - 006 - Customer - Recommend to Accept
@@ -12,7 +12,7 @@ Feature: CDD - 006 - Customer - Recommend to Accept
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: CDD - 006 - User can Recommend to Accept the Alert
+  Scenario Outline: CDD - 006 - User can Recommend to Accept the CDD Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

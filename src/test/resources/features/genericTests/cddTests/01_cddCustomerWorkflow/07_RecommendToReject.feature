@@ -4,7 +4,7 @@
 @CddCustomers
 @07_RecommendedToReject
 @RecommendToReject
-@TESTAUTOAI-577
+@TESTAUTOAI_577
 @OOTB_CDD
 
 Feature: CDD - 007 - Customer - Recommend to Reject
@@ -12,7 +12,7 @@ Feature: CDD - 007 - Customer - Recommend to Reject
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: CDD - 007 - User can Recommend to Reject the Alert
+  Scenario Outline: CDD - 007 - User can Recommend to Reject the CDD Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

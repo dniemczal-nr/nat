@@ -4,7 +4,7 @@
 @CddCustomers
 @04_EditAlert
 @EditAlert
-@TESTAUTOAI-577
+@TESTAUTOAI_577
 @OOTB_CDD
 
 Feature: CDD - 004 - Customer - Edit alert
@@ -12,7 +12,7 @@ Feature: CDD - 004 - Customer - Edit alert
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: CDD - 004 - User can edit alert
+  Scenario Outline: CDD - 004 - User can edit the CDD alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

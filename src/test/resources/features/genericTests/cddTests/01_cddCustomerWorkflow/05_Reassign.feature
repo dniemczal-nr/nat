@@ -4,7 +4,7 @@
 @CddCustomers
 @05_ReassignAlert
 @ReassignAlert
-@TESTAUTOAI-577
+@TESTAUTOAI_577
 @OOTB_CDD
 
 Feature: CDD - 005 - Customer - Reassign alert
@@ -12,7 +12,7 @@ Feature: CDD - 005 - Customer - Reassign alert
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: CDD - 005 - User can Reassign Alert
+  Scenario Outline: CDD - 005 - User can Reassign the CDD Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"

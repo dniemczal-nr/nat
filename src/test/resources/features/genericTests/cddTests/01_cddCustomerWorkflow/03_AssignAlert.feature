@@ -4,7 +4,7 @@
 @CddCustomers
 @03_AssignAlert
 @AssignAlert
-@TESTAUTOAI-577
+@TESTAUTOAI_577
 @OOTB_CDD
 
 Feature: CDD - 003 - Customer - Assign alert to user
@@ -12,7 +12,7 @@ Feature: CDD - 003 - Customer - Assign alert to user
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: CDD - 003 - User can assign alert to himself
+  Scenario Outline: CDD - 003 - User can assign the CDD Alert to himself
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -37,7 +37,7 @@ Feature: CDD - 003 - Customer - Assign alert to user
 
   @AssignAlert-01
     @003-01
-  Scenario Outline: CDD - 003-1 - User can assign alert to another user
+  Scenario Outline: CDD - 003-1 - User can assign the CDD Alert to another user
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -67,7 +67,7 @@ Feature: CDD - 003 - Customer - Assign alert to user
 
   @AssignAlert-02
     @003-02
-  Scenario Outline: CDD - 003-2 - User can assign alert using Assign (Mass Action)
+  Scenario Outline: CDD - 003-2 - User can assign the CDD Alert using Assign (Mass Action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
