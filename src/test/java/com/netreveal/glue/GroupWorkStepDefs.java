@@ -2219,10 +2219,10 @@ public class GroupWorkStepDefs {
                 .getActionFromAuditLog());
         assertThat(list.get(0).get("Status Before")).isEqualTo(alertDetailsManualPage
                 .getStatusBeforeFromAuditLog());
-        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsManualPage
+        assertThat(list.get(0).get("Status After")).isEqualTo(alertDetailsManualPage
                 .getStatusAfterFromAuditLog());
         assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsManualPage
-                .getAuditResonFromLog());
+                .getAuditReasonFromLog());
     }
 
     @When("I search and select for {string} user in group on the Search EIM User Page")

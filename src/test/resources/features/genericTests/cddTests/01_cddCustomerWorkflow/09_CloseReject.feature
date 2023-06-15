@@ -24,7 +24,7 @@ Feature: CDD - 009 - Customer - Close Reject
       | Active/Inactive      | Active     |
       | Type/Sub-Type        | CDD - ODD  |
     And I select the first not locked alert on All Alerts Page
-    When I select key action "Close Reject" on Alert Details Page
+    When I select key action "Close Reject" on CDD Alert Details Page
     Then I add and save comment on the Reason and Comment page staying on the current Alert
     Then I assert that Workflow completion success message is visible on Alert Details Page
     When I select Audit button on the CDD Alert Details screen
