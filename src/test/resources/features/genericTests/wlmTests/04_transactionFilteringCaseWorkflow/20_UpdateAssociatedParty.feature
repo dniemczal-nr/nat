@@ -20,6 +20,7 @@ Feature: WLM - TF - 020 - Case - Update Associated Party
       | field         | value                 |
       | Type/Sub-Type | Transaction Filtering |
       | Date From     | 01/05/2009            |
+      | Status        | Under Investigation   |
     And I select the first not locked Case on All Cases Page
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
