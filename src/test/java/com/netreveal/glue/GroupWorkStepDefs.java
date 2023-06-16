@@ -1859,6 +1859,16 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectFirstNotLockedCase();
     }
 
+    @When("I continue linking to existing Case with {string} reason on Alert Details Page")
+    public void iContinueLinkToExistingCaseWithReasonOnAlertDetPage(String reason) {
+        alertDetailsManualPage.fillSearchCaseIdField("%C%");
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.selectFirstNotLockedCase();
+        alertDetailsManualPage.selectReason(reason);
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.clickSave();
+    }
+
     @When("I continue linking to new Case action with action on save {string} on Alert Details Page")
     public void iContinueLinkingToNewCaseActionWithActionOnSaveOnAlertDetailsPage(String actionOnSave) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();

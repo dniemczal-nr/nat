@@ -25,9 +25,8 @@ Feature: WLM - TF - 014 - Alert - Link Alert to existing Case
       | Status          | Released              |
     And I select the first not locked alert on All Alerts Page
     And I select key action "Link to Existing Case" on Alert Details Page
-    And I select the first available case on All Cases Page
-    And I continue linking to existing Case action with action on save "C*" on Alert Details Page
-    Then I assert that Alert status is "Linked" on Alert Details Page
+    And I continue linking to existing Case with "Regrouping of Alerts" reason on Alert Details Page
+    Then I assert that first alert in Current Alerts tab has status "Linked" on Case Details Page
 
     Examples:
       | user  |
