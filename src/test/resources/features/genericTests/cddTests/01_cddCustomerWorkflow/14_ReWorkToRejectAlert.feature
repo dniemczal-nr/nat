@@ -1,15 +1,15 @@
 #mvn clean verify -Dcucumber.filter.tags=" @14_ReWork" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @OOTB_CDD
-@14_ReWork
+@14_ReWorkToReject
 @TESTAUTOAI-577
 
-Feature: CDD - 014 - Customer - Re-work
+Feature: CDD - 014 - Customer - Re-work the CDD Alert with Recommended To Reject status
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Perform Re-work Action on Alert
+  Scenario Outline: CDD - 014 - Customer - User can rework the CDD Alert with Recommended To Reject status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
