@@ -17,9 +17,10 @@ Feature: WLM - S&P - 020 - Case - Add Associated Party
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field         | value                 |
-      | Type/Sub-Type | WLM                   |
-      | Date From     | 01/05/2009            |
+      | field         | value               |
+      | Type/Sub-Type | Sanctions & PEP     |
+      | Date From     | 01/05/2009          |
+      | Status        | Under Investigation |
     And I select the first not locked Case on All Cases Page
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
