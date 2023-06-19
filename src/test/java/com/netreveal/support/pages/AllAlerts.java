@@ -94,7 +94,9 @@ public class AllAlerts {
         return dateFrom;
     }
 
-    public String getCreatedBetweenFrom() { return createdBetweenFrom; }
+    public String getCreatedBetweenFrom() {
+        return createdBetweenFrom;
+    }
 
     public String getAssignedTo() {
         return assignedTo;

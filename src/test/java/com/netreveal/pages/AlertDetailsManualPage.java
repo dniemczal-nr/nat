@@ -491,9 +491,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Passed')]")
     private WebElement passedKeyActionButton;
 
-    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'ReWork')]")
-    private WebElement reworkKeyActionButton;
-
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Unlink')]")
     private WebElement unlinkKeyActionButton;
 

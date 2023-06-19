@@ -1079,7 +1079,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public boolean assertThatIAmOnWatchListManagerScreen() {
         String pageView = allAlertPageViewButton.getText();
-        if(!pageView.equals("View: Watch List Manager")) {
+        if (!pageView.equals("View: Watch List Manager")) {
             waits.waitForElementToBeClickableAndClick(allAlertPageViewButton);
             waits.waitForElementToBeClickableAndClick(switchToWatchListManager);
         }

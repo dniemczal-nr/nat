@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.backOffice.subjects;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -263,7 +264,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        dueDate.click();
         dueDate.sendKeys(utils.getSampleDueDate());
+        dueDate.sendKeys(Keys.ENTER);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
