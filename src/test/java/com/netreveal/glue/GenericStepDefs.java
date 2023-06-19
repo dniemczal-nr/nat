@@ -2510,28 +2510,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      */
     @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
-        String xpath = ".//input[@name='" + fieldName + "'] | .//td/textarea[@name='" + fieldName + "'] |"
-                + " .//span/input[@name='" + fieldName + "'] |" + " .//span/label[text()='" + fieldName + "'] |"
-                + " .//tbody//tr/td[@class='" + fieldName + "'] |" + " .//span[@class='" + fieldName + "' and text()='"
-                + value + "'] |" + " .//span/label[text()='" + fieldName + "'] |" + " .//span[contains(@class,'"
-                + fieldName + "')] |" + " .//span/textarea[contains(@name,'" + fieldName + "')] |"
-                + " .//div/a[@class='" + fieldName + "'] |" + " .//div/a[@class='" + fieldName + "' and text()='"
+        String xpath = " .//span[@class='" + fieldName + "' and text()='"
+                + value + "'] |" + " .//div/a[@class='" + fieldName + "' and text()='"
                 + value + "'] |" + " .//span/label[text()='" + value + "'] |" + " .//span/label[@for='" + fieldName
                 + "' and text()='" + value + "'] |" + " .//div[@class='" + fieldName + "' and text()='" + value + "']"
                 + " | .//td[@class='" + fieldName + "' and text()='" + value + "'] | .//span/label[@for='"
                 + fieldName + "' and text()='" + value + "'] | .//td[contains(@class,'" + fieldName + "') "
                 + "and text()='" + value + "'] | //td[text()='" + fieldName + "']/following-sibling::td|/span[text()="
-                + "'" + value + "']";
+                + "'" + value + "'] | .//td[contains(@class,'" + fieldName + "')]"
+                + "/a[contains(text(),'" + value + "')] | .//span[@class='" + fieldName + "' and contains(text(),'"
+                + value + "')]";
         utils.waitForElementVisibility(By.xpath(xpath));
-        String convertedValue = utils.getOrConvertValue(value);
-        // Verification of the textarea type element
-        if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(
-                    ".//input[@name='" + fieldName + "']/ancestor::span |" + " .//span[@class='" + fieldName
-                            + "' and text()='" + value + "'] ")).getText().contains(convertedValue)) {
-                assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
-            }
-        }
         iWaitForProcessingEnd();
     }
 

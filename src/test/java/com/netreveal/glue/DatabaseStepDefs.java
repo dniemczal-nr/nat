@@ -6,12 +6,15 @@ import com.netreveal.support.Queries;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import org.testng.Assert;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.math.BigInteger;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.*;
@@ -332,6 +335,29 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
             }
         } catch (SQLIntegrityConstraintViolationException e) {
             assertThat(e.getMessage().contains("ORA-00001: unique constraint")).isTrue();
+        }
+    }
+
+    @When("^I run DB update from file: \"([^\"]*)\"$")
+    public void iRunDbUpdateFromFile(String fileName) throws IOException {
+        String path = "testFiles/sqlQueries/" + fileName;
+        String content = new String(Files.readAllBytes(Paths.get(path)));
+        try {
+            PreparedStatement stm = DatabaseConnection.connection.prepareStatement(content);
+            stm.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @When("^I refresh materialized view with name: \"([^\"]*)\"$")
+    public void iRefreshMaterializedViewWithName(String name) {
+        String query = "DBMS_SNAPSHOT.REFRESH( 'DNB_UPGRADE_LOT3_AT." + name + "','C')";
+        try {
+            PreparedStatement stm = DatabaseConnection.connection.prepareStatement(query);
+            stm.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
     }
 
