@@ -4,7 +4,7 @@
 @19_Close
 @TESTAUTOAI-577
 
-Feature: CDD - 019 - Customer - 19_Close
+Feature: CDD - 019 - Customer - Close Action on Linked Case and check Alert status
 
   Background:
     Given I open NetReveal Environment

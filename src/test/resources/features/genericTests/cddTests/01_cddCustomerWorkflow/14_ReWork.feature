@@ -4,7 +4,7 @@
 @14_ReWork
 @TESTAUTOAI-577
 
-Feature: CDD - 014 - Customer - Re-work
+Feature: CDD - 014 - Customer - Re-work Action on Alert
 
   Background:
     Given I open NetReveal Environment

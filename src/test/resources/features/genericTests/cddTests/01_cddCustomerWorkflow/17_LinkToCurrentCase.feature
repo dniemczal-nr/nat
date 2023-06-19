@@ -4,7 +4,7 @@
 @17_LinkToCurrentCase
 @TESTAUTOAI-577
 
-Feature: CDD - 017 - Customer - 17_LinkToCurrentCase
+Feature: CDD - 017 - Customer - Link To Current Case Action on Alert
 
   Background:
     Given I open NetReveal Environment

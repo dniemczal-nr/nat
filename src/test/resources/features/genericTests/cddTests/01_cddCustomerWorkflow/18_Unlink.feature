@@ -4,7 +4,7 @@
 @18_Unlink
 @TESTAUTOAI-577
 
-Feature: CDD - 018 - Customer - 18_Unlink
+Feature: CDD - 018 - Customer - Unlink Action on Alert
 
   Background:
     Given I open NetReveal Environment

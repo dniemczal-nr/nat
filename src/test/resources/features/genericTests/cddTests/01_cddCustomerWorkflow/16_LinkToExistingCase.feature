@@ -4,7 +4,7 @@
 @16_LinkToExistingCase
 @TESTAUTOAI-577
 
-Feature: CDD - 016 - Customer - 16_LinkToExistingCase
+Feature: CDD - 016 - Customer - Link To Existing Case Action on Alert
 
   Background:
     Given I open NetReveal Environment
