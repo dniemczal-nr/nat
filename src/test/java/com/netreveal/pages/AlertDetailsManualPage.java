@@ -2415,6 +2415,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillSearchCaseIdField(String id) {
+        waits.waitForProcessingToFinish(processingTable);
         searchCaseId.clear();
         searchCaseId.sendKeys(id);
     }
@@ -2439,6 +2440,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 }
             }
         }
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     private String getCaseName(int i) {

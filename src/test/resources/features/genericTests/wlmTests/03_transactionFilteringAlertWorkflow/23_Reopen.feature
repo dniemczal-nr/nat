@@ -29,7 +29,7 @@
      And I select key action "Re-Open" on Case Details Page
      And I enter the comment on Action Comment Section on Case Details Page
      Then I assert that Workflow completion success message is visible on Case Details Page
-     And I assert that first current linked alert has status "Linked" on Case Details Page
+     And I assert that first alert in Current Alerts tab has status "Linked" on Case Details Page
 
      Examples:
        | user  |

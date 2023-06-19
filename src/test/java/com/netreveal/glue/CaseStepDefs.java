@@ -44,10 +44,10 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
-    @Then("I assert that first current linked alert has status {string} on Case Details Page")
-    public void iAssertThatFirstCurrentLinkedSpAlertHasStatusOnCaseDetailsPage(String status) {
+    @Then("I assert that first alert in Current Alerts tab has status {string} on Case Details Page")
+    public void iAssertThatFirstAlertInCurrentAlertsTabHasStatusOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status));
+        assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status)).isTrue();
     }
 
     @When("I continue action choosing reason {string} on Case Details Page")
