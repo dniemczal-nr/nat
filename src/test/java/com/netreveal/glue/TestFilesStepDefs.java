@@ -108,8 +108,8 @@ public class TestFilesStepDefs {
         }
     }
 
-    @When("I remove new created test file from Acquisition Done folder if exists")
-    public void iRemoveNewCreatedTestFileFromAcquisitionDoneFolderIfExists() {
+    @When("I remove file with the same name as the newly created one from Acquisition Done folder if exists")
+    public void iRemoveFileWithTheSameNameAsTheNewlyCreatedOneFromAcquisitionDoneFolderIfExists() {
         String fileName = utils.getVariable("newTestFileName");
         if (remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 fileName, 1)) {
@@ -118,18 +118,18 @@ public class TestFilesStepDefs {
         }
     }
 
-    @When("I get & store {string} column value from a test file {string} from {string} with EntityType {}")
-    public void iGetAndStoreColumnValueFromATestFileWithEntityType(String columnName, String fileName, String rowId,
-                                                                   EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFile(entityType, fileName,
-                columnName, rowId));
+    @When("I get & store {string} column value from a test file {string} from row {int} with EntityType {}")
+    public void iGetAndStoreColumnValueFromATestFileFromRowWithEntityType(String columnName, String fileName,
+                                                                          int rowNo, EntityType entityType) {
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(entityType, fileName,
+                columnName, rowNo));
     }
 
-    @When("I get & store {string} column value from row {string} from new created test file with EntityType {}")
-    public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, String rowId,
+    @When("I get & store {string} column value from row {int} from new created test file with EntityType {}")
+    public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, int rowNo,
                                                                             EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFile(entityType,
-                utils.getVariable("newTestFileName"), columnName, rowId));
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromTestFileRow(entityType,
+                utils.getVariable("newTestFileName"), columnName, rowNo));
     }
 
     @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
@@ -141,16 +141,16 @@ public class TestFilesStepDefs {
                 entityType,
                 entityType.getDefaultTestFileName(),
                 outputFileName,
-                EntityType.CUSTOMER.getDefaultTestFileIdName(),
+                "CustomerSourceRefId",
                 randomCustomerId,
-                "");
+                "CUSTEST-000000");
         testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(
                 entityType,
                 outputFileName,
                 outputFileName,
-                "CustomerSourceUniqueId",
+                EntityType.CUSTOMER.getDefaultIdNameOfTestFile(),
                 randomCustomerId,
-                "");
+                "CUSTEST-000000");
     }
 
     @When("I search for an Alert related with stored {string} value in {int} attempts")
@@ -161,7 +161,7 @@ public class TestFilesStepDefs {
         switch (storedValue) {
             case "CustomerSourceRefId":
                 allAlertsPage.fillDateFromField("01/05/2009");
-                allAlertsPage.fillSearchMainCustomerIdField(value);
+                allAlertsPage.fillSearchSubjectIdField(value);
                 allAlertsPage.fillSubTypeField("Sanctions & PEP");
                 break;
             default:

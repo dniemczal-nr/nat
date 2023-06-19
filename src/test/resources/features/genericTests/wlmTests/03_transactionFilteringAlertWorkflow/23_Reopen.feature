@@ -26,10 +26,10 @@
      And I select the first not locked alert on All Alerts Page
      And I select the Alert Details subpage on the Alert Details page
      And I select the Case ID on the Alert Details subpage
-     And I select key action "Reopen" on Alert Details Page
+     And I select key action "Re-Open" on Case Details Page
      And I enter the comment on Action Comment Section on Case Details Page
-     Then I assert that Workflow completion success message is visible on Alert Details Page
-     And I assert that first current linked alert has status "Linked" on Case Details Page
+     Then I assert that Workflow completion success message is visible on Case Details Page
+     And I assert that first alert in Current Alerts tab has status "Linked" on Case Details Page
 
      Examples:
        | user  |

@@ -677,14 +677,6 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickUniversalSaveButton();
     }
 
-    @When("^I add a note on TF Alert Details Page$")
-    public void iAddANoteOnTFAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickAddNoteToAlertButton();
-        alertDetailsManualPage.fillRequiredToAddNoteFields();
-        alertDetailsManualPage.clickUniversalTfSaveButton();
-    }
-
     @When("^I select \"(.*)\" checkbox in All Matches tab on Alert Details Page$")
     public void iSelectCheckboxInAllMatchesTabOnAlertDetailsPage(String checkboxNo) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1790,7 +1782,6 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
         alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
     }
 
@@ -1915,6 +1906,16 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.fillSearchCaseIdField("%C%");
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.selectFirstNotLockedCase();
+    }
+
+    @When("I continue linking to existing Case with {string} reason on Alert Details Page")
+    public void iContinueLinkToExistingCaseWithReasonOnAlertDetPage(String reason) {
+        alertDetailsManualPage.fillSearchCaseIdField("%C%");
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.selectFirstNotLockedCase();
+        alertDetailsManualPage.selectReason(reason);
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.clickSave();
     }
 
     @When("I continue linking to new Case action with action on save {string} on Alert Details Page")
@@ -2219,13 +2220,13 @@ public class GroupWorkStepDefs {
                 .getActionFromAuditLog());
         assertThat(list.get(0).get("Status Before")).isEqualTo(alertDetailsManualPage
                 .getStatusBeforeFromAuditLog());
-        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsManualPage
+        assertThat(list.get(0).get("Status After")).isEqualTo(alertDetailsManualPage
                 .getStatusAfterFromAuditLog());
         assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsManualPage
-                .getAuditResonFromLog());
+                .getAuditReasonFromLog());
     }
 
-    @When("I search and select for \"(.*)\" user in group on the Search EIM User Page")
+    @When("I search and select for {string} user in group on the Search EIM User Page")
     public void iSearchForUserInGroupOnTheSearchEIMUserPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchForUserToAssignTo(user);
@@ -2253,5 +2254,17 @@ public class GroupWorkStepDefs {
     public void iAddAndSaveCommentOnTheReasonAndCommentPageStayingOnTheCurrentAlert() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
+    }
+
+    @When("I select the first not locked CDD Alert on the All Alerts Page")
+    public void iSelectTheFirstNotLockedCDDAlertOnTheAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedCddAlert();
+    }
+
+    @Then("I assert that first alert status is {string} on the All Alerts Page")
+    public void iAssertThatFirstAlertStatusIsOnTheAllAlertsPage(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.assertThatFirstAlertStatus(status)).isTrue();
     }
 }

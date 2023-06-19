@@ -73,6 +73,9 @@ public class AllAlerts {
             case "Status Filter":
                 statusFilter = value;
                 break;
+            case "Created Between/From":
+                createdBetweenFrom = value;
+                break;
             default:
                 break;
         }

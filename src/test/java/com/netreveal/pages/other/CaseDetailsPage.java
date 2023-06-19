@@ -16,6 +16,8 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
+import static org.openqa.selenium.Keys.ENTER;
+
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
         return new CaseDetailsPage().get();
@@ -23,6 +25,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Re-Open')]")
+    private WebElement reopenKeyActionButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close')]")
     private WebElement closeKeyActionButton;
@@ -687,6 +692,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(firstAlert);
     }
 
+    public void fillStatusFilter(String status) {
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath(
+                "//td[contains(@id, 'AlertStatus')]//button")));
+        WebElement element = driver.findElement(By.xpath("//td[contains(@id, 'AlertStatus')]//input"));
+        element.sendKeys(status);
+        element.sendKeys(ENTER);
+        waits.waitForProcessingToFinish(processingTable);
+    }
+
     public void selectCaseAction(String action) {
         String path = "//a[contains(@class,'textbutton')]/span[contains(text(),'" + action + "')]";
         WebElement element = driver.findElement(By.xpath(path));
@@ -712,6 +726,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         switch (action) {
             case "Close":
                 keyAction(closeKeyActionButton);
+                break;
+            case "Re-Open":
+                keyAction(reopenKeyActionButton);
                 break;
             default:
                 System.out.println("Action not found");
@@ -854,6 +871,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickPlusIconToAddAssociatedParty(String option) {
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//span[contains(@id,'LinkNewParty')][contains(text(),'" + option + "')]";
         Actions action = new Actions(driver);
         action.moveToElement(plusIconHover)

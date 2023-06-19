@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -13,6 +14,7 @@ import org.openqa.selenium.support.ui.Select;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -128,7 +130,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
     private WebElement activeFlag;
 
-    @FindBy(xpath = "//input[contains(@id, 'SearchCaseId')]")
+    @FindBy(xpath = "//input[contains(@id, 'CaseID')]")
     private WebElement searchCaseIdInput;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
@@ -152,8 +154,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
     private WebElement customerRiskRateFilterCell;
 
-    @FindBy(xpath = "//input[contains(@id, 'SearchCustomerId')]")
-    private WebElement mainCustomerId;
+    @FindBy(xpath = "//input[contains(@name, 'SUBJECT_SOURCE_REF_ID')]")
+    private WebElement linkedSubjectRefIdInput;
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
@@ -235,6 +237,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlert;
 
+    @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
+            + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstNotLockedAlert;
+
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
 
@@ -277,11 +283,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//a[contains(@title, 'Select Watch List Manager View')]")
     private WebElement switchToWatchListManager;
 
-    @FindBy(xpath = "//input[contains(@id 'CreatedBetween__FROM')]")
+    @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
     private WebElement createdBetweenFromInput;
 
     @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
     private WebElement assignToMeLink;
+
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -326,7 +333,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         dateFrom.sendKeys(allAlerts.getDateFrom());
                         break;
                     case "Created Between/From":
-                        waits.waitForElementVisibility(createdBetweenFromInput);
+                        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
                         createdBetweenFromInput.clear();
                         createdBetweenFromInput.sendKeys(allAlerts.getCreatedBetweenFrom());
                         break;
@@ -344,9 +351,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         assignedToField.sendKeys(allAlerts.getAssignedTo());
                         break;
                     case "Main Customer Id":
-                        waits.waitForElementVisibility(mainCustomerId);
-                        mainCustomerId.clear();
-                        mainCustomerId.sendKeys(allAlerts.getAssignedTo());
+                        waits.waitForElementVisibility(linkedSubjectRefIdInput);
+                        linkedSubjectRefIdInput.clear();
+                        linkedSubjectRefIdInput.sendKeys(allAlerts.getAssignedTo());
                         break;
                     default:
                         break;
@@ -452,9 +459,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         searchAlertId.sendKeys(id);
     }
 
-    public void fillSearchMainCustomerIdField(String id) {
-        mainCustomerId.clear();
-        mainCustomerId.sendKeys(id);
+    public void fillSearchSubjectIdField(String id) {
+        linkedSubjectRefIdInput.clear();
+        linkedSubjectRefIdInput.sendKeys(id);
     }
 
     public void fillActiveInactiveField(String activeInactive) {
@@ -1084,5 +1091,34 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementToBeClickableAndClick(switchToWatchListManager);
         }
         return true;
+    }
+
+    public void selectFirstNotLockedCddAlert() {
+        // the issue is seems to be click in the alert id before table sorting result are presented to check
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        driver.manage().timeouts().pageLoadTimeout(2, TimeUnit.SECONDS);
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
+
+        waits.waitForElementToBeClickable(firstAlert);
+        while (!utils.isElementPresent(firstNotLockedAlert)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickable(firstNotLockedAlert);
+        firstNotLockedAlert.click();
+    }
+
+    public boolean assertThatFirstAlertStatus(String status) {
+        waits.waitForProcessingToFinish(processingTable);
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        WebElement firstRowStatus =
+                driver.findElement(By.xpath("//td[contains(@class,'STATUS_CODE')][1]"));
+        String firstStatus = firstRowStatus.getText();
+        String expectedStatus = status;
+        if (firstStatus.equals(expectedStatus)) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }

@@ -13,7 +13,7 @@ public enum EntityType {
 
     private String defaultTestFilesPath;
     private String defaultTestFileName;
-    private String defaultTestFileIdName;
+    private String defaultIdNameOfTestFile;
     private String specFilePath;
 
     public String getDefaultTestFilesPath() {
@@ -28,15 +28,15 @@ public enum EntityType {
         return this.defaultTestFileName;
     }
 
-    public String getDefaultTestFileIdName() {
-        return defaultTestFileIdName;
+    public String getDefaultIdNameOfTestFile() {
+        return defaultIdNameOfTestFile;
     }
 
     EntityType(String defaultTestFilesPath, String defaultTestFileName, String specFilePath,
-               String defaultTestFileIdName) {
+               String defaultIdNameOfTestFile) {
         this.defaultTestFilesPath = defaultTestFilesPath;
         this.defaultTestFileName = defaultTestFileName;
         this.specFilePath = specFilePath;
-        this.defaultTestFileIdName = defaultTestFileIdName;
+        this.defaultIdNameOfTestFile = defaultIdNameOfTestFile;
     }
 }
