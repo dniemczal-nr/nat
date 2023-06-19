@@ -23,6 +23,7 @@ Feature: Project Specific - 295 - Duplicate "New", "Under Investigation", "Linke
     And I click element by id: "Search"
     And I select the first available alert on All Alerts Page
     Then I see link with text: "<keyactions>"
+    And I am logging out
 
     Examples:
       | user  | id   | domain id | status id                  | keyactions                              |
