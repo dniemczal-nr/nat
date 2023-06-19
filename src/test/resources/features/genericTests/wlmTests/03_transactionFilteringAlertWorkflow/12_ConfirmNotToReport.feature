@@ -7,7 +7,7 @@
 @WlmTfAlerts
 @12_ConfirmNotToReport
 
-Feature: WLM - TF - 12 - Alert - Confirm not to report the blocked alert
+Feature: WLM - TF - 012 - Alert - Confirm not to report the blocked alert
 
   Background:
     Given I open NetReveal Environment

@@ -7,7 +7,7 @@
 @WlmTfAlerts
 @16_WlmTFLinkToNewCase
 
-Feature: WLM - TF - 16 - Alert - Link Alert to New Case
+Feature: WLM - TF - 016 - Alert - Link Alert to New Case
 
   Background:
     Given I open NetReveal Environment
