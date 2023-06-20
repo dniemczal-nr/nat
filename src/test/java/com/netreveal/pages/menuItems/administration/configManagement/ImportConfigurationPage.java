@@ -28,7 +28,10 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
     @FindBy(xpath = "//a[@type='button']/span[contains(text(),'Import')]")
     private WebElement importButton;
 
-    @FindBy(xpath = "//p[contains(text(), 'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]")
+    private WebElement successNotification;
+
+    @FindBy(xpath = "//p[contains(text(), 'Configuration successfully loaded')]")
     private WebElement actionCompletedMessage;
 
     public void chooseUsersConfigFile(String usersConfigFileName) {
@@ -52,7 +55,7 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
         importButton.click();
     }
 
-    public boolean isActionCompletedMsgPresent() {
-        return utils.isElementPresent(actionCompletedMessage);
+    public boolean isSuccessNotificationPresent() {
+        return utils.isElementPresent(successNotification);
     }
 }
