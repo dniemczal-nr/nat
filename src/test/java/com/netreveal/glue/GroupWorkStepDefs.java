@@ -677,14 +677,6 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickUniversalSaveButton();
     }
 
-    @When("^I add a note on TF Alert Details Page$")
-    public void iAddANoteOnTFAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickAddNoteToAlertButton();
-        alertDetailsManualPage.fillRequiredToAddNoteFields();
-        alertDetailsManualPage.clickUniversalTfSaveButton();
-    }
-
     @When("^I select \"(.*)\" checkbox in All Matches tab on Alert Details Page$")
     public void iSelectCheckboxInAllMatchesTabOnAlertDetailsPage(String checkboxNo) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
@@ -1790,7 +1782,6 @@ public class GroupWorkStepDefs {
     @When("I select key action {string} on Alert Details Page")
     public void iSelectKeyActionOnAlertDetailsPage(String keyAction) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
         alertDetailsManualPage.selectAlertKeyActionWlm(keyAction);
     }
 
@@ -1915,6 +1906,16 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.fillSearchCaseIdField("%C%");
         alertDetailsManualPage.clickSearch();
         alertDetailsManualPage.selectFirstNotLockedCase();
+    }
+
+    @When("I continue linking to existing Case with {string} reason on Alert Details Page")
+    public void iContinueLinkToExistingCaseWithReasonOnAlertDetPage(String reason) {
+        alertDetailsManualPage.fillSearchCaseIdField("%C%");
+        alertDetailsManualPage.clickSearch();
+        alertDetailsManualPage.selectFirstNotLockedCase();
+        alertDetailsManualPage.selectReason(reason);
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.clickSave();
     }
 
     @When("I continue linking to new Case action with action on save {string} on Alert Details Page")

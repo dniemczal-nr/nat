@@ -131,7 +131,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//select[contains(@id,'ACTIVE_FLAG')]")
     private WebElement activeFlag;
 
-    @FindBy(xpath = "//input[contains(@id, 'SearchCaseId')]")
+    @FindBy(xpath = "//input[contains(@id, 'CaseID')]")
     private WebElement searchCaseIdInput;
 
     @FindBy(xpath = "//div[contains(@id,'interactiveListTable_processing')]")
@@ -155,8 +155,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
     private WebElement customerRiskRateFilterCell;
 
-    @FindBy(xpath = "//input[contains(@id, 'SearchCustomerId')]")
-    private WebElement mainCustomerId;
+    @FindBy(xpath = "//input[contains(@name, 'SUBJECT_SOURCE_REF_ID')]")
+    private WebElement linkedSubjectRefIdInput;
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_BranchName')]")
     private WebElement branchFilterCell;
@@ -357,9 +357,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         assignedToField.sendKeys(allAlerts.getAssignedTo());
                         break;
                     case "Main Customer Id":
-                        waits.waitForElementVisibility(mainCustomerId);
-                        mainCustomerId.clear();
-                        mainCustomerId.sendKeys(allAlerts.getAssignedTo());
+                        waits.waitForElementVisibility(linkedSubjectRefIdInput);
+                        linkedSubjectRefIdInput.clear();
+                        linkedSubjectRefIdInput.sendKeys(allAlerts.getAssignedTo());
                         break;
                     default:
                         break;
@@ -465,9 +465,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         searchAlertId.sendKeys(id);
     }
 
-    public void fillSearchMainCustomerIdField(String id) {
-        mainCustomerId.clear();
-        mainCustomerId.sendKeys(id);
+    public void fillSearchSubjectIdField(String id) {
+        linkedSubjectRefIdInput.clear();
+        linkedSubjectRefIdInput.sendKeys(id);
     }
 
     public void fillActiveInactiveField(String activeInactive) {

@@ -4,7 +4,7 @@
 @15_LinkToNewCDDCase
 @TESTAUTOAI-577
 
-Feature: CDD - 015 - Customer - 15_LinkToNewCDDCase
+Feature: CDD - 015 - Customer - Link To New CDD Case Action on Alert
 
   Background:
     Given I open NetReveal Environment

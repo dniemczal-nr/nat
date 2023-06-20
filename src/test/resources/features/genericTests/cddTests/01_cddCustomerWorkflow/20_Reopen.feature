@@ -4,7 +4,7 @@
 @20_Reopen
 @TESTAUTOAI-577
 
-Feature: CDD - 020 - Customer - 20_Reopen
+Feature: CDD - 020 - Customer - Close Action on Linked Case and check Alert status
 
   Background:
     Given I open NetReveal Environment

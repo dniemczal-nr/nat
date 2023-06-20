@@ -179,6 +179,8 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        dueDate.click();
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -194,6 +196,8 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
         clickContinue();
+        dueDate.click();
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
         clickSave();
     }

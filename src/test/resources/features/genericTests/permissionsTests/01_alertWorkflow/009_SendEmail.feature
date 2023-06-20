@@ -18,7 +18,7 @@ Feature: Permissions - 009 - Alert - Send Email
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
-    And I navigate to "Content" tab on Alert Details Page
+#    And I navigate to "Content" tab on Alert Details Page
     And I navigate to "Email" Tab in Content Tab on Alert Details Page
     And I send Email to "user@netreveal.ai" on Alert Details Page
     Then I assert that remembered email is present on Alert Details Page

@@ -6,11 +6,11 @@ import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 
 import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
+import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import com.util.Config;
 
-import com.netreveal.pages.menuItems.administration.scheduler.JobSchedulesPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 

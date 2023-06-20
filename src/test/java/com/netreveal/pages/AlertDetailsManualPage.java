@@ -2224,6 +2224,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void selectAlertKeyActionWlm(String action) {
+        waits.waitForProcessingToFinish(processingTable);
         Actions actionLinkNewCase = new Actions(driver);
         actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
         switch (action) {
@@ -2421,6 +2422,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillSearchCaseIdField(String id) {
+        waits.waitForProcessingToFinish(processingTable);
         searchCaseId.clear();
         searchCaseId.sendKeys(id);
     }
@@ -2445,6 +2447,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 }
             }
         }
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     private String getCaseName(int i) {
