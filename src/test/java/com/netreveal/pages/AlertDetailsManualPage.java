@@ -5,6 +5,7 @@ import com.util.Config;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
@@ -812,6 +813,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//a[contains(@id, 'CloseReject")
     private WebElement closeRejectButton;
+
+    @FindBy(xpath = "//span[contains(@id,'AssignAlert')]/img")
+    private WebElement massAssignButton;
 
     public static AlertDetailsManualPage initAlertDetailsManualPage() {
         return new AlertDetailsManualPage().get();
@@ -2754,5 +2758,34 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         eimCommentField.sendKeys("Autotest Comment");
         waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
         universalSaveButton.click();
+    }
+
+
+    public void assignUserMassActionCDD(String user) {
+        String universalComment = "Beast Auto Comment";
+
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", massAssignButton);
+        waits.waitForElementToBeClickableAndClick(massAssignButton);
+        switch (user) {
+            case "wlm investigator":
+                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+                searchEimUserInput.clear();
+                searchEimUserInput.sendKeys(user);
+                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+                waits.waitForElementVisibility(wlmInvestigatorFromList);
+                wlmInvestigatorFromList.click();
+                break;
+            case "Cdd Supervisor*":
+                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+                searchEimUserInput.clear();
+                searchEimUserInput.sendKeys(user);
+                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+                waits.waitForElementVisibility(cddSupervisorFromList);
+                cddSupervisorFromList.click();
+                break;
+            default:
+                System.out.println("User needed");
+        }
     }
 }

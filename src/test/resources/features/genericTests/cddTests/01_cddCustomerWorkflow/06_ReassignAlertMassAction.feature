@@ -23,15 +23,15 @@ Feature: CDD - 006 - Customer - Reassign alert
       | field                | value      |
       | Created Between/From | 01/01/2020 |
       | Active/Inactive      | Active     |
-      | Status               | New        |
       | Type/Sub-Type        | CDD - ODD  |
-    Then I select first checkbox on Alert Details Page
-    And I assign alert to "wlm investigator" using Mass Action Assign on All Alerts Page
-    And I select the first not locked alert on All Alerts Page
+    Then I select first checkbox on CDD All Alerts Page
+    Then I assign alert to "Cdd Supervisor*" using Mass Action Assign on the CDD All Alerts Page
+    And I add and save comment on the Reason and Comment page
+    And I select the first not locked CDD Alert on the All Alerts Page
     When I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:
-      | Action | Status Before | Status After        | Reason              |
-      | Assign | New           | Under Investigation | Under Investigation |
+      | Action               | Status Before       | Status After        | Reason                    |
+      | Assign (Mass Action) | Under Investigation | Under Investigation | Alert Ready For Treatment |
 
     Examples:
       | user  |
