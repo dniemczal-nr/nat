@@ -1,18 +1,18 @@
-#mvn clean verify -Dcucumber.filter.tags="@06_RecommendedToAccept" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@05_ReassignAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Cdd
 @CddCustomers
-@06_RecommendedToAccept
-@RecommendToAccept
-@TESTAUTOAI-577
+@05_ReassignAlert
+@ReassignAlert
+@TESTAUTOAI_577
 @OOTB_CDD
 
-Feature: CDD - 006 - Customer - Recommend to Accept
+Feature: CDD - 005 - Customer - Reassign alert
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: CDD - 006 - User can Recommend to Accept the Alert
+  Scenario Outline: CDD - 005 - User can Reassign the CDD Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -24,14 +24,15 @@ Feature: CDD - 006 - Customer - Recommend to Accept
       | Active/Inactive      | Active     |
       | Type/Sub-Type        | CDD - ODD  |
     Then I assert that first alert status is "Under Investigation" on the All Alerts Page
-    And I select the first not locked CDD Alert on the All Alerts Page
-    And I select key action "Recommend to Accept" on CDD Alert Details Page
-    And I add and save comment on the Reason and Comment page staying on the current Alert
-    Then I assert that Workflow completion success message is visible on Alert Details Page
+    When I select the first not locked CDD Alert on the All Alerts Page
+    And I select key action "Assign" on CDD Alert Details Page
+    Then I assert that the title of the page contains: "Search EIM User"
+    When I search and select for "Cdd Supervisor*" user in group on the Search EIM User Page
+    And I add and save comment on the Reason and Comment page
     When I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:
-      | Action              | Status Before       | Status After        | Reason            |
-      | Recommend To Accept | Under Investigation | Recommend To Accept | Client identified |
+      | Action | Status Before       | Status After        | Reason                    |
+      | Assign | Under Investigation | Under Investigation | Alert Ready For Treatment |
 
     Examples:
       | user  |

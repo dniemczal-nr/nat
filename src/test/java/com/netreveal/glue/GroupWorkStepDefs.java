@@ -2267,4 +2267,16 @@ public class GroupWorkStepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         assertThat(allAlertsPage.assertThatFirstAlertStatus(status)).isTrue();
     }
+
+    @Then("I select first checkbox on CDD All Alerts Page")
+    public void iSelectFirstCheckboxOnCDDAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectTheFirstCddCheckbox();
+    }
+
+    @Then("I assign alert to {string} using Mass Action Assign on the CDD All Alerts Page")
+    public void iAssignAlertToUsingMassActionAssignOnTheCDDAllAlertsPage(String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.assignUserMassActionCDD(user);
+    }
 }
