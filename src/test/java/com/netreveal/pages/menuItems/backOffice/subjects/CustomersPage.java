@@ -265,6 +265,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
         dueDate.click();
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
         dueDate.sendKeys(Keys.ENTER);
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -285,6 +286,8 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
         clickContinue();
+        dueDate.click();
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
         clickSave();
     }
