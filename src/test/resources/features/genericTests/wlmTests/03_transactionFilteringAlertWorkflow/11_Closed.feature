@@ -7,7 +7,7 @@
 @WlmTfAlerts
 @11_Closed
 
-Feature: WLM - TF - Alert - 11 - Close the alert
+Feature: WLM - TF - 011 - Alert - Close the alert
 
   Background:
     Given I open NetReveal Environment
