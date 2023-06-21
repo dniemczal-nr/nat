@@ -5695,10 +5695,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSelectFileClickingOnButtonWithName(String fileName, String buttonName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_FILE_BUTTON_LABEL"), buttonName);
         utils.waitForElementVisibility(By.xpath(xpath));
-        ((RemoteWebElement) driver.findElement(By.tagName("input"))).setFileDetector(new LocalFileDetector());
+        WebElement fileElement = driver.findElement(By.xpath(xpath));
+        ((RemoteWebElement) fileElement).setFileDetector(new LocalFileDetector());
         String atFilesDir = utils.getPropertyValue("BROWSER_CONTAINER_DIRECTORY");
         String canonicalFileName =  new File(atFilesDir + "/" + fileName).getCanonicalPath();
-        WebElement fileElement = driver.findElement(By.xpath(xpath));
         fileElement.sendKeys(canonicalFileName);
     }
 
