@@ -6,6 +6,7 @@
 @PRO_297_High_Risk_SO_Entity_Subject_Name
 @BHFSGEP-3000
 @BHFSGEP-3001
+@BHFSGEP-3002
 @screenshot
 
 Feature: Project Specific - 297 - High Risk SO Entity Subject Name
@@ -27,10 +28,11 @@ Feature: Project Specific - 297 - High Risk SO Entity Subject Name
     Then I see value: "FACTIVA PFA" in cell: "3" in row: "1" in section id: "WLM_AlertKeyInformation_ScoreDetails_EimInt_v47"
     And I see value: "<check name1>" in cell: "4" in row: "1" in section id: "WLM_AlertKeyInformation_ScoreDetails_EimInt_v47"
     And I see value: "<check name2>" in cell: "4" in row: "2" in section id: "WLM_AlertKeyInformation_ScoreDetails_EimInt_v47"
-    And I see value: "Entity" in cell: "5" in row: "1" in section id: "WLM_AlertKeyInformation_ScoreDetails_EimInt_v47"
+    And I see value: "<match>" in cell: "5" in row: "1" in section id: "WLM_AlertKeyInformation_ScoreDetails_EimInt_v47"
     And I see text: "<country>" in: "platformHighlighted"
 
     Examples:
-      | user  | id             | wlm                   | check name1                                               | check name2                                                        | country |
-      | admin | 1611_TestQA_03 | W%                    | Delta Subject Name against Factiva PFA for HR SO Entities | Delta Subject Name and CTRY against Factiva PFA for HR SO Entities | China   |
-      | admin | 1611_TestQA_04 | WSR230607000000785181 | Delta Subject Name against Factiva PFA for SR SO Entities | Delta Subject Name and CTRY against Factiva PFA for SR SO Entities | Germany |
+      | user  | id             | wlm                   | match    | check name1                                               | check name2                                                           | country |
+      | admin | 1611_TestQA_03 | W%                    | Entity   | Delta Subject Name against Factiva PFA for HR SO Entities | Delta Subject Name and CTRY against Factiva PFA for HR SO Entities    | China   |
+      | admin | 1611_TestQA_04 | WSR230607000000785181 | Entity   | Delta Subject Name against Factiva PFA for SR SO Entities | Delta Subject Name and CTRY against Factiva PFA for SR SO Entities    | Germany |
+      | admin | 1611_TestQA_05 | W%                    | Personal | Delta Alternate Name against Factiva PFA for HR PEPS      | Delta Alternate Name and DOB and CTRY against Factiva PFA for HR PEPS | Belarus |
