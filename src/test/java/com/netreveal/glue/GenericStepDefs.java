@@ -14,6 +14,8 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -5693,8 +5695,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSelectFileClickingOnButtonWithName(String fileName, String buttonName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_FILE_BUTTON_LABEL"), buttonName);
         utils.waitForElementVisibility(By.xpath(xpath));
+        ((RemoteWebElement) driver.findElement(By.tagName("input"))).setFileDetector(new LocalFileDetector());
         String atFilesDir = utils.getPropertyValue("BROWSER_CONTAINER_DIRECTORY");
-        String canonicalFileName = new File(atFilesDir + "/" + fileName).getCanonicalPath();
+        String canonicalFileName =  new File(atFilesDir + "/" + fileName).getCanonicalPath();
         WebElement fileElement = driver.findElement(By.xpath(xpath));
         fileElement.sendKeys(canonicalFileName);
     }
