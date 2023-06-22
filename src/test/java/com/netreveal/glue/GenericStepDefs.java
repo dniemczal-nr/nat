@@ -4172,17 +4172,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param label e.g. label="Audit Log"
      */
-    @And("^I click on tab with part of label: \"([^\"]*)\"$")
+    @When("^I click on tab with part of label: \"([^\"]*)\"$")
     public void iClickOnTabWithPartOfLabel(String label) throws Throwable {
-        String xpath = String.format(utils.getLocatorPropValue("XPATH_PART_OF_TAB"), utils.getOrConvertValue(label));
-        utils.waitForElementVisibility(By.xpath(xpath));
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_PART_OF_TAB"),
+                utils.getOrConvertValue(label));
         WebElement element = driver.findElement(By.xpath(xpath));
-        try {
-            element.click();
-        } catch (ElementNotInteractableException e) {
-            JavascriptExecutor executor = (JavascriptExecutor) driver;
-            executor.executeScript("arguments[0].click();", element);
-        }
+        WebElement elementById = driver.findElement(By.id(element.getAttribute("id")));
+        elementById.click();
         iWaitForProcessingEnd();
     }
 
