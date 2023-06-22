@@ -4177,8 +4177,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_PART_OF_TAB"),
                 utils.getOrConvertValue(label));
         WebElement element = driver.findElement(By.xpath(xpath));
-        WebElement elementById = driver.findElement(By.id(element.getAttribute("id")));
-        elementById.click();
+        String id = element.getAttribute("id");
+        WebElement elementById = driver.findElement(By.cssSelector("a#H_ALTINN_section_Details_LST_Accounts_DNBtab"));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", elementById);
         iWaitForProcessingEnd();
     }
 
