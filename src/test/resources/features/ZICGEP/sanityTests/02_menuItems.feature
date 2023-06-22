@@ -388,7 +388,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Administration->Config Management->Import Configuration                  | Configuration                            | is not          | is not       |
       | test_master_2l_compliance | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export       | is not          | is not       |
                   # Operations
-      | test_master_2l_compliance | Administration->Operations                                               |                                          | is not          | is not       |
+      | test_master_2l_compliance | Administration->Operations                                               |                                          | is              | is           |
       | test_master_2l_compliance | Administration->Operations->Lock Manager                                 | Lock Manager                             | is              | is           |
       | test_master_2l_compliance | Administration->Operations->System Metrics                               | System Metrics                           | is not          | is not       |
       | test_master_2l_compliance | Administration->Operations->Server States                                | Server States                            | is not          | is not       |
