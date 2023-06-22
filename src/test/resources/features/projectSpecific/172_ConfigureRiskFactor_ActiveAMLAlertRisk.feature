@@ -16,6 +16,7 @@ Feature: Project Specific - 172 - Configure Risk Factor - Active AML Alert Risk
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I make sure that select view is set to "Generic" on All Alerts Page
     And I click on supplementary attributes : "ab-section-divider"
     And I select value: "AML" from dropdown list with name: "DOMAIN_ID"
     And I select value: "<status>" from dropdown list with name: "ACTIVE_FLAG"
