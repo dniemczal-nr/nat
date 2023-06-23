@@ -4174,13 +4174,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      */
     @When("^I click on tab with part of label: \"([^\"]*)\"$")
     public void iClickOnTabWithPartOfLabel(String label) throws Throwable {
-        String xpath = String.format(utils.getLocatorPropValue("XPATH_PART_OF_TAB"),
-                utils.getOrConvertValue(label));
+        String xpath;
+        try {
+            xpath = String.format(".//ul[@class='tabs multipleTabs']/li//a[contains(text(),'%s')]", label);
+            utils.waitForElementVisibility(By.xpath(xpath));
+        } catch (NoSuchElementException e) {
+            xpath = String.format(".//h3/a[contains(text(),'%s')]", label);
+            utils.waitForElementVisibility(By.xpath(xpath));
+        }
         WebElement element = driver.findElement(By.xpath(xpath));
         String id = element.getAttribute("id");
-        WebElement elementById = driver.findElement(By.cssSelector("a#H_ALTINN_section_Details_LST_Accounts_DNBtab"));
+        String tagName = element.getTagName();
+        String cssSelector = tagName + "#" + id;
+        WebElement finalWebElement = driver.findElement(By.cssSelector(cssSelector));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].click();", elementById);
+        executor.executeScript("arguments[0].click();", finalWebElement);
         iWaitForProcessingEnd();
     }
 
