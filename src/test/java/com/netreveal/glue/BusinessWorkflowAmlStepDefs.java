@@ -1666,15 +1666,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iClickArrowIconButtonWithHint(hint);
         String xpath = String.format("//a[@title='%s']//ancestor::ul//following-sibling::ul"
                 + "//span[contains(text(), '%s')]", hint, link);
-        utils.waitForElementVisibility(By.xpath(xpath));
-        WebElement element = driver.findElement(By.xpath(xpath));
-        String id = element.getAttribute("id");
-        String tagName = element.getTagName();
-        String cssSelector = tagName + "#" + id;
-        WebElement finalWebElement = driver.findElement(By.cssSelector(cssSelector));
-        JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].click();", finalWebElement);
-        genericStep.iWaitForProcessingEnd();
+        genericStep.iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
     }
 
     /**
