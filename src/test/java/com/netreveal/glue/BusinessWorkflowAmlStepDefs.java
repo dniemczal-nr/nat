@@ -5,9 +5,7 @@ import com.netreveal.support.Utils;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.openqa.selenium.By;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 
 import java.util.List;
 import java.util.Map;
@@ -133,7 +131,7 @@ import static com.google.common.truth.Truth.assertThat;
  * @link #iSelectTabMenuOptionToCallPage(String sectionMenu)                                                       I
  * select tab: "([^"]*)" in Assemble and View Case Information menu$
  * <li>{
- * @link #iClickIconButtonWithHintAndChooseTextLink(String hint, String link)                                      I
+ * @link #iClickArrowIconButtonWithHintAndChooseTextLink(String hint, String link)                                 I
  * click arrow icon button with hint: "([^"]*)" and choose text link: "([^"]*)"$
  * <li>{
  * @link #iClickKeyActionButtonWithLabel(String label)                                                             I
@@ -175,10 +173,12 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
 
     private final GenericStepDefs genericStep;
     private final BusinessWorkflowStepDefs businessWorkflowStep;
+    public Utils utils;
 
 
     public BusinessWorkflowAmlStepDefs(Utils utils, BusinessWorkflowStepDefs
             businessWorkflowStep) {
+        this.utils = utils;
         this.genericStep = new GenericStepDefs(utils);
         this.businessWorkflowStep = businessWorkflowStep;
     }
@@ -873,16 +873,8 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      */
     @And("^I link Alert to New Customer as Main Subject with customerName: \"([^\"]*)\"$")
     public void iLinkToNewCustomerNameAsMainOnAlert(String customerName) throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Alert Details");
-        genericStep.iWaitHereForSeconds("1");
-        //        iSelectSubjectsTabMenuOptionToCallPage("Customers");
-
-        //        temporary
-        genericStep.iClickElementById(
-                "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Subjects20_dd_icon");
-        genericStep.iClickOnLinkWithText("Customers");
-        //        temporary
-
+        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the alert",
+                "Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickIconButtonWithHint("Link Customer To Alert");
         genericStep.iEnterValueToTextField(customerName, "csr.CUSTOMER_NAME");
@@ -1670,9 +1662,18 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @throws Throwable exception
      */
     @And("^I click arrow icon button with hint: \"([^\"]*)\" and choose text link: \"([^\"]*)\"$")
-    public void iClickIconButtonWithHintAndChooseTextLink(String hint, String link) throws Throwable {
+    public void iClickArrowIconButtonWithHintAndChooseTextLink(String hint, String link) throws Throwable {
         genericStep.iClickArrowIconButtonWithHint(hint);
-        genericStep.iClickOnLinkWithText(link);
+        String xpath = String.format("//a[@title='%s']//ancestor::ul//following-sibling::ul"
+                + "//span[contains(text(), '%s')]", hint, link);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String id = element.getAttribute("id");
+        String tagName = element.getTagName();
+        String cssSelector = tagName + "#" + id;
+        WebElement finalWebElement = driver.findElement(By.cssSelector(cssSelector));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", finalWebElement);
         genericStep.iWaitForProcessingEnd();
     }
 

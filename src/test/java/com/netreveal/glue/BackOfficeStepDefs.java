@@ -6,7 +6,6 @@ import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
@@ -1512,7 +1511,7 @@ public class BackOfficeStepDefs {
         assertThat(associatedPartiesPage.isRememberedAssociatedPartyPresent()).isFalse();
     }
 
-    @And("^I run rescore on current customer$")
+    @When("^I run rescore on current customer$")
     public void iRunRescoreOnCurrentCustomer() throws Throwable {
         genericStep.iClickOnTabWithLabel("CDD Risk");
         // Check current number of rows (before run Rescore)
@@ -1526,5 +1525,14 @@ public class BackOfficeStepDefs {
         genericStep.iClickOnTabWithLabel("Rescore");
         genericStep.iEnterValueToPopUpTextField("AT Comment", "COMMENTS");
         genericStep.iClickButtonWithLabelinPopup("Submit");
+    }
+
+    @When("^I go to Account with number: \"(.*)\"$")
+    public void iGoToAccountWithNumber(String accountNumber) throws Throwable {
+        genericStep.iSelectMenuOptionToCallScreen("Back Office->Accounts");
+        genericStep.iEnterValueToTextField(accountNumber, "ACCOUNT_SOURCE_REF_ID");
+        genericStep.iClickButtonWithLabel("Search");
+        genericStep.iClickOnLinkWithText(accountNumber);
+        genericStep.iWaitForProcessingEnd();
     }
 }
