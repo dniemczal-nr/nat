@@ -1571,7 +1571,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.waitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
-
         iWaitForProcessingEnd();
     }
 
@@ -1735,6 +1734,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement section = utils.getSectionByName(sectionName);
         section.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_NAME"), columnName)))
                 .click();
+        iWaitForProcessingEnd();
+    }
+
+    /**
+     * It gets xpath and converts it to cssSelector and then clicking element using cssSelector and JavaScript executor
+     * combination. Method is useful when combination of xpath and JavaScriptExecutor doesn't work. It will work for
+     * following structure of cssSelector: tag#id i.e. a#element_id_123
+     *
+     * @param xpath e.g. xpath for convertion
+     * @throws Throwable
+     */
+    @When("^I convert xpath: \"([^\"]*)\" to cssSelector and click on element using cssSelector$")
+    public void iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(String xpath) throws Throwable {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String id = element.getAttribute("id");
+        String tagName = element.getTagName();
+        String cssSelector = tagName + "#" + id;
+        WebElement finalWebElement = driver.findElement(By.cssSelector(cssSelector));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", finalWebElement);
         iWaitForProcessingEnd();
     }
 
@@ -4182,14 +4201,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             xpath = String.format(".//h3/a[contains(text(),'%s')]", label);
             utils.waitForElementVisibility(By.xpath(xpath));
         }
-        WebElement element = driver.findElement(By.xpath(xpath));
-        String id = element.getAttribute("id");
-        String tagName = element.getTagName();
-        String cssSelector = tagName + "#" + id;
-        WebElement finalWebElement = driver.findElement(By.cssSelector(cssSelector));
-        JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].click();", finalWebElement);
-        iWaitForProcessingEnd();
+        iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
     }
 
     /**

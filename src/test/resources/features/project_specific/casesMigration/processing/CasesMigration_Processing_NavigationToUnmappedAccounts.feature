@@ -9,7 +9,7 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4296] Processing - User should not be a
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-    @DNBPLATMIG-4296_1
+  @DNBPLATMIG-4296_1
   Scenario Outline: [AC S12] Executing SQL Queries
     When I run DB update: "<query>"
     And I select value: "<selectedValues>" from "<fromValues>" where "1=1"
@@ -41,18 +41,16 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4296] Processing - User should not be a
 
   @DNBPLATMIG-4296_3
   Scenario Outline: [AC S12] Navigating Accounts - Customer in DB
-    When I go to Case with name: "<caseName>"
-    And I click on tab with part of label: "Accounts"
-    And I click on link with text: "<accountNo>"
+    When I go to Account with number: "<accountNo>"
     Then I see page with title: "<pageTitle>"
     And I logout from application
 
     Examples:
-      | caseName        | accountNo            | pageTitle                                   |
+      | accountNo             | pageTitle                                   |
       # AltInn
-      | (H) RANA RANA   | REFACCTEST7620090105 | EIM: Account: RANA                          |
+      | REFACCTEST7620090105  | EIM: Account: RANA                          |
       # Non-AltInn
-      | (H) CASE_LF_002 | AA1111               | EIM: Account: MOHAMED AOUADI AL-AOUADI(192) |
+      | REFACCTEST19220090105 | EIM: Account: MOHAMED AOUADI AL-AOUADI(192) |
 
 
 

@@ -30,8 +30,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     When I create new Case with narrativeCase: "Test Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I run test for following jira stories: "DNBPLATMIG-762,DNBPLATMIG-790"
     And I run test for following jira stories: "DNBPLATMIG-386,DNBPLATMIG-769,DNBPLATMIG-952"
-    Then I see tab with part label: "Related Cases"
-    When I click element by id: "EIM_CaseEntitiesSimilarCasestab"
+    When I click on tab with part of label: "Related Cases"
     And I wait here for: "4" seconds
     And I run test for following jira stories: "DNBPLATMIG-792"
     And I click icon button with hint: "Link another case to this case"
