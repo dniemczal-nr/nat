@@ -16,7 +16,13 @@ Feature: Project Specific - 273 - When Alert with status Recommended to Fail is 
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for alerts with id "<id>" and type "CDD - IDV" in status "Recommend to Fail" on All Alerts Page
+    And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
+    And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
+    And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "Recommend to Fail" from dropdown list with name: "STATUS_ID"
+    And I select today date for field: "CREATION_TIMESTAMP_FROM"
+    And I click element by id: "Search"
     And I wait here for: "2" seconds
     And I clear field with title: "Age in days From"
     And I clear field with title: "Age in days To"
@@ -24,7 +30,7 @@ Feature: Project Specific - 273 - When Alert with status Recommended to Fail is 
     And I select the first available link on customer All Alerts Page
     And I click on link with text: "Alerts"
     And I clear field Alert Identifier
-    And I select multiple available checkbox on all Alerts Page
+    And I select first alert checkbox on All Alerts Page
     And I hove over element with title: "Assign"
     And I click element by text: "Assign to other user"
     And I enter value: "test cddinvestigator" to text field with ValueName: "USER_NAME"
