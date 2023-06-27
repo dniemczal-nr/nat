@@ -57,6 +57,9 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
+    @FindBy(xpath = "(//td[contains(@class,'SearchAccountResult_SelectAccount')])[1]")
+    private WebElement accountIdWithSelect;
+
     public static AccountsPage initAccountsPage() {
         return new AccountsPage().get();
     }
@@ -77,6 +80,13 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     public void getFirstAccountName() {
         waits.waitForElementVisibility(firstAvailableAccount);
         scenarioDataContainer.putValue("accountId", firstAvailableAccount.getText());
+    }
+
+    public void getAccountFromSearchAccountsPageAsVariable(String variable) {
+        waits.waitForElementVisibility(accountIdWithSelect);
+        String [] splittedAcc = accountIdWithSelect.getText().split(":");
+        String accountNo = splittedAcc[1];
+        scenarioDataContainer.putValue(variable, accountNo);
     }
 
     public void chooseFirstAccountCheckbox() {

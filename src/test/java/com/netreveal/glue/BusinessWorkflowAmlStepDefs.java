@@ -683,7 +683,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      */
     @And("^I link Case to New Customer as Main Subject with customerId: \"([^\"]*)\"$")
     public void iLinkCaseToNewCustomerAsMainSubjectWithCustomerId(String customerId) throws Throwable {
-        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the alert",
+        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the case",
                 "Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickIconButtonWithHint("Link Customer To Case");
