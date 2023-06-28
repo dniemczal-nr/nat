@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!--
-  Unpublished Work © 2012 Detica Solutions Limited (Ireland). All rights Reserved.
+  /* Copyright © BAE Systems plc 2012 */
 -->
 <rffilespec comments="filespec_TRANSACTIONS.xml" name="filespec_TRANSACTIONS.xml">
 	<lineskip-begin>0</lineskip-begin>
