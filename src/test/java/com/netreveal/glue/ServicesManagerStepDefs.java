@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import io.cucumber.java.en.And;
 
+import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -20,9 +21,9 @@ public class ServicesManagerStepDefs {
      */
     @And("^I send \"([^\"]*)\" number of messages with name: \"([^\"]*)\"$")
     public void iSendNumberOfMessagesWithName(String number, String name) throws Throwable {
-        String path = "testFiles/messages/" + name;
-        String content = new String(Files.readAllBytes(Paths.get(path)));
-
+        File file = new File("testFiles/messages/" + name);
+        String absolutePath = file.getAbsolutePath();
+        String content = new String(Files.readAllBytes(Paths.get(absolutePath)));
         genericStepDefs.iSelectMenuOptionToCallScreen("Services Manager->Send Test Message");
         genericStepDefs.iEnterValueToTextField(content, "MESSAGE_TEXT");
         genericStepDefs.iEnterValueToTextField(number, "SEND_COUNT");
