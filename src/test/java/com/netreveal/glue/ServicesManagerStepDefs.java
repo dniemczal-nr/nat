@@ -21,7 +21,7 @@ public class ServicesManagerStepDefs {
      */
     @And("^I send \"([^\"]*)\" number of messages with name: \"([^\"]*)\"$")
     public void iSendNumberOfMessagesWithName(String number, String name) throws Throwable {
-        File file = new File("testFiles/messages/" + name);
+        File file = new File("TestFiles/messages/" + name);
         String absolutePath = file.getAbsolutePath();
         String content = new String(Files.readAllBytes(Paths.get(absolutePath)));
         genericStepDefs.iSelectMenuOptionToCallScreen("Services Manager->Send Test Message");
