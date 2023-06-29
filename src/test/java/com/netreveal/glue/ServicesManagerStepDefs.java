@@ -30,8 +30,8 @@ public class ServicesManagerStepDefs extends BasePage<ServicesManagerStepDefs> {
         WebElement textField = driver.findElement(By.xpath("//textarea[@name='MESSAGE_TEXT']"));
         ((RemoteWebElement) textField).setFileDetector(new LocalFileDetector());
         File file = new File("TestFiles/messages/" + name);
-        String absolutePath = file.getAbsolutePath();
-        String content = new String(Files.readAllBytes(Paths.get(absolutePath)));
+        String canonicalPath = file.getCanonicalPath();
+        String content = new String(Files.readAllBytes(Paths.get(canonicalPath)));
         textField.sendKeys(content);
         genericStepDefs.iEnterValueToTextField(number, "SEND_COUNT");
         genericStepDefs.iClickButtonWithLabel("Send");
