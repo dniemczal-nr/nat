@@ -15,7 +15,7 @@ public class LoginHelper {
         switch (userName.toLowerCase()) {
             case "admin":
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
-                        Config.getUserDataAdminPassword(), 100);
+                        Config.getUserDataAdminPassword(), 5);
                 break;
                 // WLM RT (archaic)
             case "wlm real-time l1 investigator (4-eyes on)":
