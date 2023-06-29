@@ -2488,4 +2488,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath).click();
     }
+
+    @When("^I enter value: \"(.*)\" to status type: \"(.*)\"$")
+    public void iEnterValueToStatusType(String value, String shortFieldName) throws Throwable {
+        String xpath = ".//div[contains(@id,'" + shortFieldName + "')]//input";
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
+        WebElement textbox = driver.findElement(By.xpath(xpath));
+        textbox.sendKeys(value);
+        textbox.sendKeys(Keys.ENTER);
+        iWaitForProcessingEnd();
+    }
 }
