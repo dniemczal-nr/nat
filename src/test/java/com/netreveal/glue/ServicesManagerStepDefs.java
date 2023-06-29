@@ -29,7 +29,7 @@ public class ServicesManagerStepDefs extends BasePage<ServicesManagerStepDefs> {
         genericStepDefs.iSelectMenuOptionToCallScreen("Services Manager->Send Test Message");
         WebElement textField = driver.findElement(By.xpath("//textarea[@name='MESSAGE_TEXT']"));
         ((RemoteWebElement) textField).setFileDetector(new LocalFileDetector());
-        File file = new File("TestFiles/messages/" + name);
+        File file = new File("TestFiles/Messages/" + name);
         String canonicalPath = file.getCanonicalPath();
         String content = new String(Files.readAllBytes(Paths.get(canonicalPath)));
         textField.sendKeys(content);
