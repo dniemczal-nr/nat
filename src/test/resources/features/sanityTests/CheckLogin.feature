@@ -1,6 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@Sanity" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@NetReveal
+@NetRevealLogin
 @Sanity
 
 Feature: NetReveal login permission procedure tests per user
