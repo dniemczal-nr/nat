@@ -131,7 +131,8 @@ public class RemoteServerConnection {
                 return true;
             } catch (SftpException e) {
                 if (count == maxWaitTimeInSeconds) {
-                    throw new RuntimeException(e.getMessage());
+                    logger.info("Remote Server Connection: {}", "Checking if the file exists: "
+                            + fullPath + " ERROR MESSAGE: " + e.getMessage());;
                 } else {
                     logger.info("Remote Server Connection: {}", "Checking if the file exists: "
                             + fullPath + " - attempt No: " + count);
