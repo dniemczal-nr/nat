@@ -4,15 +4,18 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.pages.AllAlerts;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
@@ -179,6 +182,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]])[1]/label")
     private WebElement firstCheckboxButton;
 
+    @FindBy(xpath = "//label[contains(@for, 'checkedRow')][1]")
+    private WebElement firstCddCheckbox;
+
     @FindBy(xpath = "//span[contains(@id,'LinkAlertToCurrentCase')]")
     private WebElement linkAlertToCurrentCaseButton;
 
@@ -235,6 +241,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//td[contains(concat('',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstAlert;
 
+    @FindBy(xpath = "(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
+            + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
+    private WebElement firstNotLockedAlert;
+
     @FindBy(xpath = "(//td[contains(@class,'ASSIGNED_TO')])[1]")
     private WebElement assignment;
 
@@ -270,6 +280,21 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     @FindBy(xpath = "//a[contains (@id, 'WLM_OutcomeActionFrom')]")
     private WebElement outcomeButton;
+
+    @FindBy(xpath = "//span[contains(@id, 'ContextSwitch_Alert0')]")
+    private WebElement allAlertPageViewButton;
+
+    @FindBy(xpath = "//a[contains(@title, 'Select Watch List Manager View')]")
+    private WebElement switchToWatchListManager;
+
+    @FindBy(xpath = "//input[contains(@id, 'CreatedBetween__FROM')]")
+    private WebElement createdBetweenFromInput;
+
+    @FindBy(xpath = "//a[contains(text(), 'Assign to me')][1]")
+    private WebElement assignToMeLink;
+
+    @FindBy(xpath = "//input[contains(@id,'EIM_searchEIMUser')]")
+    private WebElement searchEimUserInput;
 
     public void clickSearch() {
         if (utils.isElementPresent(searchButton)) {
@@ -312,6 +337,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementVisibility(dateFrom);
                         dateFrom.clear();
                         dateFrom.sendKeys(allAlerts.getDateFrom());
+                        break;
+                    case "Created Between/From":
+                        waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
+                        createdBetweenFromInput.clear();
+                        createdBetweenFromInput.sendKeys(allAlerts.getCreatedBetweenFrom());
                         break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);
@@ -808,6 +838,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         scenarioDataContainer.putValue("alertId" + currentThread.getId(), alertId);
     }
 
+    public void getFirstAvailableAlertId() {
+        waits.waitForElementVisibility(getHeader());
+        String alertId = firstAvailableAlert.getText();
+        scenarioDataContainer.putValue("alertId", alertId);
+    }
+
     public String getAssignment() {
         waits.waitForElementVisibility(getHeader());
         return assignment.getText();
@@ -1044,5 +1080,59 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(searchButton);
         waits.waitForElementToBeClickableAndClick(By.xpath("//span[contains(text(),'" + username + "')]"));
         provideActionComment();
+    }
+
+    public void selectAssignToMeLink() {
+        if (!assignToMeLink.isDisplayed()) {
+            nextResultPage.click();
+            waits.waitForElementToBeClickableAndClick(assignToMeLink);
+        }
+        waits.waitForElementToBeClickableAndClick(assignToMeLink);
+    }
+
+    public boolean assertThatIAmOnWatchListManagerScreen() {
+        String pageView = allAlertPageViewButton.getText();
+        if (!pageView.equals("View: Watch List Manager")) {
+            waits.waitForElementToBeClickableAndClick(allAlertPageViewButton);
+            waits.waitForElementToBeClickableAndClick(switchToWatchListManager);
+        }
+        return true;
+    }
+
+    public void selectFirstNotLockedCddAlert() {
+        // the issue is seems to be click in the alert id before table sorting result are presented to check
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        driver.manage().timeouts().pageLoadTimeout(2, TimeUnit.SECONDS);
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", firstAlert);
+
+        waits.waitForElementToBeClickable(firstAlert);
+        while (!utils.isElementPresent(firstNotLockedAlert)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+        waits.waitForElementToBeClickable(firstNotLockedAlert);
+        firstNotLockedAlert.click();
+    }
+
+    public boolean assertThatFirstAlertStatus(String status) {
+        waits.waitForProcessingToFinish(processingTable);
+        driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
+        WebElement firstRowStatus =
+                driver.findElement(By.xpath("//td[contains(@class,'STATUS_CODE')][1]"));
+        String firstStatus = firstRowStatus.getText();
+        String expectedStatus = status;
+        if (firstStatus.equals(expectedStatus)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public void selectTheFirstCddCheckbox() {
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].scrollIntoView(true);", firstCddCheckbox);
+
+        wait.until(ExpectedConditions.elementToBeClickable(firstCddCheckbox));
+        firstCddCheckbox.click();
     }
 }

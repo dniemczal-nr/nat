@@ -45,7 +45,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//input[contains(@id,'Alert_Score')]")
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//a[contains(@id,'MainActionButton')]/img")

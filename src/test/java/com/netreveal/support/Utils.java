@@ -429,6 +429,14 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void filterResultsByColumnAndValue(String columnName, String filterValue) {
+        waitForTableProcessingToFinish();
+        WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+        filter.clear();
+        filter.sendKeys(filterValue + Keys.ENTER);
+        waitForTableProcessingToFinish();
+    }
+
     public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         String resultChildPath = "//ul[contains(@class,'result')]/li";

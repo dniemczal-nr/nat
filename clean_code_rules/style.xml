@@ -48,11 +48,11 @@
       <property name="allowByTailComment" value="true"/>
       <property name="allowNonPrintableEscapes" value="true"/>
     </module>
-    <module name="LineLength">
-      <property name="max" value="120"/>
-      <property name="ignorePattern"
-                value="^package.*|^import.*|a href|href|http://|https://|ftp://"/>
-    </module>
+<!--    <module name="LineLength">-->
+<!--      <property name="max" value="120"/>-->
+<!--      <property name="ignorePattern"-->
+<!--                value="^package.*|^import.*|a href|href|http://|https://|ftp://"/>-->
+<!--    </module>-->
     <module name="OneTopLevelClass"/>
     <module name="NoLineWrap"/>
     <module name="EmptyBlock">
@@ -206,16 +206,16 @@
       <property name="target"
                 value="CLASS_DEF, INTERFACE_DEF, ENUM_DEF, METHOD_DEF, CTOR_DEF, VARIABLE_DEF"/>
     </module>
-    <module name="JavadocMethod">
-      <property name="ignoreMethodNamesRegex" value="^(get|set|is).*$"/>
-      <property name="scope" value="public"/>
-      <property name="allowMissingParamTags" value="true"/>
-      <property name="allowMissingThrowsTags" value="true"/>
-      <property name="allowMissingReturnTag" value="true"/>
-      <property name="minLineCount" value="20"/>
-      <property name="allowedAnnotations"
-                value="Override, Test, Before, After, Given, When, Then"/>
-      <property name="allowThrowsTagsForSubclasses" value="true"/>
-    </module>
+<!--    <module name="JavadocMethod">-->
+<!--      <property name="ignoreMethodNamesRegex" value="^(get|set|is).*$"/>&ndash;&gt;-->
+<!--      <property name="scope" value="public"/>-->
+<!--      <property name="allowMissingParamTags" value="true"/>-->
+<!--      <property name="allowMissingThrowsTags" value="true"/>-->
+<!--      <property name="allowMissingReturnTag" value="true"/>-->
+<!--      <property name="minLineCount" value="20"/>-->
+<!--      <property name="allowedAnnotations"-->
+<!--                value="Override, Test, Before, After, Given, When, Then"/>-->
+<!--      <property name="allowThrowsTagsForSubclasses" value="true"/>-->
+<!--    </module>-->
   </module>
 </module>

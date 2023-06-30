@@ -692,6 +692,13 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
+    @When("I link Alert to current Case in Related Alerts tab on Case Details Page")
+    public void iLinkAlertToCurrentCaseInRelatedAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillStatusFilter("New");
+        caseDetailsPage.selectFirstAvailableAlertInRelatedAlertTab();
+    }
+
     @Then("I assert that Case Reason value is: \"(.*)\"$")
     public void iAssertThatCaseReasonValueIs(String caseReasonValue) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();

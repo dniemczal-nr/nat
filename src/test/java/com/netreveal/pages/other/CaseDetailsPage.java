@@ -16,6 +16,8 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
+import static org.openqa.selenium.Keys.ENTER;
+
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
         return new CaseDetailsPage().get();
@@ -688,6 +690,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void selectFirstAvailableAlertInRelatedAlertTab() {
         waits.waitForElementToBeClickableAndClick(firstAlert);
+    }
+
+    public void fillStatusFilter(String status) {
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath(
+                "//td[contains(@id, 'AlertStatus')]//button")));
+        WebElement element = driver.findElement(By.xpath("//td[contains(@id, 'AlertStatus')]//input"));
+        element.sendKeys(status);
+        element.sendKeys(ENTER);
+        waits.waitForProcessingToFinish(processingTable);
     }
 
     public void selectCaseAction(String action) {

@@ -18,6 +18,7 @@ public class AllAlerts {
     private String assignmentStatus;
     private String typeSubTypeFilter;
     private String statusFilter;
+    private String createdBetweenFrom;
 
     public void setValues(String field, String value) {
         switch (field) {
@@ -72,6 +73,9 @@ public class AllAlerts {
             case "Status Filter":
                 statusFilter = value;
                 break;
+            case "Created Between/From":
+                createdBetweenFrom = value;
+                break;
             default:
                 break;
         }
@@ -91,6 +95,10 @@ public class AllAlerts {
 
     public String getDateFrom() {
         return dateFrom;
+    }
+
+    public String getCreatedBetweenFrom() {
+        return createdBetweenFrom;
     }
 
     public String getAssignedTo() {

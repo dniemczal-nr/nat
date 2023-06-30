@@ -221,10 +221,22 @@ public class GroupWorkStepDefs {
         allAlertsPage.selectFirstAvailableAlert();
     }
 
+    @When("^I will remember First Available Alert Id on All Alerts Page$")
+    public void iwillRememberFirstAvailableAlertIdOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.getFirstAvailableAlertId();
+    }
+
     @When("^I select the first not locked alert on All Alerts Page$")
     public void iSelectTheFirstNotLockedAlertOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.openFirstNotLockedAlert();
+    }
+
+    @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
+    public void iFilterResultsByColumnWithValueOnCplRequestsScreen(String columnName, String filterValue) {
+        Utils utils = new Utils();
+        utils.filterResultsByColumnAndValue(columnName, filterValue);
     }
 
     @When("^I am searching for alerts in status \"(.*)\", and type \"(.*)\" on All Alerts Page$")
@@ -353,6 +365,31 @@ public class GroupWorkStepDefs {
     public void iAssertThatAlertStatusIs(String status) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isCorrectStatusPresent(status)).isTrue();
+    }
+
+    @When("I select key action {string} on CDD Alert Details Page")
+    public void iSelectKeyActionOnCDDAlertDetailsPage(String keyAction) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.makeSureThatAlertDetailsAreDisplayed();
+        alertDetailsManualPage.selectKeyActionCDD(keyAction);
+    }
+
+    @When("I continue linking to new Case action with action on save {string} on CDD Alert Details Page")
+    public void iContinueLinkingToNewCaseActionWithActionOnSaveOnCddAlertDetailsPage(String actionOnSave) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.chooseActionOnSave(actionOnSave);
+        alertDetailsManualPage.clickSave();
+        alertDetailsManualPage.fillCaseNameField();
+        alertDetailsManualPage.fillDescriptionFieldCdd();
+        alertDetailsManualPage.fillDueDateWithTodayDate();
+        alertDetailsManualPage.clickSave();
+    }
+
+    @When("I continue last action by clicking Save on Alert Details Page")
+    public void iContinueLastActionByClickingSaveOnAlertDetailsPage() {
+        alertDetailsManualPage.fillCommentField();
+        alertDetailsManualPage.clickSave();
     }
 
     @Then("^I assert that I am not able to select key action type: \"(.*)\" for Alert$")
@@ -523,6 +560,18 @@ public class GroupWorkStepDefs {
     public void iNavigateToTabOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.navigateToTab(tabName);
+    }
+
+    @When("^I navigate to Alert Management on Alert Details Page$")
+    public void iNavigateToAlertManagementOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnAlertManagementTabPage();
+    }
+
+    @When("^I navigate to linked Case on Alert Details Page$")
+    public void iNavigateToLinkedCaseOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.clickOnLinkedCase();
     }
 
     @When("^I navigate to \"(.*)\" tab on Alert Details screen on Alert Details Page$")
@@ -2142,5 +2191,92 @@ public class GroupWorkStepDefs {
     public void iUseKeyMassActionOnAllDetailsPage(String action) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectMassKeyAction(action);
+    }
+
+    @When("I click on Assign To Me link on the All Alerts Page")
+    public void iClickOnAssignToMeButtonOnTheAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectAssignToMeLink();
+    }
+
+    @Then("I assert that I am on the Watch List Manager screen on All Alerts Page")
+    public void iAssertThatIAmOnTheWatchListManagerScreenOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.assertThatIAmOnWatchListManagerScreen()).isTrue();
+    }
+
+    @When("I go to the the Audit Log on Alert Details Page")
+    public void iGoToTheTheAuditLogOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.goToAuditLogPage();
+    }
+
+    @Then("I assert that Audit log contains the following data on the Alert Details Page:")
+    public void iAssertThatAuditLogContainsTheFollowingDataOnTheAlertDetailsPage(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsManualPage
+                .getActionFromAuditLog());
+        assertThat(list.get(0).get("Status Before")).isEqualTo(alertDetailsManualPage
+                .getStatusBeforeFromAuditLog());
+        assertThat(list.get(0).get("Status After")).isEqualTo(alertDetailsManualPage
+                .getStatusAfterFromAuditLog());
+        assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsManualPage
+                .getAuditReasonFromLog());
+    }
+
+    @When("I search and select for {string} user in group on the Search EIM User Page")
+    public void iSearchForUserInGroupOnTheSearchEIMUserPage(String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.searchForUserToAssignTo(user);
+    }
+
+    @When("I add and save comment on the Reason and Comment page")
+    public void iAddAndSaveCommentOnTheReasonAndCommentPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.leaveAndSaveComment();
+    }
+
+    @When("I select Audit button on the CDD Alert Details screen")
+    public void iSelectAuditButtonOnTheCDDAlertDetailsScreen() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.selectAuditButton();
+    }
+
+    @Then("I filter the result by {string} status on All Alerts Page")
+    public void iFilterTheResultBySelectingStatusOnAllAlertsPage(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.filterByStatus(status);
+    }
+
+    @When("I add and save comment on the Reason and Comment page staying on the current Alert")
+    public void iAddAndSaveCommentOnTheReasonAndCommentPageStayingOnTheCurrentAlert() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
+    }
+
+    @When("I select the first not locked CDD Alert on the All Alerts Page")
+    public void iSelectTheFirstNotLockedCDDAlertOnTheAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectFirstNotLockedCddAlert();
+    }
+
+    @Then("I assert that first alert status is {string} on the All Alerts Page")
+    public void iAssertThatFirstAlertStatusIsOnTheAllAlertsPage(String status) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        assertThat(allAlertsPage.assertThatFirstAlertStatus(status)).isTrue();
+    }
+
+    @Then("I select first checkbox on CDD All Alerts Page")
+    public void iSelectFirstCheckboxOnCDDAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.selectTheFirstCddCheckbox();
+    }
+
+    @Then("I assign alert to {string} using Mass Action Assign on the CDD All Alerts Page")
+    public void iAssignAlertToUsingMassActionAssignOnTheCDDAllAlertsPage(String user) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.assignUserMassActionCDD(user);
     }
 }

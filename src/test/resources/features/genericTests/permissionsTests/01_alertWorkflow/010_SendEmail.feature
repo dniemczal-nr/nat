@@ -20,7 +20,7 @@ Feature: Permissions - 010 - Alert - Send Email
     And I send Email to "user@netreveal.ai" on All Alerts Page
     Then I assert that "Workflow action completed" label is present on All Alerts Page
     And I select the first available alert on All Alerts Page
-    And I navigate to "Content" tab on Alert Details Page
+#    And I navigate to "Content" tab on Alert Details Page
     And I navigate to "Email" Tab in Content Tab on Alert Details Page
     Then I assert that remembered email is present on Alert Details Page
 

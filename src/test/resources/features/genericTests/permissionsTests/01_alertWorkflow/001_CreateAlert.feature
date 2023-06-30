@@ -18,5 +18,5 @@ Feature: Permissions - 001 - Alert - Create Alert
     And I fill description: "An alert description" and score: "1"
     Then I see successfully created or assigned Manual Alert with alert ID, status: "<status>" and description on Manual Alert Details screen
     Examples:
-      | user                 | status              |
-      | admin                | Confirmed           |
+      | user  | status |
+      | admin | Triage |
