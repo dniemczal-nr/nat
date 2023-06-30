@@ -27,6 +27,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
@@ -889,6 +890,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(label);
+    }
+
+    @Then("^I see success notification")
+    public void iSeeSuccessNotification() {
+        String path = "//div[contains(@class, 'notification success')]";
+        assertWithMessage("ERROR: Success notification is not visible")
+                .that(utils.isElementPresent(By.xpath(path))).isTrue();
     }
 
     @Then("^I see section with name: \"([^\"]*)\"$")
