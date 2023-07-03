@@ -13,12 +13,12 @@ Feature: [BAU][P2] Domains Search Details
     And I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I select View with name: "Generic"
+    And I maximize Search My Alerts section
     And I click button with label: "Clear"
     And I enter value: "* " to text field: "ALERT_IDENTIFIER"
     And I select value: "AML - Employee" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
-    And I see value: "AML - Employee" in field: " DOMAIN_NAME" in row: "1" in section name: "My Alerts"
-    And I logout from application
+    Then I see value: "AML - Employee" in field: " DOMAIN_NAME" in row: "1" in section name: "My Alerts"
 
   @DNBES-13
   Scenario: [DNBES-13] AML - Employee in All Alerts Screen
@@ -41,11 +41,11 @@ Feature: [BAU][P2] Domains Search Details
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom"
     And I select menu option: "My Work->My Cases->My Active Cases" to call screen
+    And I maximise section: "Search My Cases"
     And I click button with label: "Clear"
     And I select value: "AML - Employee" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
-    And I see value: "AML - Employee" in column: " DOMAIN_CODE" in row: "1" in section name: "My Cases"
-    And I logout from application
+    Then I see value: "AML - Employee" in column: " DOMAIN_CODE" in row: "1" in section name: "My Cases"
 
   @DNBES-13
   Scenario: [DNBES-13] AML - Employee in All Cases Screen

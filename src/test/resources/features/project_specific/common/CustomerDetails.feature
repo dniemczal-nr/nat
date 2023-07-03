@@ -148,7 +148,7 @@ Feature: [BASE][P1] Customer Details Screen
     Then I see value: "[cell_CDD_AssignedRiskLevel_1]" in field: "cell_DNB_CDD_AlertBO_CDDRisk_OnSearchCustScore" in row: "1" in section name: "CDD Score History"
     And I see value: "[cell_CDD_RiskSource]" in field: "cell_DNB_CDD_RiskSource_OnSearchCustScore" in row: "1" in section name: "CDD Score History"
     #Customer Details > Main KYC/CDD Risk Factors
-    And I click on link with text: "PATRICK CHIMANASA"
+    And I click on link with text: "PATRICK CHINAMASA"
     And I click on tab with label: "Summary"
     And I click icon button with hint: "CDD Risk" in section with name: "Main KYC/CDD Risk Factors"
     Then I see value: "[cell_CDD_RiskSource]" in field: "RISK_SOURCE" in popup section

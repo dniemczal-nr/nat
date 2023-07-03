@@ -54,22 +54,21 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I select value: "<status>" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link To New Case"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Link To New Case"
     And I store value in field: "CASE_NAME"
     And I enter value: "test" to text field: "CASE_NARRATIVE"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    And I see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I see value: "[CASE_NAME]" in field: "CASE_NAME"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
-    When I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
+    When I clear step specific jiras
+    And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I select tab: "Case Details" in Assemble and View Case Information menu
-    Then I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
-    Then I logout from application
+    But I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
 
     Examples:
       | domain                    | status |

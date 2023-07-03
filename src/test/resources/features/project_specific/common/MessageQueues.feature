@@ -1,5 +1,5 @@
 @JMS
-@common
+#@common
 @P2
 Feature: [JMS][DNBPLATMIG-3396] Message response queues
 

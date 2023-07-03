@@ -55,15 +55,15 @@ Feature: [BAU][P2] Case Screen Details
     And I logout from application
 
   @DNBES-15
-  @DNBES-51
-  Scenario: [DNBES-15][DNBES-51] The Accounts should have tick boxes before the Account ID (Link to existing Case)
+    @DNBES-51
+  Scenario Outline: [DNBES-15][DNBES-51] The Accounts should have tick boxes before the Account ID (Link to existing Case)
     When I log into application by login: "admin" and password: "password"
-    And I create new Case from Home Page by toolbar button with caseNarrative: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+    And I create new Case from Customer: "<custID>" by toolbar button with caseNarrative, type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
     And I select menu option: "Back Office->Accounts" to call screen
     And I click button with label: "Clear"
 #    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
-    And I enter value: "26801050000" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I enter value: "<custID>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Accounts"
     And I store value in field: "ACCOUNT_NAME" in row: "1" in section name: "Matching Accounts"
@@ -75,35 +75,38 @@ Feature: [BAU][P2] Case Screen Details
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     And I see success containing message: "Workflow action completed."
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
-    And I see value: "[ACCOUNT_NAME]" in field: " ACCOUNT_NAME" in row: "1" in section: "Accounts"
+    Then I see value: "[ACCOUNT_NAME]" in field: " ACCOUNT_NAME" in row: "1" in section: "Accounts"
 #    And I see value: "[ACCOUNT_SOURCE_REF_ID]" in field: " ACCOUNT_SOURCE_REF_ID" in row: "2" in section: "Accounts"
     And I see value: "Showing 1 to 2 records" in field: "dataTables_info"
-    And I logout from application
+
+    Examples:
+      | custID      |
+      | 26801050000 |
 
   @DNBES-15
-  @DNBES-51
-  Scenario: [DNBES-15][DNBES-51] The Accounts should have tick boxes before the Account ID (Link to current Case)
+    @DNBES-51
+  Scenario Outline: [DNBES-15][DNBES-51] The Accounts should have tick boxes before the Account ID (Link to current Case)
     When I log into application by login: "admin" and password: "password"
-    And I create new Case from Home Page by toolbar button with caseNarrative: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+    And I create new Case from Customer: "<custID>" by toolbar button with caseNarrative, type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
-    And I select menu option: "Group Work->All Cases" to call screen
-    And I enter value: "[CASE_NAME]" to text field: "CASE_IDENTIFIER"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     And I select menu option: "Back Office->Accounts" to call screen
 #    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
-    And I enter value: "26801050000" to text field: "CUSTOMER_SOURCE_REF_ID"
+    And I enter value: "<custID>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Accounts"
     And I store value in field: "ACCOUNT_NAME" in row: "1" in section name: "Matching Accounts"
     And I click on select check box in row: "2" in section name: "Matching Accounts"
     And I store value in field: "ACCOUNT_SOURCE_REF_ID" in row: "2" in section name: "Matching Accounts"
     And I click icon button with hint: "Link selected account(s) to the current case"
-    And I see success containing message: "Workflow action completed."
-    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
-    And I see value: "[ACCOUNT_NAME]" in field: " ACCOUNT_NAME" in row: "1" in section: "Accounts"
+    Then I see success containing message: "Workflow action completed."
+    When I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    Then I see value: "[ACCOUNT_NAME]" in field: " ACCOUNT_NAME" in row: "1" in section: "Accounts"
 #    And I see value: "[ACCOUNT_SOURCE_REF_ID]" in field: " ACCOUNT_SOURCE_REF_ID" in row: "2" in section: "Accounts"
     And I logout from application
+
+    Examples:
+      | custID      |
+      | 26801050000 |
 
 
   @DNBES-15
@@ -195,7 +198,7 @@ Feature: [BAU][P2] Case Screen Details
     And I logout from application
 
   @DNBES-286
-    @DNBPLATMIG-3338
+  @DNBPLATMIG-3338
   Scenario: [AC S4][DNBES-286][DNBPLATMIG-3338] Extend character limit to external comment section
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"

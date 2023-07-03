@@ -23,19 +23,30 @@ Feature: [BAU][P2] Case Dashboard
 #    Then I am on login page
 
   @DNBES-16
-  @DNBES-224
-  Scenario: [DNBES-16][DNBES-224] Extended date range on case dashboard
+    @DNBES-224
+  Scenario Outline: [DNBES-16][DNBES-224] Extended date range on case dashboard
     When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Other"
-    And I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
+    And I click button with label: "Change Reported By"
+    And I enter value: "<branchID>" to text field: "DNB_REPORTING_BRANCH"
+    And I click button with label: "Save"
+    Then I see following values in field
+      | VALUE        | FIELD NAME                                             |
+      | <branchID>   | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID    |
+      | <branchName> | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID    |
+      | Internal     | pairRight fieldspan_DNB_AML_Case_ReportingExternalInst |
+    When I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I select current date to
     And I select value: "OTHR Other" from tokenized list with name: "CasesDashboardOrgunitId"
     And I click button with label: "Search"
     And I click element with label: "List View"
-    And I see following values in table in section with following name
-      | VALUE    | FIELD NAME                  | ROW NUMBER | SECTION NAME |
-      | Internal | DNB_REPORTING_EXTERNAL_INST | 1          | List View    |
-      | 000018   | DNB_REPORTING_BRANCH_ID     | 1          | List View    |
-    And I logout from application
+    Then I see following values in table in section with following name
+      | VALUE      | FIELD NAME                  | ROW NUMBER | SECTION NAME |
+      | Internal   | DNB_REPORTING_EXTERNAL_INST | 1          | List View    |
+      | <branchID> | DNB_REPORTING_BRANCH_ID     | 1          | List View    |
+
+    Examples:
+      | branchID | branchName  |
+      | 000018   | BRANCH 0018 |
 
   @DNBES-190
   Scenario: [DNBES-190] Search functionality on Altinn Accepted Timestamp in case dashboard
