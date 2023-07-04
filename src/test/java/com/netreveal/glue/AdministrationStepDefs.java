@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 
 import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
 import com.netreveal.pages.menuItems.administration.configManagement.ImportConfigurationPage;
+import com.netreveal.pages.menuItems.administration.queuingAndRouting.QueueDefinitionPage;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import com.util.Config;
@@ -16,6 +17,7 @@ import io.cucumber.java.en.When;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -30,6 +32,7 @@ public class AdministrationStepDefs {
     private UsersPage usersPage;
     private ImportConfigurationPage importConfigurationPage;
     private JobSchedulesPage jobSchedulesPage;
+    private QueueDefinitionPage queueDefinitionPage;
 
     @When("I search group {string} on Groups Page")
     public void iSearchGroupOnGroupPage(String expectedGroupName) {
@@ -112,5 +115,15 @@ public class AdministrationStepDefs {
     public void iClickOnImportButtonOnImportConfigurationPage() {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         importConfigurationPage.clickOnImportButton();
+    }
+
+    //EXEMPLARY USAGE:
+    //| FIELD               | ASCENDING-DESCENDING | ORDER |
+    //| CurrencyCutOffScore | Ascending            | 1     |
+    //| TxnAmount           | Descending           | 2     |
+    @When("^I validate Define Sort Order Table on Queue Definition Page$")
+    public void iValidateDefineSortOrderTableOnQueueDefinitionPage(List<Map<String, String>> valueList) {
+        queueDefinitionPage = QueueDefinitionPage.initQueueDefinitionPage();
+        queueDefinitionPage.validationOfDefineSortOrderTable(valueList);
     }
 }
