@@ -12,6 +12,7 @@ import java.io.*;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.*;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -66,7 +67,7 @@ public class TestDataHandler {
         }
     }
 
-    
+
     public LinkedHashMap<String, LinkedHashMap<String, String>> mapSpecFileColumnNamesWithTestFileData(
             EntityType entityType,
             String fileName) {
@@ -131,7 +132,7 @@ public class TestDataHandler {
         return new File(entityType.getDefaultTestFilesPath() + "/" + fileName);
     }
 
-    
+
     public void renameTestFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName + ".txt";
         String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName + ".txt";
@@ -141,12 +142,12 @@ public class TestDataHandler {
         }
     }
 
-    
     public void copyFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
         String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName;
         try {
-            Files.copy(new File(fullInputPath).toPath(), new File(fullOutputPath).toPath());
+            Files.copy(new File(fullInputPath).toPath(), new File(fullOutputPath).toPath(),
+                    StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -294,7 +295,7 @@ public class TestDataHandler {
     }
 
     public List<String> isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
-                                                                Map<String, Map<String, String>> realResult) {
+                                                                     Map<String, Map<String, String>> realResult) {
         boolean finalResult = true;
         String finalMessage = "";
         for (Map.Entry<String, Map<String, String>> entryOfExpectedResult : expectedResult.entrySet()) {
@@ -496,7 +497,7 @@ public class TestDataHandler {
             throw new RuntimeException(e);
         }
     }
-    
+
     public boolean haveTxtFilesSameContent(File file1, File file2) {
         return readLocalFile(file1.getPath()).equals(readLocalFile(file2.getPath()));
     }
@@ -538,27 +539,27 @@ public class TestDataHandler {
                         + alertFromDb.getSubjectId() + " =========";
                 if (!phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName())) {
                     finalMessage = finalMessage + "\n<<< subject_name in DB is: \"" + alertFromDb.getSubjectName()
-                            + "\" BUT should be: \"" + phantomAlertToCompare.getSubjectName() + "\" >>>";
+                            + "\"\n BUT should be:\n \"" + phantomAlertToCompare.getSubjectName() + "\" >>>";
                 }
                 if (!phantomAlertToCompare.getMatchScore().equals(alertFromDb.getMatchScore())) {
                     finalMessage = finalMessage + "\n<<< match_score in DB is: \"" + alertFromDb.getMatchScore()
-                            + "\" BUT should be: \"" + phantomAlertToCompare.getMatchScore() + "\" >>>";
+                            + "\"\n BUT should be:\n \"" + phantomAlertToCompare.getMatchScore() + "\" >>>";
                 }
                 if (!phantomAlertToCompare.getListName().equals(alertFromDb.getListName())) {
                     finalMessage = finalMessage + "\n<<< list_name in DB is: \"" + alertFromDb.getListName()
-                            + "\" BUT should be: \"" + phantomAlertToCompare.getListName() + "\" >>>";
+                            + "\"\n BUT should be:\n \"" + phantomAlertToCompare.getListName() + "\" >>>";
                 }
                 if (!phantomAlertToCompare.getCheckName().equals(alertFromDb.getCheckName())) {
                     finalMessage = finalMessage + "\n<<< check_name in DB is: \"" + alertFromDb.getCheckName()
-                            + "\" BUT should be: \"" + phantomAlertToCompare.getCheckName() + "\" >>>";
+                            + "\"\n BUT should be:\n \"" + phantomAlertToCompare.getCheckName() + "\" >>>";
                 }
                 if (!phantomAlertToCompare.getAllMatchData().equals(alertFromDb.getAllMatchData())) {
                     finalMessage = finalMessage + "\n<<< all_match_data in DB is: \"" + alertFromDb.getAllMatchData()
-                            + "\" BUT should be: \"" + phantomAlertToCompare.getAllMatchData() + "\" >>>";
+                            + "\"\n BUT should be:\n \"" + phantomAlertToCompare.getAllMatchData() + "\" >>>";
                 }
                 if (!phantomAlertToCompare.getSourceSystem().equals(alertFromDb.getSourceSystem())) {
                     finalMessage = finalMessage + "\n<<< source_system in DB is: \"" + alertFromDb.getSourceSystem()
-                            + "\" BUT should be: \"" + phantomAlertToCompare.getSourceSystem() + "\" >>>";
+                            + "\"\n BUT should be: \n\"" + phantomAlertToCompare.getSourceSystem() + "\" >>>";
                 }
             }
         }

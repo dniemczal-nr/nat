@@ -18,10 +18,10 @@ public class SshStepDefs {
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
 
-    private String username = Config.getBatchServerUserName();
-    private String host = Config.getBatchServerHost();
-    private int port = Integer.parseInt(Config.getBatchServerPort());
-    private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath();
+    private String username = Config.getBatchServerUserName(1);
+    private String host = Config.getBatchServerHost(1);
+    private int port = Integer.parseInt(Config.getBatchServerPort(1));
+    private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath(1);
 
     /**
      * It sends ssh command to certain host
