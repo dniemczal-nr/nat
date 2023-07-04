@@ -27,6 +27,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
@@ -891,6 +892,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(label);
     }
 
+    @Then("^I see success notification")
+    public void iSeeSuccessNotification() {
+        String path = "//div[contains(@class, 'notification success')]";
+        assertWithMessage("ERROR: Success notification is not visible")
+                .that(utils.isElementPresent(By.xpath(path))).isTrue();
+    }
+
     @Then("^I see section with name: \"([^\"]*)\"$")
     public void iSeeSectionithLabelAndCounter(String sectionName) throws Throwable {
         String counter = "";
@@ -986,7 +994,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "']//a[contains(text(),'" + value + "')] | .//div[@class='"
                 + fieldName + "']//b[contains(text(),'" + value + "')] | .//tbody//tr/td[@class='"
                 + fieldName + "']//a[contains(text(),'" + value + "')] | //a[@id='"
-                + fieldName + "' and contains(text(),'" + value + "')]" ;
+                + fieldName + "' and contains(text(),'" + value + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
@@ -2325,7 +2333,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("I \"(.*)\" link with title: \"(.*)\"$")
-    public void iLinkWithTitle(String title, String fieldText ) {
+    public void iLinkWithTitle(String title, String fieldText) {
         if (fieldText.equals("see")) {
             By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
             waits.waitForElementVisibility(elementXpath);
@@ -2337,14 +2345,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("I click link with title: \"(.*)\"$")
+    public void iLinkClickWithTitle(String title) {
+        By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {
         String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
-                        + text.replaceAll("\\s+","") + "')]";
+                + text.replaceAll("\\s+", "") + "')]";
         boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
         if (isSectionOpened) {
             String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
-                    + text.replaceAll("\\s+","") + "')]";
+                    + text.replaceAll("\\s+", "") + "')]";
             driver.findElement(By.xpath(collapsed)).click();
         }
     }
