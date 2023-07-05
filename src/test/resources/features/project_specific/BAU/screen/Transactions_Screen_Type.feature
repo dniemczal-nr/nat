@@ -71,30 +71,37 @@ Feature: [BAU][P2] Transaction Type
     And I logout from application
 
   @DNBPLATMIG-2942
-  Scenario: [AC S1][DNBPLATMIG-2942] Check Filtering for 'Instrument' field in the Transaction tab in Customer Screen
+  Scenario Outline: [AC S1][DNBPLATMIG-2942] Check Filtering for 'Instrument' field in the Transaction tab in Customer Screen
 #    And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_ID_WITH_TRA" having "COUNT(TXN_ID) > 3"
-    When I go to Customer with id: "20601050000"
+    When I go to Customer with id: "<custID>"
     And I click element with label: "Transactions"
     And I click button with label: "Clear"
-    When I select value: "CASH" from tokenized list with name: "EIM_TxnSearchInstrument_tokenised_dropdown_EIM_CustTransSearchPersonal"
+    # No filter
+    And I enter value: "* " to text field: "SOURCE_TXN_NUM"
+    And I enter value: "01/01/2000" to text field: "TRANSACTION_DATE_FROM"
     And I click button with label: "Search"
-    And I enter value: "CASH" to filter field: "Instrument"
+    Then I see at least: "3" rows in section name: "List View"
+    # 1 Instrument
+    When I select value: "<firstInstrument>" from tokenized list with name: "EIM_TxnSearchInstrument_tokenised_dropdown_EIM_CustTransSearchPersonal"
+    And I click button with label: "Search"
+    And I enter value: "<firstInstrument>" to filter field: "Instrument"
     Then I see at least: "1" rows in section name: "List View"
-    And I clear filters on interactive section
-    And I enter value: "OTHER" to filter field: "Instrument"
+    When I clear filters on interactive section
+    And I enter value: "<secondInstrument>" to filter field: "Instrument"
     Then I see no rows in section name: "List View"
-    And I clear filters on interactive section
-    And I enter value: "CASH" to filter field: "Instrument"
-    Then I see at least: "1" rows in section name: "List View"
-    And I click button with label: "Clear"
-    And I select value: "OTHER" from tokenized list with name: "EIM_TxnSearchInstrument_tokenised_dropdown_EIM_CustTransSearchPersonal"
+    When I clear filters on interactive section
+    # 2 Instruments
+    And I select value: "<secondInstrument>" from tokenized list with name: "EIM_TxnSearchInstrument_tokenised_dropdown_EIM_CustTransSearchPersonal"
     And I click button with label: "Search"
-    And I enter value: "OTHER" to filter field: "Instrument"
-    And I see at least: "1" rows in section name: "List View"
-    And I clear filters on interactive section
-    And I enter value: "CASH" to filter field: "Instrument"
-    And I see no rows in section name: "List View"
-    And I logout from application
+    And I enter value: "<secondInstrument>" to filter field: "Instrument"
+    Then I see at least: "1" rows in section name: "List View"
+    When I clear filters on interactive section
+    And I enter value: "<firstInstrument>" to filter field: "Instrument"
+    Then I see at least: "1" rows in section name: "List View"
+
+    Examples:
+      | custID      | firstInstrument | secondInstrument |
+      | 18301050000 | CARD            | Not Available    |
 
   @DNBES-274
   Scenario: [DNBES-274] Show account list before account summary on the customer details page

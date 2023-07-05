@@ -9,73 +9,64 @@ Feature: [BAU][P2] Search Screen Details
     And I log into application by login: "admin" and password: "password"
 
   @DNBES-226
-  Scenario: [DNBES-226] Change standard date for My Active Alerts
-    When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+  Scenario Outline: [DNBES-226] Change standard date for <menuOption>
+    When I select menu option: "<menuOption>" to call screen
     And I select View with name: "Generic"
-    And I select value: "DATE_TIME_12" from "SELECT_CURRENT_DATE_MINUS_ONE_YEAR" where "1=1"
-    And I see value: "[DATE_TIME_12]" in text field: "CREATION_TIMESTAMP_FROM"
-    And I logout from application
+    And I maximise section: "<section>"
+    And I select value: "TO_CHAR(ADD_MONTHS(SYSDATE,-<periodOfTime>),'MM/DD/YYYY')" from "DUAL" where "1=1"
+    Then I see value: "[TO_CHAR(ADD_MONTHS(SYSDATE,-<periodOfTime>),'MM/DD/YYYY')]" in text field: "CREATION_TIMESTAMP_FROM"
+
+    Examples:
+      | menuOption                           | section           | periodOfTime |
+      | My Work->My Alerts->My Active Alerts | Search My Alerts  | 12           |
+      | Group Work->All Alerts               | Search for Alerts | 1            |
 
   @DNBES-226
-  Scenario: [DNBES-22] Change standard date for My Active Cases
-    When I select menu option: "My Work->My Cases->My Active Cases" to call screen
-    And I select value: "DATE_TIME_12" from "SELECT_CURRENT_DATE_MINUS_ONE_YEAR" where "1=1"
-    And I see value: "[DATE_TIME_12]" in text field: "CREATION_TIMESTAMP_FROM"
-    And I logout from application
+  Scenario Outline: [DNBES-22] Change standard date for <menuOption>
+    When I select menu option: "<menuOption>" to call screen
+    And I maximise section: "<section>"
+    And I select value: "TO_CHAR(ADD_MONTHS(SYSDATE,-<periodOfTime>),'MM/DD/YYYY')" from "DUAL" where "1=1"
+    Then I see value: "[TO_CHAR(ADD_MONTHS(SYSDATE,-<periodOfTime>),'MM/DD/YYYY')]" in text field: "<textField>"
 
-  @DNBES-226
-  Scenario: [DNBES-226] Change standard date for All Alerts search screen
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I select value: "DATE_TIME_1" from "SELECT_CURRENT_DATE_MINUS_ONE_MONTH" where "1=1"
-    Then I see value: "[DATE_TIME_1]" in text field: "CREATION_TIMESTAMP_FROM"
-    And I logout from application
-
-  @DNBES-226
-  Scenario: [DNBES-226] Change standard date for Alerts Dashboard search screen
-    When I select menu option: "Dashboards->Alerts dashboards->Alerts Dashboard" to call screen
-    And I select value: "DATE_TIME_1" from "SELECT_CURRENT_DATE_MINUS_ONE_MONTH" where "1=1"
-    Then I see value: "[DATE_TIME_1]" in text field: "WW_CREATION_TIMESTAMP_FROM"
-    And I logout from application
+    Examples:
+      | menuOption                                      | section           | periodOfTime | textField                  |
+      | My Work->My Cases->My Active Cases              | Search My Cases   | 12           | CREATION_TIMESTAMP_FROM    |
+      | Dashboards->Alerts dashboards->Alerts Dashboard | Search for Alerts | 1            | WW_CREATION_TIMESTAMP_FROM |
 
   @DNBES-252
-  Scenario: [DNBES-252] Add new domain in searching screen for My Active Alerts
-    When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+  Scenario Outline: [DNBES-252] Add new domain in searching screen for <menuOption>
+    When I select menu option: "<menuOption>" to call screen
+    And I maximise section: "<section>"
     Then I see value: "AML - External Employee" in dropdown list with name: "DOMAIN_ID"
-    And I logout from application
+
+    Examples:
+      | menuOption                           | section          |
+      | My Work->My Alerts->My Active Alerts | Search My Alerts |
+      | My Work->My Cases->My Active Cases   | Search My Cases  |
 
   @DNBES-252
-  Scenario: [DNBES-252] Add new domain in searching screen for My Active Cases
-    When I select menu option: "My Work->My Cases->My Active Cases" to call screen
-    Then I see value: "AML - External Employee" in dropdown list with name: "DOMAIN_ID"
-    And I logout from application
-
-
-  @DNBES-252
-  Scenario: [DNBES-252] Add new domain in searching screen for All Alerts search screen
-    When I select menu option: "Group Work->All Alerts" to call screen
+  Scenario Outline: [DNBES-252] Add new domain in searching screen for <menuOption>
+    When I select menu option: "<menuOption>" to call screen
+    And I maximise section: "<section>"
     And I open section with text: "Supplementary Attributes" if it is not opened
     Then I see value: "AML - External Employee" in dropdown list with name: "DOMAIN_ID"
-    And I logout from application
 
-  @DNBES-252
-  Scenario: [DNBES-252] Add new domain in searching screen for All Cases search screen
-    When I select menu option: "Group Work->All Cases" to call screen
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    Then I see value: "AML - External Employee" in dropdown list with name: "DOMAIN_ID"
-    And I logout from application
+    Examples:
+      | menuOption             | section           |
+      | Group Work->All Alerts | Search for Alerts |
+      | Group Work->All Cases  | Search for Cases  |
 
   @DNBES-252
   Scenario: [DNBES-252] Add new domain in searching screen for Alerts Dashboard search screen
     When I select menu option: "Dashboards->Alerts dashboards->Alerts Dashboard" to call screen
+    And I maximise section: "Search for Alerts"
     And I open section with text: "Alert Attributes" if it is not opened
     And I select value: "AML - External Employee" from tokenized list with name: "EIM__AlertsDashboardTypeSubType_tokenised_dropdown_EIM_AlertsDashboardSearch_select_tokenised_chosen"
-    And I logout from application
 
   @DNBES-252
   Scenario: [DNBES-252] Add new domain in searching screen for Cases Dashboard search screen
     When I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
+    And I maximise section: "Search for Cases"
     And I select value: "AML - External Employee" from tokenized list with name: "DNB_EIM__CasesDashboardDomain_tokenised_dropdown_DNB_EIM_CasesDashboardSearch_select_tokenised_chosen"
     Then I see value: "AML - External Employee" in dropdown list with name: "DOMAIN_ID"
-    And I logout from application
 

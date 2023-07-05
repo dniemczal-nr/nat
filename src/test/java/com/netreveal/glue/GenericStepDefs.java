@@ -4053,9 +4053,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @And("^I maximise section: \"([^\"]*)\"$")
     public void iMaximiseSection(String sectionName) throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
-        if (section.findElement(By.className("minMaxButton")).getAttribute("title").contains("Minimise")) {
-            section.findElement(By.className("minMaxButton")).click();
-            iWaitHereForSeconds("3");
+        if (sectionName.contains("My")) {
+            if (section.findElement(By.className("minMaxButton")).getAttribute("title").contains("Minimise")) {
+                section.findElement(By.className("minMaxButton")).click();
+                iWaitHereForSeconds("3");
+            }
+        } else {
+            if (section.findElement(By.className("minMaxButton")).getAttribute("title").contains("Maximise")) {
+                section.findElement(By.className("minMaxButton")).click();
+                iWaitHereForSeconds("3");
+            }
         }
     }
 

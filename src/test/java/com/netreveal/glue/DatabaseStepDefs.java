@@ -116,6 +116,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
     public void iSelectValueFromWhere(String value, String queryName, String stepCondition)
             throws Throwable, SQLException, IOException {
         String sql = "SELECT " + value + " FROM " + queryName + " WHERE " + stepCondition;
+        final String count = "SELECT COUNT(*) FROM (" + sql + ")";
 
         //Create Statement Object
         String stmCondition = "";
@@ -126,8 +127,14 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         PreparedStatement stm = DatabaseConnection.connection
                 .prepareStatement(Queries.getQuery(queryName) + stmCondition);
 
+        //Counting cells returned in query and storing value in variable cellsNum
+        ResultSet rsCount = stm.executeQuery(count);
+        assertThat(rsCount.next()).isTrue();
+        utils.putVariable("cellsNum", rsCount.getString("COUNT(*)"));
+
         // Execute the SQL Query. Store results in ResultSet
-        ResultSet rs = stm.executeQuery(sql);
+        final ResultSet rs = stm.executeQuery(sql);
+
 
         // Search for index of the requested column
         int columnNo;
@@ -144,22 +151,27 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         // Check if query returns any data
         assertThat(rs.next()).isTrue();
 
-        //printing results on console and putting them into variable
-        int columnsNumber = rsmd.getColumnCount();
-        while (rs.next()) {
-            for (int i = 1; i <= columnsNumber; i++) {
-                if (i > 1) {
-                    System.out.print(",  ");
+        //if there is only one cell, loop while(rs.next()) is not executing
+        if (utils.getVariable("cellsNum").equals("1")) {
+            utils.putVariable(value, rs.getString(value));
+        } else {
+            //printing results on console and putting them into variable
+            int columnsNumber = rsmd.getColumnCount();
+            while (rs.next()) {
+                for (int i = 1; i <= columnsNumber; i++) {
+                    if (i > 1) {
+                        System.out.print(",  ");
+                    }
+                    String columnValue = rs.getString(i);
+                    //workaround because it throws NullPointerException when there are nulls in the table
+                    if (columnValue == null) {
+                        columnValue = "null";
+                    }
+                    System.out.print(columnValue + " " + rsmd.getColumnName(i));
+                    utils.putVariable(rsmd.getColumnName(i), columnValue);
                 }
-                String columnValue = rs.getString(i);
-                //workaround because it throws NullPointerException when there are nulls in the table
-                if (columnValue == null) {
-                    columnValue = "null";
-                }
-                System.out.print(columnValue + " " + rsmd.getColumnName(i));
-                utils.putVariable(rsmd.getColumnName(i), columnValue);
+                System.out.println("");
             }
-            System.out.println("");
         }
     }
 
