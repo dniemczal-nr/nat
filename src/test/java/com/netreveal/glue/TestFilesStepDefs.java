@@ -104,7 +104,7 @@ public class TestFilesStepDefs {
         if (remoteServerConnection.waitForFileInRemoteDirectory(doneFolderPath,
                 utils.getVariable("newTestFileName"), 1)) {
             remoteServerConnection.renameFileInRemoteDirectory(doneFolderPath, utils.getVariable("newTestFileName"),
-                    utils.getVariable("newTestFileName") + suffix);
+                    utils.getVariable("newTestFileName") + utils.getTextWithUniqueTimestamp(suffix));
         }
     }
 
