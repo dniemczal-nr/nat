@@ -85,9 +85,9 @@ public class TestFilesStepDefs {
                     utils.getVariable("newTestFileName")).getPath();
             remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
-
+            String today = utils.getCurrentDateFormatted("YYYY-MM-dd");
             testDataHandler.createNewFile(Config.getBeastCustomerTestFilesPath(),
-                    "lastCustomersPutDate.txt", utils.getCurrentDateFormatted("YYYY-MM-dd"));
+                    "lastCustomersPutDate.txt", today);
         }
     }
 
