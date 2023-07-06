@@ -26,8 +26,7 @@ Feature: [CDD][P1][DNBPLATMIG-4463] Configuration - SC001 Detection contains inc
       | DNBPLATMIG-4463_SMDE.xml |
       | DNBPLATMIG-4463_SMGB.xml |
       | DNBPLATMIG-4463_SMSE.xml |
-
-
+    
   @DNBPLATMIG-4463_1
   Scenario: [AC S12] Configuration validation
     When I select menu option: "Scenario Manager - CDD->Scenario Manager" to call screen
