@@ -4,6 +4,7 @@ import com.frameworkium.core.ui.pages.BasePage;
 import com.ibm.msg.client.jms.JmsConnectionFactory;
 import com.ibm.msg.client.jms.JmsFactoryFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
+import com.netreveal.pages.CommonNetRevealPage;
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
 import org.apache.commons.io.FileUtils;
@@ -463,8 +464,8 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickableAndClick(elementToChoose);
     }
 
-    public void clickElementUntilIsPresented(WebElement webElement) {
-        while (isElementPresent(webElement)) {
+    public void clickElementUntilIsPresented(WebElement webElement, WebElement loopStopIndicator){
+        while (isElementPresent(webElement) && isElementPresent(loopStopIndicator)) {
             waits.waitForElementToBeClickableAndClick(webElement);
         }
     }

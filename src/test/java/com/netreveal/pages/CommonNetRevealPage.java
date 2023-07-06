@@ -149,4 +149,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     public String getNotificationMessage() {
         return notificationMessage.getText();
     }
+
+    public WebElement getErrorOrWarningMessageWebElement() {
+        return errorOrWarningMessage;
+    }
 }
