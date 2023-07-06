@@ -30,7 +30,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     When I create new Case with narrativeCase: "Test Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I run test for following jira stories: "DNBPLATMIG-762,DNBPLATMIG-790"
     And I run test for following jira stories: "DNBPLATMIG-386,DNBPLATMIG-769,DNBPLATMIG-952"
-    When I click on tab with part of label: "Related Cases"
+    And I click on tab with part of label: "Related Cases"
     And I wait here for: "4" seconds
     And I run test for following jira stories: "DNBPLATMIG-792"
     And I click icon button with hint: "Link another case to this case"
@@ -76,7 +76,6 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I log into application by login: "test_nor_oddcasereadonly" and password: "Password1"
     And I go to Case with id: "[CASE_NAME]"
     And I clear step specific jiras
-    And I logout from application
 
   @DNBPLATMIG-1077
   @DNBPLATMIG-2335

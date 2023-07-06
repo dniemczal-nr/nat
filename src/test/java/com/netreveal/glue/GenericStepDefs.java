@@ -2529,7 +2529,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
-    @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
+    @When("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = " .//span[@class='" + fieldName + "' and text()='"
                 + value + "'] |" + " .//div/a[@class='" + fieldName + "' and text()='"
@@ -5716,7 +5716,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param buttonName e.g. buttonName="FILE_PATH"
      * @throws Throwable exception
      */
-    @And("^I select file: \"([^\"]*)\" clicking on button with name: \"([^\"]*)\"$")
+    @When("^I select file: \"([^\"]*)\" clicking on button with name: \"([^\"]*)\"$")
     public void iSelectFileClickingOnButtonWithName(String fileName, String buttonName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_FILE_BUTTON_LABEL"), buttonName);
         utils.waitForElementVisibility(By.xpath(xpath));

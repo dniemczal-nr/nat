@@ -373,7 +373,6 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         }
     }
 
-
     public static String getMd5(String input) {
         try {
             // Static getInstance method is called with hashing MD5

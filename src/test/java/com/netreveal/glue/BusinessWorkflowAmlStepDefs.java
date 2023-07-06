@@ -763,7 +763,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param customerName e.g. customerId="C12345678"
      * @throws Throwable exception
      */
-    @And("^I link Case to New Customer as Main Subject with customerName: \"([^\"]*)\"$")
+    @When("^I link Case to New Customer as Main Subject with customerName: \"([^\"]*)\"$")
     public void iLinkCaseToNewCustomerAsMainSubjectWithCustomerName(String customerName) throws Throwable {
         iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the alert",
                 "Customers");
