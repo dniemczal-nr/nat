@@ -14,7 +14,7 @@ Feature: Check if jobs are properly configured in JOB Schedules in NetReveal
     And I am on Main Menu
     And I open menu item: "Administration->Scheduler->Job Schedules"
     And I click on JOB with name "EIMAutomatedWorkflowJob" on Job Schedules Page
-    Then I assert that Server Name in Job Configuration is "BATCH_ST_BATCH_1" on Job Schedules Page
+    Then I assert that Server Name in Job Configuration is "BATCH_1" on Job Schedules Page
 
     Examples:
       | user  |
