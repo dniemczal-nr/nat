@@ -11,6 +11,7 @@ import org.xml.sax.SAXException;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -138,12 +139,12 @@ public class TestDataHandler {
         }
     }
 
-
     public void copyFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
         String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName;
         try {
-            Files.copy(new File(fullInputPath).toPath(), new File(fullOutputPath).toPath());
+            Files.copy(new File(fullInputPath).toPath(), new File(fullOutputPath).toPath(),
+                    StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
