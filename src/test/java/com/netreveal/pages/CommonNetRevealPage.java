@@ -49,6 +49,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
     protected WebElement processingTable;
 
+    @FindBy(xpath = "//div[contains(@class,'notification warning')]//p[contains(text(),'locked')]")
+    protected WebElement entityLockedNotification;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
@@ -132,6 +135,11 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             }
             waits.waitForElementToBeClickableAndClick(element);
         }
+    }
+
+    public boolean isEntityLockedNotificationPresent() {
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(entityLockedNotification);
     }
 
     public boolean isErrorOrWarningMessagePresent() {

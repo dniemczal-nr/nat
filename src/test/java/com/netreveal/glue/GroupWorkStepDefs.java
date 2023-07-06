@@ -445,10 +445,10 @@ public class GroupWorkStepDefs {
         allMinorGroupsPage.selectFirstAvailableMinorGroup();
     }
 
-    @When("^I select first available Minor Group that has linked to at least one case$")
-    public void iSelectFirstAvailableMinorGroupThatHasLinkedToAtLeastOneCase() {
+    @When("^I select first not locked Minor Group that has at least one case linked$")
+    public void iSelectFirstNotLockedMinorGroupThatHasAtLeastOneCaseLinked() {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.selectFirstAvailableMinorGroupNameThatHasCaseLinkedTo();
+        allMinorGroupsPage.selectFirstAvailableMinorGroupNameThatHasCaseLinked();
     }
 
     @When("^I select key action type: \"(.*)\" on Minor Groups Details Page$")

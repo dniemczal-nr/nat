@@ -17,7 +17,7 @@ Feature: WLM - S&P - 011 - Case - Unlink Case from Minor Group
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
     And I search all Minor Groups in status "New" on All Minor Groups Page
-    And I select first available Minor Group that has linked to at least one case
+    And I select first not locked Minor Group that has at least one case linked
     And I navigate to "Cases" tab on Minor Group Details Page
     And I unlink all Cases from the Minor Group on Minor Group Details Page
     Then I assert that no Case is linked to the Minor Group on Minor Group Details Page
