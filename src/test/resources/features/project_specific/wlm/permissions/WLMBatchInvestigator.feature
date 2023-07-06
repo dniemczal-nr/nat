@@ -7,41 +7,62 @@ Feature: [BASE][P1] WLM Batch Investigator
   Background:
     Given I open environment
 
+  @DNBPLATMIG-1994
+    @DNBPLATMIG-2730
   @DNBPLATMIG-2462
-  Scenario Outline: [DNBPLATMIG-2462] Test for user with WLM Batch Read and Write Access + WLM Case Read Only role - Main Menu
-    When I log into application by login: "wlm_batch_invest" and password: "Password1"
+  Scenario Outline: [DNBPLATMIG-2462][DNBPLATMIG-1994][DNBPLATMIG-2730] Test for user <user> Read and Write Access + WLM Case Read Only role - Main Menu
+    When I log into application by login: "<user>" and password: "Password1"
     Then I see menu option: "<menuOption>"
-    And I logout from application
 
     Examples:
-    | menuOption                                    |
-    | Home Page                                     |
-    | Change Password                               |
-    | Change Password                               |
-    | Logout                                        |
-    | My Work->Home                                 |
-    | My Work->My Alerts->My Active Alerts          |
-    | My Work->My Tasks->Daily View                 |
-    | My Work->My Tasks->Weekly View                |
-    | My Work->My Tasks->Weekly View                |
-    | My Work->My Tasks->Overdue                    |
-    | My Work->My Notifications->Inbox              |
-    | My Work->My Notifications->Sent Items         |
-    | My Work->My Notifications->Deleted Items      |
-    | Group Work->All Alerts                        |
-    | Group Work->WLM Historical Alerts             |
-    | Group Work->All Cases                         |
-    | Group Work->All Minor Groups                  |
-    | Back Office->Subjects->Customers              |
-    | Back Office->Subjects->Associated Parties     |
-    | Back Office->Subjects->Counterparties         |
-    | Back Office->Accounts                         |
-    | Back Office->Transactions                     |
-    | Back Office->Cards                            |
-    | Back Office->Events                           |
-    | Back Office->Risk Evaluated Relationships     |
-    | Back Office->Risk Non Evaluated Relationships |
-    | Help->About                                   |
+      | user             | menuOption                                    |
+      | wlm_batch_invest | Home Page                                     |
+      | wlm_batch_invest | Change Password                               |
+      | wlm_batch_invest | Change Password                               |
+      | wlm_batch_invest | Logout                                        |
+      | wlm_batch_invest | My Work->Home                                 |
+      | wlm_batch_invest | My Work->My Alerts->My Active Alerts          |
+      | wlm_batch_invest | My Work->My Tasks->Daily View                 |
+      | wlm_batch_invest | My Work->My Tasks->Weekly View                |
+      | wlm_batch_invest | My Work->My Tasks->Weekly View                |
+      | wlm_batch_invest | My Work->My Tasks->Overdue                    |
+      | wlm_batch_invest | My Work->My Notifications->Inbox              |
+      | wlm_batch_invest | My Work->My Notifications->Sent Items         |
+      | wlm_batch_invest | My Work->My Notifications->Deleted Items      |
+      | wlm_batch_invest | Group Work->All Alerts                        |
+      | wlm_batch_invest | Group Work->WLM Historical Alerts             |
+      | wlm_batch_invest | Group Work->All Cases                         |
+      | wlm_batch_invest | Group Work->All Minor Groups                  |
+      | wlm_batch_invest | Back Office->Subjects->Customers              |
+      | wlm_batch_invest | Back Office->Subjects->Associated Parties     |
+      | wlm_batch_invest | Back Office->Subjects->Counterparties         |
+      | wlm_batch_invest | Back Office->Accounts                         |
+      | wlm_batch_invest | Back Office->Transactions                     |
+      | wlm_batch_invest | Back Office->Cards                            |
+      | wlm_batch_invest | Back Office->Events                           |
+      | wlm_batch_invest | Back Office->Risk Evaluated Relationships     |
+      | wlm_batch_invest | Back Office->Risk Non Evaluated Relationships |
+      | wlm_batch_invest | Help->About                                   |
+      | wlm_batch        | Home Page                                     |
+      | wlm_batch        | My Work->My Alerts->My Active Alerts          |
+      | wlm_batch        | My Work->My Tasks->Daily View                 |
+      | wlm_batch        | My Work->My Tasks->Weekly View                |
+      | wlm_batch        | My Work->My Tasks->Overdue                    |
+      | wlm_batch        | My Work->My Notifications->Inbox              |
+      | wlm_batch        | My Work->My Notifications->Sent Items         |
+      | wlm_batch        | My Work->My Notifications->Deleted Items      |
+      | wlm_batch        | Group Work->All Alerts                        |
+      | wlm_batch        | Group Work->WLM Historical Alerts             |
+      | wlm_batch        | Group Work->All Minor Groups                  |
+      | wlm_batch        | Back Office->Subjects->Customers              |
+      | wlm_batch        | Back Office->Subjects->Counterparties         |
+      | wlm_batch        | Back Office->Accounts                         |
+      | wlm_batch        | Back Office->Transactions                     |
+      | wlm_batch        | Back Office->Cards                            |
+      | wlm_batch        | Back Office->Events                           |
+      | wlm_batch        | Back Office->Risk Evaluated Relationships     |
+      | wlm_batch        | Back Office->Risk Non Evaluated Relationships |
+      | wlm_batch        | Help->About                                   |
 
 #  @DNBPLATMIG-2462 - TO DO !!!
 #  Scenario: WLM Batch Read and Write Access + WLM Case Read Only role - Home Page
@@ -193,33 +214,3 @@ Feature: [BASE][P1] WLM Batch Investigator
 #    And I click icon button with hint: "Linked As", in row: "1" in field " LINK_TYPE" in section name: "Transactions"
 #    Then I click button with label: "Save" in popup section
 #    Then I click icon button with hint: "Unlink Account from Alert", in row: "1" in field " UNLINK_IMG_SRC_IMG" in section name: "Accounts"
-    And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-1994
-  @DNBPLATMIG-2730
-  Scenario: [DNBPLATMIG-1994][DNBPLATMIG-2730] Test for user with WLM Batch Read and Write Access + WLM Case Read Only role - Main Menu
-    When I log into application by login: "wlm_batch" and password: "Password1"
-    Then I see menu option: "Home Page"
-    #    Then I see menu option: "My Work->Home"
-    Then I see menu option: "My Work->My Alerts->My Active Alerts"
-    Then I see menu option: "My Work->My Tasks->Daily View"
-    Then I see menu option: "My Work->My Tasks->Weekly View"
-    Then I see menu option: "My Work->My Tasks->Overdue"
-    Then I see menu option: "My Work->My Notifications->Inbox"
-    Then I see menu option: "My Work->My Notifications->Sent Items"
-    Then I see menu option: "My Work->My Notifications->Deleted Items"
-    Then I see menu option: "Group Work->All Alerts"
-    Then I see menu option: "Group Work->WLM Historical Alerts"
-    Then I see menu option: "Group Work->All Minor Groups"
-    Then I see menu option: "Back Office->Subjects->Customers"
-    Then I see menu option: "Back Office->Subjects->Associated Parties"
-    Then I see menu option: "Back Office->Subjects->Counterparties"
-    Then I see menu option: "Back Office->Accounts"
-    Then I see menu option: "Back Office->Transactions"
-    Then I see menu option: "Back Office->Cards"
-    Then I see menu option: "Back Office->Events"
-    Then I see menu option: "Back Office->Risk Evaluated Relationships"
-    Then I see menu option: "Back Office->Risk Non Evaluated Relationships"
-    Then I see menu option: "Help->About"
-    And I logout from application
