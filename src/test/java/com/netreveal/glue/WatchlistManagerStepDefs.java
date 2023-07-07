@@ -82,7 +82,6 @@ public class WatchlistManagerStepDefs {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         boolean isPublished = false;
         int attempts = 300;
-        System.out.println( "MOOOOODEL " + scenarioDataContainer.getValue("modelName"));
         while (!isPublished && attempts > 0) {
             modelRepositoryPage.waitFor("1");
             isPublished = modelRepositoryPage.publishModelToFirstProcessingGroup(
@@ -99,7 +98,6 @@ public class WatchlistManagerStepDefs {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         boolean isPublished = false;
         int attempts = 300;
-        System.out.println( "MOOOOODEL " + scenarioDataContainer.getValue("modelName"));
         while (!isPublished && attempts > 0) {
             modelRepositoryPage.waitFor("1");
             isPublished = modelRepositoryPage.publishModelToProcessingGroup(
