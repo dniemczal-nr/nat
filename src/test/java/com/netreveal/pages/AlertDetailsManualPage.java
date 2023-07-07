@@ -380,7 +380,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     private WebElement firstAttachedFilesRow;
 
     @FindBy(xpath = "(//img[contains(@alt,'Delete Attachment')])[1] | (//img[contains(@title,'Remove')])[1]"
-            + "| (//img[contains(@title,'Delete')])[1]")
+            + " | (//img[contains(@title,'Delete')])[1] | (//img[contains(@title,'delete')])[1]")
     private WebElement firstDeleteTrashIcon;
 
     @FindBy(xpath = "(//img[contains(@alt,'Delete')])[1]")
