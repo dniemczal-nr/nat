@@ -16,6 +16,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         return new AllCasesPage().get();
     }
 
+    private CommonNetRevealPage commonNetRevealPage;
+
     @FindBy(xpath = "//a[contains(@id,'SearchOtherAttributes')]")
     private WebElement supplementaryAttributesLabel;
 
@@ -161,6 +163,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     @FindBy(xpath = "//input[contains(@id, 'AlternateCaseId')]")
     private WebElement altCaseIdField;
+
+    @FindBy(xpath = "(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
+            + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
+    private WebElement firstNotLockedCase;
 
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
@@ -420,23 +426,23 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
     }
 
+    public void goToNextPageIfNotLockedCaseIsNotPresent() {
+        waits.waitForProcessingToFinish(processingTable);
+        while (!utils.isElementPresent(firstNotLockedCase)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+    }
+
     public void selectFirstNotLockedCase() {
-        boolean found = false;
-        while (!found) {
-            By firstNotLockedCase = By.xpath("(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
-                    + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]");
-            By firstCase = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
-                    + "'CASE_NAME')]/a)[1]");
-            waits.waitForElementToBeClickable(firstCase);
-            while (!utils.isElementPresent(firstNotLockedCase)) {
-                waits.waitForElementToBeClickableAndClick(nextResultPage);
-            }
+        goToNextPageIfNotLockedCaseIsNotPresent();
+        waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        int counter = 0;
+        while (commonNetRevealPage.isEntityLockedNotificationPresent() && counter < 5) {
+            commonNetRevealPage.clickBackButton();
+            goToNextPageIfNotLockedCaseIsNotPresent();
             waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
-            if (utils.isElementPresent(lockedWarning)) {
-                backButton.click();
-            } else {
-                found = true;
-            }
+            counter++;
         }
     }
 

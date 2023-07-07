@@ -23,6 +23,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return new AllAlertsPage().get();
     }
 
+    private CommonNetRevealPage commonNetRevealPage;
+
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -714,17 +716,24 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementToBeClickableAndClick(firstCustomerName);
     }
 
-    public void openFirstNotLockedAlert() {
-        By firstAlert = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
-                + "'ALERT_IDENTIFIER')]/a)[1]");
-        By firstNotLockedAlert = By.xpath("(//table[contains(@id, 'SearchResults')]//tbody//tr[not(child::td"
-                + "/child::img)]//td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]");
-
-        waits.waitForElementToBeClickable(firstAlert);
+    public void goToNextPageIfNotLockedAlertIsNotPresent() {
+        waits.waitForProcessingToFinish(processingTable);
         while (!utils.isElementPresent(firstNotLockedAlert)) {
             waits.waitForElementToBeClickableAndClick(nextResultPage);
         }
+    }
+
+    public void openFirstNotLockedAlert() {
+        goToNextPageIfNotLockedAlertIsNotPresent();
         waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        int counter = 0;
+        while (commonNetRevealPage.isEntityLockedNotificationPresent() && counter < 5) {
+            commonNetRevealPage.clickBackButton();
+            goToNextPageIfNotLockedAlertIsNotPresent();
+            waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
+            counter++;
+        }
     }
 
     public void selectType(String type) {
