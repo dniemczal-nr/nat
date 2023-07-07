@@ -823,7 +823,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickAllUnlinkIcons() {
-        utils.clickElementUntilIsPresented(unlinkIcon);
+        utils.clickElementUntilIsPresented(unlinkIcon, initCommonNetRevealPage().getErrorOrWarningMessageWebElement());
     }
 
     public void clickAttachFileButton() {

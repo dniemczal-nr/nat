@@ -463,8 +463,8 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickableAndClick(elementToChoose);
     }
 
-    public void clickElementUntilIsPresented(WebElement webElement) {
-        while (isElementPresent(webElement)) {
+    public void clickElementUntilIsPresented(WebElement webElement, WebElement loopStopIndicator) {
+        while (isElementPresent(webElement) && !isElementPresent(loopStopIndicator)) {
             waits.waitForElementToBeClickableAndClick(webElement);
         }
     }

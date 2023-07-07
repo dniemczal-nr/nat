@@ -7,6 +7,8 @@ import org.openqa.selenium.support.FindBy;
 
 public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> {
 
+    private CommonNetRevealPage commonNetRevealPage;
+
     @FindBy(xpath = "//input[contains(@id,'CreateMinorGroupDetails_Name')]")
     private WebElement nameField;
 
@@ -22,9 +24,9 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     @FindBy(xpath = "(//td[contains(@class,'EIM_Name')][not(preceding-sibling::td/img[@alt='Row locked'])]/a)[1]")
     private WebElement firstAvailableMinorGroupName;
 
-    @FindBy(xpath = "(//td[contains(@class,'EIM_Name')]"
-             + "[not(following-sibling::td[contains(@class, 'NumCases')]/span[text()='0'])]/a)[1]")
-    private WebElement firstAvailableMinorGroupNameThatHasCaseLinkedTo;
+    @FindBy(xpath = "(//td[contains(@class,'EIM_Name')][not(following-sibling::td[contains(@class, 'NumCases')]"
+            + "/span[text()='0'])][preceding-sibling::td[contains(@class, 'unlocked')]]/a)[1]")
+    private WebElement firstAvailableMinorGroupNameThatHasCaseLinked;
 
     @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement groupNameField;
@@ -73,8 +75,16 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
         waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupName);
     }
 
-    public void selectFirstAvailableMinorGroupNameThatHasCaseLinkedTo() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinkedTo);
+    public void selectFirstAvailableMinorGroupNameThatHasCaseLinked() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        int counter = 0;
+        while (commonNetRevealPage.isEntityLockedNotificationPresent() && counter < 5) {
+            commonNetRevealPage.clickBackButton();
+            waits.waitForProcessingToFinish(processingTable);
+            waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
+            counter++;
+        }
     }
 
     public void selectGroupToWhomTheAlertWillBeAssigned(String groupName) {
