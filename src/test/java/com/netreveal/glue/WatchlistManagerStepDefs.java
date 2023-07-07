@@ -59,9 +59,9 @@ public class WatchlistManagerStepDefs {
     public void iCreateSnapshotAndRememberModelNameOnModelRepositoryPage(String snapshotName) {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         modelRepositoryPage.clickCreateSnapshotButton();
-        String testText = utils.getTextWithUniqueTimestamp("BEAST");
-        scenarioDataContainer.putValue("modelName", snapshotName);
-        modelRepositoryPage.fillModelNameTextFieldInCreateSnapshotPopup(snapshotName);
+        String testText = utils.getTextWithUniqueTimestamp(snapshotName);
+        scenarioDataContainer.putValue("modelName", testText);
+        modelRepositoryPage.fillModelNameTextFieldInCreateSnapshotPopup(testText);
         modelRepositoryPage.fillDescriptionTextFieldInCreateSnapshotPopup("Description: " + testText);
         modelRepositoryPage.clickSaveButtonInCreationPopup();
     }
@@ -72,7 +72,7 @@ public class WatchlistManagerStepDefs {
         modelRepositoryPage.clickCreateProcessingGroupButton();
         String testText = utils.getTextWithUniqueTimestamp("BEAST");
         modelRepositoryPage.fillProcessingGroupNameField(processingGroupName);
-        modelRepositoryPage.fillProcessingGroupDescriptionTextField("Processing group for 2nd node (created by BEAST "
+        modelRepositoryPage.fillProcessingGroupDescriptionTextField("Processing group for 2nd node (created by "
                 + testText + ")");
         modelRepositoryPage.clickSaveButtonInCreationPopup();
     }
@@ -82,12 +82,14 @@ public class WatchlistManagerStepDefs {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         boolean isPublished = false;
         int attempts = 300;
+        System.out.println( "MOOOOODEL " + scenarioDataContainer.getValue("modelName"));
         while (!isPublished && attempts > 0) {
             modelRepositoryPage.waitFor("1");
             isPublished = modelRepositoryPage.publishModelToFirstProcessingGroup(
                     scenarioDataContainer.getValue("modelName"));
             if (!isPublished) {
-                modelRepositoryPage.logThatPublicationIsNotDone(--attempts);
+                modelRepositoryPage.logThatPublicationIsNotDone(--attempts,
+                        scenarioDataContainer.getValue("modelName"));
             }
         }
     }
@@ -97,12 +99,14 @@ public class WatchlistManagerStepDefs {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         boolean isPublished = false;
         int attempts = 300;
+        System.out.println( "MOOOOODEL " + scenarioDataContainer.getValue("modelName"));
         while (!isPublished && attempts > 0) {
             modelRepositoryPage.waitFor("1");
             isPublished = modelRepositoryPage.publishModelToProcessingGroup(
                     scenarioDataContainer.getValue("modelName"), processingGroupName);
             if (!isPublished) {
-                modelRepositoryPage.logThatPublicationIsNotDone(--attempts);
+                modelRepositoryPage.logThatPublicationIsNotDone(--attempts,
+                        scenarioDataContainer.getValue("modelName"));
             }
         }
     }

@@ -89,8 +89,8 @@ public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage
     }
 
     public void clickPublishButtonOfProcessingGroups(String processingGroupName) {
-        String publishButtonXpath = "//a[contains(@id,'PublishModel')]//preceding::td[contains(@class,'GROUP_NAME')"
-                + "and text()='" + processingGroupName + "']";
+        String publishButtonXpath = "//a[contains(@id,'PublishModel')][preceding::td[contains(@class,'GROUP_NAME')"
+                + "and text()='" + processingGroupName + "']]";
         waits.waitForElementToBeClickableAndClick(By.xpath(publishButtonXpath));
     }
 
@@ -120,7 +120,8 @@ public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage
 
     public boolean publishModelToProcessingGroup(String modelName, String processingGroup) {
         waits.waitForProcessingToFinish(processingTable);
-        clickPublishButtonInFirstRowOfProcessingGroups();
+        clickPublishButtonOfProcessingGroups(processingGroup);
+        waits.waitForProcessingToFinish(processingTable);
         chooseModelIdInPublishModelPopup(modelName);
         clickPublishModelButtonInPublishModelPopup();
         return isActionCompletedMessageVisible();
@@ -134,8 +135,9 @@ public class ModelRepositoryPage extends CommonNetRevealPage<ModelRepositoryPage
         }
     }
 
-    public String logThatPublicationIsNotDone(int attempt) {
-        String message = "Publication has NOT been made in the attempt. " + attempt + " attempts left.";
+    public String logThatPublicationIsNotDone(int attempt, String modelName) {
+        String message = "Publication of model\"" + modelName + "\" has NOT been made in the attempt. " + attempt
+                + " attempts left.";
         logger.warn(message);
         return message;
     }
