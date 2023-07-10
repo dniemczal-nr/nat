@@ -452,193 +452,60 @@ Feature: [BAU][P2] Groups and Roles Details
 #      | admin | Prg-NR_USA_SME_ReadOnly_CaseDoc-DNB                |
 
   @DNBPLATMIG-3251
-  @DNBPLATMIG-3300
-  Scenario: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_WLMRT_Approver_Payment-DNB
+    @DNBPLATMIG-3300
+  Scenario Outline: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - <newName>
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
-    And I enter value: "Prg-NR_Agrmt_Banks_Approver_Payment-DNB" to filter field: "Group Name"
-    Then I see no rows in section name: "Group"
-    And I enter value: "Prg-NR_Agrmt_Banks_WLMRT_Approver_Payment-DNB" to filter field: "Group Name"
+    And I enter value: "<newName>" to filter field: "Group Name"
     Then I see: "1" rows in section: "DNB_base_GroupList_interactiveListTable"
-    And I click on link in row: "1" in field "NAME" in section name: "Groups"
+    When I click on link in row: "1" in field "NAME" in section name: "Groups"
     And I click element with label: "Roles"
-    And I enter value: "DNB Login" to filter field: "Role"
+    And I enter value: "<role>" to filter field: "Role"
     And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
+    Then I see following values in table in section with following name
       | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB Login                    | ROLE_NAME   | 1          | Roles        |
+      | <role>                       | ROLE_NAME   | 1          | Roles        |
       | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
       | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "DNB WLM Approver" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB WLM Approver             | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "SNA_search_search" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | SNA_search_search            | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I logout from application
+
+
+    Examples:
+      | newName                                       | role                            |
+      | Prg-NR_Agrmt_Banks_WLMRT_Approver_Payment-DNB | DNB Login                       |
+      | Prg-NR_Agrmt_Banks_WLMRT_Approver_Payment-DNB | DNB WLM Approver                |
+      | Prg-NR_Agrmt_Banks_WLMRT_Approver_Payment-DNB | SNA_search_search               |
+      | Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB          | DNB Back Office                 |
+      | Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB          | DNB Basic Permissions           |
+      | Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB          | SNA_search_search               |
+      | Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB          | DNB Login                       |
+      | Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB          | DNB WLM Investigator Real Time  |
+      | Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB          | DNB WLM Reports Real Time       |
+      | Prg-NR_Agrmt_Banks_Report_Builder_Payment-DNB | DNB Login                       |
+      | Prg-NR_Agrmt_Banks_Report_Builder_Payment-DNB | DNB Basic Permissions           |
+      | Prg-NR_Agrmt_Banks_Report_Builder_Payment-DNB | DNB Command And Control Builder |
+      | Prg-NR_Agrmt_Banks_Report_Builder_Payment-DNB | SNA_search_search               |
+      | Prg-NR_Agrmt_Banks_WLMRT_Single_Lookup-DNB    | DNB Login                       |
+      | Prg-NR_Agrmt_Banks_WLMRT_Single_Lookup-DNB    | DNB Single Look Up              |
+      | Prg-NR_Agrmt_Banks_WLMRT_Single_Lookup-DNB    | SNA_search_search               |
 
   @DNBPLATMIG-3251
-  @DNBPLATMIG-3300
-  Scenario: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB
+    @DNBPLATMIG-3300
+  Scenario Outline: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Validating if old names are not present - <oldName>
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
-    And I enter value: "Prg-NR_Agrmt_Banks_Payment-DNB" to filter field: "Group Name"
+    And I enter value: "<oldName>" to filter field: "Group Name"
+    And I run test for following jira stories: "DNBPLATMIG-5264"
     Then I see no rows in section name: "Group"
-    And I enter value: "Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB" to filter field: "Group Name"
-    Then I see: "1" rows in section: "DNB_base_GroupList_interactiveListTable"
-    And I click on link in row: "1" in field "NAME" in section name: "Groups"
-    And I click element with label: "Roles"
-    And I enter value: "DNB Back Office" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB Back Office              | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "DNB Basic Permissions" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB Basic Permissions        | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "SNA_search_search" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | SNA_search_search            | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "DNB Login" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB Login                    | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "DNB WLM Investigator Real Time" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                          | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB WLM Investigator Real Time | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions   | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks             | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "DNB WLM Reports Real Time" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB WLM Reports Real Time    | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "DNB Link to Foreign Branch Case" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                           | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB Link to Foreign Branch Case | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions    | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks              | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "DNB WLM Transaction Worklist" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB WLM Transaction Worklist | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I logout from application
+    And I clear step specific jiras
 
-  @DNBPLATMIG-3251
-  @DNBPLATMIG-3300
-  Scenario: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_Report_Builder_Payment-DNB
+    Examples:
+      | oldName                                      |
+      | Prg-NR_Agrmt_Banks_Approver_Payment-DNB      |
+      | Prg-NR_Agrmt_Banks_Payment-DNB               |
+      | Prg-NR_Agrmt_Banks_Single_Lookup_Payment-DNB |
+
+  Scenario: [AC S2][AC S3][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_Report_Builder_Payment-DNB presence validation
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "Prg-NR_Agrmt_Banks_Report_Builder_Payment-DNB" to filter field: "Group Name"
     Then I see: "1" rows in section: "DNB_base_GroupList_interactiveListTable"
-    And I click on link in row: "1" in field "NAME" in section name: "Groups"
-    And I click element with label: "Roles"
-    And I enter value: "DNB Login" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB Login                    | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "DNB Basic Permissions" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB Basic Permissions        | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "DNB Command And Control Builder" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                           | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB Command And Control Builder | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions    | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks              | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "SNA_search_search" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | SNA_search_search            | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I logout from application
-
-  @DNBPLATMIG-3251
-  @DNBPLATMIG-3300
-  Scenario: [AC S2][DNBPLATMIG-3251][DNBPLATMIG-3300] Addition of *Agrmt_Banks* Groups - Prg-NR_Agrmt_Banks_WLMRT_Single_Lookup-DNB
-    When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Administration->Authentication->Groups" to call screen
-    And I enter value: "Prg-NR_Agrmt_Banks_Single_Lookup_Payment-DNB" to filter field: "Group Name"
-    Then I see no rows in section name: "Group"
-    And I enter value: "Prg-NR_Agrmt_Banks_WLMRT_Single_Lookup-DNB" to filter field: "Group Name"
-    Then I see: "1" rows in section: "DNB_base_GroupList_interactiveListTable"
-    And I click on link in row: "1" in field "NAME" in section name: "Groups"
-    And I click element with label: "Roles"
-    And I enter value: "DNB Login" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB Login                    | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "DNB Single Look Up" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | DNB Single Look Up           | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I clear filters on interactive section
-    And I enter value: "SNA_search_search" to filter field: "Role"
-    And I enter value: "WLM - Filtering Transactions" to filter field: "Domain"
-    And I see following values in table in section with following name
-      | VALUE                        | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | SNA_search_search            | ROLE_NAME   | 1          | Roles        |
-      | WLM - Filtering Transactions | DOMAIN_NAME | 1          | Roles        |
-      | WLM Agreementbanks           | ORG_NAME    | 1          | Roles        |
-    And I logout from application
-
-

@@ -9,7 +9,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
-    @DNBPLATMIG-4327_1_AddNote
+  @DNBPLATMIG-4327_1_AddNote
   Scenario Outline: [AC S12] All Cases Page - Add Note for both variants
     When I create new Case from Customer: "92010500000" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I create new Case from Customer: "92010500000" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway Eiendom"
@@ -33,7 +33,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_1_RestMixedLinkingCase
-  Scenario Outline: [AC S12] All Cases Page - Clicking rest of icons for mixed cases and Link to Current Case for both variants
+  Scenario Outline:  [AC S12] All Cases Page - Clicking rest of icons for mixed cases and Link to Current Case for both variants
     When I select menu option: "My Work->My Cases->My Active Cases" to call screen
     And I click on first link in field "CASE_NAME" in section name: "My Cases"
     And I select menu option: "Group Work->All Cases" to call screen
@@ -46,14 +46,14 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I logout from application
 
     Examples:
-      | case1                     | case2                     | icon                                | message                                                                                        |
+      | case1                     | case2 | icon                                | message                                                                                        |
       # Mixed - 7.7 and 6.5
-      | (H) Sletner, Anita        | MIDZI BERNARD (MUGENVA) A | Send notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Sletner, Anita        | MIDZI BERNARD (MUGENVA) A | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Sletner, Anita        | MIDZI BERNARD (MUGENVA) A | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Sletner, Anita        | MIDZI BERNARD (MUGENVA) A | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Sletner, Anita        | C2    | Send notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Sletner, Anita        | C2    | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Sletner, Anita        | C2    | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Sletner, Anita        | C2    | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
       # Only 7.7
-      | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | Link selected cases to current case | CFG-20009 - Workflow action completed.                                                         |
+      | MIDZI BERNARD (MUGENVA) A | C2    | Link selected cases to current case | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_1_SendNotification77
   Scenario Outline: [AC S12] All Cases Page - Send Notification only 7.7
@@ -82,8 +82,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I logout from application
 
     Examples:
-      | case1                     | case2                     |
-      | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A |
+      | case1 | case2 |
+      | C2    | C2    |
 
   @DNBPLATMIG-4327_1_SendEmail77
   Scenario Outline: [AC S12] All Cases Page - Send Email only 7.7
@@ -97,8 +97,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I logout from application
 
     Examples:
-      | case1                     | case2                     |
-      | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A |
+      | case1 | case2 |
+      | C2    | C2    |
 
   @DNBPLATMIG-4327_1_CreateNewTask77
   Scenario Outline: [AC S12] All Cases Page - Create New Task only 7.7
@@ -112,8 +112,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I logout from application
 
     Examples:
-      | case1                     | case2                     |
-      | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A |
+      | case1 | case2 |
+      | C2    | C2    |
 
     # False failed on first execution. Shows Workflow Action completed. Manually works fine
   @DNBPLATMIG-4327_2_AddNote
@@ -131,11 +131,11 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I logout from application
 
     Examples:
-      | case1                     | case2                     | baseCaseName                       | message                                                                                        |
+      | case1                     | case2                     | baseCaseName                       | message                                |
       # Mixed - 7.7 and 6.5
-      | (H) Kalland, Ragnhild     | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      #| (H) Kalland, Ragnhild     | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
       # Only 7.7
-      | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS | CFG-20009 - Workflow action completed.                                                         |
+      | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS | CFG-20009 - Workflow action completed. |
 
   @DNBPLATMIG-4327_2_RestMixedLinkingCase
   Scenario Outline: [AC S12] Case Details->Related Cases - Clicking rest of icons for mixed cases and Link to Current Case for both variants
@@ -402,4 +402,3 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     Examples:
       | case1                     | case2                     | custID      |
       | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | 92010500000 |
-

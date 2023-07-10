@@ -6,12 +6,15 @@ import com.netreveal.support.Queries;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import org.testng.Assert;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.math.BigInteger;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.*;
@@ -113,6 +116,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
     public void iSelectValueFromWhere(String value, String queryName, String stepCondition)
             throws Throwable, SQLException, IOException {
         String sql = "SELECT " + value + " FROM " + queryName + " WHERE " + stepCondition;
+        final String count = "SELECT COUNT(*) FROM (" + sql + ")";
 
         //Create Statement Object
         String stmCondition = "";
@@ -123,8 +127,14 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         PreparedStatement stm = DatabaseConnection.connection
                 .prepareStatement(Queries.getQuery(queryName) + stmCondition);
 
+        //Counting cells returned in query and storing value in variable cellsNum
+        ResultSet rsCount = stm.executeQuery(count);
+        assertThat(rsCount.next()).isTrue();
+        utils.putVariable("cellsNum", rsCount.getString("COUNT(*)"));
+
         // Execute the SQL Query. Store results in ResultSet
-        ResultSet rs = stm.executeQuery(sql);
+        final ResultSet rs = stm.executeQuery(sql);
+
 
         // Search for index of the requested column
         int columnNo;
@@ -141,22 +151,27 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         // Check if query returns any data
         assertThat(rs.next()).isTrue();
 
-        //printing results on console and putting them into variable
-        int columnsNumber = rsmd.getColumnCount();
-        while (rs.next()) {
-            for (int i = 1; i <= columnsNumber; i++) {
-                if (i > 1) {
-                    System.out.print(",  ");
+        //if there is only one cell, loop while(rs.next()) is not executing
+        if (utils.getVariable("cellsNum").equals("1")) {
+            utils.putVariable(value, rs.getString(value));
+        } else {
+            //printing results on console and putting them into variable
+            int columnsNumber = rsmd.getColumnCount();
+            while (rs.next()) {
+                for (int i = 1; i <= columnsNumber; i++) {
+                    if (i > 1) {
+                        System.out.print(",  ");
+                    }
+                    String columnValue = rs.getString(i);
+                    //workaround because it throws NullPointerException when there are nulls in the table
+                    if (columnValue == null) {
+                        columnValue = "null";
+                    }
+                    System.out.print(columnValue + " " + rsmd.getColumnName(i));
+                    utils.putVariable(rsmd.getColumnName(i), columnValue);
                 }
-                String columnValue = rs.getString(i);
-                //workaround because it throws NullPointerException when there are nulls in the table
-                if (columnValue == null) {
-                    columnValue = "null";
-                }
-                System.out.print(columnValue + " " + rsmd.getColumnName(i));
-                utils.putVariable(rsmd.getColumnName(i), columnValue);
+                System.out.println("");
             }
-            System.out.println("");
         }
     }
 
@@ -335,6 +350,28 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         }
     }
 
+    @When("^I run DB update from file: \"([^\"]*)\"$")
+    public void iRunDbUpdateFromFile(String fileName) throws IOException {
+        String path = "testFiles/sqlQueries/" + fileName;
+        String content = new String(Files.readAllBytes(Paths.get(path)));
+        try {
+            PreparedStatement stm = DatabaseConnection.connection.prepareStatement(content);
+            stm.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @When("^I refresh materialized view with name: \"([^\"]*)\"$")
+    public void iRefreshMaterializedViewWithName(String name) {
+        String query = "DBMS_SNAPSHOT.REFRESH( 'DNB_UPGRADE_LOT3_AT." + name + "','C')";
+        try {
+            PreparedStatement stm = DatabaseConnection.connection.prepareStatement(query);
+            stm.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 
     public static String getMd5(String input) {
         try {

@@ -24,6 +24,11 @@ public class GroupWorkStepDefs {
     private CaseDetailsPage caseDetailsPage;
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
+    public GenericStepDefs genericStepDefs;
+
+    public GroupWorkStepDefs(GenericStepDefs genericStepDefs) {
+        this.genericStepDefs = genericStepDefs;
+    }
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -892,6 +897,14 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.clickLinkEventToCurrentAlertArrow();
         alertDetailsManualPage.fillSearchEventIdField("%0%");
         alertDetailsManualPage.clickSearch();
+    }
+
+    @When("I search for stored Case ID on All Cases Page")
+    public void iSearchForStoredCaseIdOnAllCasesPage() throws Throwable {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        genericStepDefs.iEnterValueToTextField(allCasesPage.scenarioDataContainer.getValue("caseId"),
+                "CASE_IDENTIFIER");
+        allCasesPage.clickSearch();
     }
 
     @When("^I link Associated Party To Alert in Associated Party Section on Alert Details Page$")

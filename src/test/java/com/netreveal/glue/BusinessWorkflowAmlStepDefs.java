@@ -5,9 +5,7 @@ import com.netreveal.support.Utils;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.openqa.selenium.By;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 
 import java.util.List;
 import java.util.Map;
@@ -61,10 +59,10 @@ import static com.google.common.truth.Truth.assertThat;
  * @link #iCreateNewAlert(String alertDescription, String type, String organizationUnit, String score)             I
  * create new Alert with alertDescription: "([^"]*)", type: "([^"]*)", organizationUnit: "([^"]*)", score: "([^"]*)"$
  * <li>{
- * @link #iLinkToNewCustomerIdAsMainOnCase(String customerId)                                                      I
+ * @link #iLinkCaseToNewCustomerAsMainSubjectWithCustomerId(String customerId)                                     I
  * link Case to New Customer as Main Subject with customerId: \"([^\"]*)\"$
  * <li>{
- * @link #iLinkToNewCustomerNameAsMainOnCase(String customerName)                                                  I
+ * @link #iLinkCaseToNewCustomerAsMainSubjectWithCustomerName(String customerName)                                 I
  * link Case to New Customer as Main Subject with customerName: "([^"]*)"$
  * <li>{
  * @link #iLinkToNewCustomerNameOnCase(String customerName)                                                        I
@@ -73,7 +71,7 @@ import static com.google.common.truth.Truth.assertThat;
  * @link #iLinkToNewCustomerAsMainOnAlert(String customerId)                                                       I
  * link Case to New Customer with customerName: "([^"]*)"$
  * <li>{
- * @link #iLinkToNewCustomerNameAsMainOnAlert(String customerName)                                                 I
+ * @link #iLinkAlertToNewCustomerAsMainWithCustomerName(String customerName)                                       I
  * link Alert to New Customer as Main Subject with customerName: "([^"]*)"$
  * <li>{
  * @link #iLinkCaseToAlert()                                                                                       I
@@ -133,7 +131,7 @@ import static com.google.common.truth.Truth.assertThat;
  * @link #iSelectTabMenuOptionToCallPage(String sectionMenu)                                                       I
  * select tab: "([^"]*)" in Assemble and View Case Information menu$
  * <li>{
- * @link #iClickIconButtonWithHintAndChooseTextLink(String hint, String link)                                      I
+ * @link #iClickArrowIconButtonWithHintAndChooseTextLink(String hint, String link)                                 I
  * click arrow icon button with hint: "([^"]*)" and choose text link: "([^"]*)"$
  * <li>{
  * @link #iClickKeyActionButtonWithLabel(String label)                                                             I
@@ -175,10 +173,12 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
 
     private final GenericStepDefs genericStep;
     private final BusinessWorkflowStepDefs businessWorkflowStep;
+    public Utils utils;
 
 
     public BusinessWorkflowAmlStepDefs(Utils utils, BusinessWorkflowStepDefs
             businessWorkflowStep) {
+        this.utils = utils;
         this.genericStep = new GenericStepDefs(utils);
         this.businessWorkflowStep = businessWorkflowStep;
     }
@@ -228,7 +228,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     @And("^I create case with type: \"([^\"]*)\" and Submit to Altinn$")
     public void iCreateCaseAndSubmitToAltinn(String type) throws Throwable {
         iCreateNewAMLCase("test", type, "Norway Eiendom");
-        iLinkToNewCustomerIdAsMainOnCase("760105000");
+        iLinkCaseToNewCustomerAsMainSubjectWithCustomerId("760105000");
         iCreateAltinnReportWithCaseReasons("Annet");
         iClickKeyActionAMLButtonWithLabel("Submit to Altinn");
         genericStep.iClickButtonWithLabel("Submit");
@@ -246,7 +246,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     @And("^I create case with type: \"([^\"]*)\" and run Create ALtinn Report$")
     public void iCreateCaseAndCreateAltinnReport(String type) throws Throwable {
         iCreateNewAMLCase("test", type, "Norway Eiendom");
-        iLinkToNewCustomerIdAsMainOnCase("760105000");
+        iLinkCaseToNewCustomerAsMainSubjectWithCustomerId("760105000");
         iCreateAltinnReportWithCaseReasons("Annet");
         genericStep.iWaitForProcessingEnd();
     }
@@ -260,7 +260,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
     @And("^I create case with type: \"([^\"]*)\", org_unit: \"([^\"]*)\" and run Create Altinn Report$")
     public void iCreateCaseAndCreateAltinnReport(String type, String orgunit) throws Throwable {
         iCreateNewAMLCase("test", type, orgunit);
-        iLinkToNewCustomerIdAsMainOnCase("760105000");
+        iLinkCaseToNewCustomerAsMainSubjectWithCustomerId("760105000");
         iCreateAltinnReportWithCaseReasons("Annet");
         genericStep.iWaitForProcessingEnd();
     }
@@ -682,11 +682,9 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @throws Throwable exception
      */
     @And("^I link Case to New Customer as Main Subject with customerId: \"([^\"]*)\"$")
-    public void iLinkToNewCustomerIdAsMainOnCase(String customerId) throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Case Details");
-        genericStep.iClickElementById("EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseFraudSubjects2_dd_icon");
-        genericStep.iClickOnLinkWithText("Customers");
-        //        temporary
+    public void iLinkCaseToNewCustomerAsMainSubjectWithCustomerId(String customerId) throws Throwable {
+        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the case",
+                "Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickIconButtonWithHint("Link Customer To Case");
         genericStep.iEnterValueToTextField(customerId, "csr.CUSTOMER_SOURCE_REF_ID");
@@ -694,7 +692,6 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
         genericStep.iWaitHereForSeconds("1");
-        //genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CHANGE_IMPLICATED", "Customers");
         genericStep.iWaitForProcessingEnd();
     }
 
@@ -766,16 +763,10 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param customerName e.g. customerId="C12345678"
      * @throws Throwable exception
      */
-    @And("^I link Case to New Customer as Main Subject with customerName: \"([^\"]*)\"$")
-    public void iLinkToNewCustomerNameAsMainOnCase(String customerName) throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Case Details");
-        genericStep.iWaitHereForSeconds("1");
-        //        iSelectSubjectsTabMenuOptionToCallPage("Customers");
-        //        temporary
-        genericStep.iHoveOverElementWithTitle("Case Details");
-        genericStep.iClickElementById("EIM_ViewAssembleCaseInformationCaseDetailsEIM_CaseFraudSubjects2_dd_icon");
-        genericStep.iClickOnLinkWithText("Customers");
-        //        temporary
+    @When("^I link Case to New Customer as Main Subject with customerName: \"([^\"]*)\"$")
+    public void iLinkCaseToNewCustomerAsMainSubjectWithCustomerName(String customerName) throws Throwable {
+        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the alert",
+                "Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickIconButtonWithHint("Link Customer To Case");
         genericStep.iEnterValueToTextField(customerName, "csr.CUSTOMER_NAME");
@@ -872,17 +863,9 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @throws Throwable exception
      */
     @And("^I link Alert to New Customer as Main Subject with customerName: \"([^\"]*)\"$")
-    public void iLinkToNewCustomerNameAsMainOnAlert(String customerName) throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Alert Details");
-        genericStep.iWaitHereForSeconds("1");
-        //        iSelectSubjectsTabMenuOptionToCallPage("Customers");
-
-        //        temporary
-        genericStep.iClickElementById(
-                "EIM_AssembleViewAlertInformationEIM_AlertDetailsAssembleViewCaseInformation_Subjects20_dd_icon");
-        genericStep.iClickOnLinkWithText("Customers");
-        //        temporary
-
+    public void iLinkAlertToNewCustomerAsMainWithCustomerName(String customerName) throws Throwable {
+        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the alert",
+                "Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickIconButtonWithHint("Link Customer To Alert");
         genericStep.iEnterValueToTextField(customerName, "csr.CUSTOMER_NAME");
@@ -1670,10 +1653,11 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @throws Throwable exception
      */
     @And("^I click arrow icon button with hint: \"([^\"]*)\" and choose text link: \"([^\"]*)\"$")
-    public void iClickIconButtonWithHintAndChooseTextLink(String hint, String link) throws Throwable {
+    public void iClickArrowIconButtonWithHintAndChooseTextLink(String hint, String link) throws Throwable {
         genericStep.iClickArrowIconButtonWithHint(hint);
-        genericStep.iClickOnLinkWithText(link);
-        genericStep.iWaitForProcessingEnd();
+        String xpath = String.format("//a[@title='%s']//ancestor::ul//following-sibling::ul"
+                + "//span[contains(text(), '%s')]", hint, link);
+        genericStep.iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
     }
 
     /**

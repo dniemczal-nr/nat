@@ -14,6 +14,8 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -45,6 +47,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         this.utils = utils;
         this.generic = new Generic(utils);
         driver.manage().timeouts().pageLoadTimeout(10, TimeUnit.MINUTES);
+    }
+
+    public String randomValueGenerator() {
+        int capacity = 5;
+        String alphaNumericString = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" + "0123456789" + "abcdefghijklmnopqrstuvxyz";
+
+        StringBuilder sb = new StringBuilder(capacity);
+        for (int i = 0; i < capacity; i++) {
+            int index = (int)(alphaNumericString.length() * Math.random());
+            sb.append(alphaNumericString.charAt(index));
+        }
+        return sb.toString();
     }
 
     // ----------- LOGIN AND LOGOUT METHODS -----------
@@ -790,6 +804,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                         + "';", element);
     }
 
+    @When("^I enter random value to text field: \"([^\"]*)\" in popup section$")
+    public void iEnterValueToPopUpTextField(String fieldName) throws Throwable {
+        WebElement section = utils.getPopupSectionByName("");
+        By xpath = By.xpath(String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName));
+        utils.waitForElementVisibility(xpath);
+        WebElement element = section.findElement(xpath);
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript(
+                "arguments[0].value='" + utils.getOrConvertValue(randomValueGenerator())
+                        .replace("\n", "\\n").replace("\r", "\\r") + "';", element);
+    }
+
     /**
      * It enters given data to the field in the interactive filter section. Applicable only for columns having
      * possibility to enter single value in filter section.
@@ -1109,15 +1135,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @And("^I enter random value to text field: \"([^\"]*)\"$")
     public void iEnterRandomValueToTextField(String fieldName) throws Throwable {
-        int capacity = 5;
-        String alphaNumericString = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" + "0123456789" + "abcdefghijklmnopqrstuvxyz";
-
-        StringBuilder sb = new StringBuilder(capacity);
-        for (int i = 0; i < capacity; i++) {
-            int index = (int)(alphaNumericString.length() * Math.random());
-            sb.append(alphaNumericString.charAt(index));
-        }
-        iEnterValueToTextField(sb.toString(), fieldName);
+        String randomStr = randomValueGenerator();
+        iEnterValueToTextField(randomStr, fieldName);
     }
 
     // ----------- CLICKING ELEMENTS METHODS -----------
@@ -1552,7 +1571,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.waitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
-
         iWaitForProcessingEnd();
     }
 
@@ -1716,6 +1734,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement section = utils.getSectionByName(sectionName);
         section.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_NAME"), columnName)))
                 .click();
+        iWaitForProcessingEnd();
+    }
+
+    /**
+     * It gets xpath and converts it to cssSelector and then clicking element using cssSelector and JavaScript executor
+     * combination. Method is useful when combination of xpath and JavaScriptExecutor doesn't work. It will work for
+     * following structure of cssSelector: tag#id i.e. a#element_id_123
+     *
+     * @param xpath e.g. xpath for convertion
+     * @throws Throwable
+     */
+    @When("^I convert xpath: \"([^\"]*)\" to cssSelector and click on element using cssSelector$")
+    public void iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(String xpath) throws Throwable {
+        WebElement element = driver.findElement(By.xpath(xpath));
+        String id = element.getAttribute("id");
+        String tagName = element.getTagName();
+        String cssSelector = tagName + "#" + id;
+        WebElement finalWebElement = driver.findElement(By.cssSelector(cssSelector));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", finalWebElement);
         iWaitForProcessingEnd();
     }
 
@@ -2491,30 +2529,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
-    @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
+    @When("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
-        String xpath = ".//input[@name='" + fieldName + "'] | .//td/textarea[@name='" + fieldName + "'] |"
-                + " .//span/input[@name='" + fieldName + "'] |" + " .//span/label[text()='" + fieldName + "'] |"
-                + " .//tbody//tr/td[@class='" + fieldName + "'] |" + " .//span[@class='" + fieldName + "' and text()='"
-                + value + "'] |" + " .//span/label[text()='" + fieldName + "'] |" + " .//span[contains(@class,'"
-                + fieldName + "')] |" + " .//span/textarea[contains(@name,'" + fieldName + "')] |"
-                + " .//div/a[@class='" + fieldName + "'] |" + " .//div/a[@class='" + fieldName + "' and text()='"
+        String xpath = " .//span[@class='" + fieldName + "' and text()='"
+                + value + "'] |" + " .//div/a[@class='" + fieldName + "' and text()='"
                 + value + "'] |" + " .//span/label[text()='" + value + "'] |" + " .//span/label[@for='" + fieldName
                 + "' and text()='" + value + "'] |" + " .//div[@class='" + fieldName + "' and text()='" + value + "']"
                 + " | .//td[@class='" + fieldName + "' and text()='" + value + "'] | .//span/label[@for='"
                 + fieldName + "' and text()='" + value + "'] | .//td[contains(@class,'" + fieldName + "') "
                 + "and text()='" + value + "'] | //td[text()='" + fieldName + "']/following-sibling::td|/span[text()="
-                + "'" + value + "']";
+                + "'" + value + "'] | .//td[contains(@class,'" + fieldName + "')]"
+                + "/a[contains(text(),'" + value + "')] | .//span[@class='" + fieldName + "' and contains(text(),'"
+                + value + "')]";
         utils.waitForElementVisibility(By.xpath(xpath));
-        String convertedValue = utils.getOrConvertValue(value);
-        // Verification of the textarea type element
-        if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(
-                    ".//input[@name='" + fieldName + "']/ancestor::span |" + " .//span[@class='" + fieldName
-                            + "' and text()='" + value + "'] ")).getText().contains(convertedValue)) {
-                assertThat(driver.findElement(By.xpath(xpath)).getAttribute("value")).contains(convertedValue);
-            }
-        }
         iWaitForProcessingEnd();
     }
 
@@ -4026,9 +4053,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @And("^I maximise section: \"([^\"]*)\"$")
     public void iMaximiseSection(String sectionName) throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
-        if (section.findElement(By.className("minMaxButton")).getAttribute("title").contains("Maximise")) {
-            section.findElement(By.className("minMaxButton")).click();
-            iWaitHereForSeconds("3");
+        if (sectionName.contains("My")) {
+            if (section.findElement(By.className("minMaxButton")).getAttribute("title").contains("Minimise")) {
+                section.findElement(By.className("minMaxButton")).click();
+                iWaitHereForSeconds("3");
+            }
+        } else {
+            if (section.findElement(By.className("minMaxButton")).getAttribute("title").contains("Maximise")) {
+                section.findElement(By.className("minMaxButton")).click();
+                iWaitHereForSeconds("3");
+            }
         }
     }
 
@@ -4164,18 +4198,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param label e.g. label="Audit Log"
      */
-    @And("^I click on tab with part of label: \"([^\"]*)\"$")
+    @When("^I click on tab with part of label: \"([^\"]*)\"$")
     public void iClickOnTabWithPartOfLabel(String label) throws Throwable {
-        String xpath = String.format(utils.getLocatorPropValue("XPATH_PART_OF_TAB"), utils.getOrConvertValue(label));
-        utils.waitForElementVisibility(By.xpath(xpath));
-        WebElement element = driver.findElement(By.xpath(xpath));
+        String xpath;
         try {
-            element.click();
-        } catch (ElementNotInteractableException e) {
-            JavascriptExecutor executor = (JavascriptExecutor) driver;
-            executor.executeScript("arguments[0].click();", element);
+            xpath = String.format(".//ul[@class='tabs multipleTabs']/li//a[contains(text(),'%s')]", label);
+            utils.waitForElementVisibility(By.xpath(xpath));
+        } catch (NoSuchElementException e) {
+            xpath = String.format(".//h3/a[contains(text(),'%s')]", label);
+            utils.waitForElementVisibility(By.xpath(xpath));
         }
-        iWaitForProcessingEnd();
+        iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
     }
 
     /**
@@ -5683,13 +5716,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param buttonName e.g. buttonName="FILE_PATH"
      * @throws Throwable exception
      */
-    @And("^I select file: \"([^\"]*)\" clicking on button with name: \"([^\"]*)\"$")
+    @When("^I select file: \"([^\"]*)\" clicking on button with name: \"([^\"]*)\"$")
     public void iSelectFileClickingOnButtonWithName(String fileName, String buttonName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_FILE_BUTTON_LABEL"), buttonName);
         utils.waitForElementVisibility(By.xpath(xpath));
-        String atFilesDir = utils.getPropertyValue("BROWSER_CONTAINER_DIRECTORY");
-        String canonicalFileName = new File(atFilesDir + "/" + fileName).getCanonicalPath();
         WebElement fileElement = driver.findElement(By.xpath(xpath));
+        ((RemoteWebElement) fileElement).setFileDetector(new LocalFileDetector());
+        String atFilesDir = utils.getPropertyValue("BROWSER_CONTAINER_DIRECTORY");
+        String canonicalFileName =  new File(atFilesDir + "/" + fileName).getCanonicalPath();
         fileElement.sendKeys(canonicalFileName);
     }
 

@@ -19,16 +19,14 @@ Feature: [BAU][P2] Alert Workflow
     And I enter value: "Norway" to filter field: "Org. Unit"
     And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "AML Alerts"
     And I click on select check box in row: "1" in section name: "AML Alerts"
-    And I click on link with text: "Assign"
+    And I click icon button with hint: "Assign"
     And I enter value: "aml controller" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
     And I clear filters on interactive section
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
-    And I see value: "aml controller" in field: "ASSIGNED_TO"
-    And I logout from application
-    Then I am on login page
+    Then I see value: "aml controller" in field: "ASSIGNED_TO"
 
   @DNBES-17
   Scenario: [DNBES-17] The text field and reason drop down must not be mandatory in following key actions: reassigning an alert, Request for information, Reopening an alert, Linking to an existing case
@@ -80,15 +78,13 @@ Feature: [BAU][P2] Alert Workflow
     And I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
-    And I see value: "userek test" in field: " ASSIGNED_TO" in row: "1" in section name: "Matching Alerts"
-    And I click on select check box in row: "1" in section name: "Matching Alerts"
+    Then I see value: "userek test" in field: " ASSIGNED_TO" in row: "1" in section name: "Matching Alerts"
+    When I click on select check box in row: "1" in section name: "Matching Alerts"
     And I click icon button with hint: "Link alert(s) to an existing case"
     And I enter value: "[CASE_NAME]" to text field: "CASE_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
 
   @DNBES-17
   Scenario: [DNBES-17] Open AML Alerts section - The text field and reason drop down must not be mandatory in following key actions: reassigning an alert, Linking to an existing case
@@ -110,14 +106,12 @@ Feature: [BAU][P2] Alert Workflow
     And I click button with label: "Save"
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     Then I see value: "userek test" in field: " ASSIGNED_TO" in row: "1" in section name: "Open AML Alerts"
-    And I click on select check box in row: "1" in section name: "Open AML Alerts"
+    When I click on select check box in row: "1" in section name: "Open AML Alerts"
     And I click icon button with hint: "Link alert(s) to an existing case"
     And I enter value: "[CASE_NAME]" to text field: "CASE_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     And I click button with label: "Save"
-    And I logout from application
-    Then I am on login page
 
 #  @DNBES-57
 #  Scenario: Alert Workflow - AML Migration 7.7 Phase2: When an alert is "assigned to me" this action should disappear, and "assign" function should be edited to "reassign". This is should only be the workflow for Alerts NOT for cases.
@@ -153,7 +147,7 @@ Feature: [BAU][P2] Alert Workflow
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click Key Action button with label: "Close"
-    And I see following values in dropdown field
+    Then I see following values in dropdown field
       | VALUE                                                          | DROPDOWN FIELD NAME |
       | Activity that warrants close follow-up.                        | REASON_CODE         |
       | Awaiting further activity.                                     | REASON_CODE         |
@@ -162,9 +156,7 @@ Feature: [BAU][P2] Alert Workflow
       | Previously MT-reported. Awaiting submitting additional report. | REASON_CODE         |
       | Sent BU - unrelated to scenario triggers.                      | REASON_CODE         |
       | Suspicious activity. Sent to AMLU for further investigation.   | REASON_CODE         |
-    And I select value: "Awaiting further activity." from dropdown list with name: "REASON_CODE"
+    When I select value: "Awaiting further activity." from dropdown list with name: "REASON_CODE"
     And I enter value: "test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see alert status: "Closed"
-    And I logout from application
-
+    Then I see alert status: "Closed"

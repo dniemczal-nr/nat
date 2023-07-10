@@ -109,13 +109,14 @@ Feature: [BAU][P2] Case Altinn
     And I logout from application
 
   @DNBES-201
-  Scenario: [DNBES-201] ENK-Single owner companies issues while submitting altinn because they don't have first name
-    When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
-#    When I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_CUSTOMERS" where "FIRST_NAME is null AND CUSTOMER_NAME='AMERIRESOURCE TECHNOLOGIES INC-Z2X'"
-#    Then I link Case to New Customer as Main Subject with customerId: "144010500"
+  Scenario Outline: [DNBES-201] ENK-Single owner companies issues while submitting altinn because they don't have first name
+    When I create new Case from Customer: "<custID>" by toolbar button with caseNarrative, type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I create Altinn Report with caseReasons: "Annet"
     And I Submit to Altinn
-    And I logout from application
+
+    Examples:
+      | custID    |
+      | 144010500 |
 
   @DNBES-25
   Scenario: [DNBES-25] Altinn case reason should be editable from everywhere in the case

@@ -174,7 +174,6 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     Then I am on login page
 
   @DNBPLATMIG-2053
-  @alamakota
   Scenario: [DNBPLATMIG-2053] Status for AML alerts consist of triage
     When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     #And I select menu option: "Group Work->All Alerts" to call screen
@@ -192,6 +191,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I maximize Search My Alerts section
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
+    And I maximize Search My Alerts section
     And I select current date to
     And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
