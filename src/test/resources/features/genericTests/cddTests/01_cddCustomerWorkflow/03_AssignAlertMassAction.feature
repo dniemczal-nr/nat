@@ -23,7 +23,7 @@ Feature: CDD - 003 - Customer - Assign alert to user
       | Active/Inactive      | Active     |
       | Status               | New        |
       | Type/Sub-Type        | CDD - ODD  |
-    When I select the first not locked CDD Alert on the All Alerts Page
+    When I select first checkbox on CDD All Alerts Page
     And I assign alert to "wlm investigator" using Mass Action Assign on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     When I select Audit button on the CDD Alert Details screen
