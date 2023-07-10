@@ -98,7 +98,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I add {string} suffix to file with remembered name in Done folder if exists")
-    public void ifFileWithRememberedNameExistsInDoneFolderIAddOldSuffixToIt(String suffix) {
+    public void iAddSuffixToFileWithRememberedNameInDoneFolderIfExists(String suffix) {
         String doneFolderPath = Config.getAcquisitionDoneFolderOnBatchServerPath();
 
         if (remoteServerConnection.waitForFileInRemoteDirectory(doneFolderPath,

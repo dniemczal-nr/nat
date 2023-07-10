@@ -56,7 +56,7 @@ public class WatchlistManagerStepDefs {
     }
 
     @When("I create Snapshot with name {string} and remember model name on Model Repository Page")
-    public void iCreateSnapshotAndRememberModelNameOnModelRepositoryPage(String snapshotName) {
+    public void iCreateSnapshotWithNameAndRememberModelNameOnModelRepositoryPage(String snapshotName) {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         modelRepositoryPage.clickCreateSnapshotButton();
         String testText = utils.getTextWithUniqueTimestamp(snapshotName);
