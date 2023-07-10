@@ -699,7 +699,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@id, 'userName')]")
     private WebElement userNameInput;
 
-    @FindBy(xpath = "(//a[contains(text(), 'to me')]/parent::td/parent::tr/child::td[3]/a)[1]")
+    @FindBy(xpath = "(//a[contains(text(), 'to me')]/parent::td/parent::tr[not(child::td/child::img)]"
+            + "/td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstNotAssigned;
 
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_WLM_assignedToName')]/input")
@@ -902,7 +903,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         userGroup.selectByVisibleText("WLM Investigation Group");
     }
 
-    public void selectNotAssignedAlert() {
+    public void selectNotLockedNotAssignedAlert() {
         waits.waitForElementToBeClickableAndClick(firstNotAssigned);
     }
 

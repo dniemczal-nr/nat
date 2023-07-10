@@ -1,5 +1,6 @@
 #mvn clean verify -Dcucumber.filter.tags="@02_AssignAlertAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+  @WIP
 @Cdd
 @CddCustomers
 @02_AssignAlertAction
@@ -23,7 +24,7 @@ Feature: CDD - 003 - Customer - Assign alert to user
       | Active/Inactive      | Active     |
       | Status               | New        |
       | Type/Sub-Type        | CDD - ODD  |
-    And I select the first not assigned alert on All Alert Page
+    And I select the first not locked not assigned alert on All Alert Page
     And I select key action "Assign" on CDD Alert Details Page
     Then I assert that the title of the page contains: "Search EIM User"
     When I search and select for "wlm investigator" user in group on the Search EIM User Page

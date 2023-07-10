@@ -1999,10 +1999,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectUserFromUserSearchResults();
     }
 
-    @When("I select the first not assigned alert on All Alert Page")
-    public void iSelectTheFirstNotAssignedAlertOnAllAlertPage() {
+    @When("I select the first not locked not assigned alert on All Alert Page")
+    public void iSelectTheFirstNotLockedNotAssignedAlertOnAllAlertPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectNotAssignedAlert();
+        alertDetailsManualPage.selectNotLockedNotAssignedAlert();
     }
 
     @Then("I assert that Validation Error message {string} is visible on All Alerts Page")
