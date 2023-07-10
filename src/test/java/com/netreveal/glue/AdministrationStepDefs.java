@@ -12,13 +12,8 @@ public class AdministrationStepDefs {
     public void iValidateValuesFromDefineSortOrderOnQueueDefinitionPage(List<Map<String, String>> valueList) {
         QueueDefinitionPage queueDefinitionPage = QueueDefinitionPage.initQueueDefinitionPage();
         for (Map<String, String> valueRow : valueList) {
-            try {
-                queueDefinitionPage.validationOfDefineSortOrderTable(valueRow.get("ROW"), valueRow.get("DROPDOWN ID"),
-                        valueRow.get("EXPECTED VALUE"));
-            } catch (org.openqa.selenium.StaleElementReferenceException ex) {
-                queueDefinitionPage.validationOfDefineSortOrderTable(valueRow.get("ROW"), valueRow.get("DROPDOWN ID"),
-                         valueRow.get("EXPECTED VALUE"));
-            }
+            queueDefinitionPage.validationOfDefineSortOrderTable(valueRow.get("ROW"), valueRow.get("DROPDOWN ID"),
+                    valueRow.get("EXPECTED VALUE"));
         }
     }
 }
