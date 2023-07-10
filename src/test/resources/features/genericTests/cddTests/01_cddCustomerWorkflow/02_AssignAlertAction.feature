@@ -1,6 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@02_AssignAlertAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-  @WIP
 @Cdd
 @CddCustomers
 @02_AssignAlertAction
@@ -34,7 +33,6 @@ Feature: CDD - 003 - Customer - Assign alert to user
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action | Status Before | Status After        | Reason                    |
       | Assign | New           | Under Investigation | Alert Ready For Treatment |
-    And I logout from application
 
     Examples:
       | user  |

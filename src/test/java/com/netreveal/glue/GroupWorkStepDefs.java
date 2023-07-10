@@ -2214,6 +2214,9 @@ public class GroupWorkStepDefs {
     @Then("I assert that Audit log contains the following data on the Alert Details Page:")
     public void iAssertThatAuditLogContainsTheFollowingDataOnTheAlertDetailsPage(
             DataTable dataTable) {
+        if (alertDetailsManualPage.isAuditDateAscending()) {
+            alertDetailsManualPage.clickOnSortingButton();
+        }
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsManualPage

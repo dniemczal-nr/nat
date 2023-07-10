@@ -88,6 +88,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class,'EIM_SMAlertSummaryCASE')]/a")
     private WebElement linkedCase;
 
+    @FindBy(xpath = "//th[contains(@class, 'ACTION_DATE sorting ui-state-default sorting_asc')]")
+    private WebElement sortingButton;
+
     @FindBy(xpath = "//input[contains(@name,'CARD_HOLDER_NAME')]")
     private WebElement searchCardName;
 
@@ -977,6 +980,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isWorkflowSuccessMsgPresent() {
         String path = "//p[contains(text(), 'Workflow action completed')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isAuditDateAscending() {
+        String path = "//th[contains(@class, 'ACTION_DATE sorting ui-state-default sorting_asc')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -2654,6 +2662,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void clickOnLinkedCase() {
         waits.waitForElementToBeClickable(linkedCase);
         linkedCase.click();
+    }
+
+    public void clickOnSortingButton() {
+        waits.waitForElementToBeClickable(sortingButton);
+        sortingButton.click();
     }
 
     public void selectOutcomeInOutcomeWindow(String outcome) {
