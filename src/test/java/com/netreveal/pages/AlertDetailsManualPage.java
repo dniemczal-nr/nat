@@ -787,6 +787,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@title, 'wlm investigator')]")
     private WebElement wlmInvestigatorFromList;
 
+    @FindBy(xpath = "//a[contains(@title, 'Cdd Investigator')]")
+    private WebElement cddInvestigatorFromList;
+
     @FindBy(xpath = "//a[contains(@title, 'Cdd Supervisor')]")
     private WebElement cddSupervisorFromList;
 
@@ -2713,6 +2716,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void searchForUserToAssignTo(String user) {
         switch (user) {
+            case "cdd investigator":
+                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+                searchEimUserInput.clear();
+                searchEimUserInput.sendKeys(user);
+                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+                waits.waitForElementVisibility(cddInvestigatorFromList);
+                cddInvestigatorFromList.click();
+                break;
             case "wlm investigator":
                 waits.waitForElementToBeClickableAndClick(searchEimUserInput);
                 searchEimUserInput.clear();
