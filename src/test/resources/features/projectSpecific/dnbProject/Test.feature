@@ -1,5 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@Test" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
+# DRAFT FOR FEATURE FILES
+
 @Test
 
 Feature: Template feature
@@ -11,5 +13,6 @@ Feature: Template feature
     When I log into NetReveal as "<user>"
     And I get and store NetReveal users data from DB
     Examples:
-      | user |
+      | user  |
       | admin |
+

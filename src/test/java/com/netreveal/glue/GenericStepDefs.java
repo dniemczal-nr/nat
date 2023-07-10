@@ -547,6 +547,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click a value: \"([^\"]*)\" under arrow icon button with hint: \"([^\"]*)\"$")
+    public void iClickAValueUnderArrowIconButtonWithHint(String value, String iconButtonHint) {
+        String xpath = String.format("//a[@title='%s']//ancestor::span//following-sibling::ul//a[@title='%s']",
+                iconButtonHint, value );
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
+    }
+
     @When("^I enter unique value including: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
     public void iEnterUniqueValueIncludingToTextField(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
@@ -695,6 +702,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(Integer.parseInt(rowNumber));
+    }
+
+    @Then("^I see exactly: \"(\\d*)\" rows in section name: \"([^\"]*)\"$")
+    public void iSeeExactlyRowsInSectionName(int rowNumber, String sectionName) {
+        WebElement section = utils.getSectionByName(sectionName);
+        String xpath = utils.getLocatorPropValue("XPATH_TABLE_ROWS");
+        waits.waitForElementVisibility(By.xpath(xpath));
+        assertThat(section.findElements(By.xpath(xpath)).size()).isEqualTo(rowNumber);
     }
 
     @Then("^I see warning background in row: \"([^\"]*)\" for field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
@@ -851,12 +866,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I click arrow icon button with hint: \"([^\"]*)\"$")
-    public void iClickArrowIconButtonWithHint(String hint) throws Throwable {
-        String xpath = String.format(utils.getLocatorPropValue("XPATH_ARROW_BUTTON_HINT"), hint);
-        waits.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
+    @When("^I click arrow icon button with hint: \"([^\"]*)\" and choose text link: \"([^\"]*)\"$")
+    public void iClickIconButtonWithHintAndChooseTextLink(String hint, String link) throws Throwable {
+        iClickArrowIconButtonWithHint(hint);
+        iClickOnLinkWithText(link);
         iWaitForProcessingEnd();
+    }
+
+    @When("^I click arrow icon button with hint: \"([^\"]*)\"$")
+    public void iClickArrowIconButtonWithHint(String hint) {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_ARROW_BUTTON_HINT"), hint);
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
     }
 
     @When("^I click calendar icon button with hint: \"([^\"]*)\"$")
@@ -2178,10 +2198,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I click on select checkbox in row: \"(.*)\" in table id: \"(.*)\"$")
-    public void iClickOnSelectCheckboxInRowInTableId(String rowNumber, String tableId) throws Throwable {
-        String xpath = ".//table[@id='" + tableId + "']/tbody/tr[" + rowNumber + "]";
-        WebElement tablepath = driver.findElement(By.xpath(xpath));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
+    public void iClickOnSelectCheckboxInRowInTableId(String rowNumber, String tableId) {
+        String xpath = ".//table[@id='" + tableId + "']/tbody/tr[" + rowNumber + "]/td/label";
+        waits.waitForElementToBeClickableAndClick(By.xpath(xpath));
     }
 
     @When("^I see notification text: \"(.*)\" in : \"(.*)\"$")
