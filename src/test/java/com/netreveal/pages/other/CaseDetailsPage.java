@@ -1233,8 +1233,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickFirstUnlinkButton() {
-        String caseId = scenarioDataContainer.getValue("caseName");
-        String xpath = "//td[contains(text(),'" + caseId + "')]/..//img";
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
     }
 
