@@ -30,6 +30,7 @@ Feature: Project Specific - 271 - When Alert with status Recommended to Pass is 
     And I select the first available link on customer All Alerts Page
     And I click on link with text: "Alerts"
     And I clear field Alert Identifier
+    And I wait here for: "2" seconds
     And I select first alert checkbox on All Alerts Page
     And I hove over element with title: "Assign"
     And I click element by text: "Assign to other user"
