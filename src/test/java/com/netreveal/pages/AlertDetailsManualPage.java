@@ -198,6 +198,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(text(),'Save')]")
     private WebElement universalSaveButton;
 
+    @FindBy(xpath = "//span[contains(text(),'Save')]//parent::a[contains(@title,'Add')]")
+    private WebElement addNoteSaveButton;
+
     @FindBy(xpath = "//a[contains(@type,'button')]/span[contains(text(),'Save')]")
     private WebElement universalWlmBatchSaveButton;
 
@@ -1310,6 +1313,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementToBeClickableAndClick(universalSaveButton);
     }
 
+    public void clickSaveButtonToAddNote() {
+        waits.waitForElementToBeClickableAndClick(addNoteSaveButton);
+    }
+
     public void clickUniversalTfSaveButton() {
         waits.waitForElementToBeClickableAndClick(universalWlmBatchSaveButton);
     }
@@ -1319,7 +1326,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isCorrectNotePresent() {
-        String path = "//td[contains(@class,'AlertNote')]/textarea[contains(text(),'"
+        String path = "//td[contains(@class,'Note')]//textarea[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(getHeader());
         return utils.isElementPresent(By.xpath(path));
