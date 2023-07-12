@@ -71,7 +71,6 @@ public class RemoteServerConnection {
         }
     }
 
-
     public String readFileFromRemoteDirectory(String fileName, String remoteDirectoryPath) {
         try {
             sftpChannel.cd(remoteDirectoryPath);
@@ -84,7 +83,6 @@ public class RemoteServerConnection {
             throw new RuntimeException(e);
         }
     }
-
 
     public boolean doesTxtFileWithIdenticalContentExistInRemoteDirectory(String localFilePath,
                                                                          String remoteDirectoryPath) {
@@ -215,5 +213,3 @@ public class RemoteServerConnection {
         }
     }
 }
-
-
