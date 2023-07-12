@@ -23,17 +23,16 @@ Feature: CDD - 003 - Customer - Assign alert to user
       | Active/Inactive      | Active     |
       | Status               | New        |
       | Type/Sub-Type        | CDD - ODD  |
-    And I select the first not assigned alert on All Alert Page
+    And I select the first not locked not assigned alert on All Alert Page
     And I select key action "Assign" on CDD Alert Details Page
     Then I assert that the title of the page contains: "Search EIM User"
-    When I search and select for "wlm investigator" user in group on the Search EIM User Page
+    When I search and select for "cdd investigator" user in group on the Search EIM User Page
     And I add and save comment on the Reason and Comment page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     When I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action | Status Before | Status After        | Reason                    |
       | Assign | New           | Under Investigation | Alert Ready For Treatment |
-    And I logout from application
 
     Examples:
       | user  |

@@ -88,6 +88,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//span[contains(@class,'EIM_SMAlertSummaryCASE')]/a")
     private WebElement linkedCase;
 
+    @FindBy(xpath = "//th[contains(@class, 'ACTION_DATE sorting ui-state-default sorting_asc')]")
+    private WebElement sortingButton;
+
     @FindBy(xpath = "//input[contains(@name,'CARD_HOLDER_NAME')]")
     private WebElement searchCardName;
 
@@ -479,7 +482,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span")
     private WebElement anyKeyActionButton;
 
-    @FindBy(xpath = "//div[@id='sectionContent-section3173']/form/div[2]/div")
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]/a[1]")
     private WebElement anyCddKeyActionsButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
@@ -699,7 +702,8 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//input[contains(@id, 'userName')]")
     private WebElement userNameInput;
 
-    @FindBy(xpath = "(//a[contains(text(), 'to me')]/parent::td/parent::tr/child::td[3]/a)[1]")
+    @FindBy(xpath = "(//a[contains(text(), 'to me')]/parent::td/parent::tr[not(child::td/child::img)]"
+            + "/td[contains(concat(' ',normalize-space(@class),' '),'ALERT_IDENTIFIER')]/a)[1]")
     private WebElement firstNotAssigned;
 
     @FindBy(xpath = "//span[contains(@class, 'fieldspan_WLM_assignedToName')]/input")
@@ -785,6 +789,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//a[contains(@title, 'wlm investigator')]")
     private WebElement wlmInvestigatorFromList;
+
+    @FindBy(xpath = "//a[contains(@title, 'Cdd Investigator')]")
+    private WebElement cddInvestigatorFromList;
 
     @FindBy(xpath = "//a[contains(@title, 'Cdd Supervisor')]")
     private WebElement cddSupervisorFromList;
@@ -902,7 +909,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         userGroup.selectByVisibleText("WLM Investigation Group");
     }
 
-    public void selectNotAssignedAlert() {
+    public void selectNotLockedNotAssignedAlert() {
         waits.waitForElementToBeClickableAndClick(firstNotAssigned);
     }
 
@@ -973,6 +980,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public boolean isWorkflowSuccessMsgPresent() {
         String path = "//p[contains(text(), 'Workflow action completed')]";
+        return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isAuditDateAscending() {
+        String path = "//th[contains(@class, 'ACTION_DATE sorting ui-state-default sorting_asc')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -2652,6 +2664,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         linkedCase.click();
     }
 
+    public void clickOnSortingButton() {
+        waits.waitForElementToBeClickable(sortingButton);
+        sortingButton.click();
+    }
+
     public void selectOutcomeInOutcomeWindow(String outcome) {
         utils.chooseValueFromSelectDropdown(outcomeDropdown, outcome);
     }
@@ -2712,6 +2729,14 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void searchForUserToAssignTo(String user) {
         switch (user) {
+            case "cdd investigator":
+                waits.waitForElementToBeClickableAndClick(searchEimUserInput);
+                searchEimUserInput.clear();
+                searchEimUserInput.sendKeys(user);
+                waits.waitForElementToBeClickableAndClick(searchEimUserButton);
+                waits.waitForElementVisibility(cddInvestigatorFromList);
+                cddInvestigatorFromList.click();
+                break;
             case "wlm investigator":
                 waits.waitForElementToBeClickableAndClick(searchEimUserInput);
                 searchEimUserInput.clear();

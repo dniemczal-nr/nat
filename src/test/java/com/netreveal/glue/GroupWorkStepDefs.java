@@ -1999,10 +1999,10 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectUserFromUserSearchResults();
     }
 
-    @When("I select the first not assigned alert on All Alert Page")
-    public void iSelectTheFirstNotAssignedAlertOnAllAlertPage() {
+    @When("I select the first not locked not assigned alert on All Alert Page")
+    public void iSelectTheFirstNotLockedNotAssignedAlertOnAllAlertPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.selectNotAssignedAlert();
+        alertDetailsManualPage.selectNotLockedNotAssignedAlert();
     }
 
     @Then("I assert that Validation Error message {string} is visible on All Alerts Page")
@@ -2214,6 +2214,9 @@ public class GroupWorkStepDefs {
     @Then("I assert that Audit log contains the following data on the Alert Details Page:")
     public void iAssertThatAuditLogContainsTheFollowingDataOnTheAlertDetailsPage(
             DataTable dataTable) {
+        if (alertDetailsManualPage.isAuditDateAscending()) {
+            alertDetailsManualPage.clickOnSortingButton();
+        }
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsManualPage
