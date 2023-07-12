@@ -7,8 +7,6 @@ import org.openqa.selenium.support.FindBy;
 
 public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> {
 
-    private CommonNetRevealPage commonNetRevealPage;
-
     @FindBy(xpath = "//input[contains(@id,'CreateMinorGroupDetails_Name')]")
     private WebElement nameField;
 
@@ -81,10 +79,9 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     public void selectFirstAvailableMinorGroupNameThatHasCaseLinked() {
         goToNextPageIfNotLockedMinorGroupWithLinkedCaseIsNotPresent();
         waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         int counter = 0;
-        while (commonNetRevealPage.isEntityLockedNotificationPresent() && counter < 5) {
-            commonNetRevealPage.clickBackButton();
+        while (isEntityLockedNotificationPresent() && counter < 5) {
+            clickBackButton();
             goToNextPageIfNotLockedMinorGroupWithLinkedCaseIsNotPresent();
             waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
             counter++;

@@ -23,8 +23,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         return new AllAlertsPage().get();
     }
 
-    private CommonNetRevealPage commonNetRevealPage;
-
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -726,10 +724,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void openFirstNotLockedAlert() {
         goToNextPageIfNotLockedAlertIsNotPresent();
         waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         int counter = 0;
-        while (commonNetRevealPage.isEntityLockedNotificationPresent() && counter < 5) {
-            commonNetRevealPage.clickBackButton();
+        while (isEntityLockedNotificationPresent() && counter < 5) {
+            clickBackButton();
             goToNextPageIfNotLockedAlertIsNotPresent();
             waits.waitForElementToBeClickableAndClick(firstNotLockedAlert);
             counter++;
