@@ -2345,13 +2345,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Assign":
                 keyAction(assignCddActionButton);
                 break;
-            case "Assign To Me":
+            case "Assign to Me":
                 keyAction(assignCddToMeAction);
                 break;
-            case "Recommend To Reject":
+            case "Recommend to Reject":
                 keyAction(recommendToRejectCddActionButton);
                 break;
-            case "Recommend To Accept":
+            case "Recommend to Accept":
                 keyAction(recommendToAcceptCddActionButton);
                 break;
             case "Close Reject":
