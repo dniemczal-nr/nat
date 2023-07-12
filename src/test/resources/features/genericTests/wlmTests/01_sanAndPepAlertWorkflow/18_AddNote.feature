@@ -24,7 +24,8 @@ Feature: WLM - S&P - 018 - Alert - Add Note
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Notes" tab on S&P Alert Details Page
     And I add a note on Alert Details Page
-    Then I assert that new Note is created on Alert Details Page
+    Then I assert that Workflow completion success message is visible on Alert Details Page
+    And I assert that new Note is created on Alert Details Page
 
     Examples:
       | user  |

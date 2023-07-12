@@ -49,7 +49,8 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
     protected WebElement processingTable;
 
-    @FindBy(xpath = "//div[contains(@class,'notification warning')]//p[contains(text(),'locked')]")
+    @FindBy(xpath = "//div[contains(@class,'notification warning')]//p[contains(text(),'locked')] "
+            + "| //div[contains(@class,'notification warning')]//p[contains(text(),'in use by other')]")
     protected WebElement entityLockedNotification;
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -152,5 +153,10 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
 
     public WebElement getErrorOrWarningMessageWebElement() {
         return errorOrWarningMessage;
+    }
+
+    public void logThatEntityIsLocked() throws Exception {
+        logger.error(" <<< Entity IS LOCKED by another process >>> ");
+        throw new Exception();
     }
 }

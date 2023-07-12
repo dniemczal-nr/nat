@@ -15,6 +15,9 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//a[contains(@title,'Go To Next Page')]")
+    private WebElement nextResultPage;
+
     @FindBy(xpath = "//div[contains(text(),'Workflow action completed.')]")
     private WebElement successfulLabel;
 
@@ -76,14 +79,22 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     }
 
     public void selectFirstAvailableMinorGroupNameThatHasCaseLinked() {
+        goToNextPageIfNotLockedMinorGroupWithLinkedCaseIsNotPresent();
         waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        int counter = 0;
+    commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+    int counter = 0;
         while (commonNetRevealPage.isEntityLockedNotificationPresent() && counter < 5) {
-            commonNetRevealPage.clickBackButton();
-            waits.waitForProcessingToFinish(processingTable);
-            waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
-            counter++;
+        commonNetRevealPage.clickBackButton();
+            goToNextPageIfNotLockedMinorGroupWithLinkedCaseIsNotPresent();
+        waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
+        counter++;
+    }
+}
+
+    public void goToNextPageIfNotLockedMinorGroupWithLinkedCaseIsNotPresent() {
+        waits.waitForProcessingToFinish(processingTable);
+        while (!utils.isElementPresent(firstAvailableMinorGroupNameThatHasCaseLinked)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
         }
     }
 

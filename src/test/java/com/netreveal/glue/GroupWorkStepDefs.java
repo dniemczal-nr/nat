@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
@@ -674,7 +675,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickAddNoteToAlertButton();
         alertDetailsManualPage.fillRequiredToAddNoteFields();
-        alertDetailsManualPage.clickUniversalSaveButton();
+        alertDetailsManualPage.clickSaveButtonToAddNote();
     }
 
     @When("^I select \"(.*)\" checkbox in All Matches tab on Alert Details Page$")
@@ -751,8 +752,8 @@ public class GroupWorkStepDefs {
     @Then("^I assert that new Note is created on Alert Details Page$")
     public void iAssertThatNewNoteIsCreatedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
-        assertThat(alertDetailsManualPage.isCorrectNotePresent()).isTrue();
+        assertWithMessage("ERROR INFO: Newly added note not found").that(
+                alertDetailsManualPage.isCorrectNotePresent()).isTrue();
     }
 
     @Then("^I assert that Alert is Excluded on Alert Details Page$")
