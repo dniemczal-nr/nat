@@ -81,15 +81,15 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     public void selectFirstAvailableMinorGroupNameThatHasCaseLinked() {
         goToNextPageIfNotLockedMinorGroupWithLinkedCaseIsNotPresent();
         waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
-    commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-    int counter = 0;
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        int counter = 0;
         while (commonNetRevealPage.isEntityLockedNotificationPresent() && counter < 5) {
-        commonNetRevealPage.clickBackButton();
+            commonNetRevealPage.clickBackButton();
             goToNextPageIfNotLockedMinorGroupWithLinkedCaseIsNotPresent();
-        waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
-        counter++;
+            waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
+            counter++;
+        }
     }
-}
 
     public void goToNextPageIfNotLockedMinorGroupWithLinkedCaseIsNotPresent() {
         waits.waitForProcessingToFinish(processingTable);
