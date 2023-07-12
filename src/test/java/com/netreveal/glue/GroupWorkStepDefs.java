@@ -1450,7 +1450,6 @@ public class GroupWorkStepDefs {
         allCasesPage.selectReason(reason);
         allCasesPage.fillCommentField();
         allCasesPage.clickSave();
-        //if (allCasesPage.isEntityLockedNotificationPresent())
     }
 
     @Then("^I assert that first Case is assigned to \"(.*)\" on All Cases Page$")

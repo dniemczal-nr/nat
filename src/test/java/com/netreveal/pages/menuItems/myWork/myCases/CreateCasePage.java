@@ -92,7 +92,6 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementVisibility(dueDate);
         waits.waitForElementToBeClickableAndClick(dueDate);
-        waits.waitForElementVisibility(todayButton);
         waits.waitForElementToBeClickableAndClick(todayButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }

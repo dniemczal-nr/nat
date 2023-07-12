@@ -311,6 +311,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+        int counter = 0;
+        while (isEntityLockedNotificationPresent() && counter < 10) {
+            waits.waitForElementToBeClickableAndClick(saveButton);
+            counter++;
+        }
     }
 
     public void navigateToTab(String tabName) {
