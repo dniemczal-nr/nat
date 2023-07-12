@@ -12,11 +12,10 @@ import java.util.List;
 import java.util.Map;
 
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
+
     public static AllCasesPage initAllCasesPage() {
         return new AllCasesPage().get();
     }
-
-    private CommonNetRevealPage commonNetRevealPage;
 
     @FindBy(xpath = "//a[contains(@id,'SearchOtherAttributes')]")
     private WebElement supplementaryAttributesLabel;
@@ -312,6 +311,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+        int counter = 0;
+        while (isEntityLockedNotificationPresent() && counter < 10) {
+            waits.waitForElementToBeClickableAndClick(saveButton);
+            counter++;
+        }
     }
 
     public void navigateToTab(String tabName) {
@@ -436,10 +440,9 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void selectFirstNotLockedCase() {
         goToNextPageIfNotLockedCaseIsNotPresent();
         waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         int counter = 0;
-        while (commonNetRevealPage.isEntityLockedNotificationPresent() && counter < 5) {
-            commonNetRevealPage.clickBackButton();
+        while (isEntityLockedNotificationPresent() && counter < 5) {
+            clickBackButton();
             goToNextPageIfNotLockedCaseIsNotPresent();
             waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
             counter++;

@@ -16,6 +16,11 @@ Feature: WLM - TF - 015 - Alert - Link Alert to Current Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value                 |
+      | Type/Sub-Type | Transaction Filtering |
+      | Status        | Under Investigation   |
+      | Date From     | 01/05/2009            |
     And I select the first not locked Case on All Cases Page
     And I get Case Name on Case Details Page
     And I am on Main Menu
@@ -40,6 +45,11 @@ Feature: WLM - TF - 015 - Alert - Link Alert to Current Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value                 |
+      | Type/Sub-Type | Transaction Filtering |
+      | Status        | Under Investigation   |
+      | Date From     | 01/05/2009            |
     And I select the first not locked Case on All Cases Page
     And I get Case Name on Case Details Page
     And I am on Main Menu
@@ -64,6 +74,11 @@ Feature: WLM - TF - 015 - Alert - Link Alert to Current Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value                 |
+      | Type/Sub-Type | Transaction Filtering |
+      | Status        | Under Investigation   |
+      | Date From     | 01/05/2009            |
     And I select the first not locked Case on All Cases Page
     And I get Case Name on Case Details Page
     And I am on Main Menu
@@ -87,6 +102,11 @@ Feature: WLM - TF - 015 - Alert - Link Alert to Current Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field         | value                 |
+      | Type/Sub-Type | Transaction Filtering |
+      | Status        | Under Investigation   |
+      | Date From     | 01/05/2009            |
     And I select the first not locked Case on All Cases Page
     And I get Case Name on Case Details Page
     And I am on Main Menu

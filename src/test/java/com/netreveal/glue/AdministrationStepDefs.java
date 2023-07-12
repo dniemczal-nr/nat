@@ -1,6 +1,5 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
@@ -21,7 +20,6 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class AdministrationStepDefs {
 
     private GroupsPage groupsPage;
-    private CommonNetRevealPage commonNetRevealPage;
     private Utils utils = new Utils();
     private TestDataHandler testDataHandler = new TestDataHandler();
     private MainMenuPage mainMenuPage;
@@ -73,8 +71,7 @@ public class AdministrationStepDefs {
                 groupsPage.searchGroupWithName(groupName);
                 groupsPage.selectGroupWithName(groupName);
                 groupsPage.waitForDisableButtonToBeClickable();
-                commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-                commonNetRevealPage.clickBackButton();
+                groupsPage.clickBackButton();
                 finalMessage = finalMessage + groupsPage.logSuccessfulGroupSearch(groupName) + "\n";
             } catch (Exception e) {
                 finalMessage = finalMessage + groupsPage.logProblemWithGroup(groupName) + "\n";

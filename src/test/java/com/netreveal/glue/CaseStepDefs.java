@@ -1,6 +1,5 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.SimpleSupport;
@@ -24,8 +23,6 @@ public class CaseStepDefs {
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
     private TestDataHandler testDataHandler = new TestDataHandler();
-
-    private CommonNetRevealPage commonNetRevealPage;
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
@@ -509,14 +506,13 @@ public class CaseStepDefs {
         caseDetailsPage.getFirstCaseNameAvailableToSelect();
         caseDetailsPage.selectFirstCase();
         int counter = 0;
-        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
-        while (commonNetRevealPage.isEntityLockedNotificationPresent() && counter < 5) {
+        while (caseDetailsPage.isEntityLockedNotificationPresent() && counter < 5) {
             caseDetailsPage.selectAnotherCaseThanRememberedOneAndSaveItsName();
             counter++;
         }
-        if (commonNetRevealPage.isEntityLockedNotificationPresent()) {
+        if (caseDetailsPage.isEntityLockedNotificationPresent()) {
             try {
-                commonNetRevealPage.logThatEntityIsLocked();
+                caseDetailsPage.logThatEntityIsLocked();
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
