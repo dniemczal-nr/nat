@@ -98,6 +98,12 @@ public class GroupWorkStepDefs {
         allAlertsPage.resetResultView();
     }
 
+    @When("I reset result view on Case Details Page")
+    public void iResetResultViewOnCaseDetailsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.resetResultView();
+    }
+
     @Then("^I double-check if the \"(.*)\" column can be added and deleted from all alerts$")
     public void iDoubleCheckIfTheColumnCanBeAddedAndDeletedFromAllAlerts(String column) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
