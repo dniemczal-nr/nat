@@ -1,6 +1,5 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.SimpleSupport;

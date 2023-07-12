@@ -1,6 +1,5 @@
 package com.netreveal.glue;
 
-import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.MainMenuPage;
 import com.netreveal.pages.menuItems.administration.authentication.GroupsPage;
 import com.netreveal.pages.menuItems.administration.authentication.UsersPage;
