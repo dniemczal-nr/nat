@@ -39,6 +39,9 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
 
   @AlertBlocked
   Scenario Outline: Switching Transaction Filtering Alert from Status "Block Requested" to "Blocked"
@@ -64,6 +67,9 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
 
     Examples:
       | source        |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
