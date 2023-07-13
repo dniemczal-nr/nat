@@ -55,28 +55,56 @@ public class WatchlistManagerStepDefs {
         }
     }
 
-    @When("I Create Snapshot and remember model name on Model Repository Page")
-    public void iCreateSnapshotAndRememberModelNameOnModelRepositoryPage() {
+    @When("I create Snapshot with name {string} and remember model name on Model Repository Page")
+    public void iCreateSnapshotWithNameAndRememberModelNameOnModelRepositoryPage(String snapshotName) {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         modelRepositoryPage.clickCreateSnapshotButton();
-        String testText = utils.getTextWithUniqueTimestamp("BEAST");
+        String testText = utils.getTextWithUniqueTimestamp(snapshotName);
         scenarioDataContainer.putValue("modelName", testText);
         modelRepositoryPage.fillModelNameTextFieldInCreateSnapshotPopup(testText);
         modelRepositoryPage.fillDescriptionTextFieldInCreateSnapshotPopup("Description: " + testText);
-        modelRepositoryPage.clickSaveButtonInCreateSnapshotPopup();
+        modelRepositoryPage.clickSaveButtonInCreationPopup();
     }
 
-    @Then("I publish Processing Group with remembered model from first row on Model Repository Page")
-    public void iPublishProcessingGroupWithRememberedModelFromFirstRowOnModelRepositoryPage() {
+    @When("I create Processing Group with name {string} on Model Repository Page")
+    public void iCreateProcessingGroupWithNameOnModelRepositoryPage(String processingGroupName) {
+        modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
+        modelRepositoryPage.clickCreateProcessingGroupButton();
+        String testText = utils.getTextWithUniqueTimestamp("BEAST");
+        modelRepositoryPage.fillProcessingGroupNameField(processingGroupName);
+        modelRepositoryPage.fillProcessingGroupDescriptionTextField("Processing group for 2nd node (created by "
+                + testText + ")");
+        modelRepositoryPage.clickSaveButtonInCreationPopup();
+    }
+
+    @Then("I publish first Processing Group choosing remembered model on Model Repository Page")
+    public void iPublishFirstProcessingGroupWithRememberedModelOnModelRepositoryPage() {
+        modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
+        boolean isPublished = false;
+        int attempts = 300;
+        while (!isPublished && attempts > 0) {
+            modelRepositoryPage.waitFor("1");
+            isPublished = modelRepositoryPage.publishModelToFirstProcessingGroup(
+                    scenarioDataContainer.getValue("modelName"));
+            if (!isPublished) {
+                modelRepositoryPage.logThatPublicationIsNotDone(--attempts,
+                        scenarioDataContainer.getValue("modelName"));
+            }
+        }
+    }
+
+    @Then("I publish {string} Processing Group with remembered model on Model Repository Page")
+    public void iPublishProcessingGroupWithRememberedModelModelRepositoryPage(String processingGroupName) {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         boolean isPublished = false;
         int attempts = 300;
         while (!isPublished && attempts > 0) {
             modelRepositoryPage.waitFor("1");
             isPublished = modelRepositoryPage.publishModelToProcessingGroup(
-                    scenarioDataContainer.getValue("modelName"));
+                    scenarioDataContainer.getValue("modelName"), processingGroupName);
             if (!isPublished) {
-                modelRepositoryPage.logThatPublicationIsNotDone(--attempts);
+                modelRepositoryPage.logThatPublicationIsNotDone(--attempts,
+                        scenarioDataContainer.getValue("modelName"));
             }
         }
     }

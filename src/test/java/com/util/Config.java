@@ -126,19 +126,19 @@ public class Config {
         return getProperty(Constants.sDBDriverName, false);
     }
 
-    public static String getRestApiLoginName()  {
+    public static String getRestApiLoginName() {
         return getProperty(sRestApiLoginName, false);
     }
 
-    public static String getRestApiPassword()  {
+    public static String getRestApiPassword() {
         return getProperty(sRestApiPassword, false);
     }
 
-    public static String getRestApiUrlToGetToken()  {
+    public static String getRestApiUrlToGetToken() {
         return sRestApiUrlToGetToken;
     }
 
-    public static String getRestApiUrlToProcessRtMessage()  {
+    public static String getRestApiUrlToProcessRtMessage() {
         return sRestApiUrlToProcessRtMessage;
     }
 
@@ -181,19 +181,43 @@ public class Config {
         return getProperty(sUserDataDefaultPassword, false);
     }
 
-    public static String getBatchServerUserName() {
-        return getProperty(sBatchServerUserName, false);
+    public static String getBatchServerUserName(int batchServerNo) {
+        switch (batchServerNo) {
+            case 2:
+                return getProperty(sBatchServerUserName2, false);
+            case 1:
+            default:
+                return getProperty(sBatchServerUserName, false);
+        }
     }
 
-    public static String getBatchServerHost() {
-        return getProperty(sBatchServerHost, false);
+    public static String getBatchServerHost(int batchServerNo) {
+        switch (batchServerNo) {
+            case 2:
+                return getProperty(sBatchServerHost2, false);
+            case 1:
+            default:
+                return getProperty(sBatchServerHost, false);
+        }
     }
 
-    public static String getBatchServerPrivateKeyLocalPath() {
-        return getProperty(sBatchServerPrivateKeyLocalPath, false);
+    public static String getBatchServerPrivateKeyLocalPath(int batchServerNo) {
+        switch (batchServerNo) {
+            case 2:
+                return getProperty(sBatchServerPrivateKeyLocalPath2, false);
+            case 1:
+            default:
+                return getProperty(sBatchServerPrivateKeyLocalPath, false);
+        }
     }
 
-    public static String getBatchServerPort() {
-        return getProperty(sBatchServerPort, false);
+    public static String getBatchServerPort(int batchServerNo) {
+        switch (batchServerNo) {
+            case 2:
+                return getProperty(sBatchServerPort2, false);
+            case 1:
+            default:
+                return getProperty(sBatchServerPort, false);
+        }
     }
 }

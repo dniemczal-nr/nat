@@ -24,10 +24,11 @@ public class TestFilesStepDefs {
     private DatabaseDataHandler databaseDataHandler;
 
 
-    @Given("I set connection with BATCH server")
-    public void iSetConnectionWithBatchServer() {
-        remoteServerConnection.setConnection(Config.getBatchServerUserName(), Config.getBatchServerHost(),
-                Integer.parseInt(Config.getBatchServerPort()), Config.getBatchServerPrivateKeyLocalPath());
+    @Given("I set connection with {int} BATCH server")
+    public void iSetConnectionWithBatchServer(int batchServerNo) {
+        remoteServerConnection.setConnection(Config.getBatchServerUserName(batchServerNo),
+                Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
     }
 
     @Given("I set SFTP Channel connection with BATCH server")
@@ -77,15 +78,16 @@ public class TestFilesStepDefs {
 
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
-        if (!remoteServerConnection.doesTxtFileWithIdenticalContentExistInRemoteDirectory(
-                Config.getBeastCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"),
-                Config.getAcquisitionDoneFolderOnBatchServerPath())) {
+        if (!remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                utils.getVariable("newTestFileName"), 1)) {
+
             String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
                     utils.getVariable("newTestFileName")).getPath();
             remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
+            String today = utils.getCurrentDateFormatted("YYYY-MM-dd");
             testDataHandler.createNewFile(Config.getBeastCustomerTestFilesPath(),
-                    "lastCustomersPutDate.txt", utils.getCurrentDateFormatted("YYYY-MM-dd"));
+                    "lastCustomersPutDate.txt", today);
         }
     }
 
@@ -93,6 +95,17 @@ public class TestFilesStepDefs {
     public void iWaitSecondsForATestFileInAcquisitionDoneFolder(int seconds, String fileName) {
         remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 fileName, seconds);
+    }
+
+    @When("I add {string} suffix to file with remembered name in Done folder if exists")
+    public void iAddSuffixToFileWithRememberedNameInDoneFolderIfExists(String suffix) {
+        String doneFolderPath = Config.getAcquisitionDoneFolderOnBatchServerPath();
+
+        if (remoteServerConnection.waitForFileInRemoteDirectory(doneFolderPath,
+                utils.getVariable("newTestFileName"), 1)) {
+            remoteServerConnection.renameFileInRemoteDirectory(doneFolderPath, utils.getVariable("newTestFileName"),
+                    utils.getVariable("newTestFileName") + utils.getTextWithUniqueTimestamp(suffix));
+        }
     }
 
     @When("I wait {int} seconds for new created test file in Acquisition Done folder")
@@ -189,7 +202,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I check & store CURRENTDAY date in NetReveal DB")
-    
+
     public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
         netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
         String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
@@ -207,10 +220,9 @@ public class TestFilesStepDefs {
 
     @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")
     public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
-        String filePath = Config.getBeastTestDataAcquisitionFolderPath();
-        String endofday = remoteServerConnection.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
+        String endOfday = remoteServerConnection.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
-        utils.putVariable("endofday", endofday);
+        utils.putVariable("endofday", endOfday);
     }
 
     @Then("I remove new created EntityType {} test file")

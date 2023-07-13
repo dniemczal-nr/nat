@@ -71,7 +71,6 @@ public class RemoteServerConnection {
         }
     }
 
-    
     public String readFileFromRemoteDirectory(String fileName, String remoteDirectoryPath) {
         try {
             sftpChannel.cd(remoteDirectoryPath);
@@ -85,7 +84,6 @@ public class RemoteServerConnection {
         }
     }
 
-    
     public boolean doesTxtFileWithIdenticalContentExistInRemoteDirectory(String localFilePath,
                                                                          String remoteDirectoryPath) {
         List<String> listOfFilesInRemoteDir = getListOfTxtFilesFromRemoteDirectory(remoteDirectoryPath);
@@ -114,7 +112,6 @@ public class RemoteServerConnection {
         return result;
     }
 
-    
     private String readRemoteFile(InputStream inputStream) throws IOException {
         Scanner s = new Scanner(inputStream);
         String result = s.hasNext() ? s.next() : "";
@@ -132,10 +129,11 @@ public class RemoteServerConnection {
                 return true;
             } catch (SftpException e) {
                 if (count == maxWaitTimeInSeconds) {
-                    throw new RuntimeException(e.getMessage());
+                    logger.info("Remote Server Connection: {}", "Checking if the file exists: "
+                            + fullPath + " INFO MESSAGE: " + e.getMessage());
                 } else {
-                    logger.info("Remote Server Connection: {}", "Checking if the file: "
-                            + fullPath + " exists - attempt No: " + count);
+                    logger.info("Remote Server Connection: {}", "Checking if the file exists: "
+                            + fullPath + " - attempt No: " + count);
                 }
                 try {
                     TimeUnit.SECONDS.sleep(1);
@@ -159,7 +157,20 @@ public class RemoteServerConnection {
         }
     }
 
-    
+    public void renameFileInRemoteDirectory(String remoteDirectoryPath, String oldFileName, String newFileName) {
+        try {
+            sftpChannel.cd(remoteDirectoryPath);
+            String fileToRenamePath = remoteDirectoryPath + "/" + oldFileName;
+            String newFilePath = remoteDirectoryPath + "/" + newFileName;
+            logger.info("Remote Server Connection: {}", "Old file: \"" + oldFileName + "\" will be renamed to: \""
+                    + newFileName + "\"");
+            sftpChannel.rename(fileToRenamePath, newFilePath);
+            logger.info("Remote Server Connection: {}", "Rename file from the remote directory - SUCCESS");
+        } catch (SftpException e) {
+            throw new RuntimeException(e.getMessage());
+        }
+    }
+
     public List<String> getListOfTxtFilesFromRemoteDirectory(String remoteDirectoryPath) {
         Vector filelist = null;
         List<String> filesNameList = new ArrayList<>();
@@ -196,14 +207,9 @@ public class RemoteServerConnection {
             execChannel.disconnect();
             session.disconnect();
             return outputBuffer.toString();
-        } catch (JSchException ex) {
-            ex.printStackTrace();
-            return null;
-        } catch (IOException ex) {
+        } catch (JSchException | IOException ex) {
             ex.printStackTrace();
             return null;
         }
     }
 }
-
-
