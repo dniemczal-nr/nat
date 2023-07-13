@@ -73,11 +73,11 @@ public class DatabaseConnection {
         }
 
         /* Database for test */
-        dbHost = getPropertyValue("AT_QA_ORACLE_DB_HOST");
-        dbPort = getPropertyValue("AT_QA_ORACLE_DB_PORT");
-        dbSid = getPropertyValue("AT_QA_ORACLE_DB_SID");
-        dbUser = getPropertyValue("AT_QA_ORACLE_DB_USER");
-        dbPass = getPropertyValue("AT_QA_ORACLE_DB_PASS");
+        dbHost = getPropertyValue("CRRPERF_ORACLE_DB_HOST");
+        dbPort = getPropertyValue("CRRPERF_ORACLE_DB_PORT");
+        dbSid = getPropertyValue("CRRPERF_ORACLE_DB_SID");
+        dbUser = getPropertyValue("CRRPERF_ORACLE_DB_USER");
+        dbPass = getPropertyValue("CRRPERF_ORACLE_DB_PASS");
         try {
             TimeZone timeZone = TimeZone.getTimeZone("GMT");
             TimeZone.setDefault(timeZone);
@@ -86,8 +86,8 @@ public class DatabaseConnection {
                     .getConnection("jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid, dbUser, dbPass);
         } catch (Throwable e) {
             System.out.println(connection);
-            log.error("Database" + "jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid + " is not reachable "
-                    + "Using U: " + dbUser + " And Using P: " + dbPass);
+            log.error("Database" + "jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid
+                    + " is not reachable " + "Using U: " + dbUser + " And Using P: " + dbPass);
         }
     }
 
