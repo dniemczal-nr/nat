@@ -22,7 +22,6 @@ public class Addons {
     private LoginPage loginPage;
     private CommonNetRevealPage commonNetRevealPage;
     private TestDataHandler testDataHandler = new TestDataHandler();
-
     private Utils utils = new Utils();
 
     @After
