@@ -9,7 +9,7 @@ Feature: CDD - 020 - Customer - Close Action on Linked Case and check Alert stat
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Perform Close Action on Linked Case and check Alert status
+  Scenario Outline: Perform Reopen Action on Linked Case and check Alert status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
