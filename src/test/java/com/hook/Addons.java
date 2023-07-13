@@ -1,6 +1,9 @@
 package com.hook;
 
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.LoginPage;
+import com.netreveal.support.TestDataHandler;
+import com.netreveal.support.Utils;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
@@ -17,17 +20,21 @@ import static com.util.Config.getLogoutURL;
 
 public class Addons {
     private LoginPage loginPage;
+    private CommonNetRevealPage commonNetRevealPage;
+    private TestDataHandler testDataHandler = new TestDataHandler();
+
+    private Utils utils = new Utils();
 
     @After
     public void afterProcess(Scenario scenario) {
         embedScreenshot(scenario);
+        isLockedEntityNotificationPresent(scenario);
         logOutUsingBrowser();
     }
 
     public void embedScreenshot(Scenario scenario) {
         if ((scenario.isFailed() && !scenario.getSourceTagNames().contains("@api"))
-                || scenario.getSourceTagNames().contains("@screenshot"))
-        {
+                || scenario.getSourceTagNames().contains("@screenshot")) {
             try {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);
@@ -37,6 +44,15 @@ public class Addons {
             } catch (Exception e) {
                 e.printStackTrace();
             }
+        }
+    }
+
+    public void isLockedEntityNotificationPresent(Scenario scenario) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        if (commonNetRevealPage.isEntityLockedNotificationPresent()) {
+            testDataHandler.createNewFile("./target/lockedEntities",
+                    "/entityLocked.txt", utils.getTextWithUniqueTimestamp(
+                            "Scenario name: \"" + scenario.getName()) + "\"");
         }
     }
 

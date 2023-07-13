@@ -89,7 +89,7 @@ public class TestDataHandler {
     public String getColumnValueFromTestFileRow(EntityType entityType, String fileName, String columnName,
                                                 int rowNo) {
         LinkedHashMap<String, LinkedHashMap<String, String>> mappedData
-                = mapSpecFileColumnNamesWithTestFileData(entityType, fileName);;
+                = mapSpecFileColumnNamesWithTestFileData(entityType, fileName);
         String[] keyArray = mappedData.keySet().toArray(new String[1]);
         return mappedData.get(keyArray[rowNo - 1]).get(columnName);
     }
@@ -139,6 +139,18 @@ public class TestDataHandler {
         }
     }
 
+    public void renameLocalFile(String sourceFilePath, String oldFileName, String newFileName) {
+        String fullInputPath = sourceFilePath + "/" + oldFileName;
+        String fullOutputPath = sourceFilePath + "/" + newFileName;
+        File file = new File(fullInputPath);
+        if (file.renameTo(new File(fullOutputPath))) {
+            logger.info(fullInputPath + " RENAMED TO: " + fullOutputPath);
+        } else {
+            logger.error(" <<< File \"" + oldFileName + "\" was NOT renamed >>> ");
+            throw new RuntimeException();
+        }
+    }
+
     public void copyFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
         String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName;
@@ -151,6 +163,12 @@ public class TestDataHandler {
     }
 
     public void createNewFile(String outputFilePath, String outputFileName, String content) {
+        File outputDirectory = new File(outputFilePath);
+        if (!outputDirectory.exists()) {
+            if (outputDirectory.mkdirs()) {
+                logger.info("\"" + outputFilePath + "\" - DIRECTORY SUCCESSFULLY CREATED");
+            }
+        }
         String fullPath = outputFilePath + "/" + outputFileName;
         try {
             FileWriter myWriter = new FileWriter(fullPath);
@@ -292,7 +310,7 @@ public class TestDataHandler {
     }
 
     public List<String> isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
-                                                                Map<String, Map<String, String>> realResult) {
+                                                                     Map<String, Map<String, String>> realResult) {
         boolean finalResult = true;
         String finalMessage = "";
         for (Map.Entry<String, Map<String, String>> entryOfExpectedResult : expectedResult.entrySet()) {
@@ -459,7 +477,6 @@ public class TestDataHandler {
 
         return codesTranslated;
     }
-
 
     public String readLocalFile(String localFilePath) {
         InputStream inputStream = null;

@@ -482,7 +482,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span")
     private WebElement anyKeyActionButton;
 
-    @FindBy(xpath = "//div[@id='sectionContent-section3173']/form/div[2]/div")
+    @FindBy(xpath = "(//div[contains(@class,'collapsibleButtons')]/a[@type='button'])[1]")
     private WebElement anyCddKeyActionsButton;
 
     @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Assign')]")
@@ -2346,7 +2346,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             case "Recommend To Reject":
                 keyAction(recommendToRejectCddActionButton);
                 break;
-            case "Recommend To Accept":
+            case "Recommend to Accept":
                 keyAction(recommendToAcceptCddActionButton);
                 break;
             case "Close Reject":
