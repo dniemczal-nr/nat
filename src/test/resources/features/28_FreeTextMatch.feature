@@ -82,7 +82,7 @@ Feature: 28 Free Text Match
   @28-3
   @CFTMRegression
   @Negative
-  Scenario Outline: 27-3 Verify that FTM do not generate match.
+  Scenario Outline: 28-3 Verify that FTM do not generate match.
     Given I open NetReveal Environment
     When I log into NetReveal as "admin"
     And I am on Main Menu

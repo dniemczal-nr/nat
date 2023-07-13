@@ -50,6 +50,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id, 'ContextSwitch')][contains(text(), 'View:')]")
     private WebElement viewButton;
 
+    @FindBy(xpath = "//a[contains(@id, 'Toolbar_Item_ContextSwitch_Alert0_dd_icon')]")
+    private WebElement viewMenuClickPoint;
+
     @FindBy(xpath = "//a[@title = 'Select View'][@class = 'menuClickPoint']")
     private WebElement showPossibleViewsButton;
 
@@ -227,6 +230,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//div[contains(@class, 'dataTables_info')]")
     private WebElement alertsCountString;
 
+    @FindBy(xpath = "//span[contains(@id, 'ContextSwitch_Alert400')]")
+    private WebElement cssWatchlistManager;
+
+    @FindBy(xpath = "//span[contains(@id, 'Item_ContextSwitch_Alert0')]")
+    private WebElement viewScreenType;
+
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
@@ -318,6 +327,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                     break;
                 case "Watch List Manager Fraud":
                     waits.waitForElementToBeClickableAndClick(fraudViewButton);
+                    break;
+                case "CSS Watchlist manager":
+                    waits.waitForElementToBeClickableAndClick(cssWatchlistManager);
                     break;
                 default:
                     System.out.println("Available views: Generic, Watch List Manager, Watch List Manager Sanctions, "
@@ -960,7 +972,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
         return (messageId1 == messageId2 || messageType1 == messageType2 || dataSource1 == dataSource2);
     }
-    
+
     public int countInitSearchResults() {
         List<WebElement> alertResults =
                 driver.findElements(By.xpath("//table[contains(@id, 'WLM_AlertsSearchResults_interactive')]/tbody/tr"));
@@ -988,5 +1000,13 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         List<WebElement> alertsCount = driver.findElements(By.xpath("//tbody/tr[contains(@role, 'row')]"));
         scenarioDataContainer.putValue(initialAlertsCount, alertsCount.size());
     }
-}
 
+    public void switchToCssWatchlistManagerView() {
+        String view = viewScreenType.getText();
+        if (!view.equals("View:CSS Watchlist Manager")) {
+            driver.manage().timeouts().implicitlyWait(2, TimeUnit.SECONDS);
+            waits.waitForElementToBeClickableAndClick(viewMenuClickPoint);
+            waits.waitForElementToBeClickableAndClick(cssWatchlistManager);
+        }
+    }
+}
