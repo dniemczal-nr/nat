@@ -2,39 +2,32 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>ai.netreveal</groupId>
+    <groupId>com.baesystems</groupId>
     <artifactId>beast</artifactId>
-    <version>4.0.0-ALPHA</version>
-    <name>NetReveal BEAST</name>
+    <version>1.160.0-Version</version>
+    <name>BEAST</name>
     <description>NetReveal BEAST</description>
-
-    <prerequisites>
-        <maven>3.1.1</maven>
-    </prerequisites>
     <scm>
-        <connection>ssh://git@netreveal-bitbucket.valiantys.net:7999/testautoai/beast.git</connection>
-        <developerConnection>ssh://git@netreveal-bitbucket.valiantys.net:7999/testautoai/beast.git</developerConnection>
+        <connection>ssh://git@10.37.0.35:7999/testautoai/bae-sbe.git</connection>
+        <developerConnection>ssh://git@10.37.0.35:7999/testautoai/beast.git</developerConnection>
         <tag>HEAD</tag>
         <url>https://engineering/bitbucket/scm/testautoai/beast.git</url>
     </scm>
-
     <properties>
         <!-- Versions need to match those in Frameworkium-core -->
-        <aspectj.version>1.9.4</aspectj.version>
-        <allure.version>2.13.6</allure.version>
-        <cucumber.version>6.8.0</cucumber.version>
+        <aspectj.version>1.9.2</aspectj.version>
+        <allure.version>2.13.0</allure.version>
         <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
         <threads>1</threads>
         <tags>~@ignore</tags>
-        <customArgLine></customArgLine>
-
+        <customArgLine/>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <info-cukes.version>1.2.5</info-cukes.version>
     </properties>
-
     <dependencies>
         <dependency>
-            <groupId>com.github.Frameworkium</groupId>
+            <groupId>com.github.frameworkium</groupId>
             <artifactId>frameworkium-core</artifactId>
             <version>3.0.0</version>
         </dependency>
@@ -44,60 +37,58 @@
             <version>3.1.2</version>
             <scope>test</scope>
         </dependency>
+        <!-- Cucumber -->
+        <dependency>
+            <groupId>info.cukes</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${info-cukes.version}</version>
+        </dependency>
         <dependency>
             <groupId>net.lingala.zip4j</groupId>
             <artifactId>zip4j</artifactId>
             <version>1.3.1</version>
         </dependency>
-        <!-- Cucumber -->
-        <!-- https://mvnrepository.com/artifact/io.cucumber/cucumber-java -->
         <dependency>
-            <groupId>io.cucumber</groupId>
-            <artifactId>cucumber-java</artifactId>
-            <version>${cucumber.version}</version>
+            <groupId>com.hierynomus</groupId>
+            <artifactId>sshj</artifactId>
+            <version>0.27.0</version>
         </dependency>
         <dependency>
-            <groupId>io.cucumber</groupId>
-            <artifactId>cucumber-testng</artifactId>
-            <version>${cucumber.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.cucumber</groupId>
+            <groupId>info.cukes</groupId>
             <artifactId>cucumber-core</artifactId>
-            <version>${cucumber.version}</version>
-        </dependency>
-        <!-- https://mvnrepository.com/artifact/info.cukes/cucumber-picocontainer -->
-        <dependency>
-            <groupId>io.cucumber</groupId>
-            <artifactId>cucumber-picocontainer</artifactId>
-            <version>${cucumber.version}</version>
+            <version>${info-cukes.version}</version>
         </dependency>
         <dependency>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-cucumber6-jvm</artifactId>
-            <version>${allure.version}</version>
+            <groupId>info.cukes</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <version>${info-cukes.version}</version>
         </dependency>
         <dependency>
             <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-java-commons</artifactId>
+            <artifactId>allure-cucumber-jvm</artifactId>
             <version>${allure.version}</version>
         </dependency>
+        <!-- https://mvnrepository.com/artifact/org.tmatesoft.svnkit/svnkit -->
         <dependency>
-            <groupId>org.aspectj</groupId>
-            <artifactId>aspectjweaver</artifactId>
-            <version>${aspectj.version}</version>
+            <groupId>org.tmatesoft.svnkit</groupId>
+            <artifactId>svnkit</artifactId>
+            <version>1.9.3</version>
         </dependency>
         <dependency>
-            <groupId>xml-apis</groupId>
-            <artifactId>xml-apis</artifactId>
-            <version>1.3.04</version>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-api</artifactId>
+            <version>3.14.0</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-api</artifactId>
-            <version>2.13.3</version>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-chrome-driver</artifactId>
+            <version>3.14.0</version>
         </dependency>
-        <!--        additional -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-support</artifactId>
+            <version>3.14.0</version>
+        </dependency>
         <dependency>
             <groupId>com.ibm.mq</groupId>
             <artifactId>com.ibm.mq.allclient</artifactId>
@@ -109,37 +100,56 @@
             <version>2.0.1</version>
         </dependency>
         <dependency>
+            <groupId>commons-configuration</groupId>
+            <artifactId>commons-configuration</artifactId>
+            <version>1.10</version>
+        </dependency>
+        <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
             <version>2.6</version>
         </dependency>
         <dependency>
-            <groupId>com.jcraft</groupId>
-            <artifactId>jsch</artifactId>
-           <version>0.1.55</version>
+            <groupId>com.google.truth</groupId>
+            <artifactId>truth</artifactId>
+            <version>0.42</version>
         </dependency>
         <dependency>
-            <groupId>com.oracle.database.jdbc</groupId>
-            <artifactId>ojdbc10</artifactId>
-            <version>19.15.0.0.1</version>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>6.14.3</version>
         </dependency>
         <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
-            <version>42.5.1</version>
+            <groupId>org.apache.tika</groupId>
+            <artifactId>tika-core</artifactId>
+            <version>1.14</version>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle</groupId>
+            <artifactId>ojdbc7</artifactId>
+            <version>12.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.zaxxer</groupId>
+            <artifactId>HikariCP</artifactId>
+            <version>3.4.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.9</version>
+        </dependency>
+        <dependency>
+            <groupId>commons-lang</groupId>
+            <artifactId>commons-lang</artifactId>
+            <version>2.6</version>
         </dependency>
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <version>31.1-jre</version>
-        </dependency>
-        <dependency>
-            <groupId>com.fasterxml.jackson.dataformat</groupId>
-            <artifactId>jackson-dataformat-xml</artifactId>
-            <version>2.11.1</version>
+            <version>28.0-jre</version>
         </dependency>
     </dependencies>
-
     <repositories>
         <repository>
             <id>jitpack.io</id>
@@ -151,14 +161,13 @@
             <url>https://repository.jboss.org/nexus/content/groups/public</url>
         </repository>
     </repositories>
-
     <build>
         <plugins>
             <!-- Checks for Checkstyle violations as part of the build -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>3.1.0</version>
+                <version>3.0.0</version>
                 <executions>
                     <execution>
                         <id>validate</id>
@@ -179,7 +188,7 @@
                     <dependency>
                         <groupId>com.puppycrawl.tools</groupId>
                         <artifactId>checkstyle</artifactId>
-                        <version>8.22</version>
+                        <version>8.12</version>
                     </dependency>
                 </dependencies>
             </plugin>
@@ -217,7 +226,27 @@
                 </executions>
                 <configuration>
                     <keepBlankLines>true</keepBlankLines>
-                    <!--                    <verifyFail>Stop</verifyFail>-->
+                    <verifyFail>Stop</verifyFail>
+                </configuration>
+            </plugin>
+
+            <!--Maven dependency plugin - pom dependencies validator-->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>analyze</id>
+                        <goals>
+                            <goal>analyze-only</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <outputXML>true</outputXML>
+                    <failOnWarning>false</failOnWarning>
+                    <ignoreNonCompile>true</ignoreNonCompile>
+                    <usedDependencies>io.qameta.allure:allure-cucumber-jvm</usedDependencies>
                 </configuration>
             </plugin>
 
@@ -225,13 +254,94 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
+                <version>3.8.0</version>
                 <configuration>
-                    <source>11</source>
-                    <target>11</target>
+                    <source>1.8</source>
+                    <target>1.8</target>
                 </configuration>
             </plugin>
 
+            <!-- Generates Cucumber test classes to then run in parallel -->
+            <plugin>
+                <groupId>com.github.temyers</groupId>
+                <artifactId>cucumber-jvm-parallel-plugin</artifactId>
+                <version>5.0.0</version>
+                <executions>
+                    <execution>
+                        <id>generateRunners</id>
+                        <phase>generate-test-sources</phase>
+                        <goals>
+                            <goal>generateRunners</goal>
+                        </goals>
+                        <configuration>
+                            <!-- IMPORTANT: Change this to be your glue Java package(s) -->
+                            <glue>
+                                <package>com.tfl.glue</package>
+                                <package>org.seleniumhq.glue</package>
+                                <package>com.netreveal.glue</package>
+                            </glue>
+                            <featuresDirectory>src/test/resources/features/</featuresDirectory>
+                            <!-- cucumber options -->
+                            <format>json</format>
+                            <strict>true</strict>
+                            <monochrome>true</monochrome>
+                            <plugins>
+                                <plugin>
+                                    <name>com.frameworkium.bdd.CucumberZephyrListener</name>
+                                    <noOutput>true</noOutput>
+                                </plugin>
+                                <plugin>
+                                    <name>io.qameta.allure.cucumberjvm.AllureCucumberJvm</name>
+                                </plugin>
+                                <plugin>
+                                    <name>json</name>
+                                    <!--Optional file extension. For build in cucumber plugins a sensible default is provided. -->
+                                    <extension>json</extension>
+                                    <!--Optional output directory. Overrides cucumberOutputDirectory. Usefull when different
+                                        plugins create files with the same extension-->
+                                    <outputDirectory>target/json/report</outputDirectory>
+                                </plugin>
+                                <plugin>
+                                    <name>pretty</name>
+                                </plugin>
+                            </plugins>
+                            <tags>
+                                <tag>${tags}</tag>
+                            </tags>
+                            <namingScheme>feature-title</namingScheme>
+                            <parallelScheme>SCENARIO</parallelScheme>
+                            <!-- Frameworkium custom template -->
+                            <customVmTemplate>src/test/resources/frameworkium-cucumber-runner.vm</customVmTemplate>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!--Generates htm report from json file-->
+            <plugin>
+                <groupId>net.masterthought</groupId>
+                <artifactId>maven-cucumber-reporting</artifactId>
+                <version>3.20.0</version>
+                <executions>
+                    <execution>
+                        <id>execution</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <projectName>BEAST</projectName>
+                            <outputDirectory>${project.build.directory}/masterthought/cucumber-reports</outputDirectory>
+                            <inputDirectory>${project.build.directory}/json/report</inputDirectory>
+                            <jsonFiles>
+                                <param>**/*.json</param>
+                            </jsonFiles>
+                            <checkBuildResult>false</checkBuildResult>
+                        </configuration>
+
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -251,16 +361,8 @@
                     </dependency>
                 </dependencies>
                 <configuration>
-                    <properties>
-                        <property>
-                            <!-- Used to run scenarios in parallel -->
-                            <name>dataproviderthreadcount</name>
-                            <value>${threads}</value>
-                        </property>
-                    </properties>
                     <parallel>classes</parallel>
-                    <!-- 1 runs API and UI runners sequentially, change to 2 to run in parallel -->
-                    <threadCount>1</threadCount>
+                    <threadCount>${threads}</threadCount>
                     <systemPropertyVariables>
                         <!-- For Frameworkium screenshots on test failure -->
                         <screenshotDirectory>${project.build.directory}/screenshots</screenshotDirectory>
@@ -268,12 +370,12 @@
                         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
                     </systemPropertyVariables>
                     <includes>
-                        <include>**/*TestRunner.java</include>
+                        <include>**/*IT.java</include>
                     </includes>
                     <argLine>
                         -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
                     </argLine>
-                    <failIfNoTests>false</failIfNoTests>
+                    <failIfNoTests>true</failIfNoTests>
                     <testFailureIgnore>true</testFailureIgnore>
                 </configuration>
             </plugin>
@@ -281,36 +383,11 @@
             <plugin>
                 <groupId>io.qameta.allure</groupId>
                 <artifactId>allure-maven</artifactId>
-                <version>2.10.0</version>
+                <version>2.9</version>
                 <configuration>
                     <!-- Keep version in sync with dependencies -->
                     <reportVersion>${allure.version}</reportVersion>
                 </configuration>
-            </plugin>
-
-            <!--Generates html report from json file-->
-            <plugin>
-                <groupId>net.masterthought</groupId>
-                <artifactId>maven-cucumber-reporting</artifactId>
-                <version>5.3.0</version>
-                <executions>
-                    <execution>
-                        <id>execution</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>generate</goal>
-                        </goals>
-                        <configuration>
-                            <projectName>BEAST</projectName>
-                            <outputDirectory>${project.build.directory}/masterthought/cucumber-reports</outputDirectory>
-                            <inputDirectory>${project.build.directory}/json</inputDirectory>
-                            <jsonFiles>
-                                <param>**/*.json</param>
-                            </jsonFiles>
-                            <checkBuildResult>false</checkBuildResult>
-                        </configuration>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>
