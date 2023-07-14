@@ -72,6 +72,14 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am providing and submitting a search criteria on All Minor Groups Page:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnAllMinorGroupsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.fillAllMinorGroupsFields(list);
+        allMinorGroupsPage.clickSearch();
+    }
+
     @When("^I apply the following filters in WLM result view on All Alerts:$")
     public void iApplyTheFollowingFiltersInWlmResultViewOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -952,7 +960,7 @@ public class GroupWorkStepDefs {
     @When("I unlink all Cases from the Minor Group on Minor Group Details Page")
     public void iUnlinkAllCasesFromTheMinorGroupOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = minorGroupDetailsPage.initMinorGroupDetailsPage();
-        minorGroupDetailsPage.clickAllUnlinkIcons();
+        minorGroupDetailsPage.unlinkAllCasesFromMinorGroup();
     }
 
     @When("I link another Case to this Minor Group on Minor Group Details Page")

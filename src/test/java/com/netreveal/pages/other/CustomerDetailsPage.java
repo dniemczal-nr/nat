@@ -215,9 +215,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
     private WebElement caseDescriptionField;
 
-    @FindBy(xpath = "//td[contains(text(),'No records found')]")
-    private WebElement noRecordsFound;
-
     @FindBy(xpath = "(//tr[contains(@id,'CurrentExemptionsrow')])[1]")
     private WebElement firstCurrentExemptionsRow;
 

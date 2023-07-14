@@ -40,7 +40,7 @@ public class CaseStepDefs {
     @Then("^I enter the comment on Action Comment Section on Case Details Page$")
     public void iEnterTheCommentOnActionCommentSectionOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.fillCommentField();
+        caseDetailsPage.fillCommentFieldWithDeafaultText();
         caseDetailsPage.clickSave();
     }
 
@@ -700,7 +700,7 @@ public class CaseStepDefs {
         caseDetailsPage.clickSearch();
         caseDetailsPage.selectFirstNotLockedAlert();
         caseDetailsPage.selectReason("Doubt Present");
-        caseDetailsPage.fillCommentField();
+        caseDetailsPage.fillCommentFieldWithDeafaultText();
         caseDetailsPage.clickSave();
     }
 

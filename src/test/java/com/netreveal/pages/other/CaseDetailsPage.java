@@ -537,8 +537,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         caseManagementLabel.click();
     }
 
-    public void fillCommentField() {
+    public void fillCommentFieldWithDeafaultText() {
         commentField.sendKeys("BEAST comment");
+    }
+
+    public void fillCommentField(String commentText) {
+        commentField.sendKeys(commentText);
     }
 
     public boolean isCorrectStatusPresent(String status) {
