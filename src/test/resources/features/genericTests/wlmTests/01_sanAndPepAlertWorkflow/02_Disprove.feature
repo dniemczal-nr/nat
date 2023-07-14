@@ -31,3 +31,7 @@ Feature: WLM - S&P - 002 - Alert - Disprove action
     Examples:
       | user  |
       | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
