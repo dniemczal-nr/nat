@@ -50,8 +50,8 @@ public class Addons {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         if (commonNetRevealPage.isEntityLockedNotificationPresent()) {
             testDataHandler.createNewFile("./target/lockedEntities_" + Thread.currentThread().getName(),
-                    "/entityLocked.txt", utils.getTextWithUniqueTimestamp(
-                            "Scenario name: \"" + scenario.getName()) + "\"");
+                    "/entityLocked.txt", utils.getTextWithUniqueTimestamp(scenario.getSourceTagNames()
+                            .toString()));
         }
     }
 
