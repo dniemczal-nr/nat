@@ -22,7 +22,7 @@ Feature: WLM - S&P - 002 - Alert - Disprove action
       | Date From       | 01/01/2000      |
       | Active/Inactive | Active          |
       | Status          | New             |
-    And I select the first not locked alert on All Alerts Page
+    And I select the first available alert on All Alerts Page
     Then I assert that Alert status is "New" on Alert Details Page
     When I select key action "Disprove" on Alert Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
@@ -30,7 +30,6 @@ Feature: WLM - S&P - 002 - Alert - Disprove action
 
     Examples:
       | user  |
-      | admin |
       | admin |
       | admin |
       | admin |
