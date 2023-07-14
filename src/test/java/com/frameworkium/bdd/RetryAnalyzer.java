@@ -30,16 +30,18 @@ public class RetryAnalyzer implements IRetryAnalyzer {
     @Override
     public boolean retry(ITestResult result) {
         testDataHandler = new TestDataHandler();
-        File lockedEntityInfoFile = new File("./target/lockedEntities/entityLocked.txt");
+        String lockedEntitiesDirPath = "./target/lockedEntities_" + Thread.currentThread().getName();
+        String lockedEntityInfoFileName = "entityLocked.txt";
+        File lockedEntityInfoFile = new File(lockedEntitiesDirPath + File.separator + lockedEntityInfoFileName);
         if (counter < retryLimit && lockedEntityInfoFile.exists()) {
             logger.info("Scenario FAILURE caused by locked entity. TEST WILL BE RETRIED.");
-            testDataHandler.renameLocalFile("./target/lockedEntities", "entityLocked.txt",
-                    testDataHandler.readLocalFile("./target/lockedEntities/entityLocked.txt"));
+            testDataHandler.renameLocalFile(lockedEntitiesDirPath, "entityLocked.txt",
+                    testDataHandler.readLocalFile(lockedEntitiesDirPath + File.separator + lockedEntityInfoFileName));
             counter++;
             return true;
         } else if (counter == retryLimit && lockedEntityInfoFile.exists()) {
-            testDataHandler.renameLocalFile("./target/lockedEntities", "entityLocked.txt",
-                    testDataHandler.readLocalFile("./target/lockedEntities/entityLocked.txt"));
+            testDataHandler.renameLocalFile(lockedEntitiesDirPath, lockedEntityInfoFileName,
+                    testDataHandler.readLocalFile(lockedEntitiesDirPath + File.separator + lockedEntityInfoFileName));
         }
         return false;
     }
