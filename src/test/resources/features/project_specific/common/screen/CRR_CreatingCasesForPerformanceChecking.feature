@@ -13,7 +13,7 @@ Feature: [CRR] Creating Cases for CRR Performance 3.16 environment
 
     Examples:
       | totalCases | casesPerCust |
-      | 500        | 1            |
+      | 480        | 1            |
       | 100        | 5            |
 
   @CRR_CreatingCasesPerf_AltInnAcceptedPostSubmissionData
