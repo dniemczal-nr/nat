@@ -823,7 +823,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickAllUnlinkIcons() {
-        utils.clickElementUntilIsPresented(unlinkIcon);
+        utils.clickElementUntilIsPresented(unlinkIcon, initCommonNetRevealPage().getErrorOrWarningMessageWebElement());
     }
 
     public void clickAttachFileButton() {
@@ -1169,6 +1169,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
     }
 
+    public void selectAnotherCaseThanRememberedOneAndSaveItsName() {
+        waits.waitForProcessingToFinish(processingTable);
+        By caseNameToAvoidXpath = By.xpath("(//td[contains(@class,'SELECT_CASE')]/a[not(contains(@title,'"
+                 + scenarioDataContainer.getValue("caseName") + "'))])[1]");
+        String newCaseName = driver.findElement(caseNameToAvoidXpath).getText();
+        scenarioDataContainer.putValue("caseName", newCaseName);
+        waits.waitForElementToBeClickableAndClick(caseNameToAvoidXpath);
+    }
+
     public void clickLinkAssociatedPartyButton() {
         waits.waitForElementToBeClickableAndClick(linkAssociatedPartyButton);
     }
@@ -1224,8 +1233,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickFirstUnlinkButton() {
-        String caseId = scenarioDataContainer.getValue("caseName");
-        String xpath = "//td[contains(text(),'" + caseId + "')]/..//img";
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
     }
 

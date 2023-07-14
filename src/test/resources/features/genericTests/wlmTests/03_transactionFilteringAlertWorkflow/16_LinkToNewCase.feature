@@ -53,6 +53,7 @@ Feature: WLM - TF - 016 - Alert - Link Alert to New Case
       | field       | value              |
       | Name        | NewCaseName        |
       | Description | NewCaseDescription |
+    And I reset result view on Case Details Page
     And I select the first available alert on Case Details Page
     Then I assert that Alert status is "Linked"
 

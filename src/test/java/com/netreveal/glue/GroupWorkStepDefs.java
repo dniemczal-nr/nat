@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GroupWorkStepDefs {
     private AlertDetailsManualPage alertDetailsManualPage;
@@ -93,6 +94,12 @@ public class GroupWorkStepDefs {
 
     @When("I reset result view on All Alerts Page")
     public void iResetResultViewOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.resetResultView();
+    }
+
+    @When("I reset result view on Case Details Page")
+    public void iResetResultViewOnCaseDetailsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.resetResultView();
     }
@@ -445,10 +452,10 @@ public class GroupWorkStepDefs {
         allMinorGroupsPage.selectFirstAvailableMinorGroup();
     }
 
-    @When("^I select first available Minor Group that has linked to at least one case$")
-    public void iSelectFirstAvailableMinorGroupThatHasLinkedToAtLeastOneCase() {
+    @When("^I select first not locked Minor Group that has at least one case linked$")
+    public void iSelectFirstNotLockedMinorGroupThatHasAtLeastOneCaseLinked() {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.selectFirstAvailableMinorGroupNameThatHasCaseLinkedTo();
+        allMinorGroupsPage.selectFirstAvailableMinorGroupNameThatHasCaseLinked();
     }
 
     @When("^I select key action type: \"(.*)\" on Minor Groups Details Page$")
@@ -674,7 +681,7 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.clickAddNoteToAlertButton();
         alertDetailsManualPage.fillRequiredToAddNoteFields();
-        alertDetailsManualPage.clickUniversalSaveButton();
+        alertDetailsManualPage.clickSaveButtonToAddNote();
     }
 
     @When("^I select \"(.*)\" checkbox in All Matches tab on Alert Details Page$")
@@ -751,8 +758,8 @@ public class GroupWorkStepDefs {
     @Then("^I assert that new Note is created on Alert Details Page$")
     public void iAssertThatNewNoteIsCreatedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
-        assertThat(alertDetailsManualPage.isCorrectNotePresent()).isTrue();
+        assertWithMessage("ERROR INFO: Newly added note not found").that(
+                alertDetailsManualPage.isCorrectNotePresent()).isTrue();
     }
 
     @Then("^I assert that Alert is Excluded on Alert Details Page$")

@@ -818,7 +818,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(adjustRiskButton);
         externalInfoScoreContributionField.clear();
         externalInfoScoreContributionField.sendKeys("150");
-        utils.clickElementUntilIsPresented(cddRiskAdjustmentReasonChoiceCloseButton);
+        utils.clickElementUntilIsPresented(cddRiskAdjustmentReasonChoiceCloseButton, initCommonNetRevealPage()
+                .getErrorOrWarningMessageWebElement());
         utils.chooseElementFromTokenizedDropdown(cddRiskAdjustmentReasonDropdown, reason);
         String commentValue = utils.getTextWithUniqueTimestamp("BEAST rescoring comment");
         scenarioDataContainer.putValue("beastComment", commentValue);

@@ -505,6 +505,18 @@ public class CaseStepDefs {
         caseDetailsPage.findCaseById("%C%");
         caseDetailsPage.getFirstCaseNameAvailableToSelect();
         caseDetailsPage.selectFirstCase();
+        int counter = 0;
+        while (caseDetailsPage.isEntityLockedNotificationPresent() && counter < 5) {
+            caseDetailsPage.selectAnotherCaseThanRememberedOneAndSaveItsName();
+            counter++;
+        }
+        if (caseDetailsPage.isEntityLockedNotificationPresent()) {
+            try {
+                caseDetailsPage.logThatEntityIsLocked();
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
     @Then("^I assert that remembered Case is present on Case Details Page$")

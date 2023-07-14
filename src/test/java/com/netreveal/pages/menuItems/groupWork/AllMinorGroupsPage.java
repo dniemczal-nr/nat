@@ -13,6 +13,9 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//a[contains(@title,'Go To Next Page')]")
+    private WebElement nextResultPage;
+
     @FindBy(xpath = "//div[contains(text(),'Workflow action completed.')]")
     private WebElement successfulLabel;
 
@@ -22,9 +25,9 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     @FindBy(xpath = "(//td[contains(@class,'EIM_Name')][not(preceding-sibling::td/img[@alt='Row locked'])]/a)[1]")
     private WebElement firstAvailableMinorGroupName;
 
-    @FindBy(xpath = "(//td[contains(@class,'EIM_Name')]"
-             + "[not(following-sibling::td[contains(@class, 'NumCases')]/span[text()='0'])]/a)[1]")
-    private WebElement firstAvailableMinorGroupNameThatHasCaseLinkedTo;
+    @FindBy(xpath = "(//td[contains(@class,'EIM_Name')][not(following-sibling::td[contains(@class, 'NumCases')]"
+            + "/span[text()='0'])][preceding-sibling::td[contains(@class, 'unlocked')]]/a)[1]")
+    private WebElement firstAvailableMinorGroupNameThatHasCaseLinked;
 
     @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement groupNameField;
@@ -73,8 +76,23 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
         waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupName);
     }
 
-    public void selectFirstAvailableMinorGroupNameThatHasCaseLinkedTo() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinkedTo);
+    public void selectFirstAvailableMinorGroupNameThatHasCaseLinked() {
+        goToNextPageIfNotLockedMinorGroupWithLinkedCaseIsNotPresent();
+        waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
+        int counter = 0;
+        while (isEntityLockedNotificationPresent() && counter < 5) {
+            clickBackButton();
+            goToNextPageIfNotLockedMinorGroupWithLinkedCaseIsNotPresent();
+            waits.waitForElementToBeClickableAndClick(firstAvailableMinorGroupNameThatHasCaseLinked);
+            counter++;
+        }
+    }
+
+    public void goToNextPageIfNotLockedMinorGroupWithLinkedCaseIsNotPresent() {
+        waits.waitForProcessingToFinish(processingTable);
+        while (!utils.isElementPresent(firstAvailableMinorGroupNameThatHasCaseLinked)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
     }
 
     public void selectGroupToWhomTheAlertWillBeAssigned(String groupName) {

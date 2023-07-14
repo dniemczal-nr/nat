@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
+
     public static AllCasesPage initAllCasesPage() {
         return new AllCasesPage().get();
     }
@@ -162,6 +163,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//input[contains(@id, 'AlternateCaseId')]")
     private WebElement altCaseIdField;
 
+    @FindBy(xpath = "(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
+            + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
+    private WebElement firstNotLockedCase;
+
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
     }
@@ -306,6 +311,11 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+        int counter = 0;
+        while (isEntityLockedNotificationPresent() && counter < 10) {
+            waits.waitForElementToBeClickableAndClick(saveButton);
+            counter++;
+        }
     }
 
     public void navigateToTab(String tabName) {
@@ -420,23 +430,22 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
     }
 
+    public void goToNextPageIfNotLockedCaseIsNotPresent() {
+        waits.waitForProcessingToFinish(processingTable);
+        while (!utils.isElementPresent(firstNotLockedCase)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+    }
+
     public void selectFirstNotLockedCase() {
-        boolean found = false;
-        while (!found) {
-            By firstNotLockedCase = By.xpath("(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
-                    + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]");
-            By firstCase = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
-                    + "'CASE_NAME')]/a)[1]");
-            waits.waitForElementToBeClickable(firstCase);
-            while (!utils.isElementPresent(firstNotLockedCase)) {
-                waits.waitForElementToBeClickableAndClick(nextResultPage);
-            }
+        goToNextPageIfNotLockedCaseIsNotPresent();
+        waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
+        int counter = 0;
+        while (isEntityLockedNotificationPresent() && counter < 5) {
+            clickBackButton();
+            goToNextPageIfNotLockedCaseIsNotPresent();
             waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
-            if (utils.isElementPresent(lockedWarning)) {
-                backButton.click();
-            } else {
-                found = true;
-            }
+            counter++;
         }
     }
 

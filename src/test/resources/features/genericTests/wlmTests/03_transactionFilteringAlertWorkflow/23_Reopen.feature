@@ -23,6 +23,7 @@
        | Date From       | 01/01/2000            |
        | Active/Inactive | Inactive              |
        | Status          | Linked Closed         |
+     And I reset result view on All Alerts Page
      And I select the first not locked alert on All Alerts Page
      And I select the Alert Details subpage on the Alert Details page
      And I select the Case ID on the Alert Details subpage

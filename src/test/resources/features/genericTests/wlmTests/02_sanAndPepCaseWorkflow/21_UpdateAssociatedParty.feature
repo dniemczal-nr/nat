@@ -24,7 +24,9 @@ Feature: WLM - S&P - 021 - Case - Update Associated Party
     And I select the first not locked Case on All Cases Page
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Other Associated Parties" Tab in Subjects Tab on Case Details Page
-    And I select the first available Associated Party on Associated Parties Page
+    And I add personal Associated Party by clicking plus icon on Case Details Page
+    Then I assert that remembered Associated Party is present on Case Details Page
+    When I select the first available Associated Party on Associated Parties Page
     And I update Associated Information about Occupation Details and remember it on Associated Party Details Page
     Then I assert that remembered Associated Party Occupation is changed on Case Details Page
 
