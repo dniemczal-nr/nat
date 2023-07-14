@@ -25,8 +25,8 @@ public class PerfCaseStepDefs extends BasePage<PerfCaseStepDefs> {
     //1
     @When("^I create \"(\\d*)\" cases with status AltInn Accepted, \"(\\d*)\" cases per customer "
             + "from database$")
-    public void iCreateCasesWithStatusAltInnAcceptedCasesPerCustomerFromDatabase(int iterations,
-                                                                                 int casesPerCustomer) throws Throwable {
+    public void iCreateCasesWithStatusAltInnAcceptedCasesPerCustomerFromDatabase(int iterations, int casesPerCustomer)
+            throws Throwable {
         String count = "SELECT COUNT(*) FROM (SELECT DISTINCT CUSTOMER2_ID FROM CUSTOMER_CUSTOMER_LINK\n"
                 + "WHERE CUSTOMER1_ID LIKE 'MS%'\n"
                 + "AND CUSTOMER1_ID <> CUSTOMER2_ID\n"
@@ -223,8 +223,8 @@ public class PerfCaseStepDefs extends BasePage<PerfCaseStepDefs> {
     //4
     @When("^I create \"(\\d*)\" cases with status Reported Closed, \"(\\d*)\" cases per customer "
             + "from database$")
-    public void iCreateCasesWithStatusReportedClosedCasesPerCustomerFromDatabase(int iterations,
-           int casesPerCustomer) throws Throwable {
+    public void iCreateCasesWithStatusReportedClosedCasesPerCustomerFromDatabase(int iterations, int casesPerCustomer)
+            throws Throwable {
         String count = "SELECT COUNT(*) FROM (SELECT DISTINCT CUSTOMER2_ID FROM CUSTOMER_CUSTOMER_LINK\n"
                 + "WHERE CUSTOMER1_ID LIKE 'MS%'\n"
                 + "AND CUSTOMER1_ID <> CUSTOMER2_ID\n"
