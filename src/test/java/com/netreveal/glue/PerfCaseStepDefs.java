@@ -152,7 +152,7 @@ public class PerfCaseStepDefs extends BasePage<PerfCaseStepDefs> {
                 genericStep.iEnterValueToTextField("TEST", "PS_CASE_NO_OKO");
                 genericStep.iSelectValueFromDropdownListWithName("MT-report used for analysis",
                         "PS_DECISION_OKO");
-                genericStep.iClickButtonWithLabel("Save&Exit");
+                genericStep.iClickButtonWithLabel("Save & Exit");
             }
         }
     }
