@@ -983,6 +983,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iClickButtonWithLabel("Clear");
         genericStep.iEnterValueToTextField(customerId, "CUSTOMER_SOURCE_REF_ID");
         genericStep.iClickButtonWithLabel("Search");
+        genericStep.iWaitHereForSeconds("3");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "CUSTOMER_NAME", "Matching Customers");
         genericStep.iWaitForProcessingEnd();
     }
