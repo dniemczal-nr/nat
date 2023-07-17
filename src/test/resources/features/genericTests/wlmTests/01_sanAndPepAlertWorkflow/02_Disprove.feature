@@ -12,7 +12,7 @@ Feature: WLM - S&P - 002 - Alert - Disprove action
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can disprove Alert
+  Scenario Outline: Check if specified user can disprove Alert "<no>"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -29,7 +29,7 @@ Feature: WLM - S&P - 002 - Alert - Disprove action
     Then I assert that Alert status is "Disproved" on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
-      | admin |
-      | admin |
+      | user  | no |
+      | admin | 1  |
+      | admin | 2  |
+      | admin | 3  |
