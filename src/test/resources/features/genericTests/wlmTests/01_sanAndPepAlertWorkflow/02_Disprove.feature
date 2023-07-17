@@ -33,4 +33,3 @@ Feature: WLM - S&P - 002 - Alert - Disprove action
       | admin |
       | admin |
       | admin |
-      | admin |
