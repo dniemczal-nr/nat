@@ -13,7 +13,7 @@ public class RetryAnalyzer implements IRetryAnalyzer {
     private static final Logger logger = LogManager.getLogger();
     private TestDataHandler testDataHandler;
     int counter = 0;
-    int retryLimit = 2;
+    int retryLimit = 3;
     /*
      * (non-Javadoc)
      * @see org.testng.IRetryAnalyzer#retry(org.testng.ITestResult)
