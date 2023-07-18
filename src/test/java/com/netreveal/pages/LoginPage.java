@@ -9,6 +9,10 @@ import org.openqa.selenium.support.FindBy;
 
 public class LoginPage extends BasePage<LoginPage> {
 
+    public static LoginPage initLoginPage() {
+        return new LoginPage();
+    }
+
     @FindBy(xpath = "//input[@name = 'username']")
     private WebElement usernameField;
 
@@ -41,10 +45,6 @@ public class LoginPage extends BasePage<LoginPage> {
 
     protected Waits waits = new Waits();
     private Utils utils = new Utils();
-
-    public static LoginPage initLoginPage() {
-        return new LoginPage();
-    }
 
     private void fillUsernameAndPassword(String username, String password) {
         waits.waitForElementToBeClickableAndClick(usernameField);

@@ -15,6 +15,10 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManualPage> {
 
+    public static AlertDetailsManualPage initAlertDetailsManualPage() {
+        return new AlertDetailsManualPage().get();
+    }
+
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
 
@@ -667,10 +671,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//span[contains(@id, 'ReOpen')]")
     private WebElement reopenCaseButton;
-
-    public static AlertDetailsManualPage initAlertDetailsManualPage() {
-        return new AlertDetailsManualPage().get();
-    }
 
     public boolean isThereSuccessLabel() {
         waits.waitForElementVisibility(getHeader());

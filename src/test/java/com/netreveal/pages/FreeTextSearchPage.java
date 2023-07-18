@@ -6,15 +6,15 @@ import org.openqa.selenium.support.FindBy;
 
 public class FreeTextSearchPage extends CommonNetRevealPage<FreeTextSearchPage> {
 
+    public static FreeTextSearchPage initFreeTextSearchPage() {
+        return new FreeTextSearchPage().get();
+    }
+
     @FindBy(id = "screenPopupContainer")
     private WebElement popupContainer;
 
     @FindBy(xpath = "//button[@title='Close']")
     private WebElement popupContainerCloseButton;
-
-    public static FreeTextSearchPage initFreeTextSearchPage() {
-        return new FreeTextSearchPage().get();
-    }
 
     private int rowFound = -1;
 
