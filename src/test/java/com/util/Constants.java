@@ -30,6 +30,12 @@ public class Constants {
     public static final String sSVNPassword = "svnPassword";
     public static final String sSvnTestUsersDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/TestUsers/";
+    public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/WLM/DetectionSystemTest";
+    public static final String sSvnCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329/";
+    public static final String sSvnOrgUnitsSqlFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest/";
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
@@ -57,4 +63,5 @@ public class Constants {
     public static final String sBeastGroupsTestFilesFolderPath = "./testFiles/groups";
     public static final String sBeastUsersTestFilesFolderPath = "./testFiles/users";
     public static final String sBeastAttachmentsTestFilesFolderPath = "./testFiles/attachments";
+    public static final String sBeastRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
 }

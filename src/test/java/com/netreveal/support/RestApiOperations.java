@@ -6,6 +6,7 @@ import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
 
+import javax.swing.*;
 import java.io.*;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -82,9 +83,9 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
         BufferedReader reader;
         Map<String, Map<String, String>> responseInfo = new HashMap<>();
-
         try {
-            reader = new BufferedReader(new FileReader(xmlMessagesFileName));
+            reader = new BufferedReader(new FileReader(Config.getBeastRealTimeMessagesFolderPath()
+                    + File.separator + xmlMessagesFileName));
             String line = reader.readLine();
 
             while (line != null && !line.equals("")) {

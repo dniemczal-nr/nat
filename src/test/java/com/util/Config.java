@@ -106,6 +106,10 @@ public class Config {
         return sBeastUsersTestFilesFolderPath;
     }
 
+    public static String getBeastRealTimeMessagesFolderPath() {
+        return sBeastRealTimeMessagesFolderPath;
+    }
+
     public static String getBeastAttachmentsTestFilesFolderPath() {
         return sBeastAttachmentsTestFilesFolderPath;
     }
@@ -171,6 +175,18 @@ public class Config {
 
     public static String getSvnTestUsersDirectory() {
         return sSvnTestUsersDirectory;
+    }
+
+    public static String getSvnCustomersFileDirectory() {
+        return sSvnCustomersFileDirectory;
+    }
+
+    public static String getSvnRealTimeTestMessagesDirectory() {
+        return sSvnRealTimeTestMessagesDirectory;
+    }
+
+    public static String getSvnOrgUnitsSqlFileDirectory() {
+        return sSvnOrgUnitsSqlFileDirectory;
     }
 
     public static String getUserDataAdminUsername() {

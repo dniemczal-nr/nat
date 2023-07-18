@@ -1,6 +1,7 @@
 package com.netreveal.support;
 
 import com.netreveal.support.pages.Alert;
+import com.util.Config;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.w3c.dom.Document;
@@ -217,7 +218,8 @@ public class TestDataHandler {
     public Map<String, Map<String, String>> getAndStoreExpectedRtMessagesResultsFromFile(String fileName) {
         Map<String, Map<String, String>> resultMap = new HashMap<>();
         try {
-            List<String> allLines = Files.readAllLines(Paths.get(fileName));
+            List<String> allLines = Files.readAllLines(Paths.get(Config.getBeastRealTimeMessagesFolderPath()
+                    + File.separator + fileName));
 
             for (String xmlLine : allLines) {
                 if (xmlLine != null && !xmlLine.equals("")) {

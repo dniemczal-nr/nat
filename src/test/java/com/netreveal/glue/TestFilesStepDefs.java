@@ -231,9 +231,9 @@ public class TestFilesStepDefs {
     }
 
     @When("I get and store expected RT messages results from file {string}")
-    public void iGetAndStoreExpectedRtMessagesResultsFromFile(String messagesFilePath) {
+    public void iGetAndStoreExpectedRtMessagesResultsFromFile(String messagesFileName) {
         TestDataHandler testDataHandler = new TestDataHandler();
-        testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile(messagesFilePath);
+        testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile(messagesFileName);
     }
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent")
