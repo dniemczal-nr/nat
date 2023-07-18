@@ -32,8 +32,8 @@ Feature: [CRR] Creating Cases for CRR Performance 3.16 environment
 
     Examples:
       | totalCases | casesPerCust |
-      | 500        | 1            |
-      | 100        | 5            |
+     # | 500        | 1            |
+      | 90        | 5            |
 
   @CRR_CreatingCasesPerf_ReportedClosed
   Scenario Outline: Status Reported Closed: <totalCases> cases * <casesPerCust> customer
