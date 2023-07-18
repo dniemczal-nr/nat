@@ -28,8 +28,8 @@ public class Constants {
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
-    public static final String sSVNMessageDirectory = "svnMessageDirectory";
-
+    public static final String sSvnTestUsersDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/TestUsers/";
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
@@ -50,6 +50,7 @@ public class Constants {
             + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
+    public static final String sBeastTestDataFolderPath = "./testFiles";
     public static final String sBeastTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
     public static final String sBeastTransactTestFilesPath = sBeastTestDataAcquisitionFolderPath + "/TRANSACTIONS";
     public static final String sBeastCustomerTestFilesPath = sBeastTestDataAcquisitionFolderPath + "/CUSTOMERS";

@@ -94,6 +94,10 @@ public class Config {
         return sBeastCustomerTestFilesPath;
     }
 
+    public static String getBeastTestDataFolderPath() {
+        return sBeastTestDataFolderPath;
+    }
+
     public static String getBeastGroupsTestFilesFolderPath() {
         return sBeastGroupsTestFilesFolderPath;
     }
@@ -165,8 +169,8 @@ public class Config {
         return getProperty(sSVNPassword, false);
     }
 
-    public static String getSvnMessageDirectory() {
-        return getProperty(sSVNMessageDirectory, false);
+    public static String getSvnTestUsersDirectory() {
+        return sSvnTestUsersDirectory;
     }
 
     public static String getUserDataAdminUsername() {
