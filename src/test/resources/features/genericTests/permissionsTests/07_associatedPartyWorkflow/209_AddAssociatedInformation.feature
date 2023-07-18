@@ -21,9 +21,9 @@ Feature: Permissions - 209 - Associated Party - Add Associated Information
     Then I assert that correct Associated Information about Arrest Details is present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

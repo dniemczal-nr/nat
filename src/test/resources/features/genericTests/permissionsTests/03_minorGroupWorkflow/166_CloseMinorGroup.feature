@@ -20,9 +20,9 @@ Feature: Permissions - 166 - Minor Groups - Close Minor Group
     Then I assert that Minor Group status is "Closed"
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

@@ -25,9 +25,9 @@ Feature: Permissions - 195 - Customer - Change Relationship Type of Customer to 
     Then I assert that first relationship type of customer to customer is changed on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

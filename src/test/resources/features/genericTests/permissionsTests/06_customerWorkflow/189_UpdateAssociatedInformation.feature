@@ -22,9 +22,9 @@ Feature: Permissions - 189 - Customer - Update Associated Information
     Then I assert that correct Associated Information about Arrest Details is present on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

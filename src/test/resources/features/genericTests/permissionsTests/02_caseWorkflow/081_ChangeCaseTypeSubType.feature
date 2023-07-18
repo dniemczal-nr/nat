@@ -41,9 +41,9 @@ Feature: Permissions - 081 - Case - Change Case Type/Sub-Type
     Then I assert that Case has remembered Type/Sub-Type on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

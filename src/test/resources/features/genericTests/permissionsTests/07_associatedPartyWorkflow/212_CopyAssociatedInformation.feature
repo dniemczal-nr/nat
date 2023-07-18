@@ -25,9 +25,9 @@ Feature: Permissions - 212 - Associated Party - Copy Associated Information
     Then I assert that there is one more Arrest Details Associated Information after copy on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

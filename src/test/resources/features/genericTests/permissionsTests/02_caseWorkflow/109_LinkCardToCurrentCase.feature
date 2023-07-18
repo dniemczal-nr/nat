@@ -26,9 +26,9 @@ Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
     Then I assert that Card is linked to Case in Cards Tab on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

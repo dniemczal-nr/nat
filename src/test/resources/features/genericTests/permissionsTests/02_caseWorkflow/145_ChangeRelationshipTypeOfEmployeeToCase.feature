@@ -26,9 +26,9 @@ Feature: Permissions - 145 - Case - Change relationship type of Employee to Case
     Then I assert that remembered relationship type is present on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

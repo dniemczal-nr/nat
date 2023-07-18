@@ -22,10 +22,10 @@ Feature:  Permissions - 077 - Case - Link to a Existing Minor Group
     Then I assert that Existing Minor Group is linked to Case in Cases Tab on Minor Group Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
-      | test-cddwlmuser |
+      | test-cddsupervisor   |
+      | test-cddwlmuser      |

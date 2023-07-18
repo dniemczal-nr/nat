@@ -23,9 +23,9 @@ Feature: Permissions - 192 - Customer - Create Associated Party
     Then I assert that Associated Party is created and contains data entered during creation on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

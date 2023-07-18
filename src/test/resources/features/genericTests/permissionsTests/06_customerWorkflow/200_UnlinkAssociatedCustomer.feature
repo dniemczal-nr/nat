@@ -24,9 +24,9 @@ Feature: Permissions - 200 - Customer - Unlink Associated Customer
     Then I assert that selected Customer is unlinked on Customer Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

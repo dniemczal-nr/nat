@@ -29,7 +29,7 @@ Feature:  Permissions - 114 - Case - Link Employee(s) to New Case
     Then I assert that Employee is linked to Case in Employee Tab on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

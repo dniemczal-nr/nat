@@ -32,9 +32,9 @@ Feature:  Permissions - 175 - Tasks - Delete Task
     Then I assert that task is deleted on Overdue Task Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

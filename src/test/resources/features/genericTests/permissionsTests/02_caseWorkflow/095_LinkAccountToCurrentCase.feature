@@ -30,9 +30,9 @@ Feature: Permissions - 095 - Case - Link An Account To Current Case
     Then I assert that Case with remembered Name is present on Account Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

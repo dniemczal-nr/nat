@@ -19,9 +19,9 @@ Feature: Permissions - 165 - Minor Groups - Create Minor Group
     Then I assert that Minor Group is created successfully and is in status: "New"
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

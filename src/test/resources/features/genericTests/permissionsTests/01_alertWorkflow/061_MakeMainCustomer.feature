@@ -29,7 +29,7 @@ Feature: Permissions - 061 - Alert - Make Main Customer
     Then I assert that standard "Customer" became main on Alert Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |

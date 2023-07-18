@@ -22,9 +22,9 @@ Feature: Permissions - 220 - Associated Party - Change Relationship between Asso
     Then I assert that first relationship type in Subjects tab is changed on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

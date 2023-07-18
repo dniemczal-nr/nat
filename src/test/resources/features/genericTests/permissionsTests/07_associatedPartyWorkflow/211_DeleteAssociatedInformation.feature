@@ -24,9 +24,9 @@ Feature: Permissions - 211 - Associated Party - Delete Associated Information
     Then I assert that Associated Information about Arrest Details is deleted on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |

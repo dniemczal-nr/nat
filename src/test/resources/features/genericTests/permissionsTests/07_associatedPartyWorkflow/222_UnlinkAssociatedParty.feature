@@ -24,9 +24,9 @@ Feature: Permissions - 222 - Associated Party - Unlink Associated Party
     Then I assert that remembered Associated Party is not present on Associated Party Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user                 |
+      | admin                |
       | test-wlminvestigator |
-      | test-wlmsupervisor |
+      | test-wlmsupervisor   |
       | test-cddinvestigator |
-      | test-cddsupervisor |
+      | test-cddsupervisor   |
