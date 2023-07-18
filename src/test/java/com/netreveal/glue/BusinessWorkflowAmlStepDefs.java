@@ -36,7 +36,7 @@ import static com.google.common.truth.Truth.assertThat;
  * <th>
  * <ol>
  * <li
- * >{@link #iGoToAlertDetailsAML(String messageID)
+ * >{@link #iGoToAlertDetailsRelatedToCustomerAndStoreAlertIdInAlertIdentifier(String messageID)
  * I go to alert details related to customer "([^"]*)" and store alert ID in ALERT_IDENTIFIER$
  * <li>{
  *
@@ -193,7 +193,8 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @throws Throwable exception
      */
     @And("^I go to alert details related to customer \"([^\"]*)\" and store alert ID in ALERT_IDENTIFIER$")
-    public void iGoToAlertDetailsAML(String mainCustomerName) throws Throwable {
+    public void iGoToAlertDetailsRelatedToCustomerAndStoreAlertIdInAlertIdentifier(String mainCustomerName)
+            throws Throwable {
         try {
             String xpath = ".//h1[@id='main-content']";
             genericStep.utils.waitForElementVisibility(By.xpath(xpath));
