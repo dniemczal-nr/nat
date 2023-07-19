@@ -21,4 +21,11 @@ public class SvnStepDefs {
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnRealTimeTestMessagesDirectory(), fileName,
                 Config.getBeastRealTimeMessagesFolderPath());
     }
+
+    @When("I get CUSTOMERS file {string} from SVN and put it on local machine to use it in next steps")
+    public void iGetCustomersFileFromSvnAndPutItOnLocalMachineToUseItInNextSteps(String fileName) {
+        svnClient = new SvnClient();
+        svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnCustomersFileDirectory(), fileName,
+                Config.getBeastCustomerTestFilesPath());
+    }
 }

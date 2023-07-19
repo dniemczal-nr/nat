@@ -14,12 +14,14 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     Then I assert that zurich OrgUnit flags are properly changed in DB
 
     When I read and store date from endofday file from BATCH server for orgUnit code: "ARG"
+    And I get CUSTOMERS file "CUSTOMERS_ARG_YYYYMMDD.txt" from SVN and put it on local machine to use it in next steps
     And I copy file "CUSTOMERS_ARG_YYYYMMDD.txt" and name it using stored endofday date and remember it
     And I add "_OLD" suffix to file with remembered name in Done folder if exists
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
     And I remove new created EntityType CUSTOMER test file
 
     And I read and store date from endofday file from BATCH server for orgUnit code: "CAN"
+    And I get CUSTOMERS file "CUSTOMERS_CAN_YYYYMMDD" from SVN and put it on local machine to use it in next steps
     And I copy file "CUSTOMERS_CAN_YYYYMMDD.txt" and name it using stored endofday date and remember it
     And I add "_OLD" suffix to file with remembered name in Done folder if exists
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
@@ -30,13 +32,22 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I set SFTP Channel connection with BATCH server
 
     When I read and store date from endofday file from BATCH server for orgUnit code: "ITA"
+    And I get CUSTOMERS file "CUSTOMERS_ITA_YYYYMMDD.txt" from SVN and put it on local machine to use it in next steps
     And I copy file "CUSTOMERS_ITA_YYYYMMDD.txt" and name it using stored endofday date and remember it
     And I add "_OLD" suffix to file with remembered name in Done folder if exists
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
     And I remove new created EntityType CUSTOMER test file
 
     And I read and store date from endofday file from BATCH server for orgUnit code: "USA"
+    And I get CUSTOMERS file "CUSTOMERS_USA_YYYYMMDD.txt" from SVN and put it on local machine to use it in next steps
     And I copy file "CUSTOMERS_USA_YYYYMMDD.txt" and name it using stored endofday date and remember it
+    And I add "_OLD" suffix to file with remembered name in Done folder if exists
+    And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
+    And I remove new created EntityType CUSTOMER test file
+
+    And I read and store date from endofday file from BATCH server for orgUnit code: "LUX"
+    And I get CUSTOMERS file "CUSTOMERS_LUX_YYYYMMDD.txt" from SVN and put it on local machine to use it in next steps
+    And I copy file "CUSTOMERS_LUX_YYYYMMDD.txt" and name it using stored endofday date and remember it
     And I add "_OLD" suffix to file with remembered name in Done folder if exists
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
     And I remove new created EntityType CUSTOMER test file
