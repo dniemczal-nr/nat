@@ -15,6 +15,6 @@ Feature: Send RT messages and check if alerts are generated as expected
     Then I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent
 
     Examples:
-      | file                          |
-      | REST_MSG_WLM_FULL_CHECKS.txt  |
-      | REST_MSG_WLM_DELTA_CHECKS.txt |
+      | file                              |
+      | REST_MSG_WLM_FULL_CHECKS_NEW.txt  |
+      | REST_MSG_WLM_DELTA_CHECKS_NEW.txt |
