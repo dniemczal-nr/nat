@@ -35,8 +35,12 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     Examples:
       | Sub-type      |
       | CDD - ODD     |
+      | CDD - ODD     |
+      | CDD - ODD     |
+      | CDD - ODD     |
+      | CDD - ODD     |
+      | CDD - ODD     |
 
-  @WIP
   @AlertRecommendToReject
   Scenario Outline: Switching CDD Alert from Status "Under Investigation" to "Recommend to Reject"
     When I log into NetReveal as "admin"
@@ -62,8 +66,10 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     Examples:
       | Sub-type      |
       | CDD - ODD     |
+      | CDD - ODD     |
+      | CDD - ODD     |
+      | CDD - ODD     |
 
-  @WIP
   @RecommendToAccept
   Scenario Outline: Switching CDD Alert from Status "Under Investigation" to "Recommend to Accept"
     When I log into NetReveal as "admin"
@@ -87,6 +93,9 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
 
     Examples:
       | Sub-type      |
+      | Sub-type      |
+      | CDD - ODD     |
+      | CDD - ODD     |
       | CDD - ODD     |
 
   @AlertClosedRejected
@@ -112,8 +121,9 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     Examples:
       | Sub-type      |
       | CDD - ODD     |
+      | CDD - ODD     |
 
-  @AlertSuspected
+  @AlertLinkedClosed
   Scenario Outline: Switching CDD Alert from Status "Closed-Rejected" to "Linked-Closed"
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -126,8 +136,12 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
-    And I click button with label: "Link"
-    And I continue linking to new Case action with action on save "stay on this alert" on CDD Alert Details Page
+    And I click button with label: "Link to New Case"
+    And I enter value: "beast" to text field: "COMMENT"
+    And I click element by text: "Stay on this alert"
+    And I click button with label: "Save"
+    And I enter unique value including: "BEAST" to text field: "CASE_NAME"
+    And I click button with label: "Save"
     And I wait here for: "2" seconds
     Then I assert that Alert status is "Linked-Closed" on Alert Details Page
 

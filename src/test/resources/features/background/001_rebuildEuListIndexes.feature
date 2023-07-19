@@ -9,7 +9,7 @@ Feature: Rebuild indexes of EU list
     Given I open NetReveal Environment
 
   Scenario Outline: Rebuild indexes of EU list
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Lists"
     And I wait here for: "1" seconds
