@@ -77,7 +77,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
-    public void iChangeAllValuesOfFistColumnInCustomersFile() {
+    public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedCustomersFile() {
         String rememberedName = utils.getVariable("newTestFileName");
         testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
                 rememberedName, "RunTimestamp", utils.getVariable("endofday")
