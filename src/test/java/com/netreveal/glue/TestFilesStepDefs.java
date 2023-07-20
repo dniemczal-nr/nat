@@ -76,6 +76,14 @@ public class TestFilesStepDefs {
         utils.putVariable("newTestFileName", newFileName);
     }
 
+    @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
+    public void iChangeAllValuesOfFistColumnInCustomersFile() {
+        String rememberedName = utils.getVariable("newTestFileName");
+        testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
+                rememberedName, "RunTimestamp", utils.getVariable("endofday")
+                        + "111111");
+    }
+
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
         if (!remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
@@ -151,11 +159,11 @@ public class TestFilesStepDefs {
     public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
         String outputFileName = testDataHandler.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
         utils.putVariable("newTestFileName", outputFileName);
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType,
+        testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType,
                 entityType.getDefaultTestFileName(),
                 outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
                         .generateRandomCustomerId(), "");
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType, outputFileName,
+        testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType, outputFileName,
                 outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
                         .generateRandomCustomerId(), "");
     }
