@@ -3,12 +3,12 @@
 @Background
 @RebuildEuListIndexes
 
-Feature: Rebuild indexes of EU list
+Feature: Watchlist Manager Standard List Rebuild indexes
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Rebuild indexes of EU list
+  Scenario Outline: Watchlist Manager Standard List Rebuild indexes for "EU list"
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->Lists"
