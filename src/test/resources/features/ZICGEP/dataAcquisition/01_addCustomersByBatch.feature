@@ -21,7 +21,7 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I remove new created EntityType CUSTOMER test file
 
     And I read and store date from endofday file from BATCH server for orgUnit code: "CAN"
-    And I get CUSTOMERS file "CUSTOMERS_CAN_YYYYMMDD" from SVN and put it on local machine to use it in next steps
+    And I get CUSTOMERS file "CUSTOMERS_CAN_YYYYMMDD.txt" from SVN and put it on local machine to use it in next steps
     And I copy file "CUSTOMERS_CAN_YYYYMMDD.txt" and name it using stored endofday date and remember it
     And I add "_OLD" suffix to file with remembered name in Done folder if exists
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
