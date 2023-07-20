@@ -204,6 +204,7 @@ public class GroupWorkStepDefs {
         allAlertsPage.expandAllCollapsedElementsOnPage();
         allAlertsPage.selectType(type);
         allAlertsPage.selectActiveIncative(status);
+        allAlertsPage.fillSearchAlertIdField("A%");
         allAlertsPage.clickSearch();
     }
 

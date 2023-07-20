@@ -7,12 +7,12 @@
 @BHFSGEP-3443
 @screenshot
 
-Feature: Project Specific - 140 - Network tab--> Displaying the customer structure differently
+Feature: Project Specific - 140 - Network tab --> Displaying the customer structure differently
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Network tab--> Displaying the customer structure differently
+  Scenario Outline: Network tab --> Displaying the customer structure differently
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"

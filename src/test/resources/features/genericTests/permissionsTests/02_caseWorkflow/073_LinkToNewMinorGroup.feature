@@ -30,4 +30,3 @@ Feature:  Permissions - 073 - Case - Link to a New Minor Group
       | test-cddinvestigator |                     |                           |
       | test-cddsupervisor   |                     |                           |
       | test-cddwlmuser      |                     | CDD - Customer Acceptance |
-      
