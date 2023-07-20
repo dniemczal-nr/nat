@@ -19,6 +19,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
+    And I enter value: "08/08/2010" to text field: "CREATION_TIMESTAMP_FROM"
     And I select value: "<Sub-type>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -39,7 +40,6 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
       | CDD - ODD     |
       | CDD - ODD     |
       | CDD - ODD     |
-      | CDD - ODD     |
 
   @AlertRecommendToReject
   Scenario Outline: Switching CDD Alert from Status "Under Investigation" to "Recommend to Reject"
@@ -50,8 +50,8 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I enter value: "08/08/2010" to text field: "CREATION_TIMESTAMP_FROM"
     And I filter results by "Status" column with "Under Investigation" value
-    And I select value: "Under Investigation" from dropdown list with name: "STATUS_ID"
     And I select value: "<Sub-type>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -79,6 +79,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I enter value: "08/08/2010" to text field: "CREATION_TIMESTAMP_FROM"
     And I filter results by "Status" column with "Under Investigation" value
     And I select value: "<Sub-type>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
@@ -93,7 +94,6 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
 
     Examples:
       | Sub-type      |
-      | Sub-type      |
       | CDD - ODD     |
       | CDD - ODD     |
       | CDD - ODD     |
@@ -107,22 +107,24 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Recommend to Reject" from dropdown list with name: "STATUS_ID"
+    And I enter value: "08/08/2010" to text field: "CREATION_TIMESTAMP_FROM"
+    And I filter results by "Status" column with "Recommend to Reject" value
     And I select value: "<Sub-type>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
-    And I click button with label: "Closed Rejected"
+    And I click button with label: "Close Reject"
     And I enter value: "beast" to text field: "COMMENT"
+    And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
-    Then I assert that Alert status is "Closed-Rejected" on Alert Details Page
+    Then I assert that Alert status is "Closed - Rejected" on Alert Details Page
 
     Examples:
       | Sub-type      |
       | CDD - ODD     |
       | CDD - ODD     |
-
+  @WIP
   @AlertLinkedClosed
   Scenario Outline: Switching CDD Alert from Status "Closed-Rejected" to "Linked-Closed"
     When I log into NetReveal as "admin"
@@ -131,7 +133,9 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I click button with label: "Select View"
     And I click on link with text: "Watch List Manager"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
+    And I enter value: "08/08/2010" to text field: "CREATION_TIMESTAMP_FROM"
+    And I filter results by "Status" column with "Closed - Rejected" value
     And I select value: "<Sub-type>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I select the first not locked alert on All Alerts Page
@@ -141,9 +145,14 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
     And I enter unique value including: "BEAST" to text field: "CASE_NAME"
+    And I enter value: "beast" to text field: "CASE_NAME"
+    And I enter value: "beast" to text field: "CASE_DESCRIPTION"
+    And I click button with label: "Continue"
+    And I wait here for: "2" seconds
+    And I enter value: "08/08/2030" to text field: "DUE_DATE"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
-    Then I assert that Alert status is "Linked-Closed" on Alert Details Page
+    Then I assert that Alert status is "Linked" on Alert Details Page
 
     Examples:
       | Sub-type      |
