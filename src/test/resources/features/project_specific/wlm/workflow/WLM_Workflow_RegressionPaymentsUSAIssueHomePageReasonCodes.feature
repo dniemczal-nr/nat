@@ -9,6 +9,7 @@ Feature: [WLM][P1][DNBPLATMIG-5057] Regression Payments USA issue Home Page reas
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
+    @DNBPLATMIG-5057_1
   Scenario: Home Page
     When I click on tab with label: "WLM Payments"
     And I enter value: "New" to filter field: "Status"
@@ -33,6 +34,7 @@ Feature: [WLM][P1][DNBPLATMIG-5057] Regression Payments USA issue Home Page reas
       | Manually inserted due to blocked payment (other bank)            | workflowReasonCode  |
       | Other                                                            | workflowReasonCode  |
 
+  @DNBPLATMIG-5057_2
   Scenario Outline: Group Work
     When I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
