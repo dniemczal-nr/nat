@@ -20,7 +20,7 @@ public class Constants {
 
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
-    public static final String sRestApiEnvironment = "qa2";
+    public static final String sRestApiEnvironment = "qa1";
     public static final String sRestApiUrlToGetToken = "http://rt." + sRestApiEnvironment
             + ".zurich.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
     public static final String sRestApiUrlToProcessRtMessage = "http://rt." + sRestApiEnvironment
@@ -31,7 +31,7 @@ public class Constants {
     public static final String sSvnTestUsersDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/TestUsers/";
     public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/DetectionSystemTest";
+            + "zurich_ic__zurich_90/testData/QA/WLM/DetectionSystemTest/";
     public static final String sSvnCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329/";
     public static final String sSvnOrgUnitsSqlFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
