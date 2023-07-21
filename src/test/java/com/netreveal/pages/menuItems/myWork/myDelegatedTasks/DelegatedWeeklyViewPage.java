@@ -36,7 +36,7 @@ public class DelegatedWeeklyViewPage extends CommonNetRevealPage<DelegatedWeekly
         String output = today.substring(0, 1).toUpperCase() + today.substring(1);
         String newTaskButton = "//span[contains(@id,'TaskCreateNew')][contains(@id,'" + output + "')]";
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath(newTaskButton)));
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);

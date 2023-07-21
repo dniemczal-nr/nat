@@ -84,7 +84,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         newExpiryDateTextFieldExemptions.clear();
         newExpiryDateTextFieldExemptions.sendKeys(utils.getSampleDate());
         commentsTextFieldExemptions.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         commentsTextFieldExemptions.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -103,7 +103,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         newExpiryDateTextFieldMonitors.clear();
         newExpiryDateTextFieldMonitors.sendKeys(utils.getSampleDate());
         commentsTextFieldMonitors.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         commentsTextFieldMonitors.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -138,7 +138,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
@@ -192,10 +192,10 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
     }
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {

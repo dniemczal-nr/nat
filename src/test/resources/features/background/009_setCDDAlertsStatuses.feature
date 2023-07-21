@@ -28,7 +28,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I enter value: "System%" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
     Then I assert that Alert status is "Under Investigation" on Alert Details Page
@@ -57,7 +57,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Recommend to Reject"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
@@ -86,7 +86,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Recommend to Accept"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
@@ -114,7 +114,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Close Reject"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
@@ -141,12 +141,12 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Link to New Case"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
-    And I enter unique value including: "BEAST" to text field: "CASE_NAME"
-    And I enter value: "beast" to text field: "CASE_NAME"
-    And I enter value: "beast" to text field: "CASE_DESCRIPTION"
+    And I enter unique value including: "Test" to text field: "CASE_NAME"
+    And I enter value: "Test" to text field: "CASE_NAME"
+    And I enter value: "Test" to text field: "CASE_DESCRIPTION"
     And I click button with label: "Continue"
     And I wait here for: "2" seconds
     And I enter value: "08/08/2030" to text field: "DUE_DATE"

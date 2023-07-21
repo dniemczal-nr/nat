@@ -538,7 +538,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillCommentField() {
-        commentField.sendKeys("BEAST comment");
+        commentField.sendKeys("Test comment");
     }
 
     public boolean isCorrectStatusPresent(String status) {
@@ -589,7 +589,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void fillDescriptionField() {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
@@ -738,7 +738,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
         waits.waitForElementVisibility(minorGroupNameField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         minorGroupNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -832,10 +832,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToAttachFileFields() {
         waits.waitForProcessingToFinish(processingTable);
-        String fileName = "BEAST.jpg";
+        String fileName = "Test.jpg";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentComment", uniqueText);
-        File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
+        File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);
 
         WebElement droparea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
         Utils.dropFileInDragAndDropField(file, droparea, 0, 0);
@@ -854,7 +854,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void makeSureThatCaseHasDescription() {
         if (descriptionField.getText().equals("")) {
-            descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+            descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
         }
     }
 
@@ -882,7 +882,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToAddPersonalAssociatedPartyField() {
         waits.waitForElementVisibility(associatedPartyLastNameField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         associatedPartyLastNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("associatedPartyName", uniqueText);
     }
@@ -1129,10 +1129,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(createCaseNameField);
-        createCaseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        createCaseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
     }
 
     public void clickLinkEmployeeToNewCaseIcon() {
@@ -1358,7 +1358,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToAddNoteFields() {
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test Test");
         commentNoteField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -1535,7 +1535,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillNotificationMessage() {
         waits.waitForElementVisibility(notificationMessageField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         notificationMessageField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -1557,7 +1557,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToCreateNewTaskFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("taskDescription", uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
@@ -1614,7 +1614,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
             waits.waitForElementVisibility(descriptionField);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementVisibility(taskDueDateTime);
@@ -1653,7 +1653,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(emailsSection);
         addresseeField.clear();
         addresseeField.sendKeys(addressee);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         messageBodyField.clear();
         messageBodyField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("messageBody", uniqueText);

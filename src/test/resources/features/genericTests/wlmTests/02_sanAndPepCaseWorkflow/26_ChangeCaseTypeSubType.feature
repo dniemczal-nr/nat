@@ -19,7 +19,7 @@ Feature: WLM - S&P - 026 - Case - Change Case Type/Sub-type
     And I create a new WLM case with following data and save
       | field             | value             |
       | Name              | Create Case Test  |
-      | Description       | Beast Create Case |
+      | Description       | Test Create Case |
       | Type/Sub-Type     | Sanctions & PEP   |
       | Organization Unit | Group             |
     Then I see successfully created Case on case Details Page

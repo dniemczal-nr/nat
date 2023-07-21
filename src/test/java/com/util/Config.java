@@ -82,28 +82,28 @@ public class Config {
         return sAcquisitionBadFolderOnBatchServerPath;
     }
 
-    public static String getBeastTestDataAcquisitionFolderPath() {
-        return sBeastTestDataAcquisitionFolderPath;
+    public static String getTestDataAcquisitionFolderPath() {
+        return sTestDataAcquisitionFolderPath;
     }
 
-    public static String getBeastTransactionTestFilesPath() {
-        return sBeastTransactTestFilesPath;
+    public static String getTransactionTestFilesPath() {
+        return sTransactTestFilesPath;
     }
 
-    public static String getBeastCustomerTestFilesPath() {
-        return sBeastCustomerTestFilesPath;
+    public static String getCustomerTestFilesPath() {
+        return sCustomerTestFilesPath;
     }
 
-    public static String getBeastGroupsTestFilesFolderPath() {
-        return sBeastGroupsTestFilesFolderPath;
+    public static String getGroupsTestFilesFolderPath() {
+        return sGroupsTestFilesFolderPath;
     }
 
-    public static String getBeastUsersTestFilesFolderPath() {
-        return sBeastUsersTestFilesFolderPath;
+    public static String getUsersTestFilesFolderPath() {
+        return sUsersTestFilesFolderPath;
     }
 
-    public static String getBeastAttachmentsTestFilesFolderPath() {
-        return sBeastAttachmentsTestFilesFolderPath;
+    public static String getAttachmentsTestFilesFolderPath() {
+        return sAttachmentsTestFilesFolderPath;
     }
 
     public static String getProjectName() {

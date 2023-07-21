@@ -19,7 +19,7 @@ Feature: WLM - TF - 029 - Case - Assign the Case to a NetReveal user
     And I create a new WLM case with following data and save
       | field             | value                 |
       | Name              | Create Case Test      |
-      | Description       | Beast Create Case     |
+      | Description       | Test Create Case     |
       | Type/Sub-Type     | Transaction Filtering |
       | Organization Unit | Group                 |
     Then I see successfully created Case on case Details Page

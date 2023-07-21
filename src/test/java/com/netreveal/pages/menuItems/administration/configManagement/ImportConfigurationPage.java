@@ -32,7 +32,7 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
         RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
                 By.xpath("//input[contains(@name,'file')]"));
         uploadInputElement.setFileDetector(new LocalFileDetector());
-        File file = new File(Config.getBeastUsersTestFilesFolderPath() + File.separator + usersConfigFileName);
+        File file = new File(Config.getUsersTestFilesFolderPath() + File.separator + usersConfigFileName);
         String usersConfigFilePath = file.getAbsolutePath();
         uploadInputElement.sendKeys(usersConfigFilePath);
     }

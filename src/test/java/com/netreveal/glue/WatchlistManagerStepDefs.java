@@ -58,7 +58,7 @@ public class WatchlistManagerStepDefs {
     public void iCreateSnapshotAndRememberModelNameOnModelRepositoryPage() {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         modelRepositoryPage.clickCreateSnapshotButton();
-        String testText = utils.getTextWithUniqueTimestamp("BEAST");
+        String testText = utils.getTextWithUniqueTimestamp("Test");
         scenarioDataContainer.putValue("modelName", testText);
         modelRepositoryPage.fillModelNameTextFieldInCreateSnapshotPopup(testText);
         modelRepositoryPage.fillDescriptionTextFieldInCreateSnapshotPopup("Description: " + testText);

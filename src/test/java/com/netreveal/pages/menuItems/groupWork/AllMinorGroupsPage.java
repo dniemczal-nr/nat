@@ -47,7 +47,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
 
     public void fillRequiredFields() {
         waits.waitForElementVisibility(getHeader());
-        nameField.sendKeys("BEAST-TEST");
+        nameField.sendKeys("Test-TEST");
     }
 
     public void clickSave() {

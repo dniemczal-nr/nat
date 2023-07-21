@@ -15,8 +15,8 @@ Feature: WLM - S&P - 004 - Case - Info Received
     And I open menu item: "My Work->My Cases->Create Case"
     And I create WLM case with following data and save:
       | field             | value                  |
-      | Name              | Beast Case Name        |
-      | Description       | Beast Case Description |
+      | Name              | Case Name        |
+      | Description       | Case Description |
       | Type/Sub-Type     | WLM                    |
       | Organization Unit | Group                  |
     And I click key action type: "Request Info" on Case Details Page
