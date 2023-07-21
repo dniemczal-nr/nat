@@ -839,7 +839,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         String fileName = "BEAST.jpg";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentComment", uniqueText);
-        File file = new File(Config.getBeastAttachmentsTestFilesFolderPath() + File.separator + fileName);
+        File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);
 
         WebElement droparea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
         Utils.dropFileInDragAndDropField(file, droparea, 0, 0);

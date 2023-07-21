@@ -96,7 +96,7 @@ public class RemoteServerConnection {
             while (!result && i < listOfFilesInRemoteDir.size()) {
                 String remoteFileName = listOfFilesInRemoteDir.get(i);
                 InputStream inputStream = sftpChannel.get(remoteDirectoryPath + "/" + remoteFileName);
-                String tempPathForRemoteFile = Config.getBeastCustomerTestFilesPath() + "/"
+                String tempPathForRemoteFile = Config.getCustomerTestFilesPath() + "/"
                         + remoteFileName.replace(".txt", "_temp.txt");
                 File tempFileFromRemoteDir = new File(tempPathForRemoteFile);
                 FileUtils.copyInputStreamToFile(inputStream, tempFileFromRemoteDir);
