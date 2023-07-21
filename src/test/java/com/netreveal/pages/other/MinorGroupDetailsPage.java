@@ -137,7 +137,7 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     public void fillDescriptionField() {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateMinorGroupDetailsButton);
@@ -191,7 +191,7 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
 
     public void writeNote() {
         waits.waitForElementVisibility(addNoteHeader);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         addNoteTextarea.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }

@@ -29,7 +29,7 @@ Feature: AML - 006 - Alert - Assign an Alert
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page
     When I click on Audit button on Alert Details Page
     When I fill DateFrom Field With Today Date to gather the newest log entry on Alert Audit Log Page
-    Then I assert that following comment: "BEAST comment" is present on Alert Audit Log page
+    Then I assert that following comment: "Test comment" is present on Alert Audit Log page
     Then I assert that following reason: "Alert Ready For Treatment" is present on Alert Audit Log page
 
     Examples:

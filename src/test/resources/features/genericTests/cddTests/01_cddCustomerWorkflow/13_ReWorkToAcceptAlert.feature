@@ -28,8 +28,8 @@ Feature: CDD - 013 - Customer - Re-work the CDD Alert with Recommended To Accept
     And I add and save comment on the Reason and Comment page
     When I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:
-      | Action | Status Before       | Status After      | Reason                            |
-      | Rework | Recommend to Accept | Closed - Rejected | Additional investigation required |
+      | Action | Status Before       | Status After        | Reason                            |
+      | Rework | Recommend to Accept | Under Investigation | Additional investigation required |
 
     Examples:
       | user  |

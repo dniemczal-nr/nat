@@ -895,7 +895,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillCommentField() {
-        commentField.sendKeys("BEAST comment");
+        commentField.sendKeys("Test comment");
     }
 
     public void clickLinkACardToTheAlertButton() {
@@ -1096,7 +1096,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void fillDescriptionField() {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -1104,7 +1104,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void fillDescription() {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -1194,7 +1194,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToCreateNewTaskFields() {
         waits.waitForElementVisibility(taskDescriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         taskDescriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
@@ -1218,7 +1218,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void fillDescriptionFieldCdd() {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButtonOdd);
@@ -1297,7 +1297,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void navigateToSpecifiedTabInContentTab(String tabName) {
-        String path = "//a[contains(@id,'AlertContent')][contains(text(),'" + tabName + "')]";
+        String path = "//a[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -1310,13 +1310,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void fillRequiredToAddNoteFields() {
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         commentNoteField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void fillRequiredToExcludeFields() {
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         commentExludeField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -1380,7 +1380,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToCreateAssociatedPartyField() {
         waits.waitForElementVisibility(newAssociatedPartyHeader);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         associatedPartyLastNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -1522,7 +1522,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillNotificationMessage() {
         waits.waitForElementVisibility(notificationMessageField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         notificationMessageField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -1755,7 +1755,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
@@ -1960,7 +1960,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
             waits.waitForElementVisibility(taskDescriptionField);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
             taskDescriptionField.sendKeys(uniqueText);
             waits.waitForElementVisibility(taskDueDateTime);
             taskDueDateTime.sendKeys(utils.getSampleDate());
@@ -2099,7 +2099,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(emailsSection);
         addresseeField.clear();
         addresseeField.sendKeys(addressee);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         messageBodyField.clear();
         messageBodyField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("messageBody", uniqueText);
@@ -2129,7 +2129,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void editAlertField(String fieldName) {
         switch (fieldName.toLowerCase()) {
             case "description":
-                String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+                String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
                 descriptionField.clear();
                 descriptionField.sendKeys(uniqueText);
                 scenarioDataContainer.putValue("alertDescription", uniqueText);
@@ -2482,7 +2482,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public void fillCaseNameField() {
         waits.waitForElementVisibility(caseNameField);
         caseNameField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         caseNameField.sendKeys(uniqueText);
         Thread currentThread = Thread.currentThread();
         scenarioDataContainer.putValue("caseName" + currentThread.getId(), uniqueText);
@@ -2528,7 +2528,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 waits.waitForElementToBeClickableAndClick(emailTo);
                 emailTo.sendKeys("test@netreveal.ai");
                 waits.waitForElementToBeClickableAndClick(emailBody);
-                emailBody.sendKeys("Beast message");
+                emailBody.sendKeys("Test message");
                 waits.waitForElementToBeClickableAndClick(universalSaveButton);
                 break;
             case "Using template":
@@ -2796,7 +2796,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
 
     public void assignUserMassActionCDD(String user) {
-        String universalComment = "Beast Auto Comment";
+        String universalComment = "Test Auto Comment";
 
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", massAssignButton);

@@ -28,7 +28,7 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
     And I enter value: "System%" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
     Then I assert that Alert status is "Referred" on Alert Details Page
@@ -60,7 +60,7 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Disprove"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
@@ -93,7 +93,7 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Reopen"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
     Then I assert that Alert status is "Reopened" on Alert Details Page
@@ -121,7 +121,7 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Request Info"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
     Then I assert that Alert status is "Awaiting Information" on Alert Details Page
@@ -179,7 +179,7 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
     And I select the first not locked alert on All Alerts Page
     And I hove over Key Actions button
     And I click button with label: "Confirm"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click element by text: "On PEP List"
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"

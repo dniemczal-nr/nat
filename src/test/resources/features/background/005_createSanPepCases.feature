@@ -16,7 +16,7 @@ Feature: Workflow Actions that create San & PEP cases with relevant statuses
     And I open menu item: "Group Work->All Cases"
     And I hove over element with title: "Create New Case"
     And I click button with label: "Sanction &  PEP screening"
-    And I enter unique value including: "BEAST" to text field: "CASE_NAME"
+    And I enter unique value including: "Test" to text field: "CASE_NAME"
     And I select value: "High" from dropdown list with name: "CASE_RISK"
     And I click button with label: "Update Case Details"
     And I wait for end of the processing

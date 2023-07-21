@@ -254,7 +254,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(dateChargedField);
         dateChargedField.sendKeys(utils.getSampleDate());
         waits.waitForElementVisibility(chargedOffenceField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         chargedOffenceField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -283,7 +283,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(editArrestDetailsHeader);
         waits.waitForElementVisibility(chargedOffenceField);
         chargedOffenceField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         chargedOffenceField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -338,7 +338,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredField() {
         waits.waitForElementVisibility(newAssociatedPartyHeader);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         associatedPartyLastNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -402,7 +402,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void addNote() {
         waits.waitForElementToBeClickableAndClick(addNoteIcon);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         noteTextField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -499,7 +499,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void fillRequiredFieldsToUpdateCustomerExemptionStatus() {
         waits.waitForElementVisibility(getHeader());
         newExpiryDateField.sendKeys(utils.getSampleDate());
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         commentField.clear();
         commentField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
@@ -519,7 +519,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void fillRequiredFieldsToUpdateCustomerMonitoringStatus() {
         waits.waitForElementVisibility(getHeader());
         newExpiryDateField.sendKeys(utils.getSampleDate());
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         commentField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -593,7 +593,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
@@ -703,10 +703,10 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
         clickContinue();
         dueDate.click();
         dueDate.clear();
@@ -789,7 +789,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             waits.waitForElementVisibility(dateChargedField);
             dateChargedField.sendKeys(utils.getSampleDate());
             waits.waitForElementVisibility(chargedOffenceField);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
             chargedOffenceField.sendKeys(uniqueText);
             waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
         }
@@ -804,8 +804,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void rescoreCustomerCddRiskWithReason(String reason) {
         waits.waitForElementToBeClickableAndClick(rescoreButton);
         utils.chooseValueFromSelectDropdown(cddRescoringReasonDropdown, reason);
-        String commentValue = utils.getTextWithUniqueTimestamp("BEAST rescoring comment");
-        scenarioDataContainer.putValue("beastComment", commentValue);
+        String commentValue = utils.getTextWithUniqueTimestamp("Test rescoring comment");
+        scenarioDataContainer.putValue("testComment", commentValue);
         cddRescoringCommentFiled.sendKeys(commentValue);
         waits.waitForElementToBeClickableAndClick(cddRescoringAddCustomerNotesCheckbox);
         cddRescoringSubmitButton.click();
@@ -818,14 +818,14 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         utils.clickElementUntilIsPresented(cddRiskAdjustmentReasonChoiceCloseButton, initCommonNetRevealPage()
                 .getErrorOrWarningMessageWebElement());
         utils.chooseElementFromTokenizedDropdown(cddRiskAdjustmentReasonDropdown, reason);
-        String commentValue = utils.getTextWithUniqueTimestamp("BEAST rescoring comment");
-        scenarioDataContainer.putValue("beastComment", commentValue);
+        String commentValue = utils.getTextWithUniqueTimestamp("Test rescoring comment");
+        scenarioDataContainer.putValue("testComment", commentValue);
         cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
         saveButton.click();
     }
 
     public boolean isCommentValuePresentOnPage() {
-        String commentXpath = "//*[contains(text(),'" + scenarioDataContainer.getValue("beastComment") + "')]";
+        String commentXpath = "//*[contains(text(),'" + scenarioDataContainer.getValue("testComment") + "')]";
         boolean isPresent = utils.isElementPresent(By.xpath(commentXpath));
         while (!isPresent && goToNextPageIfExists()) {
             waits.waitForElementVisibility(getHeader());

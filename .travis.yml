@@ -24,7 +24,7 @@ cache:
 env:
   global:
     - CAPTURE_URL="http://capture-6c06138r.cloudapp.net"
-    - SUT_NAME="beast"
+    - SUT_NAME="sonata"
     - SUT_VERSION=${TRAVIS_BRANCH}
     - THREAD_COUNT=2
     - GECKO_VER=0.24.0
