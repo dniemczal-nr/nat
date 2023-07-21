@@ -166,8 +166,6 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "where AH.at_transaction_group_id in (" + inCondition + ")";
         netRevealDatabase.loadQueryResultSet(query);
 
-        System.out.println(query);
-
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
         ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
