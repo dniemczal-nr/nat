@@ -537,7 +537,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         caseManagementLabel.click();
     }
 
-    public void fillCommentFieldWithDeafaultText() {
+    public void fillCommentFieldWithDefaultText() {
         commentField.sendKeys("Test comment");
     }
 
