@@ -56,7 +56,7 @@ public class DatabaseStepDefs {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
                 testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), testDataHandler.readLocalFile(
-                        Config.getBeastCustomerTestFilesPath() + File.separator
+                        Config.getCustomerTestFilesPath() + File.separator
                                 + "lastCustomersPutDate.txt"));
     }
 

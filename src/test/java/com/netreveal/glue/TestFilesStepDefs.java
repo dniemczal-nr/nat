@@ -94,7 +94,7 @@ public class TestFilesStepDefs {
             remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
             String today = utils.getCurrentDateFormatted("YYYY-MM-dd");
-            testDataHandler.createNewFile(Config.getBeastCustomerTestFilesPath(),
+            testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
                     "lastCustomersPutDate.txt", today);
         }
     }
@@ -220,7 +220,7 @@ public class TestFilesStepDefs {
 
     @When("I put new date in endofday file on BATCH server")
     public void iPutNewDateInEndofdayFileOnBatchServer() {
-        String filePath = Config.getBeastTestDataAcquisitionFolderPath();
+        String filePath = Config.getTestDataAcquisitionFolderPath();
         testDataHandler.createNewFile(filePath, "endofday.txt", utils.getVariable("CURRENTDAY"));
         remoteServerConnection.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());

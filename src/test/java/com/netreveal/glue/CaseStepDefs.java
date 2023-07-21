@@ -760,12 +760,12 @@ public class CaseStepDefs {
 
     @When("I create test file {string} in deafult test files directory")
     public void iCreateTestFileInDefaultTestFilesDirectory(String fileName) {
-        testDataHandler.createNewFile(Config.getBeastTestDataAcquisitionFolderPath(), fileName, "t");
+        testDataHandler.createNewFile(Config.getTestDataAcquisitionFolderPath(), fileName, "t");
     }
 
     @Then("I remove test file from default test files directory")
     public void iRemoveTestFileFromDefaultTestFilesDirectory(String fileName) {
-        testDataHandler.removeFileFromLocalDirectory(Config.getBeastTestDataAcquisitionFolderPath(), fileName);
+        testDataHandler.removeFileFromLocalDirectory(Config.getTestDataAcquisitionFolderPath(), fileName);
     }
 
     @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier "

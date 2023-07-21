@@ -83,7 +83,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         BufferedReader reader;
         Map<String, Map<String, String>> responseInfo = new HashMap<>();
         try {
-            reader = new BufferedReader(new FileReader(Config.getBeastRealTimeMessagesFolderPath()
+            reader = new BufferedReader(new FileReader(Config.getRealTimeMessagesFolderPath()
                     + File.separator + xmlMessagesFileName));
             String line = reader.readLine();
 

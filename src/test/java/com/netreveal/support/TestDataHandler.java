@@ -266,7 +266,7 @@ public class TestDataHandler {
     public Map<String, Map<String, String>> getAndStoreExpectedRtMessagesResultsFromFile(String fileName) {
         Map<String, Map<String, String>> resultMap = new HashMap<>();
         try {
-            List<String> allLines = Files.readAllLines(Paths.get(Config.getBeastRealTimeMessagesFolderPath()
+            List<String> allLines = Files.readAllLines(Paths.get(Config.getRealTimeMessagesFolderPath()
                     + File.separator + fileName));
 
             for (String xmlLine : allLines) {
