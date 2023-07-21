@@ -6,7 +6,6 @@ import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.netreveal.pages.CommonNetRevealPage;
 import com.util.Config;
 
-import javax.swing.*;
 import java.io.*;
 import java.net.URI;
 import java.net.http.HttpClient;
