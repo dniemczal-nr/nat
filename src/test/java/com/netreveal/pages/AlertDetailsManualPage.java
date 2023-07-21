@@ -1297,7 +1297,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void navigateToSpecifiedTabInContentTab(String tabName) {
-        String path = "//a[contains(@id,'AlertContent')][contains(text(),'" + tabName + "')]";
+        String path = "//a[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
