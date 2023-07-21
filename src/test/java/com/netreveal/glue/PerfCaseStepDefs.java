@@ -235,48 +235,57 @@ public class PerfCaseStepDefs extends BasePage<PerfCaseStepDefs> {
             + "from database$")
     public void iCreateCasesWithStatusReportedClosedCasesPerCustomerFromDatabase(int iterations, int casesPerCustomer)
             throws Throwable {
-        String count = "SELECT COUNT(*) FROM (SELECT DISTINCT CUSTOMER2_ID FROM CUSTOMER_CUSTOMER_LINK\n"
-                + "WHERE CUSTOMER1_ID LIKE 'MS%'\n"
-                + "AND CUSTOMER1_ID <> CUSTOMER2_ID\n"
-                + "AND LINK_TYPE NOT IN ('FAMPEP', 'BUSPEP')\n"
-                + "AND CUSTOMER2_ID IN (\n"
-                + "SELECT CUSTOMER_ID FROM CUSTOMERS c\n"
-                + "WHERE ORGUNIT_CODE NOT LIKE '%NO'\n"
-                + "AND CUSTOMER_ID LIKE 'MS%')\n"
-                + "ORDER BY CUSTOMER2_ID)\n";
-        Statement stm = DatabaseConnection.connection.createStatement();
-        ResultSet rsCount = stm.executeQuery(count);
-        assertThat(rsCount.next()).isTrue();
-        utils.putVariable("COUNT", rsCount.getString("COUNT(*)"));
-        String query = "";
-        for (int i = 1; i <= iterations; i++) {
-            if (i <= Integer.parseInt(utils.getVariable("COUNT"))) {
-                query = "select CUSTOMER2_ID CUSTOMER_ID \n"
-                        + "  from ( select a.*, rownum rnum\n"
-                        + "  from ( SELECT DISTINCT CUSTOMER2_ID FROM CUSTOMER_CUSTOMER_LINK\n"
-                        + "WHERE CUSTOMER1_ID LIKE 'MS%'\n"
-                        + "AND CUSTOMER1_ID <> CUSTOMER2_ID\n"
-                        + "AND LINK_TYPE NOT IN ('FAMPEP', 'BUSPEP')\n"
-                        + "AND CUSTOMER2_ID IN (\n"
-                        + "SELECT CUSTOMER_ID FROM CUSTOMERS \n"
-                        + "WHERE ORGUNIT_CODE NOT LIKE '%NO'\n"
-                        + "AND CUSTOMER_ID LIKE 'MS%')\n"
-                        + "ORDER BY CUSTOMER2_ID) a\n"
-                        + " where rownum <= " + i + " )\n"
-                        + " where rnum >= " + i;
-            } else {
-                query = "select CUSTOMER_ID \n"
-                        + "  from ( select a.*, rownum rnum\n"
-                        + "  from (SELECT CUSTOMER_ID FROM CUSTOMERS \n"
-                        + "WHERE ORGUNIT_CODE NOT LIKE '%NO'\n"
-                        + "AND CUSTOMER_ID LIKE 'MS%') a\n"
-                        + "where rownum <= " + i + " )\n"
-                        + " where rnum >= " + i;
-            }
+        //        String count = "SELECT COUNT(*) FROM (SELECT DISTINCT CUSTOMER2_ID FROM CUSTOMER_CUSTOMER_LINK\n"
+        //                + "WHERE CUSTOMER1_ID LIKE 'MS%'\n"
+        //                + "AND CUSTOMER1_ID <> CUSTOMER2_ID\n"
+        //                + "AND LINK_TYPE NOT IN ('FAMPEP', 'BUSPEP')\n"
+        //                + "AND CUSTOMER2_ID IN (\n"
+        //                + "SELECT CUSTOMER_ID FROM CUSTOMERS c\n"
+        //                + "WHERE ORGUNIT_CODE NOT LIKE '%NO'\n"
+        //                + "AND CUSTOMER_ID LIKE 'MS%')\n"
+        //                + "ORDER BY CUSTOMER2_ID)\n";
+        //        Statement stm = DatabaseConnection.connection.createStatement();
+        //        ResultSet rsCount = stm.executeQuery(count);
+        //        assertThat(rsCount.next()).isTrue();
+        //        utils.putVariable("COUNT", rsCount.getString("COUNT(*)"));
+        //        String query = "";
+        //        for (int i = 1; i <= iterations; i++) {
+        //            if (i <= Integer.parseInt(utils.getVariable("COUNT"))) {
+        //                query = "select CUSTOMER2_ID CUSTOMER_ID \n"
+        //                        + "  from ( select a.*, rownum rnum\n"
+        //                        + "  from ( SELECT DISTINCT CUSTOMER2_ID FROM CUSTOMER_CUSTOMER_LINK\n"
+        //                        + "WHERE CUSTOMER1_ID LIKE 'MS%'\n"
+        //                        + "AND CUSTOMER1_ID <> CUSTOMER2_ID\n"
+        //                        + "AND LINK_TYPE NOT IN ('FAMPEP', 'BUSPEP')\n"
+        //                        + "AND CUSTOMER2_ID IN (\n"
+        //                        + "SELECT CUSTOMER_ID FROM CUSTOMERS \n"
+        //                        + "WHERE ORGUNIT_CODE NOT LIKE '%NO'\n"
+        //                        + "AND CUSTOMER_ID LIKE 'MS%')\n"
+        //                        + "ORDER BY CUSTOMER2_ID) a\n"
+        //                        + " where rownum <= " + i + " )\n"
+        //                        + " where rnum >= " + i;
+        //            } else {
+        //                query = "select CUSTOMER_ID \n"
+        //                        + "  from ( select a.*, rownum rnum\n"
+        //                        + "  from (SELECT CUSTOMER_ID FROM CUSTOMERS \n"
+        //                        + "WHERE ORGUNIT_CODE NOT LIKE '%NO'\n"
+        //                        + "AND CUSTOMER_ID LIKE 'MS%') a\n"
+        //                        + "where rownum <= " + i + " )\n"
+        //                        + " where rnum >= " + i;
+        //            }
+        for (int i = 250; i <= iterations; i++) {
+            String query = "select CUSTOMER_ID \n"
+                    + "  from ( select a.*, rownum rnum\n"
+                    + "  from (SELECT CUSTOMER_ID FROM CUSTOMERS \n"
+                    + "WHERE ORGUNIT_CODE NOT LIKE '%NO'\n"
+                    + "AND CUSTOMER_ID LIKE 'MS%') a\n"
+                    + "where rownum <= " + i + " )\n"
+                    + " where rnum >= " + i;
             String orgUnitQuery = "SELECT O.NAME FROM CUSTOMERS C \n"
                     + "INNER JOIN ORGANIZATION_UNITS O\n"
                     + "ON C.ORGUNIT_ID=O.ID\n"
                     + "WHERE c.CUSTOMER_ID = (" + query + ")";
+            Statement stm = DatabaseConnection.connection.createStatement();
             ResultSet rs = stm.executeQuery(query);
             rs.next();
             utils.putVariable("CUSTOMER_ID", rs.getString("CUSTOMER_ID"));
