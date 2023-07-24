@@ -20,6 +20,7 @@ Feature: Permissions - 081 - Case - Change Case Type/Sub-Type
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
       | field         | value               |
+      | Date From     | 01/01/2000          |
       | Status        | Under Investigation |
       | Type/Sub-Type | AML                 |
       | Assigned to   | admin               |
