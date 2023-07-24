@@ -19,7 +19,7 @@ Feature: NetReveal Menu Items test for Admin
       | My Work->My Alerts->My Active Alerts                                      | My Alerts                                           |
       | My Work->My Alerts->Create Alert                                          | Create Alert                                        |
 #      | My Work->Get Next Alert                                                   |                                                     |
-#      | My Work->Get Next TF Alert                                                |                                                     |
+      | My Work->Get Next TF Alert                                                |                                                     |
       | My Work->My Cases->My Active Cases                                        | My Cases                                            |
       | My Work->My Cases->Create Case                                            | Create Case                                         |
       | My Work->My Minor Groups->My Minor Groups                                 | My Minor Groups                                     |
@@ -45,12 +45,12 @@ Feature: NetReveal Menu Items test for Admin
 #      | Group Work->All E-Files                                                   | Search E-Files                             |
 #      | Group Work->All E-Files->FinCEN                                           | Search E-Files                             |
 #      | Group Work->All E-Files->FinCEN SAR (2012)                                | Search E-Files                             |
-#      | Group Work->Transaction Worklist                                          | Transaction Worklist                                |
-#      | Group Work->All Screening Batches                                         | All Screening Batches                               |
+      | Group Work->Transaction Worklist                                          | Transaction Worklist                                |
+      | Group Work->All Screening Batches                                         | All Screening Batches                               |
 
       | Back Office->Subjects->Customers                                          | Search Subjects                                     |
       | Back Office->Subjects->Associated Parties                                 | Search Subjects                                     |
-#      | Back Office->Subjects->Counterparties                                     | Search Subjects                                     |
+      | Back Office->Subjects->Counterparties                                     | Search Subjects                                     |
 #      | Back Office->Accounts                                                     | Search Accounts                                     |
       | Back Office->Transactions                                                 | Search Transactions                                 |
 #      | Back Office->Policies                                                     | Insurance Investigator: Policy Search |
@@ -58,7 +58,7 @@ Feature: NetReveal Menu Items test for Admin
       | Dashboards->Customer Risk Dashboard                                       | Customer Risk Dashboard                             |
       | Dashboards->Alerts Dashboard                                              | Alerts Dashboard                                    |
       | Dashboards->Cases Dashboard                                               | Cases Dashboard                                     |
-#      | Dashboards->Transaction Filtering MIS                                     | MIS Report: Transaction Filtering                   |
+      | Dashboards->Transaction Filtering MIS                                     | MIS Report: Transaction Filtering                   |
 #      | Dashboards->Transaction Filtering MIS Alerts                              | MIS Alerts Report: Transaction Filtering            |
 #      | Dashboards->Sanction & PEP MIS Alerts                                     | Sanction & PEP MIS                                  |
 
@@ -142,14 +142,14 @@ Feature: NetReveal Menu Items test for Admin
       | Workflow Configurator->Reload Workflows                                   |                                                     |
       | Workflow Configurator->Consistency Checking Tools                         | Consistency Checking Tools                          |
 
-#      | Watchlist Manager->Lists->DowJones PFA                                    | Dow Jones List Manager                              |
+      | Watchlist Manager->Lists->DowJones PFA                                    | Dow Jones List Manager                              |
 #      |Watchlist Manager->Lists->Standard Lists                                  | Standard List Manager   |
 #      | Watchlist Manager->Lists->Worldcheck                                      | Worldcheck List Manager |
 #      | Watchlist Manager->Lists->Factiva                                         | Dow Jones List Manager  |
 #      | Watchlist Manager->Lists->Accuity                                         | Accuity List Manager    |
 #      | Watchlist Manager->Administration->Data Source Manager                    | DataSource Manager                                  |
-#      | Watchlist Manager->Administration->Data Source Checks                     | Detection Check Manager                             |
-#      | Watchlist Manager->Administration->Data Labels                            | Detection Manager                                   |
+      | Watchlist Manager->Administration->Data Source Checks                     | Detection Check Manager                             |
+      | Watchlist Manager->Administration->Data Labels                            | Detection Manager                                   |
 #      | Watchlist Manager->Administration->Export WLM config                      | Export WLM Configuration                            |
 #      | Watchlist Manager->Administration->Import WLM config                      | Import WLM Configuration                            |
 #      | Watchlist Manager->Administration->Check Reason Manager                   | Check Reason Manager                                |
@@ -165,7 +165,7 @@ Feature: NetReveal Menu Items test for Admin
 #      |Watchlist Manager->Business Areas->Business Area Listing                  | Business Area Listing                               |
 #      | Watchlist Manager->Business Areas->Create Business Area                   | Create Business Area                                |
 #      | Watchlist Manager->Processing->Single Lookup                              | Single Lookup  |
-#      | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                                    |
+      | Watchlist Manager->Processing->Batch Processing                           | Batch Processing                                    |
 #      | Watchlist Manager->Processing->Business Area processing                   | Business Area Processing                            |
 #      | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing  | WLM Validation processing  |
 #      | Watchlist Manager->Processing->WLM Validation->WLM Validation Results     | WLM Validation processing  |
@@ -194,8 +194,8 @@ Feature: NetReveal Menu Items test for Admin
 #      | Scenario Manager - CDD->Risk Model Administration->Risk Model Manager CDD | Risk Model Manager                                  |
 #      | Scenario Manager - CDD->Risk Model Administration->Import Risk Model      | Import Risk Model                                   |
 #      | Scenario Manager - CDD->Risk Model Administration->Export Risk Model      | Export Risk Model                                   |
-#      | Scenario Manager - CDD->Scenario Manager                                  |                                                     |
-#      | Scenario Manager - CDD->Shared List Management                            | CDD - Customer Acceptance Configurations            |
+      | Scenario Manager - CDD->Scenario Manager                                  |                                                     |
+      | Scenario Manager - CDD->Shared List Management                            | CDD - Customer Acceptance Configurations            |
 #      | Scenario Manager - CDD->Refresh                                           | Refresh CDD/ODD processing and risk model and lists |
 #      | Scenario Manager - CDD->Rescore All                                       | CDD - Rescore All                                   |
 
