@@ -5,6 +5,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import java.util.List;
+import java.util.Map;
+
 public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> {
 
     @FindBy(xpath = "//input[contains(@id,'CreateMinorGroupDetails_Name')]")
@@ -137,5 +140,62 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
 
     public void chooseAssignIcon() {
         waits.waitForElementToBeClickableAndClick(assignIcon);
+    }
+
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    private WebElement typeSubTypeDropDown;
+
+    @FindBy(xpath = "//select[contains(@id,'STATUS_CODE')]")
+    private WebElement caseStatusDropDown;
+
+    @FindBy(xpath = "//select[contains(@name,'ORG')]")
+    private WebElement caseOrgUnitDropDown;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
+    private WebElement assignedToField;
+
+    @FindBy(xpath = "//select[contains(@name,'RISK')]")
+    private WebElement riskDropDown;
+
+    @FindBy(xpath = "//input[contains(@name,'MINORGROUP_NAME')]")
+    private WebElement nameSearchField;
+
+    public void fillAllMinorGroupsFields(List<Map<String, String>> mapList) {
+        for (Map<String, String> minorGroupsList : mapList) {
+            String field = minorGroupsList.get("field");
+            String value = minorGroupsList.get("value");
+            if (value != null) {
+                switch (field) {
+                    case "Type/Sub-Type":
+                        waits.waitForElementVisibility(typeSubTypeDropDown);
+                        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, value);
+                        break;
+                    case "Status":
+                        waits.waitForElementVisibility(caseStatusDropDown);
+                        utils.chooseValueFromSelectDropdown(caseStatusDropDown, value);
+                        break;
+                    case "Organization Unit":
+                        waits.waitForElementVisibility(caseOrgUnitDropDown);
+                        utils.chooseValueFromSelectDropdown(caseOrgUnitDropDown, value);
+                        break;
+                    case "Assigned to":
+                        waits.waitForElementVisibility(assignedToField);
+                        assignedToField.clear();
+                        assignedToField.sendKeys(value);
+                        break;
+                    case "Name":
+                        waits.waitForElementVisibility(nameSearchField);
+                        nameSearchField.clear();
+                        nameSearchField.sendKeys(value);
+                        break;
+                    case "Risk":
+                        waits.waitForElementVisibility(riskDropDown);
+                        utils.chooseValueFromSelectDropdown(riskDropDown, value);
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
     }
 }

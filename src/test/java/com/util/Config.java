@@ -106,6 +106,10 @@ public class Config {
         return sAttachmentsTestFilesFolderPath;
     }
 
+    public static String getRealTimeMessagesFolderPath() {
+        return sRealTimeMessagesFolderPath;
+    }
+
     public static String getProjectName() {
         return getProperty(sProjectName, false);
     }
@@ -167,6 +171,18 @@ public class Config {
 
     public static String getSvnMessageDirectory() {
         return getProperty(sSVNMessageDirectory, false);
+    }
+
+    public static String getSvnTestUsersDirectory() {
+        return sSvnTestUsersDirectory;
+    }
+
+    public static String getSvnCustomersFileDirectory() {
+        return sSvnCustomersFileDirectory;
+    }
+
+    public static String getSvnRealTimeTestMessagesDirectory() {
+        return sSvnRealTimeTestMessagesDirectory;
     }
 
     public static String getUserDataAdminUsername() {

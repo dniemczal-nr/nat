@@ -16,9 +16,13 @@ Feature: WLM - S&P - 011 - Case - Unlink Case from Minor Group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Minor Groups"
-    And I search all Minor Groups in status "New" on All Minor Groups Page
-    And I select first not locked Minor Group that has at least one case linked
+    And I am providing and submitting a search criteria on All Minor Groups Page:
+      | field         | value           |
+      | Type/Sub-Type | Sanctions & PEP |
+      | Status        | New             |
+    And I select first available Minor Group
     And I navigate to "Cases" tab on Minor Group Details Page
+    And I link another Case to this Minor Group on Minor Group Details Page
     And I unlink all Cases from the Minor Group on Minor Group Details Page
     Then I assert that no Case is linked to the Minor Group on Minor Group Details Page
 

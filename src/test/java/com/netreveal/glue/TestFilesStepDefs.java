@@ -153,6 +153,14 @@ public class TestFilesStepDefs {
                 "CUSTEST-000000");
     }
 
+    @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
+    public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedCustomersFile() {
+        String rememberedName = utils.getVariable("newTestFileName");
+        testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
+                rememberedName, "RunTimestamp", utils.getVariable("endofday")
+                        + "111111");
+    }
+
     @When("I search for an Alert related with stored {string} value in {int} attempts")
     public void iSearchForAnAlertRelatedWithStoredValueInAttempts(String storedValue, int attempts) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();

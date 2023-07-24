@@ -27,6 +27,9 @@ public class Constants {
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
+    public static final String sSvnTestUsersDirectory = "http://svn.someProjectDirectory";
+    public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.someProjectDirectory";
+    public static final String sSvnCustomersFileDirectory = "http://svn.someProjectDirectory";
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
@@ -50,4 +53,5 @@ public class Constants {
     public static final String sGroupsTestFilesFolderPath = "./testFiles/groups";
     public static final String sUsersTestFilesFolderPath = "./testFiles/users";
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
+    public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
 }
