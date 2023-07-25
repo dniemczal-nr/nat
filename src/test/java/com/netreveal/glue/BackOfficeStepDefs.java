@@ -25,10 +25,10 @@ public class BackOfficeStepDefs {
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
 
-    @When("^I am searching for all customers$")
-    public void iAmSearchingForAllCustomers() {
+    @When("^I am searching for all customers on Customers Page$")
+    public void iAmSearchingForAllCustomersOnCustomersPage() {
         customersPage = CustomersPage.initCustomersPage();
-        customersPage.findCustomerById("C%");
+        customersPage.findCustomerById("%C%");
     }
 
     @When("^I am searching for all customers with type \"(.*)\" and category \"(.*)\"$")
@@ -115,6 +115,20 @@ public class BackOfficeStepDefs {
     public void iSelectTheFirstAvailableAccountOnAccountsPage() {
         accountsPage = AccountsPage.initAccountsPage();
         accountsPage.selectFirstAvailableAccount();
+    }
+
+    @When("I submit customer for rescore with {string} reason on Customer Details Page")
+    public void iSubmitCustomerForRescoreWithReasonOnCustomerDetailsPage(String reason) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.rescoreCustomerCddRiskWithReason(reason);
+        customerDetailsPage.waitForActionSuccess();
+    }
+
+    @When("I adjust the CDD Risk level for Customer with {string} reason on Customer Details Page")
+    public void iAdjustTheCddRiskLevelForCustomerWithReasonOnCustomerDetailsPage(String reason) {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.adjustCustomerCddRiskWithReason(reason);
+        customerDetailsPage.waitForActionSuccess();
     }
 
     @When("^I navigate to \"(.*)\" tab on Account Details Page$")
@@ -500,8 +514,8 @@ public class BackOfficeStepDefs {
         associatedPartyDetailsPage.clickSaveInformationButton();
     }
 
-    @When("^I update Associated Information about Occupation Details on Associated Party Details Page$")
-    public void iUpdateAssociatedInformationAboutOccupationDetailsOnAssociatedPartyDetailsPage() {
+    @When("^I update Associated Information about Occupation Details and remember it on Associated Party Details Page$")
+    public void iUpdateAssociatedInformationAboutOccupationDetailsAndRememberItOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.updateOccupationField();
         associatedPartyDetailsPage.clickSaveAssociatedPartyInformationButton();
@@ -1557,6 +1571,12 @@ public class BackOfficeStepDefs {
     public void iAssertThatRememberedAssociatedPartyIsNotPresentOnAssociatedPartiesPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartiesPage.isRememberedAssociatedPartyPresent()).isFalse();
+    }
+
+    @Then("I assert that remembered comment is present on Audit Log list on Customer Details Page")
+    public void iAssertThatRememberedCommentIsPresentOnAuditLogListOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        assertThat(customerDetailsPage.isCommentValuePresentOnPage()).isTrue();
     }
 
     @When("I get Case Name on Case Details Page")

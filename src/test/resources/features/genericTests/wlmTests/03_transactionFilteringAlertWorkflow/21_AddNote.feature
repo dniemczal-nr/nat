@@ -1,8 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="21_AddNote" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @21_AddNote
 @TESTAUTOAI-628
 
@@ -11,7 +13,7 @@ Feature: WLM - TF - 021 - Alert - Add Note
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Add Note to TL Alert action
+  Scenario Outline: Add Note to TF Alert action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -20,8 +22,8 @@ Feature: WLM - TF - 021 - Alert - Add Note
       | Type/Sub-Type   | Transaction Filtering |
       | Active/Inactive | Active                |
     And I select the first not locked alert on All Alerts Page
-    And I navigate to "Notes" tab on WLM SL Alert Details Page
-    And I add a note on WLM Batch Alert Details Page
+    And I navigate to "Notes" tab on TF Alert Details Page
+    And I add a note on Alert Details Page
     Then I assert that new Note is created on Alert Details Page
 
     Examples:

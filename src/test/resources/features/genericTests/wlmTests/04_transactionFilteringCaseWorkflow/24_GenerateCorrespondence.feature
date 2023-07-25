@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@24_GenerateCorrespondence" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @24_GenerateCorrespondence
@@ -18,7 +19,7 @@ Feature: WLM - TF - 024 - Case - Generate Correspondence
     And I create a new WLM case with following data and save
       | field             | value                 |
       | Name              | Create Case Test      |
-      | Description       | Beast Create Case     |
+      | Description       | Test Create Case     |
       | Type/Sub-Type     | Transaction Filtering |
       | Organization Unit | Group                 |
     Then I see successfully created Case on case Details Page

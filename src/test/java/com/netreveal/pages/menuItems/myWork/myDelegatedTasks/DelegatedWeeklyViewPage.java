@@ -34,10 +34,9 @@ public class DelegatedWeeklyViewPage extends CommonNetRevealPage<DelegatedWeekly
     public void createNewTask() {
         String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
         String output = today.substring(0, 1).toUpperCase() + today.substring(1);
-        System.out.println(output);
         String newTaskButton = "//span[contains(@id,'TaskCreateNew')][contains(@id,'" + output + "')]";
         waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath(newTaskButton)));
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -54,7 +53,6 @@ public class DelegatedWeeklyViewPage extends CommonNetRevealPage<DelegatedWeekly
     public boolean isNewTaskPresent() throws InterruptedException {
         String today = java.time.LocalDateTime.now().getDayOfWeek().toString().toLowerCase();
         String output = today.substring(0, 1).toUpperCase() + today.substring(1);
-        System.out.println(output);
         String todayNextButton = "//form[contains(@onsubmit,'" + output + "')]//span[contains(@class,'chevron-right')]";
         String path = "//td[contains(@class,'Task')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";

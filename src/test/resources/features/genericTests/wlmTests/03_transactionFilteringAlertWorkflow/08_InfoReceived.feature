@@ -1,8 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@07_RequestTransactionInformation" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @08_InformationReceived
 
 Feature: WLM - TF - 008 - Alert - Transaction Information is received
@@ -21,10 +23,10 @@ Feature: WLM - TF - 008 - Alert - Transaction Information is received
       | Active/Inactive | Active                |
       | Status          | Pending                   |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Information Received" on WLM Alert Details Page
+    And I select key action "Information Received" on Alert Details Page
 #    error message on NR page "report could not be generated"
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
-    And I send Email Report on Email Report page
+    And I send Email Report filling in data "Manually" on Email Report page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 
     Examples:

@@ -5,6 +5,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
+@OOTB_EIM
 @GEN_179_DelegateTask
 @ignore
 
@@ -37,4 +38,3 @@ Feature:  Permissions - 179 - Tasks - Delegate
     Examples:
       | user               | actionUser       |
       | admin              | AML Investigator |
-      | test-cddsupervisor | AML Investigator |

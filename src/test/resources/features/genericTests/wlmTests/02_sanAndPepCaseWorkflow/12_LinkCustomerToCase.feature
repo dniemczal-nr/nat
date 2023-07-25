@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@12_LinkCustomerToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @12_LinkCustomerToCase
@@ -33,7 +34,7 @@ Feature: WLM - S&P - 012 - Case - Link Customer to Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To existing Case on Customers Page (Mass Action)
@@ -50,14 +51,15 @@ Feature: WLM - S&P - 012 - Case - Link Customer to Case
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field         | value           |
-      | Type/Sub-Type | Sanctions & PEP |
-      | Date From     | 01/05/2009      |
+      | field         | value               |
+      | Type/Sub-Type | Sanctions & PEP     |
+      | Date From     | 01/05/2009          |
+      | Status        | Under Investigation |
     And I store first available Case Name on All Cases Page
     And I select the first available case on All Cases Page
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To current Case on Customers Page (Mass Action)
@@ -73,7 +75,7 @@ Feature: WLM - S&P - 012 - Case - Link Customer to Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To new Case on Customers Page (Mass Action)

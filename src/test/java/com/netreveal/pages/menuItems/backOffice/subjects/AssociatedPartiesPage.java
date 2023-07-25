@@ -121,7 +121,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void fillRequiredField() {
         waits.waitForElementVisibility(newAssociatedPartyHeader);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         associatedPartyLastNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -158,7 +158,6 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     public void getFirstAssociatedPartyName() {
         waits.waitForElementVisibility(firstAssociatedParty);
         scenarioDataContainer.putValue("associatedPartyName", firstAssociatedParty.getText());
-        System.out.println(firstAssociatedParty.getText());
     }
 
     public void chooseFirstAssociatedPartyCheckbox() {
@@ -179,11 +178,13 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        dueDate.click();
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -194,11 +195,13 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(createCaseNameField);
-        createCaseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        createCaseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
         clickContinue();
+        dueDate.click();
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
         clickSave();
     }

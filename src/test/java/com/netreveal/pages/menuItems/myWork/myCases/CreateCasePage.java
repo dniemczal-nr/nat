@@ -50,9 +50,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementVisibility(description);
         description.sendKeys(createCase.getDescription());
         waits.waitForElementVisibility(domainType);
-        utils.selectElementByVisibleText(domainType, createCase.getDomainType());
+        utils.chooseValueFromSelectDropdown(domainType, createCase.getDomainType());
         waits.waitForElementVisibility(orgUnit);
-        utils.selectElementByVisibleText(orgUnit, createCase.getOrgUnit());
+        utils.chooseValueFromSelectDropdown(orgUnit, createCase.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -63,13 +63,13 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementVisibility(description);
         description.sendKeys(createCase.getDescription());
         waits.waitForElementVisibility(domainType);
-        utils.selectElementByVisibleText(domainType, createCase.getDomainType());
+        utils.chooseValueFromSelectDropdown(domainType, createCase.getDomainType());
         waits.waitForElementVisibility(orgUnit);
-        utils.selectElementByVisibleText(orgUnit, createCase.getOrgUnit());
+        utils.chooseValueFromSelectDropdown(orgUnit, createCase.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
-        waits.waitForElementToBeClickableAndClick(dueDate);
         waits.waitForElementVisibility(riskDropdown);
-        utils.selectElementByVisibleText(riskDropdown, "High");
+        utils.chooseValueFromSelectDropdown(riskDropdown, "High");
+        waits.waitForElementToBeClickableAndClick(dueDate);
         int i = 0;
         while (i < 5) {
             try {
@@ -92,7 +92,6 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementVisibility(dueDate);
         waits.waitForElementToBeClickableAndClick(dueDate);
-        waits.waitForElementVisibility(todayButton);
         waits.waitForElementToBeClickableAndClick(todayButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }

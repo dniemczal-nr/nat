@@ -65,7 +65,7 @@ public class SentItemsPage extends CommonNetRevealPage<SentItemsPage> {
 
     public void fillNotificationMessage() {
         waits.waitForElementVisibility(notificationMessageField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         notificationMessageField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }

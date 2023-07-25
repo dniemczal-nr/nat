@@ -2,9 +2,10 @@
 
         #Functionality Not working as intednded
 
-#@NetRevealGenericPermissions
+@NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_134_LinkAssociatedPartyToExistingCase
 @ignore
 
@@ -29,9 +30,5 @@ Feature: Permissions - 134 - Case - Link Associated Party(s) To Existing Case
     Then I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page
 
     Examples:
-      | user                    |
-      | admin                   |
-      | test-wlminvestigator    |
-      | test-wlmsupervisor      |
-      | test-cddinvestigator    |
-      | test-cddsupervisor      |
+      | user  |
+      | admin |

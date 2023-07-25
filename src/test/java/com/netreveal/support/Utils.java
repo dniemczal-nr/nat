@@ -10,7 +10,11 @@ import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
@@ -21,6 +25,7 @@ import java.nio.file.Path;
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 import javax.jms.*;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -169,6 +174,20 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public Map<String, String> convertListOfMapsIntoMap(List<Map<String, String>> listOfMaps) {
+        return listOfMaps
+                .stream()
+                .collect(Collectors.toMap(listEntry -> listEntry.get("field"), listEntry -> listEntry.get("value")));
+    }
+
+    public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
+        if (map1.size() != map2.size()) {
+            return false;
+        }
+        return map1.entrySet().stream()
+                .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
+    }
+
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
@@ -290,6 +309,51 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public static void dropFileInDragAndDropField(File filePath, WebElement dragAndDropField, int offsetX,
+                                                  int offsetY) {
+        if (!filePath.exists()) {
+            throw new WebDriverException("File not found: " + filePath);
+        }
+
+        RemoteWebElement target = (RemoteWebElement) dragAndDropField;
+        WebDriver driver = target.getWrappedDriver();
+        JavascriptExecutor jse = (JavascriptExecutor) driver;
+        WebDriverWait wait = new WebDriverWait(driver, 30);
+
+        String jsDropFile =
+                "var target = arguments[0],"
+                        + " offsetX = arguments[1],"
+                        + " offsetY = arguments[2],"
+                        + " document = target.ownerDocument || document,"
+                        + " window = document.defaultView || window;"
+                        + ""
+                        + "var input = document.createElement('INPUT');"
+                        + "input.type = 'file';"
+                        + "input.style.display = 'none';"
+                        + "input.onchange = function () {"
+                        + " var rect = target.getBoundingClientRect(),"
+                        + " x = rect.left + (offsetX || (rect.width >> 1)),"
+                        + " y = rect.top + (offsetY || (rect.height >> 1)),"
+                        + " dataTransfer = { files: this.files };"
+                        + ""
+                        + " ['dragenter', 'dragover', 'drop'].forEach(function (name) {"
+                        + " var evt = document.createEvent('MouseEvent');"
+                        + " evt.initMouseEvent(name, !0, !0, window, 0, 0, 0, x, y, !1, !1, !1, !1, 0, null);"
+                        + " evt.dataTransfer = dataTransfer;"
+                        + " target.dispatchEvent(evt);"
+                        + " });"
+                        + ""
+                        + " setTimeout(function () { document.body.removeChild(input); }, 25);"
+                        + "};"
+                        + "document.body.appendChild(input);"
+                        + "return input;";
+
+        RemoteWebElement input = (RemoteWebElement) jse.executeScript(jsDropFile, target, offsetX, offsetY);
+        input.setFileDetector(new LocalFileDetector());
+        input.sendKeys(filePath.getAbsolutePath().replace("\\", "/"));
+        wait.until(ExpectedConditions.stalenessOf(input));
+    }
+
     public boolean isElementPresent(By by) {
         return (driver.findElements(by).size() != 0);
     }
@@ -350,9 +414,59 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    public void selectElementByVisibleText(WebElement elementDropdown, String value) {
+    public void chooseValueFromSelectDropdown(WebElement elementDropdown, String value) {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
+    }
+
+    public boolean isValueAvailableOnSelectDropdown(WebElement elementDropdown, String value) {
+        Select dropdown = new Select(elementDropdown);
+        try {
+            dropdown.selectByVisibleText(value);
+            return true;
+        } catch (NoSuchElementException ex) {
+            return false;
+        }
+    }
+
+    public void filterResultsByColumnAndValue(String columnName, String filterValue) {
+        waitForTableProcessingToFinish();
+        WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+        filter.clear();
+        filter.sendKeys(filterValue + Keys.ENTER);
+        waitForTableProcessingToFinish();
+    }
+
+    public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
+        waits.waitForElementToBeClickableAndClick(dropdownElement);
+        String resultChildPath = "//ul[contains(@class,'result')]/li";
+        waits.waitForElementToBeClickable(By.xpath(resultChildPath));
+        List<WebElement> elementsToChoose = driver
+                .findElements(By.xpath(resultChildPath));
+        Iterator<WebElement> iterator = elementsToChoose.iterator();
+        while (iterator.hasNext()) {
+            WebElement webElement = iterator.next();
+            if (webElement.getText().equals(value)) {
+                webElement.click();
+                break;
+            }
+        }
+    }
+
+    public void chooseValueFromAnyDropdown(WebElement dropdownElement, By byElement) {
+        waits.waitForElementToBeClickableAndClick(dropdownElement);
+        waits.waitForElementToBeClickableAndClick(byElement);
+    }
+
+    public void chooseValueFromAnyDropdown(WebElement dropdownElement, WebElement elementToChoose) {
+        waits.waitForElementToBeClickableAndClick(dropdownElement);
+        waits.waitForElementToBeClickableAndClick(elementToChoose);
+    }
+
+    public void clickElementUntilIsPresented(WebElement webElement, WebElement loopStopIndicator) {
+        while (isElementPresent(webElement) && !isElementPresent(loopStopIndicator)) {
+            waits.waitForElementToBeClickableAndClick(webElement);
+        }
     }
 
     private List<Integer> splitDate(String date) {
@@ -487,5 +601,61 @@ public class Utils extends BasePage<Utils> {
         }
         Assert.fail(String.format("Configuration parameter with name %1$s was not found", configParameterName));
         return String.format("Configuration parameter with name %1$s was not found", configParameterName);
+    }
+
+    public String getUserPeersBeginning(String user) {
+        String peersNameBegining = "";
+        switch (user) {
+            case "admin":
+                peersNameBegining = "";
+                break;
+            case "test_master_1l_investigator":
+                peersNameBegining = "1L Investigator";
+                break;
+            case "test_master_2l_compliance":
+                peersNameBegining = "2L Compliance";
+                break;
+            default:
+                break;
+        }
+        return peersNameBegining;
+    }
+
+    public String getUserSystemName(String user) {
+        switch (user) {
+            case "admin":
+                user = "System User";
+                break;
+            case "test_master_1l_investigator":
+                user = "1L Investigator - MASTER";
+                break;
+            case "test_master_2l_compliance":
+                user = "2L Compliance - MASTER";
+                break;
+            default:
+                break;
+        }
+        return user;
+    }
+
+    public void fillTextField(WebElement field, String text) {
+        if (!text.isEmpty()) {
+            field.clear();
+            try {
+                field.click();
+            } catch (WebDriverException e) {
+                System.out.println(field + " is not clickable");
+            }
+            field.sendKeys(text);
+        }
+    }
+
+    public void waitForTableProcessingToFinish() {
+        String tableProcessing = ".//div[contains(@class, 'dataTables_processing')]";
+        try {
+            waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
+            waits.waitForElementInvisibility(By.xpath(tableProcessing));
+        } catch (Exception ignored) {
+        }
     }
 }

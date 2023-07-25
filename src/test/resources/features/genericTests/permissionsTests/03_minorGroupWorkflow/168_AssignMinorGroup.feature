@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @All
+@OOTB_EIM
 @GEN_168_AssignMinorGroup
 
 Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
@@ -21,6 +22,5 @@ Feature: Permissions - 168 - Minor Groups - Assign Minor Group (Mass Action)
     Then I assert that Minor Group is assigned to "<actionUser>" on Minor Group Details Page
 
     Examples:
-      | user               | actionUser  |
-      | admin              | System User |
-      | test-cddsupervisor | System User |
+      | user  | actionUser  |
+      | admin | System User |

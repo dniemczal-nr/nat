@@ -3,6 +3,7 @@ package com.netreveal.support;
 import com.frameworkium.core.ui.pages.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -69,6 +70,17 @@ public class Waits extends BasePage<Waits> {
                 .until(ExpectedConditions.elementToBeClickable(locator));
     }
 
+    public boolean isElementClickableUntilTimeout(WebElement locator, int timeout) {
+        try {
+            new WebDriverWait(driver, timeout)
+                    .until(ExpectedConditions.elementToBeClickable(locator));
+            return true;
+        } catch (TimeoutException e) {
+            logger.info("Waiting for element to be clickable - TIMEOUT");
+            return false;
+        }
+    }
+
     public void waitForElementToBeClickableAndClick(WebElement locator) {
         new WebDriverWait(driver, 30)
                 .until(ExpectedConditions.elementToBeClickable(locator));
@@ -104,7 +116,7 @@ public class Waits extends BasePage<Waits> {
             return new WebDriverWait(driver, 30).until(ExpectedConditions.presenceOfElementLocated(locator));
         } catch (Exception e) {
             if (e instanceof NoSuchElementException) {
-                throw new NoSuchElementException("[BEAST can't locate the element: " + locator.toString()
+                throw new NoSuchElementException("[Test can't locate the element: " + locator.toString()
                         + "]/n " + e.getMessage());
             } else {
                 throw e;
@@ -117,7 +129,7 @@ public class Waits extends BasePage<Waits> {
             return new WebDriverWait(driver, timeOut).until(ExpectedConditions.presenceOfElementLocated(locator));
         } catch (Exception e) {
             if (e instanceof NoSuchElementException) {
-                throw new NoSuchElementException("[BEAST can't locate the element: " + locator.toString() + "]/n "
+                throw new NoSuchElementException("[Test can't locate the element: " + locator.toString() + "]/n "
                         + e.getMessage());
             } else {
                 throw e;

@@ -109,16 +109,34 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     }
 
     public boolean isMenuItemPresent(String menuOption) {
-        List<String> menuPath = new ArrayList<>(Arrays.asList(menuOption.split("->")));
-        Deque<String> stack = new ArrayDeque<>(menuPath);
-        String parentText = stack.pop();
-        String lastElementXpath = "//nav//li[contains(.,\'" + parentText + "\')]";
-        By parentPath = By.xpath(lastElementXpath);
-        if (!utils.isElementPresent(parentPath)) {
-            return false;
+        List<String> extractedMenuItemLevels = new ArrayList<>(Arrays.asList(menuOption.split("->")));
+        Deque<String> stackOfMenuLevels = new ArrayDeque<>(extractedMenuItemLevels);
+        String popValue = stackOfMenuLevels.pop();
+        String lowestStackLevelXpath = "//nav//a[text()='" + popValue + "']//parent::li"
+                + " | //nav//span[text()='" + popValue + "']//parent::li";
+        By lowestStackLevel = By.xpath(lowestStackLevelXpath);
+        boolean isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel)
+                ? driver.findElement(lowestStackLevel).isDisplayed() : false;
+
+        while ( !stackOfMenuLevels.isEmpty() && isLowestStackLevelPresent) {
+            WebElement parent = driver.findElement(lowestStackLevel);
+            waits.waitForElementToBeClickableAndClick(parent);
+            popValue = stackOfMenuLevels.pop();
+            lowestStackLevelXpath = "(" + lowestStackLevelXpath + ")//a[text()='" + popValue
+                    + "']//parent::li | " + "(" + lowestStackLevelXpath + ")//span[text()='"
+                    + popValue + "']//parent::li";
+            lowestStackLevel = By.xpath(lowestStackLevelXpath);
+            isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel)
+                    ? driver.findElement(lowestStackLevel).isDisplayed() : false;
+
+            if ( stackOfMenuLevels.isEmpty() ) {
+                return isLowestStackLevelPresent;
+            } else if (isLowestStackLevelPresent) {
+                WebElement child = driver.findElement(lowestStackLevel);
+                waits.waitForElementToBeClickableAndClick(child);
+            }
         }
-        WebElement parent = driver.findElement(parentPath);
-        return findChild(parent, stack);
+        return isLowestStackLevelPresent;
     }
 
     private boolean findChild(WebElement currentElement, Deque<String> stack) {
@@ -144,7 +162,6 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         for (Map<String, String> aList : list) {
             String menuItem = aList.get("menuItem");
             String status = aList.get("status");
-            System.out.println("checking that: " + menuItem + " is: " + status);
             if (status.toLowerCase().equals("visible")) {
                 if (!isMenuItemPresent(menuItem)) {
                     return false;

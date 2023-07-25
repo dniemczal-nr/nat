@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@33_SendNotification" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @33_SendNotification
@@ -18,7 +19,7 @@ Feature: WLM - S&P - 033 - Case - Send Notification
     And I create a new WLM case with following data and save
       | field             | value             |
       | Name              | Create Case Test  |
-      | Description       | Beast Create Case |
+      | Description       | Create Case |
       | Type/Sub-Type     | Sanctions & PEP   |
       | Organization Unit | Group             |
     Then I see successfully created Case on case Details Page

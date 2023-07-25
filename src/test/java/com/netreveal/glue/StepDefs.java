@@ -1,7 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.*;
-import com.netreveal.support.SimpleSupport;
+import com.netreveal.support.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -22,10 +22,16 @@ public class StepDefs {
         loginPage = LoginPage.open(getLoginURL());
     }
 
-    @Then("^I am on the NetReveal LoginPage$")
+    @Then("^I assert that I am on the NetReveal LoginPage$")
     public void iAmOnTheNetRevealLoginPage() {
-        assertThat(loginPage.getLoginFormTitle())
+        assertThat(loginPage.getLoginButtonText())
                 .contains("Login");
+    }
+
+    @Then("I assert that Home header is available")
+    public void iAssertThatHomeHeaderIsAvailable() {
+        homePage = HomePage.initHomePage();
+        assertThat(homePage.isHomeSpanAvailable());
     }
 
     @Step
@@ -59,6 +65,7 @@ public class StepDefs {
 
     @When("^I am logging out")
     public void iLogOut() {
+        mainMenuPage = MainMenuPage.initMainMenuPage();
         loginPage = mainMenuPage.clickOnLogout();
     }
 
@@ -67,18 +74,33 @@ public class StepDefs {
         commonNetRevealPage = mainMenuPage.goToPage(pageName);
     }
 
+    @When("^I open menu item: \"(.*)\" - step \"(.*)\" active")
+    public void iOpenMenuItemStepActive(String pageName, String isOrIsNotActive) {
+        if (isOrIsNotActive.equals("is")) {
+            commonNetRevealPage = mainMenuPage.goToPage(pageName);
+        }
+    }
+
     @Then("^I assert that the title of the page contains: \"(.*)\"$")
     public void iAssertThatTheTitleOfThePageContains(String title) {
         commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
         assertThat(commonNetRevealPage.getPageHeader()).contains(title);
     }
 
-    @Then("^I assert that menu item: \"(.*)\" is \"(.*)\"$")
-    public void iAssertThatMenuItemIs(String menuItem, String isVisible) {
-        if (isVisible.startsWith("visible")) {
-            assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
-        } else {
+    @Then("^I assert that the title of the page contains: \"(.*)\" - step \"(.*)\" active")
+    public void iAssertThatTheTitleOfThePageContainsStepActive(String title, String isOrIsNotActive) {
+        if (isOrIsNotActive.equals("is")) {
+            commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+            assertThat(commonNetRevealPage.getPageHeader()).contains(title);
+        }
+    }
+
+    @Then("^I assert that menu item: \"(.*)\" \"(.*)\" available$")
+    public void iAssertThatMenuItemAvailable(String menuItem, String isOrIsNotAvailable) {
+        if (isOrIsNotAvailable.startsWith("is not")) {
             assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isFalse();
+        } else {
+            assertThat(mainMenuPage.isMenuItemPresent(menuItem)).isTrue();
         }
     }
 

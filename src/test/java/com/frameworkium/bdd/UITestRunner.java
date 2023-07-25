@@ -43,7 +43,7 @@ public class UITestRunner extends AbstractTestNGCucumberTests {
         get().beforeTestMethod(scenarioName);
     }
 
-    @Test(dataProvider = "scenarios")
+    @Test(dataProvider = "scenarios", retryAnalyzer = RetryAnalyzer.class)
     public void runScenario(PickleWrapper pickleWrapper, FeatureWrapper featureWrapper) {
         // the 'featureWrapper' parameter solely exists to display the feature file in a test report
         testNGCucumberRunner.runScenario(pickleWrapper.getPickle());

@@ -1,9 +1,64 @@
 package com.netreveal.pages.menuItems.administration.authentication;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
+    @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]")
+    private WebElement groupsTable;
+
+    @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]//tbody")
+    private WebElement groupsTableBody;
+
+    @FindBy(xpath = "//input[contains(@id, 'GroupName')]")
+    private WebElement groupNameTextbox;
+
+    @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]/tbody/tr[1]/td[contains(@class, 'NAME')]/a")
+    private WebElement firstGroupNameOnGroupsList;
+
+    @FindBy(xpath = "//span[text()='Disable']")
+    private WebElement disableButton;
+
     public static GroupsPage initGroupsPage() {
         return new GroupsPage().get();
+    }
+
+    public WebElement getDisableButton() {
+        return disableButton;
+    }
+
+    public void selectGroupWithName(String groupName) {
+        groupsTable.findElement(By.xpath("//td[contains(@class, 'NAME')]/a[text()='" + groupName
+                + "']")).click();
+    }
+
+    public void waitForDisableButtonToBeClickable() {
+        waits.waitForElementToBeClickable(disableButton);
+    }
+
+    public void searchGroupWithName(String groupName) {
+        utils.waitForTableProcessingToFinish();
+        waits.waitForElementToBeClickable(groupNameTextbox);
+        groupNameTextbox.clear();
+        utils.fillTextField(groupNameTextbox, groupName);
+        utils.waitForTableProcessingToFinish();
+    }
+
+    public boolean doesGroupExistOnPage(String groupName) {
+        waits.waitForProcessingToFinish(processingTable);
+        String xpath = "//td[contains(@class,'NAME')]//a[ contains(text(),'" + groupName + "')]";
+        return utils.isElementPresent(By.xpath(xpath));
+    }
+
+    public String logProblemWithGroup(String groupName) {
+        logger.warn("{}", "There is a problem with group: " + groupName);
+        return "There is a problem with group: " + groupName;
+    }
+
+    public String logSuccessfulGroupSearch(String groupName) {
+        logger.info("SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED");
+        return "SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED";
     }
 }

@@ -74,7 +74,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
 
     public void createNewOverdueTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -167,7 +167,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     public void updateTaskDescription() {
         waits.waitForElementVisibility(editableDescriptionField);
         editableDescriptionField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         editableDescriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateTaskButton);
@@ -195,7 +195,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     public void createANewOverdueTaskIfThereIsNoOverdueTaskAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementToBeClickableAndClick(saveButton);
@@ -205,7 +205,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     public void createANewOverdueTaskIfThereIsNoOverdueTaskAssignedToUserAdded(String user) {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementToBeClickableAndClick(saveButton);
@@ -215,7 +215,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
                 waits.waitForElementVisibility(overdueTaskSection);
                 if (!utils.isElementPresent(By.xpath(userPath))) {
                     waits.waitForElementToBeClickableAndClick(newTaskButton);
-                    String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+                    String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
                     descriptionField.sendKeys(uniqueText);
                     scenarioDataContainer.putValue("sampleText", uniqueText);
                     waits.waitForElementToBeClickableAndClick(saveButton);

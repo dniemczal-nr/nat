@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_071_AddDocument
 
 Feature: Permissions - 071 - Case - Add Document
@@ -14,6 +15,9 @@ Feature: Permissions - 071 - Case - Add Document
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
     And I select the first not locked Case on All Cases Page
     And I navigate to "Content" tab on Case Details Page
     And I navigate to "Attached Files" Tab in Content Tab on Case Details Page

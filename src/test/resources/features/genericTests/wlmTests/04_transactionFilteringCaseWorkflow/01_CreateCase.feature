@@ -1,35 +1,49 @@
 #mvn clean verify -Dcucumber.filter.tags="01_CreateCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @01_CreateCase
 @TESTAUTOAI-629
 
-Feature: WLM - TF - 001 - Alert - Link Alert to a New case action
+Feature: WLM - TF - 001 - Case - Create Case
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Specified user can link alert to current reopened case
-    When I log into NetReveal as "<user>""
+  Scenario Outline: Checking if user can create case from "Create Case" menu item
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
-    And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                 |
-      | Type/Sub-Type   | Transaction Filtering |
-      | Date From       | 01/01/2000            |
-      | Active/Inactive | Active                |
-      | Status          | Reopened              |
-    And I select the first not locked alert on All Alerts Page
-    Then I assert that Alert status is "Reopened" on Alert Details Page
-    When I select key action "Link to New Case" on WLM Details Page
-    And I enter the comment on Action Comment Section and choosing checkbox "On RCA List" on Alert Details Page
-    And I create a new WLM case and fill the Case Details Pages with following data and save:
-      | field       | value              |
-      | Name        | NewCaseName        |
-      | Description | NewCaseDescription |
-    Then I assert that Workflow completion success message is visible on Confirmation page
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create WLM case with following data and save:
+      | field             | value                 |
+      | Name              | Create TF Case Test   |
+      | Description       | Test Create TF Case  |
+      | Type/Sub-Type     | Transaction Filtering |
+      | Organization Unit | Group                 |
+    Then I see successfully created Case on case Details Page
+    And I assert that Case status is "Under Investigation" on Case Details Page
+    And I assert that Workflow completion success message is visible on Confirmation page
+
+    Examples:
+      | user  |
+      | admin |
+
+  Scenario Outline: Checking if user can create case from My Cases page
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "My Work->My Cases->My Active Cases"
+    And I click create case button on My Cases page
+    And I create WLM case with following data and save:
+      | field             | value                 |
+      | Name              | Create TF Case Test   |
+      | Description       | Test Create TF Case  |
+      | Type/Sub-Type     | Transaction Filtering |
+      | Organization Unit | Group                 |
+    Then I see successfully created Case on case Details Page
+    And I assert that Case status is "Under Investigation" on Case Details Page
+    And I assert that WLM Case Reason value is: "Further Investigation on Case"
 
     Examples:
       | user  |

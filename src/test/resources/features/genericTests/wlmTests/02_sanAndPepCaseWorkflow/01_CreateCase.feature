@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_WlmCreateCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @01_WlmCreateCase
@@ -17,7 +18,7 @@ Feature: WLM - S&P - 001 - Case - Create Case
     And I create WLM case with following data and save:
       | field             | value                 |
       | Name              | Create WLM Case Test  |
-      | Description       | Beast Create Case WLM |
+      | Description       | Create Case WLM |
       | Type/Sub-Type     | WLM                   |
       | Organization Unit | Group                 |
     Then I see successfully created Case on case Details Page
@@ -36,7 +37,7 @@ Feature: WLM - S&P - 001 - Case - Create Case
     And I create WLM case with following data and save:
       | field             | value                 |
       | Name              | Create WLM Case Test  |
-      | Description       | Beast Create Case WLM |
+      | Description       | Create Case WLM |
       | Type/Sub-Type     | WLM                   |
       | Organization Unit | Group                 |
     Then I see successfully created Case on case Details Page
@@ -59,7 +60,7 @@ Feature: WLM - S&P - 001 - Case - Create Case
 #    And I create WLM case with following data and save:
 #      | field             | value                                 |
 #      | Name              | Create WLM Case Test on Alert Details |
-#      | Description       | Beast Create Case on Alert Details    |
+#      | Description       | Create Case on Alert Details    |
 #      | Type/Sub-Type     | WLM                                   |
 #      | Organization Unit | Group                                 |
 #    Then I see successfully created Case on case Details Page

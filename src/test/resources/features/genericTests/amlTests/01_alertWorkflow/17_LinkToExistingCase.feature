@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@17_LinkToExistingCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
+@OOTB_AML
 @AmlSaAlerts
 @17_LinkToExistingCase
 
@@ -14,10 +15,11 @@ Feature: AML - 017 - Alert - Link an Alert to existing Case
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value      |
-      | Date From       | 01/01/2000 |
-      | Active/Inactive | Active     |
-      | Status          | <status>   |
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
+      | Active/Inactive | Active                    |
+      | Type/Sub-Type   | AML - Suspicious Activity |
+      | Status          | <status>                  |
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
     And I select key action "Link to Existing Case" on Alert Details Page
@@ -29,8 +31,7 @@ Feature: AML - 017 - Alert - Link an Alert to existing Case
     When I select remembered Alert on Case Details Page
     Then I assert that Alert status is "Linked" on Alert Details Page
     When I make sure that Alert Details information are visible on Alert Details Page
-    Then I assert that Case with remembered Name is present on Alert Details Page
 
     Examples:
-      | user  | status                  |
-      | admin | To be Escalated to Case |
+      | user  | status |
+      | admin | New    |

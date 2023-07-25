@@ -27,13 +27,14 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
-    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
+    private TestDataHandler testDataHandler = new TestDataHandler();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {
@@ -547,6 +548,25 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I enter unique value including: \"([^\"]*)\" to text field: \"([^\"]*)\"$")
+    public void iEnterUniqueValueIncludingToTextField(String value, String fieldName) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_TEXT_FIELD"), fieldName);
+        WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].value='"
+                + utils.getOrConvertValue(utils.getTextWithUniqueTimestamp(value))
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                + "';", element);
+    }
+
+    @When("^I click popup field by id: \"([^\"]*)\"")
+    public void iClickPopUpFieldById(String fieldId) {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_LINK_CONTAINING_ID"), fieldId);
+        waits.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+    }
+
     @When("^I click button with label: \"([^\"]*)\" in popup section$")
     public void iClickButtonWithLabelinPopup(String label) throws Throwable {
         WebElement section = utils.getPopupSectionByName("");
@@ -870,6 +890,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TAB"), label);
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(label);
+    }
+
+    @Then("^I see success notification")
+    public void iSeeSuccessNotification() {
+        String path = "//div[contains(@class, 'notification success')]";
+        assertWithMessage("ERROR: Success notification is not visible")
+                .that(utils.isElementPresent(By.xpath(path))).isTrue();
     }
 
     @Then("^I see section with name: \"([^\"]*)\"$")
@@ -1293,7 +1320,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see warning containing message: \"([^\"]*)\"$")
     public void iSeeWarningContainingMessage(String warningMessage) {
-        String xpath = ".//div[@class='warning'] | .//span[@class='validationError']";
+        String xpath = ".//div[@class='warning'] | .//span[@class='validationError'] "
+                + "| .//p[contains(@id,'notification')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(warningMessage);
     }
@@ -2158,8 +2186,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
-    @When("^I click on select check box in row: \"(.*)\" in table id: \"(.*)\"$")
-    public void iClickOnSelectRowCheckBoXInRowInTableId(String rowNumber, String tableId) throws Throwable {
+    @When("^I click on select checkbox in row: \"(.*)\" in table id: \"(.*)\"$")
+    public void iClickOnSelectCheckboxInRowInTableId(String rowNumber, String tableId) throws Throwable {
         String xpath = ".//table[@id='" + tableId + "']/tbody/tr[" + rowNumber + "]";
         WebElement tablepath = driver.findElement(By.xpath(xpath));
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", tablepath);
@@ -2223,7 +2251,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         DateFormat dateformat = new SimpleDateFormat("MM/dd/yyyy");
         Date date = new Date();
         String date1 = dateformat.format(date);
-        System.out.println(date1);
         for (WebElement d : datetext) {
             if (d.getText().contains(date1)) {
                 assertThat(d.getText().contains(date1)).isTrue();
@@ -2273,7 +2300,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I see values: \"([^\"]*)\" in field: \"([^\"]*)\"$")
-    public void iSeeValuesInFieldWithLabel(String value, String fieldName) throws Throwable {
+    public void iSeeValuesInField(String value, String fieldName) throws Throwable {
         String xpath = ".//td[@class='"
                 + fieldName + "' and text()='" + value + "'] | .//td[contains(text(),'" + value + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -2295,7 +2322,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I clear field Alert Identifier$")
-    public void iClearFieldAlertidentifier() throws Throwable {
+    public void iClearFieldAlertIdentifier() throws Throwable {
         By elementXpath = By.xpath("//input[@title='Alert Identifier']");
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath).click();
@@ -2306,7 +2333,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I click on Alert button on Summary Page$")
-    public void iClickOnSummaryAlert() throws Throwable {
+    public void iClickOnAlertButtonOnSummaryPage() throws Throwable {
         By elementXpath =
                 By.xpath("(//div[contains(concat('',normalize-space(@id),' '),'outerSectionAMLCUST')]//a)[2]");
         waits.waitForElementToBeClickableAndClick(elementXpath);
@@ -2337,7 +2364,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("I \"(.*)\" link with title: \"(.*)\"$")
-    public void iLinkWithTitle(String title, String fieldText ) {
+    public void iLinkWithTitle(String title, String fieldText) {
         if (fieldText.equals("see")) {
             By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
             waits.waitForElementVisibility(elementXpath);
@@ -2349,16 +2376,28 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("I click link with title: \"(.*)\"$")
+    public void iLinkClickWithTitle(String title) {
+        By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {
         String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
-                        + text.replaceAll("\\s+","") + "')]";
+                + text.replaceAll("\\s+", "") + "')]";
         boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
         if (isSectionOpened) {
             String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
-                    + text.replaceAll("\\s+","") + "')]";
+                    + text.replaceAll("\\s+", "") + "')]";
             driver.findElement(By.xpath(collapsed)).click();
         }
+    }
+
+    @Then("^I assert that button with label \"(.*)\" is present on Common NetReveal screen$")
+    public void iAssertThatButtonWithLabelIsPresentOnCommonNetRevealScreen(String label) {
+        By xpath = By.xpath("//span[text()='" + label + "']");
+        assertThat(utils.isElementPresent(xpath)).isTrue();
     }
 
     @When("^I select first checkbox on Outcome And Reason for SAN and PEP$")

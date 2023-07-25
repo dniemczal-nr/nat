@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@28_RemoveDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @28_RemoveDocument
@@ -18,7 +19,7 @@ Feature: WLM - TF - 028 - Case - Remove Document from Case
     And I create a new WLM case with following data and save
       | field             | value                 |
       | Name              | Create Case Test      |
-      | Description       | Beast Create Case     |
+      | Description       | Test Create Case     |
       | Type/Sub-Type     | Transaction Filtering |
       | Organization Unit | Group                 |
     Then I see successfully created Case on case Details Page

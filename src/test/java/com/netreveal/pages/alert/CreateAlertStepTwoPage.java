@@ -28,6 +28,8 @@ public class CreateAlertStepTwoPage extends CommonNetRevealPage<CreateAlertStepT
     }
 
     public void fillDueDate() {
+        dueDate.click();
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
     }
 }

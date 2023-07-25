@@ -3,7 +3,7 @@ package com.netreveal.glue;
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.TestFilesSupplier;
+import com.netreveal.support.TestDataHandler;
 import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
@@ -22,7 +22,7 @@ public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
-    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
+    private TestDataHandler testDataHandler = new TestDataHandler();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
@@ -40,8 +40,14 @@ public class CaseStepDefs {
     @Then("^I enter the comment on Action Comment Section on Case Details Page$")
     public void iEnterTheCommentOnActionCommentSectionOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.fillCommentField();
+        caseDetailsPage.fillCommentFieldWithDefaultText();
         caseDetailsPage.clickSave();
+    }
+
+    @Then("I assert that first alert in Current Alerts tab has status {string} on Case Details Page")
+    public void iAssertThatFirstAlertInCurrentAlertsTabHasStatusOnCaseDetailsPage(String status) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status)).isTrue();
     }
 
     @When("I continue action choosing reason {string} on Case Details Page")
@@ -225,7 +231,7 @@ public class CaseStepDefs {
     }
 
     @When("^I click link Another Transaction to the Case in Transactions tab on Transactions Page$")
-    public void iLinkAnotherTransactionToTheCaseInTransactionsTabOnTransactionsPage() {
+    public void iClickLinkAnotherTransactionToTheCaseInTransactionsTabOnTransactionsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickLinkTransactionToCaseArrow();
     }
@@ -499,6 +505,18 @@ public class CaseStepDefs {
         caseDetailsPage.findCaseById("%C%");
         caseDetailsPage.getFirstCaseNameAvailableToSelect();
         caseDetailsPage.selectFirstCase();
+        int counter = 0;
+        while (caseDetailsPage.isEntityLockedNotificationPresent() && counter < 5) {
+            caseDetailsPage.selectAnotherCaseThanRememberedOneAndSaveItsName();
+            counter++;
+        }
+        if (caseDetailsPage.isEntityLockedNotificationPresent()) {
+            try {
+                caseDetailsPage.logThatEntityIsLocked();
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
     @Then("^I assert that remembered Case is present on Case Details Page$")
@@ -644,8 +662,8 @@ public class CaseStepDefs {
         caseDetailsPage.clickSend();
     }
 
-    @When("^I attach document if there is no documents attached on Case Details Page$")
-    public void iAttachDocumentIfThereIsNoDocumentsAttachedOnCaseDetailsPage() {
+    @When("^I attach document if there is no document attached on Case Details Page$")
+    public void iAttachDocumentIfThereIsNoDocumentAttachedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.attachDocumentIfThereIsNoDocumentsAdded();
     }
@@ -682,8 +700,15 @@ public class CaseStepDefs {
         caseDetailsPage.clickSearch();
         caseDetailsPage.selectFirstNotLockedAlert();
         caseDetailsPage.selectReason("Doubt Present");
-        caseDetailsPage.fillCommentField();
+        caseDetailsPage.fillCommentFieldWithDefaultText();
         caseDetailsPage.clickSave();
+    }
+
+    @When("I link Alert to current Case in Related Alerts tab on Case Details Page")
+    public void iLinkAlertToCurrentCaseInRelatedAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillStatusFilter("New");
+        caseDetailsPage.selectFirstAvailableAlertInRelatedAlertTab();
     }
 
     @Then("I assert that Case Reason value is: \"(.*)\"$")
@@ -754,12 +779,12 @@ public class CaseStepDefs {
 
     @When("I create test file {string} in deafult test files directory")
     public void iCreateTestFileInDefaultTestFilesDirectory(String fileName) {
-        testFilesSupplier.createNewFile(Config.getBeastTestFilesFolderPath(), fileName, "t");
+        testDataHandler.createNewFile(Config.getTestDataAcquisitionFolderPath(), fileName, "t");
     }
 
     @Then("I remove test file from default test files directory")
     public void iRemoveTestFileFromDefaultTestFilesDirectory(String fileName) {
-        testFilesSupplier.removeFileFromLocalDirectory(Config.getBeastTestFilesFolderPath(), fileName);
+        testDataHandler.removeFileFromLocalDirectory(Config.getTestDataAcquisitionFolderPath(), fileName);
     }
 
     @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier "

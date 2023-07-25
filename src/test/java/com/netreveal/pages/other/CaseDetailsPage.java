@@ -1,17 +1,22 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Utils;
 import com.netreveal.support.pages.CaseDetails;
+import com.util.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.remote.LocalFileDetector;
-import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
+import java.util.List;
+import java.util.Map;
+
+import static org.openqa.selenium.Keys.ENTER;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
@@ -21,14 +26,38 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//div[contains(@class,'success')]")
     private WebElement successLabel;
 
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Re-Open')]")
+    private WebElement reopenKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span[contains(text(),'Close')]")
+    private WebElement closeKeyActionButton;
+
+    @FindBy(xpath = "//div[contains(@class, 'collapsibleButtons')]//span")
+    private WebElement anyKeyActionButton;
+
+    @FindBy(xpath = "//input[contains(@class,'filter') and contains(@title,'Name')]")
+    private WebElement caseNameFilterInputInRelatedCasesView;
+
+    @FindBy(xpath = "//span[contains(@class,'change') and contains(@class,'view')]//parent::a")
+    private WebElement changeOrResetViewDropdown;
+
+    @FindBy(xpath = "(//a[contains(@class,'reset') and contains(@class,'button')])[1]")
+    private WebElement resetResultViewButton;
+
     @FindBy(xpath = "//a[contains(@id,'back')]")
     private WebElement backButton;
 
     @FindBy(xpath = "//a[contains(text(), 'Key Actions')]")
     private WebElement statusLabel;
 
+    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
+    private WebElement attachedDocumentComment;
+
     @FindBy(xpath = "//a[contains(@title,'Refresh')]")
     private WebElement refreshButton;
+
+    @FindBy(xpath = "(//td[contains(@class,'STATUS_RESOURCE')])[1]")
+    private WebElement firstCurrentAlertStatus;
 
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFoundLabel;
@@ -492,6 +521,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//td[contains(text(),'Edit Case')]")
     private WebElement editCaseActionRecord;
 
+    @FindBy(xpath = "//a[contains(@class,'disabled')]//span[contains(text(),'Next Page')]")
+    private WebElement disabledNextPageButton;
+
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
         return successLabel.getText().matches(successLabelCorrect);
@@ -511,8 +543,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         caseManagementLabel.click();
     }
 
-    public void fillCommentField() {
-        commentField.sendKeys("BEAST comment");
+    public void fillCommentFieldWithDefaultText() {
+        commentField.sendKeys("Test comment");
+    }
+
+    public void fillCommentField(String commentText) {
+        commentField.sendKeys(commentText);
     }
 
     public boolean isCorrectStatusPresent(String status) {
@@ -563,7 +599,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void fillDescriptionField() {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateCaseDetailsButton);
@@ -666,6 +702,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(firstAlert);
     }
 
+    public void fillStatusFilter(String status) {
+        waits.waitForElementToBeClickableAndClick(driver.findElement(By.xpath(
+                "//td[contains(@id, 'AlertStatus')]//button")));
+        WebElement element = driver.findElement(By.xpath("//td[contains(@id, 'AlertStatus')]//input"));
+        element.sendKeys(status);
+        element.sendKeys(ENTER);
+        waits.waitForProcessingToFinish(processingTable);
+    }
+
     public void selectCaseAction(String action) {
         String path = "//a[contains(@class,'textbutton')]/span[contains(text(),'" + action + "')]";
         WebElement element = driver.findElement(By.xpath(path));
@@ -675,9 +720,35 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         je.executeScript("arguments[0].click();", element);
     }
 
+    private void keyAction(WebElement action) {
+        waits.waitForElementToBeClickable(action);
+        new Actions(driver)
+                .moveToElement(action)
+                .pause(3000)
+                .click(action)
+                .build()
+                .perform();
+    }
+
+    public void selectCaseKeyAction(String action) {
+        Actions actionLinkNewCase = new Actions(driver);
+        actionLinkNewCase.moveToElement(anyKeyActionButton).perform();
+        switch (action) {
+            case "Close":
+                keyAction(closeKeyActionButton);
+                break;
+            case "Re-Open":
+                keyAction(reopenKeyActionButton);
+                break;
+            default:
+                System.out.println("Action not found");
+                break;
+        }
+    }
+
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
         waits.waitForElementVisibility(minorGroupNameField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         minorGroupNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -692,6 +763,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementVisibility(firstEntitiesRow);
             return utils.isElementPresent(By.xpath(path));
         }
+    }
+
+    public boolean isWorkflowSuccessMsgPresent() {
+        String path = "//p[contains(text(), 'Workflow action completed')]";
+        return utils.isElementPresent(By.xpath(path));
     }
 
     public void selectUserToWhomCaseWillBeAssigned(String userName) {
@@ -729,9 +805,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
     }
 
-    public boolean isRememberedDocumentPresent() {
-        String path = "//td[contains(@class,'CaseAttachedFile_DocumentName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]";
+    public boolean isRememberedDocumentPresentOnCasePage() {
+        String path = "//td[contains(@class,'CaseAttachedFile')]//textarea[contains(@name,'DESCRIPTION')"
+                + "and contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -757,9 +833,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickAllUnlinkIcons() {
-        while (utils.isElementPresent(unlinkIcon)) {
-            waits.waitForElementToBeClickableAndClick(unlinkIcon);
-        }
+        utils.clickElementUntilIsPresented(unlinkIcon, initCommonNetRevealPage().getErrorOrWarningMessageWebElement());
     }
 
     public void clickAttachFileButton() {
@@ -788,7 +862,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void makeSureThatCaseHasDescription() {
         if (descriptionField.getText().equals("")) {
-            descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+            descriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
         }
     }
 
@@ -805,6 +879,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickPlusIconToAddAssociatedParty(String option) {
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//span[contains(@id,'LinkNewParty')][contains(text(),'" + option + "')]";
         Actions action = new Actions(driver);
         action.moveToElement(plusIconHover)
@@ -815,7 +890,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToAddPersonalAssociatedPartyField() {
         waits.waitForElementVisibility(associatedPartyLastNameField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         associatedPartyLastNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("associatedPartyName", uniqueText);
     }
@@ -851,6 +926,14 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             }
             return utils.isElementPresent(By.xpath(path));
         }
+    }
+
+    public boolean goToNextPageIfExists() {
+        boolean disabledNextPageButtonNotExists = !utils.isElementPresent(disabledNextPageButton);
+        if (disabledNextPageButtonNotExists) {
+            nextPageButton.click();
+        }
+        return disabledNextPageButtonNotExists;
     }
 
     public void clickPersonIconToAddAssociatedParty(String option) {
@@ -1066,10 +1149,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(createCaseNameField);
-        createCaseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        createCaseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
     }
 
     public void clickLinkEmployeeToNewCaseIcon() {
@@ -1104,6 +1187,15 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void selectFirstCase() {
         waits.waitForElementToBeClickableAndClick(firstCaseName);
+    }
+
+    public void selectAnotherCaseThanRememberedOneAndSaveItsName() {
+        waits.waitForProcessingToFinish(processingTable);
+        By caseNameToAvoidXpath = By.xpath("(//td[contains(@class,'SELECT_CASE')]/a[not(contains(@title,'"
+                 + scenarioDataContainer.getValue("caseName") + "'))])[1]");
+        String newCaseName = driver.findElement(caseNameToAvoidXpath).getText();
+        scenarioDataContainer.putValue("caseName", newCaseName);
+        waits.waitForElementToBeClickableAndClick(caseNameToAvoidXpath);
     }
 
     public void clickLinkAssociatedPartyButton() {
@@ -1161,8 +1253,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void clickFirstUnlinkButton() {
-        String caseId = scenarioDataContainer.getValue("caseName");
-        String xpath = "//td[contains(text(),'" + caseId + "')]/..//img";
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
     }
 
@@ -1287,7 +1378,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void fillRequiredToAddNoteFields() {
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test Test");
         commentNoteField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -1311,13 +1402,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             return false;
         } else {
             String caseName = scenarioDataContainer.getValue("caseName");
-            System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
             waits.waitForElementVisibility(firstEntitiesRow);
             String path = "//td[contains(@class,'CASE_IDENTIFIER')][contains(text(),'" + caseName + "')]";
-            System.out.println(path);
             boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
             if (!isNextPagePresent) {
                 return utils.isElementPresent(By.xpath(path));
@@ -1347,13 +1436,11 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             return false;
         } else {
             String caseName = scenarioDataContainer.getValue("caseName");
-            System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
             waits.waitForElementVisibility(firstEntitiesRow);
             String path = "//td[contains(@class,'ASSOC_CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-            System.out.println(path);
             boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
             if (!isNextPagePresent) {
                 return utils.isElementPresent(By.xpath(path));
@@ -1450,7 +1537,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillNotificationMessage() {
         waits.waitForElementVisibility(notificationMessageField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         notificationMessageField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -1472,7 +1559,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void fillRequiredToCreateNewTaskFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("taskDescription", uniqueText);
         waits.waitForElementVisibility(taskDueDateTime);
@@ -1515,7 +1602,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             return false;
         } else {
             String caseName = scenarioDataContainer.getValue("caseName");
-            System.out.println(caseName);
             if (caseName.length() > 25) {
                 caseName = caseName.substring(0, 24);
             }
@@ -1531,7 +1617,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
             waits.waitForElementVisibility(descriptionField);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementVisibility(taskDueDateTime);
@@ -1570,7 +1656,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementVisibility(emailsSection);
         addresseeField.clear();
         addresseeField.sendKeys(addressee);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         messageBodyField.clear();
         messageBodyField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("messageBody", uniqueText);
@@ -1591,7 +1677,6 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         alertIdFilterCell.clear();
         Thread currentThread = Thread.currentThread();
         alertIdFilterCell.sendKeys(scenarioDataContainer.getValue("alertId" + currentThread.getId()));
-        clickRefreshButton();
     }
 
     public void selectRememberedAlert() {
@@ -1682,13 +1767,13 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         caseDescriptionField.clear();
         caseDescriptionField.sendKeys(caseDetails.getDescription());
         waits.waitForElementVisibility(orgUnitDropdown);
-        utils.selectElementByVisibleText(orgUnitDropdown, caseDetails.getOrgUnit());
+        utils.chooseValueFromSelectDropdown(orgUnitDropdown, caseDetails.getOrgUnit());
         waits.waitForElementVisibility(categoryDropdown);
-        utils.selectElementByVisibleText(categoryDropdown, caseDetails.getCategory());
+        utils.chooseValueFromSelectDropdown(categoryDropdown, caseDetails.getCategory());
         waits.waitForElementVisibility(subCategoryDropdown);
-        utils.selectElementByVisibleText(subCategoryDropdown, caseDetails.getSubCategory());
+        utils.chooseValueFromSelectDropdown(subCategoryDropdown, caseDetails.getSubCategory());
         waits.waitForElementVisibility(riskDropdown);
-        utils.selectElementByVisibleText(riskDropdown, caseDetails.getRisk());
+        utils.chooseValueFromSelectDropdown(riskDropdown, caseDetails.getRisk());
         waits.waitForElementVisibility(caseDueDate);
         caseDueDate.clear();
         caseDueDate.sendKeys(caseDetails.getDueDate());
@@ -1700,9 +1785,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void editCaseDetailsOrgUnitAndRisks(CaseDetails caseDetails) {
         waits.waitForElementVisibility(orgUnitDropdown);
-        utils.selectElementByVisibleText(orgUnitDropdown, caseDetails.getOrgUnit());
+        utils.chooseValueFromSelectDropdown(orgUnitDropdown, caseDetails.getOrgUnit());
         waits.waitForElementVisibility(riskDropdown);
-        utils.selectElementByVisibleText(riskDropdown, caseDetails.getRisk());
+        utils.chooseValueFromSelectDropdown(riskDropdown, caseDetails.getRisk());
     }
 
     public void editUniqueCaseName(CaseDetails caseDetails) {
@@ -1792,11 +1877,45 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public boolean isCorrectAssociatedPartyOccupationPresent() {
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(text(),'" + scenarioDataContainer.getValue("sampleText") + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
     public boolean editRecordIsPresent() {
         return utils.isElementPresent(editCaseActionRecord);
+    }
+
+    public boolean isFirstCurrentAlertStatusCorrect(String status) {
+        return firstCurrentAlertStatus.getText().equals(status);
+    }
+
+    public void resetResultView() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
+        waits.waitForElementToBeClickableAndClick(resetResultViewButton);
+    }
+
+    public void applyFiltersToRelatedCasesView(List<Map<String, String>> mapList) {
+        resetResultView();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+
+            if (value != null) {
+                switch (field) {
+                    case "Name":
+                        value = value.equals("rememberedName")
+                                ? scenarioDataContainer.getValue("caseName") : value;
+                        waits.waitForProcessingToFinish(processingTable);
+                        caseNameFilterInputInRelatedCasesView.sendKeys(value);
+                        caseNameFilterInputInRelatedCasesView.sendKeys(Keys.ENTER);
+                        break;
+                    default:
+                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
+                        break;
+                }
+            }
+        }
     }
 }

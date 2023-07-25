@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@14_LinkTransactionToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @14_LinkTransactionToCase
@@ -57,9 +58,10 @@ Feature: WLM - S&P - 014 - Case - Link Transaction to Case
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
     And I am providing and submitting a search criteria on All Cases:
-      | field         | value           |
-      | Date From     | 01/05/2009      |
-      | Type/Sub-Type | Sanctions & PEP |
+      | field         | value               |
+      | Date From     | 01/05/2009          |
+      | Type/Sub-Type | Sanctions & PEP     |
+      | Status        | Under Investigation |
     And I store first available Case Name on All Cases Page
     And I select the first available case on All Cases Page
     And I am on Main Menu

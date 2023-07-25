@@ -1,8 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="18_AddDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @18_AddDocument
 @TESTAUTOAI-625
 
@@ -20,9 +22,9 @@ Feature: WLM - TF - 018 - Alert - Add Document
       | Type/Sub-Type   | Transaction Filtering |
       | Active/Inactive | Active                |
     And I select the first not locked alert on All Alerts Page
-    And I navigate to "Attached" tab on WLM SL Alert Details Page
-    And I attach document on WLM SL Alert Details Page
-    Then I assert that remembered document is present on WLM SL Alert Details Page
+    And I navigate to "Attached Files" tab on TF Alert Details Page
+    And I attach document on Alert Details Page
+    Then I assert that remembered document is present on Alert Details Page
 
     Examples:
       | user  |

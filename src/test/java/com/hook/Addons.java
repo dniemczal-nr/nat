@@ -1,6 +1,9 @@
 package com.hook;
 
+import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.pages.LoginPage;
+import com.netreveal.support.TestDataHandler;
+import com.netreveal.support.Utils;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Attachment;
@@ -17,17 +20,20 @@ import static com.util.Config.getLogoutURL;
 
 public class Addons {
     private LoginPage loginPage;
+    private CommonNetRevealPage commonNetRevealPage;
+    private TestDataHandler testDataHandler = new TestDataHandler();
+    private Utils utils = new Utils();
 
     @After
     public void afterProcess(Scenario scenario) {
         embedScreenshot(scenario);
+        isLockedEntityNotificationPresent(scenario);
         logOutUsingBrowser();
     }
 
     public void embedScreenshot(Scenario scenario) {
         if ((scenario.isFailed() && !scenario.getSourceTagNames().contains("@api"))
-                || scenario.getSourceTagNames().contains("@screenshot"))
-        {
+                || scenario.getSourceTagNames().contains("@screenshot")) {
             try {
                 byte[] screenshot = ((TakesScreenshot) get().getWebDriver())
                         .getScreenshotAs(OutputType.BYTES);
@@ -40,6 +46,15 @@ public class Addons {
         }
     }
 
+    public void isLockedEntityNotificationPresent(Scenario scenario) {
+        commonNetRevealPage = CommonNetRevealPage.initCommonNetRevealPage();
+        if (commonNetRevealPage.isEntityLockedNotificationPresent()) {
+            testDataHandler.createNewFile("./target/lockedEntities_" + Thread.currentThread().getName(),
+                    "/entityLocked.txt", utils.getTextWithUniqueTimestamp(scenario.getSourceTagNames()
+                            .toString()));
+        }
+    }
+
     public void logOutUsingBrowser() {
         loginPage = LoginPage.initLoginPage();
         loginPage = loginPage.get().open(getLogoutURL());
@@ -48,14 +63,14 @@ public class Addons {
     @After
     public void embedDsExcellRaport(Scenario scenario) throws IOException {
         if (scenario.getSourceTagNames().contains("@DS") && scenario.getSourceTagNames().contains("@api")) {
-            saveDsXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\DS_Scenarios_Result.xlsm");
+            saveDsXlsAttachment(".\\testFiles\\dataAquisition\\newest\\DS_Scenarios_Result.xlsm");
         }
     }
 
     @After
     public void embedCbExcellRaport(Scenario scenario) throws IOException {
         if (scenario.getSourceTagNames().contains("@CB") && scenario.getSourceTagNames().contains("@api")) {
-            saveCbXlsAttachment(".\\TestFiles\\DataAquisition\\Newest\\CB_Scenarios_Result.xlsx");
+            saveCbXlsAttachment(".\\testFiles\\dataAquisition\\newest\\CB_Scenarios_Result.xlsx");
         }
     }
 

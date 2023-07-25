@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
+@OOTB_EIM
 @GEN_203_AddOrUpdateCustomerMonitoringStatus
 
 Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
@@ -14,7 +15,7 @@ Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "Monitors" tab on Customer Details Page
     And I fill required fields and save to update Customer Monitoring status on Customer Details Page
@@ -23,7 +24,3 @@ Feature: Permissions - 203 - Customer - Add or Update Customer Monitoring Status
     Examples:
       | user  |
       | admin |
-#      | test-wlminvestigator | not in the scope yet
-#      | test-wlmsupervisor |
-#      | test-cddinvestigator |
-#      | test-cddsupervisor |

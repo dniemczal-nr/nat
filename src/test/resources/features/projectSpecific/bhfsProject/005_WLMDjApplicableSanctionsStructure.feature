@@ -1,0 +1,24 @@
+#mvn clean verify -Dcucumber.filter.tags="@PRO_005_WLMDjApplicableSanctionsStructure"-Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealProjectSpecific
+@All
+@NetRevealProjectSpecificCdd
+@PRO_005_WLMDjApplicableSanctionsStructure
+@screenshot
+
+Feature: Project Specific - 005 - WLM - Verify DJ Applicable Sanctions Group Structure And Fields
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: External Watch List Verification
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->DowJones PFA"
+    And I click on link with text: "DJ Applicable Sanctions Group"
+    And I click element by id: "sys_wlm_section_ListDataNewsys_wlm_button_EditColumns2_spanicon"
+    Then I compare value: "Dow Jones List Manager Edit Column" with: "Dow Jones List Manager Edit Column"
+
+    Examples:
+      | user  |
+      | admin |

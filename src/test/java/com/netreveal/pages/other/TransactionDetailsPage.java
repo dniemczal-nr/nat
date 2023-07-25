@@ -67,7 +67,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
@@ -104,11 +104,11 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         caseNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("caseName", uniqueText);
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
     }
 
     public void clickContinue() {
@@ -126,7 +126,6 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
             String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                     + scenarioDataContainer.getValue("caseName") + "')]";
             waits.waitForElementVisibility(firstEntityRow);
-            System.out.println(path);
             found = utils.isElementPresent(By.xpath(path));
 
             if (found) {
@@ -140,7 +139,6 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
         String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                 + scenarioDataContainer.getValue("caseName") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
-        System.out.println(path);
         found = utils.isElementPresent(By.xpath(path));
         return found;
     }

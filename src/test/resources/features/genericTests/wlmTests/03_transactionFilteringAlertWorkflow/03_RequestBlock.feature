@@ -1,8 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@03_RequestBlock" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @03_RequestBlock
 
 Feature: WLM - TF - 003 - Alert - Request Block action
@@ -21,7 +23,7 @@ Feature: WLM - TF - 003 - Alert - Request Block action
       | Active/Inactive | Active                |
       | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Request Block" on WLM Alert Details Page
+    And I select key action "Request Block" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 

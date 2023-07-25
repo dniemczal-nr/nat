@@ -1,17 +1,18 @@
 #mvn clean verify -Dcucumber.filter.tags="@11_LinkCustomerToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @11_LinkCustomerToCase
 @TESTAUTOAI-632
 
-Feature: WLM - TF - 011 - Case - Link Customer to Case
+Feature: WLM - TF - 011 - Case - Link Customer to Current Case
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Link Customer to Case from Subject->Customers tab on Case Details Page
+  Scenario Outline: Link Customer to Current Case from Subject->Customers tab on Case Details Page
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
@@ -33,7 +34,7 @@ Feature: WLM - TF - 011 - Case - Link Customer to Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To existing Case on Customers Page (Mass Action)
@@ -53,11 +54,12 @@ Feature: WLM - TF - 011 - Case - Link Customer to Case
       | field         | value                 |
       | Date From     | 01/05/2009            |
       | Type/Sub-Type | Transaction Filtering |
+      | Status        | Under Investigation   |
     And I store first available Case Name on All Cases Page
     And I select the first available case on All Cases Page
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To current Case on Customers Page (Mass Action)
@@ -73,7 +75,7 @@ Feature: WLM - TF - 011 - Case - Link Customer to Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To new Case on Customers Page (Mass Action)

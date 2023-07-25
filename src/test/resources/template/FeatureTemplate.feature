@@ -2,7 +2,7 @@
 #For more knowledge - here you can find more information about: http://docs.behat.org/en/v2.5/guides/1.gherkin.html
 
 #Below (at the beginning of the feature file) you should specify tag associated to
-# JIRA story in our (BAE) and client (Nordea) Jira project
+# JIRA story in our (NetReveal) and client (Nordea) Jira project
 #  @NORD_JIRA_XYZ - tag for our jira XYZ task
 #  @NORD_CLIENT_JIRA_XYZ - tag for client XYZ task
 
@@ -55,7 +55,7 @@ Feature: NetReveal sanity tests for version 7.6
     When I log into NetReveal application by login: "admin" and password: "password"
     And I am on Main Menu
     And I am logging out
-    Then I am on the NetReveal LoginPage
+    Then I assert that I am on the NetReveal LoginPage
 
  #Scenario with steps with multiline arguments - sometimes you have to define steps with many parameters
  # it is easier to create it with multiline arguments than to write those parameters in one line
@@ -71,7 +71,7 @@ Feature: NetReveal sanity tests for version 7.6
     When I log into NetReveal application by login: "<user>" and password: "<password>"
     And I am on Main Menu
     And I am logging out
-    Then I am on the NetReveal LoginPage
+    Then I assert that I am on the NetReveal LoginPage
 
     Examples:
       | user  | password   |

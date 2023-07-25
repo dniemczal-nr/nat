@@ -49,6 +49,13 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
     protected WebElement processingTable;
 
+    @FindBy(xpath = "//div[contains(@class,'notification warning')]//p[contains(text(),'locked')] "
+            + "| //div[contains(@class,'notification warning')]//p[contains(text(),'in use by other')]")
+    protected WebElement entityLockedNotification;
+
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    protected WebElement noRecordsFound;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();
@@ -90,6 +97,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     }
 
     public String getPageHeader() {
+        waits.waitForProcessingToFinish(processingTable);
         return getHeader().getText();
     }
 
@@ -133,11 +141,25 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
         }
     }
 
+    public boolean isEntityLockedNotificationPresent() {
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(entityLockedNotification);
+    }
+
     public boolean isErrorOrWarningMessagePresent() {
         return utils.isElementPresent(errorOrWarningMessage);
     }
 
     public String getNotificationMessage() {
         return notificationMessage.getText();
+    }
+
+    public WebElement getErrorOrWarningMessageWebElement() {
+        return errorOrWarningMessage;
+    }
+
+    public void logThatEntityIsLocked() throws Exception {
+        logger.error(" <<< Entity IS LOCKED by another process >>> ");
+        throw new Exception();
     }
 }

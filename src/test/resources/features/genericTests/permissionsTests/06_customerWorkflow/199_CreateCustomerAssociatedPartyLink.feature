@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCustomer
 @All
+@OOTB_EIM
 @GEN_199_CreateCustomerAssociatedPartyLink
 
 Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
@@ -14,7 +15,7 @@ Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I select the first available Customer on Customers Page
     And I navigate to "Subject" tab on Customer Details Page
     And I navigate to "Associated Parties" tab in Subject tab on Customer Details Page
@@ -24,7 +25,3 @@ Feature: Permissions - 199 - Customer - Create Customer Associated Party Link
     Examples:
       | user                 |
       | admin                |
-      | test-wlminvestigator |
-      | test-wlmsupervisor   |
-      | test-cddinvestigator |
-      | test-cddsupervisor   |

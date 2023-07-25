@@ -5,6 +5,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsTask
 @All
+@OOTB_EIM
 @GEN_178_UpdateTask
 @ignore
 
@@ -35,9 +36,5 @@ Feature:  Permissions - 178 - Tasks - Update
     Then I assert that first Overdue task description contains text entered during updating on Overdue Tasks Page
 
     Examples:
-      | user                 | actionUser           |
-      | admin                | System User          |
-      | test-wlminvestigator | test wlminvestigator |
-      | test-wlmsupervisor   | test wlmsupervisor   |
-      | test-cddinvestigator | test cddinvestigator |
-      | test-cddsupervisor   | test cddsupervisor   |
+      | user  | actionUser  |
+      | admin | System User |

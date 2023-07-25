@@ -1,8 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@10_ReviewComplete" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @10_ReviewComplete
 
 Feature: WLM - TF - 010 - Alert - Complete review of the alert
@@ -21,7 +23,7 @@ Feature: WLM - TF - 010 - Alert - Complete review of the alert
       | Active/Inactive | Active                |
       | Status          | Review Requested      |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Review Complete" on WLM Alert Details Page
+    And I select key action "Review Complete" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
 

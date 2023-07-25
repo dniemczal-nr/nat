@@ -1,0 +1,42 @@
+#mvn clean verify -Dcucumber.filter.tags="@PRO_122_ID&V_Activestatus_remainssameafter_EditAlert" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetRevealProjectSpecific
+@All
+@NetRevealProjectSpecificCdd
+@PRO_122_ID&V_Activestatus_remainssameafter_EditAlert
+@BHFSGEP-3185
+@screenshot
+
+Feature: Project Specific - 122 - ID&V Workflows: Active status remains same after 'Edit Alert' action as CDD Supervisor
+
+  Background:
+    Given I open NetReveal Environment
+
+  Scenario Outline: Active status remains same after 'Edit Alert' action
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
+    And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
+    And I select value: "CDD - IDV" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
+    And I clear field with title: "Age in days From"
+    And I clear field with title: "Age in days To"
+    And I am searching for all alerts on All Alerts Page
+    And I select multiple available checkbox on all Alerts Page
+    And I select the first not locked alert on All Alerts Page
+    And I click element by text: "Due Date"
+    And I select today date in alert details for field: "Today"
+    And I click element by text: "Save"
+    And I click icon button with hint: "Alert Audit Log"
+    Then I see text: "Save" in: " ACTION_RESOURCE_KEY"
+    And I see text: "<performed by>" in: " PERFORMED_BY"
+    And I see text: "New" in: " FROM_STATUS_RESOURCE_KEY"
+
+    Examples:
+      | user               | id | performed by       | status id                 |
+      | test-cddsupervisor | c% | test cddsupervisor | New (IDV)                 |
+      | test-cddsupervisor | c% | test cddsupervisor | Under Investigation (IDV) |
+      | test-cddsupervisor | c% | test cddsupervisor | Recommend to Pass         |
+      | test-cddsupervisor | c% | test cddsupervisor | Recommend to Fail         |

@@ -1,8 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@11_LinkToExistingCaseAction" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmSanAndPep
+@WlmSanAndPepAlerts
 @11_LinkToExistingCaseAction
 @TESTAUTOAI-613
 
@@ -22,7 +24,8 @@ Feature: WLM - S&P - 011 - Alert - Link To Existing Case action
       | Status          | <status>        |
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "<status>" on Alert Details Page
-    When I select key action "Link to Existing Case" on Alert Details Page
+    When I hove over Key Actions button
+    And I select key action "Link to Existing Case" on Alert Details Page
     And I continue linking to existing Case with "<reason>" reason and "stay on this alert" on Alert Details Page
     Then I assert that Alert status is "Linked" on Alert Details Page
 

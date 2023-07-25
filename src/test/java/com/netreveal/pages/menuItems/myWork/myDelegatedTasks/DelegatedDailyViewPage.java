@@ -40,7 +40,7 @@ public class DelegatedDailyViewPage extends CommonNetRevealPage<DelegatedDailyVi
 
     public void createNewTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -62,8 +62,6 @@ public class DelegatedDailyViewPage extends CommonNetRevealPage<DelegatedDailyVi
             return utils.isElementPresent(By.xpath(path));
         } else {
             while (isNextPagePresent) {
-                System.out.println(path);
-                System.out.println(utils.isElementPresent(By.xpath(path)));
                 if (utils.isElementPresent(By.xpath(path))) {
                     return utils.isElementPresent(By.xpath(path));
                 }

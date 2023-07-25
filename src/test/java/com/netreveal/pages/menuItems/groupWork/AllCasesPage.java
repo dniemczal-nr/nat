@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
+
     public static AllCasesPage initAllCasesPage() {
         return new AllCasesPage().get();
     }
@@ -163,6 +164,10 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//input[contains(@id, 'AlternateCaseId')]")
     private WebElement altCaseIdField;
 
+    @FindBy(xpath = "(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
+            + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]")
+    private WebElement firstNotLockedCase;
+
     public void openSupplementaryAttributesSection() {
         supplementaryAttributesLabel.click();
     }
@@ -170,13 +175,13 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void selectStatus(String status) {
         String path = "//select[contains(@id,'STATUS_ID')]/option[contains(text(),\"" + status + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
-        utils.selectElementByVisibleText(caseStatus, status);
+        utils.chooseValueFromSelectDropdown(caseStatus, status);
     }
 
     public void selectTypeSubtype(String typeSubtype) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + typeSubtype + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
-        utils.selectElementByVisibleText(typeSubtypeSelect, typeSubtype);
+        utils.chooseValueFromSelectDropdown(typeSubTypeSelect, typeSubtype);
     }
 
     public void fillCaseName(String caseNameValue) {
@@ -187,7 +192,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     public void selectType(String type) {
         String path = "//select[contains(@id,'DOMAIN_ID')]/option[contains(text(),\"" + type + "\")]";
         waits.waitForElementToBeClickable(By.xpath(path));
-        utils.selectElementByVisibleText(typeSubTypeDropDown, type);
+        utils.chooseValueFromSelectDropdown(typeSubTypeSelect, type);
     }
 
     public void clickSearch() {
@@ -265,7 +270,6 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void storeCaseId() {
         scenarioDataContainer.putValue("caseId", firstAvailableCaseId.getText());
-        System.out.println("Stored CASE ID: " + firstAvailableCaseId.getText());
     }
 
     public void storeAltCaseId() {
@@ -301,13 +305,18 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void fillRequiredToLinkCaseToNewMinorGroupField() {
         waits.waitForElementVisibility(minorGroupNameField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         minorGroupNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
 
     public void clickSave() {
         waits.waitForElementToBeClickableAndClick(saveButton);
+        int counter = 0;
+        while (isEntityLockedNotificationPresent() && counter < 10) {
+            waits.waitForElementToBeClickableAndClick(saveButton);
+            counter++;
+        }
     }
 
     public void navigateToTab(String tabName) {
@@ -418,23 +427,22 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
     }
 
+    public void goToNextPageIfNotLockedCaseIsNotPresent() {
+        waits.waitForProcessingToFinish(processingTable);
+        while (!utils.isElementPresent(firstNotLockedCase)) {
+            waits.waitForElementToBeClickableAndClick(nextResultPage);
+        }
+    }
+
     public void selectFirstNotLockedCase() {
-        boolean found = false;
-        while (!found) {
-            By firstNotLockedCase = By.xpath("(//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
-                    + "//td[contains(concat(' ',normalize-space(@class),' '),'CASE_NAME')]/a)[1]");
-            By firstCase = By.xpath("(//td[contains(concat(' ',normalize-space(@class),' '),"
-                    + "'CASE_NAME')]/a)[1]");
-            waits.waitForElementToBeClickable(firstCase);
-            while (!utils.isElementPresent(firstNotLockedCase)) {
-                waits.waitForElementToBeClickableAndClick(nextResultPage);
-            }
+        goToNextPageIfNotLockedCaseIsNotPresent();
+        waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
+        int counter = 0;
+        while (isEntityLockedNotificationPresent() && counter < 5) {
+            clickBackButton();
+            goToNextPageIfNotLockedCaseIsNotPresent();
             waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
-            if (utils.isElementPresent(lockedWarning)) {
-                backButton.click();
-            } else {
-                found = true;
-            }
+            counter++;
         }
     }
 
@@ -451,7 +459,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public void fillCommentField() {
-        commentFields.sendKeys("BEAST comment");
+        commentFields.sendKeys("Test comment");
     }
 
     public boolean isFirstPresentCaseAssignToUser(String user) {
@@ -502,7 +510,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         waits.waitForElementVisibility(emailsSection);
         addresseeField.clear();
         addresseeField.sendKeys(addressee);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         messageBodyField.clear();
         messageBodyField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("messageBody", uniqueText);

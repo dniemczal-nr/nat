@@ -1,8 +1,10 @@
 #mvn clean verify -Dcucumber.filter.tags="@06_BlockReviewed" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmTf
+@WlmTfAlerts
 @06_BlockReviewed
 
 Feature: WLM - TF - 006 - Alert -Block reviewed alert
@@ -21,7 +23,7 @@ Feature: WLM - TF - 006 - Alert -Block reviewed alert
       | Active/Inactive | Active                |
       | Status          | Review Completed      |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Confirm Block" on WLM Alert Details Page
+    And I select key action "Confirm Block" on Alert Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is "Blocked"

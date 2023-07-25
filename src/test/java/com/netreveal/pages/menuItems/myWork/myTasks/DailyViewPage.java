@@ -70,7 +70,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
 
     public void createNewTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -84,6 +84,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
             return utils.isElementPresent(By.xpath(path));
         } else {
             while (isNextPagePresent) {
+                utils.isElementPresent(By.xpath(path));
                 if (utils.isElementPresent(By.xpath(path))) {
                     return utils.isElementPresent(By.xpath(path));
                 }
@@ -151,7 +152,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     public void updateTaskDescription() {
         waits.waitForElementVisibility(editableDescriptionField);
         editableDescriptionField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         editableDescriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveWhileEditingButton);
@@ -160,7 +161,6 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     public boolean isTaskDescriptionContainsTextEnteredDuringUpdating() {
         String path = "//textarea[contains(@id,'EditDescription')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        System.out.println(path);
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -184,7 +184,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     public void createANewDailyTaskIfThereIsNoDailyTaskAdded() {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementToBeClickableAndClick(saveButton);
@@ -194,7 +194,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
     public void createANewDailyTaskIfThereIsNoDailyTaskAssignedToUserAdded(String user) {
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementToBeClickableAndClick(saveButton);
@@ -206,7 +206,7 @@ public class DailyViewPage extends CommonNetRevealPage<DailyViewPage> {
                     break;
                 } else {
                     waits.waitForElementToBeClickableAndClick(newTaskButton);
-                    String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+                    String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
                     descriptionField.sendKeys(uniqueText);
                     scenarioDataContainer.putValue("sampleText", uniqueText);
                     waits.waitForElementToBeClickableAndClick(saveButton);

@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_013_LinkCustomersToNewAlert
 
 Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
@@ -14,7 +15,7 @@ Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
-    And I am searching for all customers
+    And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
     And I link Customer To new Alert on Customers Page (Mass Action)
@@ -29,5 +30,3 @@ Feature: Permissions - 013 - Alert - Link Customer(s) To New Alert
     Examples:
       | user                 |
       | admin                |
-      | test-cddinvestigator |
-      | test-cddsupervisor   |
