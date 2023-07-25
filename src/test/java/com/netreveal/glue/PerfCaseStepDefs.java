@@ -41,7 +41,7 @@ public class PerfCaseStepDefs extends BasePage<PerfCaseStepDefs> {
         assertThat(rsCount.next()).isTrue();
         utils.putVariable("COUNT", rsCount.getString("COUNT(*)"));
         String query = "";
-        for (int i = 20; i <= iterations; i++) {
+        for (int i = 75; i <= iterations; i++) {
             if (i <= Integer.parseInt(utils.getVariable("COUNT"))) {
                 query = "select CUSTOMER2_ID CUSTOMER_ID \n"
                         + "  from ( select a.*, rownum rnum\n"
