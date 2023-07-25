@@ -1,6 +1,7 @@
 package com.netreveal.support;
 
 import com.netreveal.support.pages.Alert;
+import com.util.Config;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.w3c.dom.Document;
@@ -22,7 +23,6 @@ import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
-
 
 public class TestDataHandler {
 
@@ -96,36 +96,85 @@ public class TestDataHandler {
                 .get(columnName);
     }
 
-    public void buildTestFileFromMappedData(LinkedHashMap<String, String> mappedData, String outputFilePath) {
+    public String buildTestFileRowFromMappedData(LinkedHashMap<String, String> mappedData) {
         try {
-            FileWriter myWriter = new FileWriter(outputFilePath);
             Iterator<Map.Entry<String, String>> iterator = mappedData.entrySet().iterator();
+            StringBuilder buildRow = new StringBuilder();
             while (iterator.hasNext()) {
                 String value = iterator.next().getValue();
                 if (iterator.hasNext()) {
-                    myWriter.write(value + "|");
+                    buildRow.append(value).append("|");
                 } else {
-                    myWriter.write(value);
+                    buildRow.append(value);
                 }
             }
-            myWriter.close();
-            logger.info(outputFilePath + " - SUCCESSFULLY CREATED");
-        } catch (IOException e) {
-            logger.info("An error occurred while building new Test File.");
+            return buildRow.toString();
+        } catch (Exception e) {
+            logger.error("An error occurred while building single Test File row.");
             e.printStackTrace();
         }
+        return null;
     }
 
-    public void copyTestFileRowChangingColumnValueInSpecifiedRow(EntityType entityType, String sourceFileName,
-                                                                 String outputFileName, String columnName,
-                                                                 String newValue, String testFileIdForThisEntityType) {
+    public void copyTestFileChangingColumnValueInSpecifiedRow(EntityType entityType, String sourceFileName,
+                                                              String outputFileName, String columnName,
+                                                              String newValue, String testFileIdForThisEntityType) {
         LinkedHashMap<String, LinkedHashMap<String, String>> mappedData
                 = this.mapSpecFileColumnNamesWithTestFileData(entityType,
                 sourceFileName);
-        String fullPath = entityType.getDefaultTestFilesPath() + "/" + outputFileName;
         mappedData.get(testFileIdForThisEntityType).replace(columnName, newValue);
 
-        buildTestFileFromMappedData(mappedData.get(testFileIdForThisEntityType), fullPath);
+        String content = buildTestFileRowFromMappedData(mappedData.get(testFileIdForThisEntityType));
+        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, content);
+    }
+
+    public LinkedHashMap<String, String> getRowFromTestFile(int rowNo, EntityType entityType, String sourceFileName) {
+        LinkedHashMap<String, String> rowToReturn = null;
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedData
+                = this.mapSpecFileColumnNamesWithTestFileData(entityType,
+                sourceFileName);
+        Iterator<Map.Entry<String, LinkedHashMap<String, String>>> iterator = mappedData.entrySet().iterator();
+        int counter = 0;
+        while (iterator.hasNext() && counter <= rowNo) {
+            Map.Entry<String, LinkedHashMap<String, String>> mappedDataEntry = iterator.next();
+            rowToReturn = mappedDataEntry.getValue();
+            counter++;
+        }
+        if (!iterator.hasNext()) {
+            logger.info("No more rows in the passed file");
+            rowToReturn = null;
+        }
+        return rowToReturn;
+    }
+
+    public LinkedHashMap<String, String> changeColumnValueInRowAndGetUpdatedOne(
+            LinkedHashMap<String, String> singleRowToChange, String columnName, String newValue) {
+        singleRowToChange.replace(columnName, newValue);
+        return singleRowToChange;
+    }
+
+
+    public void copyTestFileChangingAllValuesInSpecifiedColumn(EntityType entityType, String sourceFileName,
+                                                               String outputFileName, String columnName,
+                                                               String newValue) {
+        StringBuilder newFileContent = new StringBuilder();
+        int rowNo = 0;
+        LinkedHashMap<String, String> currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+        while (currentRowMap != null) {
+            newFileContent.append(getSingleRowFromTestFileWithChangedColumnValue(currentRowMap, columnName, newValue));
+            rowNo++;
+            currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+            if (currentRowMap != null) {
+                newFileContent.append("\n");
+            }
+        }
+        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+    }
+
+    public String getSingleRowFromTestFileWithChangedColumnValue(LinkedHashMap<String, String> singleRowToChange,
+                                                                 String columnName, String newValue) {
+        return buildTestFileRowFromMappedData(changeColumnValueInRowAndGetUpdatedOne(singleRowToChange, columnName,
+                newValue));
     }
 
     public File getEntityTypeTestFile(EntityType entityType, String fileName) {
@@ -217,7 +266,8 @@ public class TestDataHandler {
     public Map<String, Map<String, String>> getAndStoreExpectedRtMessagesResultsFromFile(String fileName) {
         Map<String, Map<String, String>> resultMap = new HashMap<>();
         try {
-            List<String> allLines = Files.readAllLines(Paths.get(fileName));
+            List<String> allLines = Files.readAllLines(Paths.get(Config.getRealTimeMessagesFolderPath()
+                    + File.separator + fileName));
 
             for (String xmlLine : allLines) {
                 if (xmlLine != null && !xmlLine.equals("")) {

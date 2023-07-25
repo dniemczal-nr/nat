@@ -76,6 +76,14 @@ public class TestFilesStepDefs {
         utils.putVariable("newTestFileName", newFileName);
     }
 
+    @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
+    public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedCustomersFile() {
+        String rememberedName = utils.getVariable("newTestFileName");
+        testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
+                rememberedName, "RunTimestamp", utils.getVariable("endofday")
+                        + "111111");
+    }
+
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
         if (!remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
@@ -86,7 +94,7 @@ public class TestFilesStepDefs {
             remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
             String today = utils.getCurrentDateFormatted("YYYY-MM-dd");
-            testDataHandler.createNewFile(Config.getBeastCustomerTestFilesPath(),
+            testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
                     "lastCustomersPutDate.txt", today);
         }
     }
@@ -151,11 +159,11 @@ public class TestFilesStepDefs {
     public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
         String outputFileName = testDataHandler.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
         utils.putVariable("newTestFileName", outputFileName);
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType,
+        testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType,
                 entityType.getDefaultTestFileName(),
                 outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
                         .generateRandomCustomerId(), "");
-        testDataHandler.copyTestFileRowChangingColumnValueInSpecifiedRow(entityType, outputFileName,
+        testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType, outputFileName,
                 outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
                         .generateRandomCustomerId(), "");
     }
@@ -212,7 +220,7 @@ public class TestFilesStepDefs {
 
     @When("I put new date in endofday file on BATCH server")
     public void iPutNewDateInEndofdayFileOnBatchServer() {
-        String filePath = Config.getBeastTestDataAcquisitionFolderPath();
+        String filePath = Config.getTestDataAcquisitionFolderPath();
         testDataHandler.createNewFile(filePath, "endofday.txt", utils.getVariable("CURRENTDAY"));
         remoteServerConnection.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
@@ -231,9 +239,9 @@ public class TestFilesStepDefs {
     }
 
     @When("I get and store expected RT messages results from file {string}")
-    public void iGetAndStoreExpectedRtMessagesResultsFromFile(String messagesFilePath) {
+    public void iGetAndStoreExpectedRtMessagesResultsFromFile(String messagesFileName) {
         TestDataHandler testDataHandler = new TestDataHandler();
-        testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile(messagesFilePath);
+        testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile(messagesFileName);
     }
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent")

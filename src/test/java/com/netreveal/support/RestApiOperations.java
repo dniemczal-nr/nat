@@ -82,9 +82,9 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     public void sendRtMessagesFileViaRestAndStoreResponseInfo(String xmlMessagesFileName) {
         BufferedReader reader;
         Map<String, Map<String, String>> responseInfo = new HashMap<>();
-
         try {
-            reader = new BufferedReader(new FileReader(xmlMessagesFileName));
+            reader = new BufferedReader(new FileReader(Config.getRealTimeMessagesFolderPath()
+                    + File.separator + xmlMessagesFileName));
             String line = reader.readLine();
 
             while (line != null && !line.equals("")) {

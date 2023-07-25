@@ -159,7 +159,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "  AR.reason_raised_on_list_name as list_name,\n"
                 + "  AR.reason_group AS check_name,\n"
                 + "  ARC.context as all_match_data,\n"
-                + "  ARC.source_system as source_system\n"
+                + "  AH.source_system as source_system\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"

@@ -71,7 +71,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Dashboards
       | test_master_1l_investigator | Dashboards                                                               |                                          | is not          | is not       |
       | test_master_1l_investigator | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                         | is not          | is not       |
-      | test_master_1l_investigator | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is not          | is not       |
+      | test_master_1l_investigator | Dashboards->Sanctions, PEP & Adverse Media MIS Alerts                    | Sanction & PEP MIS                       | is not          | is not       |
       | test_master_1l_investigator | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
       | test_master_1l_investigator | Administration                                                           |                                          | is not          | is not       |
@@ -324,7 +324,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Dashboards
       | test_master_2l_compliance | Dashboards                                                               |                                          | is              | is not       |
       | test_master_2l_compliance | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                         | is              | is           |
-      | test_master_2l_compliance | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is              | is           |
+      | test_master_2l_compliance | Dashboards->Sanctions, PEP & Adverse Media MIS Alerts                    | Sanction & PEP MIS                       | is              | is           |
       | test_master_2l_compliance | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
       | test_master_2l_compliance | Administration                                                           |                                          | is              | is not       |
@@ -577,7 +577,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Dashboards
       | test_fcrs_superadmin | Dashboards                                                               |                                          | is not          | is not       |
       | test_fcrs_superadmin | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                         | is not          | is not       |
-      | test_fcrs_superadmin | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is not          | is not       |
+      | test_fcrs_superadmin | Dashboards->Sanctions, PEP & Adverse Media MIS Alerts                    | Sanction & PEP MIS                       | is not          | is not       |
       | test_fcrs_superadmin | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
       | test_fcrs_superadmin | Administration                                                           |                                          | is              | is not       |
@@ -830,7 +830,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Dashboards
       | test_fcrs_admin | Dashboards                                                               |                                          | is not          | is not       |
       | test_fcrs_admin | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                         | is not          | is not       |
-      | test_fcrs_admin | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is not          | is not       |
+      | test_fcrs_admin | Dashboards->Sanctions, PEP & Adverse Media MIS Alerts                    | Sanction & PEP MIS                       | is not          | is not       |
       | test_fcrs_admin | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
       | test_fcrs_admin | Administration                                                           |                                          | is              | is           |
@@ -1083,7 +1083,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Dashboards
       | test_fcrs_techteam | Dashboards                                                               |                                          | is not          | is not       |
       | test_fcrs_techteam | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                         | is not          | is not       |
-      | test_fcrs_techteam | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is not          | is not       |
+      | test_fcrs_techteam | Dashboards->Sanctions, PEP & Adverse Media MIS Alerts                    | Sanction & PEP MIS                       | is not          | is not       |
       | test_fcrs_techteam | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
       | test_fcrs_techteam | Administration                                                           |                                          | is              | is not       |
@@ -1336,7 +1336,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Dashboards
       | test_fcrs_supportteam | Dashboards                                                               |                                          | is not          | is not       |
       | test_fcrs_supportteam | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                         | is not          | is not       |
-      | test_fcrs_supportteam | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is not          | is not       |
+      | test_fcrs_supportteam | Dashboards->Sanctions, PEP & Adverse Media MIS Alerts                    | Sanction & PEP MIS                       | is not          | is not       |
       | test_fcrs_supportteam | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
       | test_fcrs_supportteam | Administration                                                           |                                          | is not          | is not       |
@@ -1589,7 +1589,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     #Dashboards
       | test_master_adhoc_lookup | Dashboards                                                               |                                          | is not          | is not       |
       | test_master_adhoc_lookup | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                         | is not          | is not       |
-      | test_master_adhoc_lookup | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                       | is not          | is not       |
+      | test_master_adhoc_lookup | Dashboards->Sanctions, PEP & Adverse Media MIS Alerts                    | Sanction & PEP MIS                       | is not          | is not       |
       | test_master_adhoc_lookup | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
       | test_master_adhoc_lookup | Administration                                                           |                                          | is not          | is not       |

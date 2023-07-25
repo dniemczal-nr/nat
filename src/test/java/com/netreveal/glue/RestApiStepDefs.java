@@ -24,9 +24,9 @@ public class RestApiStepDefs {
     }
 
     @When("I send xml RT messages via REST API from file {string} and store Response Info")
-    public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFilePath) {
+    public void iSendXmlRtMessagesViaRestApiFromFileAndStoreResponseInfo(String messagesFileName) {
         RestApiOperations restApiOperations = RestApiOperations.initRestApiOperations();
-        restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFilePath);
+        restApiOperations.sendRtMessagesFileViaRestAndStoreResponseInfo(messagesFileName);
     }
 
     @Then("I assert that response to RT messages sent is as expected")

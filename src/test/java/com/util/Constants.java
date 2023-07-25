@@ -7,7 +7,7 @@ public class Constants {
     public static final String appPortKey = "application.port";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
-    public static final String sDefaultAppHostname = "10.222.101.197"; //"ui.dev3.zurich.fs.caws.local";
+    public static final String sDefaultAppHostname = "ui.qa1.zurich.fs.caws.local";
     public static final String sDefaultAppPort = "8080";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
@@ -20,7 +20,7 @@ public class Constants {
 
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
-    public static final String sRestApiEnvironment = "qa2";
+    public static final String sRestApiEnvironment = "qa1";
     public static final String sRestApiUrlToGetToken = "http://rt." + sRestApiEnvironment
             + ".zurich.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
     public static final String sRestApiUrlToProcessRtMessage = "http://rt." + sRestApiEnvironment
@@ -28,8 +28,14 @@ public class Constants {
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
-    public static final String sSVNMessageDirectory = "svnMessageDirectory";
-
+    public static final String sSvnTestUsersDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/TestUsers/";
+    public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/WLM/DetectionSystemTest/";
+    public static final String sSvnCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329/";
+    public static final String sSvnOrgUnitsSqlFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest/";
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 
@@ -50,10 +56,12 @@ public class Constants {
             + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
-    public static final String sBeastTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
-    public static final String sBeastTransactTestFilesPath = sBeastTestDataAcquisitionFolderPath + "/TRANSACTIONS";
-    public static final String sBeastCustomerTestFilesPath = sBeastTestDataAcquisitionFolderPath + "/CUSTOMERS";
-    public static final String sBeastGroupsTestFilesFolderPath = "./testFiles/groups";
-    public static final String sBeastUsersTestFilesFolderPath = "./testFiles/users";
-    public static final String sBeastAttachmentsTestFilesFolderPath = "./testFiles/attachments";
+    public static final String sTestDataFolderPath = "./testFiles";
+    public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
+    public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
+    public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath + "/CUSTOMERS";
+    public static final String sGroupsTestFilesFolderPath = "./testFiles/groups";
+    public static final String sUsersTestFilesFolderPath = "./testFiles/users";
+    public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
+    public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
 }
