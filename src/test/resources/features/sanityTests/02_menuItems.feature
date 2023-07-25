@@ -2,7 +2,6 @@
 
 @NetReveal
 @NetRevealSanity
-@NetRevealMenuItems
 
 Feature: Test of accessibility of NetReveal menu items for users
 
