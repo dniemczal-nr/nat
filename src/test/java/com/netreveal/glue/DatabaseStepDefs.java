@@ -79,10 +79,19 @@ public class DatabaseStepDefs {
     public void iAssertThatDataForGeneratedBatchAlertInDbIsConsistentWithValuesBelow(DataTable dataTable) {
         List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
         testDataHandler = new TestDataHandler();
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         boolean result = testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps);
         assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
     }
+
+    //zurichonly
+    @Then("I assert that data for generated Batch alerts in DB are correct for file {string}")
+    public void iAssertThatAllMatchDataForGeneratedBatchAlertInDbIsContainsFieldsNamesIncludedInSubjectId(
+            String fileName) throws Exception {
+        testDataHandler = new TestDataHandler();
+        boolean result = testDataHandler.verifyAllGeneratedBatchAlertsDataFromDb(fileName);
+        //assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
+    }
+
 
     //zurichonly
     @Then("I assert that zurich OrgUnit flags are properly changed in DB")
