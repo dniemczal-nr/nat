@@ -33,7 +33,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     private Generic generic;
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
-    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
+    private TestDataHandler testDataHandler = new TestDataHandler();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {

@@ -11,6 +11,18 @@ public class User {
     private String confirmPassword;
     private String firstName;
     private String lastName;
+    private String userDbId;
+
+    public User () {}
+
+    public User(String login, String firstName, String lastName,
+                String userDbId) {
+        this.login = login;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.userDbId = userDbId;
+    }
+
 
     public String getLogin() {
         return login;
@@ -30,6 +42,10 @@ public class User {
 
     public String getLastName() {
         return lastName;
+    }
+
+    public String getUserDbId() {
+        return userDbId;
     }
 
     public void setValues(String field, String value) {

@@ -488,4 +488,40 @@ public class Utils extends BasePage<Utils> {
         Assert.fail(String.format("Configuration parameter with name %1$s was not found", configParameterName));
         return String.format("Configuration parameter with name %1$s was not found", configParameterName);
     }
+
+    public void waitForTableProcessingToFinish() {
+        String tableProcessing = ".//div[contains(@class, 'dataTables_processing')]";
+        try {
+            waits.waitForElementVisibility(By.xpath(tableProcessing), 5);
+            waits.waitForElementInvisibility(By.xpath(tableProcessing));
+        } catch (Exception ignored) {
+        }
+    }
+
+    public void fillTextField(WebElement field, String text) {
+        if (!text.isEmpty()) {
+            field.clear();
+            try {
+                field.click();
+            } catch (WebDriverException e) {
+                System.out.println(field + " is not clickable");
+            }
+            field.sendKeys(text);
+        }
+    }
+
+    public void chooseValueFromAnyDropdown(WebElement dropdownElement, By byElement) {
+        waits.waitForElementToBeClickableAndClick(dropdownElement);
+        waits.waitForElementToBeClickableAndClick(byElement);
+    }
+
+    public void chooseValueFromAnyDropdown(WebElement dropdownElement, WebElement elementToChoose) {
+        waits.waitForElementToBeClickableAndClick(dropdownElement);
+        waits.waitForElementToBeClickableAndClick(elementToChoose);
+    }
+
+    public void chooseValueFromSelectDropdown(WebElement elementDropdown, String value) {
+        Select dropdown = new Select(elementDropdown);
+        dropdown.selectByVisibleText(value);
+    }
 }

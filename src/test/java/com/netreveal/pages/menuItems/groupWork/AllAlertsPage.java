@@ -51,6 +51,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'CreatedBetween__FROM')]")
     private WebElement dateFrom;
 
+    @FindBy(xpath = "//input[contains(@name, 'SUBJECT_SOURCE_REF_ID')]")
+    private WebElement linkedSubjectRefIdInput;
+
     @FindBy(xpath = "//input[contains(@id,'AssignedToSep')]")
     private WebElement assignedToField;
 
@@ -263,6 +266,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void expandAllSearchFilters() {
         expandLinkedToLabel();
         expandSupplementaryAttributesLabel();
+    }
+
+    public void fillSearchSubjectIdField(String id) {
+        linkedSubjectRefIdInput.clear();
+        linkedSubjectRefIdInput.sendKeys(id);
     }
 
     public void fillDateFromField(String date) {

@@ -12,15 +12,27 @@ public class Constants {
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 
+
     public static final String sDefaultPropertyFilePath = "config/environment";
     public static final String sDBConnectionString = "DbConnectionString";
     public static final String sDBUsername = "DbUsername";
     public static final String sDBPassword = "DbPassword";
     public static final String sDBDriverName = "DbDriverName";
 
+    public static final String sRestApiLoginName = "restApiLoginName";
+    public static final String sRestApiPassword = "restApiPassword";
+    public static final String sRestApiEnvironment = "qa1";
+    public static final String sRestApiUrlToGetToken = "http://rt." + sRestApiEnvironment
+            + ".zurich.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
+    public static final String sRestApiUrlToProcessRtMessage = "http://rt." + sRestApiEnvironment
+            + ".zurich.fs.caws.local:8080/netreveal/rest-external/eim-services/v1.0.0/servicesmanager/processMessage";
+
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
+    public static final String sSvnTestUsersDirectory = "http://svn.someProjectDirectory";
+    public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.someProjectDirectory";
+    public static final String sSvnCustomersFileDirectory = "http://svn.someProjectDirectory";
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
@@ -32,13 +44,17 @@ public class Constants {
     public static final String sBatchServerHost = "batchServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sBatchServerPort = "batchServerPort";
-    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition";
-    public static final String sAcquisitionWaitingFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition/"
-            + "waiting";
-    public static final String sAcquisitionDoneFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition/done";
-    public static final String sAcquisitionBadFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition/bad";
+    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_ST_BATCH_1/data/acquisition";
+    public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
+            + "/waiting";
+    public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
+    public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
 
-    public static final String sBeastTestFilesPath = "./testFiles/watchlist/testDataAcquisition";
-    public static final String sBeastTransactTestFilesPath = "./testFiles/watchlist/testDataAcquisition/TRANSACTIONS";
-    public static final String sBeastCustomerTestFilesPath = "./testFiles/watchlist/testDataAcquisition/CUSTOMERS";
+    public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
+    public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
+    public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath +  "/CUSTOMERS";
+    public static final String sGroupsTestFilesFolderPath = "./testFiles/groups";
+    public static final String sUsersTestFilesFolderPath = "./testFiles/users";
+    public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
+    public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
 }

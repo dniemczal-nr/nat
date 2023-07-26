@@ -82,16 +82,32 @@ public class Config {
         return sAcquisitionBadFolderOnBatchServerPath;
     }
 
-    public static String getBeastTestFilesFolderPath() {
-        return sBeastTestFilesPath;
+    public static String getTestDataAcquisitionFolderPath() {
+        return sTestDataAcquisitionFolderPath;
     }
 
-    public static String getBeastTransactionTestFilesPath() {
-        return sBeastTransactTestFilesPath;
+    public static String getTransactionTestFilesPath() {
+        return sTransactTestFilesPath;
     }
 
-    public static String getBeastCustomerTestFilesPath() {
-        return sBeastCustomerTestFilesPath;
+    public static String getCustomerTestFilesPath() {
+        return sCustomerTestFilesPath;
+    }
+
+    public static String getGroupsTestFilesFolderPath() {
+        return sGroupsTestFilesFolderPath;
+    }
+
+    public static String getUsersTestFilesFolderPath() {
+        return sUsersTestFilesFolderPath;
+    }
+
+    public static String getAttachmentsTestFilesFolderPath() {
+        return sAttachmentsTestFilesFolderPath;
+    }
+
+    public static String getRealTimeMessagesFolderPath() {
+        return sRealTimeMessagesFolderPath;
     }
 
     public static String getProjectName() {
@@ -112,6 +128,22 @@ public class Config {
 
     public static String getDBDriverName() {
         return getProperty(Constants.sDBDriverName, false);
+    }
+
+    public static String getRestApiLoginName()  {
+        return getProperty(sRestApiLoginName, false);
+    }
+
+    public static String getRestApiPassword()  {
+        return getProperty(sRestApiPassword, false);
+    }
+
+    public static String getRestApiUrlToGetToken()  {
+        return sRestApiUrlToGetToken;
+    }
+
+    public static String getRestApiUrlToProcessRtMessage()  {
+        return sRestApiUrlToProcessRtMessage;
     }
 
     public static String getAppHostName() {
@@ -139,6 +171,18 @@ public class Config {
 
     public static String getSvnMessageDirectory() {
         return getProperty(sSVNMessageDirectory, false);
+    }
+
+    public static String getSvnTestUsersDirectory() {
+        return sSvnTestUsersDirectory;
+    }
+
+    public static String getSvnCustomersFileDirectory() {
+        return sSvnCustomersFileDirectory;
+    }
+
+    public static String getSvnRealTimeTestMessagesDirectory() {
+        return sSvnRealTimeTestMessagesDirectory;
     }
 
     public static String getUserDataAdminUsername() {

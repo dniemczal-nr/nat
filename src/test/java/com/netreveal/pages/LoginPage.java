@@ -101,4 +101,9 @@ public class LoginPage extends BasePage<LoginPage> {
             throw new IllegalStateException("Login Failed");
         }
     }
+
+    public String getLoginButtonText() {
+        return loginButton.getText();
+    }
+
 }
