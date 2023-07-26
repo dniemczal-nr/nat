@@ -20,15 +20,14 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//a[contains(@id,'SearchOtherAttributes')]")
     private WebElement supplementaryAttributesLabel;
 
-    @FindBy(xpath = "//div[contains(text(), 'locked')]")
+    @FindBy(xpath = "//p[contains(text(), 'locked')]")
     private WebElement lockedWarning;
 
     @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
     private WebElement caseStatus;
 
     @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
-    private WebElement typeSubtypeSelect;
-    private WebElement caseType;
+    private WebElement typeSubTypeSelect;
 
     @FindBy(xpath = "(//td[contains(@class,'STATUS')])[1]")
     private WebElement firstCaseStatus;

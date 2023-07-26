@@ -1,9 +1,9 @@
 package com.netreveal.pages;
 
-import com.netreveal.support.Utils;
-import com.util.Config;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.Select;
 
@@ -1968,38 +1968,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void attachDocumentIfThereIsNoAttachmentAdded() {
+        waits.waitForProcessingToFinish(processingTable);
         if (utils.isElementPresent(noRowsFoundLabel)) {
-            waits.waitForElementToBeClickableAndClick(attachFileButton);
-            File file = new File("testFiles/attachments/BEAST.png");
-            String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
-            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-            addFile.sendKeys(absolutePath);
-            waits.waitForElementToBeClickableAndClick(saveButton);
-        }
-    }
-
-    public void attachWlmBatchDocumentIfThereIsNoAttachmentAdded() {
-        if (utils.isElementPresent(noRowsFoundLabel)) {
-            waits.waitForElementToBeClickableAndClick(attachWlmBatchFileButton);
-            File file = new File("testFiles/attachments/BEAST.png");
-            String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
-            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-            addFile.sendKeys(absolutePath);
-            waits.waitForElementToBeClickableAndClick(saveButton);
-        }
-    }
-
-    public void attachWlmSlDocumentIfThereIsNoAttachmentAdded() {
-        if (utils.isElementPresent(noRowsFoundLabel)) {
-            waits.waitForElementToBeClickableAndClick(attachWlmSlFileButton);
-            File file = new File("testFiles/attachments/BEAST.png");
-            String absolutePath = file.getAbsolutePath();
-            WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
-            ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-            addFile.sendKeys(absolutePath);
-            waits.waitForElementToBeClickableAndClick(saveButton);
+            fillRequiredToAttachFileFields();
+            clickSave();
         }
     }
 

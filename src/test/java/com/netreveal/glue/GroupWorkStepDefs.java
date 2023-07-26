@@ -72,14 +72,6 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
-    @When("^I am providing and submitting a search criteria on All Minor Groups Page:$")
-    public void iAmProvidingAndSubmittingASearchCriteriaOnAllMinorGroupsPage(DataTable dataTable) {
-        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
-        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.fillAllMinorGroupsFields(list);
-        allMinorGroupsPage.clickSearch();
-    }
-
     @When("^I apply the following filters in WLM result view on All Alerts:$")
     public void iApplyTheFollowingFiltersInWlmResultViewOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -1462,23 +1454,6 @@ public class GroupWorkStepDefs {
     @When("^I attach document on Alert Details Page$")
     public void iAttachDocumentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickAttachFileButton();
-        alertDetailsManualPage.fillRequiredToAttachFileFields();
-        alertDetailsManualPage.clickSave();
-    }
-
-    @When("^I attach document on WLM Batch Alert Details Page$")
-    public void iAttachDocumentOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickWlmBatchAttachFileButton();
-        alertDetailsManualPage.fillRequiredToAttachFileFields();
-        alertDetailsManualPage.clickSave();
-    }
-
-    @When("^I attach document on WLM SL Alert Details Page$")
-    public void iAttachDocumentOnWlmSlAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.clickWlmSlAttachFileButton();
         alertDetailsManualPage.fillRequiredToAttachFileFields();
         alertDetailsManualPage.clickSave();
     }
@@ -1486,19 +1461,7 @@ public class GroupWorkStepDefs {
     @Then("^I assert that remembered document is present on Alert Details Page$")
     public void iAssertThatRememberedDocumentIsPresentOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedDocumentPresent()).isTrue();
-    }
-
-    @Then("^I assert that remembered document is present on WLM Batch Alert Details Page$")
-    public void iAssertThatRememberedDocumentIsPresentOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedWlmBatchDocumentPresent()).isTrue();
-    }
-
-    @Then("^I assert that remembered document is present on WLM SL Alert Details Page$")
-    public void iAssertThatRememberedDocumentIsPresentOnWlmSlAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        assertThat(alertDetailsManualPage.isRememberedWlmSlDocumentPresent()).isTrue();
+        assertThat(alertDetailsManualPage.isRememberedDocumentPresentOnAlertPage()).isTrue();
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
@@ -1668,18 +1631,6 @@ public class GroupWorkStepDefs {
     public void iAttachDocumentIfThereIsNoAttachmentAddedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.attachDocumentIfThereIsNoAttachmentAdded();
-    }
-
-    @When("^I attach document if there is no attachment added on WLM Batch Alert Details Page$")
-    public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmBatchAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.attachWlmBatchDocumentIfThereIsNoAttachmentAdded();
-    }
-
-    @When("^I attach document if there is no attachment added on WLM SL Alert Details Page$")
-    public void iAttachDocumentIfThereIsNoAttachmentAddedOnWlmSlAlertDetailsPage() {
-        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
-        alertDetailsManualPage.attachWlmSlDocumentIfThereIsNoAttachmentAdded();
     }
 
     @When("^I link Customer if there is no Customer linked in Customers Tab on Alert Details Page$")
