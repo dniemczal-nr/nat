@@ -17,6 +17,7 @@ Feature: Project Specific - 244 - New QA flag field to be populated when an aler
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
+    And I select today date for field: "LATEST_ACTION_TIMESTAMP_FROM"
     And I am searching for alerts with id "<id>" and type "<doamain id>" in status "<status id>" on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     Then I see link with text: "Alert QA: Key Actions"
@@ -29,6 +30,6 @@ Feature: Project Specific - 244 - New QA flag field to be populated when an aler
     Then I see notification text: "This action has already been performed for this alert, you cannot perform this action again" in: "ab-notification warning"
 
     Examples:
-      | user               | id | doamain id                | status id |
-      | test-cddsupervisor |    | CDD - ODD                 | Alert QA  |
-      | test-cddsupervisor |    | CDD - Customer Acceptance | Alert QA  |
+      | user               | id         | doamain id                | status id |
+      | test-cddsupervisor | A%         | CDD - ODD                 | Alert QA  |
+      | test-cddsupervisor | CDDRT2022% | CDD - Customer Acceptance | Alert QA  |

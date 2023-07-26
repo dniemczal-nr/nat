@@ -41,14 +41,14 @@ Feature: Project Specific - 194 - 2-eye and 4-eye review must be undertaken by d
     When I click element by id: "back"
     And I click icon button with hint: "Alert Audit Log"
     And I click element by id: "back"
-    And I click element by text: "Confirm"
+    And I click element by id: "<confirm id>"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
     When I click element by text: "Disprove"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
 
     Examples:
-      | user  | id                    | status id            |
-      | admin | WSR220908000000332813 | Referred             |
-      | admin | WSR220930000000359141 | Suspected            |
-      | admin | WSB221010000000374326 | Awaiting Information |
-      | admin | WSR220923000000351035 | Reopened             |
+      | user  | id                    | status id            | confirm id                         |
+      | admin | WSR220908000000332813 | Referred             | WLM__uCloseAlert(Referred)_EimInt  |
+      | admin | WSR220930000000359141 | Suspected            | WLM__uCloseAlert(Suspected)_EimInt |
+      | admin | WSB221010000000374326 | Awaiting Information | WLM__uCloseAlert(AI)_EimInt        |
+      | admin | WSR220923000000351035 | Reopened             | WLM__uCloseAlert(Reopened)_EimInt  |
