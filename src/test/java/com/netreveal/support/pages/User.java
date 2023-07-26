@@ -13,7 +13,8 @@ public class User {
     private String lastName;
     private String userDbId;
 
-    public User () {}
+    public User() {
+    }
 
     public User(String login, String firstName, String lastName,
                 String userDbId) {
