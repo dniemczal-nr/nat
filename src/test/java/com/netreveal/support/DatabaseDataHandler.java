@@ -88,7 +88,6 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         }
         return countryCodesAndNamesMap;
     }
-
     
     public void getAndStoreWlmAlertIdThatMeetsConditions(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();
