@@ -32,15 +32,16 @@ public class CddStepDefs extends BasePage<CddStepDefs> {
 
     @Then("^I am validating Weighted Score column$")
     public void iAmValidatingWeightedScoreColumn() {
-        String rowsXpath = "//div[@id='outerSectionDNB_CRR_PillarOvrDetailsWithCasesColumn']//tr[@class='even' "
-                + "or @class='odd'] | //div[@id='outerSectionDNB_CRR_AlertScoreContributionListOvr']//tr[@class='even'"
+        String rowsXpath = "//div[contains(@id,'outerSectionDNB_CRR_PillarOvrDetailsWithCasesColumn')]"
+                + "//tr[@class='even' or @class='odd'] | "
+                + "//div[contains(@id,'outerSectionDNB_CRR_AlertScoreContributionListOvr')]//tr[@class='even'"
                 + "or @class='odd']";
         List<WebElement> rows = driver.findElements(By.xpath(rowsXpath));
 
         for (int i = 1; i < rows.size(); i++ ) {
-            String initialScoreXpath = "(//td[@class='cell_DNB_CRR_OriginalScore'])[" + i + "]";
-            String weightXpath = "(//td[@class='cell_DNB_CRR_ContributionScoreWeight'])[" + i + "]";
-            String weightedScoreXpath = "(//td[@class='cell_DNB_CRR_WeightedContributionScore'])[" + i + "]";
+            String initialScoreXpath = "(//td[contains(@class,'cell_DNB_CRR_OriginalScore')])[" + i + "]";
+            String weightXpath = "(//td[contains(@class,'cell_DNB_CRR_ContributionScoreWeight')])[" + i + "]";
+            String weightedScoreXpath = "(//td[contains(@class,'cell_DNB_CRR_WeightedContributionScore')])[" + i + "]";
             String initialScore = driver.findElement(By.xpath(initialScoreXpath)).getText();
             String weight = driver.findElement(By.xpath(weightXpath)).getText();
             String weightedScore = driver.findElement(By.xpath(weightedScoreXpath)).getText();

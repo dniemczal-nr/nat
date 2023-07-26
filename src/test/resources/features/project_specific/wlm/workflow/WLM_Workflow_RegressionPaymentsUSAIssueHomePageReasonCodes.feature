@@ -10,7 +10,7 @@ Feature: [WLM][P1][DNBPLATMIG-5057] Regression Payments USA issue Home Page reas
     And I log into application by login: "admin" and password: "password"
 
     @DNBPLATMIG-5057_1
-  Scenario: Home Page
+  Scenario: Blocking alerts from WLM Payments tab
     When I click on tab with label: "WLM Payments"
     And I enter value: "New" to filter field: "Status"
     And I enter value: "WDR%" to filter field: "Alert Identifier"
@@ -35,7 +35,7 @@ Feature: [WLM][P1][DNBPLATMIG-5057] Regression Payments USA issue Home Page reas
       | Other                                                            | workflowReasonCode  |
 
   @DNBPLATMIG-5057_2
-  Scenario Outline: Group Work
+  Scenario Outline: Blocking alerts from All Alerts Page
     When I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
     And I enter value: "WDR%" to text field: "ALERT_IDENTIFIER"
