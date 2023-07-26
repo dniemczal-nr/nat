@@ -8,6 +8,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -55,7 +56,7 @@ public class DatabaseStepDefs {
         testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
-                testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), testDataHandler.readLocalFile(
+                testDataHandler.getListOfCustomersIdsFromCustomerFile(fileName), testDataHandler.readLocalFile(
                         Config.getCustomerTestFilesPath() + File.separator
                                 + "lastCustomersPutDate.txt"));
     }
@@ -88,10 +89,10 @@ public class DatabaseStepDefs {
     public void iAssertThatAllMatchDataForGeneratedBatchAlertInDbIsContainsFieldsNamesIncludedInSubjectId(
             String fileName) throws Exception {
         testDataHandler = new TestDataHandler();
-        boolean result = testDataHandler.verifyAllGeneratedBatchAlertsDataFromDb(fileName);
-        //assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
+        LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
+        assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
+                .isTrue();
     }
-
 
     //zurichonly
     @Then("I assert that zurich OrgUnit flags are properly changed in DB")
