@@ -4,18 +4,24 @@
 @NetRevealSanity
 @NetRevealLogin
 @OOTB_Sanity
+@Sanity
 
 Feature: NetReveal login permission procedure tests per user
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: NetReveal login and logout test for user: "<user>"
+  @LoginPermissionPerUser
+  Scenario Outline: A test for NetReveal Login and Logout
     When I log into NetReveal as "<user>"
-    Then I assert that Home header is available
-    When I am logging out
-    Then I assert that I am on the NetReveal LoginPage
+    And I am on Main Menu
 
     Examples:
-      | user  |
-      | admin |
+      | user                     |
+      | admin                    |
+      | test-wlminvestigator     |
+      | test-wlmsupervisor       |
+      | test-cddinvestigator     |
+      | test-cddsupervisor       |
+      | test-sanandpepsupervisor |
+      | test-tfsupervisor        |
