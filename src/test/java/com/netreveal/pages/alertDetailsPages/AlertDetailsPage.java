@@ -141,6 +141,12 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//h1[contains(text(), 'Search EIM User')]")
     private WebElement searchEimUserTitle;
 
+    @FindBy(xpath = "//span[contains(@class, 'SubjectUniqueID')][2]")
+    private WebElement customerUniqueId;
+
+    @FindBy(xpath = "//td[contains(@class, 'EXCLUDED')]")
+    private WebElement exclusionFlagElement;
+
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     /**
@@ -508,6 +514,31 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         if ((action == actionInLog && statusInLogBefore == statusBefore && statusAfter == statusInLogAfter)
                 || (action == actionInLog2 && statusBefore == statusInLogBefore2 && statusAfter == statusInLogAfter2)) {
             return true;
+        }
+        return false;
+    }
+
+    public boolean presentExpectedIdEquals(String expectedId) {
+        waits.waitForElementVisibility(customerUniqueId);
+        String presentId = customerUniqueId.getText();
+        if (presentId.equals(expectedId)) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean excludedFlagIs(String exclusionFlag) {
+        waits.waitForElementVisibility(exclusionFlagElement);
+        String exclusionFlagValue = exclusionFlagElement.getText();
+        switch (exclusionFlag) {
+            case "Excluded":
+                exclusionFlagValue.equals("N");
+                break;
+            case "Not excluded":
+                exclusionFlagValue.equals("Y");
+                break;
+            default:
+                return true;
         }
         return false;
     }

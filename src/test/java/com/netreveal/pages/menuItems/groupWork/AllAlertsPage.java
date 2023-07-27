@@ -236,6 +236,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id, 'Item_ContextSwitch_Alert0')]")
     private WebElement viewScreenType;
 
+    @FindBy(xpath = "//input[contains(@id, 'Search_AlertID_2')]")
+    private WebElement cssIdField;
+
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
@@ -1008,5 +1011,12 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
             waits.waitForElementToBeClickableAndClick(viewMenuClickPoint);
             waits.waitForElementToBeClickableAndClick(cssWatchlistManager);
         }
+    }
+
+    public void searchCssAlertWithID(String id) {
+        waits.waitForElementToBeClickableAndClick(cssIdField);
+        cssIdField.clear();
+        cssIdField.sendKeys(id);
+        searchButton.click();
     }
 }
