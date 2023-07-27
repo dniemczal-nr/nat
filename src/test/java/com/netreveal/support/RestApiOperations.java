@@ -66,13 +66,17 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     }
 
     public Map<String, String> getRtMessageProcessInfoFromResponseBody(String xmlResponseBody) {
+        xmlResponseBody = xmlResponseBody.replace("\\n", "");
+        xmlResponseBody = xmlResponseBody.replace("\"", "");
         String extractedWlmResult = testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
-                "/results//function[@name='ADD-TO-RESPONSE']//value");
+                "/result/message");
         Map<String, String> wlmResultValues = new HashMap<>();
 
-        wlmResultValues.put("atTransactionGroupId", testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
-                "/results//key[text()='trxId']//following-sibling::value"));
-        wlmResultValues.put("hitOrNot", testDataHandler.getElementTextFromXmlByXpath(extractedWlmResult, "//code"));
+        //wlmResultValues.put("messageResult", testDataHandler.getElementTextFromXmlByXpath(xmlResponseBody,
+        //"/results//key[text()='trxId']//following-sibling::value"));
+        //wlmResultValues.put("hitOrNot", testDataHandler.getElementTextFromXmlByXpath(extractedWlmResult, "//code"));
+
+        wlmResultValues.put("messageResult", extractedWlmResult);
 
         return wlmResultValues;
     }

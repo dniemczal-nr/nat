@@ -22,11 +22,10 @@ public class Constants {
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
     public static final String sRestApiEnvironment = "qa1";
-    public static final String sRestApiUrlToGetToken = "http://rt." + sRestApiEnvironment
-            + ".zurich.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
-    public static final String sRestApiUrlToProcessRtMessage = "http://rt." + sRestApiEnvironment
-            + ".zurich.fs.caws.local:8080/netreveal/rest-external/eim-services/v1.0.0/servicesmanager/processMessage";
-
+    public static final String sRestApiUrlToGetToken = "http://10.222.74.233:9090/netreveal/rest-external/oauth/"
+            + "token?grant_type=client_credentials";
+    public static final String sRestApiUrlToProcessRtMessage = "http://10.222.74.233:9090/netreveal/rest-external/"
+            + "eim-services/v1.0.0/servicesmanager/processMessageAsync";
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
@@ -52,7 +51,7 @@ public class Constants {
 
     public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
-    public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath +  "/CUSTOMERS";
+    public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath + "/CUSTOMERS";
     public static final String sGroupsTestFilesFolderPath = "./testFiles/groups";
     public static final String sUsersTestFilesFolderPath = "./testFiles/users";
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
