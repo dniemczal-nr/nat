@@ -245,7 +245,7 @@ public class TestFilesStepDefs {
     }
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent")
-    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent() {
+    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent() throws Exception {
         testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.areGeneratedAlertsFromRtMessagesSavedInDbAsExpected()).isTrue();
     }

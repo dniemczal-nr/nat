@@ -376,7 +376,7 @@ public class TestDataHandler {
         scenarioDataContainer.putList("atTransactionGroupIdList", atTransactionGroupIdList);
     }
 
-    public boolean areGeneratedAlertsFromRtMessagesSavedInDbAsExpected() {
+    public boolean areGeneratedAlertsFromRtMessagesSavedInDbAsExpected() throws Exception {
         List<Alert> generatedAlertsDataFromDb = scenarioDataContainer.getAlerts();
         Map<String, Map<String, String>> expectedDataFromXmlRtMessage = scenarioDataContainer
                 .getMapOfMaps("expectedRtMessagesResultsFromFile");
@@ -404,6 +404,7 @@ public class TestDataHandler {
             }
         } else {
             logger.error("List of alerts from DB has different size than amount of RT messages in XML file");
+            throw new Exception("List of alerts from DB has different size than amount of RT messages in XML file");
         }
         return result;
     }
