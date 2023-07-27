@@ -1,0 +1,54 @@
+@all
+@screen
+@P1
+@CDD_DisplayInitialScoreForEachContribution
+
+Feature: [CDD][P1][DNBPLATMIG-5056] Screen - Display unweighted risk score (Initial Score) for each contribution
+
+  Background:
+    Given I open environment
+
+  @DNBPLATMIG-5056_1
+  Scenario Outline: CDD Risk tab
+    When I log into application by login: "admin" and password: "password"
+    And I go to Customer with id: "<custID>"
+    And I click on tab with label: "CDD Risk"
+    And I click on tab with part of label: "<pillar>"
+    Then I see following columns in section
+      | COLUMN NAME    | SECTION NAME |
+      | Initial Score  | <pillar>     |
+      | Weight (%)     | <pillar>     |
+      | Weighted Score | <pillar>     |
+    And I am validating Weighted Score column
+
+    Examples:
+      | custID      | pillar           |
+      | DNNO5015016 | Override         |
+      | DNNO5015016 | Geography        |
+      | DNNO5015016 | Customer         |
+      | DNNO5015016 | Channel          |
+      | DNNO5015016 | Product          |
+      | DNNO5015016 | Transactions (X) |
+      | DNNO5015016 | Other            |
+
+  @DNBPLATMIG-5056_2
+  Scenario Outline: Alerts tab
+    When I log into application by login: "admin" and password: "password"
+    And I go to any Alert with type: "CDD - Customer Acceptance" and with main customer name: "<custName>"
+    And I click on tab with part of label: "<pillar>"
+    Then I see following columns in section
+      | COLUMN NAME    | SECTION NAME |
+      | Initial Score  | <pillar>     |
+      | Weight (%)     | <pillar>     |
+      | Weighted Score | <pillar>     |
+    And I am validating Weighted Score column
+
+    Examples:
+      | custName        | pillar       |
+      | Bartek Szymocha | Override     |
+      | Bartek Szymocha | Geography    |
+      | Bartek Szymocha | Customer (X) |
+      | Bartek Szymocha | Channel      |
+      | Bartek Szymocha | Product      |
+      | Bartek Szymocha | Transactions |
+      | Bartek Szymocha | Other        |

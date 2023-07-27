@@ -1,7 +1,14 @@
 package com.netreveal.glue;
 
 import com.frameworkium.core.ui.pages.BasePage;
-import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+
+import java.util.List;
+
+import static com.google.common.truth.Truth.assertThat;
 
 public class CddStepDefs extends BasePage<CddStepDefs> {
 
@@ -12,15 +19,42 @@ public class CddStepDefs extends BasePage<CddStepDefs> {
     }
 
     /* Group step for performing searching customer score
-     *
      * @param customerID - id of a customer
      */
-    @And("^I am searching score for customer with id: \"([^\"]*)\"$")
+    @When("^I am searching score for customer with id: \"([^\"]*)\"$")
     public void iAmSearchingScoreForCustomerWithId(String customerID) throws Throwable {
         genericStep.iSelectMenuOptionToCallScreen("Back Office->Search Customer Score");
         genericStep.iEnterValueToTextField(customerID, "CUSTOMER_SOURCE_REF_ID");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnFirstUnlockedLinkInFieldInSectionName("CUSTOMER_SOURCE_REF_ID", "Result");
         genericStep.iSeePageWithTitle("Customer Score History");
+    }
+
+    @Then("^I am validating Weighted Score column$")
+    public void iAmValidatingWeightedScoreColumn() {
+        String rowsXpath = "//div[contains(@id,'outerSectionDNB_CRR_PillarOvrDetailsWithCasesColumn')]"
+                + "//tr[@class='even' or @class='odd'] | "
+                + "//div[contains(@id,'outerSectionDNB_CRR_AlertScoreContributionListOvr')]//tr[@class='even'"
+                + "or @class='odd']";
+        List<WebElement> rows = driver.findElements(By.xpath(rowsXpath));
+
+        for (int i = 1; i < rows.size(); i++ ) {
+            String initialScoreXpath = "(//td[contains(@class,'cell_DNB_CRR_OriginalScore')])[" + i + "]";
+            String weightXpath = "(//td[contains(@class,'cell_DNB_CRR_ContributionScoreWeight')])[" + i + "]";
+            String weightedScoreXpath = "(//td[contains(@class,'cell_DNB_CRR_WeightedContributionScore')])[" + i + "]";
+            String initialScore = driver.findElement(By.xpath(initialScoreXpath)).getText();
+            String weight = driver.findElement(By.xpath(weightXpath)).getText();
+            String weightedScore = driver.findElement(By.xpath(weightedScoreXpath)).getText();
+            int weightedScoreFromOp;
+            try {
+                int initialScoreInt = Integer.parseInt(initialScore);
+                int weightInt = Integer.parseInt(weight);
+                weightedScoreFromOp = (initialScoreInt * weightInt) / 100;
+            } catch (NumberFormatException e) {
+                weightedScoreFromOp = 0;
+            }
+            String weightedScoreStr = Integer.toString(weightedScoreFromOp);
+            assertThat(weightedScoreStr.equals(weightedScore)).isTrue();
+        }
     }
 }

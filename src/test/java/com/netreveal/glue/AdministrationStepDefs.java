@@ -1,12 +1,21 @@
 package com.netreveal.glue;
 
+import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.pages.menuItems.administration.queuingAndRouting.QueueDefinitionPage;
+import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 import java.util.List;
 import java.util.Map;
 
-public class AdministrationStepDefs {
+public class AdministrationStepDefs extends BasePage<AdministrationStepDefs> {
+
+    public GenericStepDefs genericStepDefs;
+
+    public AdministrationStepDefs(Utils utils) {
+        this.genericStepDefs = new GenericStepDefs(utils);
+    }
 
     @Then("^I validate values from define sort order on Queue Definition Page$")
     public void iValidateValuesFromDefineSortOrderOnQueueDefinitionPage(List<Map<String, String>> valueList) {
@@ -14,6 +23,19 @@ public class AdministrationStepDefs {
         for (Map<String, String> valueRow : valueList) {
             queueDefinitionPage.validationOfDefineSortOrderTable(valueRow.get("ROW"), valueRow.get("DROPDOWN ID"),
                     valueRow.get("EXPECTED VALUE"));
+        }
+    }
+
+    @When("^I unlock all entities$")
+    public void iUnlockAllEntities() throws Throwable {
+        genericStepDefs.iSelectMenuOptionToCallScreen("Administration->Operations->Lock Manager");
+        genericStepDefs.iSeePageWithTitle("Lock Manager");
+        try {
+            genericStepDefs.iClickOnCheckBoxWithName("allbox");
+            genericStepDefs.iSelectValueFromDropdownListWithName("Unlock Entities", "workflowActionId");
+            genericStepDefs.iClickButtonWithLabel("Perform");
+        } catch (org.openqa.selenium.TimeoutException e) {
+            System.out.println("No entries to unlock");
         }
     }
 }
