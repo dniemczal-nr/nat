@@ -144,10 +144,10 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         while (nextPagePresent) {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
-                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
+                String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + displayedCaseName + "')]";
                 found = utils.isElementPresent(By.xpath(path));
             } else {
-                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
+                String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + caseName + "')]";
                 found = utils.isElementPresent(By.xpath(path));
             }
             if (found) {
@@ -159,10 +159,10 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         }
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
-            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
+            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + displayedCaseName + "')]";
             found = utils.isElementPresent(By.xpath(path));
         } else {
-            String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
+            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + caseName + "')]";
             found = utils.isElementPresent(By.xpath(path));
         }
         return found;

@@ -65,8 +65,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
     private WebElement assignToTextArea;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
-            + "[not(following-sibling::td[contains(@class,'ROW_LOCK')]/img)])[1]")
+    @FindBy(xpath = "//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
+            + "//label[contains(@for, 'checkedRow')][1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_IDENTIFIER')]"
