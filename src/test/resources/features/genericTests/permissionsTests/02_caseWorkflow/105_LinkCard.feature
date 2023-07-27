@@ -5,7 +5,7 @@
 @All
 @OOTB_EIM
 @GEN_105_LinkACard
-@WIP
+
 Feature:  Permissions - 105 - Case - Link a Card
 
   Background:
