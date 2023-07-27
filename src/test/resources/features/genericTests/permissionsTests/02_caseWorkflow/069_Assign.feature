@@ -5,7 +5,7 @@
 @All
 @OOTB_EIM
 @GEN_069_Assign
-@WIP
+
 Feature:  Permissions - 069 - Case - Assign (Mass Action)
 
   Background:

@@ -1117,7 +1117,7 @@ public class BackOfficeStepDefs {
     public void iLinkTransactionToExistingCaseOnTransactionDetailsPage() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
         transactionDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        transactionDetailsPage.findCaseById("%A%");
+        transactionDetailsPage.findCaseById("%C%");
         transactionDetailsPage.getFirstCaseName();
         transactionDetailsPage.selectFirstCase();
     }
