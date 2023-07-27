@@ -5,6 +5,7 @@ import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -69,6 +70,24 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
+    public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
+        String query = "SELECT \n"
+                + "  c.country_code as country_code,\n"
+                + "  c.country_name as country_name\n"
+                + "FROM country c\n";
+        netRevealDatabase.loadQueryResultSet(query);
+
+        ArrayList<String> countryCodeList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "country_code");
+        ArrayList<String> countryNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "country_name");
+
+        LinkedHashMap<String, String> countryCodesAndNamesMap = new LinkedHashMap<>();
+        for (int i = 0; i < countryCodeList.size(); i++) {
+            countryCodesAndNamesMap.put(countryCodeList.get(i), countryNameList.get(i));
+        }
+        return countryCodesAndNamesMap;
+    }
     
     public void getAndStoreWlmAlertIdThatMeetsConditions(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();

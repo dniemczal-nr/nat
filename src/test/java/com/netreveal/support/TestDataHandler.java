@@ -29,6 +29,7 @@ public class TestDataHandler {
     private static final Logger logger = LogManager.getLogger();
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private SimpleSupport simpleSupport;
+    private DatabaseDataHandler databaseDataHandler;
 
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
         NodeList list = xmlRootElement.getElementsByTagName(tagName);
@@ -67,7 +68,6 @@ public class TestDataHandler {
         }
     }
 
-
     public LinkedHashMap<String, LinkedHashMap<String, String>> mapSpecFileColumnNamesWithTestFileData(
             EntityType entityType,
             String fileName) {
@@ -90,8 +90,8 @@ public class TestDataHandler {
         return mappedData;
     }
 
-    public String getColumnValueFromTestFile(EntityType entityType, String fileName, String columnName,
-                                             String testFileIdForThisEntityType) {
+    public String getColumnValueFromSpecifiedRowOfTestFile(EntityType entityType, String fileName, String columnName,
+                                                           String testFileIdForThisEntityType) {
         return this.mapSpecFileColumnNamesWithTestFileData(entityType, fileName).get(testFileIdForThisEntityType)
                 .get(columnName);
     }
@@ -408,15 +408,15 @@ public class TestDataHandler {
         return result;
     }
 
-    public List<String> getListOfCustomerIdsFromCustomerFile(String customerFileName) {
-        LinkedHashMap<String, LinkedHashMap<String, String>> sourceXmlCustomersFileData
+    public List<String> getListOfCustomersIdsFromCustomerFile(String customerFileName) {
+        LinkedHashMap<String, LinkedHashMap<String, String>> customersFileData
                 = mapSpecFileColumnNamesWithTestFileData(EntityType.CUSTOMER,
                 customerFileName);
-        List<String> subjectIdListFromXml = new ArrayList<>();
-        for (Map.Entry<String, LinkedHashMap<String, String>> row : sourceXmlCustomersFileData.entrySet()) {
-            subjectIdListFromXml.add(row.getValue().get(EntityType.CUSTOMER.getDefaultTestFileIdName()));
+        List<String> subjectIdList = new ArrayList<>();
+        for (Map.Entry<String, LinkedHashMap<String, String>> row : customersFileData.entrySet()) {
+            subjectIdList.add(row.getValue().get(EntityType.CUSTOMER.getDefaultTestFileIdName()));
         }
-        return subjectIdListFromXml;
+        return subjectIdList;
     }
 
     public boolean areGeneratedAlertsInBatchProcessSavedInDbAsExpected(String customerFileName, String s) {
@@ -450,11 +450,11 @@ public class TestDataHandler {
     //ZICGEP-664
     public String getInformationFromSubjectId(String subjectId, String infoName) {
         if (subjectId.length() >= 24) {
-            String prefix = subjectId.substring(0, 5);
-            String individualCorporate = subjectId.substring(6, 7);
-            String dataSet = subjectId.substring(8, 13);
-            String watchlistFieldsCodes = subjectId.substring(14, 23);
-            String watchListId = subjectId.substring(24);
+            String prefix = subjectId.substring(0, 6);
+            String individualCorporate = subjectId.substring(7, 8);
+            String dataSet = subjectId.substring(9, 14);
+            String watchlistFieldsCodes = subjectId.substring(15, 24);
+            String watchListId = subjectId.substring(25);
 
             switch (infoName) {
                 case "prefix":
@@ -476,7 +476,6 @@ public class TestDataHandler {
         return null;
     }
 
-    //ONLYZURICH
     //ZICGEP-664
     public String translateWatchlistFieldCodeToFieldName(String code) {
         switch (code) {
@@ -501,7 +500,15 @@ public class TestDataHandler {
         }
     }
 
-    //ONLYZURICH
+    public String translateCountryCodeToCountryName(String countryCode) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        LinkedHashMap<String, String> countryCodesAndNamesMap
+                = databaseDataHandler.getMapOfCountryCodesAndNamesFromDb();
+        String result = countryCodesAndNamesMap.get(countryCode);
+        return result != null ? result : "Country for country code '" + countryCode + "' not found. The code does not "
+                + "exist in country table in DB or there is query syntax error. Check Console Output log.";
+    }
+
     //ZICGEP-664
     public String[] extractWatchlistFieldNamesFromSubjectId(String subjectId) {
         String watchlistFieldsCodes = getInformationFromSubjectId(subjectId, "watchlistFieldsCodes");
@@ -511,6 +518,17 @@ public class TestDataHandler {
         codesTranslated[2] = translateWatchlistFieldCodeToFieldName(watchlistFieldsCodes.substring(6));
 
         return codesTranslated;
+    }
+
+    public boolean doesAllMatchDataContainsExpectedWatchlistFieldsNames(String allMatchData, String subjectId) {
+        String[] extractedFieldsNames = extractWatchlistFieldNamesFromSubjectId(subjectId);
+        boolean result = true;
+        for (String fieldName : extractedFieldsNames) {
+            if (fieldName != null) {
+                result = allMatchData.contains(fieldName) && result;
+            }
+        }
+        return result;
     }
 
     public String readLocalFile(String localFilePath) {
@@ -552,6 +570,147 @@ public class TestDataHandler {
         return readLocalFile(file1.getPath()).equals(readLocalFile(file2.getPath()));
     }
 
+    public List<Alert> extractListOfAlertsWithSameSubjectId(List<Alert> alertsList, String subjectId) {
+        List<Alert> alertsWithSameSubjectId = new ArrayList<>();
+        for (Alert alert : alertsList) {
+            if (alert.getSubjectId().equals(subjectId)) {
+                alertsWithSameSubjectId.add(alert);
+            }
+        }
+        return alertsWithSameSubjectId;
+    }
+
+    public void removeAllAlertsWithSubjectIdFromList(List<Alert> list, String subjectId) {
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).getSubjectId().equals(subjectId)) {
+                list.remove(i);
+            }
+        }
+    }
+
+    public LinkedHashMap<String, String> verifyDbDataOfAllGeneratedBatchAlerts(String fileName) throws Exception {
+        String message = "===== VERIFICATION OF DB DATA FOR BATCH ALERTS GENERATED ON "
+                + readLocalFile(Config.getCustomerTestFilesPath() + File.separator
+                + "lastCustomersPutDate.txt");
+        message = message.replace("\n", "") + " =====" + "\n";
+
+        message += "The conditions we want to meet for each alert: \n"
+                + "  1. 'All match data' contains every check field embedded in subjectID \n"
+                + "  2. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
+                + "  3. If subjectID contains 'RES', we expect that customer Country Of Residence is consistent with "
+                + "'All match data'\n";
+        StringBuilder finalMessage = new StringBuilder(message);
+        finalMessage.append("\n");
+        logger.info(message);
+
+        List<String> subjectIdListFromFileUploadedByBatch = getListOfCustomersIdsFromCustomerFile(fileName);
+        List<Alert> alertsDataFromDb = new ArrayList<>(scenarioDataContainer.getAlerts());
+        List<String> alreadyVerifiedSubjectIds = new ArrayList<>();
+        boolean verificationResult = true;
+        List<Alert> alertsWithSameSubjectId;
+
+        for (String currentSubjectId : subjectIdListFromFileUploadedByBatch) {
+            String currentCountryOfResidence = "";
+            List<String> currentAllMatchDataList = new ArrayList<>();
+            List<String> currentCheckNameList = new ArrayList<>();
+
+            message = " --- Subject ID: \"" + currentSubjectId + "\" - checking the associated alert ---";
+            finalMessage.append(message).append("\n");
+            logger.info(message);
+
+            if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
+                alreadyVerifiedSubjectIds.add(currentSubjectId);
+                alertsWithSameSubjectId = extractListOfAlertsWithSameSubjectId(alertsDataFromDb, currentSubjectId);
+
+                if (alertsWithSameSubjectId.size() > 0) {
+                    Iterator<Alert> iterator = alertsWithSameSubjectId.iterator();
+                    while (iterator.hasNext()) {
+                        Alert nextAlert = iterator.next();
+                        String corporateIndividual = getInformationFromSubjectId(currentSubjectId,
+                                "individualCorporate");
+
+                        if (!doesAllMatchDataContainsExpectedWatchlistFieldsNames(nextAlert.getAllMatchData(),
+                                nextAlert.getSubjectId()) || !nextAlert.getCheckName().toLowerCase().contains(
+                                corporateIndividual.equals("I") ? "individual" : "corporate")) {
+                            iterator.remove();
+                            currentAllMatchDataList.add(nextAlert.getAllMatchData());
+                            currentCheckNameList.add(nextAlert.getCheckName());
+                        }
+                    }
+                    boolean isAllMatchDataOrCheckNameCorrect = alertsWithSameSubjectId.size() > 0;
+                    boolean isCountryOfResidenceOkIfApplicable = true;
+
+                    if (alertsWithSameSubjectId.size() >= 1
+                            && getInformationFromSubjectId(currentSubjectId, "watchlistFieldsCodes")
+                            .contains("RES")) {
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            String countryOfResidenceCode = getColumnValueFromSpecifiedRowOfTestFile(
+                                    EntityType.CUSTOMER, fileName, "CountryOfResidence", currentSubjectId);
+                            currentCountryOfResidence = translateCountryCodeToCountryName(countryOfResidenceCode);
+                            if (!nextAlert.getAllMatchData().toLowerCase().contains(currentCountryOfResidence
+                                    .toLowerCase())) {
+                                iterator.remove();
+                                currentAllMatchDataList.add(nextAlert.getAllMatchData());
+                            }
+                        }
+                        isCountryOfResidenceOkIfApplicable = alertsWithSameSubjectId.size() > 0;
+                    }
+
+                    if (alertsWithSameSubjectId.size() == 1) {
+                        message = "     OK! ";
+                        logger.error(message);
+                        finalMessage.append(message).append("\n");
+                    } else if (alertsWithSameSubjectId.size() == 0) {
+                        //all things that possibly caused the 0
+                        if (!isAllMatchDataOrCheckNameCorrect) {
+                            message = "  >>> BAD NEWS >>> 'All Match Data' OR 'Check Name' does NOT meet requirements."
+                                    + "\n- Found 'All match data' entries:\n";
+                            for (String currentAllMatchData : currentAllMatchDataList) {
+                                message += "[" + currentAllMatchData + "]\n";
+                            }
+                            message += "- Found 'Check name' entries:\n";
+                            for (String currentCheckName : currentCheckNameList) {
+                                message += "[" + currentCheckName + "]\n";
+                            }
+                            logger.error(message);
+                            finalMessage.append(message).append("\n");
+                            verificationResult = false;
+                        }
+                        if (!isCountryOfResidenceOkIfApplicable) {
+                            message = "  >>> BAD NEWS >>> Any alert associated with the subjectID does not meet "
+                                    + "'Country of Residence' condition. \n- Country found in CUSTOMERS file: "
+                                    + currentCountryOfResidence + "\n" + "- Found 'All match data' entries:\n";
+                            for (String currentAllMatchData : currentAllMatchDataList) {
+                                message += currentAllMatchData + "\n";
+                            }
+                            logger.error(message);
+                            finalMessage.append(message).append("\n");
+                            verificationResult = false;
+                        }
+                    } else {
+                        message = "  >>> BAD NEWS >>> There is more than one alert associated with the SubjectId that "
+                                + "meets preconditions. Further verification of the alert aborted.";
+                        logger.error(message);
+                        finalMessage.append(message).append("\n");
+                        verificationResult = false;
+                    }
+                } else {
+                    message = "  >>> BAD NEWS >>> Alert associated with the subjectID does NOT exist"
+                            + " in DB for analyzed date.";
+                    logger.error(message);
+                    finalMessage.append(message).append("\n");
+                    verificationResult = false;
+                }
+            }
+        }
+        LinkedHashMap<String, String> result = new LinkedHashMap<>();
+        result.put("verificationResult", Boolean.toString(verificationResult));
+        result.put("finalMessage", finalMessage.toString());
+        return result;
+    }
+
     //ZICGEP-664
     public boolean isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();
@@ -567,15 +726,10 @@ public class TestDataHandler {
         String finalMessage = "";
         for (Alert alertFromDb : alertsFromDbList) {
             int counter = 1;
-            String[] watchlistFieldsToCheck = extractWatchlistFieldNamesFromSubjectId(alertFromDb.getSubjectId());
             String corporateIndividual = getInformationFromSubjectId(currentSubjectId, "individualCorporate");
             if (!result && alertFromDb.getSubjectId().equals(phantomAlertToCompare.getSubjectId())
-                    && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[0] != null
-                    ? watchlistFieldsToCheck[0] : "")
-                    && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[1] != null
-                    ? watchlistFieldsToCheck[1] : "")
-                    && alertFromDb.getAllMatchData().contains(watchlistFieldsToCheck[2] != null
-                    ? watchlistFieldsToCheck[2] : "")
+                    && doesAllMatchDataContainsExpectedWatchlistFieldsNames(alertFromDb.getAllMatchData(),
+                    alertFromDb.getSubjectId())
                     && alertFromDb.getCheckName().toLowerCase().contains(corporateIndividual.equals("I")
                     ? "individual" : "corporate")) {
                 result = phantomAlertToCompare.getSubjectName().equals(alertFromDb.getSubjectName());
