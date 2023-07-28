@@ -62,4 +62,4 @@ logs/
 screenshots/
 temp/
 chromedriver.exe
-lastCustomersPutDate.txt
+./testFiles/watchlist/testDataAcquisition/CUSTOMERS/lastCustomersPutDate.txt
