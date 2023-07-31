@@ -5,12 +5,16 @@ import org.tmatesoft.svn.core.SVNProperties;
 import org.tmatesoft.svn.core.SVNURL;
 import org.tmatesoft.svn.core.auth.ISVNAuthenticationManager;
 import org.tmatesoft.svn.core.internal.io.dav.DAVRepositoryFactory;
+import org.tmatesoft.svn.core.io.ISVNEditor;
 import org.tmatesoft.svn.core.io.SVNRepository;
 import org.tmatesoft.svn.core.io.SVNRepositoryFactory;
+import org.tmatesoft.svn.core.io.diff.SVNDeltaGenerator;
 import org.tmatesoft.svn.core.wc.SVNWCUtil;
 
 import java.io.*;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 
 import static com.util.Config.*;
@@ -70,6 +74,41 @@ public class SvnClient {
             byteArrayOutputStream.writeTo(outputStream);
             closeFileByteStreamFromSvnRepository(byteArrayOutputStream);
         } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void deleteFileFromSvnRepository(String svnDirectory, String fileName, String commitMessage) {
+        SVNRepository repository = getRepositoryOfDirectory(svnDirectory);
+        try {
+            ISVNEditor editor = repository.getCommitEditor(commitMessage, null, true, null);
+            editor.openRoot(-1);
+            editor.deleteEntry(fileName, -1);
+            editor.closeDir();
+            editor.closeEdit();
+        } catch (SVNException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void putFileOnSvnRepositoryReplacingIfExists(String svnDirectory, String fileNameToPut,
+                                                        String localSourcePath, String commitMessage) {
+        SVNRepository repository = getRepositoryOfDirectory(svnDirectory);
+        try {
+            ISVNEditor editor = repository.getCommitEditor(commitMessage, null, true, null);
+            editor.openRoot(-1);
+            editor.deleteEntry(fileNameToPut, -1);
+            editor.addFile(fileNameToPut, null, -1);
+            editor.applyTextDelta(fileNameToPut, null);
+            byte[] data = Files.readAllBytes(Path.of(localSourcePath));
+
+            SVNDeltaGenerator deltaGenerator = new SVNDeltaGenerator();
+            String checksum = deltaGenerator.sendDelta(fileNameToPut, new ByteArrayInputStream(data), editor, true);
+
+            editor.closeFile(fileNameToPut, checksum);
+            editor.closeDir();
+            editor.closeEdit();
+        } catch (SVNException | IOException e) {
             throw new RuntimeException(e);
         }
     }
