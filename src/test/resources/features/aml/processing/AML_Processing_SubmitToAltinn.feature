@@ -117,6 +117,7 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
 
 
   @DNBPLATMIG-1038
+    @alamakota1
   Scenario: [DNBPLATMIG-1038] Altinn case must go to Altinn Review status from Feedback from Submission Failed status
     When I create new Case with narrativeCase: "Test for Submit to Altinn", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerId: "26501050000"

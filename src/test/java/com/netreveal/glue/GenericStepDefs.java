@@ -3797,6 +3797,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I see empty value in field with name: \"([^\"]*)\"$")
+    public void iSeeEmptyValueInFieldWithName(String name) {
+        String xpath = String.format("//span[contains(@class, '%s')]", name);
+        String emptyText = driver.findElement(By.xpath(xpath)).getText();
+        System.out.println("Empty text: " + emptyText);
+        assertThat(emptyText.isEmpty()).isTrue();
+    }
+
     // ----------- HOVING ELEMENTS METHODS -----------
     /**
      * It hoves over element to open e.g view menu

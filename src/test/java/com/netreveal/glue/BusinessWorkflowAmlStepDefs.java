@@ -766,7 +766,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      */
     @When("^I link Case to New Customer as Main Subject with customerName: \"([^\"]*)\"$")
     public void iLinkCaseToNewCustomerAsMainSubjectWithCustomerName(String customerName) throws Throwable {
-        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the alert",
+        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the case",
                 "Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickIconButtonWithHint("Link Customer To Case");
@@ -775,7 +775,6 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iWaitHereForSeconds("5");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
         genericStep.iWaitHereForSeconds("5");
-
         genericStep.iWaitForProcessingEnd();
     }
 
