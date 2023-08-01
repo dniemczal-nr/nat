@@ -14,6 +14,8 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -773,5 +775,29 @@ public class TestDataHandler {
             scenarioDataContainer.putValue("finalMessage", finalMessage);
         }
         return result;
+    }
+
+    public boolean isLastQaBuildDateAfterLastPutCustomersByBatch() {
+        String lastQaBuildDate = scenarioDataContainer.getValue("dateOfLastQaBuild");
+        String lastCustomersPutDate = readLocalFile(Config.getCustomerTestFilesPath() + File.separator
+                + "lastCustomersPutDate.txt");
+        try {
+            Date dateOfLastQaBuild = new SimpleDateFormat("yyyy-MM-dd hh:mm").parse(lastQaBuildDate);
+            Date dateOfLastCustomersPut = new SimpleDateFormat("yyyy-MM-dd hh:mm")
+                    .parse(lastCustomersPutDate.replace("\n", ""));
+
+            if (dateOfLastCustomersPut.compareTo(dateOfLastQaBuild) < 0) {
+                return true;
+            }
+            return false;
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void mergeExistingFileWithNewContent(String filePath, String fileName, String contentToAdd) {
+        String path = filePath + File.separator + fileName;
+        createNewFile(filePath, fileName, readLocalFile(path) + "\n" + contentToAdd);
+        logger.info("Content added to file: " + path);
     }
 }

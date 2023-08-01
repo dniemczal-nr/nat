@@ -281,7 +281,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         netRevealDatabase.loadQueryResultSet(query);
     }
 
-    public String getDateOfLastQaBuild() {
+    public String getDateTimeOfLastQaBuild() {
         String query = "select max(last_updated_timestamp) from applications";
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);

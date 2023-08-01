@@ -181,6 +181,10 @@ public class Config {
         return sSvnCustomersFileDirectory;
     }
 
+    public static String getSvnAutomationTestsWorkspaceDirectory() {
+        return sSvnAutomationTestsWorkspaceDirectory;
+    }
+
     public static String getSvnRealTimeTestMessagesDirectory() {
         return sSvnRealTimeTestMessagesDirectory;
     }

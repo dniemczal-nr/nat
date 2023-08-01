@@ -12,7 +12,7 @@ Feature: QA Data - Import Test Users to QA environment
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Administration->Config Management->Import Configuration"
-    And I get Test Users xml file from SVN and put it on local machine to use it in next steps
+    And I get Test Users xml file from SVN and put it locally
     And I choose Users configuration file "test_data-users.xml" on Import Configuration Page
     And I click on Users checkbox as item to be imported on Import Configuration Page
     And I click on User-Group Relations checkbox as item to be imported on Import Configuration Page

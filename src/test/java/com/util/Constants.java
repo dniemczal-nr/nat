@@ -36,6 +36,8 @@ public class Constants {
             + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329/";
     public static final String sSvnOrgUnitsSqlFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest/";
+    public static final String sSvnAutomationTestsWorkspaceDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/automationTestsWorkspace/";
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
 

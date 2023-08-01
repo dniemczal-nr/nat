@@ -64,9 +64,9 @@ public class DatabaseStepDefs {
     @When("I get and store the date of the last QA build from the DB")
     public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String date = databaseDataHandler.getDateOfLastQaBuild().substring(0, 10);
+        String date = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        scenarioDataContainer.putValue("dateOfLastQaBuild", "date");
+        scenarioDataContainer.putValue("dateOfLastQaBuild", date);
     }
 
     //zurichonly

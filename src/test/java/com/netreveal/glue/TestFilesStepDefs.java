@@ -8,6 +8,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.util.List;
+
 import static com.google.common.truth.Truth.assertThat;
 
 
@@ -20,7 +22,7 @@ public class TestFilesStepDefs {
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private TestDataHandler testDataHandler = new TestDataHandler();
-    private ScenarioDataContainer scenarioDataContainer;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DatabaseDataHandler databaseDataHandler;
 
 
@@ -84,6 +86,43 @@ public class TestFilesStepDefs {
                         + "111111");
     }
 
+    @When("I change all CustomerSourceUniqueId and CustomerSourceRefId columns values in remembered CUSTOMERS file")
+    public void iChangeAllCustSourceUniqueIdAndCustSourceRefIdColumnValuesUsingStoredEndofdayInRememberedCustFile() {
+        String rememberedName = utils.getVariable("newTestFileName");
+        testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
+                rememberedName, "CustomerSourceUniqueId", utils.getVariable("endofday")
+                        + "111111");
+    }
+
+    @When("I save SubjectIds from put remembered CUSTOMERS file "
+            + "in file to remember them until next QA environment build")
+    public void iSaveSubjectsIdsFromPutRememberedCustomersFileInFileToRememberThemUntilNextQaEnvironmentBuild() {
+        String rememberedFileName = utils.getVariable("newTestFileName");
+        if (scenarioDataContainer.getValue("customersFilePutWithSuccess").equals("true")) {
+            List<String> subjectsIdsList = testDataHandler.getListOfCustomersIdsFromCustomerFile(rememberedFileName);
+            StringBuilder content = new StringBuilder();
+            for (String subjectId : subjectsIdsList) {
+                if (content.toString().equals("")) {
+                    content.append(subjectId);
+                } else {
+                    content.append("\n").append(subjectId);
+                }
+            }
+            testDataHandler.mergeExistingFileWithNewContent(Config.getCustomerTestFilesPath(),
+                    "subjectsIdsAlreadyEnteredByBatch.txt", content.toString());
+        }
+    }
+
+    @When("I clear file that stores CustomersIDs already entered by batch, "
+            + "if last QA build was after last Customers load by batch")
+    public void iClearFileThatStoresCustomersIdsAlreadyEnteredByBatchIfLastQaBuildWasAfterLastCustomersLoadByBatch() {
+        if (testDataHandler.isLastQaBuildDateAfterLastPutCustomersByBatch()) {
+            testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
+                    "subjectsIdsAlreadyEnteredByBatch.txt", "");
+        }
+
+    }
+
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
         if (!remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
@@ -93,9 +132,12 @@ public class TestFilesStepDefs {
                     utils.getVariable("newTestFileName")).getPath();
             remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
-            String today = utils.getCurrentDateFormatted("YYYY-MM-dd");
+            String today = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
             testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
                     "lastCustomersPutDate.txt", today);
+            scenarioDataContainer.putValue("customersFilePutWithSuccess", "true");
+        } else {
+            scenarioDataContainer.putValue("customersFilePutWithSuccess", "false");
         }
     }
 
