@@ -24,7 +24,7 @@
         <allure.version>2.13.6</allure.version>
         <cucumber.version>6.8.0</cucumber.version>
         <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
-        <threads>2</threads>
+        <threads>1</threads>
         <tags>~@ignore</tags>
         <customArgLine></customArgLine>
 
