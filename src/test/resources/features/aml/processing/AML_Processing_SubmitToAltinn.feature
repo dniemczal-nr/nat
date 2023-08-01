@@ -126,17 +126,17 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I click button with label: "Submit"
     And I wait, refresh and check status with name: "Submission Failed"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Altinn Status"
-    And I see value: "Validation error from Altinn" in field: "SUBMISSION_STATUS"
-    And I click button with label: "Feedback from Submission failed"
-    And I see case status: "Altinn Review"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I see value: "Validation error from Altinn" in field: "pairRight fieldspan_DNB_ALT_SubmissionStatus"
+    When I click button with label: "Feedback from Submission failed"
+    Then I see case status: "Altinn Review"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I click Key Action button with label: "Return for Update"
     And I select value: "Case incomplete" from dropdown list with name: "REASON_CODE"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I link Case to New Customer as Main Subject with customerName: "%RUDD%"
-    When I run test for following jira stories: "DNBPLATMIG-1040"
+    And I run test for following jira stories: "DNBPLATMIG-1040"
     And I click Key Action button with label: "Create Altinn Report"
     And I select values: "Annet|Destinasjon|Dokumentasjon" from multi-choice list with name: "MT2_REASON_ID"
     And I click button with label: "Save"
@@ -144,9 +144,7 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I click button with label: "Submit"
     And I wait, refresh and check status with name: "Altinn Accepted"
     And I go to Altinn Form
-    And I see value: "Annet Destinasjon Dokumentasjon " in Altinn Form
-    And I logout from application
-    Then I am on login page
+    Then I see value: "Annet Destinasjon Dokumentasjon " in Altinn Form 
 
 #  @DNBPLATMIG-2984
 #  Scenario Outline: Check Key action 'Return For Update' from status 'Pending Approval Altinn' (aml_norwegian_invest)
