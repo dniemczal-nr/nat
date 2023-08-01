@@ -144,7 +144,7 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I click button with label: "Submit"
     And I wait, refresh and check status with name: "Altinn Accepted"
     And I go to Altinn Form
-    Then I see value: "Annet Destinasjon Dokumentasjon " in Altinn Form 
+    Then I see value: "Annet Destinasjon Dokumentasjon " in Altinn Form
 
 #  @DNBPLATMIG-2984
 #  Scenario Outline: Check Key action 'Return For Update' from status 'Pending Approval Altinn' (aml_norwegian_invest)
