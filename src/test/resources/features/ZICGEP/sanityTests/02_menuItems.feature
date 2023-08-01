@@ -112,6 +112,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | Administration->Scheduler->Job Schedules                                 | Job Schedules                            | is not          | is not       |
              # Connectivity
       | test_master_1l_investigator | Administration->Connectivity                                             |                                          | is not          | is not       |
+      | test_master_1l_investigator | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                      | is not          | is not       |
+      | test_master_1l_investigator | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters                    | is not          | is not       |
+      | test_master_1l_investigator | Administration->Connectivity->External Connectors                        | External Connector List                  | is not          | is not       |
                   # Maintenance
       | test_master_1l_investigator | Administration->Maintenance                                              |                                          | is not          | is not       |
       | test_master_1l_investigator | Administration->Maintenance->Account Statuses                            | Account Statuses                         | is not          | is not       |
@@ -126,9 +129,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | Administration->Maintenance->Transaction Types                           | Transaction Types                        | is not          | is not       |
                   # System
       | test_master_1l_investigator | Administration->System                                                   |                                          | is not          | is not       |
-      #| test_master_1l_investigator | Administration->System->Installed Modules                                | Installed Modules                   | is not          | is not       |
-      #| test_master_1l_investigator | Administration->System->System Parameters                                | System Parameters                   | is not          | is not       |
-      #| test_master_1l_investigator | Administration->System->Licencing                                        | Licencing                           | is not          | is not       |
+      | test_master_1l_investigator | Administration->System->Installed Modules                                | Installed Modules                        | is not          | is not       |
+      | test_master_1l_investigator | Administration->System->System Parameters                                | System Parameters                        | is not          | is not       |
+      | test_master_1l_investigator | Administration->System->Licencing                                        | Licencing                                | is not          | is not       |
                   # Config Management
       | test_master_1l_investigator | Administration->Config Management                                        |                                          | is not          | is not       |
       | test_master_1l_investigator | Administration->Config Management->Menu Editor                           | Menu Editor                              | is not          | is not       |
@@ -365,6 +368,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Administration->Scheduler->Job Schedules                                 | Job Schedules                            | is not          | is not       |
                   # Connectivity
       | test_master_2l_compliance | Administration->Connectivity                                             |                                          | is not          | is not       |
+      | test_master_2l_compliance | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                      | is not          | is not       |
+      | test_master_2l_compliance | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters                    | is not          | is not       |
+      | test_master_2l_compliance | Administration->Connectivity->External Connectors                        | External Connector List                  | is not          | is not       |
                   # Maintenance
       | test_master_2l_compliance | Administration->Maintenance                                              |                                          | is not          | is not       |
       | test_master_2l_compliance | Administration->Maintenance->Account Statuses                            | Account Statuses                         | is not          | is not       |
@@ -379,16 +385,16 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Administration->Maintenance->Transaction Types                           | Transaction Types                        | is not          | is not       |
                   # System
       | test_master_2l_compliance | Administration->System                                                   |                                          | is not          | is not       |
-      #| test_master_2l_compliance | Administration->System->Installed Modules                                | Installed Modules                   | is not          | is not       |
-      #| test_master_2l_compliance | Administration->System->System Parameters                                | System Parameters                   | is not          | is not       |
-      #| test_master_2l_compliance | Administration->System->Licencing                                        | Licencing                           | is not          | is not       |
+      | test_master_2l_compliance | Administration->System->Installed Modules                                | Installed Modules                        | is not          | is not       |
+      | test_master_2l_compliance | Administration->System->System Parameters                                | System Parameters                        | is not          | is not       |
+      | test_master_2l_compliance | Administration->System->Licencing                                        | Licencing                                | is not          | is not       |
                   # Config Management
       | test_master_2l_compliance | Administration->Config Management                                        |                                          | is not          | is not       |
       | test_master_2l_compliance | Administration->Config Management->Menu Editor                           | Menu Editor                              | is not          | is not       |
       | test_master_2l_compliance | Administration->Config Management->Import Configuration                  | Configuration                            | is not          | is not       |
       | test_master_2l_compliance | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export       | is not          | is not       |
                   # Operations
-      | test_master_2l_compliance | Administration->Operations                                               |                                          | is              | is           |
+      | test_master_2l_compliance | Administration->Operations                                               |                                          | is              | is not       |
       | test_master_2l_compliance | Administration->Operations->Lock Manager                                 | Lock Manager                             | is              | is           |
       | test_master_2l_compliance | Administration->Operations->System Metrics                               | System Metrics                           | is not          | is not       |
       | test_master_2l_compliance | Administration->Operations->Server States                                | Server States                            | is not          | is not       |
@@ -590,34 +596,37 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Administration->Authentication->Home Page Editor                         | Home Page Editor                         | is not          | is not       |
       | test_fcrs_superadmin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is              | is           |
                   # User Monitoring
-      | test_fcrs_superadmin | Administration->User Monitoring                                          |                                          | is not          | is not       |
-      | test_fcrs_superadmin | Administration->User Monitoring->User Trace Results                      | User Trace Results                       | is not          | is not       |
+      | test_fcrs_superadmin | Administration->User Monitoring                                          |                                          | is              | is not       |
+      | test_fcrs_superadmin | Administration->User Monitoring->User Trace Results                      | User Trace Results                       | is              | is           |
                   # Authorisation
       | test_fcrs_superadmin | Administration->Authorisation                                            |                                          | is              | is not       |
       | test_fcrs_superadmin | Administration->Authorisation->Roles                                     | Roles                                    | is              | is           |
-      | test_fcrs_superadmin | Administration->Authorisation->Permission Editor                         | Permission Editor                        | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Authorisation->Permission Editor                         | Permission Editor                        | is              | is           |
       | test_fcrs_superadmin | Administration->Authorisation->Domains                                   | Domains                                  | is              | is           |
       | test_fcrs_superadmin | Administration->Authorisation->Organizational Units                      | Organizational Units                     | is              | is           |
                   # Auditing
-      | test_fcrs_superadmin | Administration->Auditing                                                 |                                          | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Auditing->Audit Log Search                               | Audit Log Search                         | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Auditing->Audit Configuration                            | Audit Configuration                      | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Auditing->User Summary                                   | User Summary                             | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Auditing->Permission Analysis                            | Permission Analysis                      | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Auditing->Role Analysis                                  | Role Analysis                            | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Auditing                                                 |                                          | is              | is not       |
+      | test_fcrs_superadmin | Administration->Auditing->Audit Log Search                               | Audit Log Search                         | is              | is           |
+      | test_fcrs_superadmin | Administration->Auditing->Audit Configuration                            | Audit Configuration                      | is              | is           |
+      | test_fcrs_superadmin | Administration->Auditing->User Summary                                   | User Summary                             | is              | is           |
+      | test_fcrs_superadmin | Administration->Auditing->Permission Analysis                            | Permission Analysis                      | is              | is           |
+      | test_fcrs_superadmin | Administration->Auditing->Role Analysis                                  | Role Analysis                            | is              | is           |
                   # Security
-      | test_fcrs_superadmin | Administration->Security                                                 |                                          | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Security->Security Classifications                       | Security Classifications                 | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Security->Authentication Control                         | Authentication Control                   | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Security                                                 |                                          | is              | is not       |
+      | test_fcrs_superadmin | Administration->Security->Security Classifications                       | Security Classifications                 | is              | is           |
+      | test_fcrs_superadmin | Administration->Security->Authentication Control                         | Authentication Control                   | is              | is           |
                   # Session Management
-      | test_fcrs_superadmin | Administration->Session Management                                       |                                          | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Session Management->Active Sessions                      | Active Sessions                          | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Session Management->Session Parameters                   | Session Parameters                       | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Session Management                                       |                                          | is              | is not       |
+      | test_fcrs_superadmin | Administration->Session Management->Active Sessions                      | Active Sessions                          | is              | is           |
+      | test_fcrs_superadmin | Administration->Session Management->Session Parameters                   | Session Parameters                       | is              | is           |
                   # Scheduler
       | test_fcrs_superadmin | Administration->Scheduler                                                |                                          | is              | is not       |
       | test_fcrs_superadmin | Administration->Scheduler->Job Schedules                                 | Job Schedules                            | is              | is           |
                   # Connectivity
-      | test_fcrs_superadmin | Administration->Connectivity                                             |                                          | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Connectivity                                             |                                          | is              | is not       |
+      | test_fcrs_superadmin | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                      | is              | is           |
+      | test_fcrs_superadmin | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters                    | is              | is           |
+      | test_fcrs_superadmin | Administration->Connectivity->External Connectors                        | External Connector List                  | is              | is           |
                   # Maintenance
       | test_fcrs_superadmin | Administration->Maintenance                                              |                                          | is              | is not       |
       | test_fcrs_superadmin | Administration->Maintenance->Account Statuses                            | Account Statuses                         | is              | is           |
@@ -631,24 +640,24 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                       | is              | is           |
       | test_fcrs_superadmin | Administration->Maintenance->Transaction Types                           | Transaction Types                        | is              | is           |
                   # System
-      | test_fcrs_superadmin | Administration->System                                                   |                                          | is not          | is not       |
-      #| test_fcrs_superadmin | Administration->System->Installed Modules                                | Installed Modules                   | is              | is           |
-      #| test_fcrs_superadmin | Administration->System->System Parameters                                | System Parameters                   | is              | is           |
-      #| test_fcrs_superadmin | Administration->System->Licencing                                        | Licencing                           | is              | is           |
+      | test_fcrs_superadmin | Administration->System                                                   |                                          | is              | is not       |
+      | test_fcrs_superadmin | Administration->System->Installed Modules                                | Installed Modules                        | is              | is           |
+      | test_fcrs_superadmin | Administration->System->System Parameters                                | System Parameters                        | is              | is           |
+      | test_fcrs_superadmin | Administration->System->Licencing                                        | Licencing                                | is              | is           |
                   # Config Management
-      | test_fcrs_superadmin | Administration->Config Management                                        |                                          | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Config Management->Menu Editor                           | Menu Editor                              | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Config Management->Import Configuration                  | Configuration                            | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export       | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Config Management                                        |                                          | is              | is not       |
+      | test_fcrs_superadmin | Administration->Config Management->Menu Editor                           | Menu Editor                              | is              | is           |
+      | test_fcrs_superadmin | Administration->Config Management->Import Configuration                  | Configuration                            | is              | is           |
+      | test_fcrs_superadmin | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export       | is              | is           |
                   # Operations
       | test_fcrs_superadmin | Administration->Operations                                               |                                          | is              | is not       |
       | test_fcrs_superadmin | Administration->Operations->Lock Manager                                 | Lock Manager                             | is              | is           |
-      | test_fcrs_superadmin | Administration->Operations->System Metrics                               | System Metrics                           | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Operations->Server States                                | Server States                            | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Operations->User Activity Traces                         | User Activity Traces                     | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Operations->Tracing Parameters                           | Tracing Parameters                       | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Operations->Database Release History                     | Database Release History                 | is not          | is not       |
-      | test_fcrs_superadmin | Administration->Operations->Login Notices                                | Login Notices                            | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Operations->System Metrics                               | System Metrics                           | is              | is           |
+      | test_fcrs_superadmin | Administration->Operations->Server States                                | Server States                            | is              | is           |
+      | test_fcrs_superadmin | Administration->Operations->User Activity Traces                         | User Activity Traces                     | is              | is           |
+      | test_fcrs_superadmin | Administration->Operations->Tracing Parameters                           | Tracing Parameters                       | is              | is           |
+      | test_fcrs_superadmin | Administration->Operations->Database Release History                     | Database Release History                 | is              | is           |
+      | test_fcrs_superadmin | Administration->Operations->Login Notices                                | Login Notices                            | is              | is           |
                   # Batch Process Monitor
       | test_fcrs_superadmin | Administration->Batch Process Monitor                                    | Batch Processes                          | is              | is           |
                   # Queuing and Routing
@@ -843,34 +852,38 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Administration->Authentication->Home Page Editor                         | Home Page Editor                         | is not          | is not       |
       | test_fcrs_admin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is              | is           |
                   # User Monitoring
-      | test_fcrs_admin | Administration->User Monitoring                                          |                                          | is not          | is not       |
-      | test_fcrs_admin | Administration->User Monitoring->User Trace Results                      | User Trace Results                       | is not          | is not       |
+      | test_fcrs_admin | Administration->User Monitoring                                          |                                          | is              | is not       |
+      | test_fcrs_admin | Administration->User Monitoring->User Trace Results                      | User Trace Results                       | is              | is           |
                   # Authorisation
       | test_fcrs_admin | Administration->Authorisation                                            |                                          | is              | is not       |
       | test_fcrs_admin | Administration->Authorisation->Roles                                     | Roles                                    | is              | is           |
-      | test_fcrs_admin | Administration->Authorisation->Permission Editor                         | Permission Editor                        | is not          | is not       |
+      | test_fcrs_admin | Administration->Authorisation->Permission Editor                         | Permission Editor                        | is              | is           |
       | test_fcrs_admin | Administration->Authorisation->Domains                                   | Domains                                  | is              | is           |
       | test_fcrs_admin | Administration->Authorisation->Organizational Units                      | Organizational Units                     | is              | is           |
                   # Auditing
-      | test_fcrs_admin | Administration->Auditing                                                 |                                          | is not          | is not       |
-      | test_fcrs_admin | Administration->Auditing->Audit Log Search                               | Audit Log Search                         | is not          | is not       |
-      | test_fcrs_admin | Administration->Auditing->Audit Configuration                            | Audit Configuration                      | is not          | is not       |
-      | test_fcrs_admin | Administration->Auditing->User Summary                                   | User Summary                             | is not          | is not       |
-      | test_fcrs_admin | Administration->Auditing->Permission Analysis                            | Permission Analysis                      | is not          | is not       |
-      | test_fcrs_admin | Administration->Auditing->Role Analysis                                  | Role Analysis                            | is not          | is not       |
+      | test_fcrs_admin | Administration->Auditing                                                 |                                          | is              | is not       |
+      | test_fcrs_admin | Administration->Auditing->Audit Log Search                               | Audit Log Search                         | is              | is           |
+      | test_fcrs_admin | Administration->Auditing->Audit Configuration                            | Audit Configuration                      | is              | is           |
+      | test_fcrs_admin | Administration->Auditing->User Summary                                   | User Summary                             | is              | is           |
+      | test_fcrs_admin | Administration->Auditing->Permission Analysis                            | Permission Analysis                      | is              | is           |
+      | test_fcrs_admin | Administration->Auditing->Role Analysis                                  | Role Analysis                            | is              | is           |
                   # Security
-      | test_fcrs_admin | Administration->Security                                                 |                                          | is not          | is not       |
-      | test_fcrs_admin | Administration->Security->Security Classifications                       | Security Classifications                 | is not          | is not       |
-      | test_fcrs_admin | Administration->Security->Authentication Control                         | Authentication Control                   | is not          | is not       |
+      | test_fcrs_admin | Administration->Security                                                 |                                          | is              | is not       |
+      | test_fcrs_admin | Administration->Security->Security Classifications                       | Security Classifications                 | is              | is           |
+      | test_fcrs_admin | Administration->Security->Authentication Control                         | Authentication Control                   | is              | is           |
                   # Session Management
-      | test_fcrs_admin | Administration->Session Management                                       |                                          | is not          | is not       |
-      | test_fcrs_admin | Administration->Session Management->Active Sessions                      | Active Sessions                          | is not          | is not       |
-      | test_fcrs_admin | Administration->Session Management->Session Parameters                   | Session Parameters                       | is not          | is not       |
+      | test_fcrs_admin | Administration->Session Management                                       |                                          | is              | is not       |
+      | test_fcrs_admin | Administration->Session Management->Active Sessions                      | Active Sessions                          | is              | is           |
+      | test_fcrs_admin | Administration->Session Management->Session Parameters                   | Session Parameters                       | is              | is           |
                   # Scheduler
       | test_fcrs_admin | Administration->Scheduler                                                |                                          | is              | is not       |
       | test_fcrs_admin | Administration->Scheduler->Job Schedules                                 | Job Schedules                            | is              | is           |
                   # Connectivity
-      | test_fcrs_admin | Administration->Connectivity                                             |                                          | is not          | is not       |
+      | test_fcrs_admin | Administration->Connectivity                                             |                                          | is              | is not       |
+      | test_fcrs_admin | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                      | is              | is           |
+      | test_fcrs_admin | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters                    | is              | is           |
+      | test_fcrs_admin | Administration->Connectivity->External Connectors                        | External Connector List                  | is              | is           |
+
                   # Maintenance
       | test_fcrs_admin | Administration->Maintenance                                              |                                          | is              | is not       |
       | test_fcrs_admin | Administration->Maintenance->Account Statuses                            | Account Statuses                         | is              | is           |
@@ -884,24 +897,24 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                       | is              | is           |
       | test_fcrs_admin | Administration->Maintenance->Transaction Types                           | Transaction Types                        | is              | is           |
                   # System
-      | test_fcrs_admin | Administration->System                                                   |                                          | is not          | is not       |
-      #| test_fcrs_admin | Administration->System->Installed Modules                                | Installed Modules                   | is              | is           |
-      #| test_fcrs_admin | Administration->System->System Parameters                                | System Parameters                   | is              | is           |
-      #| test_fcrs_admin | Administration->System->Licencing                                        | Licencing                           | is              | is           |
+      | test_fcrs_admin | Administration->System                                                   |                                          | is              | is not       |
+      | test_fcrs_admin | Administration->System->Installed Modules                                | Installed Modules                        | is              | is           |
+      | test_fcrs_admin | Administration->System->System Parameters                                | System Parameters                        | is              | is           |
+      | test_fcrs_admin | Administration->System->Licencing                                        | Licencing                                | is              | is           |
                   # Config Management
-      | test_fcrs_admin | Administration->Config Management                                        |                                          | is not          | is not       |
-      | test_fcrs_admin | Administration->Config Management->Menu Editor                           | Menu Editor                              | is not          | is not       |
-      | test_fcrs_admin | Administration->Config Management->Import Configuration                  | Configuration                            | is not          | is not       |
-      | test_fcrs_admin | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export       | is not          | is not       |
+      | test_fcrs_admin | Administration->Config Management                                        |                                          | is              | is not       |
+      | test_fcrs_admin | Administration->Config Management->Menu Editor                           | Menu Editor                              | is              | is           |
+      | test_fcrs_admin | Administration->Config Management->Import Configuration                  | Configuration                            | is              | is           |
+      | test_fcrs_admin | Administration->Config Management->Export Configuration                  | Base Platform Configuration Export       | is              | is           |
                   # Operations
       | test_fcrs_admin | Administration->Operations                                               |                                          | is              | is not       |
       | test_fcrs_admin | Administration->Operations->Lock Manager                                 | Lock Manager                             | is              | is           |
-      | test_fcrs_admin | Administration->Operations->System Metrics                               | System Metrics                           | is not          | is not       |
-      | test_fcrs_admin | Administration->Operations->Server States                                | Server States                            | is not          | is not       |
-      | test_fcrs_admin | Administration->Operations->User Activity Traces                         | User Activity Traces                     | is not          | is not       |
-      | test_fcrs_admin | Administration->Operations->Tracing Parameters                           | Tracing Parameters                       | is not          | is not       |
-      | test_fcrs_admin | Administration->Operations->Database Release History                     | Database Release History                 | is not          | is not       |
-      | test_fcrs_admin | Administration->Operations->Login Notices                                | Login Notices                            | is not          | is not       |
+      | test_fcrs_admin | Administration->Operations->System Metrics                               | System Metrics                           | is              | is           |
+      | test_fcrs_admin | Administration->Operations->Server States                                | Server States                            | is              | is           |
+      | test_fcrs_admin | Administration->Operations->User Activity Traces                         | User Activity Traces                     | is              | is           |
+      | test_fcrs_admin | Administration->Operations->Tracing Parameters                           | Tracing Parameters                       | is              | is           |
+      | test_fcrs_admin | Administration->Operations->Database Release History                     | Database Release History                 | is              | is           |
+      | test_fcrs_admin | Administration->Operations->Login Notices                                | Login Notices                            | is              | is           |
                   # Batch Process Monitor
       | test_fcrs_admin | Administration->Batch Process Monitor                                    | Batch Processes                          | is              | is           |
                   # Queuing and Routing
@@ -1124,6 +1137,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Administration->Scheduler->Job Schedules                                 | Job Schedules                            | is              | is           |
                   # Connectivity
       | test_fcrs_techteam | Administration->Connectivity                                             |                                          | is not          | is not       |
+      | test_fcrs_techteam | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                      | is not          | is not       |
+      | test_fcrs_techteam | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters                    | is not          | is not       |
+      | test_fcrs_techteam | Administration->Connectivity->External Connectors                        | External Connector List                  | is not          | is not       |
                   # Maintenance
       | test_fcrs_techteam | Administration->Maintenance                                              |                                          | is              | is not       |
       | test_fcrs_techteam | Administration->Maintenance->Account Statuses                            | Account Statuses                         | is              | is           |
@@ -1138,9 +1154,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Administration->Maintenance->Transaction Types                           | Transaction Types                        | is              | is           |
                   # System
       | test_fcrs_techteam | Administration->System                                                   |                                          | is not          | is not       |
-      #| test_fcrs_techteam | Administration->System->Installed Modules                                | Installed Modules                   | is not          | is not       |
-      #| test_fcrs_techteam | Administration->System->System Parameters                                | System Parameters                   | is not          | is not       |
-      #| test_fcrs_techteam | Administration->System->Licencing                                        | Licencing                           | is not          | is not       |
+      | test_fcrs_techteam | Administration->System->Installed Modules                                | Installed Modules                        | is not          | is not       |
+      | test_fcrs_techteam | Administration->System->System Parameters                                | System Parameters                        | is not          | is not       |
+      | test_fcrs_techteam | Administration->System->Licencing                                        | Licencing                                | is not          | is not       |
                   # Config Management
       | test_fcrs_techteam | Administration->Config Management                                        |                                          | is not          | is not       |
       | test_fcrs_techteam | Administration->Config Management->Menu Editor                           | Menu Editor                              | is not          | is not       |
@@ -1377,6 +1393,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supportteam | Administration->Scheduler->Job Schedules                                 | Job Schedules                            | is not          | is not       |
                   # Connectivity
       | test_fcrs_supportteam | Administration->Connectivity                                             |                                          | is not          | is not       |
+      | test_fcrs_supportteam | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                      | is not          | is not       |
+      | test_fcrs_supportteam | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters                    | is not          | is not       |
+      | test_fcrs_supportteam | Administration->Connectivity->External Connectors                        | External Connector List                  | is not          | is not       |
                   # Maintenance
       | test_fcrs_supportteam | Administration->Maintenance                                              |                                          | is not          | is not       |
       | test_fcrs_supportteam | Administration->Maintenance->Account Statuses                            | Account Statuses                         | is not          | is not       |
@@ -1391,9 +1410,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supportteam | Administration->Maintenance->Transaction Types                           | Transaction Types                        | is not          | is not       |
                   # System
       | test_fcrs_supportteam | Administration->System                                                   |                                          | is not          | is not       |
-      #| test_fcrs_supportteam | Administration->System->Installed Modules                                | Installed Modules                   | is not          | is not       |
-      #| test_fcrs_supportteam | Administration->System->System Parameters                                | System Parameters                   | is not          | is not       |
-      #| test_fcrs_supportteam | Administration->System->Licencing                                        | Licencing                           | is not          | is not       |
+      | test_fcrs_supportteam | Administration->System->Installed Modules                                | Installed Modules                        | is not          | is not       |
+      | test_fcrs_supportteam | Administration->System->System Parameters                                | System Parameters                        | is not          | is not       |
+      | test_fcrs_supportteam | Administration->System->Licencing                                        | Licencing                                | is not          | is not       |
                   # Config Management
       | test_fcrs_supportteam | Administration->Config Management                                        |                                          | is not          | is not       |
       | test_fcrs_supportteam | Administration->Config Management->Menu Editor                           | Menu Editor                              | is not          | is not       |
@@ -1630,6 +1649,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_adhoc_lookup | Administration->Scheduler->Job Schedules                                 | Job Schedules                            | is not          | is not       |
                   # Connectivity
       | test_master_adhoc_lookup | Administration->Connectivity                                             |                                          | is not          | is not       |
+      | test_master_adhoc_lookup | Administration->Connectivity->Dynamic DataSources                        | Dynamic DataSources                      | is not          | is not       |
+      | test_master_adhoc_lookup | Administration->Connectivity->DataSource Parameters                      | DataSource Parameters                    | is not          | is not       |
+      | test_master_adhoc_lookup | Administration->Connectivity->External Connectors                        | External Connector List                  | is not          | is not       |
                   # Maintenance
       | test_master_adhoc_lookup | Administration->Maintenance                                              |                                          | is not          | is not       |
       | test_master_adhoc_lookup | Administration->Maintenance->Account Statuses                            | Account Statuses                         | is not          | is not       |
@@ -1644,9 +1666,9 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_adhoc_lookup | Administration->Maintenance->Transaction Types                           | Transaction Types                        | is not          | is not       |
                   # System
       | test_master_adhoc_lookup | Administration->System                                                   |                                          | is not          | is not       |
-      #| test_master_adhoc_lookup | Administration->System->Installed Modules                                | Installed Modules                   | is not          | is not       |
-      #| test_master_adhoc_lookup | Administration->System->System Parameters                                | System Parameters                   | is not          | is not       |
-      #| test_master_adhoc_lookup | Administration->System->Licencing                                        | Licencing                           | is not          | is not       |
+      | test_master_adhoc_lookup | Administration->System->Installed Modules                                | Installed Modules                        | is not          | is not       |
+      | test_master_adhoc_lookup | Administration->System->System Parameters                                | System Parameters                        | is not          | is not       |
+      | test_master_adhoc_lookup | Administration->System->Licencing                                        | Licencing                                | is not          | is not       |
                   # Config Management
       | test_master_adhoc_lookup | Administration->Config Management                                        |                                          | is not          | is not       |
       | test_master_adhoc_lookup | Administration->Config Management->Menu Editor                           | Menu Editor                              | is not          | is not       |
