@@ -114,4 +114,3 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | admin | Kurt Yeansford |
       | admin | Kurt Yeansford |
       | admin | Kurt Yeansford |
-    
