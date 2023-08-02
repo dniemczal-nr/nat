@@ -948,7 +948,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public boolean isLabelPresent(String label) {
-        String path = "//div[contains(@class,'success')][contains(text(),'" + label + "')]";
+        String path = "//div[contains(@class,'success')]/p[contains(text(),'" + label + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 

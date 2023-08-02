@@ -28,6 +28,7 @@ Feature:  Permissions - 116 - Case - Link Employee(s) to Current Case
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                     |
       | Date From       | 01/01/2000                |
+      | Active/Inactive | <status>                  |
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Subjects" tab on Alert Details Page
@@ -41,5 +42,5 @@ Feature:  Permissions - 116 - Case - Link Employee(s) to Current Case
     Then I assert that Employee is linked to Case in Employee Tab on Case Details Page
 
     Examples:
-      | user  |
-      | admin |
+      | user  | status       |
+      | admin | Active       |

@@ -101,7 +101,7 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
@@ -176,10 +176,10 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
-        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test text"));
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test"));
     }
 
     public void clickContinue() {
