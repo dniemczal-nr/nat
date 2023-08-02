@@ -31,44 +31,44 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "Customers"
     And I click element with label: "Alerts"
     And I clear filters on interactive section
-    And I see following values in table
+    Then I see following values in table
       | VALUE                     | FIELD NAME  | ROW NUMBER | SECTION NAME |
       | AML - Suspicious Activity | DOMAIN_CODE | 1          | All Alerts   |
       | AML - Suspicious Activity | DOMAIN_CODE | 2          | All Alerts   |
       | CDD - Customer Acceptance | DOMAIN_CODE | 3          | All Alerts   |
       | WLM - Sanctions & PEP     | DOMAIN_CODE | 4          | All Alerts   |
-    And I click element with label: "Open AML Alerts"
-    And I see following values in table
+    When I click element with label: "Open AML Alerts"
+    Then I see following values in table
       | VALUE                     | FIELD NAME  | ROW NUMBER | SECTION NAME    |
       | AML - Suspicious Activity | DOMAIN_CODE | 1          | Open AML Alerts |
       | AML - Suspicious Activity | DOMAIN_CODE | 2          | Open AML Alerts |
-    And I click element with label: "Open CDD/KYC Alerts"
-    And I see following values in table
+    When I click element with label: "Open CDD/KYC Alerts"
+    Then I see following values in table
       | VALUE                     | FIELD NAME  | ROW NUMBER | SECTION NAME        |
       | CDD - Customer Acceptance | DOMAIN_CODE | 1          | Open CDD/KYC Alerts |
-    And I click element with label: "Open WLM Alerts"
-    And I see following values in table
+    When I click element with label: "Open WLM Alerts"
+    Then I see following values in table
       | VALUE                 | FIELD NAME | ROW NUMBER | SECTION NAME    |
       | WLM - Sanctions & PEP | DOMAIN_ID  | 1          | Open WLM Alerts |
-    And I click element with label: "Alerts - All Orgs"
+    When I click element with label: "Alerts - All Orgs"
     And I click element with label: "AML - All Orgs"
-    And I see text: "No records found" in section: "AML - All Orgs"
-    And I click element with label: "CDD - All Orgs"
-    And I see text: "No records found" in section: "CDD - All Orgs"
-    And I click element with label: "ODD - All Orgs"
-    And I see text: "No records found" in section: "ODD - All Orgs"
-    And I click element with label: "WLM - All Orgs"
-    And I see text: "No records found" in section: "WLM - All Orgs"
-    And I click element with label: "Open AML Alerts"
-    And I see text: "No records found" in section: "Open AML Alerts"
-    And I click element with label: "Open CDD/KYC Alerts"
-    And I see text: "No records found" in section: "Open CDD/KYC Alerts"
-    And I click element with label: "Open WLM Alerts"
-    And I see text: "No records found" in section: "Open WLM Alerts"
-    And I select menu option: "Back Office->Subjects->Customers" to call screen
-    And I enter value: "0101076079B" to text field: "CUSTOMER_SOURCE_REF_ID"
-    And I click button with label: "Search"
-    And I see following columns in section
+    Then I see text: "No records found" in section: "AML - All Orgs"
+    When I click element with label: "CDD - All Orgs"
+    Then I see text: "No records found" in section: "CDD - All Orgs"
+    When I click element with label: "ODD - All Orgs"
+    Then I see text: "No records found" in section: "ODD - All Orgs"
+    When I click element with label: "WLM - All Orgs"
+    Then I see text: "No records found" in section: "WLM - All Orgs"
+    When I click element with label: "Open AML Alerts"
+    Then I see text: "No records found" in section: "Open AML Alerts"
+    When I click element with label: "Open CDD/KYC Alerts"
+    Then I see text: "No records found" in section: "Open CDD/KYC Alerts"
+    When I click element with label: "Open WLM Alerts"
+    Then I see text: "No records found" in section: "Open WLM Alerts"
+    When I select menu option: "Back Office->Subjects->Customers" to call screen
+    Then I enter value: "0101076079B" to text field: "CUSTOMER_SOURCE_REF_ID"
+    When I click button with label: "Search"
+    Then I see following columns in section
       | COLUMN NAME | SECTION NAME       |
       | No. Alerts  | Matching Customers |
       | No. Cases   | Matching Customers |
@@ -76,89 +76,86 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
     And I see value: "4" in field: "NUM_ALERTS" in row: "1" in section name: "Matching Customers"
 #    Then I select value: "NUM_CASES" from "SELECT_NUM_CASES" where "customer_source_ref_id='0101076079B'"
     And I see value: "1" in field: "NUM_CASES" in row: "1" in section name: "Matching Customers"
-    And I click icon button with hint: "Related Case"
-    And I see value: "Stoltenberg, Jens" in field: "cell_DNB_AML_CustomerListCaseMayRelatedCases_CaseName" in row: "1" in popup section
-    And I click on link in row: "1" in field "cell_DNB_AML_CustomerListCaseMayRelatedCases_CaseName" in section id: "DNB_AML_CustomerListCaseMayRelatedCases"
-    When I run test for following jira stories: "DNBPLATMIG-511,DNBPLATMIG-741"
+    When I click icon button with hint: "Related Case"
+    Then I see value: "Stoltenberg, Jens" in field: "cell_DNB_AML_CustomerListCaseMayRelatedCases_CaseName" in row: "1" in popup section
+    When I click on link in row: "1" in field "cell_DNB_AML_CustomerListCaseMayRelatedCases_CaseName" in section id: "DNB_AML_CustomerListCaseMayRelatedCases"
+    And I run test for following jira stories: "DNBPLATMIG-511,DNBPLATMIG-741"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Customers"
-    When I run test for following jira stories: "DNBPLATMIG-870"
-    And I see value: "Business Sector:" in field: "Business Sector:"
+    And I run test for following jira stories: "DNBPLATMIG-870"
+    Then I see value: "Business Sector:" in field: "Business Sector:"
     When I run test for following jira stories: "DNBPLATMIG-511,DNBPLATMIG-741"
     And I add new Item for Address with address type: "Visiting Address", address: "Baker Street"
-    When I run test for following jira stories: "DNBPLATMIG-1109"
+    And I run test for following jira stories: "DNBPLATMIG-1109"
     And I click element with label: "Audit Log"
     And I select value: "Add Associated Information" from dropdown list with name: "DNB_ACTION_ID_SUBJECT"
     And I click button with label: "Search"
-    And I see at least: "1" rows in section: "EIM_CustHistoryAuditLogMatchingList_listTable"
+    Then I see at least: "1" rows in section: "EIM_CustHistoryAuditLogMatchingList_listTable"
     And I logout from application
-    When I am on login page
+    And I am on login page
     And I log into application by login: "holistic_customer" and password: "Password1"
     And I go to Customer with id: "0101076079B"
     And I click element with label: "Alerts"
 #    And I check if all alerts are on saved list: "[ALERT_IDENTIFIER]" in section name: "All Alerts"
-    When I run test for following jira stories: "DNBPLATMIG-2603"
-    And I see following values in table
+    And I run test for following jira stories: "DNBPLATMIG-2603"
+    Then I see following values in table
       | VALUE                     | FIELD NAME  | ROW NUMBER | SECTION NAME |
       | AML - Suspicious Activity | DOMAIN_CODE | 1          | All Alerts   |
       | Norway Eiendom            | ORGUNIT     | 1          | All Alerts   |
-    And I click element with label: "Open AML Alerts"
-    And I see following values in table
+    When I click element with label: "Open AML Alerts"
+    Then I see following values in table
       | VALUE                     | FIELD NAME  | ROW NUMBER | SECTION NAME    |
       | AML - Suspicious Activity | DOMAIN_CODE | 1          | Open AML Alerts |
       | Norway Eiendom            | ORGUNIT     | 1          | Open AML Alerts |
-    And I click element with label: "Open CDD/KYC Alerts"
-    And I see no rows in section name: "Open CDD/KYC Alerts"
+    When I click element with label: "Open CDD/KYC Alerts"
+    Then I see no rows in section name: "Open CDD/KYC Alerts"
     When I run test for following jira stories: "DNBPLATMIG-2816"
     And I click element with label: "Open WLM Alerts"
-    And I see no rows in section name: "Open WLM Alerts"
-    And I clear step specific jiras
+    Then I see no rows in section name: "Open WLM Alerts"
+    When I clear step specific jiras
     And I click element with label: "Alerts - All Orgs"
     And I click element with label: "AML - All Orgs"
 #    And I check if all alerts are on saved list: "[ALERT_IDENTIFIER]" in section name: "AML - All Orgs"
-    And I see following values in table
+    Then I see following values in table
       | VALUE                     | FIELD NAME | ROW NUMBER | SECTION NAME   |
       | AML - Suspicious Activity | DOMAIN_ID  | 1          | AML - All Orgs |
       | Denmark PB                | ORGUNIT    | 1          | AML - All Orgs |
-    And I click element with label: "CDD - All Orgs"
+    When I click element with label: "CDD - All Orgs"
 #    And I check if all alerts are on saved list: "[ALERT_IDENTIFIER]" in section name: "CDD - All Orgs"
-    And I see following values in table
+    Then I see following values in table
       | VALUE                     | FIELD NAME | ROW NUMBER | SECTION NAME   |
       | CDD - Customer Acceptance | DOMAIN_ID  | 1          | CDD - All Orgs |
       | Denmark PB                | ORGUNIT    | 1          | CDD - All Orgs |
     When I run test for following jira stories: "DNBPLATMIG-2765"
-    And I see value: "[FINAL_RISK_SCORE]" in field: " ALERT_SCORE" in row: "1" in section name: "CDD - All Orgs"
-    And I clear step specific jiras
+    Then I see value: "[FINAL_RISK_SCORE]" in field: " ALERT_SCORE" in row: "1" in section name: "CDD - All Orgs"
+    When I clear step specific jiras
     And I click element with label: "ODD - All Orgs"
 #    And I check if all alerts are on saved list: "[ALERT_IDENTIFIER]" in section name: "ODD - All Orgs"
-    And I see no rows in section name: "ODD - All Orgs"
-    And I click element with label: "WLM - All Orgs"
-    When I run test for following jira stories: "DNBPLATMIG-2816"
-    And I see following values in table
+    Then I see no rows in section name: "ODD - All Orgs"
+    When I click element with label: "WLM - All Orgs"
+    And I run test for following jira stories: "DNBPLATMIG-2816"
+    Then I see following values in table
       | VALUE                 | FIELD NAME | ROW NUMBER | SECTION NAME   |
       | WLM - Sanctions & PEP | DOMAIN_ID  | 1          | WLM - All Orgs |
       | Denmark PB            | ORGUNIT    | 1          | WLM - All Orgs |
-    And I clear step specific jiras
+    When I clear step specific jiras
     And I click element with label: "Open AML Alerts"
-    And I see following values in table
+    Then I see following values in table
       | VALUE                     | FIELD NAME  | ROW NUMBER | SECTION NAME    |
       | AML - Suspicious Activity | DOMAIN_CODE | 1          | Open AML Alerts |
       | Denmark PB                | ORGUNIT     | 1          | Open AML Alerts |
-    And I click element with label: "Open CDD/KYC Alerts"
-    And I see following values in table
+    When I click element with label: "Open CDD/KYC Alerts"
+    Then I see following values in table
       | VALUE                     | FIELD NAME  | ROW NUMBER | SECTION NAME        |
       | CDD - Customer Acceptance | DOMAIN_CODE | 1          | Open CDD/KYC Alerts |
       | Denmark PB                | ORGUNIT     | 1          | Open CDD/KYC Alerts |
     When I run test for following jira stories: "DNBPLATMIG-2816"
     And I click element with label: "Open WLM Alerts"
-    And I see following values in table
+    Then I see following values in table
       | VALUE                 | FIELD NAME | ROW NUMBER | SECTION NAME    |
       | WLM - Sanctions & PEP | DOMAIN_ID  | 1          | Open WLM Alerts |
       | Denmark PB            | ORGUNIT    | 1          | Open WLM Alerts |
-    And I clear step specific jiras
-    And I logout from application
-    When I am on login page
-
+    When I clear step specific jiras
 
   @DNBPLATMIG-2875
   Scenario: [AC S3][DNBPLATMIG-2875] Alerts from multiple Org units are not populated under Alerts-All Orgs tab in Customer detail screen

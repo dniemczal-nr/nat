@@ -109,12 +109,12 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
 
 #    TO DO for ticket DNBPLATMIG-3196
   @DNBPLATMIG-389
-  @DNBPLATMIG-839
-  @DNBPLATMIG-959
-  Scenario: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959] Case details -  Length of case name, containing implicated person
+    @DNBPLATMIG-839
+    @DNBPLATMIG-959
+  Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959] Case details -  Length of case name, containing implicated person
     When I run test for following jira stories: "DNBPLATMIG-761"
     And I log into application by login: "admin" and password: "password"
-    And I go to Customer with name: "GUS KOUWENHOVEN"
+    And I go to Customer with name: "<custName>"
     And I click on tab with label: "Alerts"
     And I click icon button with hint: "Create an Alert on this customer"
     And I enter value: "Test" to text field: "ALERT_TEXT"
@@ -125,22 +125,22 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
     And I click AML Key Action button with label: "Link To New Case"
-    When I run test for following jira stories: "DNBPLATMIG-389,DNBPLATMIG-987"
-    And I see value: "KOUWENHOVEN, GUS" in field: "CASE_NAME"
-    And I enter value: "TEST" to text field: "CASE_NARRATIVE"
-    When I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-389"
+    And I run test for following jira stories: "DNBPLATMIG-389,DNBPLATMIG-987"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    When I enter value: "TEST" to text field: "CASE_NARRATIVE"
+    And I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-389"
     And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
-    When I run test for following jira stories: "DNBPLATMIG-475,DNBPLATMIG-762"
-    And I see value: "Further Investigation on Case" in field: "REASONS_FOR_SUSPICIONS_DESC"
-    And I click button with label: "Save"
-    When I run test for following jira stories: "DNBPLATMIG-389"
-    And I see value: "KOUWENHOVEN, GUS" in field: "CASE_NAME"
-    And I select value: "Low" from dropdown list with name: "CASE_RISK"
+    And I run test for following jira stories: "DNBPLATMIG-475,DNBPLATMIG-762"
+    Then I see value: "Further Investigation on Case" in field: "REASONS_FOR_SUSPICIONS_DESC"
+    When I click button with label: "Save"
+    And I run test for following jira stories: "DNBPLATMIG-389"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    When I select value: "Low" from dropdown list with name: "CASE_RISK"
     And I click button with label: "Update Case Details"
-    When I run test for following jira stories: "DNBPLATMIG-959"
+    And I run test for following jira stories: "DNBPLATMIG-959"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I see following columns in section
+    Then I see following columns in section
       | COLUMN NAME       | SECTION NAME |
       | Linked As         | Customers    |
       | Implicated        | Customers    |
@@ -149,60 +149,60 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
       | VALUE        | FIELD NAME    | ROW NUMBER | SECTION NAME |
       | Main Subject | LINK_CODE     | 1          | Customers    |
       | Yes          | IS_IMPLICATED | 1          | Customers    |
-    And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Customers"
-    When I run test for following jira stories: "DNBPLATMIG-797,DNBPLATMIG-389"
+    When I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Customers"
+    And I run test for following jira stories: "DNBPLATMIG-797,DNBPLATMIG-389"
     And I click icon button with hint: "Create a new AML case on Customer"
-    And I see value: "KOUWENHOVEN, GUS" in field: "CASE_NAME"
+    Then I see value: "<caseName>" in field: "CASE_NAME"
     When I run test for following jira stories: "DNBPLATMIG-754,DNBPLATMIG-797"
     And I enter value: "Test Case" to text field: "CASE_NARRATIVE"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
-    When I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-797"
+    And I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-797"
     And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
-    When I run test for following jira stories: "DNBPLATMIG-475,DNBPLATMIG-797,DNBPLATMIG-762"
-    And I see value: "Further Investigation on Case" in field: "REASONS_FOR_SUSPICIONS_DESC"
-    And I click button with label: "Save"
-    When I run test for following jira stories: "DNBPLATMIG-389"
+    And I run test for following jira stories: "DNBPLATMIG-475,DNBPLATMIG-797,DNBPLATMIG-762"
+    Then I see value: "Further Investigation on Case" in field: "REASONS_FOR_SUSPICIONS_DESC"
+    When I click button with label: "Save"
+    And I run test for following jira stories: "DNBPLATMIG-389"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I see following values in table
+    Then I see following values in table
       | VALUE        | FIELD NAME    | ROW NUMBER | SECTION NAME |
       | Main Subject | LINK_CODE     | 1          | Customers    |
       | Yes          | IS_IMPLICATED | 1          | Customers    |
-    And I link Case to New Customer with customerName: "ROBERT DOWNEY JUNIOR"
+    When I link Case to New Customer with customerName: "ROBERT DOWNEY JUNIOR"
     And I wait here for: "5" seconds
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I wait here for: "5" seconds
-    And I see following values in table
+    Then I see following values in table
       | VALUE           | FIELD NAME        | ROW NUMBER | SECTION NAME |
       | Unknown         | LINK_CODE         | 1          | Customers    |
       | No              | IS_IMPLICATED     | 1          | Customers    |
       | Make Implicated | CHANGE_IMPLICATED | 1          | Customers    |
-    And I click on link with text: "Make Implicated"
-    And I see following values in table
+    When I click on link with text: "Make Implicated"
+    Then I see following values in table
       | VALUE        | FIELD NAME    | ROW NUMBER | SECTION NAME |
       | Main Subject | LINK_CODE     | 1          | Customers    |
       | Yes          | IS_IMPLICATED | 1          | Customers    |
-    And I click element with label: "Case Details"
-    And I see value: "DOWNEY, ROBERT" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    When I click element with label: "Case Details"
+    Then I see value: "DOWNEY, ROBERT" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I wait here for: "5" seconds
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I wait here for: "5" seconds
     And I click element with label: "Case Details"
-    And I store value in field: "CASE_NAME"
-    And I link Case to New Customer as Main Subject with customerName: "GUS KOUWENHOVEN"
+    And I store value in field: "pairRight fieldspan_DNB_AML__CaseName"
+    And I link Case to New Customer as Main Subject with customerName: "<custName>"
     And I link Case to New Customer with customerName: "AMOS MIDZI BERNARD"
     And I click element with label: "Case Details"
-    And I see value: "KOUWENHOVEN, GUS" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I link Case to New Customer with customerName: "AHMAD ZERFAOUI"
     And I link Case to New Customer with customerName: "AGNES TAYLOR"
     And I enter value: "AHMAD ZERFAOUI" to filter field: "Name"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I clear filters on interactive section
     And I click element with label: "Case Details"
-    And I see value: "KOUWENHOVEN, GUS" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I enter value: "GUS KOUWENHOVEN" to filter field: "Name"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    And I enter value: "<custName>" to filter field: "Name"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I clear filters on interactive section
     And I enter value: "AGNES TAYLOR" to filter field: "Name"
@@ -212,17 +212,17 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click on link with text: "Make Implicated"
     And I clear filters on interactive section
     And I click element with label: "Case Details"
-    And I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "CASE_NAME"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I click element with label: "Case Details"
-    When I run test for following jira stories: "DNBPLATMIG-763,DNBPLATMIG-761"
-    And I see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I create new Alert with alertDescription: "Test of customer name in Case", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I link Alert to New Customer as Main Subject with customerName: "GUS KOUWENHOVEN"
+    And I run test for following jira stories: "DNBPLATMIG-763,DNBPLATMIG-761"
+    Then I see value: "[CASE_NAME]" in field: "CASE_NAME"
+    When I create new Alert with alertDescription: "Test of customer name in Case", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+    And I link Alert to New Customer as Main Subject with customerName: "<custName>"
     And I link to new Case with organization unit: "Norway Eiendom"
-    And I see value: "KOUWENHOVEN, GUS" in field: "CASE_NAME"
-    And I go to Customer with name: "ABDELGHANI MAZUTI"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    When I go to Customer with name: "ABDELGHANI MAZUTI"
     And I click on tab with label: "Alerts"
     And I click icon button with hint: "Create an Alert on this customer"
     And I enter value: "Test" to text field: "ALERT_TEXT"
@@ -233,9 +233,11 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
     And I link to new Case with organization unit: "Norway Eiendom"
-    And I see value: "MAZUTI, ABDELGHANI" in field: "CASE_NAME"
-    And I logout from application
-    Then I am on login page
+    Then I see value: "MAZUTI, ABDELGHANI" in field: "pairRight fieldspan_DNB_AML__CaseName"
+
+    Examples:
+      | custName        | caseName         |
+      | GUS KOUWENHOVEN | KOUWENHOVEN, GUS |
 
 #  # Known Bug will work when fixed
 #  @DNBPLATMIG-763

@@ -9,20 +9,20 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-34
-  Scenario: [DNBPLATMIG-34] Changes on Alert
-    When I run test for following jira stories: "DNBPLATMIG-529"
-    And I create new Alert with alertDescription: "Test request information", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I run test for following jira stories: "DNBPLATMIG-789"
-    Then I see value: "admin lastname" in field: "LAST_UPDATED_BY"
-    When I run test for following jira stories: "DNBPLATMIG-758"
-    And I wait here for: "3" seconds
-    Then I see value: "Triage" in field: "STATUS_RESOURCE_KEY"
+  @DNBPLATMIG-529
+  @DNBPLATMIG-789
+  Scenario: [DNBPLATMIG-34][DNBPLATMIG-529][DNBPLATMIG-789] Changes on Alert
+    When I create new Alert with alertDescription: "Test request information", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+    Then I see following values in field
+      | VALUE         | FIELD NAME                                  |
+      | admin lastnam | pairRight fieldspan_AML__AlertLastUpdatedBy |
+      | Triage        | pairRight fieldspan_AML__Status             |
     When I run test for following jira stories: "DNBPLATMIG-406"
     And I click AML Key Action button with label: "Request for Information"
     And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status test" to text field: "COMMENT"
     And I click button with label: "Save"
-    Then I see value: "Awaiting Information" in field: "STATUS_RESOURCE_KEY"
+    Then I see value: "Awaiting Information" in field: "pairRight fieldspan_AML__Status"
     When I run test for following jira stories: "DNBPLATMIG-1703"
     And I click button with label: "Information Received"
     And I clear step specific jiras
@@ -44,7 +44,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I run test for following jira stories: "DNBPLATMIG-540,DNBPLATMIG-478,DNBPLATMIG-407,DNBPLATMIG-676"
     Then I see selected value: "N" in radio button with name: "DNB_ERROR_IN_CUST_DATA"
     When I click button with label: "Save"
-    Then I see value: "Closed" in field: "STATUS_RESOURCE_KEY"
+    Then I see value: "Closed" in field: "pairRight fieldspan_AML__Status"
     When I run test for following jira stories: "DNBPLATMIG-1063"
     And I select tab: "Audit" in Assemble and View Alert Information menu
     And I select value: "Close" from dropdown list with name: "DNB_ACTION_ALERT"
@@ -138,17 +138,15 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I run test for following jira stories: "DNBPLATMIG- 878,DNBPLATMIG-787,DNBPLATMIG-778"
     And I store value in field: "ALERT_IDENTIFIER"
-    Then I see value: "admin lastname" in field: "ASSIGNED_TO"
+    Then I see value: "admin lastname" in field: "pairRight fieldspan_AML__AssignedTo"
     When I click Key Action button with label: "Request for Information"
     And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    Then I see value: "Awaiting Information" in field: "STATUS_RESOURCE_KEY"
+    Then I see value: "Awaiting Information" in field: "pairRight fieldspan_AML__Status"
     When I click on link with text: "My Alerts"
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     Then I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "My Alerts"
-    When I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-417
   @DNBPLATMIG-853
@@ -159,30 +157,28 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I enter value: "01/01/2000" to text field: "CREATION_TIMESTAMP_FROM"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I click element with label: "Search"
-    And I see following columns in section
+    Then I see following columns in section
       | COLUMN NAME      | SECTION NAME    |
       | SFO-code         | Matching Alerts |
       | Customer Segment | Matching Alerts |
-    And I click button with label: "Clear"
+    When I click button with label: "Clear"
     And I enter value: "01/01/2000" to text field: "CREATION_TIMESTAMP_FROM"
     And I enter value: "PERS" to text field: "CUSTOMER_SEGMENT"
     And I click element with label: "Search"
-    When I run test for following jira stories: "DNBPLATMIG-929"
+    And I run test for following jira stories: "DNBPLATMIG-929"
     And I create new Alert with alertDescription: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "HABIB AL-LOUBIRI HABIB"
     And I link Case to Alert
-    And I see value: "AL-LOUBIRI HABIB, HABIB" in field: "CASE_NAME"
-    And I create new Alert with alertDescription: "Test1", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
+    Then I see value: "AL-LOUBIRI HABIB, HABIB" in field: "pairRight fieldspan_AML__CaseName"
+    When I create new Alert with alertDescription: "Test1", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "AMOS MIDZI BERNARD"
     And I click on link with text: "Alert Details"
     And I click AML Key Action button with label: "Link To New Case"
-    And I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "CASE_NAME"
-    And I enter value: "Test2" to text field: "CASE_NARRATIVE"
+    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit"
+    When I enter value: "Test2" to text field: "CASE_NARRATIVE"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    And I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "CASE_NAME"
-    And I logout from application
-    Then I am on login page
+    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit"
 
   @DNBPLATMIG-1116
   @DNBPLATMIG-1327

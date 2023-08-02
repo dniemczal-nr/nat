@@ -135,9 +135,9 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
     And I click icon button with hint: "Account Role", in row: "1" in field "ACCOUNT_ROLE" in section name: "Accounts"
     And I select value: "Fullmakt" from dropdown list with name: "ACCOUNT_ROLE"
     And I click button with label: "Save" in popup section
-    And I see value: "Fullmakt" in field: " ACCOUNT_ROLE"
+    Then I see value: "Fullmakt " in field: " ACCOUNT_ROLE"
 #    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 0"
-    And I link Case to New Customer as Main Subject with customerId: "20201050000"
+    When I link Case to New Customer as Main Subject with customerId: "20201050000"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
     And I click icon button with hint: "Person/Org Number", in row: "1" in field " PERSON_ORG_NAME" in section name: "Accounts"
     And I select value: "20201050000 - AL-KANADI, ABU ABD AL-RAHMAN AL KADER" from dropdown list with name: "PERSON_ORG_NAME"
@@ -146,14 +146,13 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
     And I create Altinn Report with caseReasons: "Annet"
     And I click AML Key Action button with label: "Submit to Altinn"
     And I click button with label: "Submit"
-    When I run test for following jira stories: "DNBPLATMIG-1638"
+    And I run test for following jira stories: "DNBPLATMIG-1638"
     And I go to Altinn Form
-    And I see value: "[ACCOUNT_SOURCE_REF_ID]" in text field: "fieldvalue"
+    Then I see value: "[ACCOUNT_SOURCE_REF_ID]" in text field: "fieldvalue"
     And I see value: "Fullmakt" in Altinn Form
     And I see value: "Annet " in Altinn Form
     And I clear step specific jiras
-    And I logout from application
-    Then I am on login page
+
 
   @DNBPLATMIG-3007
     @DNBPLATMIG-1012

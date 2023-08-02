@@ -4,33 +4,35 @@
 @SubmitToAltinn
 Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
 
+  #TODO To many tickets included, rebuild the scenario or divided it into few feature files
+
   Background:
     Given I open environment
     And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-2945
   @DNBPLATMIG-3279
+  @DNBPLATMIG-812
   Scenario: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279] Submit to Altinn and Enter Post Submission Data
     When I run test for following jira stories: "DNBPLATMIG-786,DNBPLATMIG-1094"
-    And I run test for following jira stories: "DNBPLATMIG-812,DNBPLATMIG-1094"
     And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I run test for following jira stories: "DNBPLATMIG-812,DNBPLATMIG-1019,DNBPLATMIG-1094"
+    And I run test for following jira stories: "DNBPLATMIG-1019,DNBPLATMIG-1094"
     And I link to new Case with organization unit: "Norway Eiendom"
 #  link Customer to case
-    When I run test for following jira stories: "DNBPLATMIG-812,DNBPLATMIG-1094"
-    And I store value in field: "CASE_NAME"
+    When I store value in field: "CASE_NAME"
     And I link Case to New Customer as Main Subject with customerName: "%A%"
 #   Create Altinn Report
     When I click element with label: "Case Details"
     And I create Altinn Report with caseReasons: "Annet"
-    And I click element with label: "Case Details"
+    Then I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action."
+    When I click element with label: "Case Details"
     And I run test for following jira stories: "DNBPLATMIG-1057"
 #  Submit to Altinn, Extra check before Submitted a form to Altinn
     When I run test for following jira stories: "DNBPLATMIG-581,DNBPLATMIG-433,DNBPLATMIG-423,DNBPLATMIG-805"
     And I click AML Key Action button with label: "Submit to Altinn"
     And I click button with label: "Submit"
     And I run test for following jira stories: "DNBPLATMIG-996"
-    And I do not see button with label: "Altinn Accepted"
+    Then I do not see button with label: "Altinn Accepted"
 #   Returning to status "Under Investigation"
     When I run test for following jira stories: "DNBPLATMIG-581,DNBPLATMIG-433,DNBPLATMIG-423,DNBPLATMIG-805,DNBPLATMIG-1055,DNBPLATMIG-1020"
     And I click AML Key Action button with label: "Resubmit"
@@ -50,15 +52,14 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
 #    And I create Altinn Report with caseReasons: "Annet"
 #    And I click AML Key Action button with label: "Submit to Altinn"
 #    And I click button with label: "Submit"
-    And I see case status: "Pending Approval Altinn"
-    And I wait, refresh and check status with name: "Altinn Accepted"
+    Then I see case status: "Pending Approval Altinn"
+    When I wait, refresh and check status with name: "Altinn Accepted"
 #  'Linked-Reported to Altinn' status is visible in Manual Alert Details
-    When I run test for following jira stories: "DNBPLATMIG-581"
     And I click element with label: "Case Details"
     And I wait here for: "6" seconds
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section id: "EIM_CaseEntitiesAlerts"
-    Then I run test for following jira stories: "DNBPLATMIG-2854"
-    And I see value: "Linked-Reported to Altinn" in field: "STATUS_RESOURCE_KEY"
+    And I run test for following jira stories: "DNBPLATMIG-2854"
+    Then I see value: "Linked-Reported to Altinn" in field: "STATUS_RESOURCE_KEY"
 #    And I click icon button with hint: "[Alt+B] Back"
 #    And I click icon button with hint: "Link an Alert to the Case"
 #    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
@@ -70,10 +71,10 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     When I run test for following jira stories: "DNBPLATMIG-430,DNBPLATMIG-677,DNBPLATMIG-838,DNBPLATMIG-854"
     And I click element with label: "Case Details"
 #  Altinn Form in tab
-    When I run test for following jira stories: "DNBPLATMIG-1001,DNBPLATMIG-1142,DNBPLATMIG-430,DNBPLATMIG-677,DNBPLATMIG-838,DNBPLATMIG-854"
+    And I run test for following jira stories: "DNBPLATMIG-1001,DNBPLATMIG-1142,DNBPLATMIG-430,DNBPLATMIG-677,DNBPLATMIG-838,DNBPLATMIG-854"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Altinn Form"
 #    And I see page with title: "Altinn Form"
-    When I run test for following jira stories: "DNBPLATMIG-430,DNBPLATMIG-838,DNBPLATMIG-854"
+    And I run test for following jira stories: "DNBPLATMIG-430,DNBPLATMIG-838,DNBPLATMIG-854"
     Then I see value: "BRANCH 0018" in Altinn Form
     When I run test for following jira stories: "DNBPLATMIG-430,DNBPLATMIG-838,DNBPLATMIG-854,DNBPLATMIG-1019"
     Then I see value: "Norway Eiendom" in Altinn Form
@@ -82,7 +83,7 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     When I run test for following jira stories: "DNBPLATMIG-809,DNBPLATMIG-838,DNBPLATMIG-854"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Altinn Status"
     And I run test for following jira stories: "DNBPLATMIG-809,DNBPLATMIG-838,DNBPLATMIG-854,DNBPLATMIG-891"
-    And I see value: "Submitted successfully" in field: "SUBMISSION_STATUS"
+    Then I see value: "Submitted successfully" in field: "SUBMISSION_STATUS"
 #  Enter Post Submission Data
     When I run test for following jira stories: "DNBPLATMIG-544,DNBPLATMIG-838,DNBPLATMIG-854"
     And I click AML Key Action button with label: "Enter Post Submission Data"
@@ -92,19 +93,20 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     When I run test for following jira stories: "DNBPLATMIG-715,DNBPLATMIG-544"
     And I click element with label: "Case Details"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Post Submission Data"
-    And I see value: "Test" in field: "cell_DNB_ALT_FullList_AltinnCaseReferenceStatic"
+    Then I see value: "Test" in field: "cell_DNB_ALT_FullList_AltinnCaseReferenceStatic"
     And I see value: "MT-report used for analysis" in field: "cell_DNB_ALT_FullList_AltinnDecisionStatic"
-    And I logout from application
-    And I log into application by login: "admin" and password: "password"
-    And I go to Case with id: "[CASE_NAME]"
-    When I run test for following jira stories: "DNBPLATMIG-956,DNBPLATMIG-3279"
+
+  @DNBPLATMIG-956
+  @DNBPLATMIG-3279
+  @DNBPLATMIG-2945
+  Scenario: [DNBPLATMIG-956][DNBPLATMIG-3279][DNBPLATMIG-2945] Audit Log validation
+    When I go to Case with id: "[CASE_NAME]"
     And I select tab: "Audit" in Assemble and View Case Information menu
     And I select value: "Enter Post Submission Data" from dropdown list: "DNB_ACTION_CASE"
     And I select performed current date from
     And I select performed current date to
     And I store value in field: "ACTION_DATE_CASE_TO"
     And I click button with label: "Search"
-    And I run test for following jira stories: "DNBPLATMIG-2945"
     And I see "1" rows in table with ID: "EIM_AuditLog_listTable"
     And I clear step specific jiras
     Then I see following values in table
@@ -112,15 +114,12 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
       | Enter Post Submission Data | cell_EIM_AuditLog_Action   | 1          | Audit Log    |
       | Altinn Accepted            | cell_EIM_AuditLog_ToStatus | 1          | Audit Log    |
     And I see part of value: "[ACTION_DATE_CASE_TO]" in field: "cell_DNB_AuditLogCase_Date" in row: "1" in section: "Audit Log"
-    And I logout from application
-    Then I am on login page
 
 
   @DNBPLATMIG-1038
-    @alamakota1
-  Scenario: [DNBPLATMIG-1038] Altinn case must go to Altinn Review status from Feedback from Submission Failed status
+  Scenario Outline: [DNBPLATMIG-1038] Altinn case must go to Altinn Review status from Feedback from Submission Failed status
     When I create new Case with narrativeCase: "Test for Submit to Altinn", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
-    And I link Case to New Customer as Main Subject with customerId: "26501050000"
+    And I link Case to New Customer as Main Subject with customerId: "<custID>"
     And I create Altinn Report with caseReasons: "Annet"
     And I click Key Action button with label: "Submit to Altinn"
     And I click button with label: "Submit"
@@ -145,6 +144,10 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I wait, refresh and check status with name: "Altinn Accepted"
     And I go to Altinn Form
     Then I see value: "Annet Destinasjon Dokumentasjon " in Altinn Form
+
+    Examples:
+      | custID      |
+      | 26501050000 |
 
 #  @DNBPLATMIG-2984
 #  Scenario Outline: Check Key action 'Return For Update' from status 'Pending Approval Altinn' (aml_norwegian_invest)

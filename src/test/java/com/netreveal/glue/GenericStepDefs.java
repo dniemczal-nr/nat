@@ -2540,7 +2540,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + "and text()='" + value + "'] | //td[text()='" + fieldName + "']/following-sibling::td|/span[text()="
                 + "'" + value + "'] | .//td[contains(@class,'" + fieldName + "')]"
                 + "/a[contains(text(),'" + value + "')] | .//span[@class='" + fieldName + "' and contains(text(),'"
-                + value + "')]";
+                + value + "')] | //span[contains(@class, " + fieldName + ")]//span[contains(text(), " + value + ")]";
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
@@ -4031,7 +4031,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 "//img[contains(@title, '" + fieldName + " Calendar')] | //input[@title='" + fieldName + "']";
         WebElement section = utils.getSectionByName(sectionName);
         section.findElement(By.xpath(calendarXpath)).click();
-        iClickButtonWithText("Today");
+        iClickButtonWithLabel("Today");
     }
 
     // ----------- MAXIMIZING METHODS -----------
