@@ -19,7 +19,7 @@ Feature: WLM - TF - 001 - Case - Create Case
     And I create WLM case with following data and save:
       | field             | value                 |
       | Name              | Create TF Case Test   |
-      | Description       | Beast Create TF Case  |
+      | Description       | Test Create TF Case  |
       | Type/Sub-Type     | Transaction Filtering |
       | Organization Unit | Group                 |
     Then I see successfully created Case on case Details Page
@@ -38,7 +38,7 @@ Feature: WLM - TF - 001 - Case - Create Case
     And I create WLM case with following data and save:
       | field             | value                 |
       | Name              | Create TF Case Test   |
-      | Description       | Beast Create TF Case  |
+      | Description       | Test Create TF Case  |
       | Type/Sub-Type     | Transaction Filtering |
       | Organization Unit | Group                 |
     Then I see successfully created Case on case Details Page

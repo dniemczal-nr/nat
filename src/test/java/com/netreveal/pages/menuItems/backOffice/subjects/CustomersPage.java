@@ -180,7 +180,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     public void addAlertToOpenAmlAlertsTab() {
         waits.waitForElementToBeClickableAndClick(addAlertIconInOpenAmlAlertsTab);
         waits.waitForElementVisibility(descriptionField);
-        descriptionField.sendKeys("BEAST comment");
+        descriptionField.sendKeys("Test comment");
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementVisibility(scoreField);
         scoreField.sendKeys("5");
@@ -259,7 +259,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
@@ -281,10 +281,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
         clickContinue();
         dueDate.click();
         dueDate.clear();

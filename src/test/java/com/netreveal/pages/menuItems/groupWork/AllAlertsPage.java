@@ -697,7 +697,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void provideActionComment() {
-        commentField.sendKeys("BEAST comment");
+        commentField.sendKeys("Test comment");
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
@@ -877,7 +877,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
 
     public void fillNotificationMessage() {
         waits.waitForElementVisibility(notificationMessageField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         notificationMessageField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -925,7 +925,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         waits.waitForElementVisibility(emailsSection);
         addresseeField.clear();
         addresseeField.sendKeys(addressee);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         messageBodyField.clear();
         messageBodyField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("messageBody", uniqueText);

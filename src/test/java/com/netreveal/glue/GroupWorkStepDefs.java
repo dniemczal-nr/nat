@@ -72,6 +72,14 @@ public class GroupWorkStepDefs {
         allAlertsPage.clickSearch();
     }
 
+    @When("^I am providing and submitting a search criteria on All Minor Groups Page:$")
+    public void iAmProvidingAndSubmittingASearchCriteriaOnAllMinorGroupsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.fillAllMinorGroupsFields(list);
+        allMinorGroupsPage.clickSearch();
+    }
+
     @When("^I apply the following filters in WLM result view on All Alerts:$")
     public void iApplyTheFollowingFiltersInWlmResultViewOnAllAlerts(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
@@ -952,7 +960,7 @@ public class GroupWorkStepDefs {
     @When("I unlink all Cases from the Minor Group on Minor Group Details Page")
     public void iUnlinkAllCasesFromTheMinorGroupOnMinorGroupDetailsPage() {
         minorGroupDetailsPage = minorGroupDetailsPage.initMinorGroupDetailsPage();
-        minorGroupDetailsPage.clickAllUnlinkIcons();
+        minorGroupDetailsPage.unlinkAllCasesFromMinorGroup();
     }
 
     @When("I link another Case to this Minor Group on Minor Group Details Page")
@@ -2092,7 +2100,7 @@ public class GroupWorkStepDefs {
     public void iContinueMassActionFillingCommentInMassActionPopupOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
         utils = new Utils();
-        allAlertsPage.fillAndRememberCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("BEAST"));
+        allAlertsPage.fillAndRememberCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("Test"));
     }
 
     @When("I continue mass action clicking Save in Mass Action Popup on All Alerts Page")
@@ -2111,14 +2119,14 @@ public class GroupWorkStepDefs {
     public void iFillAndRememberCommentOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
         utils = new Utils();
-        allAlertsPage.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("BEAST"));
+        allAlertsPage.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
     }
 
     @When("I fill and remember Comment on Alert Details Page")
     public void iFillAndRememberCommentOnAlertDetailsPage() {
         AlertDetailsManualPage alertDetailsManualPage1 = AlertDetailsManualPage.initAlertDetailsManualPage();
         utils = new Utils();
-        alertDetailsManualPage1.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("BEAST"));
+        alertDetailsManualPage1.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
     }
 
     @When("I find and select user {string} to assign on All Alerts Page")

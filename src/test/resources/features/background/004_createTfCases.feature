@@ -16,12 +16,12 @@ Feature: Workflow Actions that create Transaction Filtering cases with relevant 
     And I open menu item: "Group Work->All Cases"
     And I hove over element with title: "Create New Case"
     And I click button with label: "Transaction Filtering"
-    And I enter unique value including: "BEAST" to text field: "CASE_NAME"
+    And I enter unique value including: "Test" to text field: "CASE_NAME"
     And I click button with label: "Update Case Details"
     And I wait for end of the processing
     And I hove over Key Actions button
     And I click button with label: "Close"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
     Then I assert that Case status is "Closed" on Case Details Page
@@ -40,7 +40,7 @@ Feature: Workflow Actions that create Transaction Filtering cases with relevant 
     And I open menu item: "Group Work->All Cases"
     And I hove over element with title: "Create New Case"
     And I click button with label: "Transaction Filtering"
-    And I enter unique value including: "BEAST" to text field: "CASE_NAME"
+    And I enter unique value including: "Test" to text field: "CASE_NAME"
     And I select value: "High" from dropdown list with name: "CASE_RISK"
     And I click button with label: "Update Case Details"
     And I wait for end of the processing
@@ -72,12 +72,12 @@ Feature: Workflow Actions that create Transaction Filtering cases with relevant 
     And I open menu item: "Group Work->All Cases"
     And I hove over element with title: "Create New Case"
     And I click button with label: "Transaction Filtering"
-    And I enter unique value including: "BEAST" to text field: "CASE_NAME"
+    And I enter unique value including: "Test" to text field: "CASE_NAME"
     And I click button with label: "Update Case Details"
     And I wait for end of the processing
     And I hove over Key Actions button
     And I click button with label: "Request Info"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
     Then I assert that Case status is "Awaiting Information" on Case Details Page
@@ -97,18 +97,18 @@ Feature: Workflow Actions that create Transaction Filtering cases with relevant 
     And I open menu item: "Group Work->All Cases"
     And I hove over element with title: "Create New Case"
     And I click button with label: "Transaction Filtering"
-    And I enter unique value including: "BEAST" to text field: "CASE_NAME"
+    And I enter unique value including: "Test" to text field: "CASE_NAME"
     And I select value: "High" from dropdown list with name: "CASE_RISK"
     And I click button with label: "Update Case Details"
     And I wait for end of the processing
     And I hove over Key Actions button
     And I click button with label: "Close"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
     Then I assert that Case status is "Closed" on Case Details Page
     When I click button with label: "Re-Open"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I assert that Case status is "Under Investigation" on Case Details Page
     And I click button with label: "Close"

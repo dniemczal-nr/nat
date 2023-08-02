@@ -27,6 +27,9 @@ public class Constants {
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
     public static final String sSVNMessageDirectory = "svnMessageDirectory";
+    public static final String sSvnTestUsersDirectory = "http://svn.someProjectDirectory";
+    public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.someProjectDirectory";
+    public static final String sSvnCustomersFileDirectory = "http://svn.someProjectDirectory";
 
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
@@ -44,10 +47,11 @@ public class Constants {
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
     public static final String sAcquisitionBadFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/bad";
 
-    public static final String sBeastTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
-    public static final String sBeastTransactTestFilesPath = sBeastTestDataAcquisitionFolderPath + "/TRANSACTIONS";
-    public static final String sBeastCustomerTestFilesPath = sBeastTestDataAcquisitionFolderPath +  "/CUSTOMERS";
-    public static final String sBeastGroupsTestFilesFolderPath = "./testFiles/groups";
-    public static final String sBeastUsersTestFilesFolderPath = "./testFiles/users";
-    public static final String sBeastAttachmentsTestFilesFolderPath = "./testFiles/attachments";
+    public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
+    public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
+    public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath +  "/CUSTOMERS";
+    public static final String sGroupsTestFilesFolderPath = "./testFiles/groups";
+    public static final String sUsersTestFilesFolderPath = "./testFiles/users";
+    public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
+    public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
 }

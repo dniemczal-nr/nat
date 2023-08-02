@@ -17,7 +17,7 @@ Feature: AML - Permissions - 01 - Case - Create Case
     And I create case with following data and save:
       | field             | value                     |
       | Name              | Create Case Test          |
-      | Description       | Beast Create Case         |
+      | Description       | Test Create Case         |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
     Then I see successfully created Case on case Details Page
@@ -36,7 +36,7 @@ Feature: AML - Permissions - 01 - Case - Create Case
     And I create case with following data and save:
       | field             | value                     |
       | Name              | Create Case Test          |
-      | Description       | Beast Create Case         |
+      | Description       | Test Create Case         |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
     Then I see successfully created Case on case Details Page

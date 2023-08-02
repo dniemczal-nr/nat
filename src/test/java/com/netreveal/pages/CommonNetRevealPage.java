@@ -53,6 +53,9 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
             + "| //div[contains(@class,'notification warning')]//p[contains(text(),'in use by other')]")
     protected WebElement entityLockedNotification;
 
+    @FindBy(xpath = "//td[contains(text(),'No records found')]")
+    protected WebElement noRecordsFound;
+
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils = new Utils();
     public Waits waits = new Waits();

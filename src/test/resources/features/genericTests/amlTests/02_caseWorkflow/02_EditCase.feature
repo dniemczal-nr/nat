@@ -14,8 +14,8 @@ Feature: AML - Permissions - 02 - Case - Edit Case
     And I open menu item: "My Work->My Cases->Create Case"
     And I create case with following data and save:
       | field             | value                     |
-      | Name              | Beast Case Name           |
-      | Description       | Beast Case Description    |
+      | Name              | Test Case Name           |
+      | Description       | Test Case Description    |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
     Then I am logging out
@@ -29,7 +29,7 @@ Feature: AML - Permissions - 02 - Case - Edit Case
     And I edit case details with following data and update:
       | field                  | value                               |
       | Name                   | Case Name Update Test               |
-      | Description            | Beast Case Name Update Test         |
+      | Description            | Test Case Name Update Test         |
       | Organization Unit      | Shared                              |
       | Category               | Cheque                              |
       | Sub-Category           | Large volume of cheque transactions |
@@ -40,7 +40,7 @@ Feature: AML - Permissions - 02 - Case - Edit Case
     Then I assert that case details have following data:
       | field                  | value                               |
       | Name                   | Case Name Update Test               |
-      | Description            | Beast Case Name Update Test         |
+      | Description            | Test Case Name Update Test         |
       | Organization Unit      | Shared                              |
       | Category               | Cheque                              |
       | Sub-Category           | Large volume of cheque transactions |

@@ -25,7 +25,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Then I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Request Block"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
@@ -59,7 +59,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Then I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Block"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
@@ -90,7 +90,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Then I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Request Review"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
@@ -121,7 +121,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Then I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Review Complete"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
@@ -149,7 +149,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Then I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Release"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click element by text: "Stay on this alert"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
@@ -192,11 +192,11 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Then I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Link to New Case"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
-    And I enter value: "beast" to text field: "CASE_NAME"
-    And I enter value: "beast" to text field: "CASE_DESCRIPTION"
+    And I enter value: "Test" to text field: "CASE_NAME"
+    And I enter value: "Test" to text field: "CASE_DESCRIPTION"
     And I click button with label: "Continue"
     And I enter value: "08/08/2030" to text field: "DUE_DATE"
     And I click button with label: "Save"
@@ -231,7 +231,7 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Then I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Unlink"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
     Then I assert that Alert status is "Unlinked" on Alert Details Page
@@ -258,17 +258,17 @@ Feature: Workflow Actions to move Transaction Filtering alerts into required sta
     Then I select the first not locked alert on All Alerts Page
     When I hove over Key Actions button
     And I click button with label: "Link to New Case"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I wait here for: "2" seconds
-    And I enter value: "beast" to text field: "CASE_NAME"
-    And I enter value: "beast" to text field: "CASE_DESCRIPTION"
+    And I enter value: "Test" to text field: "CASE_NAME"
+    And I enter value: "Test" to text field: "CASE_DESCRIPTION"
     And I click button with label: "Continue"
     And I enter value: "08/08/2030" to text field: "DUE_DATE"
     And I click button with label: "Save"
     And I hove over Key Actions button
     And I click button with label: "Close"
-    And I enter value: "beast" to text field: "COMMENT"
+    And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I select the first available alert on Case Details Page
     And I wait here for: "2" seconds

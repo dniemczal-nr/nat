@@ -9,7 +9,7 @@ Feature: Reload Services Configuration in Services Manager
     Given I open NetReveal Environment
 
   Scenario Outline: Reload Services Configuration in Services Manager
-    When I log into NetReveal as "admin"
+    When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Services Manager->Reload Configuration"
     Then I see success notification

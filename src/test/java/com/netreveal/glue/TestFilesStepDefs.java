@@ -78,7 +78,7 @@ public class TestFilesStepDefs {
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
         if (!remoteServerConnection.doesTxtFileWithIdenticalContentExistInRemoteDirectory(
-                Config.getBeastCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"),
+                Config.getCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"),
                 Config.getAcquisitionDoneFolderOnBatchServerPath())) {
             String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
                     utils.getVariable("newTestFileName")).getPath();
@@ -153,6 +153,14 @@ public class TestFilesStepDefs {
                 "CUSTEST-000000");
     }
 
+    @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
+    public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedCustomersFile() {
+        String rememberedName = utils.getVariable("newTestFileName");
+        testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
+                rememberedName, "RunTimestamp", utils.getVariable("endofday")
+                        + "111111");
+    }
+
     @When("I search for an Alert related with stored {string} value in {int} attempts")
     public void iSearchForAnAlertRelatedWithStoredValueInAttempts(String storedValue, int attempts) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
@@ -205,7 +213,7 @@ public class TestFilesStepDefs {
 
     @When("I put new date in endofday file on BATCH server")
     public void iPutNewDateInEndofdayFileOnBatchServer() {
-        String filePath = Config.getBeastTestDataAcquisitionFolderPath();
+        String filePath = Config.getTestDataAcquisitionFolderPath();
         testDataHandler.createNewFile(filePath, "endofday.txt", utils.getVariable("CURRENTDAY"));
         remoteServerConnection.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());

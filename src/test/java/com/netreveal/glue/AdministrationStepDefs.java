@@ -63,7 +63,7 @@ public class AdministrationStepDefs {
     public void iCheckIfGroupsFromFileExistAndAreEnabledOnGroupsPage(String groupNamesFile) {
         groupsPage = GroupsPage.initGroupsPage();
         List<String> groupNamesList = testDataHandler.readLocalFileAndGetNotEmptyRows(
-                Config.getBeastGroupsTestFilesFolderPath() + "/" + groupNamesFile);
+                Config.getGroupsTestFilesFolderPath() + "/" + groupNamesFile);
         boolean isThereAnyProblem = false;
         String finalMessage = "";
         for (String groupName : groupNamesList) {

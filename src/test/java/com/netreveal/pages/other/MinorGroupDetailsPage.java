@@ -10,8 +10,13 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
         return new MinorGroupDetailsPage().get();
     }
 
+    private CaseDetailsPage caseDetailsPage;
+
     @FindBy(xpath = "//input[contains(@id,'MinorGroupDetails_Name')]")
     private WebElement minorGroupNameFromHeader;
+
+    @FindBy(xpath = "//div[contains(@class,'warning')]/p[contains(text(),'Inactive status')]")
+    private WebElement inactiveCaseStatusNotification;
 
     @FindBy(xpath = "//span[contains(@id,'CloseMinorgroup')]")
     private WebElement closeKeyAction;
@@ -70,7 +75,7 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
     private WebElement firstSelectCaseName;
 
-    @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')][not(preceding-sibling::"
+    @FindBy(xpath = "(//td[contains(@class,'NAME')][not(preceding-sibling::"
             + "td[contains(@class,'ROW_LOCK')]/img)]/a)[1]")
     private WebElement firstAvailableCaseName;
 
@@ -132,14 +137,42 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     public void fillDescriptionField() {
         waits.waitForElementVisibility(descriptionField);
         descriptionField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateMinorGroupDetailsButton);
     }
 
     public void clickAllUnlinkIcons() {
+        waits.waitForProcessingToFinish(processingTable);
         utils.clickElementUntilIsPresented(unlinkIcon, initCommonNetRevealPage().getErrorOrWarningMessageWebElement());
+    }
+
+    public void unlinkAllCasesFromMinorGroup() {
+        clickAllUnlinkIcons();
+        while (isInactiveCaseStatusNotificationPresent() && !utils.isElementPresent(noRecordsFound)) {
+            reopenCaseToUnlinkItFromMinorGroup();
+            clickAllUnlinkIcons();
+        }
+    }
+
+    public void selectFirstNotLockedCase() {
+        waits.waitForElementToBeClickableAndClick(firstAvailableCaseName);
+    }
+
+    public boolean isInactiveCaseStatusNotificationPresent() {
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(inactiveCaseStatusNotification);
+    }
+
+    public void reopenCaseToUnlinkItFromMinorGroup() {
+        selectFirstNotLockedCase();
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.selectCaseKeyAction("Re-Open");
+        caseDetailsPage.fillCommentField("Reopened to unlink from Minor Group");
+        caseDetailsPage.clickSave();
+        waits.waitForProcessingToFinish(processingTable);
+        caseDetailsPage.clickBackButton();
     }
 
     public boolean isTextEnteredDuringEditionPresent() {
@@ -158,7 +191,7 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
 
     public void writeNote() {
         waits.waitForElementVisibility(addNoteHeader);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         addNoteTextarea.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }

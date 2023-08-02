@@ -126,6 +126,75 @@ public class TestDataHandler {
         buildTestFileFromMappedData(mappedData.get(idOfRowToBeChanged), fullPath);
     }
 
+    public LinkedHashMap<String, String> getRowFromTestFile(int rowNo, EntityType entityType, String sourceFileName) {
+        LinkedHashMap<String, String> rowToReturn = null;
+        LinkedHashMap<String, LinkedHashMap<String, String>> mappedData
+                = this.mapSpecFileColumnNamesWithTestFileData(entityType,
+                sourceFileName);
+        Iterator<Map.Entry<String, LinkedHashMap<String, String>>> iterator = mappedData.entrySet().iterator();
+        int counter = 0;
+        while (iterator.hasNext() && counter <= rowNo) {
+            Map.Entry<String, LinkedHashMap<String, String>> mappedDataEntry = iterator.next();
+            rowToReturn = mappedDataEntry.getValue();
+            counter++;
+        }
+        if (!iterator.hasNext()) {
+            logger.info("No more rows in the passed file");
+            rowToReturn = null;
+        }
+        return rowToReturn;
+    }
+
+    public LinkedHashMap<String, String> changeColumnValueInRowAndGetUpdatedOne(
+            LinkedHashMap<String, String> singleRowToChange, String columnName, String newValue) {
+        singleRowToChange.replace(columnName, newValue);
+        return singleRowToChange;
+    }
+
+
+    public void copyTestFileChangingAllValuesInSpecifiedColumn(EntityType entityType, String sourceFileName,
+                                                               String outputFileName, String columnName,
+                                                               String newValue) {
+        StringBuilder newFileContent = new StringBuilder();
+        int rowNo = 0;
+        LinkedHashMap<String, String> currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+        while (currentRowMap != null) {
+            newFileContent.append(getSingleRowFromTestFileWithChangedColumnValue(currentRowMap, columnName, newValue));
+            rowNo++;
+            currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+            if (currentRowMap != null) {
+                newFileContent.append("\n");
+            }
+        }
+        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+    }
+
+    public String getSingleRowFromTestFileWithChangedColumnValue(LinkedHashMap<String, String> singleRowToChange,
+                                                                 String columnName, String newValue) {
+        return buildTestFileRowFromMappedData(changeColumnValueInRowAndGetUpdatedOne(singleRowToChange, columnName,
+                newValue));
+    }
+
+    public String buildTestFileRowFromMappedData(LinkedHashMap<String, String> mappedData) {
+        try {
+            Iterator<Map.Entry<String, String>> iterator = mappedData.entrySet().iterator();
+            StringBuilder buildRow = new StringBuilder();
+            while (iterator.hasNext()) {
+                String value = iterator.next().getValue();
+                if (iterator.hasNext()) {
+                    buildRow.append(value).append("|");
+                } else {
+                    buildRow.append(value);
+                }
+            }
+            return buildRow.toString();
+        } catch (Exception e) {
+            logger.error("An error occurred while building single Test File row.");
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     public File getEntityTypeTestFile(EntityType entityType, String fileName) {
         return new File(entityType.getDefaultTestFilesPath() + "/" + fileName);
     }
