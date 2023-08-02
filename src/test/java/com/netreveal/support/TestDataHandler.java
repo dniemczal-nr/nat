@@ -173,6 +173,52 @@ public class TestDataHandler {
         createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
     }
 
+    public void copyTestFileReplacingCharsetInValueOfSpecifiedColumn(EntityType entityType, String sourceFileName,
+                                                                     String outputFileName, String columnName,
+                                                                     String valueToBeReplaced, String newValue) {
+        StringBuilder newFileContent = new StringBuilder();
+        int rowNo = 0;
+        LinkedHashMap<String, String> currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+        while (currentRowMap != null) {
+            currentRowMap.replace(columnName, valueToBeReplaced, newValue);
+            String singleRow = buildTestFileRowFromMappedData(currentRowMap);
+            newFileContent.append(singleRow);
+            rowNo++;
+            currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+            if (currentRowMap != null) {
+                newFileContent.append("\n");
+            }
+        }
+        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+    }
+
+    public void copyTestFileReplacingSubstringInValueOfSpecifiedColumn(EntityType entityType, String sourceFileName,
+                                                                       String outputFileName, String columnName,
+                                                                       int beginIdx, int endIdx, String newValue) {
+        StringBuilder newFileContent = new StringBuilder();
+        int rowNo = 0;
+        LinkedHashMap<String, String> currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+        while (currentRowMap != null) {
+            String currentColumnValue = currentRowMap.get(columnName);
+            String newColumnValue = replaceSubstringOfValue(currentColumnValue, beginIdx, endIdx, newValue);
+            currentRowMap.replace(columnName, newColumnValue);
+            String singleRow = buildTestFileRowFromMappedData(currentRowMap);
+            newFileContent.append(singleRow);
+            rowNo++;
+            currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+            if (currentRowMap != null) {
+                newFileContent.append("\n");
+            }
+        }
+        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+    }
+
+    public String replaceSubstringOfValue(String value, int beginIndex, int endIndex, String newValue) {
+        StringBuilder beginValue = new StringBuilder(value.substring(0, beginIndex));
+        StringBuilder endValue = new StringBuilder(value.substring(endIndex, value.length()));
+        return beginValue.append(newValue).append(endValue).toString();
+    }
+
     public String getSingleRowFromTestFileWithChangedColumnValue(LinkedHashMap<String, String> singleRowToChange,
                                                                  String columnName, String newValue) {
         return buildTestFileRowFromMappedData(changeColumnValueInRowAndGetUpdatedOne(singleRowToChange, columnName,
@@ -798,6 +844,6 @@ public class TestDataHandler {
     public void mergeExistingFileWithNewContent(String filePath, String fileName, String contentToAdd) {
         String path = filePath + File.separator + fileName;
         createNewFile(filePath, fileName, readLocalFile(path) + "\n" + contentToAdd);
-        logger.info("Content added to file: " + path);
+        logger.info("Content merged with file: " + path);
     }
 }

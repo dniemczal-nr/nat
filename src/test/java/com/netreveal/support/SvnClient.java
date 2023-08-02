@@ -78,6 +78,20 @@ public class SvnClient {
         }
     }
 
+    public boolean doesFileExistInSvnRepository(String svnDirectory, String fileName) {
+        SVNRepository repository = getRepositoryOfDirectory(svnDirectory);
+        try {
+            repository.getFile(fileName, -1, SVNProperties.wrap(new HashMap<>()), new ByteArrayOutputStream());
+            return true;
+        } catch (SVNException e) {
+            if (e.getMessage().contains("404 Not Found")) {
+                return false;
+            } else {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
     public void deleteFileFromSvnRepository(String svnDirectory, String fileName, String commitMessage) {
         SVNRepository repository = getRepositoryOfDirectory(svnDirectory);
         try {

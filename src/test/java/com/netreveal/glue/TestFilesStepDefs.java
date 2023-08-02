@@ -8,6 +8,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.io.File;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -86,12 +87,29 @@ public class TestFilesStepDefs {
                         + "111111");
     }
 
+    @When("I verify remembered CUSTOMERS file if its SubjectIds are contained in file {string}")
+    public void iVerifyRememberedCustomersFileIfItsSubjectIdsWereAlreadyImportedByBatch(String fileName) {
+        String rememberedName = utils.getVariable("newTestFileName");
+        String contentToCheck = testDataHandler.readLocalFile(Config.getCustomerTestFilesPath()
+                + File.separator + fileName);
+        List<String> listOfIdsToVerify = testDataHandler.getListOfCustomersIdsFromCustomerFile(rememberedName);
+        scenarioDataContainer.putValue("areSubjectsIdsContainedInFile", "false");
+        for (String subjectId : listOfIdsToVerify) {
+            if (contentToCheck.contains(subjectId)) {
+                scenarioDataContainer.putValue("areSubjectsIdsContainedInFile", "true");
+            }
+        }
+    }
+
     @When("I change all CustomerSourceUniqueId and CustomerSourceRefId columns values in remembered CUSTOMERS file")
     public void iChangeAllCustSourceUniqueIdAndCustSourceRefIdColumnValuesUsingStoredEndofdayInRememberedCustFile() {
         String rememberedName = utils.getVariable("newTestFileName");
-        testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
-                rememberedName, "CustomerSourceUniqueId", utils.getVariable("endofday")
-                        + "111111");
+        if (scenarioDataContainer.getValue("areSubjectsIdsContainedInFile").equals("true")) {
+            testDataHandler.copyTestFileReplacingSubstringInValueOfSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
+                    rememberedName, "CustomerSourceUniqueId", 3, 4, "J");
+            testDataHandler.copyTestFileReplacingSubstringInValueOfSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
+                    rememberedName, "CustomerSourceRefId", 3, 4, "J");
+        }
     }
 
     @When("I save SubjectIds from put remembered CUSTOMERS file "
