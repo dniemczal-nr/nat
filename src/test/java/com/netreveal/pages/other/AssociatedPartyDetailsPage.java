@@ -486,7 +486,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         descriptionField.sendKeys(uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
-        dueDateField.sendKeys(utils.getSampleDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
