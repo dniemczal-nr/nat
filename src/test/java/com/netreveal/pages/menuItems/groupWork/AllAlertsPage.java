@@ -239,6 +239,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id, 'Search_AlertID_2')]")
     private WebElement cssIdField;
 
+    @FindBy(xpath = "//input[contains(@id, 'SubjectName')]")
+    private WebElement cssSubjectName;
+
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
     }
@@ -1013,10 +1016,10 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void searchCssAlertWithID(String id) {
+    public void searchCssAlertWithID(String customerId) {
         waits.waitForElementToBeClickableAndClick(cssIdField);
         cssIdField.clear();
-        cssIdField.sendKeys(id);
+        cssIdField.sendKeys(customerId);
         searchButton.click();
     }
 }

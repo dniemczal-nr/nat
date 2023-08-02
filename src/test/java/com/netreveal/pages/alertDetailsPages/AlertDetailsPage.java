@@ -144,8 +144,44 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//span[contains(@class, 'SubjectUniqueID')][2]")
     private WebElement customerUniqueId;
 
-    @FindBy(xpath = "//td[contains(@class, 'EXCLUDED')]")
+    @FindBy(xpath = "//td[contains(@class, 'EXCLUDED')][1]")
     private WebElement exclusionFlagElement;
+
+    @FindBy(xpath = "//img[contains(@class, 'popupImg')][1]")
+    private WebElement exclusionImgElement;
+
+    @FindBy(xpath = "//td[contains(@class, 'ExclusionFlag')]")
+    private WebElement matchExclusionFlagPopUpTab;
+
+    @FindBy(xpath = "//table[contains(@id, 'MatchList_PopUp_listTable')]")
+    private WebElement matchListExclusionTable;
+
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan_EIM_AlertSubjectDetailsCustName_3')]")
+    private WebElement subjectNameField;
+
+    @FindBy(xpath = "//td[contains(@class, 'List_ExclusionFlag')][1]")
+    private WebElement exclusionPopUpList0;
+
+    @FindBy(xpath = "//td[contains(@class, 'List_ExclusionFlag')][2]")
+    private WebElement exclusionPopUpList1;
+
+    @FindBy(xpath = "//td[contains(@class, 'List_ExclusionFlag')][3]")
+    private WebElement exclusionPopUpList2;
+
+    @FindBy(xpath = "//td[contains(@class, 'List_ExclusionFlag')][4]")
+    private WebElement exclusionPopUpList3;
+
+    @FindBy(xpath = "//td[contains(@class, 'List_ExclusionFlag')][5]")
+    private WebElement exclusionPopUpList4;
+
+    @FindBy(xpath = "//td[contains(@class, 'List_ExclusionFlag')][6]")
+    private WebElement exclusionPopUpList5;
+
+    @FindBy(xpath = "//td[contains(@class, 'List_ExclusionFlag')][7]")
+    private WebElement exclusionPopUpList6;
+
+    @FindBy(xpath = "//span[contains(@class, 'closethick')]")
+    private WebElement closeMatchExclusionPopUpBtn;
 
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
@@ -527,18 +563,44 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         return false;
     }
 
-    public boolean excludedFlagIs(String exclusionFlag) {
-        waits.waitForElementVisibility(exclusionFlagElement);
-        String exclusionFlagValue = exclusionFlagElement.getText();
-        switch (exclusionFlag) {
-            case "Excluded":
+    public boolean excludedFlagIs() {
+        String Customer = subjectNameField.getText();
+
+        waits.waitForElementToBeClickableAndClick(exclusionImgElement);
+        waits.waitForElementVisibility(matchListExclusionTable);
+
+        String matchExclusion0 = exclusionPopUpList0.getText();
+        String matchExclusion1 = exclusionPopUpList1.getText();
+        String matchExclusion2 = exclusionPopUpList2.getText();
+        String matchExclusion3 = exclusionPopUpList3.getText();
+        String matchExclusion4 = exclusionPopUpList4.getText();
+        String matchExclusion5 = exclusionPopUpList5.getText();
+
+        switch (Customer) {
+            case "Robert Frank Mugabe":
+                String exclusionFlagValue = exclusionFlagElement.getText();
                 exclusionFlagValue.equals("N");
+                closeMatchExclusionPopUpBtn.click();
                 break;
-            case "Not excluded":
-                exclusionFlagValue.equals("Y");
+            case "Mahamed Al-Sahaf":
+            case "Mohamed Il-Sahaf":
+                waits.waitForElementToBeClickableAndClick(exclusionImgElement);
+                waits.waitForElementVisibility(matchListExclusionTable);
+                matchExclusion0.equals("N");
+                matchExclusion1.equals("Y");
+                matchExclusion2.equals("Y");
+                matchExclusion3.equals("Y");
+                matchExclusion4.equals("Y");
+                matchExclusion5.equals("Y");
+                closeMatchExclusionPopUpBtn.click();
                 break;
-            default:
-                return true;
+            case "Mishan Rakin Thamin Al-Jaburi":
+                waits.waitForElementToBeClickableAndClick(exclusionImgElement);
+                waits.waitForElementVisibility(matchListExclusionTable);
+                matchExclusion0.equals("N");
+                matchExclusion1.equals("Y");
+                closeMatchExclusionPopUpBtn.click();
+                break;
         }
         return false;
     }

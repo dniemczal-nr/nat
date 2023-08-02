@@ -44,7 +44,6 @@ import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.ReportBuilder;
 import com.netreveal.support.pages.User;
 import cucumber.api.DataTable;
-import cucumber.api.java.en.And;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
@@ -6682,9 +6681,9 @@ public class StepDefs {
     }
 
     @When("^I search for alert with \"([^\"]*)\" on All Alerts Page$")
-    public void iSearchForAlertWithOnAllAlertsPage(String id) {
+    public void iSearchForAlertWithOnAllAlertsPage(String customerId) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.searchCssAlertWithID(id);
+        allAlertsPage.searchCssAlertWithID(customerId);
     }
 
     @Then("^I assert that Customer Unique Id is matching the \"([^\"]*)\" on the Alert Details Page$")
@@ -6693,10 +6692,9 @@ public class StepDefs {
         assertThat(alertDetailsPage.presentExpectedIdEquals(expectedId)).isTrue();
     }
 
-    @And("^I assert that exclusion is flagged as \"([^\"]*)\" on the Alert Details Page$")
-    public void iAssertThatExclusionIsFlaggedAsOnTheAlertDetailsPage(String exclusionFlag) {
+    @Then("^I assert that match exclusion flags are correct for customer on Alert Details Page$")
+    public void iAssertThatMatchExclusionFlagsAreCorrectForCustomerOnAlertDetailsPage(String expectedId) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
-        alertDetailsPage.excludedFlagIs(exclusionFlag);
-
+        assertThat(alertDetailsPage.excludedFlagIs()).isTrue();
     }
 }
