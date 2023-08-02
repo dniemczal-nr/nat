@@ -88,7 +88,10 @@ public class TestFilesStepDefs {
     }
 
     @When("I verify remembered CUSTOMERS file if its SubjectIds are contained in file {string}")
-    public void iVerifyRememberedCustomersFileIfItsSubjectIdsWereAlreadyImportedByBatch(String fileName) {
+    public void iVerifyRememberedCustomersFileIfItsSubjectIdsWereAlreadyImportedByBatch(String fileName)
+            throws Exception {
+        String letter = String.valueOf(testDataHandler.getNextAlphabetLetterFromSpecifiedRange(
+                'A', "[N-P]"));
         String rememberedName = utils.getVariable("newTestFileName");
         String contentToCheck = testDataHandler.readLocalFile(Config.getCustomerTestFilesPath()
                 + File.separator + fileName);
@@ -105,6 +108,7 @@ public class TestFilesStepDefs {
     public void iChangeAllCustSourceUniqueIdAndCustSourceRefIdColumnValuesUsingStoredEndofdayInRememberedCustFile() {
         String rememberedName = utils.getVariable("newTestFileName");
         if (scenarioDataContainer.getValue("areSubjectsIdsContainedInFile").equals("true")) {
+
             testDataHandler.copyTestFileReplacingSubstringInValueOfSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
                     rememberedName, "CustomerSourceUniqueId", 3, 4, "J");
             testDataHandler.copyTestFileReplacingSubstringInValueOfSpecifiedColumn(EntityType.CUSTOMER, rememberedName,

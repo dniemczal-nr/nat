@@ -33,6 +33,8 @@ public class TestDataHandler {
     private SimpleSupport simpleSupport;
     private DatabaseDataHandler databaseDataHandler;
 
+    private Utils utils = new Utils();
+
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
         NodeList list = xmlRootElement.getElementsByTagName(tagName);
         if (list.getLength() > 0) {
@@ -845,5 +847,36 @@ public class TestDataHandler {
         String path = filePath + File.separator + fileName;
         createNewFile(filePath, fileName, readLocalFile(path) + "\n" + contentToAdd);
         logger.info("Content merged with file: " + path);
+    }
+
+    public String getNextAlphabetLetterFromSpecifiedRange(char currentLetter, String regex) throws Exception {
+        int nextLetter = -1;
+        for (int i = 65; i < 91; i++) {
+            if ((int) currentLetter == i) {
+                for (int j = i; j < 91; j++) {
+                    if (String.valueOf((char) (j + 1)).matches(regex)) {
+                        nextLetter = j + 1;
+                        i = 91;
+                        j = 91;
+                    }
+                }
+            }
+        }
+        if (nextLetter == -1) {
+            throw new Exception("There is no next letter in specified range");
+        }
+        return String.valueOf((char) nextLetter);
+    }
+
+    public void verifyIfSubjectsIdsWereAlreadyUsed(String customerTestFileName, String fileWithUsedIds) {
+        String contentToCheck = readLocalFile(Config.getCustomerTestFilesPath()
+                + File.separator + fileWithUsedIds);
+        List<String> listOfIdsToVerify = getListOfCustomersIdsFromCustomerFile(customerTestFileName);
+        scenarioDataContainer.putValue("areSubjectsIdsContainedInFile", "false");
+        for (String subjectId : listOfIdsToVerify) {
+            if (contentToCheck.contains(subjectId)) {
+                scenarioDataContainer.putValue("areSubjectsIdsContainedInFile", "true");
+            }
+        }
     }
 }
