@@ -533,7 +533,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     Examples:
       | user                 | page                                                                     | title                                    | isItemAvailable | isStepActive |
   #My Work
-      | test_fcrs_superadmin | My Work->Home                                                            | Home Page                                | is              | is           |
+      | test_fcrs_superadmin | My Work->Home                                                            | Home Page                                | is              | is not       |
                   # My Alerts
       | test_fcrs_superadmin | My Work->My Alerts                                                       |                                          | is not          | is not       |
       | test_fcrs_superadmin | My Work->My Alerts->My Active Alerts                                     | My Alerts                                | is not          | is not       |
@@ -593,7 +593,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Administration->Authentication->Create User                              | Create User                              | is              | is           |
       | test_fcrs_superadmin | Administration->Authentication->Groups                                   | Groups                                   | is              | is           |
       | test_fcrs_superadmin | Administration->Authentication->Create Group                             | Create Group                             | is              | is           |
-      | test_fcrs_superadmin | Administration->Authentication->Home Page Editor                         | Home Page Editor                         | is not          | is not       |
+      | test_fcrs_superadmin | Administration->Authentication->Home Page Editor                         | Home Page Editor                         | is              | is           |
       | test_fcrs_superadmin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is              | is           |
                   # User Monitoring
       | test_fcrs_superadmin | Administration->User Monitoring                                          |                                          | is              | is not       |
@@ -789,7 +789,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     Examples:
       | user            | page                                                                     | title                                    | isItemAvailable | isStepActive |
   #My Work
-      | test_fcrs_admin | My Work->Home                                                            | Home Page                                | is              | is           |
+      | test_fcrs_admin | My Work->Home                                                            | Home Page                                | is              | is not       |
                   # My Alerts
       | test_fcrs_admin | My Work->My Alerts                                                       |                                          | is not          | is not       |
       | test_fcrs_admin | My Work->My Alerts->My Active Alerts                                     | My Alerts                                | is not          | is not       |
@@ -849,7 +849,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Administration->Authentication->Create User                              | Create User                              | is              | is           |
       | test_fcrs_admin | Administration->Authentication->Groups                                   | Groups                                   | is              | is           |
       | test_fcrs_admin | Administration->Authentication->Create Group                             | Create Group                             | is              | is           |
-      | test_fcrs_admin | Administration->Authentication->Home Page Editor                         | Home Page Editor                         | is not          | is not       |
+      | test_fcrs_admin | Administration->Authentication->Home Page Editor                         | Home Page Editor                         | is              | is           |
       | test_fcrs_admin | Administration->Authentication->LDAP Servers                             | LDAP Server List                         | is              | is           |
                   # User Monitoring
       | test_fcrs_admin | Administration->User Monitoring                                          |                                          | is              | is not       |
@@ -1046,7 +1046,7 @@ Feature: Test of accessibility of NetReveal menu items for users
     Examples:
       | user               | page                                                                     | title                                    | isItemAvailable | isStepActive |
   #My Work
-      | test_fcrs_techteam | My Work->Home                                                            | Home Page                                | is              | is           |
+      | test_fcrs_techteam | My Work->Home                                                            | Home Page                                | is              | is not       |
                   # My Alerts
       | test_fcrs_techteam | My Work->My Alerts                                                       |                                          | is not          | is not       |
       | test_fcrs_techteam | My Work->My Alerts->My Active Alerts                                     | My Alerts                                | is not          | is not       |
