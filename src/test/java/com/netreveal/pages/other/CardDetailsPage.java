@@ -144,10 +144,10 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         while (nextPagePresent) {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
-                String path = "//td[contains(@class,'Case_Name')]/a[contains(@title,'" + displayedCaseName + "')]";
+                String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + displayedCaseName + "')]";
                 found = utils.isElementPresent(By.xpath(path));
             } else {
-                String path = "//td[contains(@class,'Case_Name')]/a[contains(@title,'" + caseName + "')]";
+                String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + caseName + "')]";
                 found = utils.isElementPresent(By.xpath(path));
             }
             if (found) {
@@ -159,10 +159,10 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
         }
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
-            String path = "//td[contains(@class,'Case_Name')]/a[contains(@title,'" + displayedCaseName + "')]";
+            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + displayedCaseName + "')]";
             found = utils.isElementPresent(By.xpath(path));
         } else {
-            String path = "//td[contains(@class,'Case_Name')]/a[contains(@title,'" + caseName + "')]";
+            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'" + caseName + "')]";
             found = utils.isElementPresent(By.xpath(path));
         }
         return found;
@@ -176,10 +176,10 @@ public class CardDetailsPage extends CommonNetRevealPage<CardDetailsPage> {
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST"));
-        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST"));
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test"));
     }
 
     public void clickContinue() {
