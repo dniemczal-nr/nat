@@ -169,16 +169,16 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I create new Alert with alertDescription: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "HABIB AL-LOUBIRI HABIB"
     And I link Case to Alert
-    Then I see value: "AL-LOUBIRI HABIB, HABIB" in field: "pairRight fieldspan_AML__CaseName"
+    Then I see value: "AL-LOUBIRI HABIB, HABIB" in field: "pairRight fieldspan_AML__CaseName "
     When I create new Alert with alertDescription: "Test1", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "AMOS MIDZI BERNARD"
     And I click on link with text: "Alert Details"
     And I click AML Key Action button with label: "Link To New Case"
-    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit"
+    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit "
     When I enter value: "Test2" to text field: "CASE_NARRATIVE"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit"
+    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit "
 
   @DNBPLATMIG-1116
   @DNBPLATMIG-1327

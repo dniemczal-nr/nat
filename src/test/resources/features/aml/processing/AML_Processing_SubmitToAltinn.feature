@@ -13,6 +13,7 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
   @DNBPLATMIG-2945
   @DNBPLATMIG-3279
   @DNBPLATMIG-812
+    @alamakota1
   Scenario: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279] Submit to Altinn and Enter Post Submission Data
     When I run test for following jira stories: "DNBPLATMIG-786,DNBPLATMIG-1094"
     And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
@@ -95,26 +96,21 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Post Submission Data"
     Then I see value: "Test" in field: "cell_DNB_ALT_FullList_AltinnCaseReferenceStatic"
     And I see value: "MT-report used for analysis" in field: "cell_DNB_ALT_FullList_AltinnDecisionStatic"
-
-  @DNBPLATMIG-956
-  @DNBPLATMIG-3279
-  @DNBPLATMIG-2945
-  Scenario: [DNBPLATMIG-956][DNBPLATMIG-3279][DNBPLATMIG-2945] Audit Log validation
-    When I go to Case with id: "[CASE_NAME]"
+    # Audit Log validation
+    And I go to Case with id: "[CASE_NAME]"
     And I select tab: "Audit" in Assemble and View Case Information menu
     And I select value: "Enter Post Submission Data" from dropdown list: "DNB_ACTION_CASE"
     And I select performed current date from
     And I select performed current date to
     And I store value in field: "ACTION_DATE_CASE_TO"
     And I click button with label: "Search"
-    And I see "1" rows in table with ID: "EIM_AuditLog_listTable"
-    And I clear step specific jiras
+    Then I see "1" rows in table with ID: "EIM_AuditLog_listTable"
+    When I clear step specific jiras
     Then I see following values in table
       | VALUE                      | FIELD NAME                 | ROW NUMBER | SECTION NAME |
       | Enter Post Submission Data | cell_EIM_AuditLog_Action   | 1          | Audit Log    |
       | Altinn Accepted            | cell_EIM_AuditLog_ToStatus | 1          | Audit Log    |
     And I see part of value: "[ACTION_DATE_CASE_TO]" in field: "cell_DNB_AuditLogCase_Date" in row: "1" in section: "Audit Log"
-
 
   @DNBPLATMIG-1038
   Scenario Outline: [DNBPLATMIG-1038] Altinn case must go to Altinn Review status from Feedback from Submission Failed status
@@ -125,7 +121,7 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I click button with label: "Submit"
     And I wait, refresh and check status with name: "Submission Failed"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Altinn Status"
-    Then I see value: "Validation error from Altinn" in field: "pairRight fieldspan_DNB_ALT_SubmissionStatus"
+    Then I see value: "Validation error from Altinn" in field: "pairRight fieldspan_DNB_ALT_SubmissionStatus "
     When I click button with label: "Feedback from Submission failed"
     Then I see case status: "Altinn Review"
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"

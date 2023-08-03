@@ -100,11 +100,11 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I go to Customer with name: "CHADWICK BOSEMAN"
     And I click on tab with part of label: "Comments from previous investigations"
     Then I see following values in table
-      | VALUE               | FIELD NAME               | ROW NUMBER | SECTION NAME      |
-      | [CASE_NAME]         | cell_DNB_CaseName        | 1          | External Comments |
-      | Test                | cell_DNB_ExternalComment | 1          | External Comments |
-      | EINO                | cell_DNB_CaseOrgUnit     | 1          | External Comments |
-      | Under Investigation | cell_DNB_CaseStatus      | 1          | External Comments |
+      | VALUE               | FIELD NAME               | ROW NUMBER | SECTION NAME                          |
+      | [CASE_NAME]         | cell_DNB_CaseName        | 1          | Comments from previous investigations |
+      | Test                | cell_DNB_ExternalComment | 1          | Comments from previous investigations |
+      | EINO                | cell_DNB_CaseOrgUnit     | 1          | Comments from previous investigations |
+      | Under Investigation | cell_DNB_CaseStatus      | 1          | Comments from previous investigations |
     When I click element with label: "Summary"
     Then I see following values in field
       | VALUE            | FIELD NAME             |
@@ -123,19 +123,16 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I go to Case with id: "[CASE_NAME]"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     Then I see icon button with hint: "Create Customer"
-
-    Examples:
-      | custID      |
-      | 11701050000 |
-
-  @DNBPLATMIG-954
-  @DNBPLATMIG-2845
-  Scenario: [DNBPLATMIG-954][DNBPLATMIG-2845] User - Read-only access user is not able to edit the details in case like change implicated on customers’ tab and document classification on attached files
-    When I log into application by login: "test_aml_control" and password: "Password1"
+    When I logout from application
+    And I log into application by login: "test_aml_control" and password: "Password1"
     And I go to Case with id: "[CASE_NAME]"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     Then I see value: "Permission denied" in field: " CHANGE_IMPLICATED"
     And I do not see icon button with hint: "Create Customer"
+
+    Examples:
+      | custID      |
+      | 11701050000 |
 
   @DNBPLATMIG-481
   Scenario: [DNBPLATMIG-481] User - Read access for business to basic Cases info and external case comment
@@ -143,11 +140,10 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I go to Customer with name: "%JULIA ROBERTS%"
     And I click on tab with part of label: "Comments from previous investigations"
     And I click element with label: "Summary"
-    And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1068
-  Scenario: [DNBPLATMIG-1068] User - Controller can not link an alert to Existing case
+  @DNBPLATMIG-2053
+  Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case
     When I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "testControl", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
     And I store value in field: "ALERT_IDENTIFIER"
@@ -166,24 +162,10 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I logout from application
     And I log into application by login: "controllertest" and password: "Password1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
-    Then I see value: "Linked" in field: "pairRight fieldspan_AML__Status"
+    Then I see value: "Linked" in field: "pairRight fieldspan_AML__Status "
     But I do not see button with label: "Unlink"
-
-  @DNBPLATMIG-2053
-  Scenario: [DNBPLATMIG-2053] Status for AML alerts consist of triage
-    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
-    #And I select menu option: "Group Work->All Alerts" to call screen
-    #And I select View with name: "Generic"
-    #And I click button with label: "Clear"
-    #And I select current date to
-    #And I open section with text: "Supplementary Attributes" if it is not opened
-    #And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
-    #And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    #And I select value: "Triage" from dropdown list with name: "STATUS_RESOURCE_KEY"
-    #And I click button with label: "Search"
-    #And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "Matching Alerts"
-    #And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    #And I click Key Action button with label: "Assign To Me"
+    When I logout from application
+    And I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I maximize Search My Alerts section
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
