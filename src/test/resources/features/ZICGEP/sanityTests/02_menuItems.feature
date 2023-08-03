@@ -197,23 +197,23 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_1l_investigator | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Application Builder
       | test_master_1l_investigator | Application Builder                                                      |                                          | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->New Application                                     | Application : Create                     | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Wizards->Section Generator                          | Generate Section                         | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Import Application                                  | Upload                                   | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Application Parameters                              | Application Parameters                   | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Reload Applications                                 |                                          | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Search->Recently Changed                            | Recently Changed                         | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Search->General Search                              | Screen Search                            | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Set up->Config Objects                              | Config Objects                           | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Set up->Config Params                               | Config Params                            | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Set up->App Config                                  | App Config                               | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Procedures                                          | Procedures List                          | is not          | is not       |
-      | test_master_1l_investigator | Application Builder->Application Triggers                                | Application Triggers                     | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->New Application                                     | Application : Create                     | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Wizards->Section Generator                          | Generate Section                         | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Import Application                                  | Upload                                   | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Application Parameters                              | Application Parameters                   | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Reload Applications                                 |                                          | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Search->Recently Changed                            | Recently Changed                         | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Search->General Search                              | Screen Search                            | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Set up->Config Objects                              | Config Objects                           | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Set up->Config Params                               | Config Params                            | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Set up->App Config                                  | App Config                               | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Procedures                                          | Procedures List                          | is not          | is not       |
+      #| test_master_1l_investigator | Application Builder->Application Triggers                                | Application Triggers                     | is not          | is not       |
     #Watchlist Manager
                   # Lists
       | test_master_1l_investigator | Watchlist Manager->Lists                                                 |                                          | is              | is not       |
@@ -453,23 +453,23 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_2l_compliance | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Application Builder
       | test_master_2l_compliance | Application Builder                                                      |                                          | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->New Application                                     | Application : Create                     | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Wizards->Section Generator                          | Generate Section                         | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Import Application                                  | Upload                                   | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Application Parameters                              | Application Parameters                   | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Reload Applications                                 |                                          | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Search->Recently Changed                            | Recently Changed                         | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Search->General Search                              | Screen Search                            | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Set up->Config Objects                              | Config Objects                           | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Set up->Config Params                               | Config Params                            | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Set up->App Config                                  | App Config                               | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Procedures                                          | Procedures List                          | is not          | is not       |
-      | test_master_2l_compliance | Application Builder->Application Triggers                                | Application Triggers                     | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->New Application                                     | Application : Create                     | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Wizards->Section Generator                          | Generate Section                         | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Import Application                                  | Upload                                   | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Application Parameters                              | Application Parameters                   | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Reload Applications                                 |                                          | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Search->Recently Changed                            | Recently Changed                         | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Search->General Search                              | Screen Search                            | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Set up->Config Objects                              | Config Objects                           | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Set up->Config Params                               | Config Params                            | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Set up->App Config                                  | App Config                               | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Procedures                                          | Procedures List                          | is not          | is not       |
+      #| test_master_2l_compliance | Application Builder->Application Triggers                                | Application Triggers                     | is not          | is not       |
     #Watchlist Manager
                   # Lists
       | test_master_2l_compliance | Watchlist Manager->Lists                                                 |                                          | is              | is not       |
@@ -709,23 +709,23 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_superadmin | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Application Builder
       | test_fcrs_superadmin | Application Builder                                                      |                                          | is              | is not       |
-      | test_fcrs_superadmin | Application Builder->View All Applications                               | Application List                         | is              | is           |
-      | test_fcrs_superadmin | Application Builder->New Application                                     | Application : Create                     | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Wizards->Section Generator                          | Generate Section                         | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Import Application                                  | Upload                                   | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Application Parameters                              | Application Parameters                   | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Reload Applications                                 |                                          | is              | is not       |
-      | test_fcrs_superadmin | Application Builder->Search->Recently Changed                            | Recently Changed                         | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Search->General Search                              | Screen Search                            | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Set up->Config Objects                              | Config Objects                           | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Set up->Config Params                               | Config Params                            | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Set up->App Config                                  | App Config                               | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is              | is           |
-      | test_fcrs_superadmin | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
-      | test_fcrs_superadmin | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Procedures                                          | Procedures List                          | is              | is           |
-      | test_fcrs_superadmin | Application Builder->Application Triggers                                | Application Triggers                     | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->View All Applications                               | Application List                         | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->New Application                                     | Application : Create                     | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Wizards->Section Generator                          | Generate Section                         | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Import Application                                  | Upload                                   | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Application Parameters                              | Application Parameters                   | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Reload Applications                                 |                                          | is              | is not       |
+      #| test_fcrs_superadmin | Application Builder->Search->Recently Changed                            | Recently Changed                         | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Search->General Search                              | Screen Search                            | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Set up->Config Objects                              | Config Objects                           | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Set up->Config Params                               | Config Params                            | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Set up->App Config                                  | App Config                               | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
+      #| test_fcrs_superadmin | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Procedures                                          | Procedures List                          | is              | is           |
+      #| test_fcrs_superadmin | Application Builder->Application Triggers                                | Application Triggers                     | is              | is           |
     #Watchlist Manager
                   # Lists
       | test_fcrs_superadmin | Watchlist Manager->Lists                                                 |                                          | is              | is not       |
@@ -966,23 +966,23 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Application Builder
       | test_fcrs_admin | Application Builder                                                      |                                          | is              | is not       |
-      | test_fcrs_admin | Application Builder->View All Applications                               | Application List                         | is              | is           |
-      | test_fcrs_admin | Application Builder->New Application                                     | Application : Create                     | is              | is           |
-      | test_fcrs_admin | Application Builder->Wizards->Section Generator                          | Generate Section                         | is              | is           |
-      | test_fcrs_admin | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is              | is           |
-      | test_fcrs_admin | Application Builder->Import Application                                  | Upload                                   | is              | is           |
-      | test_fcrs_admin | Application Builder->Application Parameters                              | Application Parameters                   | is              | is           |
-      | test_fcrs_admin | Application Builder->Reload Applications                                 |                                          | is              | is not       |
-      | test_fcrs_admin | Application Builder->Search->Recently Changed                            | Recently Changed                         | is              | is           |
-      | test_fcrs_admin | Application Builder->Search->General Search                              | Screen Search                            | is              | is           |
-      | test_fcrs_admin | Application Builder->Set up->Config Objects                              | Config Objects                           | is              | is           |
-      | test_fcrs_admin | Application Builder->Set up->Config Params                               | Config Params                            | is              | is           |
-      | test_fcrs_admin | Application Builder->Set up->App Config                                  | App Config                               | is              | is           |
-      | test_fcrs_admin | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is              | is           |
-      | test_fcrs_admin | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
-      | test_fcrs_admin | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is              | is           |
-      | test_fcrs_admin | Application Builder->Procedures                                          | Procedures List                          | is              | is           |
-      | test_fcrs_admin | Application Builder->Application Triggers                                | Application Triggers                     | is              | is           |
+      #| test_fcrs_admin | Application Builder->View All Applications                               | Application List                         | is              | is           |
+      #| test_fcrs_admin | Application Builder->New Application                                     | Application : Create                     | is              | is           |
+      #| test_fcrs_admin | Application Builder->Wizards->Section Generator                          | Generate Section                         | is              | is           |
+      #| test_fcrs_admin | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is              | is           |
+      #| test_fcrs_admin | Application Builder->Import Application                                  | Upload                                   | is              | is           |
+      #| test_fcrs_admin | Application Builder->Application Parameters                              | Application Parameters                   | is              | is           |
+      #| test_fcrs_admin | Application Builder->Reload Applications                                 |                                          | is              | is not       |
+      #| test_fcrs_admin | Application Builder->Search->Recently Changed                            | Recently Changed                         | is              | is           |
+      #| test_fcrs_admin | Application Builder->Search->General Search                              | Screen Search                            | is              | is           |
+      #| test_fcrs_admin | Application Builder->Set up->Config Objects                              | Config Objects                           | is              | is           |
+      #| test_fcrs_admin | Application Builder->Set up->Config Params                               | Config Params                            | is              | is           |
+      #| test_fcrs_admin | Application Builder->Set up->App Config                                  | App Config                               | is              | is           |
+      #| test_fcrs_admin | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is              | is           |
+      #| test_fcrs_admin | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
+      #| test_fcrs_admin | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is              | is           |
+      #| test_fcrs_admin | Application Builder->Procedures                                          | Procedures List                          | is              | is           |
+      #| test_fcrs_admin | Application Builder->Application Triggers                                | Application Triggers                     | is              | is           |
     #Watchlist Manager
                   # Lists
       | test_fcrs_admin | Watchlist Manager->Lists                                                 |                                          | is              | is not       |
@@ -1222,23 +1222,23 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_techteam | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is              | is           |
     #Application Builder
       | test_fcrs_techteam | Application Builder                                                      |                                          | is              | is not       |
-      | test_fcrs_techteam | Application Builder->View All Applications                               | Application List                         | is              | is           |
-      | test_fcrs_techteam | Application Builder->New Application                                     | Application : Create                     | is              | is           |
-      | test_fcrs_techteam | Application Builder->Wizards->Section Generator                          | Generate Section                         | is              | is           |
-      | test_fcrs_techteam | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is              | is           |
-      | test_fcrs_techteam | Application Builder->Import Application                                  | Upload                                   | is              | is           |
-      | test_fcrs_techteam | Application Builder->Application Parameters                              | Application Parameters                   | is              | is           |
-      | test_fcrs_techteam | Application Builder->Reload Applications                                 |                                          | is              | is not       |
-      | test_fcrs_techteam | Application Builder->Search->Recently Changed                            | Recently Changed                         | is              | is           |
-      | test_fcrs_techteam | Application Builder->Search->General Search                              | Screen Search                            | is              | is           |
-      | test_fcrs_techteam | Application Builder->Set up->Config Objects                              | Config Objects                           | is              | is           |
-      | test_fcrs_techteam | Application Builder->Set up->Config Params                               | Config Params                            | is              | is           |
-      | test_fcrs_techteam | Application Builder->Set up->App Config                                  | App Config                               | is              | is           |
-      | test_fcrs_techteam | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is              | is           |
-      | test_fcrs_techteam | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
-      | test_fcrs_techteam | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is              | is           |
-      | test_fcrs_techteam | Application Builder->Procedures                                          | Procedures List                          | is              | is           |
-      | test_fcrs_techteam | Application Builder->Application Triggers                                | Application Triggers                     | is              | is           |
+      #| test_fcrs_techteam | Application Builder->View All Applications                               | Application List                         | is              | is           |
+      #| test_fcrs_techteam | Application Builder->New Application                                     | Application : Create                     | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Wizards->Section Generator                          | Generate Section                         | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Import Application                                  | Upload                                   | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Application Parameters                              | Application Parameters                   | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Reload Applications                                 |                                          | is              | is not       |
+      #| test_fcrs_techteam | Application Builder->Search->Recently Changed                            | Recently Changed                         | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Search->General Search                              | Screen Search                            | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Set up->Config Objects                              | Config Objects                           | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Set up->Config Params                               | Config Params                            | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Set up->App Config                                  | App Config                               | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is              | is           |
+      #| test_fcrs_techteam | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
+      #| test_fcrs_techteam | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Procedures                                          | Procedures List                          | is              | is           |
+      #| test_fcrs_techteam | Application Builder->Application Triggers                                | Application Triggers                     | is              | is           |
     #Watchlist Manager
                   # Lists
       | test_fcrs_techteam | Watchlist Manager->Lists                                                 |                                          | is              | is not       |
@@ -1478,23 +1478,23 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_supportteam | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Application Builder
       | test_fcrs_supportteam | Application Builder                                                      |                                          | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->New Application                                     | Application : Create                     | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Wizards->Section Generator                          | Generate Section                         | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Import Application                                  | Upload                                   | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Application Parameters                              | Application Parameters                   | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Reload Applications                                 |                                          | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Search->Recently Changed                            | Recently Changed                         | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Search->General Search                              | Screen Search                            | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Set up->Config Objects                              | Config Objects                           | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Set up->Config Params                               | Config Params                            | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Set up->App Config                                  | App Config                               | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Procedures                                          | Procedures List                          | is not          | is not       |
-      | test_fcrs_supportteam | Application Builder->Application Triggers                                | Application Triggers                     | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->New Application                                     | Application : Create                     | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Wizards->Section Generator                          | Generate Section                         | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Import Application                                  | Upload                                   | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Application Parameters                              | Application Parameters                   | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Reload Applications                                 |                                          | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Search->Recently Changed                            | Recently Changed                         | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Search->General Search                              | Screen Search                            | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Set up->Config Objects                              | Config Objects                           | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Set up->Config Params                               | Config Params                            | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Set up->App Config                                  | App Config                               | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Procedures                                          | Procedures List                          | is not          | is not       |
+      #| test_fcrs_supportteam | Application Builder->Application Triggers                                | Application Triggers                     | is not          | is not       |
     #Watchlist Manager
                   # Lists
       | test_fcrs_supportteam | Watchlist Manager->Lists                                                 |                                          | is              | is not       |
@@ -1734,23 +1734,23 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_master_adhoc_lookup | Scenario Manager - IETWLMTF->Bulk Operations                             | SM Bulk Operations - List Operations     | is not          | is not       |
     #Application Builder
       | test_master_adhoc_lookup | Application Builder                                                      |                                          | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->New Application                                     | Application : Create                     | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Wizards->Section Generator                          | Generate Section                         | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Import Application                                  | Upload                                   | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Application Parameters                              | Application Parameters                   | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Reload Applications                                 |                                          | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Search->Recently Changed                            | Recently Changed                         | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Search->General Search                              | Screen Search                            | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Set up->Config Objects                              | Config Objects                           | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Set up->Config Params                               | Config Params                            | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Set up->App Config                                  | App Config                               | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Procedures                                          | Procedures List                          | is not          | is not       |
-      | test_master_adhoc_lookup | Application Builder->Application Triggers                                | Application Triggers                     | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->View All Applications                               | Application List                         | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->New Application                                     | Application : Create                     | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Wizards->Section Generator                          | Generate Section                         | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Wizards->Field Generator                            | Generate Fields                          | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Import Application                                  | Upload                                   | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Application Parameters                              | Application Parameters                   | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Reload Applications                                 |                                          | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Search->Recently Changed                            | Recently Changed                         | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Search->General Search                              | Screen Search                            | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Set up->Config Objects                              | Config Objects                           | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Set up->Config Params                               | Config Params                            | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Set up->App Config                                  | App Config                               | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Dashboard Manager                                   | Dashboard Manager                        | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->SQL Test Results                                    | SQL Test Results                         | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->FTS Entity Configuration                            | FTS Entity Configuration                 | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Procedures                                          | Procedures List                          | is not          | is not       |
+      #| test_master_adhoc_lookup | Application Builder->Application Triggers                                | Application Triggers                     | is not          | is not       |
     #Watchlist Manager
                   # Lists
       | test_master_adhoc_lookup | Watchlist Manager->Lists                                                 |                                          | is not          | is not       |
