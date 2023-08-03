@@ -19,8 +19,7 @@ Feature: AML - 011 - Alert - Close an Alert as suspicious
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | <status>                  |
-      | Alert Source    | SM                        |
+    And I filter results by "Status" column with "Triage" value
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
     And I select key action "Close as Suspicious" on Alert Details Page
@@ -28,5 +27,5 @@ Feature: AML - 011 - Alert - Close an Alert as suspicious
     Then I assert that Alert status is "Closed Suspicious" on Alert Details Page
 
     Examples:
-      | user  | status |
-      | admin | New    |
+      | user  |
+      | admin |
