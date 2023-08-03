@@ -19,7 +19,7 @@ Feature: AML - 008 - Alert - Assign an Alert
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+    And I filter results by "Status" column with "Triage" value
     And I select the first not locked alert on All Alerts Page
     And I select key action "Assign" on Alert Details Page
     And I enter the comment on Action Comment Section on Alert Details Page

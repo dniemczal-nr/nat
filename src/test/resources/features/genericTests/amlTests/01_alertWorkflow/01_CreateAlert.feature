@@ -19,7 +19,7 @@ Feature: AML - 001 - Alert - Create an Alert
       | Assignment        | <user>                    |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Description       | BEST                      |
-      | Organization Unit | Europe               |
+      | Organization Unit | Europe                    |
       | Score             | 55                        |
     Then I assert that Alert is created on Alert Details Page
     And I assert that Alert status is "Triage" on Alert Details Page
