@@ -8,7 +8,6 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-import java.io.File;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -87,52 +86,25 @@ public class TestFilesStepDefs {
                         + "111111");
     }
 
-    @When("I verify remembered CUSTOMERS file if its SubjectIds are contained in file {string}")
-    public void iVerifyRememberedCustomersFileIfItsSubjectIdsWereAlreadyImportedByBatch(String fileName)
+    @When("I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process")
+    public void iChangeAllCustSourceUniqueIdAndCustSourceRefIdColumnValuesUsingStoredEndofdayInRememberedCustFile()
             throws Exception {
-        String letter = String.valueOf(testDataHandler.getNextAlphabetLetterFromSpecifiedRange(
-                'A', "[N-P]"));
         String rememberedName = utils.getVariable("newTestFileName");
-        String contentToCheck = testDataHandler.readLocalFile(Config.getCustomerTestFilesPath()
-                + File.separator + fileName);
-        List<String> listOfIdsToVerify = testDataHandler.getListOfCustomersIdsFromCustomerFile(rememberedName);
-        scenarioDataContainer.putValue("areSubjectsIdsContainedInFile", "false");
-        for (String subjectId : listOfIdsToVerify) {
-            if (contentToCheck.contains(subjectId)) {
-                scenarioDataContainer.putValue("areSubjectsIdsContainedInFile", "true");
-            }
-        }
-    }
-
-    @When("I change all CustomerSourceUniqueId and CustomerSourceRefId columns values in remembered CUSTOMERS file")
-    public void iChangeAllCustSourceUniqueIdAndCustSourceRefIdColumnValuesUsingStoredEndofdayInRememberedCustFile() {
-        String rememberedName = utils.getVariable("newTestFileName");
-        if (scenarioDataContainer.getValue("areSubjectsIdsContainedInFile").equals("true")) {
-
-            testDataHandler.copyTestFileReplacingSubstringInValueOfSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
-                    rememberedName, "CustomerSourceUniqueId", 3, 4, "J");
-            testDataHandler.copyTestFileReplacingSubstringInValueOfSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
-                    rememberedName, "CustomerSourceRefId", 3, 4, "J");
-        }
+        testDataHandler.changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(rememberedName,
+                "subjectsIdsAlreadyEnteredByBatch.txt");
     }
 
     @When("I save SubjectIds from put remembered CUSTOMERS file "
             + "in file to remember them until next QA environment build")
     public void iSaveSubjectsIdsFromPutRememberedCustomersFileInFileToRememberThemUntilNextQaEnvironmentBuild() {
         String rememberedFileName = utils.getVariable("newTestFileName");
+        String content = "";
         if (scenarioDataContainer.getValue("customersFilePutWithSuccess").equals("true")) {
             List<String> subjectsIdsList = testDataHandler.getListOfCustomersIdsFromCustomerFile(rememberedFileName);
-            StringBuilder content = new StringBuilder();
-            for (String subjectId : subjectsIdsList) {
-                if (content.toString().equals("")) {
-                    content.append(subjectId);
-                } else {
-                    content.append("\n").append(subjectId);
-                }
-            }
-            testDataHandler.mergeExistingFileWithNewContent(Config.getCustomerTestFilesPath(),
-                    "subjectsIdsAlreadyEnteredByBatch.txt", content.toString());
+            content = utils.getListAsSingleMultilineValue(subjectsIdsList);
         }
+        testDataHandler.mergeExistingFileWithNewContent(Config.getCustomerTestFilesPath(),
+                "subjectsIdsAlreadyEnteredByBatch.txt", content);
     }
 
     @When("I clear file that stores CustomersIDs already entered by batch, "

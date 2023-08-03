@@ -145,10 +145,16 @@ public class TestDataHandler {
             counter++;
         }
         if (!iterator.hasNext()) {
-            logger.info("No more rows in the passed file");
+            logger.error("No more rows in the passed file");
             rowToReturn = null;
         }
         return rowToReturn;
+    }
+
+    public String getSingleRowFromTestFileWithChangedColumnValue(LinkedHashMap<String, String> singleRowToChange,
+                                                                 String columnName, String newValue) {
+        return buildTestFileRowFromMappedData(changeColumnValueInRowAndGetUpdatedOne(singleRowToChange, columnName,
+                newValue));
     }
 
     public LinkedHashMap<String, String> changeColumnValueInRowAndGetUpdatedOne(
@@ -156,7 +162,6 @@ public class TestDataHandler {
         singleRowToChange.replace(columnName, newValue);
         return singleRowToChange;
     }
-
 
     public void copyTestFileChangingAllValuesInSpecifiedColumn(EntityType entityType, String sourceFileName,
                                                                String outputFileName, String columnName,
@@ -219,12 +224,6 @@ public class TestDataHandler {
         StringBuilder beginValue = new StringBuilder(value.substring(0, beginIndex));
         StringBuilder endValue = new StringBuilder(value.substring(endIndex, value.length()));
         return beginValue.append(newValue).append(endValue).toString();
-    }
-
-    public String getSingleRowFromTestFileWithChangedColumnValue(LinkedHashMap<String, String> singleRowToChange,
-                                                                 String columnName, String newValue) {
-        return buildTestFileRowFromMappedData(changeColumnValueInRowAndGetUpdatedOne(singleRowToChange, columnName,
-                newValue));
     }
 
     public File getEntityTypeTestFile(EntityType entityType, String fileName) {
@@ -845,10 +844,12 @@ public class TestDataHandler {
 
     public void mergeExistingFileWithNewContent(String filePath, String fileName, String contentToAdd) {
         String path = filePath + File.separator + fileName;
-        createNewFile(filePath, fileName, readLocalFile(path) + "\n" + contentToAdd);
-        logger.info("Content merged with file: " + path);
+        StringBuilder content = new StringBuilder(readLocalFile(path));
+        content.append("\n").append(contentToAdd);
+        createNewFile(filePath, fileName, content.toString());
     }
 
+    //do Utilsów?
     public String getNextAlphabetLetterFromSpecifiedRange(char currentLetter, String regex) throws Exception {
         int nextLetter = -1;
         for (int i = 65; i < 91; i++) {
@@ -868,15 +869,50 @@ public class TestDataHandler {
         return String.valueOf((char) nextLetter);
     }
 
-    public void verifyIfSubjectsIdsWereAlreadyUsed(String customerTestFileName, String fileWithUsedIds) {
-        String contentToCheck = readLocalFile(Config.getCustomerTestFilesPath()
-                + File.separator + fileWithUsedIds);
+    public String changeLetterInSubjectIdToNextOneFromRange(String subjectId, String regex) {
+        char currentLetter = subjectId.charAt(3);
+        try {
+            subjectId = replaceSubstringOfValue(subjectId, 3, 4, getNextAlphabetLetterFromSpecifiedRange(
+                    currentLetter, regex));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return subjectId;
+    }
+
+    public void changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(String customerTestFileName, String fileWithUsedIds)
+            throws Exception {
+        String customersPath = Config.getCustomerTestFilesPath();
         List<String> listOfIdsToVerify = getListOfCustomersIdsFromCustomerFile(customerTestFileName);
-        scenarioDataContainer.putValue("areSubjectsIdsContainedInFile", "false");
-        for (String subjectId : listOfIdsToVerify) {
-            if (contentToCheck.contains(subjectId)) {
-                scenarioDataContainer.putValue("areSubjectsIdsContainedInFile", "true");
+        String alreadyUsedIds = readLocalFile(customersPath + File.separator + fileWithUsedIds);
+
+        if (listOfIdsToVerify.size() > 0) {
+            List<String> finalFileContent = new ArrayList<>();
+
+            for (int i = 0; i <= listOfIdsToVerify.size(); i++) {
+                String subjectIdForPotentialUpdate = listOfIdsToVerify.get(i);
+                while (alreadyUsedIds.contains(subjectIdForPotentialUpdate)) {
+                    subjectIdForPotentialUpdate = changeLetterInSubjectIdToNextOneFromRange(subjectIdForPotentialUpdate,
+                            "[G-Q]");
+                }
+
+                LinkedHashMap<String, String> singleRow = getRowFromTestFile(i, EntityType.CUSTOMER,
+                        customerTestFileName);
+                singleRow = changeColumnValueInRowAndGetUpdatedOne(singleRow, "CustomerSourceUniqueId",
+                        subjectIdForPotentialUpdate);
+                singleRow = changeColumnValueInRowAndGetUpdatedOne(singleRow, "CustomerSourceRefId",
+                        subjectIdForPotentialUpdate);
+                String singleRowAfterPotentialUpdate = buildTestFileRowFromMappedData(singleRow);
+                finalFileContent.add(singleRowAfterPotentialUpdate);
+                if (!listOfIdsToVerify.get(i).equals(subjectIdForPotentialUpdate)) {
+                    logger.info(">>> SubjectId: '" + listOfIdsToVerify.get(i) + "' from file: '" + customerTestFileName
+                            + "'was already used and has been UPDATED to: '" + subjectIdForPotentialUpdate + "' <<<");
+                }
             }
+            createNewFile(customersPath, customerTestFileName, utils.getListAsSingleMultilineValue(finalFileContent));
+        } else {
+            logger.error(" >>> File: '" + customerTestFileName + "' is EMPTY <<<");
+            throw new Exception(" >>> File: ' + customerTestFileName + ' is EMPTY <<< ");
         }
     }
 }
