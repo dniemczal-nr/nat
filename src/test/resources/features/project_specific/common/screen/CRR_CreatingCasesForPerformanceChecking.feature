@@ -14,7 +14,7 @@ Feature: [CRR] Creating Cases for CRR Performance 3.16 environment
     Examples:
       | totalCases | casesPerCust |
       #| 480        | 1            |
-      | 145        | 5            |
+      | 500        | 5            |
 
   @CRR_CreatingCasesPerf_AltInnAcceptedPostSubmissionData
   Scenario Outline: Status AltInn Accepted + Enter Post Submission Data: <totalCases> cases * <casesPerCust> customer
