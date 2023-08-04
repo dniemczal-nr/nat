@@ -4,8 +4,6 @@
 @SubmitToAltinn
 Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
 
-  #TODO To many tickets included, rebuild the scenario or divided it into few feature files
-
   Background:
     Given I open environment
     And I log into application by login: "admin" and password: "password"
@@ -13,7 +11,6 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
   @DNBPLATMIG-2945
   @DNBPLATMIG-3279
   @DNBPLATMIG-812
-    @alamakota1
   Scenario: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279] Submit to Altinn and Enter Post Submission Data
     When I run test for following jira stories: "DNBPLATMIG-786,DNBPLATMIG-1094"
     And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"

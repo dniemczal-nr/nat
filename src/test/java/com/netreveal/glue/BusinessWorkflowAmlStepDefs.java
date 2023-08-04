@@ -330,7 +330,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      *
      * @throws Throwable exception
      */
-    @And("^I go to Altinn Form$")
+    @When("^I go to Altinn Form$")
     public void iGoTAltinnForm() throws Throwable {
         genericStep.iHoveOverElementWithTitle("Case Details");
         iClickArrowIconButtonWithHintAndChooseTextLink("Altinn Information",
@@ -834,7 +834,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param customerId e.g. customerId="C12345678"
      * @throws Throwable exception
      */
-    @And("^I link Alert to New Customer as Main Subject with customerId: \"([^\"]*)\"$")
+    @When("^I link Alert to New Customer as Main Subject with customerId: \"([^\"]*)\"$")
     public void iLinkToNewCustomerAsMainOnAlert(String customerId) throws Throwable {
         iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the alert",
                 "Customers");

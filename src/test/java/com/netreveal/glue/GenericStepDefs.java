@@ -3800,7 +3800,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I see empty value in field with name: \"([^\"]*)\"$")
+    @Then("^I see empty value in field with name: \"([^\"]*)\"$")
     public void iSeeEmptyValueInFieldWithName(String name) {
         String xpath = String.format("//span[contains(@class, '%s')]", name);
         String emptyText = driver.findElement(By.xpath(xpath)).getText();
@@ -4027,7 +4027,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(date.after(fieldDate)).isTrue();
     }
 
-    @And("^I enter today's date into the field with name \"([^\"]*)\" from section with name \"([^\"]*)\"$")
+    @When("^I enter today's date into the field with name \"([^\"]*)\" from section with name \"([^\"]*)\"$")
     public void iEnterTodaysDateIntoTheFieldWithNameFromSectionWithName(String fieldName, String sectionName)
             throws Throwable {
         String calendarXpath =
