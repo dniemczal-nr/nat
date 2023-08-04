@@ -1,5 +1,7 @@
 package com.netreveal.support;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.tmatesoft.svn.core.SVNException;
 import org.tmatesoft.svn.core.SVNProperties;
 import org.tmatesoft.svn.core.SVNURL;
@@ -23,6 +25,7 @@ public class SvnClient {
 
     private static final String username = getSvnUsername();
     private static final String password = getSvnPassword();
+    private static final Logger logger = LogManager.getLogger();
 
     public ByteArrayOutputStream getFileByteStreamFromSvnRepository(SVNRepository repository, String fileName) {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -84,7 +87,7 @@ public class SvnClient {
             repository.getFile(fileName, -1, SVNProperties.wrap(new HashMap<>()), new ByteArrayOutputStream());
             return true;
         } catch (SVNException e) {
-            if (e.getMessage().contains("404 Not Found")) {
+            if (e.getMessage().toLowerCase().contains("404 not found")) {
                 return false;
             } else {
                 throw new RuntimeException(e);
@@ -111,10 +114,9 @@ public class SvnClient {
         try {
             ISVNEditor editor = repository.getCommitEditor(commitMessage, null, true, null);
             editor.openRoot(-1);
-            editor.deleteEntry(fileNameToPut, -1);
             editor.addFile(fileNameToPut, null, -1);
             editor.applyTextDelta(fileNameToPut, null);
-            byte[] data = Files.readAllBytes(Path.of(localSourcePath));
+            byte[] data = Files.readAllBytes(Path.of(localSourcePath + File.separator + fileNameToPut));
 
             SVNDeltaGenerator deltaGenerator = new SVNDeltaGenerator();
             String checksum = deltaGenerator.sendDelta(fileNameToPut, new ByteArrayInputStream(data), editor, true);
@@ -122,8 +124,18 @@ public class SvnClient {
             editor.closeFile(fileNameToPut, checksum);
             editor.closeDir();
             editor.closeEdit();
+            logger.info(" >>> File '" + fileNameToPut + "' was added to the repository");
         } catch (SVNException | IOException e) {
-            throw new RuntimeException(e);
+            if (e.getMessage().toLowerCase().contains("already exists")) {
+                String message = " >>> File deleted by AutoTestFramework to replace it with new one";
+                deleteFileFromSvnRepository(svnDirectory, fileNameToPut, message);
+                message += "\n >>> File '" + fileNameToPut + "' was added to the repository in the second attempt by "
+                        + "AutoTestFramework, after the file with the same name was removed from the repository <<< ";
+                putFileOnSvnRepositoryReplacingIfExists(svnDirectory, fileNameToPut, localSourcePath, message);
+                logger.info(message);
+            } else {
+                throw new RuntimeException(e);
+            }
         }
     }
 }

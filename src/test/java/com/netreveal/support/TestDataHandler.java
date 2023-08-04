@@ -139,14 +139,14 @@ public class TestDataHandler {
                 sourceFileName);
         Iterator<Map.Entry<String, LinkedHashMap<String, String>>> iterator = mappedData.entrySet().iterator();
         int counter = 0;
-        while (iterator.hasNext() && counter <= rowNo) {
+        while (counter <= rowNo) {
+            if (!iterator.hasNext()) {
+                logger.error("No more rows in the passed file");
+                return null;
+            }
             Map.Entry<String, LinkedHashMap<String, String>> mappedDataEntry = iterator.next();
             rowToReturn = mappedDataEntry.getValue();
             counter++;
-        }
-        if (!iterator.hasNext()) {
-            logger.error("No more rows in the passed file");
-            rowToReturn = null;
         }
         return rowToReturn;
     }
@@ -889,7 +889,7 @@ public class TestDataHandler {
         if (listOfIdsToVerify.size() > 0) {
             List<String> finalFileContent = new ArrayList<>();
 
-            for (int i = 0; i <= listOfIdsToVerify.size(); i++) {
+            for (int i = 0; i < listOfIdsToVerify.size(); i++) {
                 String subjectIdForPotentialUpdate = listOfIdsToVerify.get(i);
                 while (alreadyUsedIds.contains(subjectIdForPotentialUpdate)) {
                     subjectIdForPotentialUpdate = changeLetterInSubjectIdToNextOneFromRange(subjectIdForPotentialUpdate,

@@ -94,8 +94,8 @@ public class TestFilesStepDefs {
                 "subjectsIdsAlreadyEnteredByBatch.txt");
     }
 
-    @When("I save SubjectIds from put remembered CUSTOMERS file "
-            + "in file to remember them until next QA environment build")
+    @When("I save SubjectIds from remembered CUSTOMERS file "
+            + "in file to remember them as already used until next QA environment build")
     public void iSaveSubjectsIdsFromPutRememberedCustomersFileInFileToRememberThemUntilNextQaEnvironmentBuild() {
         String rememberedFileName = utils.getVariable("newTestFileName");
         String content = "";
