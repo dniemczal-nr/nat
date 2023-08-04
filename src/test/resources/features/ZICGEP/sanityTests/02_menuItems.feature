@@ -842,7 +842,7 @@ Feature: Test of accessibility of NetReveal menu items for users
       | test_fcrs_admin | Dashboards->Sanctions, PEP & Adverse Media MIS Alerts                    | Sanctions, PEP & Adverse Media           | is not          | is not       |
       | test_fcrs_admin | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard                  | is not          | is not       |
     #Administration
-      | test_fcrs_admin | Administration                                                           |                                          | is              | is           |
+      | test_fcrs_admin | Administration                                                           |                                          | is              | is not       |
                   # Authentication
       | test_fcrs_admin | Administration->Authentication                                           |                                          | is              | is not       |
       | test_fcrs_admin | Administration->Authentication->Users                                    | Users                                    | is              | is           |
