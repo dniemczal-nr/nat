@@ -401,6 +401,29 @@ public class TestDataHandler {
         return result;
     }
 
+    public List<String> isApiResponseOfProcessedIdvRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
+                                                                     Map<String, Map<String, String>> realResult) {
+        boolean finalResult = true;
+        String finalMessage = "";
+        for (Map.Entry<String, Map<String, String>> entryOfExpectedResult : expectedResult.entrySet()) {
+            String currentKey = entryOfExpectedResult.getKey();
+            String expectedValue = entryOfExpectedResult.getValue().get("messageResult");
+            String receivedValueForCurrentKey = realResult.get(currentKey).get("messageResult");
+            if (!expectedValue.equals(receivedValueForCurrentKey)) {
+                finalResult = false;
+                String message = "Response from REST API is not as expected for RT messageId: " + currentKey
+                        + " | >>>> expected: \""
+                        + expectedValue + "\" BUT is \"" + receivedValueForCurrentKey + "\" <<<<";
+                finalMessage = finalMessage + "\n" + message;
+                logger.info(message);
+            }
+        }
+        List<String> result = new ArrayList<>();
+        result.add(finalMessage);
+        result.add(String.valueOf(finalResult));
+        return result;
+    }
+
     public void getAndStoreListOfAtTransactionGroupIdsFromResponseInfo() {
         List<String> atTransactionGroupIdList = new ArrayList<>();
         for (Map.Entry<String, Map<String, String>> responseInfoEntry
