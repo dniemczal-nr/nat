@@ -239,8 +239,14 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id, 'Search_AlertID_2')]")
     private WebElement cssIdField;
 
+    @FindBy(xpath = "//a[contains(@id,'LinkedTo_Static_2')]")
+    private WebElement linkedToSectionDivider;
+
     @FindBy(xpath = "//input[contains(@id, 'SubjectName')]")
     private WebElement cssSubjectName;
+
+    @FindBy(xpath = "//input[contains(@id, 'Search_SubjectID_2')]")
+    private WebElement cssSubjectIdField;
 
     public static AllAlertsPage initAllAlertsPage() {
         return new AllAlertsPage().get();
@@ -1016,10 +1022,19 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         }
     }
 
-    public void searchCssAlertWithID(String customerId) {
-        waits.waitForElementToBeClickableAndClick(cssIdField);
-        cssIdField.clear();
-        cssIdField.sendKeys(customerId);
+    public void searchCssAlertWithCustomerName(String customerName) {
+        waits.waitForElementToBeClickableAndClick(linkedToSectionDivider);
+        waits.waitForElementToBeClickableAndClick(cssSubjectName);
+        cssSubjectName.clear();
+        cssSubjectName.sendKeys(customerName);
+        searchButton.click();
+    }
+
+    public void searchCssAlertWithCustomerId(String customerId) {
+        waits.waitForElementToBeClickableAndClick(linkedToSectionDivider);
+        waits.waitForElementToBeClickable(cssSubjectIdField);
+        cssSubjectIdField.clear();
+        cssSubjectIdField.sendKeys(customerId);
         searchButton.click();
     }
 }

@@ -563,6 +563,11 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
         return false;
     }
 
+    /**
+     * Method to check is all match exclusion flags are correct for specific test alert,
+     * should be added end edit manually for each test alert
+     * @return
+     */
     public boolean excludedFlagIs() {
         String Customer = subjectNameField.getText();
 
@@ -601,6 +606,8 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 matchExclusion1.equals("Y");
                 closeMatchExclusionPopUpBtn.click();
                 break;
+            default:
+                System.out.println("Check manually");
         }
         return false;
     }

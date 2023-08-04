@@ -6681,9 +6681,9 @@ public class StepDefs {
     }
 
     @When("^I search for alert with \"([^\"]*)\" on All Alerts Page$")
-    public void iSearchForAlertWithOnAllAlertsPage(String customerId) {
+    public void iSearchForAlertWithOnAllAlertsPage(String customerName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
-        allAlertsPage.searchCssAlertWithID(customerId);
+        allAlertsPage.searchCssAlertWithCustomerName(customerName);
     }
 
     @Then("^I assert that Customer Unique Id is matching the \"([^\"]*)\" on the Alert Details Page$")
@@ -6693,8 +6693,14 @@ public class StepDefs {
     }
 
     @Then("^I assert that match exclusion flags are correct for customer on Alert Details Page$")
-    public void iAssertThatMatchExclusionFlagsAreCorrectForCustomerOnAlertDetailsPage(String expectedId) {
+    public void iAssertThatMatchExclusionFlagsAreCorrectForCustomerOnAlertDetailsPage() {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.excludedFlagIs()).isTrue();
+    }
+
+    @Then("^I search for alert with \"([^\"]*)\" on All Alert Page$")
+    public void iSearchForAlertWithIdOnAllAlertPage(String customerId) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchCssAlertWithCustomerId(customerId);
     }
 }
