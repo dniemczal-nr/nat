@@ -1587,6 +1587,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void unlinkFirstAvailableRecord() {
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementToBeClickableAndClick(firstUnlinkButton);
     }
 

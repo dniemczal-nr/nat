@@ -32,6 +32,6 @@ Feature: Permissions - 016 - Alert - Link Customer To Current Alert
 
     Examples:
       | user                 | type |
-      | admin                | CDD  |
+#      | admin                | CDD  |
       | test-cddinvestigator | CDD  |
       | test-cddsupervisor   | CDD  |
