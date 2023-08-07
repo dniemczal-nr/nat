@@ -8,6 +8,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.util.List;
+
 import static com.google.common.truth.Truth.assertThat;
 
 
@@ -20,7 +22,7 @@ public class TestFilesStepDefs {
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private TestDataHandler testDataHandler = new TestDataHandler();
-    private ScenarioDataContainer scenarioDataContainer;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DatabaseDataHandler databaseDataHandler;
 
 
@@ -84,6 +86,37 @@ public class TestFilesStepDefs {
                         + "111111");
     }
 
+    @When("I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process")
+    public void iChangeAllCustSourceUniqueIdAndCustSourceRefIdColumnValuesUsingStoredEndofdayInRememberedCustFile()
+            throws Exception {
+        String rememberedName = utils.getVariable("newTestFileName");
+        testDataHandler.changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(rememberedName,
+                "subjectsIdsAlreadyEnteredByBatch.txt");
+    }
+
+    @When("I save SubjectIds from remembered CUSTOMERS file "
+            + "in file to remember them as already used until next QA environment build")
+    public void iSaveSubjectsIdsFromPutRememberedCustomersFileInFileToRememberThemUntilNextQaEnvironmentBuild() {
+        String rememberedFileName = utils.getVariable("newTestFileName");
+        String content = "";
+        if (scenarioDataContainer.getValue("customersFilePutWithSuccess").equals("true")) {
+            List<String> subjectsIdsList = testDataHandler.getListOfCustomersIdsFromCustomerFile(rememberedFileName);
+            content = utils.getListAsSingleMultilineValue(subjectsIdsList);
+        }
+        testDataHandler.mergeExistingFileWithNewContent(Config.getCustomerTestFilesPath(),
+                "subjectsIdsAlreadyEnteredByBatch.txt", content);
+    }
+
+    @When("I clear file that stores CustomersIDs already entered by batch, "
+            + "if last QA build was after last Customers load by batch")
+    public void iClearFileThatStoresCustomersIdsAlreadyEnteredByBatchIfLastQaBuildWasAfterLastCustomersLoadByBatch() {
+        if (testDataHandler.isLastQaBuildDateAfterLastPutCustomersByBatch()) {
+            testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
+                    "subjectsIdsAlreadyEnteredByBatch.txt", "");
+        }
+
+    }
+
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
         if (!remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
@@ -93,9 +126,12 @@ public class TestFilesStepDefs {
                     utils.getVariable("newTestFileName")).getPath();
             remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
-            String today = utils.getCurrentDateFormatted("YYYY-MM-dd");
+            String today = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
             testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
                     "lastCustomersPutDate.txt", today);
+            scenarioDataContainer.putValue("customersFilePutWithSuccess", "true");
+        } else {
+            scenarioDataContainer.putValue("customersFilePutWithSuccess", "false");
         }
     }
 
@@ -245,7 +281,7 @@ public class TestFilesStepDefs {
     }
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent")
-    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent() {
+    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent() throws Exception {
         testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.areGeneratedAlertsFromRtMessagesSavedInDbAsExpected()).isTrue();
     }

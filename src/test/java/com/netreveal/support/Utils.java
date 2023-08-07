@@ -185,14 +185,6 @@ public class Utils extends BasePage<Utils> {
     }
 
 
-    public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
-        if (map1.size() != map2.size()) {
-            return false;
-        }
-        return map1.entrySet().stream()
-                .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
-    }
-
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
@@ -468,6 +460,7 @@ public class Utils extends BasePage<Utils> {
 
 
     // GENERIC //
+
     public WebElement getSectionByName(String sectionName) {
         try {
             String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div";
@@ -524,7 +517,6 @@ public class Utils extends BasePage<Utils> {
         } catch (Exception ex) {
             throw new RuntimeException("Error converting to String", ex);
         }
-
         return messages;
     }
 
@@ -557,7 +549,6 @@ public class Utils extends BasePage<Utils> {
         return String.format("Configuration parameter with name %1$s was not found", configParameterName);
     }
 
-
     public String getUserPeersBeginning(String user) {
         String peersNameBegining = "";
         switch (user) {
@@ -574,6 +565,14 @@ public class Utils extends BasePage<Utils> {
                 break;
         }
         return peersNameBegining;
+    }
+
+    public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
+        if (map1.size() != map2.size()) {
+            return false;
+        }
+        return map1.entrySet().stream()
+                .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
     }
 
 
@@ -614,5 +613,16 @@ public class Utils extends BasePage<Utils> {
             waits.waitForElementInvisibility(By.xpath(tableProcessing));
         } catch (Exception ignored) {
         }
+    }
+
+    public String getListAsSingleMultilineValue(List<String> list) {
+        StringBuilder content = new StringBuilder();
+        for (String singleRow : list) {
+            content.append(singleRow);
+            if (!content.toString().equals("")) {
+                content.append("\n");
+            }
+        }
+        return content.toString();
     }
 }

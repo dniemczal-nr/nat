@@ -14,6 +14,8 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -30,6 +32,8 @@ public class TestDataHandler {
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private SimpleSupport simpleSupport;
     private DatabaseDataHandler databaseDataHandler;
+
+    private Utils utils = new Utils();
 
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
         NodeList list = xmlRootElement.getElementsByTagName(tagName);
@@ -135,16 +139,22 @@ public class TestDataHandler {
                 sourceFileName);
         Iterator<Map.Entry<String, LinkedHashMap<String, String>>> iterator = mappedData.entrySet().iterator();
         int counter = 0;
-        while (iterator.hasNext() && counter <= rowNo) {
+        while (counter <= rowNo) {
+            if (!iterator.hasNext()) {
+                logger.error("No more rows in the passed file");
+                return null;
+            }
             Map.Entry<String, LinkedHashMap<String, String>> mappedDataEntry = iterator.next();
             rowToReturn = mappedDataEntry.getValue();
             counter++;
         }
-        if (!iterator.hasNext()) {
-            logger.info("No more rows in the passed file");
-            rowToReturn = null;
-        }
         return rowToReturn;
+    }
+
+    public String getSingleRowFromTestFileWithChangedColumnValue(LinkedHashMap<String, String> singleRowToChange,
+                                                                 String columnName, String newValue) {
+        return buildTestFileRowFromMappedData(changeColumnValueInRowAndGetUpdatedOne(singleRowToChange, columnName,
+                newValue));
     }
 
     public LinkedHashMap<String, String> changeColumnValueInRowAndGetUpdatedOne(
@@ -152,7 +162,6 @@ public class TestDataHandler {
         singleRowToChange.replace(columnName, newValue);
         return singleRowToChange;
     }
-
 
     public void copyTestFileChangingAllValuesInSpecifiedColumn(EntityType entityType, String sourceFileName,
                                                                String outputFileName, String columnName,
@@ -171,10 +180,50 @@ public class TestDataHandler {
         createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
     }
 
-    public String getSingleRowFromTestFileWithChangedColumnValue(LinkedHashMap<String, String> singleRowToChange,
-                                                                 String columnName, String newValue) {
-        return buildTestFileRowFromMappedData(changeColumnValueInRowAndGetUpdatedOne(singleRowToChange, columnName,
-                newValue));
+    public void copyTestFileReplacingCharsetInValueOfSpecifiedColumn(EntityType entityType, String sourceFileName,
+                                                                     String outputFileName, String columnName,
+                                                                     String valueToBeReplaced, String newValue) {
+        StringBuilder newFileContent = new StringBuilder();
+        int rowNo = 0;
+        LinkedHashMap<String, String> currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+        while (currentRowMap != null) {
+            currentRowMap.replace(columnName, valueToBeReplaced, newValue);
+            String singleRow = buildTestFileRowFromMappedData(currentRowMap);
+            newFileContent.append(singleRow);
+            rowNo++;
+            currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+            if (currentRowMap != null) {
+                newFileContent.append("\n");
+            }
+        }
+        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+    }
+
+    public void copyTestFileReplacingSubstringInValueOfSpecifiedColumn(EntityType entityType, String sourceFileName,
+                                                                       String outputFileName, String columnName,
+                                                                       int beginIdx, int endIdx, String newValue) {
+        StringBuilder newFileContent = new StringBuilder();
+        int rowNo = 0;
+        LinkedHashMap<String, String> currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+        while (currentRowMap != null) {
+            String currentColumnValue = currentRowMap.get(columnName);
+            String newColumnValue = replaceSubstringOfValue(currentColumnValue, beginIdx, endIdx, newValue);
+            currentRowMap.replace(columnName, newColumnValue);
+            String singleRow = buildTestFileRowFromMappedData(currentRowMap);
+            newFileContent.append(singleRow);
+            rowNo++;
+            currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+            if (currentRowMap != null) {
+                newFileContent.append("\n");
+            }
+        }
+        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+    }
+
+    public String replaceSubstringOfValue(String value, int beginIndex, int endIndex, String newValue) {
+        StringBuilder beginValue = new StringBuilder(value.substring(0, beginIndex));
+        StringBuilder endValue = new StringBuilder(value.substring(endIndex, value.length()));
+        return beginValue.append(newValue).append(endValue).toString();
     }
 
     public File getEntityTypeTestFile(EntityType entityType, String fileName) {
@@ -376,7 +425,7 @@ public class TestDataHandler {
         scenarioDataContainer.putList("atTransactionGroupIdList", atTransactionGroupIdList);
     }
 
-    public boolean areGeneratedAlertsFromRtMessagesSavedInDbAsExpected() {
+    public boolean areGeneratedAlertsFromRtMessagesSavedInDbAsExpected() throws Exception {
         List<Alert> generatedAlertsDataFromDb = scenarioDataContainer.getAlerts();
         Map<String, Map<String, String>> expectedDataFromXmlRtMessage = scenarioDataContainer
                 .getMapOfMaps("expectedRtMessagesResultsFromFile");
@@ -404,6 +453,7 @@ public class TestDataHandler {
             }
         } else {
             logger.error("List of alerts from DB has different size than amount of RT messages in XML file");
+            throw new Exception("List of alerts from DB has different size than amount of RT messages in XML file");
         }
         return result;
     }
@@ -772,5 +822,97 @@ public class TestDataHandler {
             scenarioDataContainer.putValue("finalMessage", finalMessage);
         }
         return result;
+    }
+
+    public boolean isLastQaBuildDateAfterLastPutCustomersByBatch() {
+        String lastQaBuildDate = scenarioDataContainer.getValue("dateOfLastQaBuild");
+        String lastCustomersPutDate = readLocalFile(Config.getCustomerTestFilesPath() + File.separator
+                + "lastCustomersPutDate.txt");
+        try {
+            Date dateOfLastQaBuild = new SimpleDateFormat("yyyy-MM-dd hh:mm").parse(lastQaBuildDate);
+            Date dateOfLastCustomersPut = new SimpleDateFormat("yyyy-MM-dd hh:mm")
+                    .parse(lastCustomersPutDate.replace("\n", ""));
+
+            if (dateOfLastCustomersPut.compareTo(dateOfLastQaBuild) < 0) {
+                return true;
+            }
+            return false;
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void mergeExistingFileWithNewContent(String filePath, String fileName, String contentToAdd) {
+        String path = filePath + File.separator + fileName;
+        StringBuilder content = new StringBuilder(readLocalFile(path));
+        content.append("\n").append(contentToAdd);
+        createNewFile(filePath, fileName, content.toString());
+    }
+
+    //do Utilsów?
+    public String getNextAlphabetLetterFromSpecifiedRange(char currentLetter, String regex) throws Exception {
+        int nextLetter = -1;
+        for (int i = 65; i < 91; i++) {
+            if ((int) currentLetter == i) {
+                for (int j = i; j < 91; j++) {
+                    if (String.valueOf((char) (j + 1)).matches(regex)) {
+                        nextLetter = j + 1;
+                        i = 91;
+                        j = 91;
+                    }
+                }
+            }
+        }
+        if (nextLetter == -1) {
+            throw new Exception("There is no next letter in specified range");
+        }
+        return String.valueOf((char) nextLetter);
+    }
+
+    public String changeLetterInSubjectIdToNextOneFromRange(String subjectId, String regex) {
+        char currentLetter = subjectId.charAt(3);
+        try {
+            subjectId = replaceSubstringOfValue(subjectId, 3, 4, getNextAlphabetLetterFromSpecifiedRange(
+                    currentLetter, regex));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return subjectId;
+    }
+
+    public void changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(String customerTestFileName, String fileWithUsedIds)
+            throws Exception {
+        String customersPath = Config.getCustomerTestFilesPath();
+        List<String> listOfIdsToVerify = getListOfCustomersIdsFromCustomerFile(customerTestFileName);
+        String alreadyUsedIds = readLocalFile(customersPath + File.separator + fileWithUsedIds);
+
+        if (listOfIdsToVerify.size() > 0) {
+            List<String> finalFileContent = new ArrayList<>();
+
+            for (int i = 0; i < listOfIdsToVerify.size(); i++) {
+                String subjectIdForPotentialUpdate = listOfIdsToVerify.get(i);
+                while (alreadyUsedIds.contains(subjectIdForPotentialUpdate)) {
+                    subjectIdForPotentialUpdate = changeLetterInSubjectIdToNextOneFromRange(subjectIdForPotentialUpdate,
+                            "[G-Q]");
+                }
+
+                LinkedHashMap<String, String> singleRow = getRowFromTestFile(i, EntityType.CUSTOMER,
+                        customerTestFileName);
+                singleRow = changeColumnValueInRowAndGetUpdatedOne(singleRow, "CustomerSourceUniqueId",
+                        subjectIdForPotentialUpdate);
+                singleRow = changeColumnValueInRowAndGetUpdatedOne(singleRow, "CustomerSourceRefId",
+                        subjectIdForPotentialUpdate);
+                String singleRowAfterPotentialUpdate = buildTestFileRowFromMappedData(singleRow);
+                finalFileContent.add(singleRowAfterPotentialUpdate);
+                if (!listOfIdsToVerify.get(i).equals(subjectIdForPotentialUpdate)) {
+                    logger.info(">>> SubjectId: '" + listOfIdsToVerify.get(i) + "' from file: '" + customerTestFileName
+                            + "'was already used and has been UPDATED to: '" + subjectIdForPotentialUpdate + "' <<<");
+                }
+            }
+            createNewFile(customersPath, customerTestFileName, utils.getListAsSingleMultilineValue(finalFileContent));
+        } else {
+            logger.error(" >>> File: '" + customerTestFileName + "' is EMPTY <<<");
+            throw new Exception(" >>> File: ' + customerTestFileName + ' is EMPTY <<< ");
+        }
     }
 }
