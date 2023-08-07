@@ -44,5 +44,5 @@ Feature: Project Specific - 240 - User is changing the QA review status when CDD
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
 
     Examples:
-      | user               | id     | status id         | status   |
-      | test-cddsupervisor | CDDRT% | Closed - Accepted | Alert QA |
+      | user               | id | status id         | status   |
+      | test-cddsupervisor | A% | Closed - Accepted | Alert QA |

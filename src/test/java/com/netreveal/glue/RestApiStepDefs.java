@@ -4,7 +4,9 @@ import com.netreveal.support.*;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertWithMessage;
 
@@ -32,6 +34,36 @@ public class RestApiStepDefs {
         TestDataHandler testDataHandler = new TestDataHandler();
         List<String> result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
                 scenarioDataContainer.getMapOfMaps("expectedRtMessagesResultsFromFile"),
+                scenarioDataContainer.getMapOfMaps("responseInfo"));
+        assertWithMessage(result.get(0)).that(result.get(1)).contains("true");
+    }
+
+    @Then("I assert that response to IDV RT messages sent is as expected")
+    public void iAssertThatResponseToIdvRtMessagesSentIsAsExpected() {
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        TestDataHandler testDataHandler = new TestDataHandler();
+        Map<String, String> singleExpectedResult = new HashMap<>();
+        Map<String, Map<String, String>> finalExpectedResult = new HashMap<>();
+        singleExpectedResult.put("messageResult", "Request processed successfully");
+        finalExpectedResult.put("BHFS_IDVInbound", singleExpectedResult);
+
+        List<String> result = testDataHandler.isApiResponseOfProcessedIdvRtMessagesAsExpected(
+                finalExpectedResult,
+                scenarioDataContainer.getMapOfMaps("responseInfo"));
+        assertWithMessage(result.get(0)).that(result.get(1)).contains("true");
+    }
+
+    @Then("I assert that response to WLM RT messages sent is as expected")
+    public void iAssertThatResponseToWlmRtMessagesSentIsAsExpected() {
+        ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+        TestDataHandler testDataHandler = new TestDataHandler();
+        Map<String, String> singleExpectedResult = new HashMap<>();
+        Map<String, Map<String, String>> finalExpectedResult = new HashMap<>();
+        singleExpectedResult.put("messageResult", "Request processed successfully");
+        finalExpectedResult.put("GT-0001", singleExpectedResult);
+
+        List<String> result = testDataHandler.isApiResponseOfProcessedIdvRtMessagesAsExpected(
+                finalExpectedResult,
                 scenarioDataContainer.getMapOfMaps("responseInfo"));
         assertWithMessage(result.get(0)).that(result.get(1)).contains("true");
     }

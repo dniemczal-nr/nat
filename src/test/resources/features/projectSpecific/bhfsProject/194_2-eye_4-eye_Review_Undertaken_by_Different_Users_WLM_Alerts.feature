@@ -41,6 +41,7 @@ Feature: Project Specific - 194 - 2-eye and 4-eye review must be undertaken by d
     When I click element by id: "back"
     And I click icon button with hint: "Alert Audit Log"
     And I click element by id: "back"
+    And I hove over element with title: "Assign"
     And I click element by id: "<confirm id>"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
     When I click element by text: "Disprove"
