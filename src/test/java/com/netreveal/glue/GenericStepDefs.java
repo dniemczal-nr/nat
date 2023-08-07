@@ -2529,7 +2529,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
-    @When("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
+    @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = " .//span[@class='" + fieldName + "' and text()='"
                 + value + "'] |" + " .//div/a[@class='" + fieldName + "' and text()='"
@@ -2540,7 +2540,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + "and text()='" + value + "'] | //td[text()='" + fieldName + "']/following-sibling::td|/span[text()="
                 + "'" + value + "'] | .//td[contains(@class,'" + fieldName + "')]"
                 + "/a[contains(text(),'" + value + "')] | .//span[@class='" + fieldName + "' and contains(text(),'"
-                + value + "')]";
+                + value + "')] | //span[contains(@class, " + fieldName + ")]//span[contains(text(), " + value + ")] | "
+                + "//input[contains(@name, '" + fieldName + "')]//ancestor::span[contains(text(), '" + value + "' )] | "
+                + "//input[contains(@name, '" + fieldName + "')]//preceding-sibling::span[contains(text(), '" + value
+                + "' )]";
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
@@ -3797,6 +3800,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("^I see empty value in field with name: \"([^\"]*)\"$")
+    public void iSeeEmptyValueInFieldWithName(String name) {
+        String xpath = String.format("//span[contains(@class, '%s')]", name);
+        String emptyText = driver.findElement(By.xpath(xpath)).getText();
+        System.out.println("Empty text: " + emptyText);
+        assertThat(emptyText.isEmpty()).isTrue();
+    }
+
     // ----------- HOVING ELEMENTS METHODS -----------
     /**
      * It hoves over element to open e.g view menu
@@ -4016,14 +4027,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(date.after(fieldDate)).isTrue();
     }
 
-    @And("^I enter today's date into the field with name \"([^\"]*)\" from section with name \"([^\"]*)\"$")
+    @When("^I enter today's date into the field with name \"([^\"]*)\" from section with name \"([^\"]*)\"$")
     public void iEnterTodaysDateIntoTheFieldWithNameFromSectionWithName(String fieldName, String sectionName)
             throws Throwable {
         String calendarXpath =
                 "//img[contains(@title, '" + fieldName + " Calendar')] | //input[@title='" + fieldName + "']";
         WebElement section = utils.getSectionByName(sectionName);
         section.findElement(By.xpath(calendarXpath)).click();
-        iClickButtonWithText("Today");
+        iClickButtonWithLabel("Today");
     }
 
     // ----------- MAXIMIZING METHODS -----------

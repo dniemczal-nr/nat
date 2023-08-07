@@ -82,8 +82,6 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | COLUMN NAME    | SECTION NAME |
       | Case Reference | Case List    |
       | Case Name      | Case List    |
-    And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-917
   Scenario: [DNBPLATMIG-917] User - Officer Role
@@ -102,42 +100,39 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I go to Customer with name: "CHADWICK BOSEMAN"
     And I click on tab with part of label: "Comments from previous investigations"
     Then I see following values in table
-      | VALUE               | FIELD NAME               | ROW NUMBER | SECTION NAME      |
-      | [CASE_NAME]         | cell_DNB_CaseName        | 1          | External Comments |
-      | Test                | cell_DNB_ExternalComment | 1          | External Comments |
-      | EINO                | cell_DNB_CaseOrgUnit     | 1          | External Comments |
-      | Under Investigation | cell_DNB_CaseStatus      | 1          | External Comments |
+      | VALUE               | FIELD NAME               | ROW NUMBER | SECTION NAME                          |
+      | [CASE_NAME]         | cell_DNB_CaseName        | 1          | Comments from previous investigations |
+      | Test                | cell_DNB_ExternalComment | 1          | Comments from previous investigations |
+      | EINO                | cell_DNB_CaseOrgUnit     | 1          | Comments from previous investigations |
+      | Under Investigation | cell_DNB_CaseStatus      | 1          | Comments from previous investigations |
     When I click element with label: "Summary"
     Then I see following values in field
-      | VALUE                                | FIELD NAME             |
-      | CHADWICK BOSEMAN                     | Cust_Name              |
-      | 221298888                            | CUSTOMER_SOURCE_REF_ID |
-      | Norway LC                            | ORGUNIT                |
-      | LOCAL GOVERNMENT                     | NACE_DESC              |
-    When I logout from application
-    Then I am on login page
+      | VALUE            | FIELD NAME             |
+      | CHADWICK BOSEMAN | Cust_Name              |
+      | 221298888        | CUSTOMER_SOURCE_REF_ID |
+      | Norway LC        | ORGUNIT                |
+      | LOCAL GOVERNMENT | NACE_DESC              |
 
   @DNBPLATMIG-954
-  Scenario: [DNBPLATMIG-954] User - Read-only access user is not able to edit the details in case like change implicated on customers’ tab and document classification on attached files
+    @DNBPLATMIG-2845
+  Scenario Outline: [DNBPLATMIG-954][DNBPLATMIG-2845] User - Read-only access user is not able to edit the details in case like change implicated on customers’ tab and document classification on attached files
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC"
     And I store value in field: "CASE_NAME"
-    And I link Case to New Customer with customer id: "11701050000"
+    And I link Case to New Customer as Main Subject with customerId: "<custID>"
     And I go to Case with id: "[CASE_NAME]"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I run test for following jira stories: "DNBPLATMIG-2845"
-    And I see icon button with hint: "Create Customer"
-    And I clear step specific jiras
-    And I logout from application
-    And I am on login page
+    Then I see icon button with hint: "Create Customer"
+    When I logout from application
     And I log into application by login: "test_aml_control" and password: "Password1"
     And I go to Case with id: "[CASE_NAME]"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I see value: "Permission denied" in field: " CHANGE_IMPLICATED"
-    And I run test for following jira stories: "DNBPLATMIG-2845"
+    Then I see value: "Permission denied" in field: " CHANGE_IMPLICATED"
     And I do not see icon button with hint: "Create Customer"
-    And I clear step specific jiras
-    And I logout from application
+
+    Examples:
+      | custID      |
+      | 11701050000 |
 
   @DNBPLATMIG-481
   Scenario: [DNBPLATMIG-481] User - Read access for business to basic Cases info and external case comment
@@ -145,59 +140,39 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I go to Customer with name: "%JULIA ROBERTS%"
     And I click on tab with part of label: "Comments from previous investigations"
     And I click element with label: "Summary"
-    And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-1068
-  Scenario: [DNBPLATMIG-1068] User - Controller can not link an alert to Existing case
+  @DNBPLATMIG-2053
+  Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case
     When I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "testControl", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
     And I store value in field: "ALERT_IDENTIFIER"
     And I logout from application
-    When I log into application by login: "controllertest" and password: "Password1"
+    And I log into application by login: "controllertest" and password: "Password1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I hove over element with title: "Assign"
-    And I do not see button with label: "Link To Existing Case"
+    Then I do not see button with label: "Link To Existing Case"
     And I do not see button with label: "Link To New Case"
     And I do not see button with label: "Link To Current Case"
-    And I logout from application
+    When I logout from application
     And I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "testControl2", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
     And I store value in field: "ALERT_IDENTIFIER"
     And I link Case to Alert
     And I logout from application
-    When I log into application by login: "controllertest" and password: "Password1"
+    And I log into application by login: "controllertest" and password: "Password1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
-    And I see value: "Linked" in field: "STATUS_RESOURCE_KEY"
-    And I do not see button with label: "Unlink"
-    And I logout from application
-    Then I am on login page
-
-  @DNBPLATMIG-2053
-  Scenario: [DNBPLATMIG-2053] Status for AML alerts consist of triage
-    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
-    #And I select menu option: "Group Work->All Alerts" to call screen
-    #And I select View with name: "Generic"
-    #And I click button with label: "Clear"
-    #And I select current date to
-    #And I open section with text: "Supplementary Attributes" if it is not opened
-    #And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
-    #And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    #And I select value: "Triage" from dropdown list with name: "STATUS_RESOURCE_KEY"
-    #And I click button with label: "Search"
-    #And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "Matching Alerts"
-    #And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    #And I click Key Action button with label: "Assign To Me"
+    Then I see value: "Linked" in field: "pairRight fieldspan_AML__Status "
+    But I do not see button with label: "Unlink"
+    When I logout from application
+    And I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I maximize Search My Alerts section
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
-    And I maximize Search My Alerts section
     And I select current date to
     And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     Then I see value: "Triage" in field: "STATUS_RESOURCE_KEY" in row: "1" in section name: "My Alerts"
-    When I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2269
   Scenario: [DNBPLATMIG-2269] Check default All Alerts view if user was previously in another tab
@@ -237,7 +212,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I click button with label: "Save"
     And I hove over element with title: "Case Details"
     And I click on link with text: "External Comment"
-    Then I see value: "Test External Comment" in field: "DNB_EXTERNAL_COMMENT"
+    Then I see value: "Test External Comment" in text field: "DNB_EXTERNAL_COMMENT"
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click icon button with hint: "Link Customer To Case"
     And I enter value: "* " to text field: "csr.CUSTOMER_NAME"
@@ -247,5 +222,3 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Customers"
     And I click on tab with part of label: "Comments from previous investigations"
     Then I see value: "Test External Comment" in field: "cell_DNB_ExternalComment" in row: "1" in section name: "Comments from previous investigations"
-    When I logout from application
-    Then I am on login page

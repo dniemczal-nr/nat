@@ -330,13 +330,11 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      *
      * @throws Throwable exception
      */
-    @And("^I go to Altinn Form$")
+    @When("^I go to Altinn Form$")
     public void iGoTAltinnForm() throws Throwable {
         genericStep.iHoveOverElementWithTitle("Case Details");
-        genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickElementById("EIM_ViewAssembleCaseInformationCaseDetailsDNB_Altinn_Information6_dd_icon");
-        genericStep.iClickOnLinkWithText("Altinn Form");
-        genericStep.iWaitHereForSeconds("1");
+        iClickArrowIconButtonWithHintAndChooseTextLink("Altinn Information",
+                "Altinn Form");
     }
 
     /**
@@ -766,7 +764,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      */
     @When("^I link Case to New Customer as Main Subject with customerName: \"([^\"]*)\"$")
     public void iLinkCaseToNewCustomerAsMainSubjectWithCustomerName(String customerName) throws Throwable {
-        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the alert",
+        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the case",
                 "Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickIconButtonWithHint("Link Customer To Case");
@@ -775,7 +773,6 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iWaitHereForSeconds("5");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
         genericStep.iWaitHereForSeconds("5");
-
         genericStep.iWaitForProcessingEnd();
     }
 
@@ -837,15 +834,10 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param customerId e.g. customerId="C12345678"
      * @throws Throwable exception
      */
-    @And("^I link Alert to New Customer as Main Subject with customerId: \"([^\"]*)\"$")
+    @When("^I link Alert to New Customer as Main Subject with customerId: \"([^\"]*)\"$")
     public void iLinkToNewCustomerAsMainOnAlert(String customerId) throws Throwable {
-        genericStep.iHoveOverElementWithTitle("Alert Details");
-        genericStep.iWaitHereForSeconds("1");
-        //        temporary
-        genericStep.iClickElementWithLabelInSectionName("Subjects", "Assemble and View Alert Information");
-        genericStep.iClickOnLinkWithText("Customers");
-        //        temporary
-        genericStep.iWaitForProcessingEnd();
+        iClickArrowIconButtonWithHintAndChooseTextLink("People and businesses related to the alert",
+                "Customers");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickIconButtonWithHint("Link Customer To Alert");
         genericStep.iEnterValueToTextField(customerId, "csr.CUSTOMER_SOURCE_REF_ID");

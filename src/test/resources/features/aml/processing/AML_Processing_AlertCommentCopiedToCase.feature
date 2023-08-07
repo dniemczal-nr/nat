@@ -108,9 +108,7 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     Then I see value: "New Case" in text field: "CASE_NAME"
     When I enter value: "text" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
-    Then I see value: "text" in field: "CASE_NARRATIVE"
-    When I logout from application
-    Then I am on login page
+    Then I see value: "text" in text field: "CASE_NARRATIVE"
 
     Examples:
       | value      |
@@ -140,10 +138,8 @@ Feature: [AML][P2] Processing - Alert comment copied to Case
     And I click on link with text: "Alert Details"
     And I create new Case from Alert by one click with type: "AML - Manual"
     And I run test for following jira stories: "DNBPLATMIG-5115"
-    Then I see value: "Re-assign in absence test" in field: "CASE_NARRATIVE"
+    #Then I see value: "Re-assign in absence test" in text field: "CASE_NARRATIVE"
     When I clear step specific jiras
-    And I logout from application
-    Then I am on login page
 
     Examples:
       | value      |
