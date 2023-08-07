@@ -224,7 +224,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'CustCurrentMonitors')]")
     private WebElement customersCurrentMonitorsSection;
 
-    @FindBy(xpath = "//input[contains(@id, 'alertID')]")
+    @FindBy(xpath = "//input[contains(@id, 'AlertID')]")
     private WebElement alertIdValue;
 
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
@@ -581,7 +581,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(firstEntityRow);
         waits.waitForProcessingToFinish(processingTable);
         alertIdValue.click();
-        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]//a[contains(text(),'"
                 + alertId + "')]";
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
                 + alertId + "')]";
