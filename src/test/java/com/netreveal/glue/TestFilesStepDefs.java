@@ -8,9 +8,11 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 
 public class TestFilesStepDefs {
@@ -274,21 +276,25 @@ public class TestFilesStepDefs {
         testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("newTestFileName"));
     }
 
-    @When("I get and store expected RT messages results from file {string}")
-    public void iGetAndStoreExpectedRtMessagesResultsFromFile(String messagesFileName) {
+    @When("I get and store RT messages data from file {string}")
+    public void iGetAndStoreRtMessagesDataFromFile(String messagesFileName) {
         TestDataHandler testDataHandler = new TestDataHandler();
-        testDataHandler.getAndStoreExpectedRtMessagesResultsFromFile(messagesFileName);
+        testDataHandler.getAndStoreRtMessagesDataFromFile(messagesFileName);
     }
 
-    @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent")
-    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent() throws Exception {
+    @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent from "
+            + "file {string}")
+    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent(String fileName)
+            throws Exception {
         testDataHandler = new TestDataHandler();
-        assertThat(testDataHandler.areGeneratedAlertsFromRtMessagesSavedInDbAsExpected()).isTrue();
+        LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedRealTimeAlerts(fileName);
+        assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
+                .isTrue();
     }
 
     @Then("I assert that selected data for generated Batch alert"
-            + " in the DB is the same as that in the XML CUSTOMER file {string}")
-    public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInXmlCustomerFile(
+            + " in the DB is the same as that in the CUSTOMER file {string}")
+    public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInCustomerFile(
             String customerFileName) {
         testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,

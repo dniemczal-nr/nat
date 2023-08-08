@@ -312,7 +312,7 @@ public class TestDataHandler {
         return null;
     }
 
-    public Map<String, Map<String, String>> getAndStoreExpectedRtMessagesResultsFromFile(String fileName) {
+    public Map<String, Map<String, String>> getAndStoreRtMessagesDataFromFile(String fileName) {
         Map<String, Map<String, String>> resultMap = new HashMap<>();
         try {
             List<String> allLines = Files.readAllLines(Paths.get(Config.getRealTimeMessagesFolderPath()
@@ -389,7 +389,7 @@ public class TestDataHandler {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        scenarioDataContainer.putMapOfMaps("expectedRtMessagesResultsFromFile", resultMap);
+        scenarioDataContainer.putMapOfMaps("rtMessagesDataFromFile", resultMap);
         return resultMap;
     }
 
@@ -428,7 +428,7 @@ public class TestDataHandler {
     public boolean areGeneratedAlertsFromRtMessagesSavedInDbAsExpected() throws Exception {
         List<Alert> generatedAlertsDataFromDb = scenarioDataContainer.getAlerts();
         Map<String, Map<String, String>> expectedDataFromXmlRtMessage = scenarioDataContainer
-                .getMapOfMaps("expectedRtMessagesResultsFromFile");
+                .getMapOfMaps("rtMessagesDataFromFile");
         boolean result = true;
         if (generatedAlertsDataFromDb.size() == expectedDataFromXmlRtMessage.size()) {
             for (Alert alert : generatedAlertsDataFromDb) {
@@ -467,6 +467,23 @@ public class TestDataHandler {
             subjectIdList.add(row.getValue().get(EntityType.CUSTOMER.getDefaultTestFileIdName()));
         }
         return subjectIdList;
+    }
+
+    public List<String> getListOfCustomersIdsFromRtMessagesXmlFile(String rtMessagesFileName) {
+        Map<String, Map<String, String>> rtMessagesMap = getAndStoreRtMessagesDataFromFile(rtMessagesFileName);
+        List<String> customersIdsList = new ArrayList<>();
+        for (Map.Entry<String, Map<String, String>> rtMessageEntry : rtMessagesMap.entrySet()) {
+            customersIdsList.add(rtMessageEntry.getValue().get("subject_id"));
+        }
+        return customersIdsList;
+    }
+
+    public List<String> getListOfCustomersIdsFromRtMessagesXmlFile( Map<String, Map<String, String>> rtMessagesMap) {
+        List<String> customersIdsList = new ArrayList<>();
+        for (Map.Entry<String, Map<String, String>> rtMessageEntry : rtMessagesMap.entrySet()) {
+            customersIdsList.add(rtMessageEntry.getValue().get("subject_id"));
+        }
+        return customersIdsList;
     }
 
     public boolean areGeneratedAlertsInBatchProcessSavedInDbAsExpected(String customerFileName, String s) {
@@ -664,7 +681,7 @@ public class TestDataHandler {
             List<String> currentAllMatchDataList = new ArrayList<>();
             List<String> currentCheckNameList = new ArrayList<>();
 
-            message = " --- Subject ID: \"" + currentSubjectId + "\" - checking the associated alert ---";
+            message = " --- Subject ID: \"" + currentSubjectId + "\" - checking the associated BATCH alert ---";
             finalMessage.append(message).append("\n");
             logger.info(message);
 
@@ -710,7 +727,7 @@ public class TestDataHandler {
 
                     if (alertsWithSameSubjectId.size() == 1) {
                         message = "     OK! ";
-                        logger.error(message);
+                        logger.info(message);
                         finalMessage.append(message).append("\n");
                     } else if (alertsWithSameSubjectId.size() == 0) {
                         //all things that possibly caused the 0
@@ -729,7 +746,7 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                         if (!isCountryOfResidenceOkIfApplicable) {
-                            message = "  >>> BAD NEWS >>> Any alert associated with the subjectID does not meet "
+                            message = "  >>> BAD NEWS >>> Any BATCH alert associated with the subjectID does not meet "
                                     + "'Country of Residence' condition. \n- Country found in CUSTOMERS file: "
                                     + currentCountryOfResidence + "\n" + "- Found 'All match data' entries:\n";
                             for (String currentAllMatchData : currentAllMatchDataList) {
@@ -747,8 +764,10 @@ public class TestDataHandler {
                         verificationResult = false;
                     }
                 } else {
-                    message = "  >>> BAD NEWS >>> Alert associated with the subjectID does NOT exist"
-                            + " in DB for analyzed date.";
+                    message = "  >>> BAD NEWS >>> Any BATCH alert associated with the subjectID does NOT exist"
+                            + " in DB for analyzed date . The SQL query below have not returned such alert: \n"
+                            + scenarioDataContainer.getValue("justUsedSqlQuery");
+                    ;
                     logger.error(message);
                     finalMessage.append(message).append("\n");
                     verificationResult = false;
@@ -760,6 +779,131 @@ public class TestDataHandler {
         result.put("finalMessage", finalMessage.toString());
         return result;
     }
+
+    public LinkedHashMap<String, String> verifyDbDataOfAllGeneratedRealTimeAlerts(String fileName) throws Exception {
+        String message = "===== VERIFICATION OF DB DATA FOR REAL TIME ALERTS GENERATED from file '"
+                + fileName + "' =====";
+
+        message += "The conditions we want to meet for each alert: \n"
+                + "  1. 'All match data' contains every check field embedded in subjectID \n"
+                + "  2. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
+                + "  3. If subjectID contains 'RES', we expect that customer Country Of Residence is consistent with "
+                + "'All match data'\n";
+        StringBuilder finalMessage = new StringBuilder(message);
+        finalMessage.append("\n");
+        logger.info(message);
+
+        Map<String, Map<String, String>> rtMessagesFileData = scenarioDataContainer.getMapOfMaps(
+                "rtMessagesDataFromFile");
+        List<String> subjectIdListFromRtMessagesFile = getListOfCustomersIdsFromRtMessagesXmlFile(rtMessagesFileData);
+        List<Alert> alertsDataFromDb = new ArrayList<>(scenarioDataContainer.getAlerts());
+        List<String> alreadyVerifiedSubjectIds = new ArrayList<>();
+        boolean verificationResult = true;
+        List<Alert> alertsWithSameSubjectId;
+
+        for (String currentSubjectId : subjectIdListFromRtMessagesFile) {
+            String currentCountryOfResidence = "";
+            List<String> currentAllMatchDataList = new ArrayList<>();
+            List<String> currentCheckNameList = new ArrayList<>();
+
+            message = " --- Subject ID: \"" + currentSubjectId + "\" - checking the associated RT alert ---";
+            finalMessage.append(message).append("\n");
+            logger.info(message);
+
+            if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
+                alreadyVerifiedSubjectIds.add(currentSubjectId);
+                alertsWithSameSubjectId = extractListOfAlertsWithSameSubjectId(alertsDataFromDb, currentSubjectId);
+
+                if (alertsWithSameSubjectId.size() > 0) {
+                    Iterator<Alert> iterator = alertsWithSameSubjectId.iterator();
+                    while (iterator.hasNext()) {
+                        Alert nextAlert = iterator.next();
+                        String corporateIndividual = getInformationFromSubjectId(currentSubjectId,
+                                "individualCorporate");
+
+                        if (!doesAllMatchDataContainsExpectedWatchlistFieldsNames(nextAlert.getAllMatchData(),
+                                nextAlert.getSubjectId()) || !nextAlert.getCheckName().toLowerCase().contains(
+                                corporateIndividual.equals("I") ? "individual" : "corporate")) {
+                            iterator.remove();
+                            currentAllMatchDataList.add(nextAlert.getAllMatchData());
+                            currentCheckNameList.add(nextAlert.getCheckName());
+                        }
+                    }
+                    boolean isAllMatchDataOrCheckNameCorrect = alertsWithSameSubjectId.size() > 0;
+                    boolean isCountryOfResidenceOkIfApplicable = true;
+
+                    if (alertsWithSameSubjectId.size() >= 1
+                            && getInformationFromSubjectId(currentSubjectId, "watchlistFieldsCodes")
+                            .contains("RES")) {
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            currentCountryOfResidence = rtMessagesFileData.get(currentSubjectId)
+                                    .get("subject_country_of_residence");
+                            if (!nextAlert.getAllMatchData().toLowerCase().contains(currentCountryOfResidence
+                                    .toLowerCase())) {
+                                iterator.remove();
+                                currentAllMatchDataList.add(nextAlert.getAllMatchData());
+                            }
+                        }
+                        isCountryOfResidenceOkIfApplicable = alertsWithSameSubjectId.size() > 0;
+                    }
+
+                    if (alertsWithSameSubjectId.size() == 1) {
+                        message = "     OK! ";
+                        logger.info(message);
+                        finalMessage.append(message).append("\n");
+                    } else if (alertsWithSameSubjectId.size() == 0) {
+                        //all things that possibly caused the 0
+                        if (!isAllMatchDataOrCheckNameCorrect) {
+                            message = "  >>> BAD NEWS >>> 'All Match Data' OR 'Check Name' does NOT meet requirements."
+                                    + "\n- Found 'All match data' entries:\n";
+                            for (String currentAllMatchData : currentAllMatchDataList) {
+                                message += "[" + currentAllMatchData + "]\n";
+                            }
+                            message += "- Found 'Check name' entries:\n";
+                            for (String currentCheckName : currentCheckNameList) {
+                                message += "[" + currentCheckName + "]\n";
+                            }
+                            logger.error(message);
+                            finalMessage.append(message).append("\n");
+                            verificationResult = false;
+                        }
+                        if (!isCountryOfResidenceOkIfApplicable) {
+                            message = "  >>> BAD NEWS >>> Any RT alert associated with the subjectID does not meet "
+                                    + "'Country of Residence' condition. \n- Country found in CUSTOMERS file: "
+                                    + currentCountryOfResidence + "\n" + "- Found 'All match data' entries:\n";
+                            for (String currentAllMatchData : currentAllMatchDataList) {
+                                message += currentAllMatchData + "\n";
+                            }
+                            logger.error(message);
+                            finalMessage.append(message).append("\n");
+                            verificationResult = false;
+                        }
+                    } else {
+                        message = "  >>> BAD NEWS >>> There is more than one RT alert associated with the SubjectId "
+                                + "that meets preconditions. Further verification of the alert aborted.";
+                        logger.error(message);
+                        finalMessage.append(message).append("\n");
+                        verificationResult = false;
+                    }
+                } else {
+                    message = "  >>> BAD NEWS >>> Any RT alert associated with the subjectID does NOT exist"
+                            + " in DB for this TransactionGroupId. The SQL query below have not returned such alert: \n"
+                            + scenarioDataContainer.getValue("justUsedSqlQuery");
+                    ;
+                    logger.error(message);
+                    finalMessage.append(message).append("\n");
+                    verificationResult = false;
+                }
+            }
+        }
+        LinkedHashMap<String, String> result = new LinkedHashMap<>();
+        result.put("verificationResult", Boolean.toString(verificationResult));
+        result.put("finalMessage", finalMessage.toString());
+        return result;
+    }
+
 
     //ZICGEP-664
     public boolean isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {

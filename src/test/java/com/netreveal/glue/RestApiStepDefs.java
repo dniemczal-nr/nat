@@ -34,7 +34,7 @@ public class RestApiStepDefs {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         TestDataHandler testDataHandler = new TestDataHandler();
         List<String> result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
-                scenarioDataContainer.getMapOfMaps("expectedRtMessagesResultsFromFile"),
+                scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile"),
                 scenarioDataContainer.getMapOfMaps("responseInfo"));
         assertWithMessage(result.get(0)).that(result.get(1)).contains("true");
     }
