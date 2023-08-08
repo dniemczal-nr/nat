@@ -573,7 +573,7 @@ public class GroupWorkStepDefs {
     public void iAssertThatTaskIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
-//        assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isFalse();
+//      assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isFalse();
     }
 
     @Then("^I assert that task is deleted on Case Details Page$")
@@ -765,8 +765,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I link Case to existing Minor Group \\(mass action\\) on all Cases Page$")
-    public void
-    iLinkCaseToExistingMinorGroupMassActionOnAllCasesPage() {
+    public void iLinkCaseToExistingMinorGroupMassActionOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickLinkCaseToExistingMinorGroupButton();
         allCasesPage.clickSearch();
@@ -1376,7 +1375,7 @@ public class GroupWorkStepDefs {
     public void iAssertThatRememberedDocumentIsDeletedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isThereSuccessLabel()).isTrue();
-//        assertThat(caseDetailsPage.isRememberedDocumentPresent()).isFalse();
+//      assertThat(caseDetailsPage.isRememberedDocumentPresent()).isFalse();
     }
 
     @When("^I get Case Type/Sub-Type on Case Details Page$")
