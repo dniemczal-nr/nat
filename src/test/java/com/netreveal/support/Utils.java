@@ -43,6 +43,14 @@ public class Utils extends BasePage<Utils> {
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
     private Properties locatorProperties = new Properties();
     private Properties configurationProperties = new Properties();
+    private static Utils instance;
+
+    public static Utils getInstance() {
+        if (instance == null) {
+            instance = new Utils();
+        }
+        return instance;
+    }
 
     public Utils() {
         String appVersion = System.getProperty("appVersion");

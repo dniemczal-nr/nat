@@ -19,6 +19,7 @@ public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
     private TestDataHandler testDataHandler;
+    private Utils utils = Utils.getInstance();
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
@@ -49,10 +50,9 @@ public class DatabaseStepDefs {
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
 
-    @When("I get from DB and store list of alerts that have been generated on date of last QA build"
-            + " from CUSTOMERS file {string}")
-    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedOnFromCustomersFile(String fileName) {
-        scenarioDataContainer = ScenarioDataContainer.getInstance();
+    @When("I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file")
+    public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedFromRememberedCustomersFile() {
+        String fileName = utils.getVariable("rememberedFileName");
         testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
@@ -85,9 +85,10 @@ public class DatabaseStepDefs {
     }
 
     //zurichonly
-    @Then("I assert that data for generated Batch alerts in DB are correct for file {string}")
-    public void iAssertThatAllMatchDataForGeneratedBatchAlertInDbIsContainsFieldsNamesIncludedInSubjectId(
-            String fileName) throws Exception {
+    @Then("I assert that data for generated Batch alerts in DB is correct")
+    public void iAssertThatAllMatchDataForGeneratedBatchAlertInDbIsContainsFieldsNamesIncludedInSubjectId()
+            throws Exception {
+        String fileName = utils.getVariable("rememberedFileName");
         testDataHandler = new TestDataHandler();
         LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
         assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))

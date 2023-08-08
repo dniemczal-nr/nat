@@ -14,7 +14,7 @@ public class SshStepDefs {
     private AllAlertsPage allAlertsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
-    private Utils utils = new Utils();
+    private Utils utils = Utils.getInstance();
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
 

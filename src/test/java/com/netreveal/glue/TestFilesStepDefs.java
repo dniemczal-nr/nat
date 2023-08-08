@@ -20,7 +20,7 @@ public class TestFilesStepDefs {
     private AllAlertsPage allAlertsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
-    private Utils utils = new Utils();
+    private Utils utils = Utils.getInstance();
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
     private TestDataHandler testDataHandler = new TestDataHandler();
@@ -73,8 +73,8 @@ public class TestFilesStepDefs {
         utils.putVariable("newTestFileName", newFileName);
     }
 
-    @When("I copy file {string} and name it using stored endofday date and remember it")
-    public void iCopyFileAndNameItUsingStoredEndofdayDateAndRememberIt(String fileName) {
+    @When("I copy file {string}, name it using stored endofday date and remember it")
+    public void iCopyFileNameItUsingStoredEndofdayDateAndRememberIt(String fileName) {
         String newFileName = fileName.replace("YYYYMMDD", utils.getVariable("endofday"));
         testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
         utils.putVariable("newTestFileName", newFileName);

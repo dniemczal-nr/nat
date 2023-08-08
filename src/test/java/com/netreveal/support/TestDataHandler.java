@@ -33,7 +33,7 @@ public class TestDataHandler {
     private SimpleSupport simpleSupport;
     private DatabaseDataHandler databaseDataHandler;
 
-    private Utils utils = new Utils();
+    private Utils utils = Utils.getInstance();
 
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
         NodeList list = xmlRootElement.getElementsByTagName(tagName);
