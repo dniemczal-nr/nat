@@ -688,7 +688,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(section.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         assertThat(row.findElement(By.xpath(String.format(
-                        utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
+                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
                 .getAttribute("style")).contains("rgb(255, 117, 130)");
     }
 
@@ -703,7 +703,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
         // rgb(176, 255, 176) - green background
         assertThat(row.findElement(By.xpath(String.format(
-                        utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
+                utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), fieldName)))
                 .getAttribute("style")).contains("rgb(176, 255, 176)");
     }
 
@@ -1771,11 +1771,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String convertedValue = utils.getOrConvertValue(text);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
             if (!driver.findElement(By.xpath(".//input[@name='"
-                            + sectionName + "']/ancestor::span | .//h3/a[text()='"
-                            + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='"
-                            + sectionName + "] | .//div[@class='"
-                            + sectionName + "'] | .//div[contains(@id,'"
-                            + sectionName + "')]")).getText()
+                    + sectionName + "']/ancestor::span | .//h3/a[text()='"
+                    + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='"
+                    + sectionName + "] | .//div[@class='"
+                    + sectionName + "'] | .//div[contains(@id,'"
+                    + sectionName + "')]")).getText()
                     .contains(convertedValue)) {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute(text)).contains(convertedValue);
             }
@@ -2123,7 +2123,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I click on link navigate to Page$")
     public void iClickOnLinkNavigateToPage() throws Throwable {
-        By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a | //table/tbody/tr[2]/td[1]/a");
+        By elementXpath = By.xpath("//table/tbody/tr[2]/td[1]/span[2]/a | //table/tbody/tr[2]/td[1]/a | //table"
+                + "/tbody/tr[2]/td[1]//a/span");
         waits.waitForElementToBeClickableAndClick(elementXpath);
         iWaitForProcessingEnd();
     }
@@ -2151,7 +2152,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I see text: \"(.*)\" in: \"(.*)\"$")
     public void iSeeTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//table/tbody//tr"
-                + "/td[@class='" + sectionName + "' and text()='" + text + "'] |"
+                + "/td[@class='" + sectionName + "' and text()='" + text + "'] | .//table/tbody//tr"
+                + "/td[@class='" + sectionName + "']//span[text()='" + text + "'] |"
                 + "//table/tbody/tr[1]/td[4] | //span/label[contains(text(),'" + text + "')] |"
                 + "//tr/td/span[text()= '" + text + "'] | .//span[contains(@class,'"
                 + sectionName + "')]//span[text()='" + text + "']";
@@ -2337,7 +2339,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("I \"(.*)\" link with title: \"(.*)\"$")
-    public void iLinkWithTitle(String title, String fieldText ) {
+    public void iLinkWithTitle(String title, String fieldText) {
         if (fieldText.equals("see")) {
             By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
             waits.waitForElementVisibility(elementXpath);
@@ -2352,11 +2354,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {
         String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
-                        + text.replaceAll("\\s+","") + "')]";
+                + text.replaceAll("\\s+", "") + "')]";
         boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
         if (isSectionOpened) {
             String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
-                    + text.replaceAll("\\s+","") + "')]";
+                    + text.replaceAll("\\s+", "") + "')]";
             driver.findElement(By.xpath(collapsed)).click();
         }
     }
@@ -2497,5 +2499,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         textbox.sendKeys(value);
         textbox.sendKeys(Keys.ENTER);
         iWaitForProcessingEnd();
+    }
+
+    @When("I see group in subscribed to the following queues with text: \"(.*)\"$")
+    public void iSeeGroupInSubscribedQuesuesWithText(String title) {
+        By elementXpath = By.xpath("//table[@class='mainScreenTable']/tbody/tr[3]/td[1]//a[contains(@title,'"
+                + title + "')]");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath);
     }
 }
