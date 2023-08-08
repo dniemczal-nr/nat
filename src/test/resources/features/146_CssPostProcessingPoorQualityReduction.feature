@@ -18,12 +18,12 @@ Feature: 146 - CSS - Post processing to reduce poor quality alerts for individua
 
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
-    And I open menu item: "Group Work->All Alerts"
+    Then I open menu item: "Group Work->All Alerts"
     When I switch to CSS Watchlist Manager view on All Alerts page
     Then I search for alert with "<expectedCustomerId>" on All Alert Page
     When I open the first not locked alert from the search results list on All Alerts screen
     Then I assert that Customer Unique Id is matching the "<expectedCustomerId>" on the Alert Details Page
-    Then I assert that match exclusion flags are correct for customer on Alert Details Page
+    And I assert that match exclusion flags are correct for customer on Alert Details Page
     When I close the match exclusion popup on SWIFT alert details screen
     And I open the "Audit Log" tab on the Alert Details screen
     Then I assert that Audit log contains latest action, before and after statuses on Alert Details Page:
