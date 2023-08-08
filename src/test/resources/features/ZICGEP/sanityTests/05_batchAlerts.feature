@@ -37,7 +37,7 @@ Feature: Check if Batch alerts were generated as expected
 
     Examples:
       | orgUnit |
-      | ITA     |
+      | ARG     |
 
   @NetRevealAlertFromBatch_DbCheck_USA
   Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"

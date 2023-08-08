@@ -478,7 +478,7 @@ public class TestDataHandler {
         return customersIdsList;
     }
 
-    public List<String> getListOfCustomersIdsFromRtMessagesXmlFile( Map<String, Map<String, String>> rtMessagesMap) {
+    public List<String> getListOfCustomersIdsFromRtMessagesXmlFile(Map<String, Map<String, String>> rtMessagesMap) {
         List<String> customersIdsList = new ArrayList<>();
         for (Map.Entry<String, Map<String, String>> rtMessageEntry : rtMessagesMap.entrySet()) {
             customersIdsList.add(rtMessageEntry.getValue().get("subject_id"));
@@ -757,15 +757,17 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
-                        message = "  >>> BAD NEWS >>> There is more than one alert associated with the SubjectId that "
-                                + "meets preconditions. Further verification of the alert aborted.";
+                        message = "  >>> BAD NEWS >>> There is more than one DB entry that meets preconditions for "
+                                + "the alert associated with the SubjectId. Further verification of the alert aborted."
+                                + "\n(The SQL query below returned to much entries for the SubjectId)\n"
+                                + scenarioDataContainer.getValue("justUsedSqlQuery");
                         logger.error(message);
                         finalMessage.append(message).append("\n");
                         verificationResult = false;
                     }
                 } else {
                     message = "  >>> BAD NEWS >>> Any BATCH alert associated with the subjectID does NOT exist"
-                            + " in DB for analyzed date . The SQL query below have not returned such alert: \n"
+                            + " in DB for analyzed date. \n (The SQL query below have not returned such alert)\n"
                             + scenarioDataContainer.getValue("justUsedSqlQuery");
                     ;
                     logger.error(message);
@@ -881,15 +883,17 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
-                        message = "  >>> BAD NEWS >>> There is more than one RT alert associated with the SubjectId "
-                                + "that meets preconditions. Further verification of the alert aborted.";
+                        message = "  >>> BAD NEWS >>> There is more than one DB entry that meets preconditions for "
+                                + "the alert associated with the SubjectId. Further verification of the alert aborted."
+                                + "\n(The SQL query below returned to much entries for the SubjectId)\n"
+                                + scenarioDataContainer.getValue("justUsedSqlQuery");
                         logger.error(message);
                         finalMessage.append(message).append("\n");
                         verificationResult = false;
                     }
                 } else {
-                    message = "  >>> BAD NEWS >>> Any RT alert associated with the subjectID does NOT exist"
-                            + " in DB for this TransactionGroupId. The SQL query below have not returned such alert: \n"
+                    message = "  >>> BAD NEWS >>> Any RT alert associated with the subjectID does NOT exist "
+                            + "in DB for this TransactionGroupId.\n(The SQL query below have not returned such alert)\n"
                             + scenarioDataContainer.getValue("justUsedSqlQuery");
                     ;
                     logger.error(message);
