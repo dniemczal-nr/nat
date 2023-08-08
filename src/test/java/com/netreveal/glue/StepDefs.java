@@ -6680,6 +6680,19 @@ public class StepDefs {
         }
     }
 
+    @Then("^I assert that Audit log contains latest action, before and after statuses on Alert Details Page:$")
+    public void iAssertThatAuditLogContainsLatestFollowingActionBeforeAndAfterStatusesOnAlertDetailsPage(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
+                .getActionValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
+                .getFromStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
+                .getToStatusValueFromLatestAuditLogEntry());
+    }
+
     @When("^I search for alert with \"([^\"]*)\" on All Alerts Page$")
     public void iSearchForAlertWithOnAllAlertsPage(String customerName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
