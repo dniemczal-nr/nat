@@ -573,7 +573,6 @@ public class GroupWorkStepDefs {
     public void iAssertThatTaskIsDeletedOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isThereSuccessLabel()).isTrue();
-//      assertThat(alertDetailsManualPage.isCorrectTaskPresent()).isFalse();
     }
 
     @Then("^I assert that task is deleted on Case Details Page$")
@@ -1375,7 +1374,6 @@ public class GroupWorkStepDefs {
     public void iAssertThatRememberedDocumentIsDeletedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isThereSuccessLabel()).isTrue();
-//      assertThat(caseDetailsPage.isRememberedDocumentPresent()).isFalse();
     }
 
     @When("^I get Case Type/Sub-Type on Case Details Page$")
