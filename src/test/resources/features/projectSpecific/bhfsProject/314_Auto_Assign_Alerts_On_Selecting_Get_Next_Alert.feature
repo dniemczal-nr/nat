@@ -22,14 +22,14 @@ Feature: Project Specific - 314 - Auto-assign alerts on selecting Get Next Alert
     And I click on link navigate to Page
     Then I see group in subscribed to the following queues with text: "WLM L1 Group"
     And I am logging out
-    When I log into NetReveal as "test-wlminvestigator"
+    When I log into NetReveal as "<wlml1 user>"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
     When I click on link with text: "Alert Management"
     Then I see text: "test wlminvestigator" in: "sectionDetailRow  row-5 col-0  first-col"
     And I am logging out
-    When I log into NetReveal as "test-wlmsupervisor"
+    When I log into NetReveal as "<wlml2 user>"
     And I am on Main Menu
     And I open menu item: "My Work->Get Next Alert"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
@@ -37,5 +37,5 @@ Feature: Project Specific - 314 - Auto-assign alerts on selecting Get Next Alert
     Then I see text: "test-wlmsupervisor" in: "sectionDetailRow  row-5 col-0  first-col"
 
     Examples:
-      | user  |
-      | admin |
+      | user  | wlml1 user           | wlml2 user         |
+      | admin | test-wlminvestigator | test-wlmsupervisor |
