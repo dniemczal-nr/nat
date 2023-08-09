@@ -607,35 +607,26 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
-                System.out.println(path);
                 waits.waitForElementVisibility(firstEntityRow);
-                waits.waitForProcessingToFinish(processingTable);
                 found = utils.isElementPresent(By.xpath(path));
             } else {
                 String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-                System.out.println(path);
                 waits.waitForElementVisibility(firstEntityRow);
-                waits.waitForProcessingToFinish(processingTable);
                 found = utils.isElementPresent(By.xpath(path));
             }
             if (found) {
                 return true;
             }
             goToNextPage.click();
-            waits.waitForProcessingToFinish(processingTable);
             nextPagePresent = utils.isElementPresent(goToNextPage);
         }
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
-            System.out.println(path);
             waits.waitForElementVisibility(firstEntityRow);
-            waits.waitForProcessingToFinish(processingTable);
             found = utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-            System.out.println(path);
-            waits.waitForProcessingToFinish(processingTable);
             waits.waitForElementVisibility(firstEntityRow);
             found = utils.isElementPresent(By.xpath(path));
         }
@@ -648,11 +639,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + displayedCaseName + "')]";
-            System.out.println(path);
             waits.waitForElementToBeClickableAndClick(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-            System.out.println(path);
             waits.waitForElementToBeClickableAndClick(By.xpath(path));
         }
     }
