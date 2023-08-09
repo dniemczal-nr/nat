@@ -668,7 +668,7 @@ public class TestDataHandler {
                 + "  3. If subjectID contains 'RES', we expect that customer Country Of Residence is consistent with "
                 + "the country contained in 'All match data'\n"
                 + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
-                + "sanctions native aliases' ");
+                + "sanctions native aliases'\n");
         StringBuilder finalMessage = new StringBuilder(message.toString());
         finalMessage.append("\n");
         logger.info(message.toString());
@@ -811,7 +811,7 @@ public class TestDataHandler {
                 + "  3. If subjectID contains 'RES', we expect that customer Country Of Residence is consistent with "
                 + "the country contained in 'All match data'\n"
                 + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
-                + "sanctions native aliases' ");
+                + "sanctions native aliases'\n");
 
         StringBuilder finalMessage = new StringBuilder(message.toString());
         finalMessage.append("\n");
