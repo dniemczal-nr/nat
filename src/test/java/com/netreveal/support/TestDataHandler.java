@@ -141,7 +141,7 @@ public class TestDataHandler {
         int counter = 0;
         while (counter <= rowNo) {
             if (!iterator.hasNext()) {
-                logger.error("No more rows in the passed file");
+                logger.info("This is the end of the file - no more rows");
                 return null;
             }
             Map.Entry<String, LinkedHashMap<String, String>> mappedDataEntry = iterator.next();
