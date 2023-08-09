@@ -683,8 +683,7 @@ public class TestDataHandler {
             String currentCountryOfResidence = "";
             List<String> currentAllMatchDataList = new ArrayList<>();
             List<String> currentCheckNameList = new ArrayList<>();
-
-            message = new StringBuilder(" --- Subject ID: \"" + currentSubjectId
+            message = new StringBuilder("\n --- Subject ID: \"" + currentSubjectId
                     + "\" - checking the associated BATCH alert ---");
             finalMessage.append(message).append("\n");
             logger.info(message.toString());
@@ -830,7 +829,7 @@ public class TestDataHandler {
             List<String> currentAllMatchDataList = new ArrayList<>();
             List<String> currentCheckNameList = new ArrayList<>();
 
-            message = new StringBuilder(" --- Subject ID: \"" + currentSubjectId
+            message = new StringBuilder("\n --- Subject ID: \"" + currentSubjectId
                     + "\" - checking the associated RT alert ---");
             finalMessage.append(message).append("\n");
             logger.info(message.toString());
