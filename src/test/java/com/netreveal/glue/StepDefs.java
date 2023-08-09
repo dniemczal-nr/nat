@@ -3,7 +3,6 @@ package com.netreveal.glue;
 import com.google.common.base.Splitter;
 import com.google.common.reflect.TypeToken;
 import com.netreveal.pages.*;
-import com.netreveal.support.Utils;
 import com.netreveal.pages.Other.CaseAuditLogPage;
 import com.netreveal.pages.accountPages.HistoricalAccountSummaryPage;
 import com.netreveal.pages.alertDetailsPages.*;
@@ -35,11 +34,12 @@ import com.netreveal.pages.menuItems.watchlistManager.*;
 import com.netreveal.pages.userPages.UserDetailsPage;
 import com.netreveal.pages.userPages.UserGroupDetailsPage;
 import com.netreveal.pages.userPages.UserRoleDetailsPage;
+import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.pages.workflowsRelatedPages.EimApproveDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimDeclineDisclosurePage;
 import com.netreveal.pages.workflowsRelatedPages.EimSubmitDisclosureForReworkPage;
-import com.netreveal.pages.workflowsRelatedPages.*;
 import com.netreveal.support.*;
+import com.netreveal.support.Utils;
 import com.netreveal.support.pages.MatchExclusionRuleSet;
 import com.netreveal.support.pages.ReportBuilder;
 import com.netreveal.support.pages.User;
@@ -4135,18 +4135,6 @@ public class StepDefs {
         assertThat(dataSourceManagerPage.isTableContainingText(expectedText)).isTrue();
     }
 
-    @Then("^I assert that I see \"(.*)\" on AML Alert Details screen$")
-    public void iAssertThatISeeOnAmlAlertDetailsScreen(String expectedText) {
-        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
-        assertThat(alertDetailsAmlPage.isTableContainingText(expectedText)).isTrue();
-    }
-
-    @Then("^I assert that I see \"(.*)\" on EIM Search Subjects screen$")
-    public void iAssertThatISeeOnEimSearchSubjectsScreen(String expectedText) {
-        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
-        assertThat(eimSearchSubjectsPage.isTableContainingText(expectedText)).isTrue();
-    }
-
     @Then("^I assert that I can see all disclosures in matching disclosures are filled by \"(.*)\" "
             + "on Eim Search Disclosures screen$")
     public void iAssertThatICanSeeAllDisclosuresInMatchingDisclosuresAreFilledByOnEimSearchDisclosuresScreen(
@@ -4546,6 +4534,12 @@ public class StepDefs {
         utils.filterResultsByColumnAndValue(columnName, filterValue);
     }
 
+    @When("^I filter results by Check Reason column with \"(.*)\" value$")
+    public void iFilterResultsByCheckReasonColumnWithValue(String filterValue) {
+        Utils utils = new Utils();
+        utils.filterResultsByCheckReasonColumnWithValue(filterValue);
+    }
+
     @When("^I perform \"(.*)\" action on CPL Requests screen$")
     public void iPerformActionOnCplRequestsScreen(String actionButton) {
         cplRequestsPage = CplRequestsPage.initCplRequestsPage();
@@ -4857,6 +4851,12 @@ public class StepDefs {
 
     @When("^I open the \"(.*)\" tab on the WLM SEPA RT Alert Details screen$")
     public void iOpenTheTabOnTheWlmSepaRtAlertDetailsScreen(String tabName) {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        alertDetailsWlmSepaPage.openTab(tabName);
+    }
+
+    @When("^I open the \"(.*)\" tab on the Alert Details screen$")
+    public void iOpenTheTabOnTheAlertDetailsScreen(String tabName) {
         alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
         alertDetailsWlmSepaPage.openTab(tabName);
     }
@@ -6772,11 +6772,84 @@ public class StepDefs {
         allAlertsPage.countAlertsBeforeMsg(id);
     }
 
-    @Then("^I check that \"(.*)\" column exists in \"(.*)\" list in \"(.*)\" folder$")
-    public void iCheckThatColumnExistsInListInFolder(String columnName, String listName, String folderName)
-            throws InterruptedException {
-        sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
-        assertThat(sharedListManagementPage.isColumnInList(columnName, listName, folderName)).isTrue();
+    @When("^I take \"(.*)\" action on Action Comment Section and staying on the current alert$")
+    public void iTakeActionOnActionCommentSectionAndStayingOnTheCurrentAlert(String action) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.actionCommentSectionAction(action);
+    }
+
+    @When("^I switch to CSS Watchlist Manager view on All Alerts page$")
+    public void iSwitchToCssWatchlistManagerViewOnAllAlertsPage() {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.switchToCssWatchlistManagerView();
+    }
+
+    @When("^I provide and submit a search criteria on CSS Watchlist Manager search screen$")
+    public void iProvideAndSubmitASearchCriteriaOnCssWatchlistManagerSearchScreen(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setAllAlerts(list);
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.fillAllAlertsFields(simpleSupport.getAllAlerts());
+    }
+
+    @When("^I provide \"(.*)\" outcome and outcome comment on Alert Details Screen$")
+    public void iProvideOutcomeAndOutcomeCommentOnAlertDetailsScreen(String outcome) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.selectOutcomeAndAddComment(outcome);
+    }
+
+    @When("^I perform the \"(.*)\" key action on the CSS Alert Details Screen$")
+    public void iPerformTheKeyActionOnTheCssAlertDetailsScreen(String action) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        alertDetailsPage.performKeyAction(action);
+    }
+
+    @Then("^I assert that the alert status is \"(.*)\" on the CSS Alert Details screen$")
+    public void iAssertThatTheAlertStatusIsOnTheCssAlertDetailsScreen(String status) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.getCssAlertStatus()).contains(status);
+    }
+
+    @Then("^I assert that latest entry in the Audit Log contains the following data on the CSS Alert Details screen:$")
+    public void iAssertThatLatestEntryInTheAuditLogContainsTheFollowingDataOnTheCssAlertDetailsScreen(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
+                .getActionValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
+                .getFromStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
+                .getToStatusValueFromLatestAuditLogEntry());
+    }
+
+    @When("^I filter results by selecting the \"(.*)\" value from \"(.*)\" column$")
+    public void iFilterResultsBySelectingTheValueFromColumn(String value, String columnName) {
+        Utils utils = new Utils();
+        utils.selectResultFromTheColumnDropdown(columnName, value);
+    }
+
+    @Then("^I assert that Audit log contains following action, before and after statuses on Alert Details Page:$")
+    public void iAssertThatAuditLogContainsFollowingActionAndBeforeAfterStatusesOnAlertDetailsPage(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        if (alertDetailsWlmSepaPage.getFirstRowComment().contains("Autotest comment")) {
+            assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
+                    .getActionValueFromLatestAuditLogEntry());
+            assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
+                    .getFromStatusValueFromLatestAuditLogEntry());
+            assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
+                    .getToStatusValueFromLatestAuditLogEntry());
+        } else {
+            assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
+                    .getActionValueFromLatestAuditLogEntry2());
+            assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
+                    .getFromStatusValueFromLatestAuditLogEntry2());
+            assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
+                    .getToStatusValueFromLatestAuditLogEntry2());
+        }
     }
 
     @Then("^I assert that latest entry in the Audit Log contains following data on CSS Batch Alert Details screen:$")

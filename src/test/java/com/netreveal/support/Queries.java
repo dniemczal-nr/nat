@@ -5,9 +5,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
-import java.sql.SQLException;
 
 import static com.util.Config.getCurrentIterationNumber;
 import static com.util.Config.getIsCurrentIterationDelta;

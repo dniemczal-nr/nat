@@ -128,6 +128,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//table[contains(@id, 'AuditLog') and ('listTable')]/tbody")
     private WebElement auditLogTableBody;
 
+    @FindBy(xpath = "//textarea[contains(@class, 'defaultMemo')][1]")
+    private  WebElement firstRowComment;
+
     public static AlertDetailsWlmSepaPage initAlertDetailsWlmSepaPage() {
         return new AlertDetailsWlmSepaPage().get();
     }
@@ -414,7 +417,13 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public String getActionValueFromLatestAuditLogEntry() {
         waits.waitForElementVisibility(auditLogTable);
-        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Action')]"
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row')]/td[contains(@class,'Action')]"
+                    + "[not(contains(@class,'Date'))]")).getText();
+    }
+
+    public String getActionValueFromLatestAuditLogEntry2() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row')]/td[contains(@class,'Action')]"
                 + "[not(contains(@class,'Date'))]")).getText();
     }
 
@@ -424,9 +433,21 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .getText();
     }
 
+    public String getFromStatusValueFromLatestAuditLogEntry2() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row2')]/td[contains(@class,'FromStatus')]"))
+                .getText();
+    }
+
     public String getToStatusValueFromLatestAuditLogEntry() {
         waits.waitForElementVisibility(auditLogTable);
         return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'ToStatus')]"))
+                .getText();
+    }
+
+    public String getToStatusValueFromLatestAuditLogEntry2() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row2')]/td[contains(@class,'ToStatus')]"))
                 .getText();
     }
 
@@ -505,5 +526,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     public List<String> getListOfOutcomeDropdownOptions() {
         return utils.getDropdownOptionsAsStrings(outcomeDropdown);
+    }
+
+    public String getFirstRowComment() {
+        return driver.findElement(By.xpath("//textarea[contains(@class, 'defaultMemo')][1]")).getText();
     }
 }

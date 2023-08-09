@@ -10,7 +10,7 @@ Feature: 91 Single Lookup Screen Feature
   @91-3
   @Positive
   @SingleLookup
-  Scenario Outline: Verify that detection checks where alerts are generated are displayed at the top
+  Scenario Outline: Verify that detection checks where alerts are generated and displayed at the top
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Single Lookup"
