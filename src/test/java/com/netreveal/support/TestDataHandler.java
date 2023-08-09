@@ -1035,7 +1035,7 @@ public class TestDataHandler {
     public String changeSomeCharsInSubjectIdToMakeItDifferent(String subjectId, String regex) {
         char currentLetter = subjectId.charAt(3);
         try {
-            subjectId = replaceSubstringOfValue(subjectId,3, 4, utils.getNextAlphabetLetterFromSpecifiedRange(
+            subjectId = replaceSubstringOfValue(subjectId, 3, 4, utils.getNextAlphabetLetterFromSpecifiedRange(
                     currentLetter, regex));
         } catch (Exception e) {
             if (e.getMessage().contains("no next letter in specified range")) {
