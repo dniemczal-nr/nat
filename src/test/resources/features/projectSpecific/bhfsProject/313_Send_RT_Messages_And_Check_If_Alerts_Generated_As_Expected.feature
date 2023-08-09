@@ -4,7 +4,6 @@
 @NetRevealSanity
 @NetRevealAlertFromRtMessage
 @Smoke_Tests
-@screenshot
 @PRO_313_Send_RT_Messages_And_Check_If_Alerts_Generated_As_Expected
 
 Feature: Send RT messages and check if alerts are generated as expected
