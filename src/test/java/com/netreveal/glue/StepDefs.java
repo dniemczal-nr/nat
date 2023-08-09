@@ -3448,8 +3448,6 @@ public class StepDefs {
             Queries.executeMassCloseLowQualityTss(alertDetailsWlmSepaPage.getWatchlistId(),
                     alertDetailsWlmSepaPage.getCreatedOnTss(), matchedName);
         }
-
-
     }
 
     @When("^I create CFTM checks:$")
