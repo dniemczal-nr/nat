@@ -1033,31 +1033,30 @@ public class TestDataHandler {
         createNewFile(filePath, fileName, content.toString());
     }
 
-    //do Utilsów?
-    public String getNextAlphabetLetterFromSpecifiedRange(char currentLetter, String regex) throws Exception {
-        int nextLetter = -1;
-        for (int i = 65; i < 91; i++) {
-            if ((int) currentLetter == i) {
-                for (int j = i; j < 91; j++) {
-                    if (String.valueOf((char) (j + 1)).matches(regex)) {
-                        nextLetter = j + 1;
-                        i = 91;
-                        j = 91;
-                    }
-                }
-            }
-        }
-        if (nextLetter == -1) {
-            throw new Exception("There is no next letter in specified range");
-        }
-        return String.valueOf((char) nextLetter);
-    }
-
-    public String changeLetterInSubjectIdToNextOneFromRange(String subjectId, String regex) {
+    public String changeSomeCharsInSubjectIdToMakeItDifferent(String subjectId, String regex) {
         char currentLetter = subjectId.charAt(3);
         try {
-            subjectId = replaceSubstringOfValue(subjectId, 3, 4, getNextAlphabetLetterFromSpecifiedRange(
+            subjectId = replaceSubstringOfValue(subjectId,3, 4, utils.getNextAlphabetLetterFromSpecifiedRange(
                     currentLetter, regex));
+        } catch (Exception e) {
+            if (e.getMessage().contains("no next letter in specified range")) {
+                subjectId = changeNumberInSubjectId(subjectId);
+            } else {
+                throw new RuntimeException(e);
+            }
+        }
+        return subjectId;
+    }
+
+    public String changeNumberInSubjectId(String subjectId) {
+        int currentNumber = Integer.parseInt(subjectId.substring(4, 6));
+        int nextNumber = currentNumber + 1 <= 99 ? currentNumber + 1 : -1;
+        if (nextNumber == -1) {
+            throw new RuntimeException("Next number consists of more than 2 digits");
+        }
+        try {
+            subjectId = replaceSubstringOfValue(subjectId, 4, 6, String.valueOf(
+                    nextNumber < 10 ? "0" + nextNumber : nextNumber));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -1075,9 +1074,10 @@ public class TestDataHandler {
 
             for (int i = 0; i < listOfIdsToVerify.size(); i++) {
                 String subjectIdForPotentialUpdate = listOfIdsToVerify.get(i);
+
                 while (alreadyUsedIds.contains(subjectIdForPotentialUpdate)) {
-                    subjectIdForPotentialUpdate = changeLetterInSubjectIdToNextOneFromRange(subjectIdForPotentialUpdate,
-                            "[G-W]");
+                    subjectIdForPotentialUpdate = changeSomeCharsInSubjectIdToMakeItDifferent(
+                            subjectIdForPotentialUpdate, "[G-W]");
                 }
 
                 LinkedHashMap<String, String> singleRow = getRowFromTestFile(i, EntityType.CUSTOMER,

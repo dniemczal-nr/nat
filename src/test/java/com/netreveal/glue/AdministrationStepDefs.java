@@ -79,7 +79,7 @@ public class AdministrationStepDefs {
     }
 
     @When("I choose Users configuration file {string} on Import Configuration Page")
-    public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) throws IOException {
+    public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         importConfigurationPage.chooseUsersConfigFile(usersConfigFileName);
     }
