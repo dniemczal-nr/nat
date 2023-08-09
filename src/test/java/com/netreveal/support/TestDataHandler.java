@@ -11,6 +11,7 @@ import org.xml.sax.SAXException;
 
 import java.io.*;
 
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
@@ -60,14 +61,14 @@ public class TestDataHandler {
         LinkedHashMap<String, String[]> resultMap = new LinkedHashMap<>();
         Scanner myReader = null;
         try {
-            myReader = new Scanner(file, "iso-8859-5");
+            myReader = new Scanner(file, StandardCharsets.UTF_8);
             int i = 0;
             while (myReader.hasNext()) {
                 String[] rowData = myReader.nextLine().split("\\|", -1);
                 resultMap.put(String.valueOf(i++), rowData);
             }
             return resultMap;
-        } catch (FileNotFoundException e) {
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
