@@ -78,6 +78,7 @@ public class StepDefs {
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsPage alertDetailsPage;
+    private AlertDetailsSaPepBatchPage alertDetailsSaPepBatchPage;
     private AlertDetailsWlmSepaPage alertDetailsWlmSepaPage;
     private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private AlertingSubjectsPage alertingSubjectsPage;
@@ -2258,6 +2259,14 @@ public class StepDefs {
         eimSearchSubjectsPage.fillSearchForSubject(simpleSupport.getEimSearchSubjects());
     }
 
+    @When("^I provide and submit a search criteria on EIM Search Subjects screen:$")
+    public void iProvideAndSubmitASearchCriteriaOnEimSearchSubjectsScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimSearchSubjects(dataTable.asMaps(String.class, String.class));
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.fillSearchForSubject(simpleSupport.getEimSearchSubjects());
+    }
+
     @When("^I provide and submit a search criteria on EIM Search Transactions screen:$")
     public void iProvideAndSubmitASearchCriteriaOnEimSearchTransactionsScreen(DataTable dataTable) {
         simpleSupport = new SimpleSupport();
@@ -3426,6 +3435,23 @@ public class StepDefs {
         assertThat(dbChecks).isEmpty();
     }
 
+    @Then("^I execute mass close query for alert type: \"(.*)\" and matched name: \"(.*)\":$")
+    public void iExecuteMassCloseQueryForAlertTypeAndMatchedName(String type, String matchedName) throws Exception {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        if (type.equals("CSS")) {
+            alertDetailsWlmSepaPage.openTab("Alert Management");
+            ScenarioDataContainer.getInstance().putValue(watchlistId, alertDetailsWlmSepaPage.getWatchlistIdKey());
+            Queries.executeMassCloseLowQualityCss(ScenarioDataContainer.getInstance().getValue(watchlistId),
+                    alertDetailsWlmSepaPage.getCreatedOn(), matchedName);
+        } else if (type.equals("TSS")) {
+            ScenarioDataContainer.getInstance().putValue(watchlistId, alertDetailsWlmSepaPage.getWatchlistId());
+            Queries.executeMassCloseLowQualityTss(alertDetailsWlmSepaPage.getWatchlistId(),
+                    alertDetailsWlmSepaPage.getCreatedOnTss(), matchedName);
+        }
+
+
+    }
+
     @When("^I create CFTM checks:$")
     public void iCreateCftmChecks(DataTable dataTable) throws SQLException {
         List<Map<String, String>> maps = dataTable.asMaps(String.class, String.class);
@@ -3761,6 +3787,12 @@ public class StepDefs {
     @Given("^There is an alert with \"(.*)\" ID in the database$")
     public void thereIsAnAlertWithIdInTheDatabase(String alertId) throws SQLException {
         assertThat(new Queries().isAlertWithGivenIdPresent(alertId)).isTrue();
+    }
+
+    @When("^I open last closed alert on Customers page")
+    public void iOpenLastClosedAlertOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.openLastOpenedAlert();
     }
 
     @Then("^I assert that 'About NetReveal' window is displayed and I am able to close it by clicking 'Ok'$")
@@ -6745,5 +6777,21 @@ public class StepDefs {
             throws InterruptedException {
         sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
         assertThat(sharedListManagementPage.isColumnInList(columnName, listName, folderName)).isTrue();
+    }
+
+    @Then("^I assert that latest entry in the Audit Log contains following data on CSS Batch Alert Details screen:$")
+    public void iAssertThatLatestEntryInTheAuditLogContainsFollowingDataOnCssBatchAlertDetailsScreen(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsSaPepBatchPage = AlertDetailsSaPepBatchPage.initAlertDetailsSaPepBatchPage();
+        alertDetailsSaPepBatchPage.openAuditLog();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsSaPepBatchPage
+                .getActionValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsSaPepBatchPage
+                .getFromStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsSaPepBatchPage
+                .getToStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsSaPepBatchPage
+                .getReasonValueFromLatestAuditLogEntry());
     }
 }

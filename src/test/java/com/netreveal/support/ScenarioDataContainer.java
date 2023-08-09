@@ -43,7 +43,8 @@ public class ScenarioDataContainer {
         subscribersAmount,
         reportBuilder,
         initialAlertsCount,
-        alertsSiteCount
+        alertsSiteCount,
+        watchlistId
     }
 
     public void putValue(Property property, String value) {

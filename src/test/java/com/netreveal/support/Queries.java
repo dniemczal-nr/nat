@@ -1,6 +1,10 @@
 package com.netreveal.support;
 
 import java.sql.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.sql.SQLException;
@@ -262,7 +266,7 @@ public class Queries {
     }
 
     public int getNumberOfDesiredSmbdDetections(String checkName,
-                                                String datasourceId,String eventTimestamp,
+                                                String datasourceId, String eventTimestamp,
                                                 String viewId, String checkGroup, String checkTimePeriod,
                                                 String valid) throws SQLException {
         int resultCount = 0;
@@ -609,6 +613,390 @@ public class Queries {
             String query = "UPDATE SERVER_STATES\n"
                     + " SET NEW_STATE = NEW_STATE+1\n"
                     + " WHERE TOPIC = 'WLM_PROCESSING_CACHE'";
+            stmt.executeUpdate(query);
+        }
+    }
+
+    /**
+     * @param watchlist
+     * @param date
+     * @param matchedName
+     * @throws SQLException
+     */
+    public static void executeMassCloseLowQualityTss(String watchlist, String date,
+                                                     String matchedName) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+
+            DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+            LocalDate dateTime = LocalDate.parse(date,dateTimeFormatter);
+
+            LocalDateTime startTime = dateTime.atTime(LocalTime.MIDNIGHT).minusDays(1);
+
+            String alertStart = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").format(startTime);
+
+            LocalDateTime endTime = dateTime.atTime(LocalTime.MIDNIGHT).plusDays(1);
+            String alertEnd = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").format(endTime);
+
+            String query = "DECLARE\n"
+                    + "    -- \"Parameters\"\n"
+                    + "    -- Change these two to specify alert creation timeframe\n"
+                    + "    v_alert_ts_start  TIMESTAMP := TO_TIMESTAMP('" + alertStart
+                    + "', 'yyyy-mm-dd hh24:mi:ss');\n"
+                    + "    v_alert_ts_end    TIMESTAMP := TO_TIMESTAMP('" + alertEnd
+                    + "', 'yyyy-mm-dd hh24:mi:ss');    \n"
+                    + "    -- Change this one to include a reference to the incident in the audit log comment\n"
+                    + "    -- Audit log comment: Not presented for review - matches on UID ___ and "
+                    + "name \"___\" are risk accepted (incident ___)\n"
+                    + "    v_incident_ref    VARCHAR2(50) := 'INCxxxxxxx';\n"
+                    + "\t\n"
+                    + "    -- Change the cursor query to target a list of specific matches "
+                    + "(Dow Jones UID and matched text),\n"
+                    + "    -- Each match to suppress should be represented as a query: SELECT "
+                    + "<uid> AS dj_uid, '<matched text>' AS matched_name FROM DUAL\n"
+                    + "    -- The queries should be UNION-ed together (i.e., all but the last "
+                    + "query should be followed by UNION ALL)\n"
+                    + "    CURSOR low_quality_matches IS\n"
+                    + "    SELECT " + watchlist + " AS dj_uid, '" + matchedName + "' AS matched_name FROM DUAL\n"
+                    + "    ;\n"
+                    + "\n"
+                    + "    -- Program variables\n"
+                    + "    v_wal_key                workflow_action_log.audit_sequence%TYPE;\n"
+                    + "    v_reason_matches_closed  INTEGER;\n"
+                    + "    v_reasons_closed         INTEGER;\n"
+                    + "    v_lqmatch_matches_closed INTEGER;\n"
+                    + "    v_lqmatch_reasons_closed INTEGER;\n"
+                    + "    lq_match                 low_quality_matches%ROWTYPE;\n"
+                    + "BEGIN\n"
+                    + "    -- Lock key generator\n"
+                    + "    UPDATE unique_keys\n"
+                    + "    SET next_id = next_id + 0\n"
+                    + "    WHERE  table_name = 'WORKFLOW_ACTION_LOG'\n"
+                    + "    RETURNING next_id INTO v_wal_key\n"
+                    + "    ;\n"
+                    + " \n"
+                    + "    OPEN low_quality_matches;\n"
+                    + "    LOOP\n"
+                    + "        FETCH low_quality_matches INTO lq_match;\n"
+                    + "        EXIT WHEN low_quality_matches%NOTFOUND;\n"
+                    + "\n"
+                    + "        v_lqmatch_matches_closed := 0;\n"
+                    + "        v_lqmatch_reasons_closed := 0;\n"
+                    + "    \n"
+                    + "        -- Iterate over all reasons generated for the specified DJ UID\n"
+                    + "        FOR rsn IN ( SELECT ah.alert_identifier\n"
+                    + "                          , ah.alert_key\n"
+                    + "                          , ar.alert_reason_key\n"
+                    + "                     FROM   alert_header ah\n"
+                    + "                            INNER JOIN alert_reasons ar\n"
+                    + "                                    ON ah.alert_key = ar.alert_key\n"
+                    + "                     WHERE  ah.ww_status_code = 'S_WLM_NORD_001' -- L1 New (TSS)\n"
+                    + "                       AND  ah.ww_creation_timestamp BETWEEN v_alert_ts_start AND "
+                    + "v_alert_ts_end\n"
+                    + "                       AND  ar.reason_raised_on_ref_id = TO_CHAR(lq_match.dj_uid)\n"
+                    + "                       AND  ar.reason_raised_on_list_id = ( SELECT id\n"
+                    + "                                                            FROM   list_definition\n"
+                    + "                                                            WHERE  list_definition_name "
+                    + "= 'FACTIVA PFA'\n"
+                    + "                                                              AND  is_deleted = 0\n"
+                    + "                                                          )\n"
+                    + "                     ORDER BY ah.alert_identifier\n"
+                    + "                            , ar.alert_reason_key\n"
+                    + "                   )\n"
+                    + "        LOOP\n"
+                    + "            -- Temporarily set exclusion flag to X so subsequent statements can identify them\n"
+                    + "            UPDATE alert_reason_data_wlm ardw\n"
+                    + "            SET    exclusion_flag = 'X'\n"
+                    + "            WHERE  ardw.alert_reason_key = rsn.alert_reason_key\n"
+                    + "              AND  ardw.exclusion_flag = 'N'                                "
+                    + "-- Skip anything already excluded (i.e., deduplicated)\n"
+                    + "              AND  UPPER(ardw.match_data) = UPPER(lq_match.matched_name)\n"
+                    + "            ;\n"
+                    + "    \n"
+                    + "            INSERT INTO workflow_action_log ( workflow_workitem_id, entity_name,"
+                    + " entity_key, entity_key_num, audit_sequence, workflow_action_id\n"
+                    + "                                            , workflow_reason_id, fromstatus_id, "
+                    + "tostatus_id, userid, logtimestamp, comment_text, assigned_to_id\n"
+                    + "                                            , assigned_to_groupid, assigned_by_id, "
+                    + "from_status_timestamp )\n"
+                    + "            SELECT ( SELECT id\n"
+                    + "                     FROM   workflow_workitem\n"
+                    + "                     WHERE  entity_name = ah.ww_entity_name\n"
+                    + "                       AND  entity_key_num = ah.alert_key\n"
+                    + "                   ) ww_id\n"
+                    + "                 , ah.ww_entity_name\n"
+                    + "                 , TO_CHAR(ah.alert_key)\n"
+                    + "                 , ah.alert_key\n"
+                    + "                 , v_wal_key + ROWNUM - 1\n"
+                    + "                 , ( SELECT id FROM workflow_actions wa WHERE code = 'A_WLM_NORD_700' )\n"
+                    + "                 , ( SELECT id FROM workflow_action_reasons WHERE code = 'R_WLM_NORD_997' )\n"
+                    + "                 , ah.ww_status_id\n"
+                    + "                 , ah.ww_status_id\n"
+                    + "                 , 0\n"
+                    + "                 , CURRENT_TIMESTAMP\n"
+                    + "                 , 'Not presented for review - matches on UID ' || lq_match.dj_uid || "
+                    + "' and name \"' || lq_match.matched_name || '\" are risk accepted "
+                    + "(incident ' || v_incident_ref || ')' \n"
+                    + "                 , ah.ww_assigned_to\n"
+                    + "                 , NULL\n"
+                    + "                 , ah.ww_assigned_by\n"
+                    + "                 , CURRENT_TIMESTAMP\n"
+                    + "            FROM   alert_reasons ar\n"
+                    + "                   INNER JOIN alert_reason_data_wlm ardw\n"
+                    + "                           ON ardw.alert_reason_key = ar.alert_reason_key\n"
+                    + "                   INNER JOIN alert_header ah\n"
+                    + "                           ON ah.alert_key = ar.alert_key\n"
+                    + "            WHERE  ardw.exclusion_flag = 'X'\n"
+                    + "              AND  ardw.alert_reason_key = rsn.alert_reason_key\n"
+                    + "            ;\n"
+                    + "    \n"
+                    + "            v_reason_matches_closed := SQL%ROWCOUNT;\n"
+                    + "            v_wal_key := v_wal_key + v_reason_matches_closed;\n"
+                    + "            v_lqmatch_matches_closed := v_lqmatch_matches_closed + v_reason_matches_closed;\n"
+                    + "    \n"
+                    + "            -- Update exclusion flag to correct value\n"
+                    + "            UPDATE alert_reason_data_wlm ardw\n"
+                    + "            SET    exclusion_flag = 'Y'\n"
+                    + "            WHERE  ardw.alert_reason_key = rsn.alert_reason_key\n"
+                    + "              AND  ardw.exclusion_flag = 'X'\n"
+                    + "            ;\n"
+                    + "    \n"
+                    + "            -- Set outcome for reason if all matches closed\n"
+                    + "            UPDATE alert_reasons ar\n"
+                    + "            SET    reason_excluded_flag = 'Y'\n"
+                    + "                 , reason_outcome_id = 'R_WLM_NORD_997'\n"
+                    + "                 , reason_outcome_desc = 'Not presented for review'\n"
+                    + "            WHERE  ar.reason_excluded_flag = 'N'\n"
+                    + "              AND  ar.alert_reason_key = rsn.alert_reason_key\n"
+                    + "              AND  NOT EXISTS ( SELECT 1\n"
+                    + "                                FROM   alert_reason_data_wlm ardw\n"
+                    + "                                WHERE  ardw.alert_reason_key = ar.alert_reason_key\n"
+                    + "                                  AND  ardw.exclusion_flag = 'N'\n"
+                    + "                              )\n"
+                    + "            ;\n"
+                    + "            v_reasons_closed := SQL%ROWCOUNT;\n"
+                    + "--            IF v_reasons_closed THEN\n"
+                    + "--                DBMS_OUTPUT.PUT_LINE('Alert ' || rsn.alert_identifier || ', reason ' |"
+                    + "| rsn.alert_reason_key || ': closed ' || v_reason_matches_closed |"
+                    + "| ' matches, but more matches remain => not suppressing reason.');\n"
+                    + "--            ELSE\n"
+                    + "--                DBMS_OUTPUT.PUT_LINE('Alert ' || rsn.alert_identifier || ', reason ' |"
+                    + "| rsn.alert_reason_key || ': closed ' || v_reason_matches_closed |"
+                    + "| ' matches, no more matches remain => suppressing reason.');\n"
+                    + "--            END IF;\n"
+                    + "            v_lqmatch_reasons_closed := v_lqmatch_reasons_closed + v_reasons_closed;\n"
+                    + "        END LOOP;\n"
+                    + "\n"
+                    + "        DBMS_OUTPUT.PUT_LINE('Match on UID  ' || lq_match.dj_uid || ' and name \"' |"
+                    + "| lq_match.matched_name || '\": closed ' || v_lqmatch_matches_closed || ' matches and ' |"
+                    + "| v_lqmatch_reasons_closed || ' reasons.');\n"
+                    + "    END LOOP;\n"
+                    + "\n"
+                    + "    CLOSE low_quality_matches;\n"
+                    + "    \n"
+                    + "    -- Update key generator\n"
+                    + "    UPDATE unique_keys\n"
+                    + "    SET next_id = v_wal_key\n"
+                    + "    WHERE  table_name = 'WORKFLOW_ACTION_LOG'\n"
+                    + "    ;\n"
+                    + "                  \n"
+                    + "END;\n";
+            stmt.executeUpdate(query);
+        }
+    }
+
+    /**
+     * @param watchlist
+     * @param date
+     * @param matchedName
+     * @throws SQLException
+     */
+    public static void executeMassCloseLowQualityCss(String watchlist, String date,
+                                                     String matchedName) throws SQLException {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            Statement stmt = connection.createStatement();
+
+            DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            LocalDate dateTime = LocalDate.parse(date,dateTimeFormatter);
+
+            LocalDateTime startTime = dateTime.atTime(LocalTime.MIDNIGHT).minusDays(1);
+
+            String alertStart = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").format(startTime);
+
+            LocalDateTime endTime = dateTime.atTime(LocalTime.MIDNIGHT).plusDays(1);
+            String alertEnd = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").format(endTime);
+
+            String query =
+                    "DECLARE\n"
+                            +  "    -- \"Parameters\"\n"
+                            +  "    -- Change these two to specify alert creation timeframe\n"
+                            +  "    v_alert_ts_start  TIMESTAMP := TO_TIMESTAMP('" + alertStart
+                            + "', 'yyyy-mm-dd hh24:mi:ss');\n"
+                            +  "    v_alert_ts_end    TIMESTAMP := TO_TIMESTAMP('" + alertEnd
+                            + "', 'yyyy-mm-dd hh24:mi:ss');    \n"
+                            +  "    -- Change this one to include a reference to the incident in "
+                            + "the audit log comment\n"
+                            +  "    -- Audit log comment: Not presented for review - matches on UID ___ and "
+                            + "name \"___\" are risk accepted (incident ___)\n"
+                            +  "    v_incident_ref    VARCHAR2(50) := 'INCxxxxxxx';\n"
+                            +  "\t\n"
+                            +  "    -- Change the cursor query to target a list of specific matches "
+                            + "(Dow Jones UID and matched text),\n"
+                            +  "    -- Each match to suppress should be represented as a query: SELECT <uid> "
+                            + "AS dj_uid, '<matched text>' AS matched_name FROM DUAL\n"
+                            +  "    -- The queries should be UNION-ed together (i.e., all but the last query "
+                            + "should be followed by UNION ALL)\n"
+                            +  "    CURSOR low_quality_matches IS\n"
+                            +  "    SELECT " + watchlist + " AS dj_uid, '" + matchedName
+                            + "' AS matched_name FROM DUAL\n"
+                            +  "    ;\n"
+                            +  "\n"
+                            +  "    -- Program variables\n"
+                            +  "    v_wal_key                workflow_action_log.audit_sequence%TYPE;\n"
+                            +  "    v_reason_matches_closed  INTEGER;\n"
+                            +  "    v_reasons_closed         INTEGER;\n"
+                            +  "    v_lqmatch_matches_closed INTEGER;\n"
+                            +  "    v_lqmatch_reasons_closed INTEGER;\n"
+                            +  "    lq_match                 low_quality_matches%ROWTYPE;\n"
+                            +  "BEGIN\n"
+                            +  "    -- Lock key generator\n"
+                            +  "    UPDATE unique_keys\n"
+                            +  "    SET next_id = next_id + 0\n"
+                            +  "    WHERE  table_name = 'WORKFLOW_ACTION_LOG'\n"
+                            +  "    RETURNING next_id INTO v_wal_key\n"
+                            +  "    ;\n"
+                            +  " \n"
+                            +  "    OPEN low_quality_matches;\n"
+                            +  "    LOOP\n"
+                            +  "        FETCH low_quality_matches INTO lq_match;\n"
+                            +  "        EXIT WHEN low_quality_matches%NOTFOUND;\n"
+                            +  "\n"
+                            +  "        v_lqmatch_matches_closed := 0;\n"
+                            +  "        v_lqmatch_reasons_closed := 0;\n"
+                            +  "    \n"
+                            +  "        -- Iterate over all reasons generated for the specified DJ UID\n"
+                            +  "        FOR rsn IN ( SELECT ah.alert_identifier\n"
+                            +  "                          , ah.alert_key\n"
+                            +  "                          , ar.alert_reason_key\n"
+                            +  "                     FROM   alert_header ah\n"
+                            +  "                            INNER JOIN alert_reasons ar\n"
+                            +  "                                    ON ah.alert_key = ar.alert_key\n"
+                            +  "                     WHERE  ah.ww_status_code = 'S_WLM_NORD_026' -- L1 New (CSS)\n"
+                            +  "                       AND  ah.ww_creation_timestamp BETWEEN v_alert_ts_start AND "
+                            + "v_alert_ts_end\n"
+                            +  "                       AND  ar.reason_raised_on_ref_id = TO_CHAR(lq_match.dj_uid)\n"
+                            +  "                       AND  ar.reason_raised_on_list_id = ( SELECT id\n"
+                            +  "                                                            FROM   list_definition\n"
+                            +  "                                                            WHERE  "
+                            + "list_definition_name = 'FACTIVA PFA'\n"
+                            +  "                                                              AND  is_deleted = 0\n"
+                            +  "                                                          )\n"
+                            +  "                     ORDER BY ah.alert_identifier\n"
+                            +  "                            , ar.alert_reason_key\n"
+                            +  "                   )\n"
+                            +  "        LOOP\n"
+                            +  "            -- Temporarily set exclusion flag to X so subsequent statements "
+                            +  "can identify them\n"
+                            +  "            UPDATE alert_reason_data_wlm ardw\n"
+                            +  "            SET    exclusion_flag = 'X'\n"
+                            +  "            WHERE  ardw.alert_reason_key = rsn.alert_reason_key\n"
+                            +  "              AND  ardw.exclusion_flag = 'N'                                "
+                            +  "-- Skip anything already excluded (i.e., deduplicated)\n"
+                            +  "              AND  UPPER(ardw.match_data) = UPPER(lq_match.matched_name)\n"
+                            +  "            ;\n"
+                            +  "    \n"
+                            +  "            INSERT INTO workflow_action_log ( workflow_workitem_id, entity_name, "
+                            +  "entity_key, entity_key_num, audit_sequence, workflow_action_id\n"
+                            +  "                                            , workflow_reason_id, fromstatus_id, "
+                            + "tostatus_id, userid, logtimestamp, comment_text, assigned_to_id\n"
+                            +  "                                            , assigned_to_groupid, assigned_by_id, "
+                            +  "from_status_timestamp )\n"
+                            +  "            SELECT ( SELECT id\n"
+                            +  "                     FROM   workflow_workitem\n"
+                            +  "                     WHERE  entity_name = ah.ww_entity_name\n"
+                            +  "                       AND  entity_key_num = ah.alert_key\n"
+                            +  "                   ) ww_id\n"
+                            +  "                 , ah.ww_entity_name\n"
+                            +  "                 , TO_CHAR(ah.alert_key)\n"
+                            +  "                 , ah.alert_key\n"
+                            +  "                 , v_wal_key + ROWNUM - 1\n"
+                            +  "                 , ( SELECT id FROM workflow_actions wa WHERE code "
+                            + "= 'A_WLM_NORD_703' )\n"
+                            +  "                 , ( SELECT id FROM workflow_action_reasons WHERE code "
+                            + "= 'R_WLM_NORD_997' )\n"
+                            +  "                 , ah.ww_status_id\n"
+                            +  "                 , ah.ww_status_id\n"
+                            +  "                 , 0\n"
+                            +  "                 , CURRENT_TIMESTAMP\n"
+                            +  "                 , 'Not presented for review - matches on UID ' || lq_match.dj_uid |"
+                            + "| ' and name \"' || lq_match.matched_name || '\" are risk accepted (incident ' |"
+                            + "| v_incident_ref || ')' \n"
+                            +  "                 , ah.ww_assigned_to\n"
+                            +  "                 , NULL\n"
+                            +  "                 , ah.ww_assigned_by\n"
+                            +  "                 , CURRENT_TIMESTAMP\n"
+                            +  "            FROM   alert_reasons ar\n"
+                            +  "                   INNER JOIN alert_reason_data_wlm ardw\n"
+                            +  "                           ON ardw.alert_reason_key = ar.alert_reason_key\n"
+                            +  "                   INNER JOIN alert_header ah\n"
+                            +  "                           ON ah.alert_key = ar.alert_key\n"
+                            +  "            WHERE  ardw.exclusion_flag = 'X'\n"
+                            +  "              AND  ardw.alert_reason_key = rsn.alert_reason_key\n"
+                            +  "            ;\n"
+                            +  "    \n"
+                            +  "            v_reason_matches_closed := SQL%ROWCOUNT;\n"
+                            +  "            v_wal_key := v_wal_key + v_reason_matches_closed;\n"
+                            +  "            v_lqmatch_matches_closed := v_lqmatch_matches_closed + "
+                            + "v_reason_matches_closed;\n"
+                            +  "    \n"
+                            +  "            -- Update exclusion flag to correct value\n"
+                            +  "            UPDATE alert_reason_data_wlm ardw\n"
+                            +  "            SET    exclusion_flag = 'Y'\n"
+                            +  "            WHERE  ardw.alert_reason_key = rsn.alert_reason_key\n"
+                            +  "              AND  ardw.exclusion_flag = 'X'\n"
+                            +  "            ;\n"
+                            +  "    \n"
+                            +  "            -- Set outcome for reason if all matches closed\n"
+                            +  "            UPDATE alert_reasons ar\n"
+                            +  "            SET    reason_excluded_flag = 'Y'\n"
+                            +  "                 , reason_outcome_id = 'R_WLM_NORD_997'\n"
+                            +  "                 , reason_outcome_desc = 'Not presented for review'\n"
+                            +  "            WHERE  ar.reason_excluded_flag = 'N'\n"
+                            +  "              AND  ar.alert_reason_key = rsn.alert_reason_key\n"
+                            +  "              AND  NOT EXISTS ( SELECT 1\n"
+                            +  "                                FROM   alert_reason_data_wlm ardw\n"
+                            +  "                                WHERE  ardw.alert_reason_key = ar.alert_reason_key\n"
+                            +  "                                  AND  ardw.exclusion_flag = 'N'\n"
+                            +  "                              )\n"
+                            +  "            ;\n"
+                            +  "            v_reasons_closed := SQL%ROWCOUNT;\n"
+                            +  "--            IF v_reasons_closed THEN\n"
+                            +  "--                DBMS_OUTPUT.PUT_LINE('Alert ' || rsn.alert_identifier |"
+                            + "| ', reason ' || rsn.alert_reason_key || ': closed ' || v_reason_matches_closed |"
+                            + "| ' matches, but more matches remain => not suppressing reason.');\n"
+                            +  "--            ELSE\n"
+                            +  "--                DBMS_OUTPUT.PUT_LINE('Alert ' || rsn.alert_identifier |"
+                            + "| ', reason ' || rsn.alert_reason_key || ': closed ' || v_reason_matches_closed |"
+                            + "| ' matches, no more matches remain => suppressing reason.');\n"
+                            +  "--            END IF;\n"
+                            +  "            v_lqmatch_reasons_closed := v_lqmatch_reasons_closed + v_reasons_closed;\n"
+                            +  "        END LOOP;\n"
+                            +  "\n"
+                            +  "        DBMS_OUTPUT.PUT_LINE('Match on UID  ' || lq_match.dj_uid || ' and name \"' |"
+                            + "| lq_match.matched_name || '\": closed ' || v_lqmatch_matches_closed |"
+                            + "| ' matches and ' |"
+                            + "| v_lqmatch_reasons_closed || ' reasons.');\n"
+                            +  "    END LOOP;\n"
+                            +  "\n"
+                            +  "    CLOSE low_quality_matches;\n"
+                            +  "    \n"
+                            +  "    -- Update key generator\n"
+                            +  "    UPDATE unique_keys\n"
+                            +  "    SET next_id = v_wal_key\n"
+                            +  "    WHERE  table_name = 'WORKFLOW_ACTION_LOG'\n"
+                            +  "    ;\n"
+                            +  "\n"
+                            +  "END;\n";
             stmt.executeUpdate(query);
         }
     }
