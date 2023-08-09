@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsNotification
 @All
-@Smoke_Tests
 @GEN_180_SendNotification
 
 Feature:  Permissions - 180 - Notifications - Send

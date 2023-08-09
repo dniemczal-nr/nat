@@ -3,7 +3,6 @@
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@Smoke_Tests
 @PRO_102_WLM_External_Watchlists_DowJones
 @BHFSGEP-1448
 @screenshot
