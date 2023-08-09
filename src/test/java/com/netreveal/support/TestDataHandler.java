@@ -685,7 +685,7 @@ public class TestDataHandler {
             List<String> currentCheckNameList = new ArrayList<>();
             message = new StringBuilder("\n --- Subject ID: \"" + currentSubjectId
                     + "\" - checking the associated BATCH alert ---");
-            finalMessage.append("\n").append(message).append("\n");
+            finalMessage.append("\n---\n---\n").append(message).append("\n");
             logger.info(message.toString());
 
             if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
@@ -831,7 +831,7 @@ public class TestDataHandler {
 
             message = new StringBuilder(" --- Subject ID: \"" + currentSubjectId
                     + "\" - checking the associated RT alert ---");
-            finalMessage.append("\n").append(message).append("\n");
+            finalMessage.append("\n---\n---\n").append(message).append("\n");
             logger.info(message.toString());
 
             if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
