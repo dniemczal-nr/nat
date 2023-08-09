@@ -908,7 +908,6 @@ public class TestDataHandler {
         return result;
     }
 
-
     //ZICGEP-664
     public boolean isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();

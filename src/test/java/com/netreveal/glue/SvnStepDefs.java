@@ -16,12 +16,6 @@ public class SvnStepDefs {
     public void iGetTestUsersXmlFileFromSvnAndPutItOnLocalMachineToUseItInNextSteps() {
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnTestUsersDirectory(), "test_data-users.xml",
                 Config.getUsersTestFilesFolderPath());
-        svnClient.putFileOnSvnRepositoryReplacingIfExists("http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-                        + "zurich_ic__zurich_90/testData/automationTestsWorkspace", "test2.txt",
-                "./testFiles/test.txt", "putFileTest");
-
-        svnClient.deleteFileFromSvnRepository("http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-                + "zurich_ic__zurich_90/testData/automationTestsWorkspace", "test.xml", "delete");
     }
 
     @When("I get Real Time messages file {string} from SVN and put it locally")
