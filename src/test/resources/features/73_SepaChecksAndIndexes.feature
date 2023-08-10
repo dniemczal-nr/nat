@@ -735,7 +735,7 @@ Feature: 73 SEPA Checks and Indexes
     @Sanity73-3
     Examples:
       | Message Id                                     | Check                                                                         | Index                     |
-      | 105-CrdtrNm-tss_l_sanc_ind_alias#p4            | Creditor Scheme Name against Local Sanctions Individual Name                  | tss_l_sanc_ind_name_low   |
+      | 105-CrdtrNm-tss_l_sanc_ind_alias#p4            | Original Creditor Scheme Name against Local Sanctions Individual Name                 | tss_l_sanc_ind_name_low   |
       | 108-RtrnRsnAddInf-tss_l_sanc_ind_alias_fiil#p4 | Return Reason Additional Information against Global Sanctions Individual Name | tss_g_sanc_ind_alias_low  |
       | 122-CrdtrAddrssLn-tss_l_sanc_ind_alias_fwl#p4  | Remittance Additional Information against Local Sanctions Individual Name     | tss_l_sanc_ind_alias_high |
       | 175-CrdtrNm-tss_l_sanc_ind_maiden#p4           | Creditor Name against Local Sanctions Individual Name                         | tss_l_sanc_ind_maiden_low |
