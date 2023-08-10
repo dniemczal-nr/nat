@@ -22,7 +22,8 @@ Feature: Permissions - 022 - Alert - Link Account To Current Alert
       | field           | value                     |
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
-      | Type/Sub-Type   | AML                       |
+      | Type/Sub-Type   | AML - Suspicious Activity |
+    And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I am on Main Menu

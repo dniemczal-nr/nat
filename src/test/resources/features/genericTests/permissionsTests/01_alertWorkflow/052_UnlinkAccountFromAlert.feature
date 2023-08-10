@@ -5,7 +5,7 @@
 @All
 @OOTB_EIM
 @GEN_052_UnlinkAccountFromAlert
-@WIP
+
 Feature: Permissions - 052 - Alert - Unlink Account from Alert
 
   Background:
