@@ -777,7 +777,7 @@ public class TestDataHandler {
                     } else {
                         message = new StringBuilder("  >>> BAD NEWS >>> There is more than one DB entry that meets "
                                 + "preconditions for the alert associated with the SubjectId. Further verification of "
-                                + "the alert aborted.\n(The SQL query below returned to much entries for "
+                                + "the alert aborted.\n(The SQL query below returned too much entries for "
                                 + "the SubjectId)\n" + scenarioDataContainer.getValue("justUsedSqlQuery"));
                         logger.error(message.toString());
                         finalMessage.append(message).append("\n");
@@ -921,8 +921,8 @@ public class TestDataHandler {
                     } else {
                         message = new StringBuilder("  >>> BAD NEWS >>> There is more than one DB entry that meets "
                                 + "preconditions for the alert associated with the SubjectId. Further verification of "
-                                + "the alert aborted.\n(The SQL query below returned to much entries for the SubjectId)"
-                                + "\n" + scenarioDataContainer.getValue("justUsedSqlQuery"));
+                                + "the alert aborted.\n(The SQL query below returned too much entries for the )"
+                                + "SubjectId\n" + scenarioDataContainer.getValue("justUsedSqlQuery"));
                         logger.error(message.toString());
                         finalMessage.append(message).append("\n");
                         verificationResult = false;
