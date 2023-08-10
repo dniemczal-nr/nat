@@ -1076,7 +1076,7 @@ public class TestDataHandler {
 
                 while (alreadyUsedIds.contains(subjectIdForPotentialUpdate)) {
                     subjectIdForPotentialUpdate = changeSomeCharsInSubjectIdToMakeItDifferent(
-                            subjectIdForPotentialUpdate, "[G-W]");
+                            subjectIdForPotentialUpdate, "[B-Z]");
                 }
 
                 LinkedHashMap<String, String> singleRow = getRowFromTestFile(i, EntityType.CUSTOMER,
