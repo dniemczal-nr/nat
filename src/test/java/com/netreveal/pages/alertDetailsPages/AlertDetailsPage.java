@@ -5,6 +5,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -578,6 +579,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 break;
             case "Mahamed Al-Sahaf":
             case "Mohamed Il-Sahaf":
+                wait.until(ExpectedConditions.elementToBeClickable(exclusionImgElement));
                 waits.waitForElementToBeClickableAndClick(exclusionImgElement);
                 waits.waitForElementVisibility(matchListExclusionTable);
 
@@ -589,6 +591,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 exclusionPopUpList5.getText().equals("Y");
                 break;
             case "Mishan Rakin Thamin Al-Jaburi":
+                wait.until(ExpectedConditions.elementToBeClickable(exclusionImgElement));
                 waits.waitForElementToBeClickableAndClick(exclusionImgElement);
                 waits.waitForElementVisibility(matchListExclusionTable);
 

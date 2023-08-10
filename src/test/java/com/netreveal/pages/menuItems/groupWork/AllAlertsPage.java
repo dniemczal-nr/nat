@@ -8,6 +8,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
@@ -1014,8 +1015,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     }
 
     public void switchToCssWatchlistManagerView() {
-        String view = viewScreenType.getText();
-        if (!view.equals("View:CSS Watchlist Manager")) {
+        wait.until(ExpectedConditions.elementToBeClickable(By
+                .xpath("//span[contains(@id, 'Item_ContextSwitch_Alert0')]")));
+        if (!viewScreenType.getText().equals("View:CSS Watchlist Manager")) {
             driver.manage().timeouts().implicitlyWait(2, TimeUnit.SECONDS);
             waits.waitForElementToBeClickableAndClick(viewMenuClickPoint);
             waits.waitForElementToBeClickableAndClick(cssWatchlistManager);
