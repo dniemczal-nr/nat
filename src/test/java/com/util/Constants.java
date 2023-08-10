@@ -66,4 +66,5 @@ public class Constants {
     public static final String sUsersTestFilesFolderPath = "./testFiles/users";
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
     public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
+    public static final String sSqlQueriesFolderPath = "./testFiles/sqlQueries";
 }

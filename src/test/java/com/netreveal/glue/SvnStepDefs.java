@@ -24,8 +24,8 @@ public class SvnStepDefs {
                 Config.getRealTimeMessagesFolderPath());
     }
 
-    @When("I get CUSTOMERS file {string} from SVN and put it locally")
-    public void iGetCustomersFileFromSvnAndPutItLocally(String fileName) {
+    @When("I get file {string} from SVN CUSTOMERS directory and put it locally")
+    public void iGetFileFromSvnCustomersDirectoryAndPutItLocally(String fileName) {
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnCustomersFileDirectory(), fileName,
                 Config.getCustomerTestFilesPath());
     }
@@ -55,7 +55,7 @@ public class SvnStepDefs {
     public void iGetFileFromSvnAutomationTestWorkspaceFolderAndPutItLocally(String fileName, String destination) {
         String destinationPath = "";
         switch (destination) {
-            case "CUSTOMERS test files folder":
+            case "CUSTOMERS test files":
                 destinationPath = Config.getCustomerTestFilesPath();
                 break;
             default:
@@ -65,11 +65,36 @@ public class SvnStepDefs {
                 destinationPath);
     }
 
+    @When("I get file {string} from SVN {string} folder and put it locally in {string}")
+    public void iGetFileFromSvnAutomationTestWorkspaceFolderAndPutItLocally(String fileName, String svnSource,
+                                                                            String destination) {
+        String sourceSvnDirectory = "";
+        String destinationPath = "";
+        switch (svnSource) {
+            case "CUSTOMERS test files":
+                sourceSvnDirectory = Config.getSvnCustomersFileDirectory();
+                break;
+            default:
+                sourceSvnDirectory = Config.getSvnAutomationTestsWorkspaceDirectory();
+        }
+        switch (destination) {
+            case "CUSTOMERS test files":
+                destinationPath = Config.getCustomerTestFilesPath();
+                break;
+            case "SQL queries":
+                destinationPath = Config.getSqlQueriesFolderPath();
+                break;
+            default:
+                destinationPath = Config.getTestDataFolderPath();
+        }
+        svnClient.getFileFromSvnRepositoryAndStoreItLocally(sourceSvnDirectory, fileName, destinationPath);
+    }
+
     @When("I put file {string} from {string} to SVN automationTestsWorkspace folder")
     public void iPutFileFromToSvnAutomationTestWorkspaceFolder(String fileName, String source) {
         String sourcePath = "";
         switch (source) {
-            case "CUSTOMERS test files folder":
+            case "CUSTOMERS test files":
                 sourcePath = Config.getCustomerTestFilesPath();
                 break;
             default:
