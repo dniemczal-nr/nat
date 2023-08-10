@@ -76,10 +76,10 @@ Feature: 13 Generate an AML alert on Nordea's SMBD configuration
     When I click on view hyperlink in Contributing Transactions column next to detection details on AML Alert Details screen
     Then I assert that the Contributing Transactions section gets populated with transactions on AML Alert Details screen:
       | Transaction ID                | Linked As | Unlink |
-      | 535-TX20161009000000-CB04-1.1 | Automatic |        |
+      | 535-TX20161004000000-CB04-1.1 | Automatic |        |
     When I click on Link transactions to current alert icon on AML Alert Details screen
     Then I assert that the transaction is described by initial values on AML Alert Details screen
       | Transaction ID                | Linked As | Unlink |
-      | 535-TX20161009000000-CB04-1.1 | Automatic |        |
+      | 535-TX20161004000000-CB04-1.1 | Automatic |        |
     And I am on Main Menu
     And I log out
