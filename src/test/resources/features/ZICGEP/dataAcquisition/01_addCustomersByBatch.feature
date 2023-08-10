@@ -76,6 +76,7 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I get file "CUSTOMERS_LUX_YYYYMMDD.txt" from SVN CUSTOMERS directory and put it locally
     And I copy file "CUSTOMERS_LUX_YYYYMMDD.txt", name it using stored endofday date and remember it
     And I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file
+    And I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process
     And I add "_OLD" suffix to file with remembered name in Done folder if exists
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
     And I put file "lastCustomersPutDate.txt" from "CUSTOMERS test files" to SVN automationTestsWorkspace folder
