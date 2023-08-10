@@ -6865,4 +6865,41 @@ public class StepDefs {
         assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsSaPepBatchPage
                 .getReasonValueFromLatestAuditLogEntry());
     }
+
+    @Then("^I assert that Audit log contains latest action, before and after statuses on Alert Details Page:$")
+    public void iAssertThatAuditLogContainsLatestFollowingActionBeforeAndAfterStatusesOnAlertDetailsPage(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsWlmSepaPage
+                .getActionValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsWlmSepaPage
+                .getFromStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
+                .getToStatusValueFromLatestAuditLogEntry());
+    }
+
+    @When("^I search for alert with \"(.*)\" on All Alerts Page$")
+    public void iSearchForAlertWithOnAllAlertsPage(String customerName) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchCssAlertWithCustomerName(customerName);
+    }
+
+    @Then("^I assert that Customer Unique Id is matching the \"(.*)\" on the Alert Details Page$")
+    public void iAssertThatCustomerUniqueIdIsMatchingTheExpectedIdOnTheAlertDetailsPage(String expectedId) {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.presentExpectedIdEquals(expectedId)).isTrue();
+    }
+
+    @Then("^I assert that match exclusion flags are correct for customer on Alert Details Page$")
+    public void iAssertThatMatchExclusionFlagsAreCorrectForCustomerOnAlertDetailsPage() {
+        alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
+        assertThat(alertDetailsPage.excludedFlagIs()).isTrue();
+    }
+
+    @Then("^I search for alert with \"(.*)\" on All Alert Page$")
+    public void iSearchForAlertWithIdOnAllAlertPage(String customerId) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.searchCssAlertWithCustomerId(customerId);
+    }
 }
