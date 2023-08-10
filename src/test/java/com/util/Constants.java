@@ -31,7 +31,7 @@ public class Constants {
     public static final String sSvnTestUsersDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/TestUsers/";
     public static final String sSvnRealTimeTestMessagesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
-            + "zurich_ic__zurich_90/testData/QA/WLM/DetectionSystemTest/";
+            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329/";
     public static final String sSvnCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329/";
     public static final String sSvnOrgUnitsSqlFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
@@ -66,4 +66,5 @@ public class Constants {
     public static final String sUsersTestFilesFolderPath = "./testFiles/users";
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
     public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
+    public static final String sSqlQueriesFolderPath = "./testFiles/sqlQueries";
 }

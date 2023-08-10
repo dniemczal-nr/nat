@@ -94,6 +94,10 @@ public class Config {
         return sCustomerTestFilesPath;
     }
 
+    public static String getSqlQueriesFolderPath() {
+        return sSqlQueriesFolderPath;
+    }
+
     public static String getTestDataFolderPath() {
         return sTestDataFolderPath;
     }

@@ -13,7 +13,6 @@ import com.util.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-import java.io.IOException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -23,7 +22,7 @@ public class AdministrationStepDefs {
 
     private GroupsPage groupsPage;
     private CommonNetRevealPage commonNetRevealPage;
-    private Utils utils = new Utils();
+    private Utils utils = Utils.getInstance();
     private TestDataHandler testDataHandler = new TestDataHandler();
     private MainMenuPage mainMenuPage;
     private UsersPage usersPage;
@@ -79,7 +78,7 @@ public class AdministrationStepDefs {
     }
 
     @When("I choose Users configuration file {string} on Import Configuration Page")
-    public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) throws IOException {
+    public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         importConfigurationPage.chooseUsersConfigFile(usersConfigFileName);
     }

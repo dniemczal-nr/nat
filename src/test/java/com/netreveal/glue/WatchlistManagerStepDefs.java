@@ -18,7 +18,7 @@ public class WatchlistManagerStepDefs {
     private AdHocLookupPage adHocLookupPage;
     private ModelRepositoryPage modelRepositoryPage;
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    private Utils utils = new Utils();
+    private Utils utils = Utils.getInstance();
 
     @When("^I change Data Source to \"(.*)\" on Ad Hoc Lookup Page$")
     public void iChangeDataSourceToOnAdHocLookupPage(String dataSource) {

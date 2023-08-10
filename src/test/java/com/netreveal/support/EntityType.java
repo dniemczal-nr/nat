@@ -8,7 +8,7 @@ public enum EntityType {
     ACCOUNT("", "", "", ""),
     CARD("", "", "", ""),
     DOCUMENT("", "", "", ""),
-    CUSTOMER(Config.getCustomerTestFilesPath(), "CUSTOMERS_00000000.txt",
+    CUSTOMER(Config.getCustomerTestFilesPath(), "DEFAULT_CUSTOMERS_00000000.txt",
             Config.getCustomerTestFilesPath() + "/filespec_CUSTOMERS.xml", "CustomerSourceUniqueId");
 
     private String defaultTestFilesPath;

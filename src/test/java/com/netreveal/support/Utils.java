@@ -43,6 +43,14 @@ public class Utils extends BasePage<Utils> {
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
     private Properties locatorProperties = new Properties();
     private Properties configurationProperties = new Properties();
+    private static Utils instance;
+
+    public static Utils getInstance() {
+        if (instance == null) {
+            instance = new Utils();
+        }
+        return instance;
+    }
 
     public Utils() {
         String appVersion = System.getProperty("appVersion");
@@ -624,5 +632,24 @@ public class Utils extends BasePage<Utils> {
             }
         }
         return content.toString();
+    }
+
+    public String getNextAlphabetLetterFromSpecifiedRange(char currentLetter, String regex) throws Exception {
+        int nextLetter = -1;
+        for (int i = 65; i < 91; i++) {
+            if ((int) currentLetter == i) {
+                for (int j = i; j < 91; j++) {
+                    if (String.valueOf((char) (j + 1)).matches(regex)) {
+                        nextLetter = j + 1;
+                        i = 91;
+                        j = 91;
+                    }
+                }
+            }
+        }
+        if (nextLetter == -1) {
+            throw new Exception("There is no next letter in specified range");
+        }
+        return String.valueOf((char) nextLetter);
     }
 }

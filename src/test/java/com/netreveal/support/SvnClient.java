@@ -2,9 +2,7 @@ package com.netreveal.support;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.tmatesoft.svn.core.SVNException;
-import org.tmatesoft.svn.core.SVNProperties;
-import org.tmatesoft.svn.core.SVNURL;
+import org.tmatesoft.svn.core.*;
 import org.tmatesoft.svn.core.auth.ISVNAuthenticationManager;
 import org.tmatesoft.svn.core.internal.io.dav.DAVRepositoryFactory;
 import org.tmatesoft.svn.core.io.ISVNEditor;
@@ -137,5 +135,37 @@ public class SvnClient {
                 throw new RuntimeException(e);
             }
         }
+    }
+
+    public Map<String, String> getMapOfFilesThatRepositoryContains(String svnRepositoryDirectory) {
+        SVNRepository repository = getRepositoryOfDirectory(svnRepositoryDirectory);
+
+        Map<String, String> repoContentMap = new HashMap<>();
+        Collection entries = null;
+        try {
+            entries = repository.getDir("", -1, null, (Collection) null);
+        } catch (SVNException e) {
+            throw new RuntimeException(e);
+        }
+        Iterator iterator = entries.iterator();
+        while (iterator.hasNext()) {
+            SVNDirEntry entry = (SVNDirEntry) iterator.next();
+            if (entry.getKind() == SVNNodeKind.DIR) {
+                repoContentMap.put(entry.getName(), "DIR");
+            } else {
+                repoContentMap.put(entry.getName(), "FILE");
+            }
+        }
+        return repoContentMap;
+    }
+
+    public String getFileNameThatContainsStringFromSvnRepo(String str, String repoSvnDirectory) {
+        Map<String, String> repoContent = getMapOfFilesThatRepositoryContains(repoSvnDirectory);
+        String result = null;
+        for (Map.Entry<String, String> entry : repoContent.entrySet()) {
+            String currentKey = entry.getKey();
+            result = entry.getKey().contains(str) ? entry.getKey() : result;
+        }
+        return result;
     }
 }

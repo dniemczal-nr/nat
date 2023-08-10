@@ -7,46 +7,56 @@
 Feature: Check if Batch alerts were generated as expected
 
   @NetRevealAlertFromBatch_DbCheck_ITA
-  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for file: "<file>"
-    When I get from DB and store list of alerts that have been generated on date of last QA build from CUSTOMERS file "<file>"
-    Then I assert that data for generated Batch alerts in DB are correct for file "<file>"
+  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
+    When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
+    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS test files"
+    And I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file
+    Then I assert that data for generated Batch alerts in DB is correct
 
     Examples:
-      | file  |
-      | CUSTOMERS_ITA_YYYYMMDD.txt |
+      | orgUnit |
+      | ITA     |
 
   @NetRevealAlertFromBatch_DbCheck_ARG
-  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for file: "<file>"
-    When I get from DB and store list of alerts that have been generated on date of last QA build from CUSTOMERS file "<file>"
-    Then I assert that data for generated Batch alerts in DB are correct for file "<file>"
+  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
+    When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
+    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS test files"
+    And I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file
+    Then I assert that data for generated Batch alerts in DB is correct
 
     Examples:
-      | file  |
-      | CUSTOMERS_ARG_YYYYMMDD.txt |
+      | orgUnit |
+      | CAN     |
 
   @NetRevealAlertFromBatch_DbCheck_CAN
-  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for file: "<file>"
-    When I get from DB and store list of alerts that have been generated on date of last QA build from CUSTOMERS file "<file>"
-    Then I assert that data for generated Batch alerts in DB are correct for file "<file>"
+  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
+    When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
+    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS test files"
+    And I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file
+    Then I assert that data for generated Batch alerts in DB is correct
 
     Examples:
-      | file  |
-      | CUSTOMERS_CAN_YYYYMMDD.txt |
+      | orgUnit |
+      | ARG     |
 
   @NetRevealAlertFromBatch_DbCheck_USA
-  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for file: "<subject_id>"
-    When I get from DB and store list of alerts that have been generated on date of last QA build from CUSTOMERS file "<file>"
-    Then I assert that data for generated Batch alerts in DB are correct for file "<file>"
+  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
+    When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
+    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS test files"
+    And I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file
+    Then I assert that data for generated Batch alerts in DB is correct
 
     Examples:
-      | file  |
-      | CUSTOMERS_USA_YYYYMMDD.txt |
+      | orgUnit |
+      | USA     |
 
   @NetRevealAlertFromBatch_DbCheck_LUX
-  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for file: "<file>"
-    When I get from DB and store list of alerts that have been generated on date of last QA build from CUSTOMERS file "<file>"
-    Then I assert that data for generated Batch alerts in DB are correct for file "<file>"
+  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
+    When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
+    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS test files"
+    And I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file
+    Then I assert that data for generated Batch alerts in DB is correct
 
     Examples:
-      | file  |
-      | CUSTOMERS_LUX_YYYYMMDD.txt |
+      | orgUnit |
+      | LUX     |

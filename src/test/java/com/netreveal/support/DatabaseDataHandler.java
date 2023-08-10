@@ -88,7 +88,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         }
         return countryCodesAndNamesMap;
     }
-    
+
     public void getAndStoreWlmAlertIdThatMeetsConditions(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setPhantomAlert(listOfFieldMaps);
@@ -143,7 +143,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + conditions
                 + "limit 1\n";
         netRevealDatabase.loadQueryResultSet(query);
-
+        scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "wl_counts");
         ArrayList<String> statusesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -160,7 +160,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putValue("alertId", alertId);
     }
 
-    
+
     public void getFromDbAndStoreAlertsFromAtTransactionGroupIdList(List<String> aTTransactionGroupIdList) {
 
         String inCondition = null;
@@ -169,7 +169,6 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             inCondition = inCondition == null ? "'" + atTransactionGroupId + "'" : inCondition + ",'"
                     + atTransactionGroupId + "'";
         }
-
         String query = "SELECT \n"
                 + "  AH.alert_identifier as alert_id,\n"
                 + "  AR.reason_score as match_score,\n"
@@ -184,7 +183,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
                 + "where AH.at_transaction_group_id in (" + inCondition + ")";
         netRevealDatabase.loadQueryResultSet(query);
-
+        scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
         ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -226,7 +225,6 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
                     + subjectId + "'";
         }
-
         String query = "SELECT \n"
                 + "  AH.alert_identifier as alert_id,\n"
                 + "  AR.reason_score as match_score,\n"
@@ -241,8 +239,9 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
                 + "where AH.subject_id in (" + inCondition + ")\n"
                 + "and source_system = 'WLM BATCH'\n"
-                + "and date(ww_creation_timestamp) = '" + alertsGenerationDate + "'";
+                + "and date(ww_creation_timestamp) >= '" + alertsGenerationDate + "'";
         netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
@@ -277,7 +276,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public void changeZurichOrgUnitFlags() {
-        String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/UPDATE_ZIC_ORGUNITS_FLAGS.txt");
+        String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/zic_orgunits_flags.txt");
         netRevealDatabase.loadQueryResultSet(query);
     }
 
