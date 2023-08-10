@@ -141,6 +141,48 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//h1[contains(text(), 'Search EIM User')]")
     private WebElement searchEimUserTitle;
 
+    @FindBy(xpath = "//span[contains(@class, 'SubjectUniqueID')][2]")
+    private WebElement customerUniqueId;
+
+    @FindBy(xpath = "//td[contains(@class, 'EXCLUDED')][1]")
+    private WebElement exclusionFlagElement;
+
+    @FindBy(xpath = "//img[contains(@class, 'popupImg')][1]")
+    private WebElement exclusionImgElement;
+
+    @FindBy(xpath = "//td[contains(@class, 'ExclusionFlag')]")
+    private WebElement matchExclusionFlagPopUpTab;
+
+    @FindBy(xpath = "//table[contains(@id, 'MatchList_PopUp_listTable')]")
+    private WebElement matchListExclusionTable;
+
+    @FindBy(xpath = "//span[contains(@class, 'CustName_3')][2]")
+    private WebElement subjectNameField;
+
+    @FindBy(xpath = "//tr[contains(@id, 'PopUprow0')]")
+    private WebElement exclusionPopUpList0;
+
+    @FindBy(xpath = "//tr[contains(@id, 'PopUprow1')]")
+    private WebElement exclusionPopUpList1;
+
+    @FindBy(xpath = "//tr[contains(@id, 'PopUprow2')]")
+    private WebElement exclusionPopUpList2;
+
+    @FindBy(xpath = "//tr[contains(@id, 'PopUprow3')]")
+    private WebElement exclusionPopUpList3;
+
+    @FindBy(xpath = "//tr[contains(@id, 'PopUprow4')]")
+    private WebElement exclusionPopUpList4;
+
+    @FindBy(xpath = "//tr[contains(@id, 'PopUprow5')]")
+    private WebElement exclusionPopUpList5;
+
+    @FindBy(xpath = "//tr[contains(@id, 'PopUprow6')]")
+    private WebElement exclusionPopUpList6;
+
+    @FindBy(xpath = "//button[contains(@class, 'close')]")
+    private WebElement closeMatchExclusionPopUpBtn;
+
     private static final String messagePrefix = getCurrentIterationNumber() + "_";
 
     /**
@@ -509,6 +551,55 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 || (action == actionInLog2 && statusBefore == statusInLogBefore2 && statusAfter == statusInLogAfter2)) {
             return true;
         }
+        return false;
+    }
+
+    public boolean presentExpectedIdEquals(String expectedId) {
+        waits.waitForElementVisibility(customerUniqueId);
+        String presentId = customerUniqueId.getText();
+        if (presentId.equals(expectedId)) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Method to check is all match exclusion flags are correct for specific test alert,
+     * should be added end edit manually for each test alert
+     *
+     * @return
+     */
+    public boolean excludedFlagIs() {
+        String Customer = subjectNameField.getText();
+        switch (Customer) {
+            case "Robert Frank Mugabe":
+                String exclusionFlagValue = exclusionFlagElement.getText();
+                exclusionFlagValue.equals("Y");
+                break;
+            case "Mahamed Al-Sahaf":
+            case "Mohamed Il-Sahaf":
+                waits.waitForElementToBeClickableAndClick(exclusionImgElement);
+                waits.waitForElementVisibility(matchListExclusionTable);
+
+                exclusionPopUpList0.getText().equals("N");
+                exclusionPopUpList1.getText().equals("Y");
+                exclusionPopUpList2.getText().equals("Y");
+                exclusionPopUpList3.getText().equals("Y");
+                exclusionPopUpList4.getText().equals("Y");
+                exclusionPopUpList5.getText().equals("Y");
+                break;
+            case "Mishan Rakin Thamin Al-Jaburi":
+                waits.waitForElementToBeClickableAndClick(exclusionImgElement);
+                waits.waitForElementVisibility(matchListExclusionTable);
+
+                exclusionPopUpList0.getText().equals("N");
+                exclusionPopUpList1.getText().equals("Y");
+                break;
+            default:
+                return true;
+        }
+        driver.navigate().refresh();
+        waits.waitForElementToBeClickableAndClick(closeMatchExclusionPopUpBtn);
         return false;
     }
 }

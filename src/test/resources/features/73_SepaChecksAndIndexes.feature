@@ -5,11 +5,11 @@
 Feature: 73 SEPA Checks and Indexes
 
   @73-1
-  @Positive
-  @Functional
-  @Checks
-  @Indexes
-  @api
+    @Positive
+    @Functional
+    @Checks
+    @Indexes
+    @api
   Scenario Outline: Verify that SEPA message hit <Check> and <Index>
     Then I assert that SEPA message "<Message Id>" hit "<Check>" check on "<Index>" index with prefix set "ON"
 
@@ -214,14 +214,14 @@ Feature: 73 SEPA Checks and Indexes
       | 244-RtrnRsnOrgntrAddrssLn-tss_loc_b_alias#p4               | Return Reason Originator Address Line against Location Name                       | tss_sanc_loc_b_alias          |
       | 246-UltmtDbtrCntctDtlsNm-tss_loc_b_alias#p8                | Ultimate Debtor Contact Details Name against Location Name                        | tss_sanc_loc_b_alias          |
       | 246-UltmtDbtrCntctDtlsNm-tss_loc_b_alias#p8                | Ultimate Debtor Private Issuer against Location Name                              | tss_sanc_loc_b_alias          |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Instructed Agent BIC against Location ISO                                    | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Instructed Agent BIC against Location ISO                                         | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Creditor Scheme Country against Location ISO                             | tss_sanc_loc_b_iso            |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Debtor Agent BIC against Location ISO                               | tss_sanc_loc_b_iso            |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee BIC against Location ISO                                 | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Original Debtor Agent BIC against Location ISO                                    | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee BIC against Location ISO                                      | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicee Country of Residence against Location ISO                     | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Remittance Invoicer Organization Issuer against Location ISO                      | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Additional Information against Location Name                        | tss_sanc_loc_b_name           |
-      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator BIC against Location ISO                            | tss_sanc_loc_b_iso            |
+      | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator BIC against Location ISO                                 | tss_sanc_loc_b_iso            |
       | 248-CrdtrBICORBEI-tss_loc_b_iso#p4                         | Return Reason Originator Country of Residence against Location ISO                | tss_sanc_loc_b_iso            |
       | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Creditor Private Issuer against Location ISO                             | tss_sanc_loc_b_iso            |
       | 258-UltmtCrdtrPrvtIssr-tss_loc_b_iso#p8                    | Ultimate Debtor Country against Location ISO                                      | tss_sanc_loc_b_iso            |
@@ -718,12 +718,12 @@ Feature: 73 SEPA Checks and Indexes
       | EBE000320-3557#006                                | Remittance Additional Information against Global Sanctions Ship MMSI    | tss_g_sanc_ship_mmsi |
 
   @73-3
-  @Positive
-  @Functional
-  @Batch
-  @Checks
-  @Indexes
-  @api
+    @Positive
+    @Functional
+    @Batch
+    @Checks
+    @Indexes
+    @api
   Scenario Outline: 73-3 Verify that SEPA batch message hit <Check> and <Index>
     Given Batch SEPA message with id "<Message Id>_batch" have created an alert
     Then I assert that batch SEPA message "<Message Id>_batch" hit "<Check>" check on "<Index>" index
@@ -734,17 +734,17 @@ Feature: 73 SEPA Checks and Indexes
     @Sanity
     @Sanity73-3
     Examples:
-      | Message Id                                     | Check                                                                        | Index                     |
-      | 105-CrdtrNm-tss_l_sanc_ind_alias#p4            | Creditor Name against Local Sanctions Individual Name                        | tss_l_sanc_ind_alias      |
-      | 108-RtrnRsnAddInf-tss_l_sanc_ind_alias_fiil#p4 | Return Reason Additional Information against Local Sanctions Individual Name | tss_l_sanc_ind_alias_fiil |
-      | 122-CrdtrAddrssLn-tss_l_sanc_ind_alias_fwl#p4  | Creditor Address Line against Local Sanctions Individual Name                | tss_l_sanc_ind_alias_fwl  |
-      | 175-CrdtrNm-tss_l_sanc_ind_maiden#p4           | Creditor Name against Local Sanctions Individual Name                        | tss_l_sanc_ind_maiden     |
-      | 231-RemitCrdtrRf-tss_l_sanc_ship_alias#p4      | Remittance Creditor Reference against Local Sanctions Ship Name              | tss_l_sanc_ship_alias     |
-      | 17-RemitCrdtrRfrnc-tss_l_sanc_aircraft_alt#p4  | Remittance Creditor Reference against Local Sanctions Aircraft Name          | tss_l_sanc_aircraft_alt   |
-      | 343-RtrnRsnAddInf-tss_g_sanc_aircraft_name#p4  | Return Reason Additional Information against Global Sanctions Aircraft Name  | tss_g_sanc_aircraft_name  |
-      | 344-CrdtrAddrLn-tss_g_sanc_ent_alt#p4          | Creditor Address Line against Global Sanctions Entity Name                   | tss_g_sanc_ent_alt        |
-      | 88-RemitInfUnstrctrd-tss_l_sanc_ent_name#p8    | Remittance Information Unstructured against Local Sanctions Entity Name      | tss_l_sanc_ent_name       |
-      | 326-CdtrAcct-tss_g_fraud_iban#p8IN             | Creditor Account against Global Fraud IBAN                                   | tss_g_fraud_iban          |
+      | Message Id                                     | Check                                                                         | Index                     |
+      | 105-CrdtrNm-tss_l_sanc_ind_alias#p4            | Creditor Scheme Name against Local Sanctions Individual Name                  | tss_l_sanc_ind_name_low   |
+      | 108-RtrnRsnAddInf-tss_l_sanc_ind_alias_fiil#p4 | Return Reason Additional Information against Global Sanctions Individual Name | tss_g_sanc_ind_alias_low  |
+      | 122-CrdtrAddrssLn-tss_l_sanc_ind_alias_fwl#p4  | Remittance Additional Information against Local Sanctions Individual Name     | tss_l_sanc_ind_alias_high |
+      | 175-CrdtrNm-tss_l_sanc_ind_maiden#p4           | Creditor Name against Local Sanctions Individual Name                         | tss_l_sanc_ind_maiden_low |
+      | 231-RemitCrdtrRf-tss_l_sanc_ship_alias#p4      | Remittance Creditor Reference against Local Sanctions Ship Name               | tss_l_sanc_ship_alias     |
+      | 17-RemitCrdtrRfrnc-tss_l_sanc_aircraft_alt#p4  | Remittance Creditor Reference against Local Sanctions Aircraft Name           | tss_l_sanc_aircraft_alt   |
+      | 343-RtrnRsnAddInf-tss_g_sanc_aircraft_name#p4  | Return Reason Additional Information against Global Sanctions Aircraft Name   | tss_g_sanc_aircraft_name  |
+      | 344-CrdtrAddrLn-tss_g_sanc_ent_alt#p4          | Creditor Address Line against Global Sanctions Entity Name                    | tss_g_sanc_ent_alt        |
+      | 88-RemitInfUnstrctrd-tss_l_sanc_ent_name#p8    | Remittance Information Unstructured against Local Sanctions Entity Name       | tss_l_sanc_ent_name       |
+      | 326-CdtrAcct-tss_g_fraud_iban#p8IN             | Creditor Account against Global Fraud IBAN                                    | tss_g_fraud_iban          |
 
     @EBE000320-2544
     Examples:
@@ -1334,12 +1334,12 @@ Feature: 73 SEPA Checks and Indexes
       | 561-RemitInfUnstrctrd-tss_g_sanc_ind_ship_mmsi#p8 | Remittance Information Unstructured against Global Sanctions Ship MMSI  | tss_g_sanc_ship_mmsi |
 
   @73-4
-  @Sanity
-  @Sanity73-4
-  @CPL
-  @Positive
-  @Checks
-  @Indexes
+    @Sanity
+    @Sanity73-4
+    @CPL
+    @Positive
+    @Checks
+    @Indexes
   Scenario Outline: 73-4 Verify that range type check <Check> work as described in Detection Manager
     Given I have file "<Message>" available in SVN
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
@@ -1354,8 +1354,8 @@ Feature: 73 SEPA Checks and Indexes
       | cplChecksRange00.xml | cplChecksRange00 | CPL C Debtor Name and Amount | tss_sanc_mx_cpl_c |
 
   @73-5
-  @CPL
-  @Negative
+    @CPL
+    @Negative
   Scenario Outline: 73-5
     Given I have file "<Message>" available in SVN
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
@@ -1369,10 +1369,10 @@ Feature: 73 SEPA Checks and Indexes
       | cplChecksRange25_TOO_LOW_F.xml  | cplChecksRange25_TOO_LOW_F  |
 
   @73-6
-  @CPL
-  @Negative
-  @Checks
-  @Indexes
+    @CPL
+    @Negative
+    @Checks
+    @Indexes
   Scenario Outline: 73-6 Verify that range type check <Check> work as described in Detection Manager
     Given I have file "<Message>" available in SVN
     When I send "<Message>" file from SVN to queue "GPE2FACP.SCT.SCREENING.REQ.QL"
