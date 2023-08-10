@@ -6693,13 +6693,13 @@ public class StepDefs {
                 .getToStatusValueFromLatestAuditLogEntry());
     }
 
-    @When("^I search for alert with \"([^\"]*)\" on All Alerts Page$")
+    @When("^I search for alert with \"(.*)\" on All Alerts Page$")
     public void iSearchForAlertWithOnAllAlertsPage(String customerName) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.searchCssAlertWithCustomerName(customerName);
     }
 
-    @Then("^I assert that Customer Unique Id is matching the \"([^\"]*)\" on the Alert Details Page$")
+    @Then("^I assert that Customer Unique Id is matching the \"(.*)\" on the Alert Details Page$")
     public void iAssertThatCustomerUniqueIdIsMatchingTheExpectedIdOnTheAlertDetailsPage(String expectedId) {
         alertDetailsPage = AlertDetailsPage.initAlertDetailsPage();
         assertThat(alertDetailsPage.presentExpectedIdEquals(expectedId)).isTrue();
@@ -6711,7 +6711,7 @@ public class StepDefs {
         assertThat(alertDetailsPage.excludedFlagIs()).isTrue();
     }
 
-    @Then("^I search for alert with \"([^\"]*)\" on All Alert Page$")
+    @Then("^I search for alert with \"(.*)\" on All Alert Page$")
     public void iSearchForAlertWithIdOnAllAlertPage(String customerId) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.searchCssAlertWithCustomerId(customerId);

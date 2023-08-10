@@ -156,7 +156,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//table[contains(@id, 'MatchList_PopUp_listTable')]")
     private WebElement matchListExclusionTable;
 
-    @FindBy(xpath = "//span[contains(@class, 'fieldspan_EIM_AlertSubjectDetailsCustName_3')]")
+    @FindBy(xpath = "//span[contains(@class, 'CustName_3')][2]")
     private WebElement subjectNameField;
 
     @FindBy(xpath = "//tr[contains(@id, 'PopUprow0')]")
@@ -581,28 +581,19 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 waits.waitForElementToBeClickableAndClick(exclusionImgElement);
                 waits.waitForElementVisibility(matchListExclusionTable);
 
-                String matchExclusion0 = exclusionPopUpList0.getText();
-                matchExclusion0.equals("N");
-                String matchExclusion1 = exclusionPopUpList1.getText();
-                matchExclusion1.equals("Y");
-                String matchExclusion2 = exclusionPopUpList2.getText();
-                matchExclusion2.equals("Y");
-                String matchExclusion3 = exclusionPopUpList3.getText();
-                matchExclusion3.equals("Y");
-                String matchExclusion4 = exclusionPopUpList4.getText();
-                matchExclusion4.equals("Y");
-                String matchExclusion5 = exclusionPopUpList5.getText();
-                matchExclusion5.equals("Y");
+                exclusionPopUpList0.getText().equals("N");
+                exclusionPopUpList1.getText().equals("Y");
+                exclusionPopUpList2.getText().equals("Y");
+                exclusionPopUpList3.getText().equals("Y");
+                exclusionPopUpList4.getText().equals("Y");
+                exclusionPopUpList5.getText().equals("Y");
                 break;
             case "Mishan Rakin Thamin Al-Jaburi":
                 waits.waitForElementToBeClickableAndClick(exclusionImgElement);
                 waits.waitForElementVisibility(matchListExclusionTable);
 
-                String matchExclusion00 = exclusionPopUpList0.getText();
-                String matchExclusion01 = exclusionPopUpList1.getText();
-
-                matchExclusion00.equals("N");
-                matchExclusion01.equals("Y");
+                exclusionPopUpList0.getText().equals("N");
+                exclusionPopUpList1.getText().equals("Y");
                 break;
             default:
                 return true;
