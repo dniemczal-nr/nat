@@ -13,7 +13,7 @@ Feature: Permissions - 022 - Alert - Link Account To Current Alert
 
   Background:
     Given I open NetReveal Environment
-#"Not working as expected"
+
   Scenario Outline: Checking if user with permissions can link account to current alert (from main account details page)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
