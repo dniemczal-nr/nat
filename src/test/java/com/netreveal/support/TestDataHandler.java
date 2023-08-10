@@ -1035,11 +1035,22 @@ public class TestDataHandler {
     public String changeSomeCharsInSubjectIdToMakeItDifferent(String subjectId, String regex) {
         char currentLetter = subjectId.charAt(3);
         try {
-            subjectId = replaceSubstringOfValue(subjectId, 3, 4, utils.getNextAlphabetLetterFromSpecifiedRange(
-                    currentLetter, regex));
+            if (String.valueOf(currentLetter).matches("[A-Z]")) {
+                subjectId = replaceSubstringOfValue(subjectId, 3, 4, utils.getNextAlphabetLetterFromSpecifiedRange(
+                        currentLetter, regex));
+            } else if (String.valueOf(currentLetter).matches("[0-9]")) {
+                int newValue = Integer.parseInt(String.valueOf(currentLetter)) + 1;
+                if (newValue < 10) {
+                    subjectId = replaceSubstringOfValue(subjectId, 3, 4, Integer.toString(newValue));
+                } else {
+                    throw new RuntimeException("Cannot change the subjectId: " + subjectId
+                            + " -> list of available replacement chars for the SubjectId has reached "
+                            + "the end.");
+                }
+            }
         } catch (Exception e) {
             if (e.getMessage().contains("no next letter in specified range")) {
-                subjectId = changeNumberInSubjectId(subjectId);
+                subjectId = replaceSubstringOfValue(subjectId, 3, 4, "0");
             } else {
                 throw new RuntimeException(e);
             }
