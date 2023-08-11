@@ -54,6 +54,11 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "//img[@alt='MainActionButton']")
     private WebElement mainActionButtonHover;
 
+    @FindBy(xpath = "//a[contains(@id, 'EIM_SubjectAccountCases_sort0')]/img[contains(@alt, 'Ascending')]")
+    private WebElement casesSortingButton;
+
+
+
     @FindBy(xpath = "//span[contains(@id,'CreateCaseAndLink')]/img")
     private WebElement linkAccountToNewCaseButton;
 
@@ -198,25 +203,11 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
     }
 
-    public boolean isRememberedCaseNamePresent() throws InterruptedException {
+    public boolean isRememberedCaseNamePresent() {
         String caseName = scenarioDataContainer.getValue("caseName");
         boolean found;
-        boolean nextPagePresent = utils.isElementPresent(goToNextPage);
-        while (nextPagePresent) {
-            if (caseName.length() > 25) {
-                String displayedCaseName = caseName.substring(0, 25);
-                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
-                found = utils.isElementPresent(By.xpath(path));
-            } else {
-                String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
-                found = utils.isElementPresent(By.xpath(path));
-            }
-            if (found) {
-                return true;
-            }
-            goToNextPage.click();
-            Thread.sleep(3000);
-            nextPagePresent = utils.isElementPresent(goToNextPage);
+        if (utils.isElementPresent(casesSortingButton)) {
+            casesSortingButton.click();
         }
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
