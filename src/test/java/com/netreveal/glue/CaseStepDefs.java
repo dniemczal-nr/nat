@@ -22,7 +22,7 @@ public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
-    private TestDataHandler testDataHandler = new TestDataHandler();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {

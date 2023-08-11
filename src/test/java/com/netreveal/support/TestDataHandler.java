@@ -33,9 +33,16 @@ public class TestDataHandler {
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private SimpleSupport simpleSupport;
     private DatabaseDataHandler databaseDataHandler;
-
     private Utils utils = Utils.getInstance();
 
+    private static TestDataHandler instance;
+
+    public static TestDataHandler getInstance() {
+        if (instance == null) {
+            instance = new TestDataHandler();
+        }
+        return instance;
+    }
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
         NodeList list = xmlRootElement.getElementsByTagName(tagName);
         if (list.getLength() > 0) {
@@ -742,6 +749,23 @@ public class TestDataHandler {
                         isCountryOfResidenceOkIfApplicable = alertsWithSameSubjectId.size() > 0;
                     }
 
+                    if (alertsWithSameSubjectId.size() > 1) {
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            Map<Alert, String> differences
+                                    = compareAlertFromListWithOtherOnesFromSameList(nextAlert, alertsWithSameSubjectId,
+                                    "Check Name");
+                            if (differences.size() > 0) {
+                                for (Map.Entry<Alert, String> singleDiff : differences.entrySet()) {
+                                    if (singleDiff.getValue().equals(" SIC")) {
+                                        alertsWithSameSubjectId.remove(singleDiff.getKey());
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     if (alertsWithSameSubjectId.size() == 1) {
                         message = new StringBuilder("     OK! ");
                         logger.info(message.toString());
@@ -775,7 +799,7 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
-                        message = new StringBuilder("  >>> BAD NEWS >>> There is more than one DB entry that meets "
+                        message = new StringBuilder("  >>> ATTENTION >>> There is more than one DB entry that meets "
                                 + "preconditions for the alert associated with the SubjectId. Further verification of "
                                 + "the alert aborted.\n(The SQL query below returned too much entries for "
                                 + "the SubjectId)\n" + scenarioDataContainer.getValue("justUsedSqlQuery"));
@@ -787,7 +811,6 @@ public class TestDataHandler {
                     message = new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert associated with the subjectID does "
                             + "NOT exist in DB for analyzed date.\n(The SQL query below have not returned such alert)\n"
                             + scenarioDataContainer.getValue("justUsedSqlQuery"));
-                    ;
                     logger.error(message.toString());
                     finalMessage.append(message).append("\n");
                     verificationResult = false;
@@ -798,6 +821,74 @@ public class TestDataHandler {
         result.put("verificationResult", Boolean.toString(verificationResult));
         result.put("finalMessage", finalMessage.toString());
         return result;
+    }
+
+    public Map<Alert, String> compareAlertFromListWithOtherOnesFromSameList(Alert alert, List<Alert> alertList,
+                                                                            String alertFieldToCompare) {
+        String difference;
+        Map<Alert, String> differences = new HashMap<>();
+        String fieldValueOfAlert = null;
+        String fieldValueOfAlertFromList = null;
+        for (Alert alertFromList : alertList) {
+            if (alert != alertFromList) {
+                switch (alertFieldToCompare) {
+                    case "Check Name":
+                        fieldValueOfAlert = alert.getCheckName();
+                        fieldValueOfAlertFromList = alertFromList.getCheckName();
+                        break;
+                    case "Alert Id":
+                        break;
+                    case "Status":
+                        break;
+                    case "Number Of Matches":
+                        break;
+                    case "Type/SubType":
+                        break;
+                    case "Action In AuditLog":
+                        break;
+                    case "Action Not In AuditLog":
+                        break;
+                    case "Match Score":
+                        break;
+                    case "Subject Name":
+                        break;
+                    case "Subject Id":
+                        break;
+                    case "List Name":
+                        break;
+                    case "All Match Data":
+                        break;
+                    case "Source System":
+                        break;
+                    default:
+                        logger.error("NO SUCH ALERT FIELD");
+                        break;
+                }
+                assert fieldValueOfAlert != null;
+                difference = compareStringsAndGetDifferenceAsSubtractionResult(fieldValueOfAlert,
+                        fieldValueOfAlertFromList);
+                if (!difference.equals("")) {
+                    if (fieldValueOfAlert.length() < fieldValueOfAlertFromList.length()) {
+                        differences.put(alertFromList, difference);
+                    } else {
+                        differences.put(alert, difference);
+                    }
+                }
+            }
+        }
+        return differences;
+    }
+
+    public String compareStringsAndGetDifferenceAsSubtractionResult(String s1, String s2) {
+        String subtractionResult = "-1";
+        if (s1.contains(s2)) {
+            subtractionResult = s1.substring(0, s1.indexOf(s2))
+                    + s1.substring(s1.indexOf(s2) + s2.length(), s1.indexOf(s2) + s1.length());
+        } else if (s2.contains(s1)) {
+            subtractionResult = s2.substring(0, s2.indexOf(s1))
+                    + s2.substring(s2.indexOf(s1) + s1.length(), s2.indexOf(s1) + s2.length());
+        }
+        return subtractionResult;
     }
 
     public LinkedHashMap<String, String> verifyDbDataOfAllGeneratedRealTimeAlerts(String fileName) throws Exception {

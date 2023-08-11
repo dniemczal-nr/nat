@@ -9,7 +9,6 @@ public class Alert {
     private String typeSubType;
     private String actionInAuditLog;
     private String actionNotInAuditLog;
-
     private String matchScore;
     private String subjectName;
     private String subjectId;

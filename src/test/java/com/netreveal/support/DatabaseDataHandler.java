@@ -14,7 +14,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private SimpleSupport simpleSupport;
-    private TestDataHandler testDataHandler = new TestDataHandler();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
     public static DatabaseDataHandler initDatabaseDataHandler() {
         return new DatabaseDataHandler().get();
