@@ -225,8 +225,6 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
             Thread.sleep(3000);
             nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
         }
-        String displayedCaseName = caseName.substring(0, 25);
-
         return found;
     }
 
