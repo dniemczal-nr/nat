@@ -200,9 +200,11 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
         String caseName = scenarioDataContainer.getValue("caseName");
-        boolean found;
-        boolean nextPagePresent = utils.isElementPresent(goToNextPage);
-        while (nextPagePresent) {
+        boolean found = false;
+        String nextPageNumberButton = "//nav[contains(@class,'btn-group cs-pagination-btn-group ')]"
+                + "/span/following-sibling::a";
+        boolean nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+        while (nextPagePresent && !found) {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
@@ -211,12 +213,9 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
                 found = utils.isElementPresent(By.xpath(path));
             }
-            if (found) {
-                return true;
-            }
             goToNextPage.click();
             Thread.sleep(3000);
-            nextPagePresent = utils.isElementPresent(goToNextPage);
+            nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
         }
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
