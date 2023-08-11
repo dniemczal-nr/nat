@@ -23,7 +23,7 @@ public class TestFilesStepDefs {
     private Utils utils = Utils.getInstance();
     private Waits waits = new Waits();
     private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
-    private TestDataHandler testDataHandler = new TestDataHandler();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DatabaseDataHandler databaseDataHandler;
 
@@ -278,7 +278,7 @@ public class TestFilesStepDefs {
 
     @When("I get and store RT messages data from file {string}")
     public void iGetAndStoreRtMessagesDataFromFile(String messagesFileName) {
-        TestDataHandler testDataHandler = new TestDataHandler();
+        TestDataHandler testDataHandler = TestDataHandler.getInstance();
         testDataHandler.getAndStoreRtMessagesDataFromFile(messagesFileName);
     }
 
@@ -286,7 +286,6 @@ public class TestFilesStepDefs {
             + "file {string}")
     public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent(String fileName)
             throws Exception {
-        testDataHandler = new TestDataHandler();
         LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedRealTimeAlerts(fileName);
         assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
                 .isTrue();
@@ -296,7 +295,6 @@ public class TestFilesStepDefs {
             + " in the DB is the same as that in the CUSTOMER file {string}")
     public void iAssertThatSelectedDataForGeneratedBatchAlertInDbIsTheSameAsThatInCustomerFile(
             String customerFileName) {
-        testDataHandler = new TestDataHandler();
         assertThat(testDataHandler.areGeneratedAlertsInBatchProcessSavedInDbAsExpected(customerFileName,
                 "2023-04-05")).isTrue();
     }

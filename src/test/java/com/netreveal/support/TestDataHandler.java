@@ -33,9 +33,16 @@ public class TestDataHandler {
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private SimpleSupport simpleSupport;
     private DatabaseDataHandler databaseDataHandler;
-
     private Utils utils = Utils.getInstance();
 
+    private static TestDataHandler instance;
+
+    public static TestDataHandler getInstance() {
+        if (instance == null) {
+            instance = new TestDataHandler();
+        }
+        return instance;
+    }
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
         NodeList list = xmlRootElement.getElementsByTagName(tagName);
         if (list.getLength() > 0) {

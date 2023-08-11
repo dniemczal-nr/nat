@@ -18,7 +18,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer;
     private DatabaseDataHandler databaseDataHandler;
-    private TestDataHandler testDataHandler;
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = Utils.getInstance();
 
     @Given("I get and store NetReveal users data from DB")
@@ -43,7 +43,6 @@ public class DatabaseStepDefs {
     @When("I get from DB and store list of alerts that have just been generated from RT messages")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        testDataHandler = new TestDataHandler();
         testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(
@@ -53,7 +52,6 @@ public class DatabaseStepDefs {
     @When("I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file")
     public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedFromRememberedCustomersFile() {
         String fileName = utils.getVariable("rememberedFileName");
-        testDataHandler = new TestDataHandler();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
                 testDataHandler.getListOfCustomersIdsFromCustomerFile(fileName), testDataHandler.readLocalFile(
@@ -79,7 +77,6 @@ public class DatabaseStepDefs {
     @Then("I assert that data for generated Batch alert in DB is consistent with values below:")
     public void iAssertThatDataForGeneratedBatchAlertInDbIsConsistentWithValuesBelow(DataTable dataTable) {
         List<Map<String, String>> listOfValuesMaps = dataTable.asMaps(String.class, String.class);
-        testDataHandler = new TestDataHandler();
         boolean result = testDataHandler.isExpectedAlertDataAndDataFromDbConsistent(listOfValuesMaps);
         assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
     }
@@ -89,7 +86,6 @@ public class DatabaseStepDefs {
     public void iAssertThatAllMatchDataForGeneratedBatchAlertInDbIsContainsFieldsNamesIncludedInSubjectId()
             throws Exception {
         String fileName = utils.getVariable("rememberedFileName");
-        testDataHandler = new TestDataHandler();
         LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
         assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
                 .isTrue();

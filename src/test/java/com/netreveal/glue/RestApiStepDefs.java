@@ -32,7 +32,7 @@ public class RestApiStepDefs {
     @Then("I assert that response to RT messages sent is as expected")
     public void iAssertThatResponseToRtMessagesSentIsAsExpected() {
         scenarioDataContainer = ScenarioDataContainer.getInstance();
-        TestDataHandler testDataHandler = new TestDataHandler();
+        TestDataHandler testDataHandler = TestDataHandler.getInstance();
         List<String> result = testDataHandler.isApiResponseOfProcessedRtMessagesAsExpected(
                 scenarioDataContainer.getMapOfMaps("rtMessagesDataFromFile"),
                 scenarioDataContainer.getMapOfMaps("responseInfo"));

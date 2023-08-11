@@ -23,7 +23,7 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
 
     private final ObjectMapper jsonMapper = new ObjectMapper();
     private final XmlMapper xmlMapper = new XmlMapper();
-    private final TestDataHandler testDataHandler = new TestDataHandler();
+    private final TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private String token;
 
     public String getToken() {
