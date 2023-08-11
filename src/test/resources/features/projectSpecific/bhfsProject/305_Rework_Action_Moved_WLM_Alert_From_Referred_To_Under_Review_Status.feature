@@ -17,7 +17,7 @@ Feature: Project Specific - 305 - 'Rework' action moved WLM Alert from 'Referred
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page
-    And I click on maximise with id: "outerSectionWLM_MyAlertsSearch"
+    And I click on maximise with id: "outerSectionWLMBHFS_MyAlertsSearch"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I enter value: "01/09/2020" to text field with ValueName: "CREATION_TIMESTAMP_FROM"
     And I click element by id: "WLM_MyAlertsSearch_Status_tokenised_dropdown_WLM_MyAlertsSearch_select_tokenised_chosen"
