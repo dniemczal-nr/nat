@@ -59,7 +59,7 @@ Feature: Project Specific - 170 - QC WLM Alert - updates to Assign workflow acti
     When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I click element by id: "WLMBHFS_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "<status>" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
