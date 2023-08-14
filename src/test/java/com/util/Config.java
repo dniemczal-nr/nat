@@ -14,6 +14,7 @@ public class Config {
     private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
+    private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
     private static ResourceBundle bundle;
 
     private static ResourceBundle getResourceBundle() {
@@ -123,7 +124,7 @@ public class Config {
     }
 
     public static String getDBConnectString() {
-        return getProperty(sDBConnectionString, false);
+        return getProperty(sDefaultDBConnectionString, false);
     }
 
     public static String getDBUserName() {
@@ -143,6 +144,10 @@ public class Config {
     }
 
     public static String getRestApiPassword() {
+        return getProperty(sRestApiPassword, false);
+    }
+
+    public static String getRestApiEnvironment() {
         return getProperty(sRestApiPassword, false);
     }
 

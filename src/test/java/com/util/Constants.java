@@ -1,30 +1,28 @@
 package com.util;
 
 public class Constants {
-
-    public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
+    public static final String appTestEnvironmentKey = "application.environment";
+    public static final String propertyFileKey = "config/environment_"+ appTestEnvironmentKey;
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
     public static final String sDefaultAppHostname = "ui.qa1.zurich.fs.caws.local";
     public static final String sDefaultAppPort = "8080";
+    public static final String sDefaultTestEnvironment = "qa1";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 
     public static final String sDefaultPropertyFilePath = "config/environment";
-    public static final String sDBConnectionString = "DbConnectionString";
+    public static final String sDefaultDBConnectionString = "DbConnectionString";
     public static final String sDBUsername = "DbUsername";
     public static final String sDBPassword = "DbPassword";
     public static final String sDBDriverName = "DbDriverName";
 
     public static final String sRestApiLoginName = "restApiLoginName";
     public static final String sRestApiPassword = "restApiPassword";
-    public static final String sRestApiEnvironment = "qa1";
-    public static final String sRestApiUrlToGetToken = "http://rt." + sRestApiEnvironment
-            + ".zurich.fs.caws.local:8080/netreveal/rest-external/oauth/token?grant_type=client_credentials";
-    public static final String sRestApiUrlToProcessRtMessage = "http://rt." + sRestApiEnvironment
-            + ".zurich.fs.caws.local:8080/netreveal/rest-external/eim-services/v1.0.0/servicesmanager/processMessage";
+    public static final String sRestApiUrlToGetToken = "restApiUrlToGetToken";
+    public static final String sRestApiUrlToProcessRtMessage = "restApiUrlToProcessRtMessage";
 
     public static final String sSVNUsername = "svnUsername";
     public static final String sSVNPassword = "svnPassword";
