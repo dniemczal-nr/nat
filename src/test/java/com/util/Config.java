@@ -11,13 +11,24 @@ import static com.util.Constants.*;
 
 public class Config {
 
-    private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
     private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
+    private static String properties = getProperty(sDefaultPropertyFilePath, false);
     private static ResourceBundle bundle;
 
+    public static void setPropertiesFileName() {
+        if (appTestEnvironment.equals("qa1")) {
+            properties = "config/environment_qa1";
+        } else if (appTestEnvironment.equals("qa2")) {
+            properties = "config/environment_qa2";
+        } else if (appTestEnvironment.equals("qa3")) {
+            properties = "config/environment_qa3";
+        }
+    }
+
     private static ResourceBundle getResourceBundle() {
+        setPropertiesFileName();
         System.out.println("Loading Properties File: '" + properties + "'");
         if (properties.equals(sDefaultPropertyFilePath)) {
             return ResourceBundle.getBundle(properties);

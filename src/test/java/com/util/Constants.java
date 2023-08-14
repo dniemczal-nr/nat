@@ -4,7 +4,6 @@ public class Constants {
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
     public static final String appTestEnvironmentKey = "application.environment";
-    public static final String propertyFileKey = "config/environment_" + appTestEnvironmentKey;
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
     public static final String sDefaultAppHostname = "ui.qa1.zurich.fs.caws.local";
