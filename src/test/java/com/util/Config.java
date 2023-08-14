@@ -17,15 +17,15 @@ public class Config {
     private static String properties = sDefaultPropertyFilePath;
     private static ResourceBundle bundle;
 
-    public static void setPropertiesFileName() {
-        String propertiesFilePath = "src/test/resources/config/";
-        if (appTestEnvironment != null) {
-            properties = propertiesFilePath + "environment_" + appTestEnvironment;
+    public static void setCustomPropertiesFileName() {
+        String customPropertiesFilePath = "src/test/resources/config/";
+        if (!appTestEnvironment.equals(sDefaultTestEnvironment)) {
+            properties = customPropertiesFilePath + "environment_" + appTestEnvironment;
         }
     }
 
     private static ResourceBundle getResourceBundle() {
-        setPropertiesFileName();
+        setCustomPropertiesFileName();
         System.out.println("Loading Properties File: '" + properties + "'");
         if (properties.equals(sDefaultPropertyFilePath)) {
             return ResourceBundle.getBundle(properties);
