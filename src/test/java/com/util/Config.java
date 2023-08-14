@@ -173,13 +173,7 @@ public class Config {
     }
 
     public static String getAppPort() {
-        String port;
-        if (properties.equals(sDefaultPropertyFilePath)) {
-            port = appPort;
-        } else {
-            port = getProperty(appPortKey, false);
-        }
-        return port;
+        return appPort;
     }
 
     public static String getSvnUsername() {
