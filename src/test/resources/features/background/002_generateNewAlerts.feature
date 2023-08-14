@@ -131,5 +131,11 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     And I assert that Alert status is "Triage" on Alert Details Page
 
     Examples:
-      | users | values         |
-      | admin | Ubi Lipae      |
+      | users |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
