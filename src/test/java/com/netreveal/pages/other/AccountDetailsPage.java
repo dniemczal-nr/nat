@@ -33,6 +33,10 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstAlertRow;
 
+    @FindBy(xpath = "//td[contains(@id,'EIM_InvestigatAlert')]/input[contains(@id,'AlertId')]")
+    private WebElement alertIdFilterField;
+
+
     @FindBy(xpath = "//a[contains(@id,'AlertLinkToAccounts')]/span/img")
     private WebElement linkAccountToNewAlertButton;
 
@@ -159,28 +163,8 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
-        boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(
-                        By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                + "[not(contains(@class,'disabled'))]")));
-        while (isNextPagePresent) {
-            if (utils.isElementPresent(By.xpath(path))) {
-                return true;
-            }
-            if (utils.isElementPresent(
-                    driver.findElement(
-                            By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                    + "[not(contains(@class,'disabled'))]")))) {
-                driver.findElement(
-                        By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                + "[not(contains(@class,'disabled'))]")).click();
-                Thread.sleep(4000);
-            }
-            waits.waitForElementVisibility(firstAlertRow);
-            isNextPagePresent = utils.isElementPresent(driver.findElement(
-                    By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                            + "[not(contains(@class,'disabled'))]")));
-        }
+        alertIdFilterField.sendKeys(scenarioDataContainer.getValue("alertId"));
+        waits.waitForElementVisibility(By.xpath(path));
         return utils.isElementPresent(By.xpath(path));
     }
 
