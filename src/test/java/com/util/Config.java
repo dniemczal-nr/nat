@@ -160,11 +160,12 @@ public class Config {
     }
 
     public static String getRestApiUrlToGetToken() {
-        return sRestApiUrlToGetToken;
+        return getProperty(sRestApiUrlToGetToken, false);
+
     }
 
     public static String getRestApiUrlToProcessRtMessage() {
-        return sRestApiUrlToProcessRtMessage;
+        return getProperty(sRestApiUrlToProcessRtMessage, false);
     }
 
     public static String getAppHostName() {
