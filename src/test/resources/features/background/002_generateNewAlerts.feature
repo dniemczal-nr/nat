@@ -122,7 +122,6 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I am providing and submitting a search criteria on Create Alert:
       | field             | value                     |
-      | Assignment        | <user>                    |
       | Type/Sub-Type     | AML                       |
       | Description       | BEST                      |
       | Organization Unit | Europe                    |
@@ -131,5 +130,11 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     And I assert that Alert status is "Triage" on Alert Details Page
 
     Examples:
-      | users | values         |
-      | admin | Ubi Lipae      |
+      | users |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
