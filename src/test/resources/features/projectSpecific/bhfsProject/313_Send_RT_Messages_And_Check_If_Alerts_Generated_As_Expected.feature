@@ -15,3 +15,11 @@ Feature: Send RT messages and check if alerts are generated as expected
     Examples:
       | file                                          |
       | ./testFiles/realTimeMessages/message_test.xml |
+
+  Scenario Outline: A test to check if WLM RT messages sent from file: "<file>" are properly processed to generate alerts
+    When I send xml RT messages via REST API from file "<file>" and store Response Info
+    Then I assert that response to WLM RT messages sent is as expected
+
+    Examples:
+      | file                                                  |
+      | ./testFiles/realTimeMessages/message_test_wlm_cdd.xml |
