@@ -617,7 +617,7 @@ public class TestDataHandler {
                 result = result + s.nextLine() + "\n";
             }
             inputStream.close();
-            return result.equals("") ? null : result;
+            return result.equals("") ? "" : result;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -100,7 +100,7 @@ public class Config {
     }
 
     public static String getCustomerTestFilesPath() {
-        return sCustomerTestFilesPath;
+        return sCustomerTestFilesPath + File.separator + appTestEnvironment;
     }
 
     public static String getSqlQueriesFolderPath() {
@@ -193,7 +193,7 @@ public class Config {
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {
-        return sSvnAutomationTestsWorkspaceDirectory;
+        return sSvnAutomationTestsWorkspaceDirectory + File.separator + appTestEnvironment;
     }
 
     public static String getSvnRealTimeTestMessagesDirectory() {

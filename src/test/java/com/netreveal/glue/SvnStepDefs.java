@@ -42,15 +42,6 @@ public class SvnStepDefs {
         utils.putVariable("rememberedFileName", fileName);
     }
 
-    @When("I create file {string} in SVN automationTestsWorkspace folder if it does not exist")
-    public void iCreateFileOnInSvnAutomationTestWorkspaceFolderIfDoesNotExists(String fileName) {
-        String svnDirectory = Config.getSvnAutomationTestsWorkspaceDirectory();
-        if (!svnClient.doesFileExistInSvnRepository(svnDirectory, fileName)) {
-            svnClient.putFileOnSvnRepositoryReplacingIfExists(svnDirectory, fileName,
-                    Config.getCustomerTestFilesPath(), "File put by AutoTestFramework");
-        }
-    }
-
     @When("I get file {string} from SVN automationTestsWorkspace folder and put it locally in {string}")
     public void iGetFileFromSvnAutomationTestWorkspaceFolderAndPutItLocally(String fileName, String destination) {
         String destinationPath = "";
@@ -102,6 +93,23 @@ public class SvnStepDefs {
         }
         svnClient.putFileOnSvnRepositoryReplacingIfExists(Config.getSvnAutomationTestsWorkspaceDirectory(), fileName,
                 sourcePath, "File put by AutoTestFramework");
+    }
+
+    @When("I put file {string} from {string} to SVN automationTestsWorkspace folder if it does not exist there")
+    public void iPutFileFromToSvnAutomationTestWorkspaceFolderIfItDoesNotExistThere(String fileName, String source) {
+        String sourcePath = "";
+        String svnDirectory = Config.getSvnAutomationTestsWorkspaceDirectory();
+        switch (source) {
+            case "CUSTOMERS test files":
+                sourcePath = Config.getCustomerTestFilesPath();
+                break;
+            default:
+                sourcePath = Config.getTestDataFolderPath();
+        }
+        if (!svnClient.doesEntryExistInSvnRepository(svnDirectory, fileName)) {
+            svnClient.putFileOnSvnRepositoryReplacingIfExists(svnDirectory, fileName,
+                    sourcePath, "File put by AutoTestFramework");
+        }
     }
 
     @When("I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder")
