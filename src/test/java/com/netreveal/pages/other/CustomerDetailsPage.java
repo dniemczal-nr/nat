@@ -100,7 +100,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id,'CustomerAssociatedParty_LastName')]")
     private WebElement associatedPartyLastNameField;
 
-    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     @FindBy(xpath = "(//a[contains(@id,'Association')]/img)[1]")
