@@ -122,7 +122,6 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
     And I open menu item: "My Work->My Alerts->Create Alert"
     And I am providing and submitting a search criteria on Create Alert:
       | field             | value                     |
-      | Assignment        | <user>                    |
       | Type/Sub-Type     | AML                       |
       | Description       | BEST                      |
       | Organization Unit | Europe                    |
