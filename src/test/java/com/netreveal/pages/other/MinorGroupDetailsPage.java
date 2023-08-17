@@ -36,7 +36,7 @@ public class MinorGroupDetailsPage extends CommonNetRevealPage<MinorGroupDetails
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//div[contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement succesfullLabel;
 
     @FindBy(xpath = "//textarea[contains(@id,'CreateMinorGroupDetails_Desc')]")
