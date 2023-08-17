@@ -35,7 +35,7 @@ public class OverduePage extends CommonNetRevealPage<OverduePage> {
     @FindBy(xpath = "//span[contains(@id,'Task_ToDo')]")
     private WebElement markAsToDoHyperlink;
 
-    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     @FindBy(xpath = "(//td[contains(@class,'overdueUrlLink')]/a)[1]")
