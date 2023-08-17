@@ -31,7 +31,7 @@ Feature: CDD - 007 - Customer - Recommend to Accept
     When I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action              | Status Before       | Status After        | Reason            |
-      | Recommend to Accept | Under Investigation | Recommend to Accept | Client identified |
+      | Recommend to Accept | Under Investigation | Recommend to Accept | Client Identified |
 
     Examples:
       | user  |
