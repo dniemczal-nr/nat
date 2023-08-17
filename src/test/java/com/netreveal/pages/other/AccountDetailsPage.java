@@ -35,8 +35,7 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     @FindBy(xpath = "//td[contains(@id,'EIM_InvestigatAlert')]/input[contains(@id,'AlertId')]")
     private WebElement alertIdFilterField;
-
-
+    
     @FindBy(xpath = "//a[contains(@id,'AlertLinkToAccounts')]/span/img")
     private WebElement linkAccountToNewAlertButton;
 
