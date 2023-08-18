@@ -112,6 +112,7 @@ Feature: NetReveal Menu Items test for Admin
       | Administration->Batch Process Monitor                                     | Batch Process Monitor                               |
       | Administration->Queuing and Routing->Manage Queues                        | Manage Queues                                       |
       | Administration->Queuing and Routing->Manage Subscribers                   | Manage Subscribers                                  |
+      | Administration->Queuing and Routing->Manage Queues Priority List          | Manage Queues Priority List                         |
 #      | Administration->Queuing and Routing->Manage Workflow Rules                | Manage Rules                                        |
       | Administration->Queuing and Routing->Manage Expressions                   | Manage Expressions                                  |
 #      | Administration->Queuing and Routing->Import Configuration                 | Import Workflow Rules Configuration                 |

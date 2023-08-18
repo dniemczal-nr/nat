@@ -60,7 +60,7 @@ public class RestApiStepDefs {
         Map<String, String> singleExpectedResult = new HashMap<>();
         Map<String, Map<String, String>> finalExpectedResult = new HashMap<>();
         singleExpectedResult.put("messageResult", "Request processed successfully");
-        finalExpectedResult.put("GT-0001", singleExpectedResult);
+        finalExpectedResult.put("BHFS__SMOKE_QA02", singleExpectedResult);
 
         List<String> result = testDataHandler.isApiResponseOfProcessedIdvRtMessagesAsExpected(
                 finalExpectedResult,
