@@ -43,6 +43,7 @@ public class TestDataHandler {
         }
         return instance;
     }
+
     private NodeList getXmlNodesListByTagName(String tagName, Element xmlRootElement) {
         NodeList list = xmlRootElement.getElementsByTagName(tagName);
         if (list.getLength() > 0) {
@@ -616,7 +617,7 @@ public class TestDataHandler {
                 result = result + s.nextLine() + "\n";
             }
             inputStream.close();
-            return result.equals("") ? null : result;
+            return result.equals("") ? "" : result;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

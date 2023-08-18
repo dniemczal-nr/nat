@@ -55,7 +55,6 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
     public String sendRequestToProcessRtMessage(String xmlMessage) {
         try {
             HttpClient httpClient = HttpClient.newHttpClient();
-
             HttpRequest request = HttpRequest.newBuilder().uri(URI.create(Config.getRestApiUrlToProcessRtMessage()))
                     .headers("Content-Type", "application/xml", "Authorization", "Bearer " + getToken())
                     .POST(HttpRequest.BodyPublishers.ofString(xmlMessage)).build();

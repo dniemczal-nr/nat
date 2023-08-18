@@ -79,18 +79,14 @@ public class SvnClient {
         }
     }
 
-    public boolean doesFileExistInSvnRepository(String svnDirectory, String fileName) {
-        SVNRepository repository = getRepositoryOfDirectory(svnDirectory);
-        try {
-            repository.getFile(fileName, -1, SVNProperties.wrap(new HashMap<>()), new ByteArrayOutputStream());
-            return true;
-        } catch (SVNException e) {
-            if (e.getMessage().toLowerCase().contains("404 not found")) {
-                return false;
-            } else {
-                throw new RuntimeException(e);
+    public boolean doesEntryExistInSvnRepository(String svnDirectory, String expectedEntryName) {
+        Map<String, String> repoContent = getMapOfFilesThatRepositoryContains(svnDirectory);
+        for (Map.Entry<String, String> entry : repoContent.entrySet()) {
+            if (entry.getKey().equals(expectedEntryName)) {
+                return true;
             }
         }
+        return false;
     }
 
     public void deleteFileFromSvnRepository(String svnDirectory, String fileName, String commitMessage) {
@@ -130,6 +126,26 @@ public class SvnClient {
                 message += "\n >>> File '" + fileNameToPut + "' was added to the repository in the second attempt by "
                         + "AutoTestFramework, after the file with the same name was removed from the repository <<< ";
                 putFileOnSvnRepositoryReplacingIfExists(svnDirectory, fileNameToPut, localSourcePath, message);
+                logger.info(message);
+            } else {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    public void createDirectoryOnSvnRepository(String svnDirectory, String newDirName, String commitMessage) {
+        SVNRepository repository = getRepositoryOfDirectory(svnDirectory);
+        try {
+            ISVNEditor editor = repository.getCommitEditor(commitMessage, null, true, null);
+            editor.openRoot(-1);
+            editor.addDir(newDirName, null, -1);
+            editor.applyTextDelta(newDirName, null);
+            editor.closeDir();
+            editor.closeEdit();
+            logger.info(" >>> Directory '" + newDirName + "' was added to the repository");
+        } catch (SVNException e) {
+            if (e.getMessage().toLowerCase().contains("already exists")) {
+                String message = " >>> Directory already exists in the repository";
                 logger.info(message);
             } else {
                 throw new RuntimeException(e);

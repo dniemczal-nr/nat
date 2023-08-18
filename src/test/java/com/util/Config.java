@@ -11,12 +11,21 @@ import static com.util.Constants.*;
 
 public class Config {
 
-    private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
+    private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
+    private static String properties = sDefaultPropertyFilePath;
     private static ResourceBundle bundle;
 
+    public static void setCustomPropertiesFileName() {
+        String customPropertiesFilePath = "src/test/resources/config/";
+        if (!appTestEnvironment.equals(sDefaultTestEnvironment)) {
+            properties = customPropertiesFilePath + "environment_" + appTestEnvironment;
+        }
+    }
+
     private static ResourceBundle getResourceBundle() {
+        setCustomPropertiesFileName();
         System.out.println("Loading Properties File: '" + properties + "'");
         if (properties.equals(sDefaultPropertyFilePath)) {
             return ResourceBundle.getBundle(properties);
@@ -91,7 +100,7 @@ public class Config {
     }
 
     public static String getCustomerTestFilesPath() {
-        return sCustomerTestFilesPath;
+        return sCustomerTestFilesPath + File.separator + appTestEnvironment;
     }
 
     public static String getSqlQueriesFolderPath() {
@@ -123,7 +132,7 @@ public class Config {
     }
 
     public static String getDBConnectString() {
-        return getProperty(sDBConnectionString, false);
+        return getProperty(sDefaultDBConnectionString, false);
     }
 
     public static String getDBUserName() {
@@ -146,12 +155,17 @@ public class Config {
         return getProperty(sRestApiPassword, false);
     }
 
+    public static String getRestApiEnvironment() {
+        return getProperty(sRestApiPassword, false);
+    }
+
     public static String getRestApiUrlToGetToken() {
-        return sRestApiUrlToGetToken;
+        return getProperty(sRestApiUrlToGetToken, false);
+
     }
 
     public static String getRestApiUrlToProcessRtMessage() {
-        return sRestApiUrlToProcessRtMessage;
+        return getProperty(sRestApiUrlToProcessRtMessage, false);
     }
 
     public static String getAppHostName() {
@@ -160,13 +174,7 @@ public class Config {
     }
 
     public static String getAppPort() {
-        String port;
-        if (properties.equals(sDefaultPropertyFilePath)) {
-            port = appPort;
-        } else {
-            port = getProperty(appPortKey, false);
-        }
-        return port;
+        return appPort;
     }
 
     public static String getSvnUsername() {
@@ -186,7 +194,7 @@ public class Config {
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {
-        return sSvnAutomationTestsWorkspaceDirectory;
+        return sSvnAutomationTestsWorkspaceDirectory + File.separator + appTestEnvironment;
     }
 
     public static String getSvnRealTimeTestMessagesDirectory() {
