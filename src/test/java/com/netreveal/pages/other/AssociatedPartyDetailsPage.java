@@ -94,7 +94,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//input[contains(@name,'CASE_IDENTIFIER')]")
     private WebElement caseIdField;
 
-    @FindBy(xpath = "(//td[contains(@class,'SELECT_CASE')]/a)[1]")
+    @FindBy(xpath = "(//table[contains(@id, 'SearchCase_SearchResult')]//tbody//tr[not(.//img)]"
+            + "//td[contains(concat(' ',normalize-space(@class),' '),'SELECT_CASE')]/a)[1]")
     private WebElement firstCaseName;
 
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
@@ -205,6 +206,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//span[contains(@id,'CDDRiskFactors')][contains(text(),'Save')]")
     private WebElement saveCddRiskButton;
+
+    @FindBy(xpath = "//span[@class=' cs-icon cs-icon-chevron-right']")
+    private WebElement goToNextPage;
 
     @FindBy(xpath = "//a[contains(@id,'PEP_Edit')]/img")
     private WebElement editPepButton;
@@ -536,16 +540,34 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
 
-    public boolean isRememberedCaseNamePresent() {
+    public boolean isRememberedCaseNamePresent() throws InterruptedException {
         String caseName = scenarioDataContainer.getValue("caseName");
+        boolean found = false;
+        String nextPageNumberButton = "//nav[contains(@class,'btn-group cs-pagination-btn-group ')]"
+                + "/span/following-sibling::a";
+        boolean nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+        while (nextPagePresent && !found) {
+            if (caseName.length() > 25) {
+                String displayedCaseName = caseName.substring(0, 25);
+                String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + displayedCaseName + "')]";
+                found = utils.isElementPresent(By.xpath(path));
+            } else {
+                String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + caseName + "')]";
+                found = utils.isElementPresent(By.xpath(path));
+            }
+            goToNextPage.click();
+            Thread.sleep(3000);
+            nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+        }
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);
             String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + displayedCaseName + "')]";
-            return utils.isElementPresent(By.xpath(path));
+            found = utils.isElementPresent(By.xpath(path));
         } else {
             String path = "//td[contains(@class,'CaseName')]//span[contains(text(),'" + caseName + "')]";
-            return utils.isElementPresent(By.xpath(path));
+            found = utils.isElementPresent(By.xpath(path));
         }
+        return found;
     }
 
     public void selectRememberedCase() {
