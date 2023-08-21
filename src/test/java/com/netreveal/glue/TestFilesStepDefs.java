@@ -99,7 +99,7 @@ public class TestFilesStepDefs {
 
     @When("I save used SubjectIds from remembered CUSTOMERS file "
             + "to remember them until next QA environment cleaning rebuild")
-    public void iSaveSubjectsIdsFromPutRememberedCustomersFileInFileToRememberThemUntilNextQaEnvironmentBuild() {
+    public void iSaveUsedSubjectsIdsFromRememberedCustomersFileToRememberThemUntilNextQaEnvironmentCleaningRebuild() {
         String rememberedFileName = utils.getVariable("newTestFileName");
         String content = "";
         if (scenarioDataContainer.getValue("customersFilePutWithSuccess").equals("true")) {
