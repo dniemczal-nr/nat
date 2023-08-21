@@ -20,6 +20,7 @@ Feature: Project Specific - 317 - Test new Lookup Screens from BHFS Administrati
     And I see link with title: "Queue Name: WLM_L2_QUEUE"
     And I click element by text: "<queue>"
     And I click element by text: "CA-Sanctions"
+    And I do not see button with label: "Add"
     And I enter value: "6" to text field with ValueName: "LOOKUP_DESC"
     And I click element by id: "save"
     Then I see text: "6" in: "cell_EIMBHFS_Lookup_Desc"

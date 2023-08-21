@@ -16,6 +16,7 @@ Feature: Project Specific - 007 - WLM - Verify DJ PFA PEP RCA Structure And Fiel
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Lists->DowJones PFA"
     And I click on link with text: "FACTIVA PFA"
+    And I wait here for: "2" seconds
     And I scroll to element with id: "sort2204_HeaderRow"
     And I click icon button with hint: "Watch Person Details"
     And I click element by id: "back"
