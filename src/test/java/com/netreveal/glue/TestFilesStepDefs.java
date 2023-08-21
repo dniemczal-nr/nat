@@ -8,6 +8,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.io.File;
 import java.util.LinkedHashMap;
 import java.util.List;
 
@@ -96,8 +97,8 @@ public class TestFilesStepDefs {
                 "subjectsIdsAlreadyEnteredByBatch.txt");
     }
 
-    @When("I save SubjectIds from remembered CUSTOMERS file "
-            + "in file to remember them as already used until next QA environment build")
+    @When("I save used SubjectIds from remembered CUSTOMERS file "
+            + "to remember them until next QA environment cleaning rebuild")
     public void iSaveSubjectsIdsFromPutRememberedCustomersFileInFileToRememberThemUntilNextQaEnvironmentBuild() {
         String rememberedFileName = utils.getVariable("newTestFileName");
         String content = "";
@@ -110,9 +111,11 @@ public class TestFilesStepDefs {
     }
 
     @When("I clear file that stores CustomersIDs already entered by batch, "
-            + "if last QA build was after last Customers load by batch")
+            + "if it is just after new QA build and old alerts do not exist in DB")
     public void iClearFileThatStoresCustomersIdsAlreadyEnteredByBatchIfLastQaBuildWasAfterLastCustomersLoadByBatch() {
-        if (testDataHandler.isLastQaBuildDateAfterLastPutCustomersByBatch()) {
+        boolean condition1 = testDataHandler.isLastQaBuildDateAfterLastPutCustomersByBatch();
+        boolean condition2 = scenarioDataContainer.getValue("doOldAlertsExists").equals("yes");
+        if (condition1 && !condition2) {
             testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
                     "subjectsIdsAlreadyEnteredByBatch.txt", "");
         }
@@ -271,15 +274,23 @@ public class TestFilesStepDefs {
         utils.putVariable("endofday", endOfday);
     }
 
-    @Then("I remove new created EntityType {} test file")
-    public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
-        testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("newTestFileName"));
-    }
-
     @When("I get and store RT messages data from file {string}")
     public void iGetAndStoreRtMessagesDataFromFile(String messagesFileName) {
         TestDataHandler testDataHandler = TestDataHandler.getInstance();
         testDataHandler.getAndStoreRtMessagesDataFromFile(messagesFileName);
+    }
+
+    @When("I get and store as list rows of {string} file from local {string} test files directory")
+    public void iGetAndStoreAsListRowsOfFileFromLocalTestFilesDirectory(String fileName, String sourceLocalFolder) {
+        String sourceFileLocalPath = testDataHandler.getSpecifiedTestFilesLocalPath(sourceLocalFolder) + File.separator
+                + fileName;
+        List<String> contentList = testDataHandler.readLocalFileAndGetNotEmptyRows(sourceFileLocalPath);
+        scenarioDataContainer.putList("rememberedList", contentList);
+    }
+
+    @Then("I remove new created EntityType {} test file")
+    public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
+        testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("newTestFileName"));
     }
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent from "

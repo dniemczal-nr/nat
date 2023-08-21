@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SvnClient;
+import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.java.en.When;
@@ -10,6 +11,7 @@ public class SvnStepDefs {
 
     private SvnClient svnClient = new SvnClient();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = Utils.getInstance();
 
     @When("I get Test Users xml file from SVN and put it locally")
@@ -42,70 +44,35 @@ public class SvnStepDefs {
         utils.putVariable("rememberedFileName", fileName);
     }
 
-    @When("I get file {string} from SVN automationTestsWorkspace folder and put it locally in {string}")
-    public void iGetFileFromSvnAutomationTestWorkspaceFolderAndPutItLocally(String fileName, String destination) {
-        String destinationPath = "";
-        switch (destination) {
-            case "CUSTOMERS test files":
-                destinationPath = Config.getCustomerTestFilesPath();
-                break;
-            default:
-                destinationPath = Config.getTestDataFolderPath();
-        }
+    @When("I get file {string} from SVN automationTestsWorkspace folder and put it locally in {string} test files")
+    public void iGetFileFromSvnAutomationTestWorkspaceFolderAndPutItLocallyInTestFiles(String fileName,
+                                                                                       String destination) {
+        String destinationPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnAutomationTestsWorkspaceDirectory(), fileName,
                 destinationPath);
     }
 
-    @When("I get file {string} from SVN {string} folder and put it locally in {string}")
-    public void iGetFileFromSvnAutomationTestWorkspaceFolderAndPutItLocally(String fileName, String svnSource,
+    @When("I get file {string} from SVN {string} folder and put it locally in {string} test files")
+    public void iGetFileFromSvnAutomationTestWorkspaceFolderAndPutItLocallyInTestFiles(String fileName,
+                                                                                       String svnSource,
                                                                             String destination) {
-        String sourceSvnDirectory = "";
-        String destinationPath = "";
-        switch (svnSource) {
-            case "CUSTOMERS test files":
-                sourceSvnDirectory = Config.getSvnCustomersFileDirectory();
-                break;
-            default:
-                sourceSvnDirectory = Config.getSvnAutomationTestsWorkspaceDirectory();
-        }
-        switch (destination) {
-            case "CUSTOMERS test files":
-                destinationPath = Config.getCustomerTestFilesPath();
-                break;
-            case "SQL queries":
-                destinationPath = Config.getSqlQueriesFolderPath();
-                break;
-            default:
-                destinationPath = Config.getTestDataFolderPath();
-        }
+        String sourceSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(svnSource);
+        String destinationPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(sourceSvnDirectory, fileName, destinationPath);
     }
 
-    @When("I put file {string} from {string} to SVN automationTestsWorkspace folder")
-    public void iPutFileFromToSvnAutomationTestWorkspaceFolder(String fileName, String source) {
-        String sourcePath = "";
-        switch (source) {
-            case "CUSTOMERS test files":
-                sourcePath = Config.getCustomerTestFilesPath();
-                break;
-            default:
-                sourcePath = Config.getTestDataFolderPath();
-        }
+    @When("I put file {string} from {string} local test files to SVN automationTestsWorkspace folder")
+    public void iPutFileFromLocalTestFilesToSvnAutomationTestWorkspaceFolder(String fileName, String source) {
+        String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
         svnClient.putFileOnSvnRepositoryReplacingIfExists(Config.getSvnAutomationTestsWorkspaceDirectory(), fileName,
                 sourcePath, "File put by AutoTestFramework");
     }
 
-    @When("I put file {string} from {string} to SVN automationTestsWorkspace folder if it does not exist there")
+    @When("I put file {string} from {string} local test files to SVN automationTestsWorkspace folder "
+            + "if it does not exist there")
     public void iPutFileFromToSvnAutomationTestWorkspaceFolderIfItDoesNotExistThere(String fileName, String source) {
-        String sourcePath = "";
+        String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
         String svnDirectory = Config.getSvnAutomationTestsWorkspaceDirectory();
-        switch (source) {
-            case "CUSTOMERS test files":
-                sourcePath = Config.getCustomerTestFilesPath();
-                break;
-            default:
-                sourcePath = Config.getTestDataFolderPath();
-        }
         if (!svnClient.doesEntryExistInSvnRepository(svnDirectory, fileName)) {
             svnClient.putFileOnSvnRepositoryReplacingIfExists(svnDirectory, fileName,
                     sourcePath, "File put by AutoTestFramework");

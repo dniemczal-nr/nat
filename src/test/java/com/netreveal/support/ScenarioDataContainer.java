@@ -71,8 +71,8 @@ public class ScenarioDataContainer {
         return mapsContainer.get(mapName);
     }
 
-    public void putList(String mapName, List<String> list) {
-        listContainer.put(mapName, list);
+    public void putList(String listName, List<String> list) {
+        listContainer.put(listName, list);
     }
 
     public List<String> getList(String listName) {
