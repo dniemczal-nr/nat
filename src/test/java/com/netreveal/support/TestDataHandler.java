@@ -1127,9 +1127,9 @@ public class TestDataHandler {
     public String changeSomeCharsInSubjectIdToMakeItDifferent(String subjectId, String regex) {
         char currentLetter = subjectId.charAt(3);
         try {
-            if (String.valueOf(currentLetter).matches(regex)) {
-                subjectId = replaceSubstringOfValue(subjectId, 3, 4, utils.getNextAlphabetLetterFromSpecifiedRange(
-                        currentLetter, regex));
+            String nextLetter = utils.getNextAlphabetLetterFromSpecifiedRange(currentLetter, regex);
+            if (nextLetter.matches(regex)) {
+                subjectId = replaceSubstringOfValue(subjectId, 3, 4, nextLetter);
             } else if (String.valueOf(currentLetter).matches("[0-9]")) {
                 int newValue = Integer.parseInt(String.valueOf(currentLetter)) + 1;
                 if (newValue < 10) {
