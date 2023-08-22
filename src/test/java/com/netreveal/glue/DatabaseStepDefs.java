@@ -59,6 +59,18 @@ public class DatabaseStepDefs {
                                 + "lastCustomersPutDate.txt"));
     }
 
+    @When("I check if any alerts associated with remembered CustomersIds list still exist in DB")
+    public void iGetFromDbAndStoreListOfAlertsAssociatedWithRememberedCustomersIdsListThatHaveEverBeenGenerated() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
+                scenarioDataContainer.getList("rememberedList"), "1999-09-09");
+        if (scenarioDataContainer.getAlerts().size() > 0) {
+            scenarioDataContainer.putValue("doOldAlertsExists", "yes");
+        } else {
+            scenarioDataContainer.putValue("doOldAlertsExists", "no");
+        }
+    }
+
     @When("I get and store the date of the last QA build from the DB")
     public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();

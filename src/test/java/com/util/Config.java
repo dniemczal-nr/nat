@@ -201,8 +201,8 @@ public class Config {
         return sSvnRealTimeTestMessagesDirectory;
     }
 
-    public static String getSvnOrgUnitsSqlFileDirectory() {
-        return sSvnOrgUnitsSqlFileDirectory;
+    public static String getSvnSqlFilesDirectory() {
+        return sSvnSqlFilesDirectory;
     }
 
     public static String getUserDataAdminUsername() {

@@ -1127,7 +1127,7 @@ public class TestDataHandler {
     public String changeSomeCharsInSubjectIdToMakeItDifferent(String subjectId, String regex) {
         char currentLetter = subjectId.charAt(3);
         try {
-            if (String.valueOf(currentLetter).matches("[A-Z]")) {
+            if (String.valueOf(currentLetter).matches(regex)) {
                 subjectId = replaceSubstringOfValue(subjectId, 3, 4, utils.getNextAlphabetLetterFromSpecifiedRange(
                         currentLetter, regex));
             } else if (String.valueOf(currentLetter).matches("[0-9]")) {
@@ -1179,7 +1179,7 @@ public class TestDataHandler {
 
                 while (alreadyUsedIds.contains(subjectIdForPotentialUpdate)) {
                     subjectIdForPotentialUpdate = changeSomeCharsInSubjectIdToMakeItDifferent(
-                            subjectIdForPotentialUpdate, "[B-Z]");
+                            subjectIdForPotentialUpdate, "[M-Z]");
                 }
 
                 LinkedHashMap<String, String> singleRow = getRowFromTestFile(i, EntityType.CUSTOMER,
@@ -1199,6 +1199,17 @@ public class TestDataHandler {
         } else {
             logger.error(" >>> File: '" + customerTestFileName + "' is EMPTY <<<");
             throw new Exception(" >>> File: ' + customerTestFileName + ' is EMPTY <<< ");
+        }
+    }
+
+    public String getSpecifiedTestFilesLocalPath(String localTestFilesName) {
+        switch (localTestFilesName) {
+            case "CUSTOMERS":
+                return Config.getCustomerTestFilesPath();
+            case "SQL queries":
+                return Config.getSqlQueriesFolderPath();
+            default:
+                return null;
         }
     }
 }

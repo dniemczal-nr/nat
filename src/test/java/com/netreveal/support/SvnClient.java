@@ -1,5 +1,6 @@
 package com.netreveal.support;
 
+import com.util.Config;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.tmatesoft.svn.core.*;
@@ -179,9 +180,19 @@ public class SvnClient {
         Map<String, String> repoContent = getMapOfFilesThatRepositoryContains(repoSvnDirectory);
         String result = null;
         for (Map.Entry<String, String> entry : repoContent.entrySet()) {
-            String currentKey = entry.getKey();
             result = entry.getKey().contains(str) ? entry.getKey() : result;
         }
         return result;
+    }
+
+    public String getSpecifiedTestFilesSvnPath(String svnTestFilesName) {
+        switch (svnTestFilesName) {
+            case "CUSTOMERS":
+                return Config.getSvnCustomersFileDirectory();
+            case "SQL queries":
+                return Config.getSvnSqlFilesDirectory();
+            default:
+                return null;
+        }
     }
 }
