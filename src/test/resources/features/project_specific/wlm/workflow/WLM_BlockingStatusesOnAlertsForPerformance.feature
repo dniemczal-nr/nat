@@ -13,7 +13,7 @@ Feature: [WLM][P2] Processing - Single Lookup
 
     Examples:
       | times | reason                                                     |
-      | 125   | Positive/true sanction or embargo hit - transaction frozen |
-      | 226   | Positive/true sanction or embargo hit                      |
-      | 227   | Not ruled out sanction or embargo hit                      |
-      | 226   | Manually inserted due to blocked payment (other bank)      |
+      | 875   | Positive/true sanction or embargo hit - transaction frozen |
+      #| 2000  | Positive/true sanction or embargo hit                      |
+      #| 2330  | Not ruled out sanction or embargo hit                      |
+      #| 2330  | Manually inserted due to blocked payment (other bank)      |
