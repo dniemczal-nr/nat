@@ -2000,10 +2000,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 waits.waitForElementVisibility(customersSection);
                 waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
                 waits.waitForElementVisibility(customerIdField);
-                customerIdField.clear();
-                customerIdField.sendKeys("%" + customerId + i + "%");
+                customerIdField.sendKeys("%C%");
                 searchButton.click();
-                waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+                String dependentAvailableToSelectCustomer = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[" + i + "]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(dependentAvailableToSelectCustomer));
             }
         }
     }
