@@ -149,7 +149,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "(//a[contains(text(),'Assign to me')])[1]")
     private WebElement assignToMe;
 
-    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')]")
+    @FindBy(xpath = "//select[contains(@id,'STATUS_ID')] | //div[contains(@id,'Status')]//input")
     private WebElement alertStatus;
 
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_CustomerRiskRate')]")
@@ -342,6 +342,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                         waits.waitForElementToBeClickableAndClick(createdBetweenFromInput);
                         createdBetweenFromInput.clear();
                         createdBetweenFromInput.sendKeys(allAlerts.getCreatedBetweenFrom());
+                        createdBetweenFromInput.sendKeys(Keys.TAB);
                         break;
                     case "Active/Inactive":
                         waits.waitForElementVisibility(activeFlag);

@@ -12,7 +12,7 @@ Feature: CDD - 001 - Customer - Assign alert to user
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: CDD - 003 - User can assign the CDD Alert to himself
+  Scenario Outline: CDD - 001 - User can assign the CDD Alert to himself
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
