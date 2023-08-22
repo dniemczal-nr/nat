@@ -90,7 +90,7 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder
     And I remove new created EntityType CUSTOMER test file
 
-    And I put file "subjectsIdsAlreadyEnteredByBatch.txt" from "CUSTOMERS" to SVN automationTestsWorkspace folder
+    And I put file "subjectsIdsAlreadyEnteredByBatch.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
     And I disconnect from BATCH server
 
     Examples:
