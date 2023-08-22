@@ -70,7 +70,8 @@ public class SvnStepDefs {
 
     @When("I put file {string} from {string} local test files to SVN automationTestsWorkspace folder "
             + "if it does not exist there")
-    public void iPutFileFromLocalTestFilesToSvnAutomationTestWorkspaceFolderIfItDoesNotExistThere(String fileName, String source) {
+    public void iPutFileFromLocalTestFilesToSvnAutomationTestWorkspaceFolderIfItDoesNotExistThere(String fileName,
+                                                                                                  String source) {
         String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
         String svnDirectory = Config.getSvnAutomationTestsWorkspaceDirectory();
         if (!svnClient.doesEntryExistInSvnRepository(svnDirectory, fileName)) {
