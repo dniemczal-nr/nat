@@ -2508,4 +2508,17 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(elementXpath);
         driver.findElement(elementXpath);
     }
+
+    @When("^I make sure that supplementary view is set to \"(.*)\" on All Alerts Page$")
+    public void iMakeSureThatSupplementaryAttrViewIsSetToOnAllAlertsPage(String view) {
+        if (view.equals("ab-collapse collapsed")) {
+            By selectCollapsedView = By.xpath("//a[@id='WLMBHFS_AlertsSearch_SupplementaryAttr_Static'][@class='"
+                    + view + "']");
+            waits.waitForElementToBeClickableAndClick(selectCollapsedView);
+        } else if (view.equals("ab-collapse expanded")) {
+            By selectExpandView = By.xpath("//a[@id='WLMBHFS_AlertsSearch_SupplementaryAttr_Static'][@class='"
+                    + view + "']");
+            waits.waitForElementVisibility(selectExpandView);
+        }
+    }
 }
