@@ -2541,9 +2541,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + "'" + value + "'] | .//td[contains(@class,'" + fieldName + "')]"
                 + "/a[contains(text(),'" + value + "')] | .//span[@class='" + fieldName + "' and contains(text(),'"
                 + value + "')] | //span[contains(@class, " + fieldName + ")]//span[contains(text(), " + value + ")] | "
-                + "//input[contains(@name, '" + fieldName + "')]//ancestor::span[contains(text(), '" + value + "' )] | "
+                + "//input[contains(@name, '" + fieldName + "')]//ancestor::span[contains(text(), '" + value + "')] | "
                 + "//input[contains(@name, '" + fieldName + "')]//preceding-sibling::span[contains(text(), '" + value
-                + "' )]";
+                + "')]";
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }

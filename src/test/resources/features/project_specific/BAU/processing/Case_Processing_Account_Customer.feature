@@ -23,7 +23,8 @@ Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] Case Processing Customer Account-S
   @DNBES-88_2
   @DNBPLATMIG-1268_2
   Scenario: Linking customer
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
     And I link Case to New Customer as Main Subject with customerId: "[CUSTOMER_ID]"

@@ -9,12 +9,13 @@ Feature: [BAU][P2] Alert Workflow
     And I log into application by login: "admin" and password: "password"
 
   @DNBES-17
-  Scenario: [DNBES-17] Home Page - The text field and reason drop down must not be mandatory in following mass actions: reassigning an alert, Linking to an existing case
-    When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
+  Scenario Outline: [DNBES-17] Home Page - The text field and reason drop down must not be mandatory in following mass actions: reassigning an alert, Linking to an existing case
+    When I create new Alert with alertDescription: "Test", type: "<type>", organizationUnit: "Norway Eiendom", score: "99"
+    And I create new Case with narrativeCase: "test", type: "<type>", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
     And I go to Home Page
     And I click element with label: "AML Alerts"
-    And I enter value: "AML - Suspicious Activity" to filter field: "Type/Sub-Type"
+    And I enter value: "<type>" to filter field: "Type/Sub-Type"
     And I enter value: "Triage" to filter field: "Status"
     And I enter value: "Norway" to filter field: "Org. Unit"
     And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "AML Alerts"
@@ -27,6 +28,10 @@ Feature: [BAU][P2] Alert Workflow
     And I clear filters on interactive section
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
     Then I see value: "aml controller" in field: "ASSIGNED_TO"
+
+    Examples:
+      | type                      |
+      | AML - Suspicious Activity |
 
   @DNBES-17
   Scenario: [DNBES-17] The text field and reason drop down must not be mandatory in following key actions: reassigning an alert, Request for information, Reopening an alert, Linking to an existing case
