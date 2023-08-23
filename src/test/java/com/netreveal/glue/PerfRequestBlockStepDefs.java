@@ -45,7 +45,6 @@ public class PerfRequestBlockStepDefs extends BasePage<PerfRequestBlockStepDefs>
             genericStep.iSelectValueFromDropdownListWithName("Block", "workflowActionId");
             genericStep.iSelectValueFromDropdownListWithName(reason, "workflowReasonCode");
             genericStep.iClickButtonWithLabel("Perform");
-            genericStep.iClickButtonWithLabel("Save");
         }
     }
 }
