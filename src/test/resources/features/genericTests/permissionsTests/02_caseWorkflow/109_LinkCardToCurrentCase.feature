@@ -14,7 +14,6 @@ Feature:  Permissions - 109 - Case - Link Card(s) to Current Case Mass Action
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am searching for all Cases in status "Under Investigation" and type "" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I am on Main Menu
     And I open menu item: "Back Office->Cards"

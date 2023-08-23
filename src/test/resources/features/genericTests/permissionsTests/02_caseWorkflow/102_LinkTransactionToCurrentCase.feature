@@ -14,7 +14,6 @@ Feature: Permissions - 102 - Case - Link Transaction To Current Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am searching for all Cases in status "Under Investigation" and type "" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I am getting Case Name on Case Details Page
     And I am on Main Menu
