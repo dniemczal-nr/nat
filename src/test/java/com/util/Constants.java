@@ -5,8 +5,8 @@ public class Constants {
     public static final String propertyFileKey = "prop.file";
     public static final String appHostnameKey = "application.hostname";
     public static final String appPortKey = "application.port";
-    public static final String sDefaultAppHostname = "beast.ispfb.fs.caws.local";
-    public static final String sDefaultAppPort = "9090";
+    public static final String sDefaultAppHostname = "ui-lb.qa.ispfb.fs.caws.local";
+    public static final String sDefaultAppPort = "24200";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";
 
