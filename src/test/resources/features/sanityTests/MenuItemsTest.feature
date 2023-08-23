@@ -73,7 +73,7 @@ Feature: NetReveal Menu Items test for Admin
       | Administration->Authorisation->Permission Editor                          | Permission Editor                                   |
       | Administration->Authorisation->Domains                                    | Domains                                             |
       | Administration->Authorisation->Organizational Units                       | Organizational Units                                |
-#      | Administration->Auditing->Audit Log Search                                | Audit Log Search                                    |
+      | Administration->Auditing->Audit Log Search                                | Audit Log Search                                    |
       | Administration->Auditing->Audit Configuration                             | Audit Configuration                                 |
 #      | Administration->Auditing->User Summary                                    | User Summary                                        |
       | Administration->Auditing->Permission Analysis                             | Permission Analysis                                 |

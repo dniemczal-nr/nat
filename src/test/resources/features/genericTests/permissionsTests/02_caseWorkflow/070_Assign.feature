@@ -15,7 +15,7 @@ Feature:  Permissions - 070 - Case - Assign (Single Action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
-    And I am searching for all Cases in status "Under Investigation" and type "CDD - Customer Acceptance" on All Cases Page
+    And I am searching for all Cases in status "Under Investigation" and type "<type>" on All Cases Page
     And I select the first not locked Case on All Cases Page
     And I click key action type: "Assign" on Case Details Page
     And I select user "<actionUser>" to whom the Case will be assigned on Case Details Page
@@ -23,7 +23,7 @@ Feature:  Permissions - 070 - Case - Assign (Single Action)
     Then I assert that Case status is assigned to "<actionUser>" on Case Details Page
 
     Examples:
-      | user               | actionUser  |
-      | admin              | System User |
-      | test-wlmsupervisor | System User |
-      | test-cddsupervisor | System User |
+      | user               | actionUser  | type                      |
+      | admin              | System User | CDD - Customer Acceptance |
+      | test-wlmsupervisor | System User |                           |
+      | test-cddsupervisor | System User | CDD - Customer Acceptance |
