@@ -1565,12 +1565,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param hint e.g. hint="[Alt+B] Back"
      */
-    @And("^I click icon button with hint: \"([^\"]*)\"$")
+    @When("^I click icon button with hint: \"([^\"]*)\"$")
     public void iClickIconButtonWithHint(String hint) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ICON_BUTTON"), hint);
         utils.waitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
+        //workaround for stale element reference: element is not attached to the page document
+        try {
+            executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
+        } catch (StaleElementReferenceException e) {
+            executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
+        }
+
         iWaitForProcessingEnd();
     }
 
