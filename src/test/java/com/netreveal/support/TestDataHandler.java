@@ -664,6 +664,49 @@ public class TestDataHandler {
         }
     }
 
+    public void compareCustomerDataFromFileWithAlertData() {
+
+    }
+
+    public boolean doesAlertAllMatchDataContainsProperValue(String allMatchData, String watchlistFieldName,
+                                                            String value) {
+        String expectedValue = watchlistFieldName + " = <cm>" + value + "</cm>";
+        return allMatchData.contains(expectedValue);
+    }
+
+    public String getCustomerColumnValueFromFileUsingWatchlistFieldName(String customerFileName,
+                                                                        String watchlistFieldName, String customerId) {
+        String customerColumnName = null;
+        switch (watchlistFieldName) {
+            case "subject_name":
+                customerColumnName = "CustomerName";
+                break;
+            case "subject_dob":
+                customerColumnName = "DateOfBirth";
+                break;
+            case "subject_nationality":
+                customerColumnName = "NationalityCode";
+                break;
+            case "subject_country_of_origin":
+                customerColumnName = "CountryOfOrigin";
+                break;
+            case "subject_country_of_residence":
+                customerColumnName = "CountryOfResidence";
+                break;
+            case "subject_national_id":
+                customerColumnName = "NationalId";
+                break;
+            case "subject_passport_id":
+                customerColumnName = "PassportId";
+                break;
+            case "subject_tax_number":
+                customerColumnName = "TaxNumber";
+                break;
+        }
+        return getColumnValueFromSpecifiedRowOfTestFile(EntityType.CUSTOMER, customerFileName, customerColumnName,
+                customerId);
+    }
+
     public LinkedHashMap<String, String> verifyDbDataOfAllGeneratedBatchAlerts(String fileName) throws Exception {
         StringBuilder message = new StringBuilder("===== VERIFICATION OF DB DATA FOR BATCH ALERTS GENERATED ON "
                 + readLocalFile(Config.getCustomerTestFilesPath() + File.separator
