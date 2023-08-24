@@ -19,7 +19,6 @@ Feature:  Permissions - 073 - Case - Link to a New Minor Group
       | field           | value                     |
       | Date From       | 01/01/2000                |
       | Status          | <status>                  |
-    And I search for all Cases in Type/Sub-Type "<type>" on All Cases Page
     And I select first available Case checkbox on all Cases Page
     And I link Case to new Minor Group (mass action) on all Cases Page
     And I select the first available case on All Cases Page

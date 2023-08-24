@@ -107,7 +107,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//a[contains(text(),'Date Charged:')]")
     private WebElement arrestDetailsInformation;
 
-    @FindBy(xpath = "//img[contains(@alt,'Attach File')]")
+    @FindBy(xpath = "//label[contains(@name,'AttachedFile')]")
     private WebElement attachFileButton;
 
     @FindBy(xpath = "//input[contains(@name,'DOCUMENT_NAME')]")
