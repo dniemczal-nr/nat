@@ -21,7 +21,7 @@ Feature:  Permissions - 074 - Case - Link to a New Minor Group
       | Active/Inactive      | Active              |
       | Type/Sub-Type        | AML                 |
       | Status               | Under Investigation |
-    Then I select the first not locked Case on All Cases Page
+    And I select the first not locked Case on All Cases Page
     And I click key action type: "Link to a New Minor Group" on Case Details Page
     And I link Case to new Minor Group (single action) on Case Details Page
     And I navigate to "Entities" tab on Case Details Page
