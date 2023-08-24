@@ -61,7 +61,8 @@ Feature: Project Specific - 170 - QC WLM Alert - updates to Assign workflow acti
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page
     And I click element by id: "WLMBHFS_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "<status>" from dropdown list with name: "STATUS_ID"
+    #And I select value: "<status>" from dropdown list with name: "STATUS_ID"
+    And I select value: "New" from multi-choice dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I wait here for: "6" seconds
     And I wait for end of the processing

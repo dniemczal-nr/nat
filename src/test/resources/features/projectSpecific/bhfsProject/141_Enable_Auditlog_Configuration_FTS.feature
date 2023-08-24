@@ -18,6 +18,7 @@ Feature: Project Specific - 141 - Enable Audit log configuration for FTS
     And I click element by id: "search-submit-button"
     And I am on Main Menu
     And I open menu item: "Administration->Auditing->Audit Log Search"
+    And I wait here for: "2" seconds
     And I select value: "cddsupervisor" from dropdown list with name: "LOGIN"
     And I click element by id: "Search"
     Then I see text: "View" in: "cell_base_AuditLogActionName"
