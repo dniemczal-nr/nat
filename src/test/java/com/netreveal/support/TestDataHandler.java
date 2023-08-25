@@ -673,7 +673,15 @@ public class TestDataHandler {
         for (String watchlistFieldName : extractedFieldsNames) {
             String fileColumnName = translateWatchlistFieldNameToCustomerColumnName(watchlistFieldName);
             String valueFromFile = mappedRowFromFile.get(fileColumnName);
-            String valueInAllMatchDataFormat = watchlistFieldName + " = <cm>" + valueFromFile + "</cm>";
+            if (fileColumnName.equals("CountryOfResidence") || fileColumnName.equals("CountryOfOrigin")
+                    || fileColumnName.equals("NationalityCode")) {
+                valueFromFile = translateCountryCodeToCountryName(valueFromFile);
+            }
+            if (fileColumnName.equals("DateOfBirth")) {
+                valueFromFile = valueFromFile.substring(0,2) + "/" + valueFromFile.substring(2,4)
+                        + "/" + valueFromFile.substring(4);
+            }
+                String valueInAllMatchDataFormat = watchlistFieldName + " = <cm>" + valueFromFile + "</cm>";
             if (!allMatchData.contains(valueInAllMatchDataFormat)) {
                 finalMessage.append(" >>> BAD value in 'All match data' for the watchlist field: '")
                         .append(watchlistFieldName).append("'. The correct value from CUSTOMERS file is: '")
@@ -681,7 +689,7 @@ public class TestDataHandler {
                 result = "false";
             } else {
                 finalMessage.append(" Value in 'All match data' for the watchlist field: '").
-                        append(watchlistFieldName).append("' is correct.\n");
+                        append(watchlistFieldName).append("' IS CORRECT.\n");
             }
         }
         resultList.add(result);
