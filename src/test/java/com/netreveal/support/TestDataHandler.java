@@ -571,8 +571,12 @@ public class TestDataHandler {
                 return "subject_passport_id";
             case "TAX":
                 return "subject_tax_number";
-            default:
+            case "XXX":
                 return null;
+            default:
+                String message = "'" + code + "' - no such watchlist field code to translate.";
+                logger.error(message);
+                throw new RuntimeException(message);
         }
     }
 
@@ -589,9 +593,18 @@ public class TestDataHandler {
     public List<String> extractWatchlistFieldNamesFromSubjectId(String subjectId) {
         String watchlistFieldsCodes = getInformationFromSubjectId(subjectId, "watchlistFieldsCodes");
         List<String> codesTranslated = new ArrayList<>();
-        codesTranslated.add(translateWatchlistFieldCodeToFieldName(watchlistFieldsCodes.substring(0, 3)));
-        codesTranslated.add(translateWatchlistFieldCodeToFieldName(watchlistFieldsCodes.substring(3, 6)));
-        codesTranslated.add(translateWatchlistFieldCodeToFieldName(watchlistFieldsCodes.substring(6)));
+        String value1 = translateWatchlistFieldCodeToFieldName(watchlistFieldsCodes.substring(0, 3));
+        String value2 = translateWatchlistFieldCodeToFieldName(watchlistFieldsCodes.substring(3, 6));
+        String value3 = translateWatchlistFieldCodeToFieldName(watchlistFieldsCodes.substring(6));
+        if (value1 != null) {
+            codesTranslated.add(value1);
+        }
+        if (value2 != null) {
+            codesTranslated.add(value2);
+        }
+        if (value3 != null) {
+            codesTranslated.add(value3);
+        }
         return codesTranslated;
     }
 
@@ -599,9 +612,10 @@ public class TestDataHandler {
         List<String> extractedFieldsNames = extractWatchlistFieldNamesFromSubjectId(subjectId);
         boolean result = true;
         for (String fieldName : extractedFieldsNames) {
-            if (fieldName != null) {
-                result = allMatchData.contains(fieldName) && result;
-            }
+            result = allMatchData.contains(fieldName) && result;
+        }
+        if (extractedFieldsNames.size() == 0) {
+            logger.warn("List of watchlist fields to be verified in 'All match data' is empty");
         }
         return result;
     }
@@ -678,18 +692,18 @@ public class TestDataHandler {
                 valueFromFile = translateCountryCodeToCountryName(valueFromFile);
             }
             if (fileColumnName.equals("DateOfBirth")) {
-                valueFromFile = valueFromFile.substring(0,2) + "/" + valueFromFile.substring(2,4)
+                valueFromFile = valueFromFile.substring(0, 2) + "/" + valueFromFile.substring(2, 4)
                         + "/" + valueFromFile.substring(4);
             }
-                String valueInAllMatchDataFormat = watchlistFieldName + " = <cm>" + valueFromFile + "</cm>";
+            String valueInAllMatchDataFormat = watchlistFieldName + " = <cm>" + valueFromFile + "</cm>";
             if (!allMatchData.contains(valueInAllMatchDataFormat)) {
                 finalMessage.append(" >>> BAD value in 'All match data' for the watchlist field: '")
                         .append(watchlistFieldName).append("'. The correct value from CUSTOMERS file is: '")
                         .append(valueFromFile).append("'\n");
                 result = "false";
             } else {
-                finalMessage.append(" Value in 'All match data' for the watchlist field: '").
-                        append(watchlistFieldName).append("' IS CORRECT.\n");
+                finalMessage.append(" Value in 'All match data' for the watchlist field: '")
+                        .append(watchlistFieldName).append("' IS CORRECT.\n");
             }
         }
         resultList.add(result);
@@ -698,34 +712,26 @@ public class TestDataHandler {
     }
 
     public String translateWatchlistFieldNameToCustomerColumnName(String watchlistFieldName) {
-        String customerColumnName = null;
         switch (watchlistFieldName) {
             case "subject_name":
-                customerColumnName = "CustomerName";
-                break;
+                return "CustomerName";
             case "subject_dob":
-                customerColumnName = "DateOfBirth";
-                break;
+                return "DateOfBirth";
             case "subject_nationality":
-                customerColumnName = "NationalityCode";
-                break;
+                return "NationalityCode";
             case "subject_country_of_origin":
-                customerColumnName = "CountryOfOrigin";
-                break;
+                return "CountryOfOrigin";
             case "subject_country_of_residence":
-                customerColumnName = "CountryOfResidence";
-                break;
+                return "CountryOfResidence";
             case "subject_national_id":
-                customerColumnName = "NationalId";
-                break;
+                return "NationalId";
             case "subject_passport_id":
-                customerColumnName = "PassportId";
-                break;
+                return "PassportId";
             case "subject_tax_number":
-                customerColumnName = "TaxNumber";
-                break;
+                return "TaxNumber";
+            default:
+                return null;
         }
-        return customerColumnName;
     }
 
     public LinkedHashMap<String, String> verifyDbDataOfAllGeneratedBatchAlerts(String fileName) throws Exception {
@@ -754,7 +760,6 @@ public class TestDataHandler {
         List<Alert> alertsWithSameSubjectId;
 
         for (String currentSubjectId : subjectIdListFromFileUploadedByBatch) {
-            String currentCountryOfResidence = "";
             List<String> currentAllMatchDataList = new ArrayList<>();
             List<String> currentCheckNameList = new ArrayList<>();
             message = new StringBuilder("\n --- Subject ID: \"" + currentSubjectId
