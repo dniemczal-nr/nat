@@ -522,8 +522,6 @@ public class TestDataHandler {
         return result;
     }
 
-    //ONLYZURICH
-    //ZICGEP-664
     public String getInformationFromSubjectId(String subjectId, String infoName) {
         if (subjectId.length() >= 24) {
             String prefix = subjectId.substring(0, 6);
@@ -552,7 +550,6 @@ public class TestDataHandler {
         return null;
     }
 
-    //ZICGEP-664
     public String translateWatchlistFieldCodeToFieldName(String code) {
         switch (code) {
             case "NAM":
@@ -589,7 +586,6 @@ public class TestDataHandler {
                 + "exist in country table in DB or there is query syntax error. Check Console Output log.";
     }
 
-    //ZICGEP-664
     public List<String> extractWatchlistFieldNamesFromSubjectId(String subjectId) {
         String watchlistFieldsCodes = getInformationFromSubjectId(subjectId, "watchlistFieldsCodes");
         List<String> codesTranslated = new ArrayList<>();
@@ -1107,7 +1103,6 @@ public class TestDataHandler {
         return result;
     }
 
-    //ZICGEP-664
     public boolean isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
         simpleSupport = new SimpleSupport();
         simpleSupport.setPhantomAlert(listOfFieldMaps);
