@@ -185,14 +185,14 @@ public class TestFilesStepDefs {
     @When("I get & store {string} column value from a test file {string} from {string} with EntityType {}")
     public void iGetAndStoreColumnValueFromATestFileWithEntityType(String columnName, String fileName, String rowId,
                                                                    EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromSpecifiedRowOfTestFile(entityType, fileName,
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromRowOfTestFile(entityType, fileName,
                 columnName, rowId));
     }
 
     @When("I get & store {string} column value from row {string} from new created test file with EntityType {}")
     public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, String rowId,
                                                                             EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromSpecifiedRowOfTestFile(entityType,
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromRowOfTestFile(entityType,
                 utils.getVariable("newTestFileName"), columnName, rowId));
     }
 
