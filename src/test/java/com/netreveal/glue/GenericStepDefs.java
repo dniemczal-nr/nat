@@ -2541,7 +2541,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + value + "'] |" + " .//div/a[@class='" + fieldName + "' and text()='"
                 + value + "'] |" + " .//span/label[text()='" + value + "'] |" + " .//span/label[@for='" + fieldName
                 + "' and text()='" + value + "'] |" + " .//div[@class='" + fieldName + "' and text()='" + value + "']"
-                + " | .//td[@class='" + fieldName + "' and text()='" + value + "'] | .//span/label[@for='"
+                + " | .//td[@class='" + fieldName + "' and text()='" + value + "'] | .//span//label[@for='"
                 + fieldName + "' and text()='" + value + "'] | .//td[contains(@class,'" + fieldName + "') "
                 + "and text()='" + value + "'] | //td[text()='" + fieldName + "']/following-sibling::td|/span[text()="
                 + "'" + value + "'] | .//td[contains(@class,'" + fieldName + "')]"

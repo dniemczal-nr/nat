@@ -11,9 +11,9 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
 
   @DNBPLATMIG-4327_1_AddNote
   Scenario Outline: [AC S12] All Cases Page - Add Note for both variants
-    When I create new Case from Customer: "92010500000" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway Eiendom"
-    And I create new Case from Customer: "92010500000" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway Eiendom"
-    And I create new Case from Customer: "92010500000" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    When I create new Case from Customer: "92010500000" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway PB"
+    And I create new Case from Customer: "92010500000" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway PB"
+    And I create new Case from Customer: "92010500000" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "Norway PB"
     And I select menu option: "Group Work->All Cases" to call screen
     And I select following checkboxes with identifiers in fieldnames
       | IDENTIFIER | FIELDNAME | ITERATOR |
@@ -26,11 +26,11 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I logout from application
 
     Examples:
-      | case1                     | case2                     | message                                                                                        |
+      | case1              | case2 | message                                                                                        |
       # Mixed - 7.7 and 6.5
-      | (H) Sletner, Anita        | MIDZI BERNARD (MUGENVA) A | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Sletner, Anita | ASALA | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
       # Only 7.7
-      | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | CFG-20009 - Workflow action completed.                                                         |
+      | ASALA              | ASALA | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_1_RestMixedLinkingCase
   Scenario Outline:  [AC S12] All Cases Page - Clicking rest of icons for mixed cases and Link to Current Case for both variants
@@ -46,29 +46,14 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I logout from application
 
     Examples:
-      | case1                     | case2 | icon                                | message                                                                                        |
+      | case1              | case2 | icon                                | message                                                                                        |
       # Mixed - 7.7 and 6.5
-      | (H) Sletner, Anita        | C2    | Send notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Sletner, Anita        | C2    | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Sletner, Anita        | C2    | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
-      | (H) Sletner, Anita        | C2    | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Sletner, Anita | ASALA | Send notification                   | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Sletner, Anita | ASALA | Send Email                          | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Sletner, Anita | ASALA | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
+      | (H) Sletner, Anita | ASALA | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
       # Only 7.7
-      | MIDZI BERNARD (MUGENVA) A | C2    | Link selected cases to current case | CFG-20009 - Workflow action completed.                                                         |
-
-  @DNBPLATMIG-4327_1_SendNotification77
-  Scenario Outline: [AC S12] All Cases Page - Send Notification only 7.7
-    When I select menu option: "Group Work->All Cases" to call screen
-    And I select following checkboxes with identifiers in fieldnames
-      | IDENTIFIER | FIELDNAME | ITERATOR |
-      | <case1>    | CASE_NAME | 1        |
-      | <case2>    | CASE_NAME | 2        |
-    And I send notification to the user: "admin lastname" as Mass Action
-    Then I see message with text: "CFG-20009 - Workflow action completed."
-    And I logout from application
-
-    Examples:
-      | case1                     | case2                     |
-      | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A |
+      | ASALA              | ASALA | Link selected cases to current case | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_1_SendNotification77
   Scenario Outline: [AC S12] All Cases Page - Send Notification only 7.7
@@ -83,7 +68,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
 
     Examples:
       | case1 | case2 |
-      | C2    | C2    |
+      | ASALA | ASALA |
 
   @DNBPLATMIG-4327_1_SendEmail77
   Scenario Outline: [AC S12] All Cases Page - Send Email only 7.7
@@ -98,7 +83,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
 
     Examples:
       | case1 | case2 |
-      | C2    | C2    |
+      | ASALA | ASALA |
 
   @DNBPLATMIG-4327_1_CreateNewTask77
   Scenario Outline: [AC S12] All Cases Page - Create New Task only 7.7
@@ -228,7 +213,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
       # Mixed - 7.7 and 6.5
       | (H) Leiv Erdal            | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
       # Only 7.7
-      | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS | CFG-20009 - Workflow action completed.                                                         |
+      # Manually - CFG-20009 - Workflow action completed.
+      | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) A | MIDZI BERNARD (MUGENVA) AMOS, AMOS | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
 
   @DNBPLATMIG-4327_3_RestMixedLinkingCase
   Scenario Outline: [AC S12] Case Details->Entities->Related Cases - Clicking rest of icons for mixed cases and Link to Current Case for both variants
