@@ -26,7 +26,6 @@ Feature: Permissions - 052 - Alert - Unlink Account from Alert
     And I link Account if there is no Account linked in Entities Tab on Alert Details Page
     And I get first available Account Number in Accounts Tab on Alert Details Page
     And I unlink first available record on Alert Details Page
-    And I continue unlinking action on Alert Details Page
     Then I assert that remembered Account is not present in Accounts Tab on Alert Details Page
 
     Examples:
