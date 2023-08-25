@@ -212,4 +212,8 @@ public class Config {
     public static String getBatchServerPort() {
         return getProperty(sBatchServerPort, false);
     }
+
+    public static String getUserDataPassword1() {
+        return getProperty(sUserDataPassword1, false);
+    }
 }
