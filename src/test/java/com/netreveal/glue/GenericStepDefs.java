@@ -2521,4 +2521,33 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             waits.waitForElementVisibility(selectExpandView);
         }
     }
+
+    @When("I clear and enter with title: \"(.*)\"$")
+    public void iClearAndEnterWithid(String alertid) throws Throwable {
+        By elementXpath = By.xpath("//input[@title='Type/Sub-Type']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+        String all = Keys.chord(Keys.CONTROL, "a");
+        driver.findElement(elementXpath).sendKeys(all);
+        driver.findElement(elementXpath).clear();
+        driver.findElement(elementXpath).sendKeys(alertid);
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I do not see option value: \"([^\"]*)\" from dropdown list with name: \"([^\"]*)\"$")
+    public void iDonotSeeOptionValueFromDropdownListWithName(String value, String listName) throws Throwable {
+        if (value.isEmpty()) {
+            iSelectFirstValueFromDropdownListWithName(listName);
+        } else {
+            waits.waitForElementVisibility(By.name(listName));
+            String xpath = String.format(utils.getLocatorPropValue("CSS_DROPDOWN_LIST"), listName);
+            Select ddList = new Select(driver.findElement(By.cssSelector(xpath)));
+            List<WebElement> options = ddList.getAllSelectedOptions();
+            iWaitForProcessingEnd();
+            for (int i = 0; i < options.size(); i++) {
+                WebElement row = options.get(i);
+                assertThat(options.get(i).getText().trim()).doesNotContain(value);
+            }
+        }
+    }
 }

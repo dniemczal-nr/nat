@@ -18,7 +18,8 @@ Feature: Project Specific - 306 - 'Refer' action moved WLM Alert from 'Under Rev
     And I open menu item: "Group Work->All Alerts"
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    #And I click element by id: "WLMBHFS_AlertsSearch_SupplementaryAttr_Static"
+    And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "WLM" from dropdown list with name: "DOMAIN_ID"
     And I clear field with title: "Age in Days From"
     And I clear field with title: "Age in Days To"
