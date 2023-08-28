@@ -25,50 +25,50 @@ Feature: [CDD][P2][DNBPLATMIG-2765][DNBPLATMIG-2018][DNBPLATMIG-3170][DNBPLATMIG
     And I go to Home Page
 #Home Page -> CDD Alerts Tab -> Global Score
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
-    And I see value: "[FINAL_RISK_SCORE]" in field: " GLOBAL_SCORE" in row: "1" in section name: "CDD Alerts"
+    Then I see value: "[FINAL_RISK_SCORE]" in field: " GLOBAL_SCORE" in row: "1" in section name: "CDD Alerts"
 #Home Page -> CDD Alerts Tab -> CDD Risk Pop up
-    And I click popup with hint: "CDD Risk", in row: "1" in field " CDD_RISK_POPUP" in section name: "CDD Alerts"
-    And I see value: "[FINAL_RISK_SCORE]" in field: "RISK_SCORE"
-    And I click icon button with hint: "Close"
+    When I click popup with hint: "CDD Risk", in row: "1" in field " CDD_RISK_POPUP" in section name: "CDD Alerts"
+    Then I see value: "[FINAL_RISK_SCORE]" in field: "pairRight fieldspan_DNB_AML_HMPG_CDDRisk_RiskScore" in popup section
+    When I click icon button with hint: "Close"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
 #  CDD Alert Page -> CDD Score History & Score Contributions
-    And I see value: "[FINAL_RISK_SCORE]" in field: "cell_CDD_CDDRiskScore" in row: "1" in section name: "CDD Score History"
-    And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
+    Then I see value: "[FINAL_RISK_SCORE]" in field: "cell_CDD_CDDRiskScore" in row: "1" in section name: "CDD Score History"
+    When I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "Customers"
     And I store value in field: "CUSTOMER_SOURCE_REF_ID" in section name: "Biographical Summary"
 #    Customer Page -> Summary Tab -> CDD Risk pop up
     And I click icon button with hint: "CDD Risk"
-    And I see value: "[FINAL_RISK_SCORE]" in field: "RISK_SCORE"
-    And I click icon button with hint: "Close"
+    Then I see value: "[FINAL_RISK_SCORE]" in field: "RISK_SCORE"
+    When I click icon button with hint: "Close"
 #    Customer Page > Alerts Tab -> All Alerts Sub Tab or Open CDD/KYC Alerts Sub Tab > Alerts Score column
     And I click element with label: "Alerts"
-    And I see value: "[FINAL_RISK_SCORE]" in field: " ALERT_SCORE" in row: "1" in section name: "All Alerts"
-    And I click element with label: "Open CDD/KYC Alerts"
-    And I see value: "[FINAL_RISK_SCORE]" in field: " ALERT_SCORE" in row: "1" in section name: "Open CDD/KYC Alerts"
+    Then I see value: "[FINAL_RISK_SCORE]" in field: " ALERT_SCORE" in row: "1" in section name: "All Alerts"
+    When I click element with label: "Open CDD/KYC Alerts"
+    Then I see value: "[FINAL_RISK_SCORE]" in field: " ALERT_SCORE" in row: "1" in section name: "Open CDD/KYC Alerts"
 #    Customer Page -> CDD Risk Tab -> Risk Information & Score Contributions
-    And I click element with label: "CDD Risk"
-    And I see value: "[FINAL_RISK_SCORE]" in field: "SCORE" in section id: "CDD_CustRiskHead"
+    When I click element with label: "CDD Risk"
+    Then I see value: "[FINAL_RISK_SCORE]" in field: "SCORE" in section id: "CDD_CustRiskHead"
     And I see value: "[FINAL_RISK_SCORE]" in field: "FINAL_RISK_SCORE" in section name: "Score Contributions"
 #    Customer Page -> CDD Risk Tab -> Customer CDD Risk History
     And I see value: "[FINAL_RISK_SCORE]" in field: "cell_CDD_RiskScore" in row: "1" in section name: "Customer CDD Risk History"
 #    Customer Page -> CDD Risk Tab -> Risk Score Analysis View
-    And I click on link with text: "Risk Score Analysis"
-    And I see value: "[FINAL_RISK_SCORE]" in field: "cell_CDD_RiskScore_1" in row: "1" in section id: "CDD_CDDScoreHistoryLeft_listTable"
+    When I click on link with text: "Risk Score Analysis"
+    Then I see value: "[FINAL_RISK_SCORE]" in field: "cell_CDD_RiskScore_1" in row: "1" in section id: "CDD_CDDScoreHistoryLeft_listTable"
     And I see value: "[FINAL_RISK_SCORE]" in field: "SCORE" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft"
     And I see value: "[FINAL_RISK_SCORE]" in field: "SCORE" in section id: "CDD_CDDScoreHistoryRight"
 #  Search Customer Score -> Result Page -> Customer Score column
-    And I select menu option: "Back Office->Search Customer Score" to call screen
+    When I select menu option: "Back Office->Search Customer Score" to call screen
     And I enter value: "[CUSTOMER_SOURCE_REF_ID]" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I store value in field: "CUSTOMER_SOURCE_REF_ID" in row: "1" in section name: "Result"
-    And I see value: "[FINAL_RISK_SCORE]" in field: " CUSTOMER_SCORE" in row: "1" in section name: "Result"
+    Then I see value: "[FINAL_RISK_SCORE]" in field: " CUSTOMER_SCORE" in row: "1" in section name: "Result"
 #  Search Customer Score (after clicking on customer id) -> CDD Score History & Score Contributions
-    And I click on link in row: "1" in field "CUSTOMER_SOURCE_REF_ID" in section name: "Result"
-    And I see value: "[FINAL_RISK_SCORE]" in field: "cell_DNB_CDD_CDDRiskScore_OnSearchCustScore" in row: "1" in section name: "CDD Score History"
+    When I click on link in row: "1" in field "CUSTOMER_SOURCE_REF_ID" in section name: "Result"
+    Then I see value: "[FINAL_RISK_SCORE]" in field: "cell_DNB_CDD_CDDRiskScore_OnSearchCustScore" in row: "1" in section name: "CDD Score History"
     And I see value: "[FINAL_RISK_SCORE]" in field: "FINAL_RISK_SCORE" in section name: "Score Contributions"
     When I run test for following jira stories: "DNBPLATMIG-3170,DNBPLATMIG-2219"
     And I click on tab with part of label: "[CUSTOMER_SOURCE_REF_ID]"
-    And I see value: "[CUSTOMER_SOURCE_REF_ID]" in field: "CUSTOMER_SOURCE_REF_ID"
+    Then I see value: "[CUSTOMER_SOURCE_REF_ID]" in field: "CUSTOMER_SOURCE_REF_ID"
     #Subjects-> Check CUSTOMER_SOURCE_REF_ID
     When I run test for following jira stories: "DNBPLATMIG-3101"
     And I click element with label: "Subjects"

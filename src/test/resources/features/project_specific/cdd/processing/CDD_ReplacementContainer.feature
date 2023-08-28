@@ -17,14 +17,13 @@ Feature: [CDD][P1][DNBPLATMIG-2463] Processing - Replacement Container
     And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I enter value: "123456789" to text field: "ALTERNATE_CASE_ID"
-    And I enter value: "BA86764" to text field: "DNB_REPORTING_EMPLOYEE"
+    And I select value: "Wolfgang Edmund Lillemork, AB Number: BA86764" from dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    And I go to Home Page
     And I click on tab with label: "ODD Alerts"
     And I enter value: "New" to filter field: "Status"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "ODD Alerts"
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Link To New Case"
-    And I do not see value: "Alternative identifier" in field: "ALTERNATE_CASE_ID"
+    Then I do not see value: "Alternative identifier" in field: "ALTERNATE_CASE_ID"
     And I click button with label: "Cancel"
     And I logout from application

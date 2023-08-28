@@ -183,6 +183,7 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
+    And I logout from application
 ######    TEST
     When I log into application by login: "cdd_dnb" and password: "Password1"
 #  I do not see Cases section in All Minor Group
@@ -192,20 +193,20 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_Name" in section name: "Matching Minor Groups"
-    And I do not see any element with id: "EIM_ViewMinorGroupOptionPanelEIM_MinorGroupCases2_spanicon" exist
+    Then I do not see any element with id: "EIM_ViewMinorGroupOptionPanelEIM_MinorGroupCases2_spanicon" exist
 #  Alert
     When I select menu option: "Group Work->All Alerts" to call screen
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I select current date to
     And I click button with label: "Search"
-    And I see following values in table
+    Then I see following values in table
       | VALUE             | FIELD NAME   | ROW NUMBER | SECTION NAME    |
       | Permission denied | CASE_NAME    | 1          | Matching Alerts |
       | Permission denied | RELATED_CASE | 1          | Matching Alerts |
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I do not see any element with id: "DNB_CDD_AlertRelatedCasestab"
-    And I select Entities tab in Assemble and View Alert Information menu and go to: "Related Alerts"
-    And I do not see any element with id: "EIM_AlertEntitiesRelatedCasestab"
+    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    Then I do not see any element with id: "DNB_CDD_AlertRelatedCasestab"
+    When I select Entities tab in Assemble and View Alert Information menu and go to: "Related Alerts"
+    Then I do not see any element with id: "EIM_AlertEntitiesRelatedCasestab"
 #    Customer
     When I select menu option: "Back Office->Subjects->Customers" to call screen
     And I enter value: "%0%" to text field: "CUSTOMER_SOURCE_REF_ID"
@@ -224,19 +225,20 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
     And I enter value: "LastNameCDD" to text field: "ASSOCIATED_PARTY_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ASSOCIATED_PARTY_NAME" in section name: "Matching Associated Parties"
-    And I do not see any element with id: "EIM_AssociatedPartySummary_Casestab"
-    And I click element with label: "Alerts"
+    Then I do not see any element with id: "EIM_AssociatedPartySummary_Casestab"
+    When I click element with label: "Alerts"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
+    And I maximise section: "Search for Alerts"
     And I click button with label: "Search"
     Then I see following values in table
       | VALUE             | FIELD NAME | ROW NUMBER | SECTION NAME    |
       | Permission denied | CASE_NAME  | 1          | Matching Alerts |
     #    Asccounts
-    And I select menu option: "Back Office->Accounts" to call screen
+    When I select menu option: "Back Office->Accounts" to call screen
     And I enter value: "REFACCTEST10020090105" to text field: "ACCOUNT_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ACCOUNT_SOURCE_REF_ID" in section name: "Matching Accounts"
-    And I do not see any element with id: "EIM_SubjectAccountCasestab"
+    Then I do not see any element with id: "EIM_SubjectAccountCasestab"
 ##    Transactions
 #    And I select menu option: "Back Office->Transactions" to call screen
 #    And I enter value: ".." to text field: "SOURCE_TXN_NUM"
@@ -248,17 +250,16 @@ Feature: [CDD][P1] Write Access Alert Permissions CDD and ODD
 #      | VALUE             | FIELD NAME | ROW NUMBER | SECTION NAME |
 #      | Permission denied | CASE_NAME  | 1          | Alerts List  |
 #    Cards
-    And I select menu option: "Back Office->Cards" to call screen
+    When I select menu option: "Back Office->Cards" to call screen
     And I enter value: "[CARD_NUMBER]" to text field: "CARD_NUMBER"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CARD_NUMBER" in section name: "Matching Cards"
-    And I do not see any element with id: "EIM_ListCardAssocCasestab"
-    And I click element with label: "Alerts"
-    And I see following values in table
+    Then I do not see any element with id: "EIM_ListCardAssocCasestab"
+    When I click element with label: "Alerts"
+    Then I see following values in table
       | VALUE             | FIELD NAME         | ROW NUMBER | SECTION NAME |
       | Permission denied | CASE_NAME_SHORT_25 | 1          | Alerts List  |
     And I logout from application
-    Then I am on login page
 
 #  @DNBPLATMIG-2426
 #  Scenario: DNB ODD Write Access should not see Cases
