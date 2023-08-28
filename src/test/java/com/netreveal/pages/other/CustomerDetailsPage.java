@@ -129,7 +129,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//select[contains(@id,'LINKED')]/option[contains(text(),'Business')]")
     private WebElement businessRelationshipType;
 
-    @FindBy(xpath = "//td[contains(@class,'RELATED_AS')][contains(text(),'Business')]")
+    @FindBy(xpath = "//td[contains(@class,'LINKED_AS')][contains(text(),'Business')]")
     private WebElement businessRelationshipTypeOfCustomerToCustomer;
 
     @FindBy(xpath = "//td[contains(@class,'RELATED_AS')][contains(text(),'Business')]")
