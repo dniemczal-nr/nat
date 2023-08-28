@@ -156,6 +156,7 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
       | WLM - Sanctions & PEP | DOMAIN_ID  | 1          | Open WLM Alerts |
       | Denmark PB            | ORGUNIT    | 1          | Open WLM Alerts |
     When I clear step specific jiras
+    And I logout from application
 
   @DNBPLATMIG-2875
   Scenario: [AC S3][DNBPLATMIG-2875] Alerts from multiple Org units are not populated under Alerts-All Orgs tab in Customer detail screen

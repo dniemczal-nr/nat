@@ -68,6 +68,7 @@ Feature: [AML][P1][DNBPLATMIG-931][DNBPLATMIG-3199][DNBPLATMIG-3280][DNBPLATMIG-
     Then I click icon button with hint: "Export to CSV"
     # TODO Validate if the file has download, not only if it's possible to click the button
     And I clear step specific jiras
+    And I logout from application
 
     Examples:
       | custID      | alertID                 |
@@ -89,6 +90,7 @@ Feature: [AML][P1][DNBPLATMIG-931][DNBPLATMIG-3199][DNBPLATMIG-3280][DNBPLATMIG-
       | <alertID>                 | pairRight fieldspan_DNB_EIM_65_HistAlertsDet_AlertID   |
       | AML - Suspicious Activity | pairRight fieldspan_DNB_EIM_65_HistAlertsDet_AlertType |
       | DNB Bank Norway           | pairRight fieldspan_DNB_EIM_65_HistAlertsDet_OrgUnit   |
+    And I logout from application
 
     Examples:
       | custID      | alertID          |

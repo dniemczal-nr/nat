@@ -1743,7 +1743,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      */
     @Then("^Icon Button with title: \"([^\"]*)\" is disabled$")
     public void checkIfIconButtonIsDisabled(String title) throws Throwable {
-        genericStep.iSeeHtmlAttributeInIconButton(title);
+        genericStep.iSeeHtmlAttributeDisabledButtonInIconWithTitle(title);
     }
 
 

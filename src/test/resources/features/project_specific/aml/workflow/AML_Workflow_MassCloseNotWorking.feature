@@ -21,6 +21,7 @@ Feature: [AML][P2][DNBPLATMIG-4442] Workflow - Mass Close not working for AML Al
     And I click arrow icon button with hint: "Mass Close" and choose text link: "AML - Close"
     And I click button with label: "Close" in popup section name: "AML Mass Close"
     Then I see message with text: "CFG-20009 - Workflow action completed."
+    And I logout from application
 
   @DNBPLATMIG-4442_2
   Scenario: [AC S12] Mass Close not working for AML Alerts - validation
@@ -29,7 +30,4 @@ Feature: [AML][P2][DNBPLATMIG-4442] Workflow - Mass Close not working for AML Al
     And I select value: "Closed" from dropdown list: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
     Then I see at least: "2" rows in section name: "Matching Alerts"
-
-
-
-
+    And I logout from application

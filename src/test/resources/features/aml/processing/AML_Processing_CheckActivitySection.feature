@@ -152,6 +152,7 @@ Feature: [AML][P2] Processing - Check all functionality in the section Activitie
     And I see value: "Fullmakt" in Altinn Form
     And I see value: "Annet " in Altinn Form
     And I clear step specific jiras
+    And I logout from application
 
 
   @DNBPLATMIG-3007

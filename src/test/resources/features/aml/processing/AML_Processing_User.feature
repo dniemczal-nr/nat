@@ -82,6 +82,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | COLUMN NAME    | SECTION NAME |
       | Case Reference | Case List    |
       | Case Name      | Case List    |
+    And I logout from application
 
   @DNBPLATMIG-917
   Scenario: [DNBPLATMIG-917] User - Officer Role
@@ -112,6 +113,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | 221298888        | CUSTOMER_SOURCE_REF_ID |
       | Norway LC        | ORGUNIT                |
       | LOCAL GOVERNMENT | NACE_DESC              |
+    And I logout from application
 
   @DNBPLATMIG-954
     @DNBPLATMIG-2845
@@ -129,6 +131,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     Then I see value: "Permission denied" in field: " CHANGE_IMPLICATED"
     And I do not see icon button with hint: "Create Customer"
+    And I logout from application
 
     Examples:
       | custID      |
@@ -140,6 +143,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I go to Customer with name: "%JULIA ROBERTS%"
     And I click on tab with part of label: "Comments from previous investigations"
     And I click element with label: "Summary"
+    And I logout from application
 
   @DNBPLATMIG-1068
   @DNBPLATMIG-2053
@@ -173,6 +177,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     Then I see value: "Triage" in field: "STATUS_RESOURCE_KEY" in row: "1" in section name: "My Alerts"
+    And I logout from application
 
   @DNBPLATMIG-2269
   Scenario: [DNBPLATMIG-2269] Check default All Alerts view if user was previously in another tab
@@ -222,3 +227,4 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Customers"
     And I click on tab with part of label: "Comments from previous investigations"
     Then I see value: "Test External Comment" in field: "cell_DNB_ExternalComment" in row: "1" in section name: "Comments from previous investigations"
+    And I logout from application

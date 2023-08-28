@@ -46,6 +46,7 @@ Feature: [AML][P1] AML Alert Workflow
     And I see value: "<domain>" in field: "cell_EIM_TypeSubTypeCode_Internationalized" in row: "1" in section: "Matching Minor Group"
     And I click on link in row: "1" in field "cell_EIM_Name" in section name: "Matching Minor Group"
     And I see success containing message: "CFG-20009 - Workflow action completed."
+    And I logout from application
 
     Examples:
       | value                                    | domain                  |
@@ -131,3 +132,4 @@ Feature: [AML][P1] AML Alert Workflow
     When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
     Then I see alert status: "Linked"
     And I see empty value in field with name: "pairRight fieldspan_AML__AlertClosedOn"
+    And I logout from application

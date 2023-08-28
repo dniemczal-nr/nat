@@ -131,6 +131,7 @@ Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-
       | E - pengeforetak                                                                           | IREASON_PRODUKT |
       | CEO/BEC Fraud, Dokumentfalsk, Sosialmanipulering                                           | IREASON_MODUS   |
       | Kontaktet annet finansforetak, Rapportert på annet forhold enn indika, Sendt anbefaling FO | IREASON_TILTAK  |
+    And I logout from application
 
     Examples:
       | domain                       | customer        |

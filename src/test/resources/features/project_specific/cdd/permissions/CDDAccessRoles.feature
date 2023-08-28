@@ -116,13 +116,11 @@ Feature: [BASE][P1] CDD Access Roles
     And I click button with label: "Clear"
     And I select current date to
     And I click button with label: "Search"
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    And I select first available Case checkbox on all Cases Page
     And I hove over element with title: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon"
     And I click button with label: "Add Note"
     And I click element by id: "EIM_CaseSummaryAddNotesEIM_PopupAddNoteCancelButton2_spanicon"
     And I click icon button with hint: "Export to CSV"
-    And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011

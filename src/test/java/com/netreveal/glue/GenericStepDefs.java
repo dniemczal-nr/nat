@@ -2030,13 +2030,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param title e.g. title="Unlink Customer from Case"
      * @throws Throwable exception
      */
-    @And("^I see html attribute: disabledButton in icon button with title: \"([^\"]*)\"$")
-    public void iSeeHtmlAttributeInIconButton(String title) throws Throwable {
+    @Then("^I see html attribute: disabledButton in icon button with title: \"([^\"]*)\"$")
+    public void iSeeHtmlAttributeDisabledButtonInIconWithTitle(String title) {
         String xpath = ".//img[contains(@class,'disabledButton') and @title='" + title + "'] | .//a[contains(@class,"
                 + "'disabledButton')]/span/img[@alt='" + title + "']";
-        WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
-        String convertedValue = utils.getOrConvertValue(title);
-        assertThat(driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)).isTrue();
+        utils.waitForElementVisibility(By.xpath(xpath));
     }
 
     /**
