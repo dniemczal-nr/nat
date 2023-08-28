@@ -523,12 +523,13 @@ public class TestDataHandler {
     }
 
     public String getInformationFromSubjectId(String subjectId, String infoName) {
+        String [] extractedFromSubjectIdInfoList = subjectId.split("_");
         if (subjectId.length() >= 24) {
-            String prefix = subjectId.substring(0, 6);
-            String individualCorporate = subjectId.substring(7, 8);
-            String dataSet = subjectId.substring(9, 14);
-            String watchlistFieldsCodes = subjectId.substring(15, 24);
-            String watchlistId = subjectId.substring(25);
+            String prefix = extractedFromSubjectIdInfoList[0];
+            String individualCorporate = extractedFromSubjectIdInfoList[1];
+            String dataSet = extractedFromSubjectIdInfoList[2];
+            String watchlistFieldsCodes = extractedFromSubjectIdInfoList[3];
+            String watchlistId = extractedFromSubjectIdInfoList[4];
 
             switch (infoName) {
                 case "prefix":
@@ -570,6 +571,7 @@ public class TestDataHandler {
                 return "subject_tax_number";
             case "SSN":
                 return "subject_tax_number";//same as for TAX, discussed with Blazej - not a bug
+            case "NAA":
             case "XXX":
                 return null;
             default:
@@ -690,18 +692,17 @@ public class TestDataHandler {
                 valueFromFile = translateCountryCodeToCountryName(valueFromFile);
             }
             if (fileColumnName.equals("DateOfBirth")) {
-                valueFromFile = valueFromFile.substring(0, 2) + "/" + valueFromFile.substring(2, 4)
-                        + "/" + valueFromFile.substring(4);
+                valueFromFile = valueFromFile.substring(0, 4) + "/" + valueFromFile.substring(4, 6)
+                        + "/" + valueFromFile.substring(6);
             }
             String valueInAllMatchDataFormat = watchlistFieldName + " = <cm>" + valueFromFile + "</cm>";
             if (!allMatchData.contains(valueInAllMatchDataFormat)) {
-                finalMessage.append(" >>> BAD value in 'All match data' for the watchlist field: '")
-                        .append(watchlistFieldName).append("'. The correct value from CUSTOMERS file is: '")
+                finalMessage.append(" >>> '").append(watchlistFieldName).append(" - BAD value in 'All match data'.")
+                        .append(" The value from CUSTOMERS file is: '")
                         .append(valueFromFile).append("'\n");
                 result = "false";
             } else {
-                finalMessage.append(" Value in 'All match data' for the watchlist field: '")
-                        .append(watchlistFieldName).append("' IS CORRECT.\n");
+                finalMessage.append(" >>> '").append(watchlistFieldName).append("' IS CORRECT.\n");
             }
         }
         resultList.add(result);
@@ -854,30 +855,30 @@ public class TestDataHandler {
                     }
 
                     if (alertsWithSameSubjectId.size() == 1) {
-                        logAndBuildFinalErrorMessage(new StringBuilder("     OK! "), null,
+                        logInfoAndBuildFinalMessage(new StringBuilder("     OK! "), null,
                                 finalMessage);
                     } else if (alertsWithSameSubjectId.size() == 0) {
                         //all things that possibly caused the 0
                         if (!areAllMatchDataNamesOrCheckNameCorrect) {
                             currentAllMatchDataList.add("- Found 'Check name' entries: ");
                             currentAllMatchDataList.addAll(currentCheckNameList);
-                            logAndBuildFinalErrorMessage(new StringBuilder("  >>> BAD NEWS >>> 'All Match Data' OR "
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> 'All Match Data' OR "
                                             + "'Check Name' does NOT meet requirements."
                                             + "\n- Found 'All match data' entries:\n"),
                                     currentAllMatchDataList, finalMessage);
                             verificationResult = false;
                         }
                         if (!areValuesInAllMatchDataSameAsInFile) {
-                            logAndBuildFinalErrorMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert"
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert"
                                             + " associated with the subjectID has not 'All match data' values "
-                                            + "as in CUSTOMERS file. \n- Message from 'All match data' check: "
+                                            + "as in CUSTOMERS file. \n- Message from 'All match data' check: \n"
                                             + messageFromAllMatchDataCheck + "\n"
                                             + "- Found 'All match data' entries:\n"),
                                     currentAllMatchDataList, finalMessage);
                             verificationResult = false;
                         }
                         if (!isWatchlistIndexValueAsExpected) {
-                            logAndBuildFinalErrorMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert "
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert "
                                             + "associated with the subjectID does not match expected 'Watchlist Index' "
                                             + "value embedded in the subjectId \n"
                                             + "- Found 'Watchlist Index' values for the SubjectId:\n"),
@@ -886,7 +887,7 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
-                        logAndBuildFinalErrorMessage(new StringBuilder("  >>> ATTENTION >>> There is more than one DB "
+                        logErrorAndBuildFinalMessage(new StringBuilder("  >>> ATTENTION >>> There is more than one DB "
                                 + "entry that meets preconditions for the alert associated with the SubjectId. Further"
                                 + " verification of the alert aborted.\n(The SQL query below returned too much "
                                 + " entries for the SubjectId)\n"
@@ -894,7 +895,7 @@ public class TestDataHandler {
                         verificationResult = false;
                     }
                 } else {
-                    logAndBuildFinalErrorMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert associated with"
+                    logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert associated with"
                             + " the subjectID does NOT exist in DB for analyzed date.\n"
                             + "(The SQL query below have not returned such alert)\n"
                             + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
@@ -908,7 +909,7 @@ public class TestDataHandler {
         return result;
     }
 
-    public void logAndBuildFinalErrorMessage(StringBuilder message, List<String> listOfAdditionalData,
+    public void logErrorAndBuildFinalMessage(StringBuilder message, List<String> listOfAdditionalData,
                                              StringBuilder finalMessage) {
         if (listOfAdditionalData != null) {
             for (String currentAdditionalData : listOfAdditionalData) {
@@ -916,6 +917,17 @@ public class TestDataHandler {
             }
         }
         logger.error(message);
+        finalMessage.append(message).append("\n");
+    }
+
+    public void logInfoAndBuildFinalMessage(StringBuilder message, List<String> listOfAdditionalData,
+                                             StringBuilder finalMessage) {
+        if (listOfAdditionalData != null) {
+            for (String currentAdditionalData : listOfAdditionalData) {
+                message.append(currentAdditionalData).append("\n");
+            }
+        }
+        logger.info(message);
         finalMessage.append(message).append("\n");
     }
 
