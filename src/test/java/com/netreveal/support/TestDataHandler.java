@@ -528,7 +528,7 @@ public class TestDataHandler {
             String individualCorporate = subjectId.substring(7, 8);
             String dataSet = subjectId.substring(9, 14);
             String watchlistFieldsCodes = subjectId.substring(15, 24);
-            String watchListId = subjectId.substring(25);
+            String watchlistId = subjectId.substring(25);
 
             switch (infoName) {
                 case "prefix":
@@ -539,8 +539,8 @@ public class TestDataHandler {
                     return dataSet;
                 case "watchlistFieldsCodes":
                     return watchlistFieldsCodes;
-                case "watchListId":
-                    return watchListId;
+                case "watchlistId":
+                    return watchlistId;
                 default:
                     logger.warn("No SUCH info to be returned from SubjectId");
             }
@@ -737,10 +737,10 @@ public class TestDataHandler {
         message = new StringBuilder(message.toString().replace("\n", "") + " =====" + "\n");
 
         message.append("The conditions we want to meet for each alert: \n"
-                + "  1. 'All match data' contains every check field embedded in subjectID \n"
-                + "  2. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
-                + "  3. If subjectID contains 'RES', we expect that customer Country Of Residence is consistent with "
-                + "the country contained in 'All match data'\n"
+                + "  1. 'All match data' contains every check field embedded in subjectID and it has the same value"
+                + " as in the source CUSTOMER file \n"
+                + "  2. 'Watchlist Index' is consistent with the embedded one in subjectID\n"
+                + "  3. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
                 + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
                 + "sanctions native aliases'\n");
         StringBuilder finalMessage = new StringBuilder(message.toString());
@@ -757,6 +757,7 @@ public class TestDataHandler {
 
         for (String currentSubjectId : subjectIdListFromFileUploadedByBatch) {
             List<String> currentAllMatchDataList = new ArrayList<>();
+            List<String> currentWatchlistIdList = new ArrayList<>();
             List<String> currentCheckNameList = new ArrayList<>();
             message = new StringBuilder("\n --- Subject ID: \"" + currentSubjectId
                     + "\" - checking the associated BATCH alert ---");
@@ -797,8 +798,24 @@ public class TestDataHandler {
                             }
                         }
                     }
-                    boolean isAllMatchDataOrCheckNameCorrect = alertsWithSameSubjectId.size() > 0;
+                    boolean areAllMatchDataNamesOrCheckNameCorrect = alertsWithSameSubjectId.size() > 0;
                     boolean areValuesInAllMatchDataSameAsInFile = true;
+                    boolean isWatchlistIndexValueAsExpected = true;
+
+                    if (alertsWithSameSubjectId.size() >= 1) {
+                        String expectedWatchlistId = getInformationFromSubjectId(currentSubjectId, "watchlistId");
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
+                                    nextAlert.getWatchlistIndex(),7);
+                            if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
+                                iterator.remove();
+                                currentWatchlistIdList.add(watchlistIdFromAlert);
+                            }
+                        }
+                        isWatchlistIndexValueAsExpected = alertsWithSameSubjectId.size() > 0;
+                    }
 
                     if (alertsWithSameSubjectId.size() >= 1) {
                         iterator = alertsWithSameSubjectId.iterator();
@@ -840,7 +857,7 @@ public class TestDataHandler {
                         finalMessage.append(message).append("\n");
                     } else if (alertsWithSameSubjectId.size() == 0) {
                         //all things that possibly caused the 0
-                        if (!isAllMatchDataOrCheckNameCorrect) {
+                        if (!areAllMatchDataNamesOrCheckNameCorrect) {
                             message = new StringBuilder("  >>> BAD NEWS >>> 'All Match Data' OR 'Check Name'"
                                     + " does NOT meet requirements.\n- Found 'All match data' entries:\n");
                             for (String currentAllMatchData : currentAllMatchDataList) {
@@ -861,6 +878,18 @@ public class TestDataHandler {
                                     + messageFromAllMatchDataCheck + "\n" + "- Found 'All match data' entries:\n");
                             for (String currentAllMatchData : currentAllMatchDataList) {
                                 message.append(currentAllMatchData).append("\n");
+                            }
+                            logger.error(message.toString());
+                            finalMessage.append(message).append("\n");
+                            verificationResult = false;
+                        }
+                        if (!isWatchlistIndexValueAsExpected) {
+                            message = new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert associated with "
+                                    + "the subjectID does not match expected 'Watchlist Index' value embedded in the"
+                                    + " subjectId \n"
+                                    + "- Found 'Watchlist Index' values for the SubjectId:\n");
+                            for (String currentWatchlistId : currentWatchlistIdList) {
+                                message.append(currentWatchlistId).append("\n");
                             }
                             logger.error(message.toString());
                             finalMessage.append(message).append("\n");

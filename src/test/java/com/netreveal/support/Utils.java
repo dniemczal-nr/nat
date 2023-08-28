@@ -614,6 +614,19 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public String addZeroPrefixToGetTargetLength(String initialValue, int targetNumberLength) {
+        int numberOfZerosToAdd = 0;
+        if (initialValue.length() < targetNumberLength) {
+            numberOfZerosToAdd = targetNumberLength - initialValue.length();
+        }
+        StringBuilder numberBuilder = new StringBuilder(initialValue);
+        while (numberOfZerosToAdd > 0) {
+            numberBuilder.insert(0,"0");
+            numberOfZerosToAdd--;
+        }
+        return numberBuilder.toString();
+    }
+
     public void waitForTableProcessingToFinish() {
         String tableProcessing = ".//div[contains(@class, 'dataTables_processing')]";
         try {
