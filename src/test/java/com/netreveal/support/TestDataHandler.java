@@ -854,62 +854,50 @@ public class TestDataHandler {
                     }
 
                     if (alertsWithSameSubjectId.size() == 1) {
-                        message = new StringBuilder("     OK! ");
-                        logger.info(message.toString());
-                        finalMessage.append(message).append("\n");
+                        logAndBuildFinalErrorMessage(new StringBuilder("     OK! "), null,
+                                finalMessage);
                     } else if (alertsWithSameSubjectId.size() == 0) {
                         //all things that possibly caused the 0
                         if (!areAllMatchDataNamesOrCheckNameCorrect) {
-                            message = new StringBuilder("  >>> BAD NEWS >>> 'All Match Data' OR 'Check Name'"
-                                    + " does NOT meet requirements.\n- Found 'All match data' entries:\n");
-                            for (String currentAllMatchData : currentAllMatchDataList) {
-                                message.append("[").append(currentAllMatchData).append("]\n");
-                            }
-                            message.append("- Found 'Check name' entries:\n");
-                            for (String currentCheckName : currentCheckNameList) {
-                                message.append("[").append(currentCheckName).append("]\n");
-                            }
-                            logger.error(message.toString());
-                            finalMessage.append(message).append("\n");
+                            currentAllMatchDataList.add("- Found 'Check name' entries: ");
+                            currentAllMatchDataList.addAll(currentCheckNameList);
+                            logAndBuildFinalErrorMessage(new StringBuilder("  >>> BAD NEWS >>> 'All Match Data' OR "
+                                            + "'Check Name' does NOT meet requirements."
+                                            + "\n- Found 'All match data' entries:\n"),
+                                    currentAllMatchDataList, finalMessage);
                             verificationResult = false;
                         }
                         if (!areValuesInAllMatchDataSameAsInFile) {
-                            message = new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert associated with "
-                                    + "the subjectID has not 'All match data' values as in CUSTOMERS file. \n"
-                                    + "- Message from 'All match data' check: "
-                                    + messageFromAllMatchDataCheck + "\n" + "- Found 'All match data' entries:\n");
-                            for (String currentAllMatchData : currentAllMatchDataList) {
-                                message.append(currentAllMatchData).append("\n");
-                            }
-                            logger.error(message.toString());
-                            finalMessage.append(message).append("\n");
+                            logAndBuildFinalErrorMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert"
+                                            + " associated with the subjectID has not 'All match data' values "
+                                            + "as in CUSTOMERS file. \n- Message from 'All match data' check: "
+                                            + messageFromAllMatchDataCheck + "\n"
+                                            + "- Found 'All match data' entries:\n"),
+                                    currentAllMatchDataList, finalMessage);
                             verificationResult = false;
                         }
                         if (!isWatchlistIndexValueAsExpected) {
-                            message = new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert associated with "
-                                    + "the subjectID does not match expected 'Watchlist Index' value embedded in the"
-                                    + " subjectId \n"
-                                    + "- Found 'Watchlist Index' values for the SubjectId:\n");
-                            for (String currentWatchlistId : currentWatchlistIdList) {
-                                message.append(currentWatchlistId).append("\n");
-                            }
-                            logger.error(message.toString());
-                            finalMessage.append(message).append("\n");
+                            logAndBuildFinalErrorMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert "
+                                            + "associated with the subjectID does not match expected 'Watchlist Index' "
+                                            + "value embedded in the subjectId \n"
+                                            + "- Found 'Watchlist Index' values for the SubjectId:\n"),
+                                    currentWatchlistIdList,
+                                    finalMessage);
                             verificationResult = false;
                         }
                     } else {
-                        logAndBuildFinalErrorMessage("  >>> ATTENTION >>> There is more than one DB entry that"
-                                + " meets preconditions for the alert associated with the SubjectId. Further"
+                        logAndBuildFinalErrorMessage(new StringBuilder("  >>> ATTENTION >>> There is more than one DB "
+                                + "entry that meets preconditions for the alert associated with the SubjectId. Further"
                                 + " verification of the alert aborted.\n(The SQL query below returned too much "
                                 + " entries for the SubjectId)\n"
-                                + scenarioDataContainer.getValue("justUsedSqlQuery"), finalMessage);
+                                + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
                         verificationResult = false;
                     }
                 } else {
-                    logAndBuildFinalErrorMessage("  >>> BAD NEWS >>> Any BATCH alert associated with the "
-                            + "subjectID does NOT exist in DB for analyzed date.\n"
+                    logAndBuildFinalErrorMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert associated with"
+                            + " the subjectID does NOT exist in DB for analyzed date.\n"
                             + "(The SQL query below have not returned such alert)\n"
-                            + scenarioDataContainer.getValue("justUsedSqlQuery"), finalMessage);
+                            + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
                     verificationResult = false;
                 }
             }
@@ -920,8 +908,13 @@ public class TestDataHandler {
         return result;
     }
 
-    public void logAndBuildFinalErrorMessage(String message, List<String> listOfAdditionalData,
+    public void logAndBuildFinalErrorMessage(StringBuilder message, List<String> listOfAdditionalData,
                                              StringBuilder finalMessage) {
+        if (listOfAdditionalData != null) {
+            for (String currentAdditionalData : listOfAdditionalData) {
+                message.append(currentAdditionalData).append("\n");
+            }
+        }
         logger.error(message);
         finalMessage.append(message).append("\n");
     }
