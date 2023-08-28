@@ -63,3 +63,4 @@ screenshots/
 temp/
 chromedriver.exe
 chromedriver
+/LICENSE.chromedriver

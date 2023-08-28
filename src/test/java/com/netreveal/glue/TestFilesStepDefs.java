@@ -4,6 +4,7 @@ import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
 import com.util.Config;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -84,6 +85,44 @@ public class TestFilesStepDefs {
                     utils.getVariable("newTestFileName")).getPath();
             remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
+        }
+    }
+
+    @When("I put remembered test file with {} Entity Type into waiting folder")
+    public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolder(EntityType entityType) {
+        String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
+                utils.getVariable("newTestFileName")).getPath();
+        remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
+
+    @And("I assert that remembered test file with CUSTOMER Entity Type is in done folder")
+    public void iAssertThatRememberedTestFileWithCustomerEntityTypeIsInDoneFolder() throws Exception {
+        boolean isInDone = false;
+        for (int i = 0; i < 3; i++) {
+            if (remoteServerConnection.doesTxtFileWithIdenticalNameExistInRemoteDirectory(
+                    Config.getCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"),
+                    Config.getAcquisitionDoneFolderOnBatchServerPath())) {
+                isInDone = true;
+                break;
+            }
+            waits.waitForSeconds("30");
+        }
+
+        if (!isInDone) {
+            throw new Exception("The file is not in done after three trials separated by 30s delay");
+        }
+    }
+
+
+    @And("I assert that remembered test file with CUSTOMER Entity Type is not in bad folder")
+    public void iAssertThatRememberedTestFileWithCustomerEntityTypeIsNotInBadFolder() throws Exception {
+        boolean isInBad = remoteServerConnection.doesTxtFileWithIdenticalNameExistInRemoteDirectory(
+                Config.getCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"),
+                Config.getAcquisitionBadFolderOnBatchServerPath());
+
+        if (isInBad) {
+            throw new Exception("The file is in bad after acquisition");
         }
     }
 

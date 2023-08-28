@@ -3,6 +3,7 @@ package com.netreveal.support;
 import com.jcraft.jsch.*;
 import com.util.Config;
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -114,6 +115,38 @@ public class RemoteServerConnection {
         return result;
     }
 
+    public boolean doesTxtFileWithIdenticalNameExistInRemoteDirectory(String localFilePath,
+                                                                      String remoteDirectoryPath) {
+        List<String> listOfFilesInRemoteDir = getListOfTxtFilesFromRemoteDirectory(remoteDirectoryPath);
+        boolean result = false;
+        try {
+            sftpChannel.cd(remoteDirectoryPath);
+            int i = 0;
+            while (!result && i < listOfFilesInRemoteDir.size()) {
+                String remoteFileName = listOfFilesInRemoteDir.get(i);
+                InputStream inputStream = sftpChannel.get(remoteDirectoryPath + "/" + remoteFileName);
+                String tempPathForRemoteFile = Config.getCustomerTestFilesPath() + "/"
+                        + remoteFileName.replace(".txt", "_temp.txt");
+                File tempFileFromRemoteDir = new File(tempPathForRemoteFile);
+                FileUtils.copyInputStreamToFile(inputStream, tempFileFromRemoteDir);
+                String localFileName = new File(localFilePath).getName();
+                localFileName = StringUtils.substring(localFileName, 0, localFileName.length() - 4);
+                System.out.println(StringUtils.substring(tempFileFromRemoteDir.getName(),
+                        0, localFileName.length()));
+                if (StringUtils.equalsIgnoreCase(localFileName, StringUtils.substring(tempFileFromRemoteDir.getName(),
+                        0, localFileName.length()))) {
+                    result = true;
+                }
+                inputStream.close();
+                Files.delete(tempFileFromRemoteDir.toPath());
+                i++;
+            }
+        } catch (SftpException | IOException e) {
+            throw new RuntimeException(e);
+        }
+        return result;
+    }
+
     private String readRemoteFile(InputStream inputStream) throws IOException {
         Scanner s = new Scanner(inputStream);
         String result = s.hasNext() ? s.next() : "";
@@ -179,7 +212,7 @@ public class RemoteServerConnection {
     public String sendSshCommand(String username, String host, int port, String privateKeyPath, String command) {
         setConnection(username, host, port, privateKeyPath);
         try {
-            session.connect();
+            //            session.connect();
             ChannelExec execChannel = (ChannelExec) session.openChannel("exec");
             execChannel.setCommand(command);
             execChannel.setPty(false);

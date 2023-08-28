@@ -5,6 +5,7 @@ import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
 import org.testng.Assert;
 
 import java.io.IOException;
@@ -92,6 +93,17 @@ public class SshStepDefs {
     public void iClearMqQueue(String queueName) throws Throwable, IOException {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
+        remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+    }
+
+    @When("^I increment endofday by one for orgUnit code: \"([^\"]*)\"")
+    public void iIncrementEndofdayByOne(String orgunit) {
+        String command = "cd ../../opt/netreveal_batch/data/acquisition" + orgunit + "\n"
+                + "filename=\"endofday80026.txt\"\ncurrent_date=$(cat \"$filename\")\n"
+                + "current_timestamp=$(date -d \"$current_date\" +%s)\nnext_timestamp="
+                + "$((current_timestamp + 86400)) # Adding 24 hours (in seconds)\nnext_date"
+                + "=$(date -d \"@$next_timestamp\" +%Y%m%d)\necho \"$next_date\" > \"$filename\"";
+        System.out.println(command);
         remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 }
