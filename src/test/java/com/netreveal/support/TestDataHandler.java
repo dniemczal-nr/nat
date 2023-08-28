@@ -568,6 +568,8 @@ public class TestDataHandler {
                 return "subject_passport_id";
             case "TAX":
                 return "subject_tax_number";
+            case "SSN":
+                return "subject_tax_number";//same as for TAX, discussed with Blazej - not a bug
             case "XXX":
                 return null;
             default:
@@ -808,7 +810,7 @@ public class TestDataHandler {
                         while (iterator.hasNext()) {
                             Alert nextAlert = iterator.next();
                             String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
-                                    nextAlert.getWatchlistIndex(),7);
+                                    nextAlert.getWatchlistIndex(), 7);
                             if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
                                 iterator.remove();
                                 currentWatchlistIdList.add(watchlistIdFromAlert);
@@ -896,20 +898,18 @@ public class TestDataHandler {
                             verificationResult = false;
                         }
                     } else {
-                        message = new StringBuilder("  >>> ATTENTION >>> There is more than one DB entry that meets "
-                                + "preconditions for the alert associated with the SubjectId. Further verification of "
-                                + "the alert aborted.\n(The SQL query below returned too much entries for "
-                                + "the SubjectId)\n" + scenarioDataContainer.getValue("justUsedSqlQuery"));
-                        logger.error(message.toString());
-                        finalMessage.append(message).append("\n");
+                        logAndBuildFinalErrorMessage("  >>> ATTENTION >>> There is more than one DB entry that"
+                                + " meets preconditions for the alert associated with the SubjectId. Further"
+                                + " verification of the alert aborted.\n(The SQL query below returned too much "
+                                + " entries for the SubjectId)\n"
+                                + scenarioDataContainer.getValue("justUsedSqlQuery"), finalMessage);
                         verificationResult = false;
                     }
                 } else {
-                    message = new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert associated with the subjectID does "
-                            + "NOT exist in DB for analyzed date.\n(The SQL query below have not returned such alert)\n"
-                            + scenarioDataContainer.getValue("justUsedSqlQuery"));
-                    logger.error(message.toString());
-                    finalMessage.append(message).append("\n");
+                    logAndBuildFinalErrorMessage("  >>> BAD NEWS >>> Any BATCH alert associated with the "
+                            + "subjectID does NOT exist in DB for analyzed date.\n"
+                            + "(The SQL query below have not returned such alert)\n"
+                            + scenarioDataContainer.getValue("justUsedSqlQuery"), finalMessage);
                     verificationResult = false;
                 }
             }
@@ -918,6 +918,12 @@ public class TestDataHandler {
         result.put("verificationResult", Boolean.toString(verificationResult));
         result.put("finalMessage", finalMessage.toString());
         return result;
+    }
+
+    public void logAndBuildFinalErrorMessage(String message, List<String> listOfAdditionalData,
+                                             StringBuilder finalMessage) {
+        logger.error(message);
+        finalMessage.append(message).append("\n");
     }
 
     public Map<Alert, String> compareAlertFromListWithOtherOnesFromSameList(Alert alert, List<Alert> alertList,
