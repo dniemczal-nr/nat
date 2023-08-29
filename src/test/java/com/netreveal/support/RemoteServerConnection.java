@@ -212,7 +212,6 @@ public class RemoteServerConnection {
     public String sendSshCommand(String username, String host, int port, String privateKeyPath, String command) {
         setConnection(username, host, port, privateKeyPath);
         try {
-            //            session.connect();
             ChannelExec execChannel = (ChannelExec) session.openChannel("exec");
             execChannel.setCommand(command);
             execChannel.setPty(false);
