@@ -13,12 +13,10 @@ public class LoginHelper {
                 loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
                         Config.getUserDataAdminPassword(),2);
                 break;
-
             case "80026_cdd_audit_user":
             case "cdd_gov2_user":
                 loginPage.loginToNetReveal(userType, Config.getUserDataPassword1(), 2);
                 break;
-
             default:
                 loginPage.loginToNetReveal(userType, Config.getUserDataDefaultPassword(),2);
                 System.out.println("Enter the user type: [admin, [...]] " + userType);

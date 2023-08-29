@@ -87,6 +87,44 @@ public class TestFilesStepDefs {
         }
     }
 
+    @When("I put remembered test file with {} Entity Type into waiting folder")
+    public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolder(EntityType entityType) {
+        String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
+                utils.getVariable("newTestFileName")).getPath();
+        remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
+
+    @Then("I assert that remembered test file with CUSTOMER Entity Type is in done folder")
+    public void iAssertThatRememberedTestFileWithCustomerEntityTypeIsInDoneFolder() throws Exception {
+        boolean isInDone = false;
+        for (int i = 0; i < 3; i++) {
+            if (remoteServerConnection.doesTxtFileWithIdenticalNameExistInRemoteDirectory(
+                    Config.getCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"),
+                    Config.getAcquisitionDoneFolderOnBatchServerPath())) {
+                isInDone = true;
+                break;
+            }
+            waits.waitForSeconds("30");
+        }
+
+        if (!isInDone) {
+            throw new Exception("The file is not in done after three trials separated by 30s delay");
+        }
+    }
+
+
+    @Then("I assert that remembered test file with CUSTOMER Entity Type is not in bad folder")
+    public void iAssertThatRememberedTestFileWithCustomerEntityTypeIsNotInBadFolder() throws Exception {
+        boolean isInBad = remoteServerConnection.doesTxtFileWithIdenticalNameExistInRemoteDirectory(
+                Config.getCustomerTestFilesPath() + "/" + utils.getVariable("newTestFileName"),
+                Config.getAcquisitionBadFolderOnBatchServerPath());
+
+        if (isInBad) {
+            throw new Exception("The file is in bad after acquisition");
+        }
+    }
+
     @When("I wait {int} seconds for a test file {string} in Acquisition Done folder")
     public void iWaitSecondsForATestFileInAcquisitionDoneFolder(int seconds, String fileName) {
         remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
