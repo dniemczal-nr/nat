@@ -303,9 +303,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//td[contains(text(),'No records found')]")
     private WebElement noRecordsFoundLabel;
 
-    @FindBy(xpath = "//td[contains(text(),'No records found')]")
-    private WebElement un;
-
     @FindBy(xpath = "//div[contains(text(),'no rows found')]")
     private WebElement noRowsFoundLabel;
 
