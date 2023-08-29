@@ -770,7 +770,6 @@ public class TestDataHandler {
                 + readLocalFile(Config.getCustomerTestFilesPath() + File.separator
                 + "lastCustomersPutDate.txt"));
         message = new StringBuilder(message.toString().replace("\n", "") + " =====" + "\n");
-
         message.append("The conditions we want to meet for each alert: \n"
                 + "  1. 'All match data' contains every check field embedded in subjectID and it has the same value"
                 + " as in the source CUSTOMER file \n"
@@ -778,7 +777,7 @@ public class TestDataHandler {
                 + "  3. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
                 + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
                 + "sanctions native aliases'\n");
-        StringBuilder finalMessage = new StringBuilder(message.toString());
+        StringBuilder finalMessage = new StringBuilder();
         logInfoAndBuildFinalMessage(message, null, finalMessage);
 
         LinkedHashMap<String, LinkedHashMap<String, String>> fileDataWithColumnNames
@@ -821,9 +820,9 @@ public class TestDataHandler {
                                     currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                     currentCheckNameList.add(nextAlert.getCheckName());
                                     logInfoAndBuildFinalMessage(new StringBuilder(
-                                            "'Check name' for this entry does not contain "
-                                            + "the phrase: 'against global sanctions native aliases'"),
-                                            null,finalMessage);
+                                                    "'Check name' for this entry does not contain "
+                                                            + "the phrase: 'against global sanctions native aliases'"),
+                                            null, finalMessage);
                                 }
                             } else {
                                 iterator.remove();
@@ -1052,9 +1051,8 @@ public class TestDataHandler {
                 + "  3. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
                 + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
                 + "sanctions native aliases'\n");
-        StringBuilder finalMessage = new StringBuilder(message.toString());
-        finalMessage.append("\n");
-        logger.info(message.toString());
+        StringBuilder finalMessage = new StringBuilder();
+        logInfoAndBuildFinalMessage(message, null, finalMessage);
 
         Map<String, Map<String, String>> rtMessagesFileData = scenarioDataContainer.getMapOfMaps(
                 "rtMessagesDataFromFile");
@@ -1068,11 +1066,10 @@ public class TestDataHandler {
             List<String> currentAllMatchDataList = new ArrayList<>();
             List<String> currentWatchlistIdList = new ArrayList<>();
             List<String> currentCheckNameList = new ArrayList<>();
-            message = new StringBuilder("\n --- Subject ID: \"" + currentSubjectId
-                    + "\" - checking the associated RT alert ---");
-            finalMessage.append("\n---\n").append(message).append("\n");
+            logInfoAndBuildFinalMessage(new StringBuilder("\n --- Subject ID: \"" + currentSubjectId
+                    + "\" - checking the associated RT alert ---"), null, finalMessage);
+            finalMessage.append("\n---\n");
             String messageFromAllMatchDataCheck = "";
-            logger.info(message.toString());
 
             if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
                 alreadyVerifiedSubjectIds.add(currentSubjectId);
@@ -1095,10 +1092,9 @@ public class TestDataHandler {
                                     iterator.remove();
                                     currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                     currentCheckNameList.add(nextAlert.getCheckName());
-                                    message = new StringBuilder("'Check name' for this entry does not contain "
-                                            + "the phrase: 'against global sanctions native aliases'");
-                                    finalMessage.append(message).append("\n");
-                                    logger.info(message.toString());
+                                    logInfoAndBuildFinalMessage(new StringBuilder("'Check name' for this entry does not"
+                                                    + " contain the phrase: 'against global sanctions native aliases'"),
+                                            null, finalMessage);
                                 }
                             } else {
                                 iterator.remove();
