@@ -390,6 +390,14 @@ public class TestDataHandler {
                             getElementTextFromXmlByXpath(
                                     getElementTextFromXmlByXpath(
                                             xmlLine, "//Message//Data"), "//txn//expected_response"));
+                    selectedData.put("subject_national_id",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_national_id"));
+                    selectedData.put("subject_passport_id",
+                            getElementTextFromXmlByXpath(
+                                    getElementTextFromXmlByXpath(
+                                            xmlLine, "//Message//Data"), "//txn//subject_passport_id"));
 
                     resultMap.put(
                             getElementTextFromXmlByXpath(xmlLine, "//Message/Id"), selectedData);
@@ -523,7 +531,7 @@ public class TestDataHandler {
     }
 
     public String getInformationFromSubjectId(String subjectId, String infoName) {
-        String [] extractedFromSubjectIdInfoList = subjectId.split("_");
+        String[] extractedFromSubjectIdInfoList = subjectId.split("_");
         if (subjectId.length() >= 24) {
             String prefix = extractedFromSubjectIdInfoList[0];
             String individualCorporate = extractedFromSubjectIdInfoList[1];
@@ -677,9 +685,9 @@ public class TestDataHandler {
         }
     }
 
-    public List<String> doesAllMatchDataContainExpectedWatchlistFieldsValues(String allMatchData,
-                                                                             Map<String, String> mappedRowFromFile,
-                                                                             String subjectId) {
+    public List<String> doesAllMatchDataContainExpectedValuesFromCustomerFile(String allMatchData,
+                                                                              Map<String, String> mappedRowFromFile,
+                                                                              String subjectId) {
         List<String> extractedFieldsNames = extractWatchlistFieldNamesFromSubjectId(subjectId);
         List<String> resultList = new ArrayList<>();
         StringBuilder finalMessage = new StringBuilder();
@@ -699,6 +707,30 @@ public class TestDataHandler {
             if (!allMatchData.contains(valueInAllMatchDataFormat)) {
                 finalMessage.append(" >>> '").append(watchlistFieldName).append(" - BAD value in 'All match data'.")
                         .append(" The value from CUSTOMERS file is: '")
+                        .append(valueFromFile).append("'\n");
+                result = "false";
+            } else {
+                finalMessage.append(" >>> '").append(watchlistFieldName).append("' IS CORRECT.\n");
+            }
+        }
+        resultList.add(result);
+        resultList.add(finalMessage.toString());
+        return resultList;
+    }
+
+    public List<String> doesAllMatchDataContainExpectedValuesFromRtMessagesFile(String allMatchData,
+                                                                                Map<String, String> rowXmlData,
+                                                                                String subjectId) {
+        List<String> extractedFieldsNames = extractWatchlistFieldNamesFromSubjectId(subjectId);
+        List<String> resultList = new ArrayList<>();
+        StringBuilder finalMessage = new StringBuilder();
+        String result = "true";
+        for (String watchlistFieldName : extractedFieldsNames) {
+            String valueFromFile = rowXmlData.get(watchlistFieldName);
+            String valueInAllMatchDataFormat = watchlistFieldName + " = <cm>" + valueFromFile + "</cm>";
+            if (!allMatchData.contains(valueInAllMatchDataFormat)) {
+                finalMessage.append(" >>> '").append(watchlistFieldName).append(" - BAD value in 'All match data'.")
+                        .append(" The value from RT messages file is: '")
                         .append(valueFromFile).append("'\n");
                 result = "false";
             } else {
@@ -747,8 +779,7 @@ public class TestDataHandler {
                 + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
                 + "sanctions native aliases'\n");
         StringBuilder finalMessage = new StringBuilder(message.toString());
-        finalMessage.append("\n");
-        logger.info(message.toString());
+        logInfoAndBuildFinalMessage(message, null, finalMessage);
 
         LinkedHashMap<String, LinkedHashMap<String, String>> fileDataWithColumnNames
                 = mapSpecFileColumnNamesWithTestFileData(EntityType.CUSTOMER, fileName);
@@ -762,11 +793,11 @@ public class TestDataHandler {
             List<String> currentAllMatchDataList = new ArrayList<>();
             List<String> currentWatchlistIdList = new ArrayList<>();
             List<String> currentCheckNameList = new ArrayList<>();
-            message = new StringBuilder("\n --- Subject ID: \"" + currentSubjectId
-                    + "\" - checking the associated BATCH alert ---");
-            finalMessage.append("\n---\n").append(message).append("\n");
+            logInfoAndBuildFinalMessage(new StringBuilder("\n --- Subject ID: \"" + currentSubjectId
+                    + "\" - checking the associated BATCH alert ---"), null, finalMessage);
+            finalMessage.append("\n---\n");
             String messageFromAllMatchDataCheck = "";
-            logger.info(message.toString());
+
 
             if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
                 alreadyVerifiedSubjectIds.add(currentSubjectId);
@@ -789,10 +820,9 @@ public class TestDataHandler {
                                     iterator.remove();
                                     currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                     currentCheckNameList.add(nextAlert.getCheckName());
-                                    message = new StringBuilder("'Check name' for this entry does not contain "
-                                            + "the phrase: 'against global sanctions native aliases'");
-                                    finalMessage.append(message).append("\n");
-                                    logger.info(message.toString());
+                                    logInfoAndBuildFinalMessage(new StringBuilder("'Check name' for this entry does not contain "
+                                            + "the phrase: 'against global sanctions native aliases'"),
+                                            null,finalMessage);
                                 }
                             } else {
                                 iterator.remove();
@@ -825,7 +855,7 @@ public class TestDataHandler {
                         while (iterator.hasNext()) {
                             Alert nextAlert = iterator.next();
                             List<String> resultOfAllMatchDataCheck
-                                    = doesAllMatchDataContainExpectedWatchlistFieldsValues(nextAlert.getAllMatchData(),
+                                    = doesAllMatchDataContainExpectedValuesFromCustomerFile(nextAlert.getAllMatchData(),
                                     fileDataWithColumnNames.get(currentSubjectId), currentSubjectId);
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
@@ -921,13 +951,24 @@ public class TestDataHandler {
     }
 
     public void logInfoAndBuildFinalMessage(StringBuilder message, List<String> listOfAdditionalData,
-                                             StringBuilder finalMessage) {
+                                            StringBuilder finalMessage) {
         if (listOfAdditionalData != null) {
             for (String currentAdditionalData : listOfAdditionalData) {
                 message.append(currentAdditionalData).append("\n");
             }
         }
         logger.info(message);
+        finalMessage.append(message).append("\n");
+    }
+
+    public void logWarnAndBuildFinalMessage(StringBuilder message, List<String> listOfAdditionalData,
+                                            StringBuilder finalMessage) {
+        if (listOfAdditionalData != null) {
+            for (String currentAdditionalData : listOfAdditionalData) {
+                message.append(currentAdditionalData).append("\n");
+            }
+        }
+        logger.warn(message);
         finalMessage.append(message).append("\n");
     }
 
@@ -1004,13 +1045,12 @@ public class TestDataHandler {
                 + "file '" + fileName + "' =====");
 
         message.append("The conditions we want to meet for each alert: \n"
-                + "  1. 'All match data' contains every check field embedded in subjectID \n"
-                + "  2. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
-                + "  3. If subjectID contains 'RES', we expect that customer Country Of Residence is consistent with "
-                + "the country contained in 'All match data'\n"
+                + "  1. 'All match data' contains every check field embedded in subjectID and each has the same value"
+                + " as in the source Real Time Messages xml file \n"
+                + "  2. 'Watchlist Index' is consistent with the embedded one in subjectID\n"
+                + "  3. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
                 + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
                 + "sanctions native aliases'\n");
-
         StringBuilder finalMessage = new StringBuilder(message.toString());
         finalMessage.append("\n");
         logger.info(message.toString());
@@ -1024,13 +1064,13 @@ public class TestDataHandler {
         List<Alert> alertsWithSameSubjectId;
 
         for (String currentSubjectId : subjectIdListFromRtMessagesFile) {
-            String currentCountryOfResidence = "";
             List<String> currentAllMatchDataList = new ArrayList<>();
+            List<String> currentWatchlistIdList = new ArrayList<>();
             List<String> currentCheckNameList = new ArrayList<>();
-
-            message = new StringBuilder(" --- Subject ID: \"" + currentSubjectId
+            message = new StringBuilder("\n --- Subject ID: \"" + currentSubjectId
                     + "\" - checking the associated RT alert ---");
             finalMessage.append("\n---\n").append(message).append("\n");
+            String messageFromAllMatchDataCheck = "";
             logger.info(message.toString());
 
             if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
@@ -1054,7 +1094,7 @@ public class TestDataHandler {
                                     iterator.remove();
                                     currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                     currentCheckNameList.add(nextAlert.getCheckName());
-                                    message = new StringBuilder("'Check Name' for this entry does not contain "
+                                    message = new StringBuilder("'Check name' for this entry does not contain "
                                             + "the phrase: 'against global sanctions native aliases'");
                                     finalMessage.append(message).append("\n");
                                     logger.info(message.toString());
@@ -1066,73 +1106,105 @@ public class TestDataHandler {
                             }
                         }
                     }
-                    boolean isAllMatchDataOrCheckNameCorrect = alertsWithSameSubjectId.size() > 0;
-                    boolean isCountryOfResidenceOkIfApplicable = true;
+                    boolean areAllMatchDataNamesOrCheckNameCorrect = alertsWithSameSubjectId.size() > 0;
+                    boolean areValuesInAllMatchDataSameAsInFile = true;
+                    boolean isWatchlistIndexValueAsExpected = true;
 
-                    if (alertsWithSameSubjectId.size() >= 1
-                            && getInformationFromSubjectId(currentSubjectId, "watchlistFieldsCodes")
-                            .contains("RES")) {
+                    if (alertsWithSameSubjectId.size() >= 1) {
+                        String expectedWatchlistId = getInformationFromSubjectId(currentSubjectId, "watchlistId");
                         iterator = alertsWithSameSubjectId.iterator();
                         while (iterator.hasNext()) {
                             Alert nextAlert = iterator.next();
-                            currentCountryOfResidence = rtMessagesFileData.get(currentSubjectId)
-                                    .get("subject_country_of_residence");
-                            if (!nextAlert.getAllMatchData().toLowerCase().contains(currentCountryOfResidence
-                                    .toLowerCase())) {
+                            String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
+                                    nextAlert.getWatchlistIndex(), 7);
+                            if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
+                                iterator.remove();
+                                currentWatchlistIdList.add(watchlistIdFromAlert);
+                            }
+                        }
+                        isWatchlistIndexValueAsExpected = alertsWithSameSubjectId.size() > 0;
+                    }
+
+                    if (alertsWithSameSubjectId.size() >= 1) {
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            List<String> resultOfAllMatchDataCheck
+                                    = doesAllMatchDataContainExpectedValuesFromRtMessagesFile(
+                                    nextAlert.getAllMatchData(), rtMessagesFileData.get(currentSubjectId),
+                                    currentSubjectId);
+                            boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
+                            messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
+                            if (!allMatchDataResult) {
                                 iterator.remove();
                                 currentAllMatchDataList.add(nextAlert.getAllMatchData());
                             }
                         }
-                        isCountryOfResidenceOkIfApplicable = alertsWithSameSubjectId.size() > 0;
+                        areValuesInAllMatchDataSameAsInFile = alertsWithSameSubjectId.size() > 0;
+                    }
+
+                    if (alertsWithSameSubjectId.size() > 1) {
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            Map<Alert, String> differences
+                                    = compareAlertFromListWithOtherOnesFromSameList(nextAlert, alertsWithSameSubjectId,
+                                    "Check Name");
+                            if (differences.size() > 0) {
+                                for (Map.Entry<Alert, String> singleDiff : differences.entrySet()) {
+                                    if (singleDiff.getValue().equals(" SIC")) {
+                                        alertsWithSameSubjectId.remove(singleDiff.getKey());
+                                    }
+                                }
+                            }
+                        }
                     }
 
                     if (alertsWithSameSubjectId.size() == 1) {
-                        message = new StringBuilder("     OK! ");
-                        logger.info(message.toString());
-                        finalMessage.append(message).append("\n");
+                        logInfoAndBuildFinalMessage(new StringBuilder("     OK! "), null,
+                                finalMessage);
                     } else if (alertsWithSameSubjectId.size() == 0) {
                         //all things that possibly caused the 0
-                        if (!isAllMatchDataOrCheckNameCorrect) {
-                            message = new StringBuilder("  >>> BAD NEWS >>> 'All Match Data' OR 'Check Name' does "
-                                    + "NOT meet requirements.\n- Found 'All match data' entries:\n");
-                            for (String currentAllMatchData : currentAllMatchDataList) {
-                                message.append("[").append(currentAllMatchData).append("]\n");
-                            }
-                            message.append("- Found 'Check name' entries:\n");
-                            for (String currentCheckName : currentCheckNameList) {
-                                message.append("[").append(currentCheckName).append("]\n");
-                            }
-                            logger.error(message.toString());
-                            finalMessage.append(message).append("\n");
+                        if (!areAllMatchDataNamesOrCheckNameCorrect) {
+                            currentAllMatchDataList.add("- Found 'Check name' entries: ");
+                            currentAllMatchDataList.addAll(currentCheckNameList);
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> 'All Match Data' OR "
+                                            + "'Check Name' does NOT meet requirements."
+                                            + "\n- Found 'All match data' entries:\n"),
+                                    currentAllMatchDataList, finalMessage);
                             verificationResult = false;
                         }
-                        if (!isCountryOfResidenceOkIfApplicable) {
-                            message = new StringBuilder("  >>> BAD NEWS >>> Any RT alert associated with the subjectID "
-                                    + "does NOT meet 'Country of Residence' condition. \n- Country found in CUSTOMERS "
-                                    + "file: " + currentCountryOfResidence + "\n- Found 'All match data' entries:\n");
-                            for (String currentAllMatchData : currentAllMatchDataList) {
-                                message.append(currentAllMatchData).append("\n");
-                            }
-                            logger.error(message.toString());
-                            finalMessage.append(message).append("\n");
+                        if (!areValuesInAllMatchDataSameAsInFile) {
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any RT alert"
+                                            + " associated with the subjectID has not 'All match data' values "
+                                            + "as in CUSTOMERS file. \n- Message from 'All match data' check: \n"
+                                            + messageFromAllMatchDataCheck + "\n"
+                                            + "- Found 'All match data' entries:\n"),
+                                    currentAllMatchDataList, finalMessage);
+                            verificationResult = false;
+                        }
+                        if (!isWatchlistIndexValueAsExpected) {
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any RT alert "
+                                            + "associated with the subjectID does not match expected 'Watchlist Index' "
+                                            + "value embedded in the subjectId \n"
+                                            + "- Found 'Watchlist Index' values for the SubjectId:\n"),
+                                    currentWatchlistIdList,
+                                    finalMessage);
                             verificationResult = false;
                         }
                     } else {
-                        message = new StringBuilder("  >>> BAD NEWS >>> There is more than one DB entry that meets "
-                                + "preconditions for the alert associated with the SubjectId. Further verification of "
-                                + "the alert aborted.\n(The SQL query below returned too much entries for the )"
-                                + "SubjectId\n" + scenarioDataContainer.getValue("justUsedSqlQuery"));
-                        logger.error(message.toString());
-                        finalMessage.append(message).append("\n");
+                        logWarnAndBuildFinalMessage(new StringBuilder("  >>> WARNING >>> There is more than one DB "
+                                + "entry that meets preconditions for the alert associated with the SubjectId. Further"
+                                + " verification of the alert aborted.\n(The SQL query below returned too much "
+                                + " entries for the SubjectId)\n"
+                                + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
                         verificationResult = false;
                     }
                 } else {
-                    message = new StringBuilder("  >>> BAD NEWS >>> Any RT alert associated with the subjectID "
-                            + "does NOT exist in DB for this TransactionGroupId.\n"
+                    logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any RT alert associated with"
+                            + " the subjectID does NOT exist in DB for analyzed date.\n"
                             + "(The SQL query below have not returned such alert)\n"
-                            + scenarioDataContainer.getValue("justUsedSqlQuery"));
-                    logger.error(message.toString());
-                    finalMessage.append(message).append("\n");
+                            + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
                     verificationResult = false;
                 }
             }
