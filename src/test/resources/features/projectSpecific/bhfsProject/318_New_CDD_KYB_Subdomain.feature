@@ -18,7 +18,7 @@ Feature: Project Specific - 318 - New 'CDD - KYB' subdomain
     And I open menu item: "Administration->Authorisation->Domains"
     Then I see link with text: "CDD - Customer Acceptance"
     And I see link with text: "CDD - KYB"
-    And I am on Main Menu
+    When I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
     And I click element by id: "EIMBHFS__AllAlerts_SupplementaryAttributes"
