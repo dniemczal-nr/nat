@@ -820,7 +820,8 @@ public class TestDataHandler {
                                     iterator.remove();
                                     currentAllMatchDataList.add(nextAlert.getAllMatchData());
                                     currentCheckNameList.add(nextAlert.getCheckName());
-                                    logInfoAndBuildFinalMessage(new StringBuilder("'Check name' for this entry does not contain "
+                                    logInfoAndBuildFinalMessage(new StringBuilder(
+                                            "'Check name' for this entry does not contain "
                                             + "the phrase: 'against global sanctions native aliases'"),
                                             null,finalMessage);
                                 }
