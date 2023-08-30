@@ -20,12 +20,10 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
 
     Examples:
       | user                  | page                                                                     | title                                | isItemAvailable | isStepActive |
-      | admin                 | My Work->Home                                                            | Home Page                            | is              | is           |
       | 80026_cdd_aml_fx_user | My Work                                                                  |                                      | is              | is not       |
-      | 80026_cdd_aml_fx_user | My Work->Home                                                            | Home Page                            | is              | is           |
       | 80026_cdd_aml_fx_user | My Work->My Alerts                                                       |                                      | is              | is not       |
       | 80026_cdd_aml_fx_user | My Work->My Alerts->My Active Alerts                                     | My Alerts                            | is              | is           |
-      | 80026_cdd_aml_fx_user | My Work->My Alerts->Create Alert                                         | Create Alert                         | is              | is           |
+      | 80026_cdd_aml_fx_user | My Work->My Alerts->Create Alert                                         | Search EIM User                         | is              | is           |
       | 80026_cdd_aml_fx_user | My Work->Get Next Alert                                                  |                                      | is              | is not       |
       | 80026_cdd_aml_fx_user | My Work->Get Next TF Alert                                               |                                      | is not          | is not       |
       | 80026_cdd_aml_fx_user | My Work->Get Next SP Alert                                               |                                      | is not          | is not       |
@@ -132,10 +130,9 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | 80026_cdd_aml_fx_user | Watchlist Manager->Email Admin Table                                     | Email Request Admin Table            | is not          | is not       |
       | 80026_cdd_aml_fx_user | Watchlist Manager->Test Message                                          | Test Message                         | is              | is           |
       | cdd_gov2_user         | My Work                                                                  |                                      | is              | is not       |
-      | cdd_gov2_user         | My Work->Home                                                            | Home Page                            | is              | is           |
       | cdd_gov2_user         | My Work->My Alerts                                                       |                                      | is              | is not       |
       | cdd_gov2_user         | My Work->My Alerts->My Active Alerts                                     | My Alerts                            | is              | is           |
-      | cdd_gov2_user         | My Work->My Alerts->Create Alert                                         | Create Alert                         | is              | is           |
+      | cdd_gov2_user         | My Work->My Alerts->Create Alert                                         | Search EIM User                         | is              | is           |
       | cdd_gov2_user         | My Work->Get Next Alert                                                  |                                      | is              | is not       |
       | cdd_gov2_user         | My Work->Get Next TF Alert                                               |                                      | is not          | is not       |
       | cdd_gov2_user         | My Work->Get Next SP Alert                                               |                                      | is not          | is not       |

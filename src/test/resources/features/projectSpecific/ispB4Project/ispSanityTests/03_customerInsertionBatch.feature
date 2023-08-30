@@ -19,4 +19,5 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     Then I put remembered test file with CUSTOMER Entity Type into waiting folder
     And I assert that remembered test file with CUSTOMER Entity Type is in done folder
     And I assert that remembered test file with CUSTOMER Entity Type is not in bad folder
+    And I remove new created EntityType CUSTOMER test file
 
