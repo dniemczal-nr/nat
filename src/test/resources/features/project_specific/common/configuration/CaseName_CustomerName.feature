@@ -19,16 +19,16 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I enter value: "test" to text field: "CASE_NARRATIVE"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    And I see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I run test for following jira stories: "DNBPLATMIG-3417"
     Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
-    When I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
+    When I clear step specific jiras
+    And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I select tab: "Case Details" in Assemble and View Case Information menu
     Then I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
-    Then I logout from application
+    And I logout from application
 
     Examples:
       | domain                    | customer        |
@@ -41,7 +41,8 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     @DNBPLATMIG-3206
     @DNBPLATMIG-3213
   Scenario Outline: [AC S1][AC S3][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3213] WLM alert - Link to New CDD and WLM Case
-    When I select menu option: "Group Work->All Alerts" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I select current date to
@@ -60,7 +61,7 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I enter value: "test" to text field: "CASE_NARRATIVE"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    Then I see value: "[CASE_NAME]" in field: "CASE_NAME"
+    Then I see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I run test for following jira stories: "DNBPLATMIG-3417"
     Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
@@ -68,7 +69,7 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     When I clear step specific jiras
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I select tab: "Case Details" in Assemble and View Case Information menu
-    But I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
+    But I do not see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
 
     Examples:
       | domain                    | status |
@@ -109,17 +110,17 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click AML Key Action button with label: "Link To Current Case"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "[CUSTOMER_NAME]" to filter field: "Name"
-    And I see value: "No" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "No" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Default" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear filters on interactive section
+    When I clear filters on interactive section
     And I run test for following jira stories: "DNBPLATMIG-3417"
     And I enter value: "MOUNIR YARRAYA" to filter field: "Name"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:
@@ -154,17 +155,17 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click Key Action button with label: "Link To Current Case"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "[CUSTOMER_NAME]" to filter field: "Name"
-    And I see value: "No" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "No" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Default" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear filters on interactive section
+    When I clear filters on interactive section
     And I enter value: "MOUNIR YARRAYA" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:
@@ -205,13 +206,13 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click AML Key Action button with label: "Link To Current Case"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "[CUSTOMER_NAME]" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:
@@ -224,7 +225,8 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206] WLM alert - Link To Current CDD/ODD and WLM Case without any Customer
-    When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
+    When I unlock all entities
+    And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -244,13 +246,13 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click Key Action button with label: "Link To Current Case"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "[CUSTOMER_NAME]" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:
@@ -294,13 +296,13 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click AML Key Action button with label: "Link To Current Case"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I do not see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "TOM HOLLAND" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:
@@ -337,13 +339,13 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click Key Action button with label: "Link To Current Case"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I do not see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "TOM HOLLAND" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:
@@ -388,13 +390,13 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     And I click button with label: "Save"
-    And I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I do not see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "RACHID AMINE DEL BELGIO" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:
@@ -432,13 +434,13 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     And I click button with label: "Save"
-    And I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I do not see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "RACHID AMINE DEL BELGIO" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "<isImplicated>" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "<isImplicated>" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "<linkCode>" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:
@@ -482,17 +484,17 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     And I click button with label: "Save"
-    And I see value: "TUN TUN NAING," in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I see value: "TUN TUN NAING," in field: "pairRight fieldspan_AML__CaseName"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "[CUSTOMER_NAME]" to filter field: "Name"
-    And I see value: "No" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "No" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Unknown" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear filters on interactive section
+    When I clear filters on interactive section
     And I enter value: "TUN TUN NAING" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:
@@ -530,14 +532,14 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click button with label: "Save"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "[CUSTOMER_NAME]" to filter field: "Name"
-    And I see value: "No" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "No" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Default" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear filters on interactive section
+    When I clear filters on interactive section
     And I enter value: "TUN TUN NAING" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:
@@ -581,13 +583,13 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     And I click button with label: "Save"
-    And I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "[CUSTOMER_NAME]" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:
@@ -623,13 +625,13 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     And I click button with label: "Save"
-    And I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    Then I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "[CUSTOMER_NAME]" to filter field: "Name"
     And I run test for following jira stories: "DNBPLATMIG-3417"
-    And I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
+    Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     Then I logout from application
 
     Examples:

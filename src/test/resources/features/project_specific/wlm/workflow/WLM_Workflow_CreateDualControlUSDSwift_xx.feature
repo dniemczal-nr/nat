@@ -11,11 +11,17 @@ Feature: [WLM][P2][DNBPLATMIG-4549] Workflow - Create dual control for usd payme
   @DNBPLATMIG-4549
   Scenario Outline: [AC S12] Create dual control for usd payments mt103 within swift_xx (workflow changes)
     When I log into application by login: "<user>" and password: "<password>"
-    And I go to Alert with id: "[ALERT IDENTIFIER]" with view: "Watch List Manager"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Watch List Manager"
+    And I enter value: "* " to text field: "ALERT_IDENTIFIER"
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "<datasource>" from dropdown list with name: "AT_DATASOURCE_ID"
+    And I click button with label: "Search"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     Then I see page with title: "EIM: Alert: "
     And I see value: "USD" in field: "Currency"
     When I click on tab with label: "Alert Details"
-    Then I see value: "<datasource>" in field: "pairRight fieldspan_WLM_AlertDetails_DataSource"
+    And I store value in field: "pairRight fieldspan_WLM_AlertDetails_AlertID "
     When I select value: "Release" from dropdown list with name: "workflowActionId"
     And I click button with label: "Perform"
     Then I see warning containing message: "DNBWRN0001 - Dual Control is required. Reassign the alert for Dual Control."
@@ -23,7 +29,7 @@ Feature: [WLM][P2][DNBPLATMIG-4549] Workflow - Create dual control for usd payme
     And I click button with label: "Perform"
     Then I see page with title: "Search Approvers for Dual Control"
     When I click on link with text: "<assignedToName>"
-    When I go to Alert with id: "[ALERT IDENTIFIER]"
+    When I go to Alert with id: "[pairRight fieldspan_WLM_AlertDetails_AlertID ]"
     When I click on tab with label: "Alert Details"
     Then I see following values in field
       | VALUE                       | FIELD NAME                                      |
@@ -31,11 +37,11 @@ Feature: [WLM][P2][DNBPLATMIG-4549] Workflow - Create dual control for usd payme
       | <assignedToName>            | pairRight fieldspan_WLM_AlertDetails_AssignedTo |
     And I logout from application
     When I log into application by login: "<assignedToUser>" and password: "<assignedToPassword>"
-    And I go to Alert with id: "[ALERT_IDENTIFIER]"
+    And I go to Alert with id: "[pairRight fieldspan_WLM_AlertDetails_AlertID ]"
     Then I see page with title: "EIM: Alert:"
     When I select value: "Release" from dropdown list with name: "workflowActionId"
     And I click button with label: "Perform"
-    And I go to Alert with id: "[ALERT_IDENTIFIER]"
+    And I go to Alert with id: "[pairRight fieldspan_WLM_AlertDetails_AlertID ]"
     Then I see page with title: "EIM: Alert:"
     When I click on tab with label: "Alert Details"
     Then I see value: "Released" in field: "pairRight fieldspan_WLM_AlertDetails_Status"

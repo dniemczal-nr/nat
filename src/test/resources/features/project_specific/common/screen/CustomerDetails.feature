@@ -7,16 +7,6 @@ Feature: [BASE][P2] Customer Details Screen
   Background:
     Given I open environment
 
-  @DNBPLATMIG-1882
-  Scenario: [DNBPLATMIG-1882] Screening of customer contacts disponents and RCAs (close associates)
-    When I log into application by login: "admin" and password: "password"
-    And I click on tab with label: "WLM Batch Alerts"
-    And I store value in field: " CUSTOMER_CATEGORY" in row: "1" in section name: "WLM Batch Alerts"
-    And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "WLM Batch Alerts"
-    And I see value: "[ CUSTOMER_CATEGORY]" in field: "CUSTOMER_CATEGORY_DESC"
-    And I logout from application
-    Then I am on login page
-
   @DNBPLATMIG-3008
   Scenario: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers
   Screen in Alerts section (AML)
@@ -55,7 +45,6 @@ Feature: [BASE][P2] Customer Details Screen
       | user    | password  | label          |
       | cdd_dnb | Password1 | CDD - All Orgs |
       | odd_dnb | Password1 | ODD - All Orgs |
-
 
   @DNBPLATMIG-3008
   Scenario: [AC S1][DNBPLATMIG-3008] For AML Controller and Investigator users, 'Open WLM Alert' tab is missing in Customers

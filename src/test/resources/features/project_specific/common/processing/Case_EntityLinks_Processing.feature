@@ -37,16 +37,16 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    And I link Case to New Customer with customerName: "<customer2>"
+    And I link Case to New Customer as Main Subject with customerName: "<customer2>"
     And I create Altinn Report with caseReasons: "Annet"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "<customer2>" to filter field: "Name"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Entity Links"
     And I click icon button with hint: "Add Entity Link"
-    And I do not see value: "<poSelectedNumberA_B>" in list with name: "PO_SELECTED_NUMBER_A"
+    Then I do not see value: "<poSelectedNumberA_B>" in list with name: "PO_SELECTED_NUMBER_A"
     And I do not see value: "<poSelectedNumberA_B>" in list with name: "PO_SELECTED_NUMBER_B"
-    And I click button with label: "Cancel"
+    When I click button with label: "Cancel"
     And I logout from application
 
     Examples:
@@ -84,18 +84,18 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    And I link Case to New Customer with customerName: "<customer2>"
+    And I link Case to New Customer as Main Subject with customerName: "<customer2>"
     And I create Altinn Report with caseReasons: "Annet"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "<customer2>" to filter field: "Name"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I wait for end of the processing
-    And I see success containing message: "Workflow action completed."
-    And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Entity Links"
+    Then I see success containing message: "Workflow action completed."
+    When I select Altinn Information tab in Assemble and View Case Information menu and go to: "Entity Links"
     And I click icon button with hint: "Add Entity Link"
-    And I do not see value: "<poSelectedNumberA_B>" in list with name: "PO_SELECTED_NUMBER_A"
+    Then I do not see value: "<poSelectedNumberA_B>" in list with name: "PO_SELECTED_NUMBER_A"
     And I do not see value: "<poSelectedNumberA_B>" in list with name: "PO_SELECTED_NUMBER_B"
-    And I click button with label: "Cancel"
+    When I click button with label: "Cancel"
     And I logout from application
 
     Examples:
@@ -127,16 +127,16 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    And I link Case to New Customer with customerName: "JOSEPH MADE"
+    And I link Case to New Customer as Main Subject with customerName: "JOSEPH MADE"
     And I create Altinn Report with caseReasons: "Annet"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "JOSEPH MADE" to filter field: "Name"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Entity Links"
     And I click icon button with hint: "Add Entity Link"
-    And I do not see value: "88010500000 - MADE JOSEPH, JOSEPH" in list with name: "PO_SELECTED_NUMBER_A"
+    Then I do not see value: "88010500000 - MADE JOSEPH, JOSEPH" in list with name: "PO_SELECTED_NUMBER_A"
     And I do not see value: "88010500000 - MADE JOSEPH, JOSEPH" in list with name: "PO_SELECTED_NUMBER_B"
-    And I click button with label: "Cancel"
+    When I click button with label: "Cancel"
     And I logout from application
 
     Examples:
@@ -180,7 +180,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I click button with label: "Save"
-    And I link Case to New Customer with customerName: "HASSAN STAREJJI"
+    And I link Case to New Customer as Main Subject with customerName: "HASSAN STAREJJI"
     And I enter value: "HASSAN STAREJJI" to filter field: "Name"
     And I wait for end of the processing
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
@@ -188,9 +188,9 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
     And I create Altinn Report with caseReasons: "Annet"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Entity Links"
     And I click icon button with hint: "Add Entity Link"
-    And I do not see value: "13001050000 - , HASSAN STAREJJI" in list with name: "PO_SELECTED_NUMBER_A"
+    Then I do not see value: "13001050000 - , HASSAN STAREJJI" in list with name: "PO_SELECTED_NUMBER_A"
     And I do not see value: "13001050000 - , HASSAN STAREJJI" in list with name: "PO_SELECTED_NUMBER_B"
-    And I click button with label: "Cancel"
+    When I click button with label: "Cancel"
     And I logout from application
 
     Examples:
@@ -228,15 +228,15 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    And I link Case to New Customer with customerName: "JOSEPH MADE"
+    And I link Case to New Customer as Main Subject with customerName: "JOSEPH MADE"
     And I enter value: "JOSEPH MADE" to filter field: "Name"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I create Altinn Report with caseReasons: "Annet"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Entity Links"
     And I click icon button with hint: "Add Entity Link"
-    And I do not see value: "88010500000 - MADE JOSEPH, JOSEPH" in list with name: "PO_SELECTED_NUMBER_A"
+    Then I do not see value: "88010500000 - MADE JOSEPH, JOSEPH" in list with name: "PO_SELECTED_NUMBER_A"
     And I do not see value: "88010500000 - MADE JOSEPH, JOSEPH" in list with name: "PO_SELECTED_NUMBER_B"
-    And I click button with label: "Cancel"
+    When I click button with label: "Cancel"
     And I logout from application
 
     Examples:
@@ -268,15 +268,15 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
     And I enter value: "test" to text field: "CASE_NARRATIVE"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    And I link Case to New Customer with customerName: "IRIS SHORT"
+    And I link Case to New Customer as Main Subject with customerName: "IRIS SHORT"
     And I enter value: "IRIS SHORT" to filter field: "Name"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I create Altinn Report with caseReasons: "Annet"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Entity Links"
     And I click icon button with hint: "Add Entity Link"
-    And I do not see value: "16001050000 - SHORT, IRIS" in list with name: "PO_SELECTED_NUMBER_A"
+    Then I do not see value: "16001050000 - SHORT, IRIS" in list with name: "PO_SELECTED_NUMBER_A"
     And I do not see value: "16001050000 - SHORT, IRIS" in list with name: "PO_SELECTED_NUMBER_B"
-    And I click button with label: "Cancel"
+    When I click button with label: "Cancel"
     And I logout from application
 
     Examples:
