@@ -1155,7 +1155,6 @@ public class GroupWorkStepDefs {
     public void iUnlinkFirstAvailableRecordOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.unlinkFirstAvailableRecord();
-        alertDetailsManualPage.fillCommentField();
         alertDetailsManualPage.clickSave();
     }
 
