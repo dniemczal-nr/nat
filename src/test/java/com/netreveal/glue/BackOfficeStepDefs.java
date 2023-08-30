@@ -650,7 +650,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that remembered alert description is present on Customer Details Page$")
-    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() throws InterruptedException {
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isRememberedAlertDescriptionPresent()).isTrue();
     }

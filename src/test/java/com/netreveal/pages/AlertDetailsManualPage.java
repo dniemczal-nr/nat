@@ -352,7 +352,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedParty;
 
-    @FindBy(xpath = "(//a[contains(@id,'Unlink')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'UNLINK')][not(preceding-sibling::td/img[@alt='Row locked'])])[1]")
     private WebElement firstUnlinkButton;
 
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
@@ -1401,7 +1401,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 return true;
             }
             driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
-            Thread.sleep(3000);
+            utils.wait(3000);
 
             isNextPagePresent = utils.isElementPresent(
                     driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
@@ -2022,7 +2022,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void linkTransactionIfThereIsNoTransactionLinked(String id) {
         waits.waitForElementVisibility(transactionsSection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstUnlinkButton)) {
             waits.waitForElementToBeClickableAndClick(linkAnotherTransactionToAlertButton);
             waits.waitForElementVisibility(noRecordsFoundLabel);
             searchTransactionId.clear();

@@ -1290,7 +1290,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void linkTransactionIfThereIsNoTransactionLinked() {
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstUnlinkButton)) {
             waits.waitForElementToBeClickableAndClick(linkTransactionToCaseArrow);
             Actions actions = new Actions(driver);
             actions.moveToElement(contentSwitchHover)
