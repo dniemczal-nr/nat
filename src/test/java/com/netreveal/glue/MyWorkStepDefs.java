@@ -580,7 +580,7 @@ public class MyWorkStepDefs {
     }
 
     @When("^I access specified Task by clicking Task description on Delegated Task Overdue Page$")
-    public void iAccessSpecifiedTaskByClickingTaskDescriptionOnDelegatedTaskOverduePage() {
+    public void iAccessSpecifiedTaskByClickingTaskDescriptionOnDelegatedTaskOverduePage() throws InterruptedException  {
         delegatedOverduePage = DelegatedOverduePage.initMyDelegatedTasksOverduePage();
         delegatedOverduePage.accessSpecifiedTask();
     }
