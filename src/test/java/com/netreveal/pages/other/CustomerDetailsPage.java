@@ -228,6 +228,9 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id, 'AlertID')]")
     private WebElement alertIdValue;
 
+    @FindBy(xpath = "//input[contains(@id, 'Description')]")
+    private WebElement alertDescriptionValue;
+
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
 
@@ -532,25 +535,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public boolean isRememberedAlertDescriptionPresent() throws InterruptedException {
+    public boolean isRememberedAlertDescriptionPresent() {
         waits.waitForElementVisibility(endOfInteractiveTable);
+        alertDescriptionValue.sendKeys(scenarioDataContainer.getValue("sampleText"));
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
-        while (isNextPagePresent) {
-            Thread.sleep(3000);
-            if (utils.isElementPresent(By.xpath(path))) {
-                return true;
-            }
-            waits.waitForProcessingToFinish(processingTable);
-            driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")).click();
-            Thread.sleep(3000);
-            waits.waitForProcessingToFinish(processingTable);
-
-            isNextPagePresent = utils.isElementPresent(
-                    driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
-        }
         return utils.isElementPresent(By.xpath(path));
     }
 
