@@ -10,7 +10,7 @@ public class LoginHelper {
             case "80031_cdd_rnm_user":
             case "80026_cdd_aml_fx_user":
             case "admin":
-                loginPage.loginToNetReveal(Config.getUserDataAdminUsername(),
+                loginPage.loginToNetReveal(userType,
                         Config.getUserDataAdminPassword(),2);
                 break;
             case "80026_cdd_audit_user":
