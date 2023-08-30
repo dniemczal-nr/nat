@@ -354,7 +354,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "(//td[contains(@class,'UNLINK')][not(preceding-sibling::td/img[@alt='Row locked'])])[1]")
     private WebElement firstUnlinkButton;
-    
+
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
@@ -1401,7 +1401,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 return true;
             }
             driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
-            Thread.sleep(3000);
+            utils.wait(3000);
 
             isNextPagePresent = utils.isElementPresent(
                     driver.findElement(By.xpath("//span[@title='Go To Next Page']")));

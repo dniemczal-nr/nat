@@ -26,7 +26,7 @@ public class EmployeeDetailsPage extends CommonNetRevealPage<EmployeeDetailsPage
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//a[@title='MainActionButton']")
+    @FindBy(xpath = "//a[contains(@title,'MainActionButton')]")
     private WebElement mainActionHover;
 
     @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")

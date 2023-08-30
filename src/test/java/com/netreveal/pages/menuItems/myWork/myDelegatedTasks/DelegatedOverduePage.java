@@ -16,7 +16,7 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
-    @FindBy(xpath = "//span[@class=' cs-icon cs-icon-chevron-right']")
+    @FindBy(xpath = "//span[contains(@class,' cs-icon cs-icon-chevron-right')]")
     private WebElement goToNextPage;
 
     @FindBy(xpath = "//textarea[contains(@id,'TaskDescription')]")
@@ -90,7 +90,7 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
             waits.waitForElementToBeClickableAndClick(By.xpath(path));
             found = utils.isElementPresent(By.xpath(path));
             goToNextPage.click();
-            Thread.sleep(3000);
+            utils.wait(3000);
             nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
         }
         String path = "//td[contains(@class,'Task')]//span[contains(text(),'"
