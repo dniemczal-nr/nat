@@ -354,7 +354,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "(//td[contains(@class,'UNLINK')][not(preceding-sibling::td/img[@alt='Row locked'])])[1]")
     private WebElement firstUnlinkButton;
-    //tr[not(.//img)]
+    
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
