@@ -23,7 +23,7 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | 80026_cdd_aml_fx_user | My Work                                                                  |                                      | is              | is not       |
       | 80026_cdd_aml_fx_user | My Work->My Alerts                                                       |                                      | is              | is not       |
       | 80026_cdd_aml_fx_user | My Work->My Alerts->My Active Alerts                                     | My Alerts                            | is              | is           |
-      | 80026_cdd_aml_fx_user | My Work->My Alerts->Create Alert                                         | Search EIM User                         | is              | is           |
+      | 80026_cdd_aml_fx_user | My Work->My Alerts->Create Alert                                         | Search EIM User                      | is              | is           |
       | 80026_cdd_aml_fx_user | My Work->Get Next Alert                                                  |                                      | is              | is not       |
       | 80026_cdd_aml_fx_user | My Work->Get Next TF Alert                                               |                                      | is not          | is not       |
       | 80026_cdd_aml_fx_user | My Work->Get Next SP Alert                                               |                                      | is not          | is not       |
@@ -53,15 +53,15 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | 80026_cdd_aml_fx_user | Group Work->Transaction Worklist                                         | Transaction Worklist                 | is              | is           |
       | 80026_cdd_aml_fx_user | Group Work->All Screening Batches                                        | All Screening Batches                | is              | is           |
       | 80026_cdd_aml_fx_user | Back Office                                                              |                                      | is              | is not       |
-      | 80026_cdd_aml_fx_user | Back Office->Subjects                                                    | Search Subjects                      | is              | is           |
+      | 80026_cdd_aml_fx_user | Back Office->Subjects                                                    | Search Subjects                      | is              | is not       |
       | 80026_cdd_aml_fx_user | Back Office->Subjects->Customers                                         | Search Subjects                      | is              | is           |
       | 80026_cdd_aml_fx_user | Back Office->Subjects->Associated Parties                                | Search Subjects                      | is              | is           |
       | 80026_cdd_aml_fx_user | Back Office->Subjects->Counterparties                                    | Search Subjects                      | is              | is           |
       | 80026_cdd_aml_fx_user | Back Office->Accounts                                                    | Search Accounts                      | is              | is           |
       | 80026_cdd_aml_fx_user | Back Office->Transactions                                                | Search Transactions                  | is              | is           |
       | 80026_cdd_aml_fx_user | Back Office->Cards                                                       | Search Cards                         | is              | is           |
-      | 80026_cdd_aml_fx_user | Dashboards                                                               |                                      | is not          | is not       |
-      | 80026_cdd_aml_fx_user | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard              | is not          | is not       |
+      | 80026_cdd_aml_fx_user | Dashboards                                                               |                                      | is              | is not       |
+      | 80026_cdd_aml_fx_user | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard              | is              | is not       |
       | 80026_cdd_aml_fx_user | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                     | is              | is           |
       | 80026_cdd_aml_fx_user | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                   | is              | is           |
       | 80026_cdd_aml_fx_user | Services Manager                                                         |                                      | is not          | is not       |
@@ -73,13 +73,13 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | 80026_cdd_aml_fx_user | Services Manager->Error Log                                              | Services Manager Error Log           | is not          | is not       |
       | 80026_cdd_aml_fx_user | Services Manager->Operations->Monitoring                                 | Operational Monitoring               | is not          | is not       |
       | 80026_cdd_aml_fx_user | Services Manager->Acquisition Progress                                   | Acquisition Progress                 | is not          | is not       |
-      | 80026_cdd_aml_fx_user | Command And Control                                                      |                                      | is not          | is not       |
+      | 80026_cdd_aml_fx_user | Command And Control                                                      |                                      | is              | is not       |
       | 80026_cdd_aml_fx_user | Command And Control->Configuration                                       | Command And Control                  | is not          | is not       |
       | 80026_cdd_aml_fx_user | Command And Control->Export Configuration                                | Command And Control                  | is not          | is not       |
       | 80026_cdd_aml_fx_user | Command And Control->Import Configuration                                | Import Configuration                 | is not          | is not       |
       | 80026_cdd_aml_fx_user | Command And Control->Reload Configuration                                |                                      | is not          | is not       |
       | 80026_cdd_aml_fx_user | Command And Control->Report Builder                                      | Report Builder                       | is              | is           |
-      | 80026_cdd_aml_fx_user | Administration                                                           |                                      | is not          | is not       |
+      | 80026_cdd_aml_fx_user | Administration                                                           |                                      | is              | is not       |
       | 80026_cdd_aml_fx_user | Administration->Authentication                                           |                                      | is not          | is not       |
       | 80026_cdd_aml_fx_user | Administration->Authentication->Users                                    | Users                                | is not          | is not       |
       | 80026_cdd_aml_fx_user | Administration->Authentication->Groups                                   | Groups                               | is not          | is not       |
@@ -96,7 +96,7 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | 80026_cdd_aml_fx_user | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                   | is not          | is not       |
       | 80026_cdd_aml_fx_user | Administration->System                                                   |                                      | is not          | is not       |
       | 80026_cdd_aml_fx_user | Administration->Config Management                                        |                                      | is not          | is not       |
-      | 80026_cdd_aml_fx_user | Administration->Operations                                               |                                      | is not          | is not       |
+      | 80026_cdd_aml_fx_user | Administration->Operations                                               |                                      | is              | is not       |
       | 80026_cdd_aml_fx_user | Administration->Operations->Lock Manager                                 | Lock Manager                         | is              | is           |
       | 80026_cdd_aml_fx_user | Administration->Operations->System Metrics                               | System Metrics                       | is not          | is not       |
       | 80026_cdd_aml_fx_user | Administration->Operations->Server States                                | Server States                        | is not          | is not       |
@@ -130,10 +130,10 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | 80026_cdd_aml_fx_user | Watchlist Manager->Email Admin Table                                     | Email Request Admin Table            | is not          | is not       |
       | 80026_cdd_aml_fx_user | Watchlist Manager->Test Message                                          | Test Message                         | is              | is           |
       | cdd_gov2_user         | My Work                                                                  |                                      | is              | is not       |
-      | cdd_gov2_user         | My Work->My Alerts                                                       |                                      | is              | is not       |
-      | cdd_gov2_user         | My Work->My Alerts->My Active Alerts                                     | My Alerts                            | is              | is           |
-      | cdd_gov2_user         | My Work->My Alerts->Create Alert                                         | Search EIM User                         | is              | is           |
-      | cdd_gov2_user         | My Work->Get Next Alert                                                  |                                      | is              | is not       |
+      | cdd_gov2_user         | My Work->My Alerts                                                       |                                      | is not          | is not       |
+      | cdd_gov2_user         | My Work->My Alerts->My Active Alerts                                     | My Alerts                            | is not          | is not       |
+      | cdd_gov2_user         | My Work->My Alerts->Create Alert                                         | Search EIM User                      | is not          | is not       |
+      | cdd_gov2_user         | My Work->Get Next Alert                                                  |                                      | is not          | is not       |
       | cdd_gov2_user         | My Work->Get Next TF Alert                                               |                                      | is not          | is not       |
       | cdd_gov2_user         | My Work->Get Next SP Alert                                               |                                      | is not          | is not       |
       | cdd_gov2_user         | My Work->My Cases                                                        |                                      | is not          | is not       |
@@ -143,9 +143,9 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | cdd_gov2_user         | My Work->My Minor Groups->My Minor Groups                                | My Minor Groups                      | is not          | is not       |
       | cdd_gov2_user         | My Work->My Minor Groups->Create Minor Group                             | Create Minor Group                   | is not          | is not       |
       | cdd_gov2_user         | My Work->My Delegated Tasks                                              |                                      | is              | is not       |
-      | cdd_gov2_user         | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                   | is              | is           |
-      | cdd_gov2_user         | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                   | is              | is           |
-      | cdd_gov2_user         | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                   | is              | is           |
+      | cdd_gov2_user         | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                   | is not          | is not       |
+      | cdd_gov2_user         | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                   | is not          | is not       |
+      | cdd_gov2_user         | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                   | is not          | is not       |
       | cdd_gov2_user         | My Work->My Tasks                                                        |                                      | is              | is not       |
       | cdd_gov2_user         | My Work->My Tasks->Daily View                                            | My Tasks                             | is              | is           |
       | cdd_gov2_user         | My Work->My Tasks->Weekly View                                           | My Tasks                             | is              | is           |
@@ -157,38 +157,38 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | cdd_gov2_user         | Group Work                                                               |                                      | is              | is not       |
       | cdd_gov2_user         | Group Work->All Alerts                                                   | Search Alerts                        | is              | is           |
       | cdd_gov2_user         | Group Work->Alerting Subjects                                            | Alerting Subjects                    | is              | is           |
-      | cdd_gov2_user         | Group Work->All Cases                                                    | Search All Cases                     | is not          | is not       |
+      | cdd_gov2_user         | Group Work->All Cases                                                    | Search All Cases                     | is              | is           |
       | cdd_gov2_user         | Group Work->All Minor Groups                                             | Search Minor Groups                  | is not          | is not       |
       | cdd_gov2_user         | Group Work->Transaction Worklist                                         | Transaction Worklist                 | is              | is           |
       | cdd_gov2_user         | Group Work->All Screening Batches                                        | All Screening Batches                | is              | is           |
       | cdd_gov2_user         | Back Office                                                              |                                      | is              | is not       |
-      | cdd_gov2_user         | Back Office->Subjects                                                    | Search Subjects                      | is              | is           |
+      | cdd_gov2_user         | Back Office->Subjects                                                    |                                      | is              | is not       |
       | cdd_gov2_user         | Back Office->Subjects->Customers                                         | Search Subjects                      | is              | is           |
       | cdd_gov2_user         | Back Office->Subjects->Associated Parties                                | Search Subjects                      | is              | is           |
       | cdd_gov2_user         | Back Office->Subjects->Counterparties                                    | Search Subjects                      | is              | is           |
       | cdd_gov2_user         | Back Office->Accounts                                                    | Search Accounts                      | is              | is           |
       | cdd_gov2_user         | Back Office->Transactions                                                | Search Transactions                  | is              | is           |
       | cdd_gov2_user         | Back Office->Cards                                                       | Search Cards                         | is              | is           |
-      | cdd_gov2_user         | Dashboards                                                               |                                      | is not          | is not       |
-      | cdd_gov2_user         | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard              | is not          | is not       |
+      | cdd_gov2_user         | Dashboards                                                               |                                      | is              | is not       |
+      | cdd_gov2_user         | Dashboards->Customer Risk Dashboard                                      | Customer Risk Dashboard              | is              | is           |
       | cdd_gov2_user         | Dashboards->Alerts Dashboard                                             | Alerts Dashboard                     | is              | is           |
       | cdd_gov2_user         | Dashboards->Sanction & PEP MIS Alerts                                    | Sanction & PEP MIS                   | is              | is           |
-      | cdd_gov2_user         | Services Manager                                                         |                                      | is not          | is not       |
-      | cdd_gov2_user         | Services Manager->Services Configuration                                 | Services Manager                     | is not          | is not       |
-      | cdd_gov2_user         | Services Manager->Import Configuration                                   | Import Configuration                 | is not          | is not       |
-      | cdd_gov2_user         | Services Manager->Export Configuration                                   | Services Manager                     | is not          | is not       |
-      | cdd_gov2_user         | Services Manager->Reload Configuration                                   |                                      | is not          | is not       |
-      | cdd_gov2_user         | Services Manager->Send Test Message                                      | Send Real-Time Message               | is not          | is not       |
-      | cdd_gov2_user         | Services Manager->Error Log                                              | Services Manager Error Log           | is not          | is not       |
-      | cdd_gov2_user         | Services Manager->Operations->Monitoring                                 | Operational Monitoring               | is not          | is not       |
-      | cdd_gov2_user         | Services Manager->Acquisition Progress                                   | Acquisition Progress                 | is not          | is not       |
-      | cdd_gov2_user         | Command And Control                                                      |                                      | is not          | is not       |
-      | cdd_gov2_user         | Command And Control->Configuration                                       | Command And Control                  | is not          | is not       |
-      | cdd_gov2_user         | Command And Control->Export Configuration                                | Command And Control                  | is not          | is not       |
-      | cdd_gov2_user         | Command And Control->Import Configuration                                | Import Configuration                 | is not          | is not       |
-      | cdd_gov2_user         | Command And Control->Reload Configuration                                |                                      | is not          | is not       |
+      | cdd_gov2_user         | Services Manager                                                         |                                      | is              | is not       |
+      | cdd_gov2_user         | Services Manager->Services Configuration                                 | Services Manager                     | is              | is           |
+      | cdd_gov2_user         | Services Manager->Import Configuration                                   | Import Configuration                 | is              | is           |
+      | cdd_gov2_user         | Services Manager->Export Configuration                                   | Services Manager                     | is              | is           |
+      | cdd_gov2_user         | Services Manager->Reload Configuration                                   |                                      | is              | is not       |
+      | cdd_gov2_user         | Services Manager->Send Test Message                                      | Send Real-Time Message               | is              | is           |
+      | cdd_gov2_user         | Services Manager->Error Log                                              | Services Manager Error Log           | is              | is           |
+      | cdd_gov2_user         | Services Manager->Operations->Monitoring                                 | Operational Monitoring               | is              | is           |
+      | cdd_gov2_user         | Services Manager->Acquisition Progress                                   | Acquisition Progress                 | is              | is           |
+      | cdd_gov2_user         | Command And Control                                                      |                                      | is              | is not       |
+      | cdd_gov2_user         | Command And Control->Configuration                                       | Command And Control                  | is              | is           |
+      | cdd_gov2_user         | Command And Control->Export Configuration                                | Command And Control                  | is              | is           |
+      | cdd_gov2_user         | Command And Control->Import Configuration                                | Import Configuration                 | is              | is           |
+      | cdd_gov2_user         | Command And Control->Reload Configuration                                |                                      | is              | is not       |
       | cdd_gov2_user         | Command And Control->Report Builder                                      | Report Builder                       | is              | is           |
-      | cdd_gov2_user         | Administration                                                           |                                      | is not          | is not       |
+      | cdd_gov2_user         | Administration                                                           |                                      | is              | is not       |
       | cdd_gov2_user         | Administration->Authentication                                           |                                      | is not          | is not       |
       | cdd_gov2_user         | Administration->Authentication->Users                                    | Users                                | is not          | is not       |
       | cdd_gov2_user         | Administration->Authentication->Groups                                   | Groups                               | is not          | is not       |
@@ -201,11 +201,11 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | cdd_gov2_user         | Administration->Session Management                                       |                                      | is not          | is not       |
       | cdd_gov2_user         | Administration->Scheduler                                                |                                      | is not          | is not       |
       | cdd_gov2_user         | Administration->Connectivity                                             |                                      | is not          | is not       |
-      | cdd_gov2_user         | Administration->Maintenance                                              |                                      | is not          | is not       |
-      | cdd_gov2_user         | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                   | is not          | is not       |
+      | cdd_gov2_user         | Administration->Maintenance                                              |                                      | is              | is not       |
+      | cdd_gov2_user         | Administration->Maintenance->Lookup Range List                           | Lookup Range Types                   | is              | is           |
       | cdd_gov2_user         | Administration->System                                                   |                                      | is not          | is not       |
       | cdd_gov2_user         | Administration->Config Management                                        |                                      | is not          | is not       |
-      | cdd_gov2_user         | Administration->Operations                                               |                                      | is not          | is not       |
+      | cdd_gov2_user         | Administration->Operations                                               |                                      | is              | is not       |
       | cdd_gov2_user         | Administration->Operations->Lock Manager                                 | Lock Manager                         | is              | is           |
       | cdd_gov2_user         | Administration->Operations->System Metrics                               | System Metrics                       | is not          | is not       |
       | cdd_gov2_user         | Administration->Operations->Server States                                | Server States                        | is not          | is not       |
@@ -222,7 +222,7 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | cdd_gov2_user         | Watchlist Manager->Lists                                                 |                                      | is              | is not       |
       | cdd_gov2_user         | Watchlist Manager->Administration                                        |                                      | is              | is not       |
       | cdd_gov2_user         | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager              | is              | is           |
-      | cdd_gov2_user         | Watchlist Manager->Administration->Model Repository                      | Model Repository                     | is not          | is not       |
+      | cdd_gov2_user         | Watchlist Manager->Administration->Model Repository                      | Model Repository                     | is              | is           |
       | cdd_gov2_user         | Watchlist Manager->Administration->Text Normalization Rule Sets          | Text Normalization Rule Sets         | is not          | is not       |
       | cdd_gov2_user         | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules | is not          | is not       |
       | cdd_gov2_user         | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules  | is not          | is not       |
@@ -230,9 +230,9 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | cdd_gov2_user         | Watchlist Manager->Administration->Normalization Manager                 | Normalization Manager                | is not          | is not       |
       | cdd_gov2_user         | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                          | is not          | is not       |
       | cdd_gov2_user         | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report              | is not          | is not       |
-      | cdd_gov2_user         | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                        | is not          | is not       |
+      | cdd_gov2_user         | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                        | is              | is           |
       | cdd_gov2_user         | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                     | is              | is           |
-      | cdd_gov2_user         | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing             | is not          | is not       |
+      | cdd_gov2_user         | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing             | is              | is           |
       | cdd_gov2_user         | Watchlist Manager->Processing->WLM Validation->WLM Validation Processing | WLM Validation processing            | is              | is           |
       | cdd_gov2_user         | Watchlist Manager->Match Exclusion->Match Exclusion Rules                | Match Exclusion Rules                | is              | is           |
       | cdd_gov2_user         | Watchlist Manager->Ad hoc Lookup                                         | Ad hoc Lookup                        | is              | is           |
