@@ -21,7 +21,8 @@ Feature: Project Specific - 304 - 'Rework' action moved WLM Alert from 'Referred
     And I click element by id: "WLMBHFS_AlertsSearch_SupplementaryAttr_Static"
     And I select value: "WLM" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
+    #And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
+    And I select value: "<status id>" from multi-choice dropdown list with name: "STATUS_ID"
     And I clear field with title: "Age in Days From"
     And I clear field with title: "Age in Days To"
     And I select today date for field: "CREATION_TIMESTAMP_FROM"
@@ -52,7 +53,8 @@ Feature: Project Specific - 304 - 'Rework' action moved WLM Alert from 'Referred
     When I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page
-    And I click on maximise with id: "outerSectionWLM_MyAlertsSearch"
+    #And I click on maximise with id: "outerSectionWLM_MyAlertsSearch"
+    And I click on maximise with id: "outerSectionWLMBHFS_MyAlertsSearch"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I select today date for field: "CREATION_TIMESTAMP_FROM"
     And I click element by id: "Search"

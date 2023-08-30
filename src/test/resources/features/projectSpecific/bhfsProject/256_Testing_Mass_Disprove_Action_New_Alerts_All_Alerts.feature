@@ -18,10 +18,11 @@ Feature: Project Specific - 256 - Testing mass Disprove action on New alerts - A
     And I open menu item: "Group Work->All Alerts"
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page
     And I enter value: "<id>" to text field with ValueName: "ALERT_IDENTIFIER"
-    And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
+    And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
+    #And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
+    And I select value: "<status id>" from multi-choice dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I wait here for: "2" seconds
     And I select first alert checkbox on All Alerts Page

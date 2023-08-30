@@ -16,7 +16,7 @@ Feature: Project Specific - 295 - Duplicate "New", "Under Investigation", "Linke
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Alerts->My Active Alerts"
-    And I click on maximise with id: "outerSectionEIM_MyAlertsSearch"
+    And I click on maximise with id: "outerSectionEIMBHFS_MyAlertsSearch"
     And I enter value: "03/04/2014" to text field with ValueName: "CREATION_TIMESTAMP_FROM"
     And I select value: "<status id>" from dropdown list with name: "STATUS_ID"
     And I select value: "<domain id>" from dropdown list with name: "DOMAIN_ID"

@@ -20,8 +20,9 @@ Feature: Project Specific - 305 - 'Rework' action moved WLM Alert from 'Referred
     And I click on maximise with id: "outerSectionWLMBHFS_MyAlertsSearch"
     And I click element by id: "WLM_AlertsSearch_SupplementaryAttr_Static"
     And I enter value: "01/09/2020" to text field with ValueName: "CREATION_TIMESTAMP_FROM"
-    And I click element by id: "WLM_MyAlertsSearch_Status_tokenised_dropdown_WLM_MyAlertsSearch_select_tokenised_chosen"
-    And I enter value: "<status id>" to status type: "WLM_MyAlertsSearch_Status_tokenised_dropdown_WLM_MyAlertsSearch_select_tokenised_chosen"
+    #And I click element by id: "WLM_MyAlertsSearch_Status_tokenised_dropdown_WLM_MyAlertsSearch_select_tokenised_chosen"
+    #And I enter value: "<status id>" to status type: "WLM_MyAlertsSearch_Status_tokenised_dropdown_WLM_MyAlertsSearch_select_tokenised_chosen"
+    And I select value: "<status id>" from multi-choice dropdown list with name: "STATUS_ID"
     And I click element by id: "Search"
     And I select the first available alert on All Alerts Page
     Then I see link with text: "New: Key Actions"
