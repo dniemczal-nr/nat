@@ -1387,4 +1387,45 @@ public class TestDataHandler {
                 return null;
         }
     }
+
+    public Map<String, Map<String, String>> readTestFileWithFirstRowAsHeader(String localPath, String fileName,
+                                                                             String separator, String fileRowIdName) {
+        String fullPath = localPath + File.separator + fileName;
+        File file = new File(fullPath);
+        Map<String, Map<String, String>> resultMap = new LinkedHashMap<>();
+        Map<String, String> singleRow;
+        List<String> columnNamesList = new ArrayList<>();
+        Scanner myReader;
+        try {
+            myReader = new Scanner(file, StandardCharsets.UTF_8);
+            int i = 0;
+            while (myReader.hasNext()) {
+                String[] rowData = myReader.nextLine().split(separator, -1);
+                if (i == 0) {
+                    columnNamesList = List.of(rowData);
+                } else {
+                    singleRow = matchColumnNamesWithValues(columnNamesList, rowData);
+                    resultMap.put(singleRow.get(fileRowIdName), singleRow);
+                }
+                i++;
+            }
+            return resultMap;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Map<String, String> matchColumnNamesWithValues(List<String> columnNameList, String[] valuesArray) {
+        Map<String, String> resultMap = null;
+        if (columnNameList.size() == valuesArray.length) {
+            resultMap = new HashMap<>();
+            for (int v = 0; v < columnNameList.size(); v++) {
+                resultMap.put(columnNameList.get(v), valuesArray[v]);
+            }
+        } else {
+            throw new RuntimeException("The size of the passed list of column names is different from the "
+                    + "passed number of values");
+        }
+        return resultMap;
+    }
 }
