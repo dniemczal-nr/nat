@@ -14,7 +14,7 @@ public class OddSanityIspSteps {
     private DatabaseDataHandler databaseDataHandler;
     private Waits waits;
 
-    @Given("The {} is present in Customers table")
+    @Given("^The \"(.*)\" is present in Customers table")
     public void theCustomerIsPresentInCustomersTable(String customer) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("select count(1) as customerCount from customers where customer_id = '%s'", customer);
@@ -24,7 +24,7 @@ public class OddSanityIspSteps {
         }
     }
 
-    @Given("The {}'s is not marked for rescore")
+    @Given("^The \"(.*)\"'s is not marked for rescore")
     public void theCustomerSIsNotMarkedForRescore(String customer) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
@@ -34,14 +34,14 @@ public class OddSanityIspSteps {
         }
     }
 
-    @When("I mark the {} for rescore by changing the flag")
+    @When("^I mark the \"(.*)\" for rescore by changing the flag")
     public void iMarkTheCustomerForRescoreByChangingTheFlag(String customer) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("UPDATE CUSTOMER_DYNAMIC SET NEED_RESCORE_FLAG='Y' WHERE CUSTOMER_ID='%s'", customer);
         databaseDataHandler.executeUpdateStatementAndCommit(query);
     }
 
-    @When("I check for {}'s presence in the view V_CDD_CUSTOMER_INSCOPE")
+    @When("^I check for \"(.*)\"'s presence in the view V_CDD_CUSTOMER_INSCOPE")
     public void iCheckForCustomerSPresenceInTheViewVCddCustomerInscope(String customer) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
@@ -51,7 +51,7 @@ public class OddSanityIspSteps {
         }
     }
 
-    @Then("I wait for the {} to be out of the view V_CDD_CUSTOMER_INSCOPE")
+    @Then("^I wait for the \"(.*)\" to be out of the view V_CDD_CUSTOMER_INSCOPE")
     public void iWaitForTheCustomerToBeOutOfTheViewVCddCustomerInscope(String customer) throws Exception {
         if (waits == null) {
             waits = new Waits();
@@ -76,7 +76,7 @@ public class OddSanityIspSteps {
     }
 
 
-    @Then("I assert that the {}'s risk value is equal to the {}")
+    @Then("^I assert that the \"(.*)\"'s risk value is equal to the \"(.*)\"")
     public void iAssertThatTheCustomerSRiskValueIsEqualToTheScore(String customer, String score) {
         String query = String.format("SELECT CALCULATED_SCORE FROM CUSTOMER_DYNAMIC WHERE CUSTOMER_ID = '%s'", customer);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "CALCULATED_SCORE");
