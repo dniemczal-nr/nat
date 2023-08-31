@@ -5,6 +5,7 @@ import com.netreveal.support.Waits;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+
 import static com.google.common.truth.Truth.assertThat;
 
 
@@ -73,7 +74,6 @@ public class OddSanityIspSteps {
             throw (new Exception("Not rescored yet"));
         }
     }
-
 
     @Then("^I assert that the \"(.*)\"'s risk value is equal to the \"(.*)\"")
     public void iAssertThatTheCustomerSRiskValueIsEqualToTheScore(String customer, String score) {
