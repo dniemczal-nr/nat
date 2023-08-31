@@ -142,7 +142,7 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | cdd_gov2_user         | My Work->My Minor Groups                                                 |                                      | is not          | is not       |
       | cdd_gov2_user         | My Work->My Minor Groups->My Minor Groups                                | My Minor Groups                      | is not          | is not       |
       | cdd_gov2_user         | My Work->My Minor Groups->Create Minor Group                             | Create Minor Group                   | is not          | is not       |
-      | cdd_gov2_user         | My Work->My Delegated Tasks                                              |                                      | is              | is not       |
+      | cdd_gov2_user         | My Work->My Delegated Tasks                                              |                                      | is not          | is not       |
       | cdd_gov2_user         | My Work->My Delegated Tasks->Daily View                                  | My Delegated Tasks                   | is not          | is not       |
       | cdd_gov2_user         | My Work->My Delegated Tasks->Weekly View                                 | My Delegated Tasks                   | is not          | is not       |
       | cdd_gov2_user         | My Work->My Delegated Tasks->Overdue                                     | My Delegated Tasks                   | is not          | is not       |
@@ -180,7 +180,7 @@ Feature: Test of accessibility of NetReveal menu items for ISP users
       | cdd_gov2_user         | Services Manager->Reload Configuration                                   |                                      | is              | is not       |
       | cdd_gov2_user         | Services Manager->Send Test Message                                      | Send Real-Time Message               | is              | is           |
       | cdd_gov2_user         | Services Manager->Error Log                                              | Services Manager Error Log           | is              | is           |
-      | cdd_gov2_user         | Services Manager->Operations->Monitoring                                 | Operational Monitoring               | is              | is           |
+      | cdd_gov2_user         | Services Manager->Operations->Monitoring                                 | Operations Monitoring                | is              | is           |
       | cdd_gov2_user         | Services Manager->Acquisition Progress                                   | Acquisition Progress                 | is              | is           |
       | cdd_gov2_user         | Command And Control                                                      |                                      | is              | is not       |
       | cdd_gov2_user         | Command And Control->Configuration                                       | Command And Control                  | is              | is           |
