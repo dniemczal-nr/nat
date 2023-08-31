@@ -288,17 +288,19 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
     @Given("^I select all values from \"([^\"]*)\" where \"([^\"]*)\"$")
     public void iSelectAllValuesFromWhere(String queryName, String condition) throws Throwable {
         //Create Statement Object
-        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries.getQuery(queryName));
+        String sql = "SELECT * FROM " + queryName + " WHERE " + condition;
 
-        String croppedCondition = condition.substring(1, condition.length() - 1);
-        String[] splittedCondition = croppedCondition.split("\\},\\{");
-
-        for (int i = 0; i < splittedCondition.length; i++) {
-            stm.setString(i + 1, splittedCondition[i]);
+        //Create Statement Object
+        String stmCondition = "";
+        if (!condition.isEmpty()) {
+            stmCondition = " WHERE \n" + condition;
         }
 
+        PreparedStatement stm = DatabaseConnection.connection
+                .prepareStatement(Queries.getQuery(queryName) + stmCondition);
+
         // Execute the SQL Query. Store results in ResultSet
-        ResultSet rs = stm.executeQuery();
+        ResultSet rs = stm.executeQuery(sql);
         // Check if query returns any data
         assertThat(rs.next()).isTrue();
 
@@ -311,6 +313,23 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
             if (rs.getString(columnNo) != null) {
                 utils.putVariable(rsmd.getColumnName(columnNo), rs.getString(columnNo));
             }
+        }
+        //printing results on console and putting them into variable
+        int columnsNumber = rsmd.getColumnCount();
+        while (rs.next()) {
+            for (int i = 1; i <= columnsNumber; i++) {
+                if (i > 1) {
+                    System.out.print(",  ");
+                }
+                String columnValue = rs.getString(i);
+                //workaround because it throws NullPointerException when there are nulls in the table
+                if (columnValue == null) {
+                    columnValue = "null";
+                }
+                System.out.print(columnValue + " " + rsmd.getColumnName(i));
+                utils.putVariable(rsmd.getColumnName(i), columnValue);
+            }
+            System.out.println("");
         }
     }
 

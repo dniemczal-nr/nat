@@ -156,7 +156,6 @@ Feature: [CDD][P1] Altinn Permissions CDD and ODD
 
   @DNBPLATMIG-2783
   @DNBPLATMIG-2944
-    @alamakota1
   Scenario: [DNBPLATMIG-2783][DNBPLATMIG-2944] Post submission data on case the post submission tab
     When I log into application by login: "admin" and password: "password"
     And I create case with type: "AML - Suspicious Activity" and Submit to Altinn

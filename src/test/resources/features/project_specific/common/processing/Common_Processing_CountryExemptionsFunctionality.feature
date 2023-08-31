@@ -19,7 +19,7 @@ Feature: [COMMON][P2][DNBPLATMIG-4604] Processing - Additional changes regarding
       | VALUE                                     | FIELD NAME  | ROW NUMBER | SECTION NAME |
       | Added/Updated country: BQ, Scenario: DS01 | CommentText | 1          | Audit Log    |
       | BEAST text                                | CommentText | 1          | Audit Log    |
-    And I select value: "*" from "DNB_COUNTRY_EXEMPT_LIST" where "customer_source_ref_id='<custID>'"
+    And I select all values from "DNB_COUNTRY_EXEMPT_LIST" where "customer_source_ref_id='<custID>'"
     And I run DB update: "INSERT INTO dnb_country_exempt_list (customer_id, customer_source_ref_id, organisational_unit, country_code, country_name, scenario, datalabel, comments, username)VALUES ('Newonce001', '0101070000A', 'PNMO', 'BQ', '(Bonaire Saint Eustatius and Saba)', 'DS01', 'taxhaven', 'test', 'manual db insert')" and expect failure
     And I logout from application
 
