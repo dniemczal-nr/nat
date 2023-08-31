@@ -16,7 +16,7 @@ import java.util.Scanner;
 import java.util.Vector;
 import java.util.concurrent.TimeUnit;
 
-public class RemoteServerConnection {
+public class RemoteServerOperations {
 
     private final JSch jsch = new JSch();
     private static final Logger logger = LogManager.getLogger();
@@ -61,14 +61,10 @@ public class RemoteServerConnection {
         sftpChannel.disconnect();
     }
 
-    public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) {
-        try {
-            sftpChannel.cd(remoteDirectoryPath);
-            sftpChannel.put(sourceFilePath, remoteDirectoryPath);
-            logger.info("Remote Server Connection: {}", "Put file in a remote directory - SUCCESS");
-        } catch (SftpException e) {
-            e.printStackTrace();
-        }
+    public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) throws SftpException {
+        sftpChannel.cd(remoteDirectoryPath);
+        sftpChannel.put(sourceFilePath, remoteDirectoryPath);
+        logger.info("Remote Server Connection: {}", "Put file in a remote directory - SUCCESS");
     }
 
     public String readFileFromRemoteDirectory(String fileName, String remoteDirectoryPath) {
@@ -210,6 +206,15 @@ public class RemoteServerConnection {
         } catch (JSchException | IOException ex) {
             ex.printStackTrace();
             return null;
+        }
+    }
+
+    public String getSpecifiedRemoteServerPath(String directoryName) {
+        switch (directoryName) {
+            case "Batchwatch":
+                return Config.getBatchwatchFolderOnBatchServerPath();
+            default:
+                return null;
         }
     }
 }

@@ -1383,6 +1383,8 @@ public class TestDataHandler {
                 return Config.getCustomerTestFilesPath();
             case "SQL queries":
                 return Config.getSqlQueriesFolderPath();
+            case "Batchwatch CUSTOMERS":
+                return Config.getBatchwatchCustomerTestFilesPath();
             default:
                 return null;
         }

@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import com.jcraft.jsch.SftpException;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
@@ -24,7 +25,7 @@ public class TestFilesStepDefs {
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private Utils utils = Utils.getInstance();
     private Waits waits = new Waits();
-    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+    private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DatabaseDataHandler databaseDataHandler;
@@ -32,38 +33,38 @@ public class TestFilesStepDefs {
 
     @Given("I set connection with {int} BATCH server")
     public void iSetConnectionWithBatchServer(int batchServerNo) {
-        remoteServerConnection.setConnection(Config.getBatchServerUserName(batchServerNo),
+        remoteServerOperations.setConnection(Config.getBatchServerUserName(batchServerNo),
                 Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
                 Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
     }
 
     @Given("I set SFTP Channel connection with BATCH server")
     public void iSetSftpChannelConnectionWithBatchServer() {
-        remoteServerConnection.setSftpChannelConnection();
+        remoteServerOperations.setSftpChannelConnection();
     }
 
     @Then("I disconnect from BATCH server")
     public void iDisconnectFromBatchServer() {
-        remoteServerConnection.disconnectSession();
+        remoteServerOperations.disconnectSession();
     }
 
     @Then("I disconnect SFTP Channel from BATCH server")
     public void iDisconnectSftpChannelFromBatchServer() {
-        remoteServerConnection.disconnectSftpChannel();
+        remoteServerOperations.disconnectSftpChannel();
     }
 
     @When("I put test file {string} with Entity Type {} into a waiting folder")
-    public void iPutTestFileWithEntityTypeIntoWaitingFolder(String fileName, EntityType entity) {
+    public void iPutTestFileWithEntityTypeIntoWaitingFolder(String fileName, EntityType entity) throws SftpException {
         String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entity, fileName).getPath();
-        remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
+        remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }
 
     @When("I put new created EntityType {} test file into a waiting folder")
-    public void iPutNewCreatedTestFileIntoWaitingFolder(EntityType entityType) {
+    public void iPutNewCreatedTestFileIntoWaitingFolder(EntityType entityType) throws SftpException {
         String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
                 utils.getVariable("newTestFileName")).getPath();
-        remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
+        remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }
 
@@ -124,13 +125,14 @@ public class TestFilesStepDefs {
     }
 
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
-    public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {
-        if (!remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+    public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType)
+            throws SftpException {
+        if (!remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 utils.getVariable("newTestFileName"), 1)) {
 
             String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
                     utils.getVariable("newTestFileName")).getPath();
-            remoteServerConnection.putFileInRemoteDirectory(testFileLocalPath,
+            remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
             String today = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
             testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
@@ -141,9 +143,17 @@ public class TestFilesStepDefs {
         }
     }
 
+    @When("I put file {string} from {string} local test files into {string} remote server folder")
+    public void iPutFileFromLocalTestFilesIntoRemoteServerFolder(String fileName, String localSource,
+                                                                 String remoteDestination) throws SftpException {
+        String sourceFullPath = testDataHandler.getSpecifiedTestFilesLocalPath(localSource) + File.separator + fileName;
+        String destinationPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDestination);
+        remoteServerOperations.putFileInRemoteDirectory(sourceFullPath, destinationPath);
+    }
+
     @When("I wait {int} seconds for a test file {string} in Acquisition Done folder")
     public void iWaitSecondsForATestFileInAcquisitionDoneFolder(int seconds, String fileName) {
-        remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+        remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 fileName, seconds);
     }
 
@@ -151,24 +161,24 @@ public class TestFilesStepDefs {
     public void iAddSuffixToFileWithRememberedNameInDoneFolderIfExists(String suffix) {
         String doneFolderPath = Config.getAcquisitionDoneFolderOnBatchServerPath();
 
-        if (remoteServerConnection.waitForFileInRemoteDirectory(doneFolderPath,
+        if (remoteServerOperations.waitForFileInRemoteDirectory(doneFolderPath,
                 utils.getVariable("newTestFileName"), 1)) {
-            remoteServerConnection.renameFileInRemoteDirectory(doneFolderPath, utils.getVariable("newTestFileName"),
+            remoteServerOperations.renameFileInRemoteDirectory(doneFolderPath, utils.getVariable("newTestFileName"),
                     utils.getVariable("newTestFileName") + utils.getTextWithUniqueTimestamp(suffix));
         }
     }
 
     @When("I wait {int} seconds for new created test file in Acquisition Done folder")
     public void iWaitSecondsForNewCreatedTestFileInAcquisitionDoneFolder(int seconds) {
-        remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+        remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 utils.getVariable("newTestFileName"), seconds);
     }
 
     @When("I remove test file {string} from Acquisition Done folder if exists")
     public void iRemoveTestFileFromAcquisitionDoneFolderIfExists(String fileName) {
-        if (remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+        if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 fileName, 1)) {
-            remoteServerConnection.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+            remoteServerOperations.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                     fileName);
         }
     }
@@ -176,9 +186,9 @@ public class TestFilesStepDefs {
     @When("I remove new created test file from Acquisition Done folder if exists")
     public void iRemoveNewCreatedTestFileFromAcquisitionDoneFolderIfExists() {
         String fileName = utils.getVariable("newTestFileName");
-        if (remoteServerConnection.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+        if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                 fileName, 1)) {
-            remoteServerConnection.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+            remoteServerOperations.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
                     fileName);
         }
     }
@@ -261,16 +271,16 @@ public class TestFilesStepDefs {
     }
 
     @When("I put new date in endofday file on BATCH server")
-    public void iPutNewDateInEndofdayFileOnBatchServer() {
+    public void iPutNewDateInEndofdayFileOnBatchServer() throws SftpException {
         String filePath = Config.getTestDataAcquisitionFolderPath();
         testDataHandler.createNewFile(filePath, "endofday.txt", utils.getVariable("CURRENTDAY"));
-        remoteServerConnection.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
+        remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
     }
 
     @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")
     public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
-        String endOfday = remoteServerConnection.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
+        String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
         utils.putVariable("endofday", endOfday);
     }

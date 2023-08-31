@@ -9,11 +9,11 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.util.Properties;
 
-public class DatabaseConnection {
+public class DatabaseOperations {
 
     public static Connection connection;
     public static Connection at_connection;
-    protected static final Logger log = LoggerFactory.getLogger("DatabaseConnection");
+    protected static final Logger log = LoggerFactory.getLogger("DatabaseOperations");
 
     public static String getPropertyValue(String propertyName) throws Throwable {
         String result = "";
@@ -21,7 +21,7 @@ public class DatabaseConnection {
         try {
             Properties prop = new Properties();
             String propFileName = "mainParameters.properties";
-            inputStream = DatabaseConnection.class.getClassLoader().getResourceAsStream(propFileName);
+            inputStream = DatabaseOperations.class.getClassLoader().getResourceAsStream(propFileName);
 
             if (inputStream != null) {
                 prop.load(inputStream);
@@ -51,7 +51,7 @@ public class DatabaseConnection {
             String dbPass = getPropertyValue("QA_ORACLE_DB_PASS");
 
             Class.forName("oracle.jdbc.driver.OracleDriver");
-            DatabaseConnection.connection = DriverManager.getConnection(
+            DatabaseOperations.connection = DriverManager.getConnection(
                     "jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid, dbUser, dbPass);
 
             /* Database where AT results will be stored */
@@ -60,7 +60,7 @@ public class DatabaseConnection {
             dbSid = getPropertyValue("AT_ORACLE_DB_SID");
             dbUser = getPropertyValue("AT_ORACLE_DB_USER");
             dbPass = getPropertyValue("AT_ORACLE_DB_PASS");
-            DatabaseConnection.at_connection = DriverManager.getConnection(
+            DatabaseOperations.at_connection = DriverManager.getConnection(
                     "jdbc:oracle:thin:@" + dbHost + ":" + dbPort + ":" + dbSid, dbUser, dbPass);
 
         } catch (Throwable e) {

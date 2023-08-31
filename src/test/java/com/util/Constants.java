@@ -31,9 +31,11 @@ public class Constants {
             + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329";
     public static final String sSvnCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329";
+    public static final String sSvnBatchwatchCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-1296";
     public static final String sSvnSqlFilesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest";
-    public static final String sSvnAutomationTestsWorkspaceDirectory =  "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+    public static final String sSvnAutomationTestsWorkspaceDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/automationTestsWorkspace";
     public static final String sUserDataAdminUsername = "userDataAdminUsername";
     public static final String sUserDataAdminPassword = "userDataAdminPassword";
@@ -51,6 +53,8 @@ public class Constants {
     public static final String sBatchServerPrivateKeyLocalPath2 = "batchServerPrivateKeyLocalPath2";
     public static final String sBatchServerPort2 = "batchServerPort2";
     public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/data/acquisition";
+    public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/batchwatch/"
+            + "Subject@GSV";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
@@ -59,6 +63,8 @@ public class Constants {
     public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
     public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath + "/CUSTOMERS";
+    public static final String sBatchwatchCustomerTestFilesPath = sTestDataAcquisitionFolderPath
+            + "/batchwatch/CUSTOMERS";
     public static final String sGroupsTestFilesFolderPath = "./testFiles/groups";
     public static final String sUsersTestFilesFolderPath = "./testFiles/users";
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";

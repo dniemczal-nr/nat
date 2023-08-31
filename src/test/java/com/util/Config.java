@@ -79,6 +79,10 @@ public class Config {
         return sAcquisitionFolderOnBatchServerPath;
     }
 
+    public static String getBatchwatchFolderOnBatchServerPath() {
+        return sBatchwatchFolderOnBatchServerPath;
+    }
+
     public static String getAcquisitionWaitingFolderOnBatchServerPath() {
         return sAcquisitionWaitingFolderOnBatchServerPath;
     }
@@ -101,6 +105,10 @@ public class Config {
 
     public static String getCustomerTestFilesPath() {
         return sCustomerTestFilesPath + File.separator + appTestEnvironment;
+    }
+
+    public static String getBatchwatchCustomerTestFilesPath() {
+        return sBatchwatchCustomerTestFilesPath;
     }
 
     public static String getSqlQueriesFolderPath() {
@@ -191,6 +199,10 @@ public class Config {
 
     public static String getSvnCustomersFileDirectory() {
         return sSvnCustomersFileDirectory;
+    }
+
+    public static String getSvnBatchwatchCustomersFileDirectory() {
+        return sSvnBatchwatchCustomersFileDirectory;
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {
