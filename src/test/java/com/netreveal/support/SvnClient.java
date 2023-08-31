@@ -191,6 +191,8 @@ public class SvnClient {
                 return Config.getSvnCustomersFileDirectory();
             case "SQL queries":
                 return Config.getSvnSqlFilesDirectory();
+            case "Batchwatch CUSTOMERS":
+                return Config.getSvnBatchwatchCustomersFileDirectory();
             default:
                 return null;
         }

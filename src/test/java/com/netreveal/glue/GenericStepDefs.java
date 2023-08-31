@@ -32,7 +32,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
     private Waits waits = new Waits();
-    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+    private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
@@ -56,7 +56,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             loginAtempts++;
             iSetVariableWithValue("LOGGED_USER", utils.getOrConvertValue(login).toLowerCase());
 
-            PreparedStatement stm = DatabaseConnection.connection
+            PreparedStatement stm = DatabaseOperations.connection
                     .prepareStatement(Queries.getQuery("SELECT_USER_FULLNAME"));
             stm.setString(1, utils.getOrConvertValue("[LOGGED_USER]"));
 
@@ -1910,7 +1910,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I check menu items access of logged user based on assigned roles based on file: \"([^\"]*)\"$")
     public void iCheckUserAccessToMenuBasedOnRole(String templateFile) throws Throwable {
-        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries
+        PreparedStatement stm = DatabaseOperations.connection.prepareStatement(Queries
                 .getQuery("SELECT_GET_USER_ROLES"));
         stm.setString(1, utils.getOrConvertValue("[LOGGED_USER]"));
         ResultSet rs = stm.executeQuery();
@@ -2057,7 +2057,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 iEnterValueToTextField("[MESSAGE_CONTENT]", "MESSAGE_TEXT");
                 iWaitHereForSeconds("5");
 
-                PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries
+                PreparedStatement stm = DatabaseOperations.connection.prepareStatement(Queries
                         .getQuery("SELECT_CHECK_IF_ALERT_FOR_MESSAGE_ID_EXIST"));
                 stm.setString(1, utils.getOrConvertValue(fileRow.get(1)));
                 // Execute the SQL Query. Store results in ResultSet

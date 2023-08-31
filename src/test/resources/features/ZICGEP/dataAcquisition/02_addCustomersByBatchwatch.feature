@@ -1,0 +1,21 @@
+#mvn clean verify -Dcucumber.filter.tags="@NetRevealAlertFromBatch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@Background
+@NetReveal
+@NetRevealSanity
+@NetRevealCustomersBatchwatchAcquisition
+
+Feature: Put Batchwatch data to be processed to give an alert as a result
+
+  Scenario Outline: Put Batchwatch files to be processed to give an alert as a result
+    Given I set connection with 1 BATCH server
+    And I set SFTP Channel connection with BATCH server
+
+    When I get file "BATCHWATCH.txt" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files
+    And I get file "BATCHWATCH.txt.flag" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files
+    And I put file "BATCHWATCH.txt" from "Batchwatch CUSTOMERS" local test files into "Batchwatch" remote server folder
+    And I put file "BATCHWATCH.txt.flag" from "Batchwatch CUSTOMERS" local test files into "Batchwatch" remote server folder
+
+    Examples:
+      | user  |
+      | admin |
