@@ -257,4 +257,15 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
     }
+
+    public String executeSelectStatementAndGetSpecificColumn(String query, String col) {
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet(col).get(0);
+    }
+
+    public void executeUpdateStatementAndCommit(String query) {
+        String[] queries = new String[1];
+        queries[0] = query;
+        netRevealDatabase.executeSqlUpdateQuery(queries);
+    }
 }
