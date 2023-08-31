@@ -177,7 +177,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "  AR.reason_raised_on_list_name as list_name,\n"
                 + "  AR.reason_group AS check_name,\n"
                 + "  ARC.context as all_match_data,\n"
-                + "  AH.source_system as source_system\n"
+                + "  AH.source_system as source_system,\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
@@ -200,6 +201,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 "all_match_data");
         ArrayList<String> sourceSystemDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "source_system");
+        ArrayList<String> watchlistIndexList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "watchlist_index");
 
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
@@ -210,7 +213,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                     listNameList.get(i),
                     checkNameList.get(i),
                     allMatchDataList.get(i),
-                    sourceSystemDataList.get(i)
+                    sourceSystemDataList.get(i),
+                    watchlistIndexList.get(i)
             ));
         }
         scenarioDataContainer.putAlerts(alertList);
@@ -233,7 +237,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "  AR.reason_raised_on_list_name as list_name,\n"
                 + "  AR.reason_group AS check_name,\n"
                 + "  ARC.context as all_match_data,\n"
-                + "  AH.source_system as source_system\n"
+                + "  AH.source_system as source_system,\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
@@ -259,6 +264,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 "all_match_data");
         ArrayList<String> sourceSystemDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "source_system");
+        ArrayList<String> watchlistIndexList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "watchlist_index");
 
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
@@ -269,7 +276,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                     listNameList.get(i),
                     checkNameList.get(i),
                     allMatchDataList.get(i),
-                    sourceSystemDataList.get(i)
+                    sourceSystemDataList.get(i),
+                    watchlistIndexList.get(i)
             ));
         }
         scenarioDataContainer.putAlerts(alertList);

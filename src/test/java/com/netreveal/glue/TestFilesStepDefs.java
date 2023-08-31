@@ -11,6 +11,7 @@ import io.cucumber.java.en.When;
 import java.io.File;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -185,14 +186,14 @@ public class TestFilesStepDefs {
     @When("I get & store {string} column value from a test file {string} from {string} with EntityType {}")
     public void iGetAndStoreColumnValueFromATestFileWithEntityType(String columnName, String fileName, String rowId,
                                                                    EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromSpecifiedRowOfTestFile(entityType, fileName,
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromRowOfTestFile(entityType, fileName,
                 columnName, rowId));
     }
 
     @When("I get & store {string} column value from row {string} from new created test file with EntityType {}")
     public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, String rowId,
                                                                             EntityType entityType) {
-        utils.putVariable(columnName, testDataHandler.getColumnValueFromSpecifiedRowOfTestFile(entityType,
+        utils.putVariable(columnName, testDataHandler.getColumnValueFromRowOfTestFile(entityType,
                 utils.getVariable("newTestFileName"), columnName, rowId));
     }
 
@@ -278,6 +279,14 @@ public class TestFilesStepDefs {
     public void iGetAndStoreRtMessagesDataFromFile(String messagesFileName) {
         TestDataHandler testDataHandler = TestDataHandler.getInstance();
         testDataHandler.getAndStoreRtMessagesDataFromFile(messagesFileName);
+    }
+
+    @When("I get and store Batchwatch CUSTOMERS data from file {string}")
+    public void iGetAndStoreBatchwatchCustomersDataFromFile(String fileName) {
+        TestDataHandler testDataHandler = TestDataHandler.getInstance();
+        Map<String, Map<String, String>> fileData = testDataHandler.readTestFileWithFirstRowAsHeader(
+                Config.getCustomerTestFilesPath(), fileName, ",", "subject_id");
+        scenarioDataContainer.putMapOfMaps("batchwatchFileData", fileData);
     }
 
     @When("I get and store as list rows of {string} file from local {string} test files directory")
