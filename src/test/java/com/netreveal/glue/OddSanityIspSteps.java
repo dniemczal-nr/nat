@@ -1,0 +1,85 @@
+package com.netreveal.glue;
+
+import com.netreveal.support.DatabaseDataHandler;
+import com.netreveal.support.Waits;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import static com.google.common.truth.Truth.assertThat;
+
+
+public class OddSanityIspSteps {
+
+    private DatabaseDataHandler databaseDataHandler;
+    private Waits waits;
+
+    @Given("The {} is present in Customers table")
+    public void theCustomerIsPresentInCustomersTable(String customer) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as customerCount from customers where customer_id = '%s'", customer);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        if (!result.equalsIgnoreCase("1")) {
+            throw (new Exception("Customer not in db, or id not unique"));
+        }
+    }
+
+    @Given("The {}'s is not marked for rescore")
+    public void theCustomerSIsNotMarkedForRescore(String customer) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        if (result.equalsIgnoreCase("1")) {
+            throw (new Exception("Customer is awaiting scoring already"));
+        }
+    }
+
+    @When("I mark the {} for rescore by changing the flag")
+    public void iMarkTheCustomerForRescoreByChangingTheFlag(String customer) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("UPDATE CUSTOMER_DYNAMIC SET NEED_RESCORE_FLAG='Y' WHERE CUSTOMER_ID='%s'", customer);
+        databaseDataHandler.executeUpdateStatementAndCommit(query);
+    }
+
+    @When("I check for {}'s presence in the view V_CDD_CUSTOMER_INSCOPE")
+    public void iCheckForCustomerSPresenceInTheViewVCddCustomerInscope(String customer) throws Exception {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        if (!result.equalsIgnoreCase("1")) {
+            throw (new Exception("Customer is awaiting scoring already"));
+        }
+    }
+
+    @Then("I wait for the {} to be out of the view V_CDD_CUSTOMER_INSCOPE")
+    public void iWaitForTheCustomerToBeOutOfTheViewVCddCustomerInscope(String customer) throws Exception {
+        if (waits == null) {
+            waits = new Waits();
+        }
+        boolean isRescoredAlready = false;
+        String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
+        String result;
+        int i = 0;
+        do {
+            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+            if (result.equalsIgnoreCase("1")) {
+                i++;
+                waits.waitForSeconds("30");
+            } else {
+                isRescoredAlready = true;
+            }
+        }
+        while (i < 10 && !isRescoredAlready);
+        if (!isRescoredAlready) {
+            throw (new Exception("Not rescored yet"));
+        }
+    }
+
+
+    @Then("I assert that the {}'s risk value is equal to the {}")
+    public void iAssertThatTheCustomerSRiskValueIsEqualToTheScore(String customer, String score) {
+        String query = String.format("SELECT CALCULATED_SCORE FROM CUSTOMER_DYNAMIC WHERE CUSTOMER_ID = '%s'", customer);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "CALCULATED_SCORE");
+        assertThat(result).contains(score);
+    }
+}
