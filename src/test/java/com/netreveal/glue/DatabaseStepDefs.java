@@ -113,7 +113,7 @@ public class DatabaseStepDefs {
     }
 
     @Then("I assert that data for generated Batchwatch alerts from stored file data is correct in DB")
-    public void iAssertThatDataForGeneratedBatchwatchAlertInDbIsCorrect()
+    public void iAssertThatDataForGeneratedBatchwatchAlertsFromStoredFileDataIsCorrectInDb()
             throws Exception {
         LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchwatchAlerts();
         assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
