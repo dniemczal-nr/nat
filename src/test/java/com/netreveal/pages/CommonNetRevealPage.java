@@ -57,7 +57,7 @@ public class CommonNetRevealPage<T extends CommonNetRevealPage<T>> extends BaseP
     protected WebElement noRecordsFound;
 
     public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    public Utils utils = new Utils();
+    public Utils utils = Utils.getInstance();
     public Waits waits = new Waits();
 
     public String getsHeaderPath() {

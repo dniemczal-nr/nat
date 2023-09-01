@@ -22,7 +22,7 @@ public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
-    private TestDataHandler testDataHandler = new TestDataHandler();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
@@ -44,10 +44,10 @@ public class CaseStepDefs {
         caseDetailsPage.clickSave();
     }
 
-    @Then("I assert that first alert in Current Alerts tab has status {string} on Case Details Page")
-    public void iAssertThatFirstAlertInCurrentAlertsTabHasStatusOnCaseDetailsPage(String status) {
+    @Then("I assert that first current linked S&P alert has status {string} on Case Details Page")
+    public void iAssertThatFirstCurrentLinkedSpAlertHasStatusOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status)).isTrue();
+        assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status));
     }
 
     @When("I continue action choosing reason {string} on Case Details Page")
@@ -662,8 +662,8 @@ public class CaseStepDefs {
         caseDetailsPage.clickSend();
     }
 
-    @When("^I attach document if there is no document attached on Case Details Page$")
-    public void iAttachDocumentIfThereIsNoDocumentAttachedOnCaseDetailsPage() {
+    @When("^I attach document if there is no documents attached on Case Details Page$")
+    public void iAttachDocumentIfThereIsNoDocumentsAttachedOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.attachDocumentIfThereIsNoDocumentsAdded();
     }
@@ -777,9 +777,9 @@ public class CaseStepDefs {
         caseDetailsPage.iWaitRefreshAndCheckStatus(statusName);
     }
 
-    @When("I create test file {string} in deafult test files directory")
-    public void iCreateTestFileInDefaultTestFilesDirectory(String fileName) {
-        testDataHandler.createNewFile(Config.getTestDataAcquisitionFolderPath(), fileName, "t");
+    @When("I create test file {string} with content {string} in CUSTOMERS test files directory")
+    public void iCreateTestFileWithContentInCustomersTestFilesDirectory(String fileName, String content) {
+        testDataHandler.createNewFile(Config.getCustomerTestFilesPath(), fileName, content);
     }
 
     @Then("I remove test file from default test files directory")

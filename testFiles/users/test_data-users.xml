@@ -26,7 +26,7 @@
 			<disabled>false</disabled>
 			<never-disabled>true</never-disabled>
 			<deleted>false</deleted>
-			<home-page><![CDATA[06]]></home-page>
+			<home-page><![CDATA[]]></home-page>
 			<ldap_sync>false</ldap_sync>
 			<ldap_id></ldap_id>
 		</user>
@@ -54,7 +54,7 @@
 			<disabled>false</disabled>
 			<never-disabled>true</never-disabled>
 			<deleted>false</deleted>
-			<home-page><![CDATA[06]]></home-page>
+			<home-page><![CDATA[]]></home-page>
 			<ldap_sync>false</ldap_sync>
 			<ldap_id></ldap_id>
 		</user>
@@ -82,7 +82,7 @@
 			<disabled>false</disabled>
 			<never-disabled>true</never-disabled>
 			<deleted>false</deleted>
-			<home-page><![CDATA[06]]></home-page>
+			<home-page><![CDATA[]]></home-page>
 			<ldap_sync>false</ldap_sync>
 			<ldap_id></ldap_id>
 		</user>
@@ -434,11 +434,11 @@
 		<!-- C&C based on ZICGEP-537 and DEL03 chapter 4.5.4 -->
 		<user-group-relation>
 			<clear-user><![CDATA[test_fcrs_superadmin]]></clear-user>
-			<group><![CDATA[WLM Investigator Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_INVSTGTR]]></group>
 		</user-group-relation>
 		<user-group-relation>
 			<clear-user><![CDATA[test_fcrs_superadmin]]></clear-user>
-			<group><![CDATA[WLM Supervisor Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_CMPLNC]]></group>
 		</user-group-relation>
 	<!--test_fcrs_admin-->
 		<user-group-relation>
@@ -448,11 +448,11 @@
 		<!-- C&C based on ZICGEP-537 and DEL03 chapter 4.5.4 -->
 		<user-group-relation>
 			<clear-user><![CDATA[test_fcrs_admin]]></clear-user>
-			<group><![CDATA[WLM Investigator Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_INVSTGTR]]></group>
 		</user-group-relation>
 		<user-group-relation>
 			<clear-user><![CDATA[test_fcrs_admin]]></clear-user>
-			<group><![CDATA[WLM Supervisor Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_CMPLNC]]></group>
 		</user-group-relation>
 	<!--test_fcrs_techteam-->
 		<user-group-relation>
@@ -462,11 +462,11 @@
 		<!-- C&C based on ZICGEP-537 and DEL03 chapter 4.5.4 -->
 		<user-group-relation>
 			<clear-user><![CDATA[test_fcrs_techteam]]></clear-user>
-			<group><![CDATA[WLM Investigator Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_INVSTGTR]]></group>
 		</user-group-relation>
 		<user-group-relation>
 			<clear-user><![CDATA[test_fcrs_techteam]]></clear-user>
-			<group><![CDATA[WLM Supervisor Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_CMPLNC]]></group>
 		</user-group-relation>
 	<!--test_fcrs_supporteam-->
 		<user-group-relation>
@@ -642,11 +642,11 @@
 		<!-- C&C based on ZICGEP-537 and DEL03 chapter 4.5.4 -->
 		<user-group-relation>
 			<clear-user><![CDATA[test_master_2l_compliance]]></clear-user>
-			<group><![CDATA[WLM Investigator Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_INVSTGTR]]></group>
 		</user-group-relation>
 		<user-group-relation>
 			<clear-user><![CDATA[test_master_2l_compliance]]></clear-user>
-			<group><![CDATA[WLM Supervisor Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_CMPLNC]]></group>
 		</user-group-relation>
 		<!--APAC-->
 		<user-group-relation>
@@ -845,11 +845,11 @@
 	    <!-- C&C based on ZICGEP-537 and DEL03 chapter 4.5.4 -->
 		<user-group-relation>
 			<clear-user><![CDATA[test_apac_2l_compliance]]></clear-user>
-			<group><![CDATA[WLM Investigator Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_INVSTGTR]]></group>
 		</user-group-relation>
 		<user-group-relation>
 			<clear-user><![CDATA[test_apac_2l_compliance]]></clear-user>
-			<group><![CDATA[WLM Supervisor Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_CMPLNC]]></group>
 		</user-group-relation>
 		<!--APAC-->
 		<user-group-relation>
@@ -969,11 +969,11 @@
 		<!-- C&C based on ZICGEP-537 and DEL03 chapter 4.5.4 -->
 		<user-group-relation>
 			<clear-user><![CDATA[test_emea_2l_compliance]]></clear-user>
-			<group><![CDATA[WLM Investigator Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_INVSTGTR]]></group>
 		</user-group-relation>
 		<user-group-relation>
 			<clear-user><![CDATA[test_emea_2l_compliance]]></clear-user>
-			<group><![CDATA[WLM Supervisor Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_CMPLNC]]></group>
 		</user-group-relation>
 		<!--EMEA-->
 		<user-group-relation>
@@ -1069,11 +1069,11 @@
 		<!-- C&C based on ZICGEP-537 and DEL03 chapter 4.5.4 -->
 		<user-group-relation>
 			<clear-user><![CDATA[test_na_2l_compliance]]></clear-user>
-			<group><![CDATA[WLM Investigator Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_INVSTGTR]]></group>
 		</user-group-relation>
 		<user-group-relation>
 			<clear-user><![CDATA[test_na_2l_compliance]]></clear-user>
-			<group><![CDATA[WLM Supervisor Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_CMPLNC]]></group>
 		</user-group-relation>
 		<!--NA-->
 		<user-group-relation>
@@ -1121,11 +1121,11 @@
 		<!-- C&C based on ZICGEP-537 and DEL03 chapter 4.5.4 -->
 		<user-group-relation>
 			<clear-user><![CDATA[test_latam_2l_compliance]]></clear-user>
-			<group><![CDATA[WLM Investigator Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_INVSTGTR]]></group>
 		</user-group-relation>
 		<user-group-relation>
 			<clear-user><![CDATA[test_latam_2l_compliance]]></clear-user>
-			<group><![CDATA[WLM Supervisor Reports Group]]></group>
+			<group><![CDATA[NR_RPT_WLM_CMPLNC]]></group>
 		</user-group-relation>
 		<!--LATAM-->
 		<user-group-relation>
@@ -1159,171 +1159,7 @@
 	<!--test_master_adhoc_lookup-->
 		<user-group-relation>
 			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[ADHOC]]></group>
+			<group><![CDATA[RISKREVEAL_ADHOC_PRD]]></group>
 		</user-group-relation>
-		<!--APAC-->
-		<!--
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[AUS_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[HKG_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[IDN_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[JPN_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[MYS_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[SGP_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[NZL_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[CHN_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[IND_ADHOC_PRD]]></group>
-		</user-group-relation>
-		-->
-		<!--EMEA-->
-		<!--
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[ARE_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[CHE_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[DEU_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[ESP_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[GBR_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[IMN_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[IRL_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[ITA_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[LUX_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[PRT_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[FRA_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[NOR_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[AUT_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[NLD_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[BEL_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[SWE_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[FIN_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[DNK_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[TUR_ADHOC_PRD]]></group>
-		</user-group-relation>
-		-->
-		<!--NA-->
-		<!--
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[USA_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[CAN_ADHOC_PRD]]></group>
-		</user-group-relation>
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[ZNA_ADHOC_PRD]]></group>
-		</user-group-relation>	
-		-->
-		<!--LATAM-->
-		<!--
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>
-			<group><![CDATA[ARG_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[BRA_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[CHL_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[COL_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[ECU_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[MEX_ADHOC_PRD]]></group>
-		</user-group-relation>			
-		<user-group-relation>
-			<clear-user><![CDATA[test_master_adhoc_lookup]]></clear-user>			
-			<group><![CDATA[URY_ADHOC_PRD]]></group>
-		</user-group-relation>
-		-->
 	</user-group-relations>
 </base-configuration>

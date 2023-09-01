@@ -14,14 +14,14 @@ public class SshStepDefs {
     private AllAlertsPage allAlertsPage;
     private AlertDetailsManualPage alertDetailsManualPage;
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
-    private Utils utils = new Utils();
+    private Utils utils = Utils.getInstance();
     private Waits waits = new Waits();
-    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
+    private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
 
-    private String username = Config.getBatchServerUserName();
-    private String host = Config.getBatchServerHost();
-    private int port = Integer.parseInt(Config.getBatchServerPort());
-    private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath();
+    private String username = Config.getBatchServerUserName(1);
+    private String host = Config.getBatchServerHost(1);
+    private int port = Integer.parseInt(Config.getBatchServerPort(1));
+    private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath(1);
 
     /**
      * It sends ssh command to certain host
@@ -32,7 +32,7 @@ public class SshStepDefs {
      */
     @Given("^I send ssh command: \"([^\"]*)\"$")
     public void iSendSshCommand(String command) throws Throwable, IOException {
-        remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+        remoteServerOperations.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
     /**
@@ -44,7 +44,7 @@ public class SshStepDefs {
      */
     @Given("^I send ssh command: \"([^\"]*)\" and store response as: \"([^\"]*)\"$")
     public void iSendSshCommandAndStoreResponseAs(String command, String responseName) throws Throwable, IOException {
-        String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+        String response = remoteServerOperations.sendSshCommand(username, host, port, privateKeyPath, command);
         utils.putVariable(responseName, response);
     }
 
@@ -59,7 +59,7 @@ public class SshStepDefs {
     public void iCheckMqQueueWithNameAndStoreMessagesAmountAsQueue(String queueName) throws Throwable, IOException {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
-        String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+        String response = remoteServerOperations.sendSshCommand(username, host, port, privateKeyPath, command);
         utils.putVariable(queueName, response);
     }
 
@@ -76,7 +76,7 @@ public class SshStepDefs {
             throws Throwable, IOException {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
-        String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+        String response = remoteServerOperations.sendSshCommand(username, host, port, privateKeyPath, command);
         Assert.assertEquals(response.trim(), messagesAmount.trim());
     }
 
@@ -92,6 +92,6 @@ public class SshStepDefs {
     public void iClearMqQueue(String queueName) throws Throwable, IOException {
         String command = "/opt/mqm/samp/bin/amqsget  DNB_QA_UI." + queueName + " DNB_QA_QMGR|grep '^message "
                 + "<'|wc -l";
-        remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+        remoteServerOperations.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 }
