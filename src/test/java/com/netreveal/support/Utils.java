@@ -194,6 +194,7 @@ public class Utils extends BasePage<Utils> {
                 .stream()
                 .collect(Collectors.toMap(listEntry -> listEntry.get("field"), listEntry -> listEntry.get("value")));
     }
+
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);
