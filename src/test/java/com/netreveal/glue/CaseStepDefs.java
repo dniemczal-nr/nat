@@ -4,6 +4,7 @@ import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.TestDataHandler;
+import com.netreveal.support.Utils;
 import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
@@ -23,6 +24,7 @@ public class CaseStepDefs {
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private Utils utils = Utils.getInstance();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
@@ -758,9 +760,13 @@ public class CaseStepDefs {
         caseDetailsPage.iWaitRefreshAndCheckStatus(statusName);
     }
 
-    @When("I create test file {string} with content {string} in CUSTOMERS test files directory")
-    public void iCreateTestFileWithContentInCustomersTestFilesDirectory(String fileName, String content) {
-        testDataHandler.createNewFile(Config.getCustomerTestFilesPath(), fileName, content);
+    @When("I create test file {string} with content {string} in {string} test files directory")
+    public void iCreateTestFileWithContentInCustomersTestFilesDirectory(String fileName, String content,
+                                                                        String destination) {
+        String now = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
+        content = content.equals("CURRENT TIME") ? now : content;
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        testDataHandler.createNewFile(localTestFilesPath, fileName, content);
     }
 
     @Then("I remove test file from default test files directory")

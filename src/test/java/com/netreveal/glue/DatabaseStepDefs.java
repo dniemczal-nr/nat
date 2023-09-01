@@ -49,12 +49,22 @@ public class DatabaseStepDefs {
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
 
+    @When("I get from DB and store list of alerts that have just been generated from stored batchwatch "
+            + "CUSTOMERS file data")
+    public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromStoredBatchwatchCustomersFileData() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(
+                testDataHandler.getListOfCustomersIdsFromStoredBatchwatchCustomersFile(), testDataHandler.readLocalFile(
+                        Config.getBatchwatchCustomerTestFilesPath() + File.separator
+                                + "lastBatchwatchCustomersPutDate.txt"));
+    }
+
     @When("I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file")
     public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedFromRememberedCustomersFile() {
         String fileName = utils.getVariable("rememberedFileName");
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
-                testDataHandler.getListOfCustomersIdsFromCustomerFile(fileName), testDataHandler.readLocalFile(
+        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
+                testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
                         Config.getCustomerTestFilesPath() + File.separator
                                 + "lastCustomersPutDate.txt"));
     }
@@ -62,7 +72,7 @@ public class DatabaseStepDefs {
     @When("I check if any alerts associated with remembered CustomersIds list still exist in DB")
     public void iGetFromDbAndStoreListOfAlertsAssociatedWithRememberedCustomersIdsListThatHaveEverBeenGenerated() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
+        databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
                 scenarioDataContainer.getList("rememberedList"), "1999-09-09");
         if (scenarioDataContainer.getAlerts().size() > 0) {
             scenarioDataContainer.putValue("doOldAlertsExists", "yes");
@@ -93,12 +103,19 @@ public class DatabaseStepDefs {
         assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
     }
 
-    //zurichonly
     @Then("I assert that data for generated Batch alerts in DB is correct")
-    public void iAssertThatAllMatchDataForGeneratedBatchAlertInDbIsContainsFieldsNamesIncludedInSubjectId()
+    public void iAssertThatDataForGeneratedBatchAlertInDbIsCorrect()
             throws Exception {
         String fileName = utils.getVariable("rememberedFileName");
         LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);
+        assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
+                .isTrue();
+    }
+
+    @Then("I assert that data for generated Batchwatch alerts from stored file data is correct in DB")
+    public void iAssertThatDataForGeneratedBatchwatchAlertInDbIsCorrect()
+            throws Exception {
+        LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchwatchAlerts();
         assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
                 .isTrue();
     }
