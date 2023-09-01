@@ -194,15 +194,6 @@ public class Utils extends BasePage<Utils> {
                 .stream()
                 .collect(Collectors.toMap(listEntry -> listEntry.get("field"), listEntry -> listEntry.get("value")));
     }
-
-    public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
-        if (map1.size() != map2.size()) {
-            return false;
-        }
-        return map1.entrySet().stream()
-                .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
-    }
-
     public void hoverActionForElement(WebElement element, String menuElementToWaitFor) {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
         Actions action = new Actions(driver);

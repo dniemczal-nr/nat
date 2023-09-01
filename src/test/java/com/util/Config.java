@@ -109,46 +109,28 @@ public class Config {
 
     public static String getBatchwatchCustomerTestFilesPath() {
         return sBatchwatchCustomerTestFilesPath;
-    public static String getTestDataAcquisitionFolderPath() {
-        return sTestDataAcquisitionFolderPath;
-    }
-
-    public static String getTransactionTestFilesPath() {
-        return sTransactTestFilesPath;
-    }
-
-    public static String getCustomerTestFilesPath() {
-        return sCustomerTestFilesPath;
     }
 
     public static String getSqlQueriesFolderPath() {
         return sSqlQueriesFolderPath;
+    }
+
     public static String getGroupsTestFilesFolderPath() {
         return sGroupsTestFilesFolderPath;
     }
 
     public static String getTestDataFolderPath() {
         return sTestDataFolderPath;
-    public static String getUsersTestFilesFolderPath() {
-        return sUsersTestFilesFolderPath;
-    }
-
-    public static String getGroupsTestFilesFolderPath() {
-        return sGroupsTestFilesFolderPath;
-    public static String getAttachmentsTestFilesFolderPath() {
-        return sAttachmentsTestFilesFolderPath;
     }
 
     public static String getUsersTestFilesFolderPath() {
         return sUsersTestFilesFolderPath;
     }
 
-    public static String getRealTimeMessagesFolderPath() {
-        return sRealTimeMessagesFolderPath;
-    }
-
     public static String getAttachmentsTestFilesFolderPath() {
         return sAttachmentsTestFilesFolderPath;
+    }
+
     public static String getRealTimeMessagesFolderPath() {
         return sRealTimeMessagesFolderPath;
     }
@@ -211,24 +193,12 @@ public class Config {
         return getProperty(sSVNPassword, false);
     }
 
-    public static String getSvnTestUsersDirectory() {
-        return sSvnTestUsersDirectory;
-    }
-
-    public static String getSvnCustomersFileDirectory() {
-        return sSvnCustomersFileDirectory;
-    }
-
     public static String getSvnBatchwatchCustomersFileDirectory() {
         return sSvnBatchwatchCustomersFileDirectory;
     }
 
     public static String getSvnAutomationTestsWorkspaceDirectory() {
         return sSvnAutomationTestsWorkspaceDirectory + File.separator + appTestEnvironment;
-    }
-
-    public static String getSvnRealTimeTestMessagesDirectory() {
-        return sSvnRealTimeTestMessagesDirectory;
     }
 
     public static String getSvnSqlFilesDirectory() {

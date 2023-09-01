@@ -53,7 +53,6 @@ public class Constants {
     public static final String sBatchServerHost2 = "batchServerHost2";
     public static final String sBatchServerPrivateKeyLocalPath2 = "batchServerPrivateKeyLocalPath2";
     public static final String sBatchServerPort2 = "batchServerPort2";
-    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/data/acquisition";
     public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/batchwatch/"
             + "Subject@GSV";
     public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_ST_BATCH_1/data/acquisition";
@@ -72,12 +71,4 @@ public class Constants {
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
     public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
     public static final String sSqlQueriesFolderPath = "./testFiles/sqlQueries";
-
-    public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
-    public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
-    public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath +  "/CUSTOMERS";
-    public static final String sGroupsTestFilesFolderPath = "./testFiles/groups";
-    public static final String sUsersTestFilesFolderPath = "./testFiles/users";
-    public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";
-    public static final String sRealTimeMessagesFolderPath = "./testFiles/realTimeMessages";
 }
