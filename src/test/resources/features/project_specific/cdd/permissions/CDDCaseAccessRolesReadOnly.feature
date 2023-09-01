@@ -48,7 +48,6 @@ Feature: [BASE][P1] CDD Case Access Roles Read Only
 
   @DNBPLATMIG-3088
   @DNBPLATMIG-2700
-    # TO DO - find customer with more than one page on Historic CDD Scores
   Scenario: [AC S1][DNBPLATMIG-3088][DNBPLATMIG-2700] Check default view page when viewing CDD historic 6.5 scores
     When I log into application by login: "admin" and password: "password"
     Then I select menu option: "Back Office->Subjects->Customers" to call screen
