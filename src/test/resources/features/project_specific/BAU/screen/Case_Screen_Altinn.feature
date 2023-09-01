@@ -94,13 +94,13 @@ Feature: [BAU][P2] Case Altinn
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
     And I link Case to New Customer as Main Subject with customerId: "760105000"
     And I create Altinn Report with caseReasons: "Annet"
-    And I see case status: "Altinn Review"
-    And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
-    And I see following values in field
-      | VALUE           | FIELD NAME   |
-      | DNB Bank Norway | NAME_RI      |
-      | admin lastname  | CONT_NAME_RI |
-    And I Submit to Altinn
+    Then I see case status: "Altinn Review"
+    When I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
+    Then I see following values in field
+      | VALUE           | FIELD NAME                                                |
+      | DNB Bank Norway | pairRight fieldspan_DNB_Altinn_NameOfReportingInstitution |
+      | admin lastname  | pairRight fieldspan_DNB_Altinn_ContactPersonName          |
+    When I Submit to Altinn
     And I click AML Key Action button with label: "Enter Post Submission Data"
     And I enter value: "Test" to text field: "PS_CASE_NO_OKO"
     And I click button with label: "Save"

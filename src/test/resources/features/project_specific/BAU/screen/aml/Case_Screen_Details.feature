@@ -12,7 +12,7 @@ Feature: [BAU][P2] Case Screen Details
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerId: "98010500000"
-    And I click on link with text: "Case Details"
+    And I select tab: "Case Details" in Assemble and View Case Information menu
     And I store value in field: "CASE_NAME"
     And I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerId: "98010500000"
@@ -66,16 +66,16 @@ Feature: [BAU][P2] Case Screen Details
     And I enter value: "<custID>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Accounts"
-    And I store value in field: "ACCOUNT_NAME" in row: "1" in section name: "Matching Accounts"
+    And I store value in field: "cell_EIM__SearchAccountResult_AccountName" in row: "1" in section name: "Matching Accounts"
     And I click on select check box in row: "2" in section name: "Matching Accounts"
     And I store value in field: "ACCOUNT_SOURCE_REF_ID" in row: "2" in section name: "Matching Accounts"
     And I click icon button with hint: "Link selected account(s) to an existing case"
-    And I enter value: "[CASE_NAME]" to text field: "CASE_IDENTIFIER"
+    And I enter value: "[CASE_NAME]" to text field: "CASE_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
-    And I see success containing message: "Workflow action completed."
-    And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
-    Then I see value: "[ACCOUNT_NAME]" in field: " ACCOUNT_NAME" in row: "1" in section: "Accounts"
+    Then I see success containing message: "Workflow action completed."
+    When I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
+    Then I see value: "[cell_EIM__SearchAccountResult_AccountName]" in field: " ACCOUNT_NAME" in row: "1" in section: "Accounts"
 #    And I see value: "[ACCOUNT_SOURCE_REF_ID]" in field: " ACCOUNT_SOURCE_REF_ID" in row: "2" in section: "Accounts"
     And I see value: "Showing 1 to 2 records" in field: "dataTables_info"
 
@@ -148,8 +148,8 @@ Feature: [BAU][P2] Case Screen Details
     And I click button with label: "Today"
     And I store value in field: "ACTION_DATE_CASE_TO"
     And I click button with label: "Search"
-    Then I see part of value: "[ACTION_DATE_CASE_TO]" in field: "cell_DNB_AuditLogCase_Date" in row: "1" in section: "Audit Log"
-    And I see part of value: "External Comment updated: Test." in field: "cell_EIM_AuditLog_CommentText" in row: "1" in section: "Audit Log"
+    Then I see value: "[ACTION_DATE_CASE_TO]" in field: "cell_DNB_AuditLogCase_Date" in row: "1" in section: "Audit Log"
+    And I see value: "External Comment updated: Test." in field: "cell_EIM_AuditLog_CommentText" in row: "1" in section: "Audit Log"
     When I logout from application
     And I log into application by login: "testuser_casereadonly" and password: "Password1"
     And I go to Case with id: "[CASE_NAME]"
@@ -178,7 +178,7 @@ Feature: [BAU][P2] Case Screen Details
   Scenario: [DNBES-252] New domain AML - External Employee (Create Case Manually)
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "AML - External Employee", organizationUnit: "Norway Eiendom"
-    And I see value: "AML - External Employee" in field: "DOMAIN_CODE"
+    Then I see value: "AML - External Employee" in field: "pairRight fieldspan_AML__TypeSubType"
     And I logout from application
 
   @DNBES-252

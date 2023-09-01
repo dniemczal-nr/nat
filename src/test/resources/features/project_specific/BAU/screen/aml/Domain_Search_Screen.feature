@@ -32,7 +32,7 @@ Feature: [BAU][P2] Domains Search Details
     And I select value: "AML - Employee" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I see value: "AML - Employee" in field: "DOMAIN_CODE"
+    Then I see value: "AML - Employee" in field: "pairRight fieldspan_AML__TypeSubType"
     And I logout from application
 
 

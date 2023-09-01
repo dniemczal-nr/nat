@@ -33,13 +33,14 @@ Feature: [BAU][P2][DNBPLATMIG-1078] Transaction Screen
       | Description            | List View    |
       | Account Balance        | List View    |
 #  Account Details -> Transactions -> List View - Export
-    And I select menu option: "Back Office->Accounts" to call screen
+    When I select menu option: "Back Office->Accounts" to call screen
     And I click button with label: "Clear"
     And I enter value: "* " to text field: "CUSTOMER_NAME"
     And I click button with label: "Search"
     And I click on first link in field "ACCOUNT_SOURCE_REF_ID" in section name: "Matching Accounts"
     And I click element with label: "Transactions"
     And I enter value: "* " to text field: "SOURCE_TXN_NUM"
+    And I maximise section: "Search for Transactions"
     And I click button with label: "Search"
     Then I see following columns in section
       | COLUMN NAME            | SECTION NAME       |
@@ -73,7 +74,7 @@ Feature: [BAU][P2][DNBPLATMIG-1078] Transaction Screen
 #      | Account Balance        | List View    |
 #  Customer Details -> Transactions -> List View
 #    And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_ID_WITH_TRA" where "1=1"
-    And I go to Customer with id: "* "
+    When I go to Customer with id: "* "
     And I click element with label: "Transactions"
     Then I see following columns in section
       | COLUMN NAME            | SECTION NAME |

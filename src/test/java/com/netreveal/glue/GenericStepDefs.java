@@ -2535,6 +2535,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      */
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
+        value = utils.getOrConvertValue(value);
         String xpath = " .//span[@class='" + fieldName + "' and text()='"
                 + value + "'] |" + " .//div/a[@class='" + fieldName + "' and text()='"
                 + value + "'] |" + " .//span/label[text()='" + value + "'] |" + " .//span/label[@for='" + fieldName
@@ -2544,9 +2545,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + "and text()='" + value + "'] | //td[text()='" + fieldName + "']/following-sibling::td|/span[text()="
                 + "'" + value + "'] | .//td[contains(@class,'" + fieldName + "')]"
                 + "/a[contains(text(),'" + value + "')] | .//span[@class='" + fieldName + "' and contains(text(),'"
-                + value + "')] | //span[contains(@class, " + fieldName + ")]//span[contains(text(), " + value + ")] | "
-                + "//input[contains(@name, '" + fieldName + "')]//ancestor::span[contains(text(), '" + value + "')] | "
-                + "//input[contains(@name, '" + fieldName + "')]//preceding-sibling::span[contains(text(), '" + value
+                + value + "')] | //span[contains(@class, '" + fieldName + "') and contains(text(), '" + value + "')]"
+                + " | //input[contains(@name, '" + fieldName + "')]//ancestor::span[contains(text(), '" + value + "')] "
+                + "| //input[contains(@name, '" + fieldName + "')]//preceding-sibling::span[contains(text(), '" + value
                 + "')]";
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();

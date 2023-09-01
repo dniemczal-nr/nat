@@ -11,9 +11,9 @@ Feature: [BASE][P1] Customer Details Screen
   Scenario: [DNBPLATMIG-1882] Screening of customer contacts disponents and RCAs (close associates)
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "WLM Batch Alerts"
-    And I store value in field: " CUSTOMER_CATEGORY" in row: "1" in section name: "WLM Batch Alerts"
+    And I store value in field: "CUSTOMER_CATEGORY" in row: "1" in section name: "WLM Batch Alerts"
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "WLM Batch Alerts"
-    Then I see value: "[ CUSTOMER_CATEGORY]" in field: "pairRight fieldspan_EIM_CustomerCategoryDesc"
+    Then I see value: "[CUSTOMER_CATEGORY]" in field: "pairRight fieldspan_EIM_CustomerCategoryDesc"
     And I logout from application
 
   @DNBPLATMIG-2157

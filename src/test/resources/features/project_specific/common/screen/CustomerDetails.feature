@@ -78,14 +78,14 @@ Feature: [BASE][P2] Customer Details Screen
 #  1. From an Alert 2. From a Case 3. From Back Office -> Subjects.
     And I go to Customer with id: "26501050000"
     Then I see at least: "1" rows in section name: "Accounts List"
-    And I run test for following jira stories: "DNBPLATMIG-2689"
-    And I see value: "26501050000" in field: "CUSTOMER_SOURCE_REF_ID"
-    And I clear step specific jiras
+    When I run test for following jira stories: "DNBPLATMIG-2689"
+    Then I see value: "26501050000" in field: "pairRight fieldspan_EIM_BioSummary_CustRefId"
+    When I clear step specific jiras
     And I click arrow icon button with hint: "Create a new AML case on Customer" and choose text link: "AML - Manual"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "Customers"
     Then I see at least: "1" rows in section name: "Accounts List"
-    And I click element with label: "Alerts"
+    When I click element with label: "Alerts"
     And I click arrow icon button with hint: "Create an Alert on this customer" and choose text link: "AML - Suspicious Activity"
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "Customers"
@@ -98,8 +98,8 @@ Feature: [BASE][P2] Customer Details Screen
     And I click on tab with label: "CDD Alerts"
     And I enter value: "Hanna GRONKIEWICZ WALTZ" to filter field: "Customer Name"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
-    Then I see value: "System" in field: "cell_CDD_PerformedBy" in row: "1" in section name: "CDD Score History"
-    And I see value: "200" in field: "cell_CDD_PerformedBy" in section name: "Score Contributions"
+    Then I see value: "System" in field: "cell_CDD_RiskSource" in row: "1" in section name: "CDD Score History"
+    And I see value: "200" in field: "cell_DNB_CRR_WeightedScore" in section name: "Score Contributions"
     When I go to Customer with id: "2102115100_TEST_050"
     And I click on tab with label: "CDD Risk"
     Then I see value: "200" in field: "cell_DNB_CDD_InitialPillarScore" in section name: "Score Contributions"
@@ -109,24 +109,27 @@ Feature: [BASE][P2] Customer Details Screen
     And I logout from application
 
   @DNBPLATMIG-3239
-  Scenario: [AC S3][DNBPLATMIG-3239] Filtering option “Value (>0)” in Transactions-tab is not working as expected.
+  Scenario Outline: [AC S3][DNBPLATMIG-3239] Filtering option “Value (>0)” in Transactions-tab is not working as expected.
     When I log into application by login: "admin" and password: "password"
-    And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_ID_WITH_TRA" where "1=1"
-    And I go to Customer with id: "[CUSTOMER_ID]"
+    And I go to Customer with id: "<custID>"
     And I click element with label: "Transactions"
     And I click button with label: "Clear"
     And I select transaction current date to
     And I click button with label: "Search"
     Then I see at least: "1" rows in section name: "List View"
     And I see column with name: "Account Balance"
-    And I store value in field: "ACCOUNT_BALANCE" in row: "1" in section name: "List View"
-    When I click button with label: "Clear"
+    When I store value in field: "ACCOUNT_BALANCE" in row: "1" in section name: "List View"
+    And I click button with label: "Clear"
     And I select transaction current date to
     And I enter value: "[ACCOUNT_BALANCE]" to text field: "AMOUNT_FROM"
     And I enter value: "[ACCOUNT_BALANCE]" to text field: "AMOUNT_TO"
     And I click button with label: "Search"
     Then I see at least: "1" rows in section name: "List View"
     And I logout from application
+
+    Examples:
+      | custID      |
+      | 26901050000 |
 
   @DNBPLATMIG-3397
   Scenario: [AC S7][DNBPLATMIG-3397] CustomerId needs to be stored in AlertHeader table for WLM Payment alerts against DS_XX datasources

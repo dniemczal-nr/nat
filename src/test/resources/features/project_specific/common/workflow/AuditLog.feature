@@ -125,8 +125,6 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     Examples:
       | domain    |
       | CDD - ODD |
-    #CDD - Customer Acceptance removed due to requirements change. Workflow action Assign To Me (Mass Action) is possible
-    # only for statuses New and Under Investigation on CDD Alerts
 
   @DNBPLATMIG-3076
   @DNBPLATMIG-3279
