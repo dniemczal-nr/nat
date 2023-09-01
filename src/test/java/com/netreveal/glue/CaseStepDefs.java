@@ -761,7 +761,7 @@ public class CaseStepDefs {
     }
 
     @When("I create test file {string} with content {string} in {string} test files directory")
-    public void iCreateTestFileWithContentInCustomersTestFilesDirectory(String fileName, String content,
+    public void iCreateTestFileWithContentInTestFilesDirectory(String fileName, String content,
                                                                         String destination) {
         String now = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
         content = content.equals("CURRENT TIME") ? now : content;
