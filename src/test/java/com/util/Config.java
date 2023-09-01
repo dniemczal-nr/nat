@@ -108,7 +108,7 @@ public class Config {
     }
 
     public static String getBatchwatchCustomerTestFilesPath() {
-        return sBatchwatchCustomerTestFilesPath;
+        return sBatchwatchCustomerTestFilesPath + File.separator + appTestEnvironment;
     }
 
     public static String getSqlQueriesFolderPath() {

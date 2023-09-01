@@ -218,7 +218,70 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(List<String> subjectIdSourceList,
+    public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
+                                                                            String alertsGenerationDate) {
+        logger.info("I assume that alerts were generated after: " + alertsGenerationDate);
+        String inCondition = null;
+
+        for (String subjectId : subjectIdSourceList) {
+            inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
+                    + subjectId + "'";
+        }
+        String query = "SELECT \n"
+                + "  AH.alert_identifier as alert_id,\n"
+                + "  AR.reason_score as match_score,\n"
+                + "  AH.subject_name as subject_name,\n"
+                + "  AH.subject_id as subject_id,\n"
+                + "  AR.reason_raised_on_list_name as list_name,\n"
+                + "  AR.reason_group AS check_name,\n"
+                + "  ARC.context as all_match_data,\n"
+                + "  AH.source_system as source_system,\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index\n"
+                + "FROM alert_reasons AR\n"
+                + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
+                + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
+                + "where AH.subject_id in (" + inCondition + ")\n"
+                + "and source_system = 'WLM BATCH'\n"
+                + "and date(ww_creation_timestamp) >= '" + alertsGenerationDate + "'";
+        netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("justUsedSqlQuery", query);
+
+        ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "alert_id");
+        ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "match_score");
+        ArrayList<String> subjectNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "subject_name");
+        ArrayList<String> subjectIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "subject_id");
+        ArrayList<String> listNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "list_name");
+        ArrayList<String> checkNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "check_name");
+        ArrayList<String> allMatchDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "all_match_data");
+        ArrayList<String> sourceSystemDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "source_system");
+        ArrayList<String> watchlistIndexList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "watchlist_index");
+
+        List<Alert> alertList = new ArrayList<>();
+        for (int i = 0; i < alertIdList.size(); i++) {
+            alertList.add(new Alert(alertIdList.get(i),
+                    matchScoreList.get(i),
+                    subjectNameList.get(i),
+                    subjectIdList.get(i),
+                    listNameList.get(i),
+                    checkNameList.get(i),
+                    allMatchDataList.get(i),
+                    sourceSystemDataList.get(i),
+                    watchlistIndexList.get(i)
+            ));
+        }
+        scenarioDataContainer.putAlerts(alertList);
+    }
+
+    public void getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(List<String> subjectIdSourceList,
                                                                                   String alertsGenerationDate) {
         logger.info("I assume that alerts were generated after: " + alertsGenerationDate);
         String inCondition = null;

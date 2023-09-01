@@ -332,6 +332,14 @@ public class TestDataHandler {
         return null;
     }
 
+    public Map<String, Map<String, String>> getAndStoreBatchwatchFileData(String fileName) {
+        String fileLocalPath = getSpecifiedTestFilesLocalPath("Batchwatch CUSTOMERS");
+        Map<String, Map<String, String>> fileDataMap
+                = readTestFileWithFirstRowAsHeader(fileLocalPath, fileName, ",", "subject_id");
+        scenarioDataContainer.putMapOfMaps("batchwatchFileData", fileDataMap);
+        return fileDataMap;
+    }
+
     public Map<String, Map<String, String>> getAndStoreRtMessagesDataFromFile(String fileName) {
         Map<String, Map<String, String>> resultMap = new HashMap<>();
         try {
@@ -486,13 +494,23 @@ public class TestDataHandler {
         return result;
     }
 
-    public List<String> getListOfCustomersIdsFromCustomerFile(String customerFileName) {
+    public List<String> getListOfCustomersIdsFromCustomersFile(String customerFileName) {
         LinkedHashMap<String, LinkedHashMap<String, String>> customersFileData
                 = mapSpecFileColumnNamesWithTestFileData(EntityType.CUSTOMER,
                 customerFileName);
         List<String> subjectIdList = new ArrayList<>();
         for (Map.Entry<String, LinkedHashMap<String, String>> row : customersFileData.entrySet()) {
             subjectIdList.add(row.getValue().get(EntityType.CUSTOMER.getDefaultTestFileIdName()));
+        }
+        return subjectIdList;
+    }
+
+    public List<String> getListOfCustomersIdsFromStoredBatchwatchCustomersFile() {
+        List<String> subjectIdList = new ArrayList<>();
+        Map<String, Map<String, String>> batchwatchCustomersFileData
+                = scenarioDataContainer.getMapOfMaps("batchwatchFileData");
+        for (Map.Entry<String, Map<String, String>> row : batchwatchCustomersFileData.entrySet()) {
+            subjectIdList.add(row.getValue().get("subject_id"));
         }
         return subjectIdList;
     }
@@ -793,7 +811,7 @@ public class TestDataHandler {
 
         LinkedHashMap<String, LinkedHashMap<String, String>> fileDataWithColumnNames
                 = mapSpecFileColumnNamesWithTestFileData(EntityType.CUSTOMER, fileName);
-        List<String> subjectIdListFromFileUploadedByBatch = getListOfCustomersIdsFromCustomerFile(fileName);
+        List<String> subjectIdListFromFileUploadedByBatch = getListOfCustomersIdsFromCustomersFile(fileName);
         List<Alert> alertsDataFromDb = new ArrayList<>(scenarioDataContainer.getAlerts());
         List<String> alreadyVerifiedSubjectIds = new ArrayList<>();
         boolean verificationResult = true;
@@ -938,6 +956,181 @@ public class TestDataHandler {
                 } else {
                     logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCH alert associated with"
                             + " the subjectID does NOT exist in DB for analyzed date.\n"
+                            + "(The SQL query below have not returned such alert)\n"
+                            + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
+                    verificationResult = false;
+                }
+            }
+        }
+        LinkedHashMap<String, String> result = new LinkedHashMap<>();
+        result.put("verificationResult", Boolean.toString(verificationResult));
+        result.put("finalMessage", finalMessage.toString());
+        return result;
+    }
+
+    public LinkedHashMap<String, String> verifyDbDataOfAllGeneratedBatchwatchAlerts() throws Exception {
+        StringBuilder message = new StringBuilder("===== VERIFICATION OF DB DATA FOR BATCH ALERTS GENERATED ON "
+                + readLocalFile(Config.getCustomerTestFilesPath() + File.separator
+                + "lastCustomersPutDate.txt"));
+        message = new StringBuilder(message.toString().replace("\n", "") + " =====" + "\n");
+        message.append("The conditions we want to meet for each alert: \n"
+                + "  1. 'All match data' contains every check field embedded in subjectID and it has the same value"
+                + " as in the source CUSTOMER file \n"
+                + "  2. 'Watchlist Index' is consistent with the embedded one in subjectID\n"
+                + "  3. 'Check name' is consistent with the embedded one in subjectID (for I-Individual, C-Corporate)\n"
+                + "  4. If subjectID contains 'NAA', we expect that 'Check Name' contains phrase 'against global "
+                + "sanctions native aliases'\n");
+        StringBuilder finalMessage = new StringBuilder();
+        logInfoAndBuildFinalMessage(message, null, finalMessage);
+
+        Map<String, Map<String, String>> fileDataWithColumnNames
+                = scenarioDataContainer.getMapOfMaps("batchwatchFileData");
+        List<String> subjectIdListFromFileUploadedByBatchwatch
+                = getListOfCustomersIdsFromStoredBatchwatchCustomersFile();
+        List<Alert> alertsDataFromDb = new ArrayList<>(scenarioDataContainer.getAlerts());
+        List<String> alreadyVerifiedSubjectIds = new ArrayList<>();
+        boolean verificationResult = true;
+        List<Alert> alertsWithSameSubjectId;
+
+        for (String currentSubjectId : subjectIdListFromFileUploadedByBatchwatch) {
+            List<String> currentAllMatchDataList = new ArrayList<>();
+            List<String> currentWatchlistIdList = new ArrayList<>();
+            List<String> currentCheckNameList = new ArrayList<>();
+            logInfoAndBuildFinalMessage(new StringBuilder("\n --- Subject ID: \"" + currentSubjectId
+                    + "\" - checking the associated BATCHWATCH alert ---"), null, finalMessage);
+            finalMessage.append("\n---\n");
+            String messageFromAllMatchDataCheck = "";
+
+
+            if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
+                alreadyVerifiedSubjectIds.add(currentSubjectId);
+                alertsWithSameSubjectId = extractListOfAlertsWithSameSubjectId(alertsDataFromDb, currentSubjectId);
+
+                if (alertsWithSameSubjectId.size() > 0) {
+                    Iterator<Alert> iterator = alertsWithSameSubjectId.iterator();
+                    while (iterator.hasNext()) {
+                        Alert nextAlert = iterator.next();
+                        String corporateIndividual = getInformationFromSubjectId(currentSubjectId,
+                                "individualCorporate");
+
+                        if (!doesAllMatchDataContainExpectedWatchlistFieldsNames(nextAlert.getAllMatchData(),
+                                nextAlert.getSubjectId()) || !nextAlert.getCheckName().toLowerCase().contains(
+                                corporateIndividual.equals("I") ? "individual" : "corporate")) {
+                            if (getInformationFromSubjectId(currentSubjectId, "watchlistFieldsCodes")
+                                    .contains("NAA")) {
+                                if (!nextAlert.getCheckName().toLowerCase().contains(
+                                        "against global sanctions native aliases")) {
+                                    iterator.remove();
+                                    currentAllMatchDataList.add(nextAlert.getAllMatchData());
+                                    currentCheckNameList.add(nextAlert.getCheckName());
+                                    logInfoAndBuildFinalMessage(new StringBuilder(
+                                                    "'Check name' for this entry does not contain "
+                                                            + "the phrase: 'against global sanctions native aliases'"),
+                                            null, finalMessage);
+                                }
+                            } else {
+                                iterator.remove();
+                                currentAllMatchDataList.add(nextAlert.getAllMatchData());
+                                currentCheckNameList.add(nextAlert.getCheckName());
+                            }
+                        }
+                    }
+                    boolean areAllMatchDataNamesOrCheckNameCorrect = alertsWithSameSubjectId.size() > 0;
+                    boolean areValuesInAllMatchDataSameAsInFile = true;
+                    boolean isWatchlistIndexValueAsExpected = true;
+
+                    if (alertsWithSameSubjectId.size() >= 1) {
+                        String expectedWatchlistId = getInformationFromSubjectId(currentSubjectId, "watchlistId");
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            String watchlistIdFromAlert = utils.addZeroPrefixToGetTargetLength(
+                                    nextAlert.getWatchlistIndex(), 7);
+                            if (!watchlistIdFromAlert.equals(expectedWatchlistId)) {
+                                iterator.remove();
+                                currentWatchlistIdList.add(watchlistIdFromAlert);
+                            }
+                        }
+                        isWatchlistIndexValueAsExpected = alertsWithSameSubjectId.size() > 0;
+                    }
+
+                    if (alertsWithSameSubjectId.size() >= 1) {
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            List<String> resultOfAllMatchDataCheck
+                                    = doesAllMatchDataContainExpectedValuesFromCustomerFile(nextAlert.getAllMatchData(),
+                                    fileDataWithColumnNames.get(currentSubjectId), currentSubjectId);
+                            boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
+                            messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
+                            if (!allMatchDataResult) {
+                                iterator.remove();
+                                currentAllMatchDataList.add(nextAlert.getAllMatchData());
+                            }
+                        }
+                        areValuesInAllMatchDataSameAsInFile = alertsWithSameSubjectId.size() > 0;
+                    }
+
+                    if (alertsWithSameSubjectId.size() > 1) {
+                        iterator = alertsWithSameSubjectId.iterator();
+                        while (iterator.hasNext()) {
+                            Alert nextAlert = iterator.next();
+                            Map<Alert, String> differences
+                                    = compareAlertFromListWithOtherOnesFromSameList(nextAlert, alertsWithSameSubjectId,
+                                    "Check Name");
+                            if (differences.size() > 0) {
+                                for (Map.Entry<Alert, String> singleDiff : differences.entrySet()) {
+                                    if (singleDiff.getValue().equals(" SIC")) {
+                                        alertsWithSameSubjectId.remove(singleDiff.getKey());
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if (alertsWithSameSubjectId.size() == 1) {
+                        logInfoAndBuildFinalMessage(new StringBuilder("     OK! "), null,
+                                finalMessage);
+                    } else if (alertsWithSameSubjectId.size() == 0) {
+                        //all things that possibly caused the 0
+                        if (!areAllMatchDataNamesOrCheckNameCorrect) {
+                            currentAllMatchDataList.add("- Found 'Check name' entries: ");
+                            currentAllMatchDataList.addAll(currentCheckNameList);
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> 'All Match Data' OR "
+                                            + "'Check Name' does NOT meet requirements."
+                                            + "\n- Found 'All match data' entries:\n"),
+                                    currentAllMatchDataList, finalMessage);
+                            verificationResult = false;
+                        }
+                        if (!areValuesInAllMatchDataSameAsInFile) {
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCHWATCH alert"
+                                            + " associated with the subjectID has not 'All match data' values "
+                                            + "as in CUSTOMERS file. \n- Message from 'All match data' check: \n"
+                                            + messageFromAllMatchDataCheck + "\n"
+                                            + "- Found 'All match data' entries:\n"),
+                                    currentAllMatchDataList, finalMessage);
+                            verificationResult = false;
+                        }
+                        if (!isWatchlistIndexValueAsExpected) {
+                            logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCHWATCH alert "
+                                            + "associated with the subjectID does not match expected 'Watchlist Index' "
+                                            + "value embedded in the subjectId \n"
+                                            + "- Found 'Watchlist Index' values for the SubjectId:\n"),
+                                    currentWatchlistIdList,
+                                    finalMessage);
+                            verificationResult = false;
+                        }
+                    } else {
+                        logErrorAndBuildFinalMessage(new StringBuilder("  >>> ATTENTION >>> There is more than one DB "
+                                + "entry that meets preconditions for the alert associated with the SubjectId. Further"
+                                + " verification of the alert aborted.\n(The SQL query below returned too much "
+                                + " entries for the SubjectId)\n"
+                                + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
+                        verificationResult = false;
+                    }
+                } else {
+                    logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCHWATCH alert "
+                            + "associated with the subjectID does NOT exist in DB for analyzed date.\n"
                             + "(The SQL query below have not returned such alert)\n"
                             + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
                     verificationResult = false;
@@ -1354,7 +1547,7 @@ public class TestDataHandler {
     public void changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(String customerTestFileName, String fileWithUsedIds)
             throws Exception {
         String customersPath = Config.getCustomerTestFilesPath();
-        List<String> listOfIdsToVerify = getListOfCustomersIdsFromCustomerFile(customerTestFileName);
+        List<String> listOfIdsToVerify = getListOfCustomersIdsFromCustomersFile(customerTestFileName);
         String alreadyUsedIds = readLocalFile(customersPath + File.separator + fileWithUsedIds);
 
         if (listOfIdsToVerify.size() > 0) {
