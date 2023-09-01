@@ -1,6 +1,7 @@
 package com.netreveal.glue;
 
 import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
@@ -28,6 +29,7 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
     private Utils utils;
+    private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -2248,6 +2250,14 @@ public class GroupWorkStepDefs {
     public void iSearchForUserInGroupOnTheSearchEIMUserPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchForUserToAssignTo(user);
+    }
+
+    @When("^I search for \"(.*)\" user and select it in group on the Search EIM User Page")
+    public void iSearchForUserAndSelectItOnSearchEimUserToAssignAlertPage(String user) {
+        searchEimUserToAssignAlertPage = SearchEimUserToAssignAlertPage.initSearchEimUserToAssignAlertPage();
+        searchEimUserToAssignAlertPage.typeUserNameToBeSearched(user)
+                .clickOnSearch()
+                .chooseUser();
     }
 
     @When("I add and save comment on the Reason and Comment page")

@@ -3,6 +3,7 @@ package com.netreveal.glue;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.support.*;
 import com.netreveal.support.glue.Generic;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -2367,5 +2368,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iAssertThatButtonWithLabelIsPresentOnCommonNetRevealScreen(String label) {
         By xpath = By.xpath("//span[text()='" + label + "']");
         assertThat(utils.isElementPresent(xpath)).isTrue();
+    }
+
+    @And("I click on CDD alert on the summary page")
+    public void iClickOnCDDAlertOnTheSummaryPage() {
+        By xpath = By.xpath("//a[contains(@title, 'Alert Identifier') and contains(@title, 'CDD')]");
+        waits.waitForElementToBeClickableAndClick(xpath);
     }
 }
