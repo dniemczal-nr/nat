@@ -24,9 +24,9 @@ Feature:  Permissions - 075 - Case - Link to a Existing Minor Group
 
     Examples:
       | user                 | status              | type                      |
-      | admin                |                     |                           |
+      | admin                | Under Investigation |                           |
       | test-wlminvestigator | Under Investigation |                           |
       | test-wlmsupervisor   |                     |                           |
-      | test-cddinvestigator |                     |                           |
-      | test-cddsupervisor   |                     |                           |
+      | test-cddinvestigator | Under Investigation |                           |
+      | test-cddsupervisor   | Under Investigation |                           |
       | test-cddwlmuser      |                     | CDD - Customer Acceptance |
