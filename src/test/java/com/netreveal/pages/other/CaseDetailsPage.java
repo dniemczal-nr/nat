@@ -411,7 +411,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "//a[contains(text(),'Current Alerts')]")
     private WebElement currentAlertsTab;
 
-    @FindBy(xpath = "//td[contains(@class,'filterCell')]/input[contains(@id,'caseName')]")
+    @FindBy(xpath = "//td[contains(@class,'filterCell')]/input[contains(@id,'CaseName')]")
     private WebElement caseNameFilterCell;
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_NAME')]/a)[1]")
@@ -1290,7 +1290,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void linkTransactionIfThereIsNoTransactionLinked() {
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstUnlinkButton)) {
             waits.waitForElementToBeClickableAndClick(linkTransactionToCaseArrow);
             Actions actions = new Actions(driver);
             actions.moveToElement(contentSwitchHover)

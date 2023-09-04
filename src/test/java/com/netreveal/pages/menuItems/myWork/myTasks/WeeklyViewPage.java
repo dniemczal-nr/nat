@@ -94,7 +94,8 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     @FindBy(xpath = "//a[contains(@id,'Friday')]/span[contains(@id,'ToDo')]")
     private WebElement fridayMarkAsToDoHyperlink;
 
-    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]"
+            + "| //div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     @FindBy(xpath = "//textarea[contains(@id,'EditDescription')]")

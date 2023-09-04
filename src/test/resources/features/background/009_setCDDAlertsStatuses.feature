@@ -124,7 +124,7 @@ Feature: Workflow Actions to move CDD alerts into required status in QA
       | Sub-type      |
       | CDD - ODD     |
       | CDD - ODD     |
-  @WIP
+
   @AlertLinkedClosed
   Scenario Outline: Switching CDD Alert from Status "Closed-Rejected" to "Linked-Closed"
     When I log into NetReveal as "admin"

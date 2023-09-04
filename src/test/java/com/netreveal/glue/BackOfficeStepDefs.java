@@ -650,7 +650,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that remembered alert description is present on Customer Details Page$")
-    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() throws InterruptedException {
+    public void iAssertThatRememberedAlertDescriptionIsPresentOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
         assertThat(customerDetailsPage.isRememberedAlertDescriptionPresent()).isTrue();
     }
@@ -733,7 +733,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Alert with remembered id is present on Account Details Page$")
-    public void iAssertThatAlertWithRememberedIdIsPresentOnAccountDetailsPage() throws InterruptedException {
+    public void iAssertThatAlertWithRememberedIdIsPresentOnAccountDetailsPage() {
         accountDetailPage = AccountDetailsPage.initAccountDetailsPage();
         assertThat(accountDetailPage.isRememberedAlertIdPresent()).isTrue();
     }
@@ -1117,7 +1117,7 @@ public class BackOfficeStepDefs {
     public void iLinkTransactionToExistingCaseOnTransactionDetailsPage() {
         transactionDetailsPage = TransactionDetailsPage.initTransactionDetailsPage();
         transactionDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        transactionDetailsPage.findCaseById("%A%");
+        transactionDetailsPage.findCaseById("%C%");
         transactionDetailsPage.getFirstCaseName();
         transactionDetailsPage.selectFirstCase();
     }
@@ -1196,7 +1196,7 @@ public class BackOfficeStepDefs {
     }
 
     @Then("^I assert that Case is linked to Associated Party in Case tab on Associated Party Details Page$")
-    public void iAssertThatCaseIsLinkedToAssociatedPartyInCaseTabOnAssociatedPartyDetailsPage() {
+    public void iAssertThatCaseIsLinkedToAssociatedPartyInCaseTabOnAssociatedPartyDetailsPage() throws InterruptedException {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         assertThat(associatedPartyDetailsPage.isRememberedCaseNamePresent()).isTrue();
     }
@@ -1246,8 +1246,7 @@ public class BackOfficeStepDefs {
     public void iLinkAssociatedPartyToExistingCaseOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
         associatedPartyDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        associatedPartyDetailsPage.findCaseById("%A%");
-        associatedPartyDetailsPage.getFirstCaseName();
+        associatedPartyDetailsPage.findCaseById("%C%");
         associatedPartyDetailsPage.selectFirstCase();
     }
 
@@ -1508,7 +1507,7 @@ public class BackOfficeStepDefs {
     @When("^I search Associated Party from \"(.*)\" source and category \"(.*)\" on Associated Parties Page$")
     public void iSearchAssociatedPartyFromSourceAndCategoryOnAssociatedPartiesPage(String source, String category) {
         associatedPartiesPage = AssociatedPartiesPage.initAssociatedPartiesPage();
-        associatedPartiesPage.fillSearchAssociatedPartyNameField("%C%");
+        associatedPartiesPage.fillSearchAssociatedPartyNameField("%A%");
         associatedPartiesPage.openSupplementaryAttributesSection();
         associatedPartiesPage.fillSourceAssociatedPartyField(source);
         associatedPartiesPage.selectCategory(category);

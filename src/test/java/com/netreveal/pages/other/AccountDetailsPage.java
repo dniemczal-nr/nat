@@ -33,6 +33,9 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstAlertRow;
 
+    @FindBy(xpath = "//td[contains(@id,'EIM_InvestigatAlert')]/input[contains(@id,'AlertId')]")
+    private WebElement alertIdFilterField;
+
     @FindBy(xpath = "//a[contains(@id,'AlertLinkToAccounts')]/span/img")
     private WebElement linkAccountToNewAlertButton;
 
@@ -155,32 +158,12 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-    public boolean isRememberedAlertIdPresent() throws InterruptedException {
+    public boolean isRememberedAlertIdPresent() {
+        waits.waitForElementVisibility(firstAlertRow);
+        alertIdFilterField.sendKeys(scenarioDataContainer.getValue("alertId"));
+        waits.waitForElementVisibility(firstAlertRow);
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
-        waits.waitForElementVisibility(firstAlertRow);
-        boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(
-                        By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                + "[not(contains(@class,'disabled'))]")));
-        while (isNextPagePresent) {
-            if (utils.isElementPresent(By.xpath(path))) {
-                return true;
-            }
-            if (utils.isElementPresent(
-                    driver.findElement(
-                            By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                    + "[not(contains(@class,'disabled'))]")))) {
-                driver.findElement(
-                        By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                                + "[not(contains(@class,'disabled'))]")).click();
-                Thread.sleep(4000);
-            }
-            waits.waitForElementVisibility(firstAlertRow);
-            isNextPagePresent = utils.isElementPresent(driver.findElement(
-                    By.xpath("//a[@id='EIM_InvestigatAlertLinkAccounts_interactiveListTable_next']"
-                            + "[not(contains(@class,'disabled'))]")));
-        }
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -200,9 +183,11 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
         String caseName = scenarioDataContainer.getValue("caseName");
-        boolean found;
-        boolean nextPagePresent = utils.isElementPresent(goToNextPage);
-        while (nextPagePresent) {
+        boolean found = false;
+        String nextPageNumberButton = "//nav[contains(@class,'btn-group cs-pagination-btn-group ')]"
+                + "/span/following-sibling::a";
+        boolean nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+        while (nextPagePresent && !found) {
             if (caseName.length() > 25) {
                 String displayedCaseName = caseName.substring(0, 25);
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + displayedCaseName + "')]";
@@ -211,12 +196,9 @@ public class AccountDetailsPage extends CommonNetRevealPage<AccountDetailsPage> 
                 String path = "//td[contains(@class,'Case_Name')]//span[contains(text(),'" + caseName + "')]";
                 found = utils.isElementPresent(By.xpath(path));
             }
-            if (found) {
-                return true;
-            }
             goToNextPage.click();
             Thread.sleep(3000);
-            nextPagePresent = utils.isElementPresent(goToNextPage);
+            nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
         }
         if (caseName.length() > 25) {
             String displayedCaseName = caseName.substring(0, 25);

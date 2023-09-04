@@ -7,7 +7,7 @@
 @TESTAUTOAI_577
 @OOTB_CDD
 
-Feature: CDD - 003 - Customer - Assign alert to user
+Feature: CDD - 002 - Customer - Assign alert to user
 
   Background:
     Given I open NetReveal Environment

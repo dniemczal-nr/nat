@@ -352,7 +352,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
     private WebElement firstAssociatedParty;
 
-    @FindBy(xpath = "(//a[contains(@id,'Unlink')])[1]")
+    @FindBy(xpath = "(//td[contains(@class,'UNLINK')][not(preceding-sibling::td/img[@alt='Row locked'])])[1]")
     private WebElement firstUnlinkButton;
 
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
@@ -470,7 +470,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//label/[contains(text(),'Score')]")
     private WebElement slAlertScoreTabSelected;
 
-    @FindBy(xpath = "//a[contains(@id,'AlertManagementtab')]")
+    @FindBy(xpath = "//a[contains(@id,'AlertManagement')]")
     private WebElement alertManagementTab;
 
     @FindBy(xpath = "//a[contains(@id,'AlertDetails')][contains(text(),'Alert Details')]")
@@ -982,7 +982,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public boolean isWorkflowSuccessMsgPresent() {
-        String path = "//p[contains(text(), 'Workflow action completed')]";
+        String path = "//p[contains(text(), 'Workflow action completed')] | //div[contains(text(), 'Workflow action completed')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -1401,7 +1401,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 return true;
             }
             driver.findElement(By.xpath("//span[@title='Go To Next Page']")).click();
-            Thread.sleep(3000);
+            utils.wait(3000);
 
             isNextPagePresent = utils.isElementPresent(
                     driver.findElement(By.xpath("//span[@title='Go To Next Page']")));
@@ -1943,7 +1943,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void fillRequiredToAttachFileFields() {
         waits.waitForProcessingToFinish(processingTable);
-        String fileName = "BEAST.jpg";
+        String fileName = "Test.jpg";
         String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
         scenarioDataContainer.putValue("documentComment", uniqueText);
         File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);
@@ -2000,10 +2000,10 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
                 waits.waitForElementVisibility(customersSection);
                 waits.waitForElementToBeClickableAndClick(linkCustomerToAlertArrow);
                 waits.waitForElementVisibility(customerIdField);
-                customerIdField.clear();
-                customerIdField.sendKeys("%" + customerId + i + "%");
+                customerIdField.sendKeys("%C%");
                 searchButton.click();
-                waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+                String dependentAvailableToSelectCustomer = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[" + i + "]";
+                waits.waitForElementToBeClickableAndClick(By.xpath(dependentAvailableToSelectCustomer));
             }
         }
     }
@@ -2022,7 +2022,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void linkTransactionIfThereIsNoTransactionLinked(String id) {
         waits.waitForElementVisibility(transactionsSection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstUnlinkButton)) {
             waits.waitForElementToBeClickableAndClick(linkAnotherTransactionToAlertButton);
             waits.waitForElementVisibility(noRecordsFoundLabel);
             searchTransactionId.clear();

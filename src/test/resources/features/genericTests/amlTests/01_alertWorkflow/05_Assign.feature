@@ -19,7 +19,7 @@ Feature: AML - 005 - Alert - Assign an Alert
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | New                       |
+    And I filter results by "Status" column with "Triage" value
     And I select first alert checkbox on All Alerts Page
     And I am getting Alert ID from first Alert on All Alerts Page
     And I assign alert to "<assignedToUser>" using Mass Action Assign on All Alerts Page

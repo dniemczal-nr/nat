@@ -19,7 +19,7 @@ Feature: AML - 016 - Alert - Link an Alert to existing Case
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | <status>                  |
+    And I filter results by "Status" column with "Triage" value
     And I am getting Alert ID from first Alert on All Alerts Page
     And I am linking Alert to Existing Case Mass Action
     And I continue linking to existing Case Mass action on Alert Details Page
@@ -32,5 +32,5 @@ Feature: AML - 016 - Alert - Link an Alert to existing Case
     When I make sure that Alert Details information are visible on Alert Details Page
 
     Examples:
-      | user  | status |
-      | admin | New    |
+      | user  |
+      | admin |

@@ -100,7 +100,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id,'CustomerAssociatedParty_LastName')]")
     private WebElement associatedPartyLastNameField;
 
-    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]"
+            + "| //div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     @FindBy(xpath = "(//a[contains(@id,'Association')]/img)[1]")
@@ -128,7 +129,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//select[contains(@id,'LINKED')]/option[contains(text(),'Business')]")
     private WebElement businessRelationshipType;
 
-    @FindBy(xpath = "//td[contains(@class,'RELATED_AS')][contains(text(),'Business')]")
+    @FindBy(xpath = "//td[contains(@class,'LINKED_AS')][contains(text(),'Business')]")
     private WebElement businessRelationshipTypeOfCustomerToCustomer;
 
     @FindBy(xpath = "//td[contains(@class,'RELATED_AS')][contains(text(),'Business')]")
@@ -224,8 +225,11 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'CustCurrentMonitors')]")
     private WebElement customersCurrentMonitorsSection;
 
-    @FindBy(xpath = "//input[contains(@id, 'alertID')]")
+    @FindBy(xpath = "//input[contains(@id, 'AlertID')]")
     private WebElement alertIdValue;
+
+    @FindBy(xpath = "//input[contains(@id, 'Description')]")
+    private WebElement alertDescriptionValue;
 
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
@@ -531,25 +535,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public boolean isRememberedAlertDescriptionPresent() throws InterruptedException {
+    public boolean isRememberedAlertDescriptionPresent() {
         waits.waitForElementVisibility(endOfInteractiveTable);
+        alertDescriptionValue.sendKeys(scenarioDataContainer.getValue("sampleText"));
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
-        while (isNextPagePresent) {
-            Thread.sleep(3000);
-            if (utils.isElementPresent(By.xpath(path))) {
-                return true;
-            }
-            waits.waitForProcessingToFinish(processingTable);
-            driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")).click();
-            Thread.sleep(3000);
-            waits.waitForProcessingToFinish(processingTable);
-
-            isNextPagePresent = utils.isElementPresent(
-                    driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
-        }
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -581,7 +572,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(firstEntityRow);
         waits.waitForProcessingToFinish(processingTable);
         alertIdValue.click();
-        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]//a[contains(text(),'"
                 + alertId + "')]";
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
                 + alertId + "')]";

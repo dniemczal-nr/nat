@@ -21,7 +21,7 @@ Feature: AML - 015 - Alert - Link an Alert to existing Case
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | <status>                  |
+    And I filter results by "Status" column with "Triage" value
     And I select the first not locked alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
     And I select key action "Link to Existing Case" on Alert Details Page
@@ -35,5 +35,5 @@ Feature: AML - 015 - Alert - Link an Alert to existing Case
     When I make sure that Alert Details information are visible on Alert Details Page
 
     Examples:
-      | user  | status |
-      | admin | New    |
+      | user  |
+      | admin |

@@ -30,7 +30,7 @@ Feature: CDD - 012 - Customer - Close Reject the CDD Alert with Recommended To A
     When I select Audit button on the CDD Alert Details screen
     Then I assert that Audit log contains the following data on the Alert Details Page:
       | Action       | Status Before       | Status After         | Reason            |
-      | Close Reject | Recommend to Accept | Closed - Rejected    | Client identified |
+      | Close Reject | Recommend to Accept | Closed - Rejected    | Hit on PEP list   |
 
     Examples:
       | user  |

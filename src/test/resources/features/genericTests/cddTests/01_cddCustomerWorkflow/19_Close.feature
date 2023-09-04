@@ -25,7 +25,7 @@ Feature: CDD - 019 - Customer - Close Action on Linked Case and check Alert stat
     And I navigate to Alert Management on Alert Details Page
     And I navigate to linked Case on Alert Details Page
     And I click key action type: "Close" on Case Details Page
-    And I continue last action by clicking Save on Alert Details Page
+    And I enter the comment on Action Comment Section on Alert Details Page
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
