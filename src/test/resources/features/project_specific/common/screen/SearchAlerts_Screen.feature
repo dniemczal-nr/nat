@@ -49,8 +49,8 @@ Feature: [BASE][P2] Search Alerts Screen
     When I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<priority>" from dropdown list with name: "PRIORITY"
     And I click button with label: "Search"
-    And I see at least: "1" rows in section name: "Matching Alerts"
-    And I see value: "<priority>" in field: " PRIORITY" in row: "1" in section name: "Matching Alerts"
+    Then I see at least: "1" rows in section name: "Matching Alerts"
+    And I see value: "<priority>" in field: "PRIORITY" in row: "1" in section name: "Matching Alerts"
     And I logout from application
 
     Examples:

@@ -17,13 +17,13 @@ Feature: [BASE][P2][DNBPLATMIG-2468] WLM Permission - From AML analyst login, Ap
     And I enter value: "Norway PM" to filter field: "Org. Unit"
     And I enter value: "New" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "CDD Alerts"
-    And I click on link with text: "Assign"
+    And I click icon button with hint: "Assign"
     And I enter value: "Test_CDD Tester" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
-    And I see warning containing message: "You have selected User who does not have sufficient permissions to handle all chosen Alerts."
-    And I click button with label: "Cancel"
+    Then I see warning containing message: "You have selected User who does not have sufficient permissions to handle all chosen Alerts."
+    When I click button with label: "Cancel"
     And I logout from application
 
   @DNBPLATMIG-2468
@@ -34,13 +34,13 @@ Feature: [BASE][P2][DNBPLATMIG-2468] WLM Permission - From AML analyst login, Ap
     And I enter value: "Singapore" to filter field: "Org. Unit"
     And I enter value: "New" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "ODD Alerts"
-    And I click on link with text: "Assign"
+    And I click icon button with hint: "Assign"
     And I enter value: "Test_ODD Tester" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
-    And I see warning containing message: "You have selected User who does not have sufficient permissions to handle all chosen Alerts."
-    And I click button with label: "Cancel"
+    Then I see warning containing message: "You have selected User who does not have sufficient permissions to handle all chosen Alerts."
+    When I click button with label: "Cancel"
     And I logout from application
 
   @DNBPLATMIG-2468
@@ -51,13 +51,13 @@ Feature: [BASE][P2][DNBPLATMIG-2468] WLM Permission - From AML analyst login, Ap
     And I enter value: "Norway LC" to filter field: "Org. Unit"
     And I enter value: "Triage" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "AML Alerts"
-    And I click on link with text: "Assign"
+    And I click icon button with hint: "Assign"
     And I enter value: "Test_AML Tester" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
-    And I see warning containing message: "You have selected User who does not have sufficient permissions to handle all chosen Alerts."
-    And I click button with label: "Cancel"
+    Then I see warning containing message: "You have selected User who does not have sufficient permissions to handle all chosen Alerts."
+    When I click button with label: "Cancel"
     And I logout from application
 
 
@@ -69,11 +69,11 @@ Feature: [BASE][P2][DNBPLATMIG-2468] WLM Permission - From AML analyst login, Ap
     And I enter value: "WLM Norway" to filter field: "Org. Unit"
     And I enter value: "New" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "WLM Batch Alerts"
-    And I click on link with text: "Assign"
+    And I click icon button with hint: "Assign"
     And I enter value: "Test_WLM Tester" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
-    And I see warning containing message: "You have selected User who does not have sufficient permissions to handle all chosen Alerts."
-    And I click button with label: "Cancel"
+    Then I see warning containing message: "You have selected User who does not have sufficient permissions to handle all chosen Alerts."
+    When I click button with label: "Cancel"
     And I logout from application

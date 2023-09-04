@@ -31,7 +31,7 @@ Feature: [CDD][P1][DNBPLATMIG-4463] Configuration - SC001 Detection contains inc
   Scenario: [AC S12] Configuration validation
     When I select menu option: "Scenario Manager - CDD->Scenario Manager" to call screen
     And I click on first configuration in production
-    And I wait here for: "30" seconds
+    And I wait here for: "40" seconds
     And I click on tab with part of label: "Detection"
     And I select value: "CustomerCDD" from dropdown list with id: "detection-form-entity"
     And I click on link with text: "SC001 AML SAR (Customer)"
@@ -64,6 +64,7 @@ Feature: [CDD][P1][DNBPLATMIG-4463] Configuration - SC001 Detection contains inc
     When I go to Customer with org unit: "<orgUnit>"
     And I click on tab with part of label: "CDD Risk"
     And I run rescore on current customer
+    And I wait and refresh after rescore
     And I click on tab with part of label: "Override"
     Then I see value: "SC001 AML SAR (Customer)" in field: "ContributionCheckName"
     And I logout from application
@@ -96,6 +97,7 @@ Feature: [CDD][P1][DNBPLATMIG-4463] Configuration - SC001 Detection contains inc
     When I go to Customer with org unit: "<orgUnit>"
     And I click on tab with label: "CDD Risk"
     And I run rescore on current customer
+    And I wait and refresh after rescore
     And I click on tab with part of label: "Override"
     Then I do not see value: "SC001 AML SAR (Customer)" in field: "ContributionCheckName"
     And I logout from application

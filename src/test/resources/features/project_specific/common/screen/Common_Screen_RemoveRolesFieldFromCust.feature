@@ -12,7 +12,8 @@ Feature: [Common][P2][DNBPLATMIG-4486] Screen - Remove 'Roles' field from Custom
     When I log into application by login: "<user>" and password: "<password>"
     And I go to Customer with name: "<custName>"
     Then I see page with title: "EIM: Customer: <custName>"
-    And I do not see any element with label: "Roles"
+    When I click icon button with hint: "View Full Details"
+    Then I do not see any element with label: "Roles"
     And I logout from application
 
     Examples:

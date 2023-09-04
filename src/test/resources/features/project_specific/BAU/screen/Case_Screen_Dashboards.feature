@@ -62,8 +62,8 @@ Feature: [BAU][P2] Case Dashboard
     And I enter value: "04/10/2021" to text field: "ALTINN_ACCEPTED_SEARCH_FROM"
     And I enter value: "01/02/2021" to text field: "ALTINN_ACCEPTED_SEARCH_TO"
     And I click button with label: "Search"
-    And I see warning containing message: "Altinn Accepted Timestamp - Date To should be after Date From."
-    And I click button with label: "Clear"
+    Then I see warning containing message: "Altinn Accepted Timestamp - Date To should be after Date From."
+    When I click button with label: "Clear"
     And I select current date from
     And I select current date to
     And I click icon button with hint: "Altinn Accepted Timestamp From Calendar Control"
@@ -72,20 +72,23 @@ Feature: [BAU][P2] Case Dashboard
     And I click button with label: "Today"
     And I click button with label: "Search"
     And I click on tab with label: "List View"
-    And I see value: "Altinn Accepted" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "List View"
-    And I click button with label: "Clear"
+    And I enter value: "Altinn Accepted" to filter field: "Status"
+    Then I see value: "Altinn Accepted" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "List View"
+    When I click button with label: "Clear"
     And I select current date from
     And I select current date to
     And I click icon button with hint: "Altinn Accepted Timestamp To Calendar Control"
     And I click button with label: "Today"
     And I click button with label: "Search"
-    And I see value: "Altinn Accepted" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "List View"
-    And I click button with label: "Clear"
+    And I enter value: "Altinn Accepted" to filter field: "Status"
+    Then I see value: "Altinn Accepted" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "List View"
+    When I click button with label: "Clear"
     And I select current date from
     And I select current date to
     And I click icon button with hint: "Altinn Accepted Timestamp From Calendar Control"
     And I click button with label: "Today"
     And I click button with label: "Search"
+    And I enter value: "Altinn Accepted" to filter field: "Status"
     Then I see value: "Altinn Accepted" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "List View"
     And I logout from application
 

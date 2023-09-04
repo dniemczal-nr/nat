@@ -159,14 +159,12 @@ Feature: [CDD][P1] Altinn Permissions CDD and ODD
   Scenario: [DNBPLATMIG-2783][DNBPLATMIG-2944] Post submission data on case the post submission tab
     When I log into application by login: "admin" and password: "password"
     And I create case with type: "AML - Suspicious Activity" and Submit to Altinn
-    Then I select menu option: "Group Work->All Cases" to call screen
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "Altinn Accepted" from dropdown list with name: "STATUS_ID"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    And I store value in field: "[CASE_NAME]"
+    And I go to Case with name: "[CASE_NAME]" and status: "Altinn Accepted"
+    And I click AML Key Action button with label: "Enter Post Submission Data"
+    And I enter random value to text field: "PS_CASE_NO_OKO"
+    And I select value: "MT-report used for analysis" from dropdown list with name: "PS_DECISION_OKO"
+    And I click button with label: "Save & Exit"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Post Submission Data"
-    And I see any element with id: "DNB_ALT_FullList_PostSubmissionDatarow0"
-    Then I logout from application
-
+    Then I see any element with id: "DNB_ALT_FullList_PostSubmissionDatarow0"
+    And I logout from application

@@ -14,11 +14,11 @@ Feature: [Case][P2] Case Screen Permission
     And I enter value: "Test123" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save" in section name: "Narrative"
     And I select tab: "Narrative" in Assemble and View Case Information menu
-    And I see value: "Test123" in field: "CASE_NARRATIVE"
-    And I enter value: "Test" to text field: "CASE_NARRATIVE"
+    Then I see value: "Test123" in text field: "CASE_NARRATIVE"
+    When I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I select tab: "Case Details" in Assemble and View Case Information menu
-    And I see value: "Test" in field: "CASE_NARRATIVE"
+    Then I see value: "Test" in field: "CASE_NARRATIVE"
     And I logout from application
 
   @DNBPLATMIG-3006

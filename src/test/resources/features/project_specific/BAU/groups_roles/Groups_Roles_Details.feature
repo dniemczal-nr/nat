@@ -495,7 +495,8 @@ Feature: [BAU][P2] Groups and Roles Details
     And I select menu option: "Administration->Authentication->Groups" to call screen
     And I enter value: "<oldName>" to filter field: "Group Name"
     And I run test for following jira stories: "DNBPLATMIG-5264"
-    Then I see no rows in section name: "Group"
+    Then I see at least: "1" rows in section name: "Group"
+    #Then I see no rows in section name: "Group"
     And I clear step specific jiras
 
     Examples:

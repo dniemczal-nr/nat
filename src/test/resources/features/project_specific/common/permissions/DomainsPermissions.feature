@@ -11,6 +11,7 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Processing - Domains permissions
   Scenario Outline: [AC S3] Norinvest and Norcontrol user can see all WLM type in My Alert > watchlist view
     When I log into application by login: "<user>" and password: "Password1"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+    And I maximize Search My Alerts section
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     Then I see following values in field
@@ -142,6 +143,7 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Processing - Domains permissions
   Scenario Outline: [AC S3] Norinvest and Norcontrol user can see all WLM type in My Alert > watchlist view
     When I log into application by login: "<user>" and password: "Password1"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+    And I maximize Search My Alerts section
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     Then I see following values in field

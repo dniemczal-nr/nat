@@ -58,6 +58,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     Then I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-477,DNBPLATMIG-394,DNBPLATMIG-762"
     Then I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
+    And I logout from application
 
   @DNBPLATMIG-761
   @DNBPLATMIG-477
@@ -102,6 +103,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     Then I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-394,DNBPLATMIG-762"
     Then I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
+    And I logout from application
 
   @DNBPLATMIG-761
   @DNBPLATMIG-477
@@ -145,6 +147,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     Then I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-394,DNBPLATMIG-762"
     Then I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
+    And I logout from application
 
   @DNBPLATMIG-761
   @DNBPLATMIG-477
@@ -191,6 +194,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     Then I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-394,DNBPLATMIG-762"
     Then I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
+    And I logout from application
 
   @DNBPLATMIG-761
   @DNBPLATMIG-477
@@ -237,6 +241,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     Then I see value: "Institution" in field: "DNB_REPORTING_EXTERNAL_INST"
     When I run test for following jira stories: "DNBPLATMIG-394,DNBPLATMIG-762"
     Then I see value: "Further Investigation on Case" in field: "REASON_RESOURCE_KEY"
+    And I logout from application
 
 #  @DNBPLATMIG-761
 #  @DNBPLATMIG-477

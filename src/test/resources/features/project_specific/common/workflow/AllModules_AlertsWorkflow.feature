@@ -125,7 +125,7 @@ Feature: [AML][P1] All modules - Alerts workflows
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I logout from application
-    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+    And I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -136,7 +136,7 @@ Feature: [AML][P1] All modules - Alerts workflows
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click Key Action button with label: "Reopen"
     And I click button with label: "Save"
-    And I see value: "aml controller" in field: "ASSIGNED_TO"
+    Then I see value: "aml controller" in field: "pairRight fieldspan_AML__AssignedTo"
     And I logout from application
 
   @DNBPLATMIG-1762
@@ -157,16 +157,16 @@ Feature: [AML][P1] All modules - Alerts workflows
     And I click element with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER"
     And I click WLM Key Action button with label: "Assign To Me"
-    When I run test for following jira stories: "DNBPLATMIG-3147"
+    And I run test for following jira stories: "DNBPLATMIG-3147"
     And I click WLM Key Action button with label: "Close"
     And I clear text field: "COMMENT"
     And I click button with label: "Save"
     Then I see warning containing message: "Comment is mandatory."
-    And I enter value: "Test123" to text field: "COMMENT"
+    When I enter value: "Test123" to text field: "COMMENT"
     And I click button with label: "Save"
     And I clear step specific jiras
     And I logout from application
-    When I log into application by login: "admin" and password: "password"
+    And I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -178,13 +178,14 @@ Feature: [AML][P1] All modules - Alerts workflows
     And I click WLM Key Action button with label: "Reopen"
     And I click button with label: "Save"
     And I click on tab with label: "Alert Management"
-    And I see value: "admin lastname" in field: "ASSIGNED_TO_NAME"
+    Then I see value: "admin lastname" in field: "pairRight fieldspan_WLM_assignedToName"
     And I logout from application
 
   @DNBPLATMIG-3073
     @DNBPLATMIG-3147
   Scenario Outline: [AC S2][AC S3][DNBPLATMIG-3073][DNBPLATMIG-3147] Change of WLM and WLM- Employee reason codes
     When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
     And I go to any active Alert with status: "New", type: "<domain>" and with main customer name: "* "
     And I click WLM Key Action button with label: "Assign"
     And I enter value: "userek test" to text field: "USER_NAME"

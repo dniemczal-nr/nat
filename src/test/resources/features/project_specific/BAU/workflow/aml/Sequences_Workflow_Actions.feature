@@ -17,7 +17,6 @@ Feature: [BAU][P2][DNBES-178] Sequences And Workflow Actions - Defect ISO3 code 
     And I enter value: "<value>" to text field: "COMPANY_NAME" in popup section
     And I select value: "Norway" from dropdown list with name: "COUNTRY_OF_RESIDENCE" in popup section
     And I click button with label: "Submit" in popup section
-    And I click on link with text: "<value>"
     And I create Altinn Report with caseReasons: "Annet"
     And I Submit to Altinn
     And I go to Altinn Form

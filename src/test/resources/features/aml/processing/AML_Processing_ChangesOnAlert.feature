@@ -147,6 +147,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     When I click on link with text: "My Alerts"
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     Then I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "My Alerts"
+    And I logout from application
 
   @DNBPLATMIG-417
   @DNBPLATMIG-853
@@ -179,6 +180,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
     Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit "
+    And I logout from application
 
   @DNBPLATMIG-1116
   @DNBPLATMIG-1327

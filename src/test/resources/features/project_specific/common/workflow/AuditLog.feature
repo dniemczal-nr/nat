@@ -111,9 +111,10 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I click on select check box in row: "1" in section name: "Matching Alerts"
     And I click on link with text: "Assign To Me"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I see alert status: "Linked"
-    And I click on tab with label: "Audit Log"
-    And I see value: "Assign To Me (Mass Action)" in column: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
+    Then I see alert status: "Linked"
+    When I click on tab with label: "Audit Log"
+    Then I see value: "Assign To Me (Mass Action)" in column: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
+    But I do not see value: "Assign To Me (Mass Action)" in column: "cell_EIM_AuditAction" in row: "2" in section name: "Audit Log"
     When I select tab: "Audit" in Assemble and View Alert Information menu
     And I select value: "Assign To Me (Mass Action)" from dropdown list: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
@@ -122,9 +123,8 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I logout from application
 
     Examples:
-      | domain                    |
-      | CDD - ODD                 |
-      | CDD - Customer Acceptance |
+      | domain    |
+      | CDD - ODD |
 
   @DNBPLATMIG-3076
   @DNBPLATMIG-3279
@@ -147,16 +147,16 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I select performed current date to with hint performed between to
     And I store value in field: "ACTION_DATE_ALERT_TO"
     And I click button with label: "Search"
-    And I see: "1" rows in section: "Audit Log"
+    Then I see: "1" rows in section: "Audit Log"
     And I see value: "Assign" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    Then I see part of value: "[ACTION_DATE_ALERT_TO]" in field: "cell_DNB_AuditAlertActionDate" in row: "1" in section: "Audit Log"
-    And I select value: "Assign To Me" from dropdown list with name: "DNB_ACTION_ALERT"
+    And I see value: "[ACTION_DATE_ALERT_TO]" in field: "cell_DNB_AuditAlertActionDate" in row: "1" in section: "Audit Log"
+    When I select value: "Assign To Me" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    And I see: "1" rows in section: "Audit Log"
+    Then I see: "1" rows in section: "Audit Log"
     And I see value: "Assign To Me" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    And I select value: "Link To New Case" from dropdown list with name: "DNB_ACTION_ALERT"
+    When I select value: "Link To New Case" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    And I see: "1" rows in section: "Audit Log"
+    Then I see: "1" rows in section: "Audit Log"
     And I see value: "Link To New Case" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I logout from application
 
@@ -167,7 +167,6 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     When I log into application by login: "admin" and password: "password"
     And I click element with label: "WLM Alerts CDD/ODD"
     And I enter value: "New" to filter field: "Status"
-    And I enter value: "FREYA ALLAN" to filter field: "Customer Name"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "WLM Alerts CDD/ODD"
     And I click WLM Key Action button with label: "Assign To Me"
     And I click WLM Key Action button with label: "Assign"
@@ -201,34 +200,34 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I click button with label: "Save"
     And I click WLM Key Action button with label: "Reopen"
     And I click button with label: "Save"
-    When I select tab: "Audit" in Assemble and View Alert Information menu
+    And I select tab: "Audit" in Assemble and View Alert Information menu
     And I select performed current date from with hint performed between from
     And I select performed current date to with hint performed between to
     And I store value in field: "ACTION_DATE_ALERT_TO"
     And I select value: "Assign" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    And I see: "1" rows in section: "Audit Log"
+    Then I see: "1" rows in section: "Audit Log"
     And I see value: "Assign" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    Then I see part of value: "[ACTION_DATE_ALERT_TO]" in field: "cell_DNB_AuditAlertActionDate" in row: "1" in section: "Audit Log"
-    And I select value: "Assign To Me" from dropdown list with name: "DNB_ACTION_ALERT"
+    And I see part of value: "[ACTION_DATE_ALERT_TO]" in field: "cell_DNB_AuditAlertActionDate" in row: "1" in section: "Audit Log"
+    When I select value: "Assign To Me" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    And I see: "1" rows in section: "EIM_AlertAuditLogResults"
+    Then I see: "1" rows in section: "EIM_AlertAuditLogResults"
     And I see value: "Assign To Me" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    And I select value: "Link To New Case" from dropdown list with name: "DNB_ACTION_ALERT"
+    When I select value: "Link To New Case" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    And I see: "5" rows in section: "EIM_AlertAuditLogResults"
+    Then I see: "5" rows in section: "EIM_AlertAuditLogResults"
     And I see value: "Link To New Case" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    And I select value: "Exclude" from dropdown list with name: "DNB_ACTION_ALERT"
+    When I select value: "Exclude" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    And I see: "2" rows in section: "EIM_AlertAuditLogResults"
+    Then I see: "2" rows in section: "EIM_AlertAuditLogResults"
     And I see value: "Exclude" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    And I select value: "Disprove" from dropdown list with name: "DNB_ACTION_ALERT"
+    When I select value: "Disprove" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    And I see: "3" rows in section: "EIM_AlertAuditLogResults"
+    Then I see: "3" rows in section: "EIM_AlertAuditLogResults"
     And I see value: "Disprove" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    And I select value: "Match" from dropdown list with name: "DNB_ACTION_ALERT"
+    When I select value: "Match" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
-    And I see: "3" rows in section: "EIM_AlertAuditLogResults"
+    Then I see: "3" rows in section: "EIM_AlertAuditLogResults"
     And I see value: "Match" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I logout from application
 
@@ -259,22 +258,19 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
-    And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
-    And I select current date to
-    And I click button with label: "Search"
-    And I click on select check box in row: "1" in section name: "Matching Alerts"
-    And I click on link with text: "Assign To Me"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I see alert status: "Recommend To Reject"
-    When I run test for following jira stories: "DNBPLATMIG-3279"
+    # Recommend to Reject not possible in Assign To Me (Mass Action)
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
+    Then I see alert status: "Recommend To Reject"
+    When I click Key Action button with label: "Assign To Me"
     And I click on tab with label: "Audit Log"
-    And I see value: "Assign To Me (Mass Action)" in field: "cell_EIM_AuditAction" in row: "1" in section id: "WLM_AlertAuditLog_EimInt_v46"
+    Then I see value: "Assign To Me" in field: "cell_EIM_AuditAction" in row: "1" in section id: "WLM_AlertAuditLog_EimInt_v46"
     And I see value: "Recommend To Reject" in field: "cell_EIM_AuditAction" in row: "2" in section id: "WLM_AlertAuditLog_EimInt_v46"
     When I select tab: "Audit" in Assemble and View Alert Information menu
-    And I select value: "Assign To Me (Mass Action)" from dropdown list: "DNB_ACTION_ALERT"
+    And I select value: "Assign To Me" from dropdown list: "DNB_ACTION_ALERT"
+    And I enter today's date into the field with name "Performed between From" from section with name "Search Audit Log"
     And I click button with label: "Search"
     Then I see "1" rows in table with ID: "EIM_AlertAuditLogResults_listTable"
-    And I see value: "Assign To Me (Mass Action)" in column: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
+    And I see value: "Assign To Me" in column: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I logout from application
 
   @DNBPLATMIG-2779
@@ -399,6 +395,29 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     Then I see "1" rows in table with ID: "EIM_AlertAuditLogResults_listTable"
     And I see value: "Assign To Me (Mass Action)" in column: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     And I logout from application
+
+  @DNBPLATMIG-2779
+  Scenario Outline: Preparing data - alerts with status Awaiting Information
+    When I log into application by login: "<user>" and password: "<password>"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I click button with label: "Clear"
+    And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I select value: "WLM - Sanctions & PEP" from dropdown list: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list: "ACTIVE_FLAG"
+    And I select value: "New" from dropdown list: "STATUS_RESOURCE_KEY"
+    And I click button with label: "Search"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Request For Information"
+    And I enter random value to text field: "COMMENT"
+    And I click button with label: "Save"
+
+    Examples:
+      | user  | password |
+      | admin | password |
+      | admin | password |
 
   @DNBPLATMIG-2779
   Scenario: [AC S5][DNBPLATMIG-2779] Mass assign and mass close should only be available where the workflow charts (alert

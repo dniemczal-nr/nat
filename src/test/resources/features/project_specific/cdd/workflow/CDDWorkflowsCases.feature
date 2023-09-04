@@ -29,18 +29,18 @@ Feature: [BASE][P1] CDD Workflow
     And I enter value: "Assign to dnb_norwegian_aml_investigator" to text field: "COMMENT"
     And I click button with label: "Save"
     And I click on tab with label: "Audit Log"
-    And I see value: "Assign to dnb_norwegian_aml_investigator" in field: "cell_EIM_AuditComment" in row: "1" in section: "Audit Log"
-    And I logout from application
-    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
+    Then I see value: "Assign to dnb_norwegian_aml_investigator" in field: "cell_EIM_AuditComment" in row: "1" in section: "Audit Log"
+    When I logout from application
+    And I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
     And I click Key Action button with label: "Link To New Case"
-    Then I see value: "Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
-    And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
+    Then I see value: "Assign to dnb_norwegian_aml_investigator" in text field: "CASE_NARRATIVE"
+    When I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
     Then I see value: "Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
-    And I click icon button with hint: "Create New Case"
-    And I do not see value: "Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
-    Then I logout from application
+    When I click icon button with hint: "Create New Case"
+    Then I do not see value: "Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
+    And I logout from application
 
 #  # Known bug, will work when fixed
 #  @DNBPLATMIG-1849
@@ -117,10 +117,10 @@ Feature: [BASE][P1] CDD Workflow
     And I enter value: "Institution" to text field: "DNB_REPORTING_EXTERNAL_INST"
     And I click button with label: "Save"
     And I see following values in field
-      | VALUE       | FIELD NAME                |
-      | BA86762     | DNB_REPORTING_EMPLOYEE    |
-      | 000017      | DNB_REPORTING_BRANCH      |
-      | BRANCH 0017 | DNB_REPORTING_BRANCH_NAME |
+      | VALUE       | FIELD NAME                                           |
+      | BA86762     | pairRight fieldspan_DNB_AML_Case_ReportingEmployeeAB |
+      | 000017      | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID  |
+      | BRANCH 0017 | pairRight fieldspan_DNB_AML_Case_ReportingBranchName |
     And I clear step specific jiras
     And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
     And I logout from application
@@ -163,11 +163,9 @@ Feature: [BASE][P1] CDD Workflow
   @DNBPLATMIG-2847
   Scenario: [DNBPLATMIG-2847] Check if Case permission only is able to see the Comments from previous Investigation tab
     When I log into application by login: "user_case_all_dom" and password: "Password1"
-    And I select menu option: "Group Work->All Cases" to call screen
-    And I click button with label: "Clear"
-    And I select current date to
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
+    And I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    And I store value in field: "CASE_NAME"
+    And I go to Case with id: "[CASE_NAME]"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I do not see tab with label: "Comments from previous investigations"
+    Then I do not see tab with label: "Comments from previous investigations"
     And I logout from application

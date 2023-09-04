@@ -13,3 +13,4 @@ Feature: [AML][P1][DNBPLATMIG-2218] AML Case Workflow
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.CDD_ODD.CASE.STATUS.NORWEGIAN_UNDER_INVESTIGATION.ACTIONS"
+    And I logout from application

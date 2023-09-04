@@ -10,7 +10,8 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4330] Screen - Assign the selected aler
 
   @DNBPLATMIG-4330_1
   Scenario Outline: [AC S12] Creating alerts and case
-    When I create "AML" alert on customer with id: "<custID>"
+    When I send "1" number of messages with name: "DNBPLATMIG-4330_Cust65.xml"
+    And I create "AML" alert on customer with id: "<custID>"
     And I create "AML" alert on customer with id: "<custID>"
     And I go to Customer with id: "<custID>"
     And I click on tab with part of label: "Summary"

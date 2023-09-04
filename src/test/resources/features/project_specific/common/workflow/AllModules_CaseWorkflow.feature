@@ -128,9 +128,9 @@ Feature: [AML][P1] All modules - Case workflows
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
-    When I run test for following jira stories: "DNBPLATMIG-1577"
-    And I see column: "CDD Risk" in section: "Matching Alerts"
-    And I clear step specific jiras
+    And I run test for following jira stories: "DNBPLATMIG-1577"
+    Then I see column: "CDD Risk" in section: "Matching Alerts"
+    When I clear step specific jiras
     And I hove over element with title: "Create New Case"
     And I click on link with text: "AML - Suspicious Activity"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
@@ -140,20 +140,20 @@ Feature: [AML][P1] All modules - Case workflows
     And I click button with label: "Update Case Details"
     And I click AML Key Action button with label: "Request For Information"
     And I click button with label: "Save"
-    And I see case status: "Awaiting Information"
-    And I click AML Key Action button with label: "Information Received"
+    Then I see case status: "Awaiting Information"
+    When I click AML Key Action button with label: "Information Received"
     And I enter value: "Information Received Comment" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I see case status: "Under Investigation"
-    And I run test for following jira stories: "DNBPLATMIG-2974"
+    Then I see case status: "Under Investigation"
+    When I run test for following jira stories: "DNBPLATMIG-2974"
     And I link Case to New Customer as Main Subject with customerName: "%RUDD%"
     And I create Altinn Report with caseReasons: "FN-lister (eller tilsvarende lister)"
     And I click AML Key Action button with label: "Submit to Altinn"
     And I click button with label: "Submit"
-    And I see case status: "Pending Approval Altinn"
-    And I go to Altinn Form
-    And I see value: "FN-lister (eller andre tilsvarende lister) " in Altinn Form
-    And I clear step specific jiras
+    Then I see case status: "Pending Approval Altinn"
+    When I go to Altinn Form
+    Then I see value: "FN-lister (eller andre tilsvarende lister) " in Altinn Form
+    When I clear step specific jiras
     Then I logout from application
 
   @DNBPLATMIG-1651
@@ -163,21 +163,21 @@ Feature: [AML][P1] All modules - Case workflows
 #    Create AML - Suspicious Activity Case by toolbar button
     And I hove over element with title: "Create New Case"
     And I click on link with text: "AML - Suspicious Activity"
-    And I do not see value: "New Case" in field: "CASE_NAME"
-    And I see value: "AML - Suspicious Activity" in field: "DOMAIN_ID"
-    And I click button with label: "Cancel"
+    Then I do not see value: "New Case" in field: "CASE_NAME"
+    And I see value: "AML - Suspicious Activity" in dropdown list with name: "DOMAIN_ID"
+    When I click button with label: "Cancel"
 #    Create Transaction Filtering Case by toolbar button
     And I hove over element with title: "Create New Case"
     And I click on link with text: "WLM - Transaction Filtering"
-    And I do not see value: "New Case" in field: "CASE_NAME"
+    Then I do not see value: "New Case" in field: "CASE_NAME"
     And I see value: "WLM - Filtering Transactions" in field: "DOMAIN_ID"
-    And I click button with label: "Cancel"
+    When I click button with label: "Cancel"
 #    Create WLM Case by toolbar button
     And I hove over element with title: "Create New Case"
     And I click on link with text: "WLM"
-    And I do not see value: "New Case" in field: "CASE_NAME"
+    Then I do not see value: "New Case" in field: "CASE_NAME"
     And I see value: "WLM" in field: "DOMAIN_ID"
-    Then I logout from application
+    And I logout from application
 
 
   @DNBPLATMIG-2102

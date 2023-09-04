@@ -76,6 +76,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I log into application by login: "test_nor_oddcasereadonly" and password: "Password1"
     And I go to Case with id: "[CASE_NAME]"
     And I clear step specific jiras
+    And I logout from application
 
   @DNBPLATMIG-1077
   @DNBPLATMIG-2335
@@ -234,6 +235,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
     And I link to new Case with organization unit: "Norway Eiendom"
     Then I see value: "MAZUTI, ABDELGHANI" in field: "pairRight fieldspan_DNB_AML__CaseName "
+    And I logout from application
 
     Examples:
       | custName        | caseName         |

@@ -108,6 +108,7 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
       | Enter Post Submission Data | cell_EIM_AuditLog_Action   | 1          | Audit Log    |
       | Altinn Accepted            | cell_EIM_AuditLog_ToStatus | 1          | Audit Log    |
     And I see part of value: "[ACTION_DATE_CASE_TO]" in field: "cell_DNB_AuditLogCase_Date" in row: "1" in section: "Audit Log"
+    And I logout from application
 
   @DNBPLATMIG-1038
   Scenario Outline: [DNBPLATMIG-1038] Altinn case must go to Altinn Review status from Feedback from Submission Failed status
@@ -137,6 +138,7 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I wait, refresh and check status with name: "Altinn Accepted"
     And I go to Altinn Form
     Then I see value: "Annet Destinasjon Dokumentasjon " in Altinn Form
+    And I logout from application
 
     Examples:
       | custID      |

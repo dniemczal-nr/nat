@@ -16,13 +16,8 @@ Feature: [BAU][P2][DNBES-18] Case Prefill Employee
     Then I am on login page
     When I log into application by login: "ab789" and password: "Password1"
     And I create new Alert with alertDescription: "Test", type: "AML - Suspicious Activity", organizationUnit: "Denmark LC", score: "99"
-    Then I see value: "AB 123" in field: "ASSIGNED_TO"
+    Then I see value: "AB 123" in field: "pairRight fieldspan_AML__AssignedTo"
     And I click Key Action button with label: "Link To New Case"
-    Then I see value: "AB 123" in field: "ASSIGNED_TO"
-    And I enter value: "TestD" to text field: "CASE_NARRATIVE"
+    Then I see value: "AB 123" in field: "pairRight fieldspan_AML__AssignedTo"
+    When I enter value: "TestD" to text field: "CASE_NARRATIVE"
     And I click button with label: "Cancel"
-#    And I click button with label: "Save"
-#    Then I see value: "AD 123" in field: "ASSIGNED_TO"
-    And I logout from application
-    Then I am on login page
-

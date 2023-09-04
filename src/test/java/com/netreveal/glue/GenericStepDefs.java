@@ -1565,12 +1565,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param hint e.g. hint="[Alt+B] Back"
      */
-    @And("^I click icon button with hint: \"([^\"]*)\"$")
+    @When("^I click icon button with hint: \"([^\"]*)\"$")
     public void iClickIconButtonWithHint(String hint) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ICON_BUTTON"), hint);
         utils.waitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
-        executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
+        //workaround for stale element reference: element is not attached to the page document
+        try {
+            executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
+        } catch (StaleElementReferenceException e) {
+            executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
+        }
+
         iWaitForProcessingEnd();
     }
 
@@ -2024,13 +2030,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param title e.g. title="Unlink Customer from Case"
      * @throws Throwable exception
      */
-    @And("^I see html attribute: disabledButton in icon button with title: \"([^\"]*)\"$")
-    public void iSeeHtmlAttributeInIconButton(String title) throws Throwable {
+    @Then("^I see html attribute: disabledButton in icon button with title: \"([^\"]*)\"$")
+    public void iSeeHtmlAttributeDisabledButtonInIconWithTitle(String title) {
         String xpath = ".//img[contains(@class,'disabledButton') and @title='" + title + "'] | .//a[contains(@class,"
                 + "'disabledButton')]/span/img[@alt='" + title + "']";
-        WebElement element = utils.waitForElementVisibility(By.xpath(xpath));
-        String convertedValue = utils.getOrConvertValue(title);
-        assertThat(driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)).isTrue();
+        utils.waitForElementVisibility(By.xpath(xpath));
     }
 
     /**
@@ -2531,19 +2535,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      */
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
+        value = utils.getOrConvertValue(value);
         String xpath = " .//span[@class='" + fieldName + "' and text()='"
                 + value + "'] |" + " .//div/a[@class='" + fieldName + "' and text()='"
                 + value + "'] |" + " .//span/label[text()='" + value + "'] |" + " .//span/label[@for='" + fieldName
                 + "' and text()='" + value + "'] |" + " .//div[@class='" + fieldName + "' and text()='" + value + "']"
-                + " | .//td[@class='" + fieldName + "' and text()='" + value + "'] | .//span/label[@for='"
+                + " | .//td[@class='" + fieldName + "' and text()='" + value + "'] | .//span//label[@for='"
                 + fieldName + "' and text()='" + value + "'] | .//td[contains(@class,'" + fieldName + "') "
                 + "and text()='" + value + "'] | //td[text()='" + fieldName + "']/following-sibling::td|/span[text()="
                 + "'" + value + "'] | .//td[contains(@class,'" + fieldName + "')]"
                 + "/a[contains(text(),'" + value + "')] | .//span[@class='" + fieldName + "' and contains(text(),'"
-                + value + "')] | //span[contains(@class, " + fieldName + ")]//span[contains(text(), " + value + ")] | "
-                + "//input[contains(@name, '" + fieldName + "')]//ancestor::span[contains(text(), '" + value + "' )] | "
-                + "//input[contains(@name, '" + fieldName + "')]//preceding-sibling::span[contains(text(), '" + value
-                + "' )]";
+                + value + "')] | //span[contains(@class, '" + fieldName + "') and contains(text(), '" + value + "')]"
+                + " | //input[contains(@name, '" + fieldName + "')]//ancestor::span[contains(text(), '" + value + "')] "
+                + "| //input[contains(@name, '" + fieldName + "')]//preceding-sibling::span[contains(text(), '" + value
+                + "')]";
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }

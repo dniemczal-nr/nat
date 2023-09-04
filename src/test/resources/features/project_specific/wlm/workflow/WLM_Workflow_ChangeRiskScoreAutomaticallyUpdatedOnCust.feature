@@ -15,7 +15,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
     When I go to Customer with id: "<custID>"
     And I click on tab with label: "Alerts"
     And I click on tab with part of label: "Open WLM Alerts"
-    And I click on link with text: "Assign To Me"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Open WLM Alerts"
+    And I click WLM Key Action button with label: "Assign To Me"
     And I logout from application
 
     Examples:

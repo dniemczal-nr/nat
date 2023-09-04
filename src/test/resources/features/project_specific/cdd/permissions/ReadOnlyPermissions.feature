@@ -11,19 +11,18 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
   Scenario: [DNBPLATMIG-1995] ODD ReadOnly
     When I log into application by login: "testuser_oddreadonly" and password: "Password1"
     Then I see menu option: "Logout"
-    Then I see menu option: "Group Work->All Alerts"
-    Then I see menu option: "Group Work->All Minor Groups"
-    Then I see menu option: "Back Office->Subjects->Customers"
-    Then I see menu option: "Back Office->Subjects->Associated Parties"
-    Then I see menu option: "Back Office->Subjects->Counterparties"
-    Then I see menu option: "Back Office->Accounts"
-    Then I see menu option: "Back Office->Transactions"
-    Then I see menu option: "Back Office->Cards"
-    Then I see menu option: "Back Office->Events"
-    Then I see menu option: "Back Office->Search Customer Score"
-    Then I see menu option: "Help->About"
+    And I see menu option: "Group Work->All Alerts"
+    And I see menu option: "Group Work->All Minor Groups"
+    And I see menu option: "Back Office->Subjects->Customers"
+    And I see menu option: "Back Office->Subjects->Associated Parties"
+    And I see menu option: "Back Office->Subjects->Counterparties"
+    And I see menu option: "Back Office->Accounts"
+    And I see menu option: "Back Office->Transactions"
+    And I see menu option: "Back Office->Cards"
+    And I see menu option: "Back Office->Events"
+    And I see menu option: "Back Office->Search Customer Score"
+    And I see menu option: "Help->About"
     And I select menu option: "Logout" to call screen
-    And I logout from application
 
   @DNBPLATMIG-1995
     @DNBPLATMIG-2038
@@ -145,7 +144,6 @@ Feature: [BASE][P1]  ODD/CDD Alert Read Only
     And I select menu option: "<menuOption>" to call screen
     And I do not see icon button with hint: "<iconBtn1>"
     And I do not see icon button with hint: "<iconBtn2>"
-    Then I am on login page
 
     Examples:
       | user                      | password  | menuOption                       | iconBtn1                                         | iconBtn2                                |
