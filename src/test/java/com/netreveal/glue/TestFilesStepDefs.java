@@ -12,7 +12,6 @@ import io.cucumber.java.en.When;
 import java.io.File;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
@@ -104,7 +103,7 @@ public class TestFilesStepDefs {
         String rememberedFileName = utils.getVariable("newTestFileName");
         String content = "";
         if (scenarioDataContainer.getValue("customersFilePutWithSuccess").equals("true")) {
-            List<String> subjectsIdsList = testDataHandler.getListOfCustomersIdsFromCustomerFile(rememberedFileName);
+            List<String> subjectsIdsList = testDataHandler.getListOfCustomersIdsFromCustomersFile(rememberedFileName);
             content = utils.getListAsSingleMultilineValue(subjectsIdsList);
         }
         testDataHandler.mergeExistingFileWithNewContent(Config.getCustomerTestFilesPath(),
@@ -133,9 +132,9 @@ public class TestFilesStepDefs {
                     utils.getVariable("newTestFileName")).getPath();
             remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
-            String today = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
+            String now = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
             testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
-                    "lastCustomersPutDate.txt", today);
+                    "lastCustomersPutDate.txt", now);
             scenarioDataContainer.putValue("customersFilePutWithSuccess", "true");
         } else {
             scenarioDataContainer.putValue("customersFilePutWithSuccess", "false");
@@ -292,9 +291,7 @@ public class TestFilesStepDefs {
     @When("I get and store Batchwatch CUSTOMERS data from file {string}")
     public void iGetAndStoreBatchwatchCustomersDataFromFile(String fileName) {
         TestDataHandler testDataHandler = TestDataHandler.getInstance();
-        Map<String, Map<String, String>> fileData = testDataHandler.readTestFileWithFirstRowAsHeader(
-                Config.getCustomerTestFilesPath(), fileName, ",", "subject_id");
-        scenarioDataContainer.putMapOfMaps("batchwatchFileData", fileData);
+        testDataHandler.getAndStoreBatchwatchFileData(fileName);
     }
 
     @When("I get and store as list rows of {string} file from local {string} test files directory")

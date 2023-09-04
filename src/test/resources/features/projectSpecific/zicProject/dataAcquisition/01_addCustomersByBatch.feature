@@ -14,8 +14,8 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I run an sql script to change some flags for the purposes of batch processing
     Then I assert that zurich OrgUnit flags are properly changed in DB
 
-    When I create test file "lastCustomersPutDate.txt" with content "1999-09-09 00:00" in CUSTOMERS test files directory
-    And I create test file "subjectsIdsAlreadyEnteredByBatch.txt" with content "" in CUSTOMERS test files directory
+    When I create test file "lastCustomersPutDate.txt" with content "1999-09-09 00:00" in "CUSTOMERS" test files directory
+    And I create test file "subjectsIdsAlreadyEnteredByBatch.txt" with content "" in "CUSTOMERS" test files directory
     And I put file "subjectsIdsAlreadyEnteredByBatch.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder if it does not exist there
     And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder if it does not exist there
     And I get file "subjectsIdsAlreadyEnteredByBatch.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
