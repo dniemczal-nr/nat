@@ -2550,4 +2550,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
     }
+
+    @When("I clear and enter value with title: \"(.*)\"$")
+    public void iClearAndEnterWithValue(String alertid) throws Throwable {
+        By elementXpath = By.xpath("//input[@title='High Priority']");
+        waits.waitForElementVisibility(elementXpath);
+        driver.findElement(elementXpath).click();
+        String all = Keys.chord(Keys.CONTROL, "a");
+        driver.findElement(elementXpath).sendKeys(all);
+        driver.findElement(elementXpath).clear();
+        driver.findElement(elementXpath).sendKeys(alertid);
+        iWaitForProcessingEnd();
+    }
 }
