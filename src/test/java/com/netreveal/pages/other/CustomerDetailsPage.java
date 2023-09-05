@@ -561,6 +561,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForProcessingToFinish(processingTable);
         alertIdValue.click();
         alertIdValue.clear();
+        alertDescriptionValue.click();
+        alertDescriptionValue.clear();
         String alertId = scenarioDataContainer.getValue("alertId");
         alertIdValue.sendKeys(alertId);
         waits.waitForProcessingToFinish(processingTable);
