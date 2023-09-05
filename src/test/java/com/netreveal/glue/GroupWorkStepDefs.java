@@ -2284,6 +2284,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.addCommentSaveAndStayOnTheAlert();
     }
 
+    @When("I add and save comment and additional comment on the Reason and Comment page staying on the current Alert")
+    public void iAddAndSaveCommentAndAdditionalCommentOnTheReasonAndCommentPageStayingOnTheCurrentAlert() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.addTwoCommentsSaveAndStayOnTheAlert();
+    }
+
     @When("I select the first not locked CDD Alert on the All Alerts Page")
     public void iSelectTheFirstNotLockedCDDAlertOnTheAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
