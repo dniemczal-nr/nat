@@ -4,7 +4,6 @@
 @NetRevealSanity
 @IspSanity
 @IspWorkflow
-@IspDebugKD
 
 Feature: ODD Workflow Sanity
 
