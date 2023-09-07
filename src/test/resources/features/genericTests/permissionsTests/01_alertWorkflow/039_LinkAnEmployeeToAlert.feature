@@ -6,7 +6,7 @@
 @OOTB_EIM
 @GEN_039_LinkEmployeeToAlert
 @ignore
-@WIP
+
 Feature: Permissions - 039 - Alert - Link Employee To Alert
 
   Background:
