@@ -53,6 +53,7 @@ Feature: Project Specific - 311 - 'Refer' Key action moved WLM Alert from Reopen
     And I select today date for field: "LATEST_ACTION_TIMESTAMP_FROM"
     And I click element by id: "Search"
     And I select the first available alert on All Alerts Page
+    And I hove over element with title: "WLM__uAlertAssign_EimInt"
     And I click element by id: "WLM__uCloseAlert(Referred)_EimInt"
     And I enter value: "test" to text field with Id: "WLM__ReasonCommentFlags__EIM_Comment"
     And I click element by text: "On Other Watch List"
