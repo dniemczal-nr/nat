@@ -5,6 +5,7 @@ import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
 import com.util.Config;
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.testng.Assert;
 
@@ -28,7 +29,7 @@ public class SshStepDefs {
      * It sends ssh command to certain host
      *
      * @param command e.g. testdata >> test.txt
-     * @throws Throwable exception
+     * @throws Throwable   exception
      * @throws IOException exception
      */
     @Given("^I send ssh command: \"([^\"]*)\"$")
@@ -40,7 +41,7 @@ public class SshStepDefs {
      * It sends ssh command to certain host and stores response as
      *
      * @param command e.g. /opt/mqm/samp/bin/amqsget  DNB_QA_UI.RESPONSEQUEUEKVH DNB_QA_QMGR|grep '^message <'|wc -l"
-     * @throws Throwable exception
+     * @throws Throwable   exception
      * @throws IOException exception
      */
     @Given("^I send ssh command: \"([^\"]*)\" and store response as: \"([^\"]*)\"$")
@@ -53,7 +54,7 @@ public class SshStepDefs {
      * It checks MQ messages queue, saves messages amount under queue name and clears queue.
      *
      * @param queueName e.g. RESPONSEQUEUEKVH
-     * @throws Throwable exception
+     * @throws Throwable   exception
      * @throws IOException exception
      */
     @Given("^I check MQ queue: \"([^\"]*)\" and store messages amount as queue name")
@@ -69,7 +70,7 @@ public class SshStepDefs {
      * would be different then declared.
      *
      * @param queueName e.g. RESPONSEQUEUEKVH
-     * @throws Throwable exception
+     * @throws Throwable   exception
      * @throws IOException exception
      */
     @Given("^I check MQ queue: \"([^\"]*)\" and check if messages amount equal: \"([^\"]*)\"")
@@ -86,7 +87,7 @@ public class SshStepDefs {
      * would be different then declared.
      *
      * @param queueName e.g. RESPONSEQUEUEKVH
-     * @throws Throwable exception
+     * @throws Throwable   exception
      * @throws IOException exception
      */
     @Given("^I clear MQ queue: \"([^\"]*)\"")
@@ -105,5 +106,27 @@ public class SshStepDefs {
                 + "=$(date -d \"@$next_timestamp\" +%Y%m%d)\necho \"$next_date\" > \"$filename\"";
         System.out.println(command);
         remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+    }
+
+    @When("^I trigger BFD extraction for orgunit: \"([^\"]*)\"$")
+    public void iTriggerBfdExtractionForOrgunit(String orgunit) {
+        String command = "cd ../../opt/netreveal_batch/data/sa_tagging/waiting\n"
+                + "current_timestamp=$(date +'%Y%m%d%H%M%S')\n"
+                + "filename=\"tagging_eod_" + orgunit + ".txt\"\n"
+                + "echo \"$current_timestamp\" > \"$filename\"\n"
+                + "echo \"Timestamp written\"\n";
+        String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+        System.out.println(response);
+    }
+
+    @Then("^I assert that that there are no failed expots for tested \"([^\"]*)\"$")
+    public void iAssertThatThatThereAreNoFailedExpotsForTested(String orgunit) {
+        String command = "search_dir=\"/opt/netreveal_batch/data/bd_extract/" + orgunit + "\"\n"
+                + "count=$(find \"$search_dir\" -type f -name \"*.status\" -exec grep -q \"FAILED\" {"
+                + "} \\; -print | wc -l)\n"
+                + "echo $count\n";
+        String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
+        System.out.println(response);
+        Assert.assertTrue(response.trim().equalsIgnoreCase("0"));
     }
 }

@@ -802,6 +802,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//textarea[contains(@id, 'EIM_Comment')]")
     private WebElement eimCommentField;
 
+    @FindBy(xpath = "//textarea[contains(@id, 'EIM_AdditionalComment')]")
+    private WebElement eimSecondCommentField;
+
     @FindBy(xpath = "//input[contains(@id, 'AlertDueDate')]")
     private WebElement cddDueDateField;
 
@@ -2794,6 +2797,15 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         universalSaveButton.click();
     }
 
+    public void addTwoCommentsSaveAndStayOnTheAlert() {
+        waits.waitForElementToBeClickableAndClick(eimCommentField);
+        eimCommentField.clear();
+        eimCommentField.sendKeys("Autotest Comment");
+        eimSecondCommentField.clear();
+        eimSecondCommentField.sendKeys("Autotest second comment");
+        waits.waitForElementToBeClickableAndClick(stayOnThisAlertCheckbox);
+        universalSaveButton.click();
+    }
 
     public void assignUserMassActionCDD(String user) {
         String universalComment = "Test Auto Comment";
