@@ -1155,7 +1155,6 @@ public class GroupWorkStepDefs {
     public void iUnlinkFirstAvailableRecordOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.unlinkFirstAvailableRecord();
-        alertDetailsManualPage.clickSave();
     }
 
     @Then("^I assert that remembered Account is not present in Accounts Tab on Alert Details Page$")
