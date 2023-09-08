@@ -110,12 +110,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//select[contains(@name,'CUSTOMER_CATEGORY_CODE')]")
     private WebElement customerCategorySelect;
 
-    public CustomersPage findCustomerById(String customerId) {
+    public void findCustomerById(String customerId) {
         waits.waitForElementVisibility(customerIdField);
         customerIdField.clear();
         customerIdField.sendKeys(customerId);
         searchButton.click();
-        return this;
     }
 
     public void findCustomerByIdAndType(String customerId, String customerType, String customerCategoryType) {

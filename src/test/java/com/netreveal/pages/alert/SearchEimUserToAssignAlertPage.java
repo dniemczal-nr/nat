@@ -18,7 +18,6 @@ public class SearchEimUserToAssignAlertPage extends CommonNetRevealPage<SearchEi
     @FindBy(xpath = "//input[contains(@id,'userName')]")
     private WebElement groupNameTextField;
 
-
     public void chooseUserGroup(String userGroup) {
         String group = "%" + userGroup + "%";
         groupNameTextField.sendKeys(group);
