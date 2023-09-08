@@ -55,14 +55,14 @@ Feature: Project Specific - 207 - 2-eye and 4-eye review must be undertaken by d
     And I open menu item: "My Work->My Alerts->My Active Alerts"
     And I enter value: "07/11/2012" to text field with ValueName: "CREATION_TIMESTAMP_FROM"
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I clear field in my alert with id: "WLM_MyAlertsSearch_Status_tokenised_dropdown_WLM_MyAlertsSearch_select_tokenised_chosen"
+    #And I clear field in my alert with id: "WLM_MyAlertsSearch_Status_tokenised_dropdown_WLM_MyAlertsSearch_select_tokenised_chosen"
     And I select value: "Suspected" from multi-choice dropdown list with name: "STATUS_ID"
     And I click element by id: "Search"
     And I select multiple available checkbox on all Alerts Page
     And I hove over element with title: "Key Actions"
     And I click element by text: "Sanctions & PEP"
     And I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
-    And I select value: "Match Disproved and Excluded" from dropdown list with name: "REASON_CODE"
+    And I select value: "Matches Disproved" from dropdown list with name: "REASON_CODE"
     And I click element by id: "WLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
     When I am on Main Menu
@@ -70,14 +70,14 @@ Feature: Project Specific - 207 - 2-eye and 4-eye review must be undertaken by d
     And I enter value: "System User" to text field with ValueName: "ASSIGNED_BY"
     And I enter value: "07/11/2012" to text field with ValueName: "CREATION_TIMESTAMP_FROM"
     And I select value: "Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I clear field in my alert with id: "WLM_MyAlertsSearch_Status_tokenised_dropdown_WLM_MyAlertsSearch_select_tokenised_chosen"
+    #And I clear field in my alert with id: "WLM_MyAlertsSearch_Status_tokenised_dropdown_WLM_MyAlertsSearch_select_tokenised_chosen"
     And I select value: "Referred" from multi-choice dropdown list with name: "STATUS_ID"
     And I click element by id: "Search"
     And I select multiple available checkbox on all Alerts Page
     And I hove over element with title: "Key Actions"
     And I click element by text: "Sanctions & PEP"
     And I select value: "Disprove" from dropdown list with name: "ACTION_CODE"
-    And I select value: "Match Disproved and Excluded" from dropdown list with name: "REASON_CODE"
+    And I select value: "Matches Disproved" from dropdown list with name: "REASON_CODE"
     And I click element by id: "WLM_MassActionWorkflowBatch_PopupWLM_SaveMassAction10"
     Then I see notification text: "You cannot perform this action" in: "ab-notification warning"
 
