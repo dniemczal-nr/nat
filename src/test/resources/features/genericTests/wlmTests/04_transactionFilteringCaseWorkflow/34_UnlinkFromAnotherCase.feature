@@ -24,7 +24,7 @@ Feature: WLM - TF - 034 - Case - Unlink Case from Another Case
     And I navigate to "Entities" tab on Case Details Page
     And I navigate to "Related Cases" Tab in Entities Tab on Case Details Page
     And I link another Case to current Case in Related Cases tab on Case Details Page
-    And I unlink first Entity on Case Details Page
+    And I unlink all listed entities from Case on Case Details Page
     Then I assert that remembered Linked Case is not present on Case Details Page
 
     Examples:
