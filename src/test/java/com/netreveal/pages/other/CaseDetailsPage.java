@@ -1620,7 +1620,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             waits.waitForElementVisibility(descriptionField);
             String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
             descriptionField.sendKeys(uniqueText);
-            scenarioDataContainer.putValue("sampleText", uniqueText);
+            scenarioDataContainer.putValue("taskDescription", uniqueText);
             waits.waitForElementVisibility(taskDueDateTime);
             taskDueDateTime.sendKeys(utils.getSampleDate());
             waits.waitForElementToBeClickableAndClick(saveButton);
