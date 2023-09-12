@@ -1544,10 +1544,11 @@ public class TestDataHandler {
 
             for (int i = 0; i < listOfIdsToVerify.size(); i++) {
                 String subjectIdForPotentialUpdate = listOfIdsToVerify.get(i);
-
-                while (alreadyUsedIds.contains(subjectIdForPotentialUpdate)) {
+                String currentLetterFromId = String.valueOf(subjectIdForPotentialUpdate.charAt(3));
+                while (alreadyUsedIds.contains(subjectIdForPotentialUpdate) || currentLetterFromId.equals("A")) {
                     subjectIdForPotentialUpdate = changeSomeCharsInSubjectIdToMakeItDifferent(
                             subjectIdForPotentialUpdate, "[M-Z]");
+                    currentLetterFromId = String.valueOf(subjectIdForPotentialUpdate.charAt(3));
                 }
 
                 LinkedHashMap<String, String> singleRow = getRowFromTestFile(i, EntityType.CUSTOMER,
