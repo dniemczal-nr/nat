@@ -26,8 +26,8 @@ Feature: Permissions - 144 - Case - Change relationship type of Customer to Case
 
     Examples:
       | user                 | status              | type                      |
-      | admin                |                     |                           |
+      | admin                | Under Investigation |                           |
       | test-wlminvestigator | Under Investigation |                           |
-      | test-wlmsupervisor   |                     |                           |
-      | test-cddinvestigator |                     |                           |
-      | test-cddsupervisor   |                     |                           |
+      | test-wlmsupervisor   | Under Investigation |                           |
+      | test-cddinvestigator | Under Investigation |                           |
+      | test-cddsupervisor   | Under Investigation |                           |

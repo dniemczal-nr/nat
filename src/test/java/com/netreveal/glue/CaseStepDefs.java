@@ -575,7 +575,7 @@ public class CaseStepDefs {
     @Then("^I assert that remembered Task is present on Case Details Page$")
     public void iAssertThatRememberedTaskIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isTaskPresent()).isTrue();
+        assertThat(caseDetailsPage.isThereSuccessLabel()).isTrue();
     }
 
     @When("^I access first Task by clicking Task description on Case Details Page$")

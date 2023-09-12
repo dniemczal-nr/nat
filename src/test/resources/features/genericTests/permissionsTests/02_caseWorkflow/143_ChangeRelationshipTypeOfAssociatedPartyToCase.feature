@@ -25,8 +25,8 @@ Feature: Permissions - 143 - Case - Change relationship type of Associated Party
 
     Examples:
       | user                 | status              | type                      |
-      | admin                |                     |                           |
+      | admin                | Under Investigation |                           |
       | test-wlminvestigator | Under Investigation |                           |
-      | test-wlmsupervisor   |                     |                           |
-      | test-cddinvestigator |                     |                           |
-      | test-cddsupervisor   |                     |                           |
+      | test-wlmsupervisor   | Under Investigation |                           |
+      | test-cddinvestigator | Under Investigation |                           |
+      | test-cddsupervisor   | Under Investigation |                           |

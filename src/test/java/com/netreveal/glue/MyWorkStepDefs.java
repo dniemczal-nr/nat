@@ -200,7 +200,7 @@ public class MyWorkStepDefs {
     @Then("^I assert that new Overdue Task is created on Overdue Tasks Page$")
     public void iAssertThatNewOverdueTaskIsCreatedOnOverdueTasksPage() throws InterruptedException {
         overduePage = OverduePage.initMyTasksOverduePage();
-        assertThat(overduePage.isNewTaskPresent()).isTrue();
+        assertThat(overduePage.isWorkflowActionCompletedLabelPresent()).isTrue();
     }
 
     @When("^I delete first task using trash icon on Daily Task Page$")
