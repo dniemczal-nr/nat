@@ -6,7 +6,7 @@
 Feature: BFD triggering for different orgunits
 
   Background:
-    And I set connection with BATCH server
+    When I set connection with BATCH server
     And I set SFTP Channel connection with BATCH server
 
   Scenario Outline: NetReveal BFD trigger and status check
