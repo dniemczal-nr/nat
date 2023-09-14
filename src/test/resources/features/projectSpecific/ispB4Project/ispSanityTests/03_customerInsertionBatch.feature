@@ -5,7 +5,6 @@
 @IspSanity
 @IspBatch
 
-
 Feature: Put data to be processed by BatchBridge Data Acquisition
 
   Background:
