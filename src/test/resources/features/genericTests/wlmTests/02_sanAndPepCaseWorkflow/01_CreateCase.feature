@@ -16,11 +16,11 @@ Feature: WLM - S&P - 001 - Case - Create Case
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create WLM case with following data and save:
-      | field             | value                 |
-      | Name              | Create WLM Case Test  |
-      | Description       | Create Case WLM |
-      | Type/Sub-Type     | WLM                   |
-      | Organization Unit | Group                 |
+      | field             | value                |
+      | Name              | Create WLM Case Test |
+      | Description       | Create Case WLM      |
+      | Type/Sub-Type     | WLM                  |
+      | Organization Unit | Group                |
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation" on Case Details Page
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
@@ -35,11 +35,11 @@ Feature: WLM - S&P - 001 - Case - Create Case
     And I open menu item: "My Work->My Cases->My Active Cases"
     And I click create case button on My Cases page
     And I create WLM case with following data and save:
-      | field             | value                 |
-      | Name              | Create WLM Case Test  |
-      | Description       | Create Case WLM |
-      | Type/Sub-Type     | WLM                   |
-      | Organization Unit | Group                 |
+      | field             | value                |
+      | Name              | Create WLM Case Test |
+      | Description       | Create Case WLM      |
+      | Type/Sub-Type     | WLM                  |
+      | Organization Unit | Group                |
     Then I see successfully created Case on case Details Page
     And I assert that Case status is "Under Investigation" on Case Details Page
     And I assert that WLM Case Reason value is: "Further Investigation on Case"
