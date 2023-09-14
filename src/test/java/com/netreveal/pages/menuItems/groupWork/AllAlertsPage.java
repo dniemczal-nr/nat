@@ -179,7 +179,8 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//input[contains(@id,'interactiveListTable_EIM_RcaFlag')]")
     private WebElement rcaFilterCell;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]])[1]/label")
+    @FindBy(xpath = "(//td[contains(@class,'check')][input[contains(@type,'checkbox')]]"
+            + "[not(following-sibling::td[@class=' ROW_LOCK']/img)])[1]")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//label[contains(@for, 'checkedRow')][1]")

@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -28,6 +29,9 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
     private WebElement descriptionField;
+
+    @FindBy(xpath = "//input[contains(@id,'AlertShortDescription')]")
+    private WebElement transactionAlertDescriptionField;
 
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
@@ -118,6 +122,9 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
+        transactionAlertDescriptionField.sendKeys(scenarioDataContainer.getValue("sampleText")
+                + Keys.ENTER);
+        waits.waitForElementVisibility(By.xpath(path));
         return utils.isElementPresent(By.xpath(path));
     }
 

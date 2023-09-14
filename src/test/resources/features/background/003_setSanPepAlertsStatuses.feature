@@ -43,6 +43,14 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
 
   @AlertDisproved
   Scenario Outline: Switching San & PEP Alert from Status "New" to "Disproved"
@@ -68,6 +76,14 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
 
     Examples:
       | source        |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
@@ -104,6 +120,10 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
 
   @AlertAwaitingInformation
   Scenario Outline: Switching San & PEP Alert from Status "Referred" to "Awaiting Information"
@@ -128,6 +148,10 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
 
     Examples:
       | source        |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
@@ -162,6 +186,14 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
 
   @AlertConfirmed
   Scenario Outline: Switching San & PEP Alert from Status "Suspected" to "Confirmed"
@@ -188,6 +220,10 @@ Feature: Workflow Actions to move San & PEP alerts into required status in QA
 
     Examples:
       | source        |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
+      | Single Lookup |
       | Single Lookup |
       | Single Lookup |
       | Single Lookup |
