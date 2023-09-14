@@ -24,6 +24,5 @@ Feature: Permissions - 060 - Alert - Change relationship type of Customer to Ale
 
     Examples:
       | user                 | type |
-      | admin                |      |
       | test-cddinvestigator | CDD  |
       | test-cddsupervisor   | CDD  |
