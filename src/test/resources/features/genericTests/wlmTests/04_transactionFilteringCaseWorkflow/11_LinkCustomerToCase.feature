@@ -23,8 +23,14 @@ Feature: WLM - TF - 011 - Case - Link Customer to Current Case
       | Status        | Under Investigation   |
     And I select the first available case on All Cases Page
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
-    And I link Customer to current Case in Customers tab on Case Details Page
-    Then I assert that remembered Customer is present on Case Details Page
+    And I link Customer to current Case in Customers tab and store its ID on Case Details Page
+    And I apply the following filters in Customers view on Case Details Page:
+      | field      | value                |
+      | customerId | rememberedCustomerId |
+    Then I assert that remembered Customer Id is present on Case Details Page
+    When I unlink all listed entities from Case on Case Details Page
+    And I link Customer with remembered customerId to current Case in Customers tab on Case Details Page
+    Then I assert that remembered Customer Id is present on Case Details Page
 
     Examples:
       | user  |
