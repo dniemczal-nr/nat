@@ -12,6 +12,7 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebElement;
+import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -46,6 +47,9 @@ public class Utils extends BasePage<Utils> {
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
     private Properties locatorProperties = new Properties();
     private Properties configurationProperties = new Properties();
+
+    @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
+    protected WebElement processingTable;
 
     public Utils() {
         String appVersion = System.getProperty("appVersion");
@@ -466,6 +470,10 @@ public class Utils extends BasePage<Utils> {
     public void clickElementUntilIsPresented(WebElement webElement, WebElement loopStopIndicator) {
         while (isElementPresent(webElement) && !isElementPresent(loopStopIndicator)) {
             waits.waitForElementToBeClickableAndClick(webElement);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+        if (isElementPresent(loopStopIndicator)) {
+            throw new RuntimeException("The loop was unexpectedly stopped");
         }
     }
 

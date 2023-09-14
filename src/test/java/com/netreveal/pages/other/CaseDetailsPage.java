@@ -247,7 +247,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     private WebElement typeSubTypeDropdownOptionToSelectAmlSa;
 
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[1]")
-    private WebElement firstAvailableToSelectCustomer;
+    private WebElement firstAvailableToSelectCustomerName;
+
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')])[1]")
+    private WebElement firstAvailableToSelectCustomerId;
 
     @FindBy(xpath = "(//tr[contains(@role,'row')][contains(@class,'odd')])[1]")
     private WebElement firstEntitiesRow;
@@ -420,6 +423,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     @FindBy(xpath = "(//td[contains(@class,'LINK_CODE')])[1]")
     private WebElement firstLinkedType;
 
+    @FindBy(xpath = "//td[contains(@class,'CODE')]/a[contains(@id,'LinkedAs')]")
+    private WebElement firstLinkedTypeIcon;
+
     @FindBy(xpath = "(//a[contains(@id,'Link')]/img[contains(@alt,'Linked As')])[1]")
     private WebElement firstLinkedTypeCloud;
 
@@ -523,6 +529,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//a[contains(@class,'disabled')]//span[contains(text(),'Next Page')]")
     private WebElement disabledNextPageButton;
+
+    @FindBy(xpath = "//td[contains(@class, 'filterCell')]//input[contains(@title,'ID')]")
+    private WebElement idFilterOfCustomersView;
 
     public boolean verifyCaseCreatedSuccessfully() {
         String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
@@ -946,13 +955,18 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void getFirstAvailableCustomerName() {
-        String firstCustomerName = firstAvailableToSelectCustomer.getText();
+        String firstCustomerName = firstAvailableToSelectCustomerName.getText();
         String customerName = firstCustomerName.substring(7);
         scenarioDataContainer.putValue("customerName", customerName);
     }
 
+    public void getFirstAvailableCustomerId() {
+        String firstCustomerId = firstAvailableToSelectCustomerId.getText();
+        scenarioDataContainer.putValue("customerId", firstCustomerId);
+    }
+
     public void selectFirstAvailableCustomer() {
-        waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+        waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomerName);
     }
 
     public boolean isRememberedCustomerPresent() {
@@ -963,6 +977,18 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             String path = "//td[contains(@class,'CUSTOMER_NAME')]/a[contains(text(),'"
                     + scenarioDataContainer.getValue("customerName") + "')]";
             waits.waitForElementVisibility(firstEntitiesRow);
+            return utils.isElementPresent(By.xpath(path));
+        }
+    }
+
+    public boolean isRememberedCustomerIdPresent() {
+        waits.waitForElementVisibility(customersSection);
+        if (utils.isElementPresent(noRecordsFoundLabel)) {
+            return false;
+        } else {
+            String path = "//td[contains(@class,'CUSTOMER_SOURCE_REF_ID') and contains(text(),'"
+                    + scenarioDataContainer.getValue("customerId") + "')]";
+            waits.waitForProcessingToFinish(processingTable);
             return utils.isElementPresent(By.xpath(path));
         }
     }
@@ -1176,7 +1202,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public void selectAnotherCaseThanRememberedOneAndSaveItsName() {
         waits.waitForProcessingToFinish(processingTable);
         By caseNameToAvoidXpath = By.xpath("(//td[contains(@class,'SELECT_CASE')]/a[not(contains(@title,'"
-                 + scenarioDataContainer.getValue("caseName") + "'))])[1]");
+                + scenarioDataContainer.getValue("caseName") + "'))])[1]");
         String newCaseName = driver.findElement(caseNameToAvoidXpath).getText();
         scenarioDataContainer.putValue("caseName", newCaseName);
         waits.waitForElementToBeClickableAndClick(caseNameToAvoidXpath);
@@ -1273,7 +1299,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             customerIdField.clear();
             customerIdField.sendKeys("%C%");
             searchButton.click();
-            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomer);
+            waits.waitForElementToBeClickableAndClick(firstAvailableToSelectCustomerName);
         }
     }
 
@@ -1380,7 +1406,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isRememberedCasePresent() {
         int i = 2;
-        Boolean found = false;
+        waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(casesSection);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
@@ -1499,11 +1525,43 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         waits.waitForElementToBeClickableAndClick(updateRelationshipType);
     }
 
+    public void changeRelationshipType(String newRelationshipType) {
+        waits.waitForElementVisibility(firstLinkedTypeIcon);
+        String firstLinkedTypeText = firstLinkedType.getText();
+        scenarioDataContainer.putValue("previousRelationshipType", firstLinkedTypeText);
+        scenarioDataContainer.putValue("newRelationshipType", newRelationshipType);
+        waits.waitForElementToBeClickableAndClick(firstLinkedTypeIcon);
+        utils.chooseValueFromSelectDropdown(linkedTypeDropdown, newRelationshipType);
+        waits.waitForElementVisibility(linkedTypeDropdown);
+        waits.waitForElementToBeClickableAndClick(updateRelationshipType);
+    }
+
     public boolean isRememberedRelationshipTypePresent() {
         String path = "//tr[1]/td[contains(@class,'LINK_CODE')][contains(text(),'"
                 + scenarioDataContainer.getValue("linkedType") + "')]";
         waits.waitForElementVisibility(firstEntitiesRow);
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public boolean isRelationshipTypeChanged() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementVisibility(firstLinkedTypeIcon);
+        String firstLinkedTypeText = firstLinkedType.getText();
+        String previousLinkedTypeText = scenarioDataContainer.getValue("previousRelationshipType");
+        String expectedLinkedTypeText = scenarioDataContainer.getValue("newRelationshipType");
+        boolean isCurrentRelationshipDifferentThanPreviousOne = !firstLinkedTypeText.equals(previousLinkedTypeText);
+        boolean isCurrentRelationshipAsExpected = firstLinkedTypeText.equals(expectedLinkedTypeText);
+        if (!isCurrentRelationshipDifferentThanPreviousOne) {
+            logger.error("Current relationship type is not different that the previous one. "
+                    + "Previous relationship type: '" + previousLinkedTypeText + "' Current relationship type: '"
+                    + firstLinkedTypeText + "'");
+        }
+        if (!isCurrentRelationshipAsExpected) {
+            logger.error("Current relationship type is not as expected. "
+                    + "Expected relationship type: '" + expectedLinkedTypeText + "' Current relationship type: '"
+                    + firstLinkedTypeText + "'");
+        }
+        return isCurrentRelationshipDifferentThanPreviousOne && isCurrentRelationshipAsExpected;
     }
 
     public void clickSendNotificationIcon() {
@@ -1911,6 +1969,29 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
                         waits.waitForProcessingToFinish(processingTable);
                         caseNameFilterInputInRelatedCasesView.sendKeys(value);
                         caseNameFilterInputInRelatedCasesView.sendKeys(Keys.ENTER);
+                        break;
+                    default:
+                        logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
+                        break;
+                }
+            }
+        }
+    }
+
+    public void applyFiltersToCustomersView(List<Map<String, String>> mapList) {
+        resetResultView();
+        for (Map<String, String> aList : mapList) {
+            String field = aList.get("field");
+            String value = aList.get("value");
+
+            if (value != null) {
+                switch (field) {
+                    case "customerId":
+                        value = value.equals("rememberedCustomerId")
+                                ? scenarioDataContainer.getValue("customerId") : value;
+                        waits.waitForProcessingToFinish(processingTable);
+                        idFilterOfCustomersView.sendKeys(value);
+                        idFilterOfCustomersView.sendKeys(Keys.ENTER);
                         break;
                     default:
                         logger.info("\"" + field + "\"" + " - SUCH FILTER IS NOT IMPLEMENTED");
