@@ -212,7 +212,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 alertDetailsPage = AlertDetailsSaPepBatchPage.initAlertDetailsSaPepBatchPage();
                 break;
             case "NORDWLM__RTAlertDetails":
-            case "NORDWLM__CSSBatchAlertDetails":
+            //            case "NORDWLM__CSSBatchAlertDetails":
             case "NORDWLM_CSSSelectReasonAndComment_Email":
             case "WLM__SelectReasonAndComment_Edit":
             case "WLM__SelectReasonCommentFlags":
