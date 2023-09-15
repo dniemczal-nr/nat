@@ -29,6 +29,12 @@ public class TestFilesStepDefs {
                 Integer.parseInt(Config.getBatchServerPort()), Config.getBatchServerPrivateKeyLocalPath());
     }
 
+    @Given("I set connection with SMBD server")
+    public void iSetConnectionWithSmbdServer() {
+        remoteServerConnection.setConnection(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
+                Integer.parseInt(Config.getSmbdServerHost()), Config.getSmbdServerPrivateKeyLocalPath());
+    }
+
     @Given("I set SFTP Channel connection with BATCH server")
     public void iSetSftpChannelConnectionWithBatchServer() {
         remoteServerConnection.setSftpChannelConnection();

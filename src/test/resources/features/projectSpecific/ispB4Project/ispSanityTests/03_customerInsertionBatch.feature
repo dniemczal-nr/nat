@@ -6,7 +6,7 @@
 @IspBatch
 
 
-Feature: Put data to be processed by BatchBridge Data Acquisition
+Feature: 03 Put data to be processed by BatchBridge Data Acquisition
 
   Background:
     Given I increment endofday by one for orgUnit code: "80026"

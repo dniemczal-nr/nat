@@ -22,6 +22,7 @@ public class SshStepDefs {
 
     private String username = Config.getBatchServerUserName();
     private String host = Config.getBatchServerHost();
+    private String smbdHost = Config.getSmbdServerHost();
     private int port = Integer.parseInt(Config.getBatchServerPort());
     private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath();
 
@@ -105,6 +106,7 @@ public class SshStepDefs {
                 + "$((current_timestamp + 86400)) # Adding 24 hours (in seconds)\nnext_date"
                 + "=$(date -d \"@$next_timestamp\" +%Y%m%d)\necho \"$next_date\" > \"$filename\"";
         System.out.println(command);
+        System.out.println(username + host + port + privateKeyPath);
         remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 

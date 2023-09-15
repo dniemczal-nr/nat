@@ -3,7 +3,7 @@
 @IspBfd
 @IspSanity
 
-Feature: BFD triggering for different orgunits
+Feature: 10 BFD triggering for different orgunits
 
   Background:
     When I set connection with BATCH server

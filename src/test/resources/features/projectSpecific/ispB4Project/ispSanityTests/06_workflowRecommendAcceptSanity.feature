@@ -5,7 +5,7 @@
 @IspSanity
 @IspWorkflow
 
-Feature: ODD Workflow Sanity
+Feature: 06 ODD Workflow Sanity
 
   Background:
     Given I open NetReveal Environment

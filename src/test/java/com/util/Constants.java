@@ -40,7 +40,10 @@ public class Constants {
 
     public static final String sBatchServerUserName = "batchServerUserName";
     public static final String sBatchServerHost = "batchServerHost";
+    public static final String sSmbdServerHost = "smbdServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
+    public static final String sSmbdServerPrivateKeyLocalPath = "smbdServerPrivateKeyLocalPath";
+
     public static final String sBatchServerPort = "batchServerPort";
     public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal_batch/data/acquisition80026";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath

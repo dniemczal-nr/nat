@@ -205,6 +205,10 @@ public class Config {
         return getProperty(sBatchServerHost, false);
     }
 
+    public static String getSmbdServerHost() {
+        return getProperty(sSmbdServerHost, false);
+    }
+
     public static String getBatchServerPrivateKeyLocalPath() {
         return getProperty(sBatchServerPrivateKeyLocalPath, false);
     }
@@ -215,5 +219,13 @@ public class Config {
 
     public static String getUserDataPassword1() {
         return getProperty(sUserDataPassword1, false);
+    }
+
+    public static String getSmbdServerUserName() {
+        return null;
+    }
+
+    public static String getSmbdServerPrivateKeyLocalPath() {
+        return getProperty(sSmbdServerPrivateKeyLocalPath, false);
     }
 }
