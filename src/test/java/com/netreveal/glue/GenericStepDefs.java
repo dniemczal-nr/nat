@@ -2553,11 +2553,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @And("^I assert that there are at least \"(\\d*)\" rows in section \"([^\"]*)\"$")
+    @Then("^I assert that there are at least \"(\\d*)\" rows in section \"([^\"]*)\"$")
     public int iAssertThatThereAreAtLeastRowsInSection(int desiredRowsNum, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
-        List<WebElement> listOfRows = section.findElements(By.xpath("//tr[@role='row' and (@class='odd' or "
-                + "@class='even')]"));
+        List<WebElement> listOfRows = section.findElements(By.xpath(String.format("//a[contains(text(), '%s')]"
+                + "//ancestor::div//tr[@role='row' and (@class='odd' or @class='even')]", sectionName)));
         assertThat(listOfRows.size()).isAtLeast(desiredRowsNum);
         return listOfRows.size();
     }

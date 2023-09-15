@@ -54,28 +54,28 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
 #    Left CDD Risk Score
     When I run test for following jira stories: "DNBPLATMIG-1841"
     And I store value in field: "cell_CDD_RiskScore_1" in row: "1" in section id: "CDD_CDDScoreHistoryLeft_listTable"
-    And I see value: "[cell_CDD_RiskScore_1]" in field: "SCORE" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft"
+    Then I see value: "[cell_CDD_RiskScore_1]" in field: "pairRight fieldspan_CDD_Score" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft"
     And I see value: "CDD Risk Score:" in field: "DNB_CDD_CDDRiskPillarsScoreListLeft__CDD_Score"
     When I run test for following jira stories: "DNBPLATMIG-2201"
 #    SM Config Left and Right
-    And I see value: "[SCENARIO_MODEL_ID]" in field: "SCENARIO_MODEL_ID" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft"
+    Then I see value: "[SCENARIO_MODEL_ID]" in field: "SCENARIO_MODEL_ID" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft"
     And I see value: "[SCENARIO_MODEL_ID]" in field: "SCENARIO_MODEL_ID" in section id: "DNB_CDD_CDDRiskPillarsScoreListRight"
     And I see value: "[SCENARIO_MODEL_ID]" in field: "SCENARIO_MODEL_ID" in section id: "sectionContent-section3843"
     And I see value: "[SCENARIO_MODEL_ID]" in field: "SCENARIO_MODEL_ID" in section id: "sectionContent-section3844"
 #    Left Score Date
-    And I store value in field: "cell_CDD_ScoreTimeStamp" in row: "1" in section id: "CDD_CDDScoreHistoryLeft_listTable"
+    When I store value in field: "cell_CDD_ScoreTimeStamp" in row: "1" in section id: "CDD_CDDScoreHistoryLeft_listTable"
     And I click on link in row: "1" in field "cell_CDD_ContibutionsLink_1" in section id: "CDD_CDDScoreHistoryLeft_listTable"
-    And I see value: "[cell_CDD_ScoreTimeStamp]" in field: "SCORE_TIMESTAMP" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft"
+    Then I see value: "[cell_CDD_ScoreTimeStamp]" in field: "SCORE_TIMESTAMP" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft"
     And I see value: "[cell_CDD_ScoreTimeStamp]" in field: "SCORE_TIMESTAMP" in section id: "sectionContent-section3843"
     And I see value: "CDD Risk Score:" in field: "DNB_CDD_CDDRiskPillarsScoreListLeft"
 #    Right Score Date
-    And I store value in field: "cell_CDD_ScoreTimeStamp" in row: "1" in section id: "CDD_CDDScoreHistoryRight"
+    When I store value in field: "cell_CDD_ScoreTimeStamp" in row: "1" in section id: "CDD_CDDScoreHistoryRight"
     And I click on link in row: "1" in field "cell_CDD_ContibutionsLink_2" in section id: "CDD_CDDScoreHistoryRight"
-    And I see value: "[cell_CDD_ScoreTimeStamp]" in field: "SCORE_TIMESTAMP" in section id: "DNB_CDD_CDDRiskPillarsScoreListRight"
+    Then I see value: "[cell_CDD_ScoreTimeStamp]" in field: "SCORE_TIMESTAMP" in section id: "DNB_CDD_CDDRiskPillarsScoreListRight"
     And I see value: "[cell_CDD_ScoreTimeStamp]" in field: "SCORE_TIMESTAMP" in section id: "sectionContent-section3844"
 #    Right CDD Risk Score
-    And I store value in field: "cell_CDD_RiskScore_2" in row: "1" in section id: "CDD_CDDScoreHistoryRight"
-    And I see value: "[cell_CDD_RiskScore_2]" in field: "SCORE" in section id: "DNB_CDD_CDDRiskPillarsScoreListRight"
+    When I store value in field: "cell_CDD_RiskScore_2" in row: "1" in section id: "CDD_CDDScoreHistoryRight"
+    Then I see value: "[cell_CDD_RiskScore_2]" in field: "SCORE" in section id: "DNB_CDD_CDDRiskPillarsScoreListRight"
 #    Compare Left
     And I see following values in table in section with following id
       | VALUE     | FIELD NAME                               | ROW NUMBER | SECTION ID                                    |
@@ -108,7 +108,6 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
       | 0     | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 3          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
       | 60    | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 4          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
       | 0     | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 5          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-
     #    Compare Left Weighted Score
     And I see following values in table in section with following id
       | VALUE | FIELD NAME                                  | ROW NUMBER | SECTION ID                                    |
@@ -128,9 +127,9 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
 #    Red background in Risk Pillars scores
 #    And I see warning background in row: "1" for field: "DNB_CDD_CDDRiskPillarsScoreListLeftrow0" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft_listTable"
 #    And I see warning background in row: "1" for field: "DNB_CDD_CDDRiskPillarsScoreListRightrow0" in section id: "DNB_CDD_CDDRiskPillarsScoreListRight_listTable"
-    And I click on column header with label: "Check Name" in section with id: "DNB_CDD_PillarOvrAnalysisDetailsLeft" to sort
+    When I click on column header with label: "Check Name" in section with id: "DNB_CDD_PillarOvrAnalysisDetailsLeft" to sort
 #    Override Left
-    And I see following values in table in section with following id
+    Then I see following values in table in section with following id
       | VALUE                                                                | FIELD NAME                       | ROW NUMBER | SECTION ID                                     |
       | 0                                                                    | cell_CDD_ContributionScore_1     | 10         | DNB_CDD_PillarOvrAnalysisDetailsLeft_listTable |
       | SC021 AML SAR Branches (Customer)                                    | cell_CDD_ContributionCheckName_1 | 10         | DNB_CDD_PillarOvrAnalysisDetailsLeft_listTable |

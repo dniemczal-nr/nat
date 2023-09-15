@@ -17,23 +17,27 @@ Feature: [Common][P2][DNBPLATMIG-4107] Screen - Newly created 7.7 case should di
     When I click on tab with label: "Summary"
     And I create new Case from Customer by toolbar button with caseNarrative: "Test", type: "<caseType>", organizationUnit: "Norway PB"
     Then I see page with title: "EIM: <caseType> Case:"
+    # Validation before closing the alert
     When I click on tab with part of label: "Related Alerts"
     Then I assert that number of rows did not change in section "Related Alerts"
     And I get the counter from tab "Related Alerts" and assert if it is correct
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Related Alerts" if field "STATUS" is not "Closed"
+    When I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions" and choose text link: "Related Alerts"
+    Then I assert that number of rows did not change in section "Related Alerts"
+    When I click on first link in field "ALERT_IDENTIFIER" in section name: "Related Alerts" if field "STATUS" is not "Closed"
     Then I see page with title: "EIM: <caseType> Alert:"
-    And I click Key Action button with label: "Close"
+#    # Closing the alert
+    When I click Key Action button with label: "Close"
     And I close the Case from Key Action
-    And I click on link with text: "<custID>"
-    And I select current date from
-    #And I enter today's date into the field with name "Created On From" from section with name "Cases"
-    And I click on first link in field "CASE_NAME" in section name: "Cases"
-    Then I see page with title: "EIM: <caseType> Case:"
-    When I click on tab with part of label: "Related Alerts"
+    Then I assert that number of rows did not change in section "All Alerts"
+    When I go to Case with name: "<caseName>"
+    # Validation after closing the alert
+    And I click on tab with part of label: "Related Alerts"
     Then I assert that number of rows did not change in section "Related Alerts"
     And I get the counter from tab "Related Alerts" and assert if it is correct
+    When I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions" and choose text link: "Related Alerts"
+    Then I assert that number of rows did not change in section "Related Alerts"
     And I logout from application
 
     Examples:
-      | user  | password | custName          | custID      | caseType                  |
-      | admin | password | IGNACE IGNACE     | 25701050000 | AML - Suspicious Activity |
+      | user  | password | custName      | caseType                  | caseName       |
+      | admin | password | IGNACE IGNACE | AML - Suspicious Activity | IGNACE, IGNACE |

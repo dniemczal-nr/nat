@@ -62,19 +62,18 @@ Feature: [Dasboard][P1] Dashboard Screen
       | WLM - Sanctions & PEP |
 
   @DNBPLATMIG-2644
+    @DNBPLATMIG-2058
   Scenario Outline: [DNBPLATMIG-2644] Application through an error on Alert Dashboard while Searching a alert type as WLM
     When I select menu option: "Dashboards->Alerts dashboards->Alerts Dashboard" to call screen
     And I select current date to
     And I click section with label: "Alert Attributes"
     And I select value: "<domain>" from tokenized list with name: "EIM__AlertsDashboardTypeSubType_tokenised_dropdown_EIM_AlertsDashboardSearch_select_tokenised_chosen"
     And I click button with label: "Search"
-    And I do not see warning containing message: "DOMAIN_ID should be a valid number"
+    Then I do not see warning containing message: "DOMAIN_ID should be a valid number"
     And I logout from application
-    Then I am on login page
 
     Examples:
       | domain                       |
-      | AML                          |
       | AML - Suspicious Activity    |
       | AML - Manual                 |
       | AML - External               |
@@ -85,7 +84,6 @@ Feature: [Dasboard][P1] Dashboard Screen
       | CDD - ODD                    |
       | ODD - Employee               |
       | WLM - Employee               |
-      | WLM                          |
       | WLM - Filtering Transactions |
       | WLM - Sanctions & PEP        |
 

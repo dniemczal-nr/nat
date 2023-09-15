@@ -62,7 +62,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
   Scenario: [AC S1][DNBPLATMIG-1281][DNBPLATMIG-3125][DNBPLATMIG-3202] CDD Alert - SAR count (Reported)
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I go to Customer with id: "999999"
-    And I see value: "Denmark SME" in field: "ORGUNIT"
+    Then I see value: "Denmark SME" in field: "pairRight fieldspan_EIM_BioSummary_orgUnit"
 #    And I click element with label: "Alerts"
 #    And I see at least: "1" rows in section: "All Alerts"
 #    And I enter value: "CDD - Customer Acceptance" to filter field: "Type/Sub-Type"
@@ -70,35 +70,35 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
 #    And I click AML Key Action button with label: "Assign To Me"
 #    And I click AML Key Action button with label: "Link To New Case"
 #    And I enter value: "Test" to text field: "<string>"
-    When I run test for following jira stories: "DNBPALTMIG-3005"
+    When I run test for following jira stories: "DNBPLATMIG-3005"
     And I click arrow icon button with hint: "Create a new AML case on Customer" and choose text link: "AML - Manual"
-    And I see case status: "Under Investigation"
-    And I clear step specific jiras
+    Then I see case status: "Under Investigation"
+    When I clear step specific jiras
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I click AML Key Action button with label: "Report to Regulator"
     And I click button with label: "Save"
-    And I see case status: "Reported"
-    And I store value in field: "CASE_NAME"
+    Then I see case status: "Reported"
+    When I store value in field: "CASE_NAME"
     And I go to Customer with id: "999999"
     And I enter value: "Reported" to filter field: "Status"
-    And I see value: "Reported" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Cases"
-    And I click on tab with label: "CDD Risk"
-    When I run test for following jira stories: "DNBPLATMIG-2752,DNBPLATMIG-3125"
+    Then I see value: "Reported" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Cases"
+    When I click on tab with label: "CDD Risk"
+    And I run test for following jira stories: "DNBPLATMIG-2752,DNBPLATMIG-3125"
     And I check override risk level column
     And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "1" in section id: "DNB_CDDScoreContributionListNoOvr_listTable"
-    And I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "cell_DNB_CDD_WeightedScore" in row: "1" in section id: "DNB_CDDScoreContributionListNoOvr_listTable"
-    And I clear step specific jiras
-    When I run test for following jira stories: "DNBPLATMIG-3202"
+    Then I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "cell_DNB_CDD_WeightedScore" in row: "1" in section id: "DNB_CDDScoreContributionListNoOvr_listTable"
+    When I clear step specific jiras
+    And I run test for following jira stories: "DNBPLATMIG-3202"
     And I click button with label: "Rescore"
     And I enter value: "Test" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section
     And I wait and refresh after rescore
-    And I see value: "Test" in field: "cell_CDD_Comment" in row: "1" in section name: "Customer CDD Risk History"
-    And I click on link in row: "1" in field "cell_CDD_ContibutionsLink" in section name: "Customer CDD Risk History"
+    Then I see value: "Test" in field: "cell_CDD_Comment" in row: "1" in section name: "Customer CDD Risk History"
+    When I click on link in row: "1" in field "cell_CDD_ContibutionsLink" in section name: "Customer CDD Risk History"
     And I clear step specific jiras
     And I click on tab with part of label: "Override"
-    And I see part of value: "SC021 AML SAR Branches" in field: "cell_CDD_ContributionCheckName_1" in row: "1" in section: "DNB_CDD_PillarOvrDetails_listTable"
+    Then I see part of value: "SC021 AML SAR Branches" in field: "cell_CDD_ContributionCheckName_1" in row: "1" in section: "DNB_CDD_PillarOvrDetails_listTable"
     And I see part of value: "Total number of SARs reported for this customer = 1." in field: "cell_CDD_ContributionInfo_1" in row: "1" in section: "DNB_CDD_PillarOvrDetails_listTable"
 #    And I click element with label: "Alerts"
 #    And I see at least: "1" rows in section: "All Alerts"
