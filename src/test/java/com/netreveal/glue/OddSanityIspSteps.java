@@ -77,6 +77,7 @@ public class OddSanityIspSteps {
 
     @Then("^I assert that the \"(.*)\"'s risk value is equal to the \"(.*)\"")
     public void iAssertThatTheCustomerSRiskValueIsEqualToTheScore(String customer, String score) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("SELECT CALCULATED_SCORE FROM CUSTOMER_DYNAMIC WHERE CUSTOMER_ID = '%s'", customer);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "CALCULATED_SCORE");
         assertThat(result).contains(score);
