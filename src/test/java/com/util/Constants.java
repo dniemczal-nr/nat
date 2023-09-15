@@ -41,6 +41,13 @@ public class Constants {
     public static final String sBatchServerUserName = "batchServerUserName";
     public static final String sBatchServerHost = "batchServerHost";
     public static final String sSmbdServerHost = "smbdServerHost";
+    public static final String sUi2ServerHost = "ui2ServerHost";
+    public static final String sUiServerHost = "uiServerHost";
+    public static final String sRtServerHost = "rtServerHost";
+    public static final String sRt2ServerHost = "rt2ServerHost";
+    public static final String sMqServerHost = "mqServerHost";
+
+
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
     public static final String sSmbdServerPrivateKeyLocalPath = "smbdServerPrivateKeyLocalPath";
 

@@ -25,6 +25,7 @@ public class SshStepDefs {
     private String smbdHost = Config.getSmbdServerHost();
     private int port = Integer.parseInt(Config.getBatchServerPort());
     private String privateKeyPath = Config.getBatchServerPrivateKeyLocalPath();
+    private String response;
 
     /**
      * It sends ssh command to certain host
@@ -105,8 +106,6 @@ public class SshStepDefs {
                 + "current_timestamp=$(date -d \"$current_date\" +%s)\nnext_timestamp="
                 + "$((current_timestamp + 86400)) # Adding 24 hours (in seconds)\nnext_date"
                 + "=$(date -d \"@$next_timestamp\" +%Y%m%d)\necho \"$next_date\" > \"$filename\"";
-        System.out.println(command);
-        System.out.println(username + host + port + privateKeyPath);
         remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
@@ -117,8 +116,7 @@ public class SshStepDefs {
                 + "filename=\"tagging_eod_" + orgunit + ".txt\"\n"
                 + "echo \"$current_timestamp\" > \"$filename\"\n"
                 + "echo \"Timestamp written\"\n";
-        String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
-        System.out.println(response);
+        remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
     }
 
     @Then("^I assert that that there are no failed expots for tested \"([^\"]*)\"$")
@@ -128,7 +126,17 @@ public class SshStepDefs {
                 + "} \\; -print | wc -l)\n"
                 + "echo $count\n";
         String response = remoteServerConnection.sendSshCommand(username, host, port, privateKeyPath, command);
-        System.out.println(response);
         Assert.assertTrue(response.trim().equalsIgnoreCase("0"));
+    }
+
+    @When("^I open connection with the \"([^\"]*)\" and send the \"([^\"]*)\"$")
+    public void iOpenConnectionWithTheAndSendTheCommand(String hostname, String command) {
+        String fullHostname = Config.getFullHostname(hostname);
+        this.response = remoteServerConnection.sendSshCommand(username, fullHostname, port, privateKeyPath, command);
+    }
+
+    @Then("^I assert that the response \"([^\"]*)\" the expected result$")
+    public void iAssertThatTheResponseTheExpectedResult(String expected) {
+        Assert.assertTrue(this.response.contains(expected));
     }
 }

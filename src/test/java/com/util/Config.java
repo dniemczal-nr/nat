@@ -130,19 +130,19 @@ public class Config {
         return getProperty(Constants.sDBDriverName, false);
     }
 
-    public static String getRestApiLoginName()  {
+    public static String getRestApiLoginName() {
         return getProperty(sRestApiLoginName, false);
     }
 
-    public static String getRestApiPassword()  {
+    public static String getRestApiPassword() {
         return getProperty(sRestApiPassword, false);
     }
 
-    public static String getRestApiUrlToGetToken()  {
+    public static String getRestApiUrlToGetToken() {
         return sRestApiUrlToGetToken;
     }
 
-    public static String getRestApiUrlToProcessRtMessage()  {
+    public static String getRestApiUrlToProcessRtMessage() {
         return sRestApiUrlToProcessRtMessage;
     }
 
@@ -227,5 +227,50 @@ public class Config {
 
     public static String getSmbdServerPrivateKeyLocalPath() {
         return getProperty(sSmbdServerPrivateKeyLocalPath, false);
+    }
+
+    public static String getRtdeServerHost() {
+        return getProperty(sSmbdServerHost, false);
+    }
+
+    public static String getRtServerHost() {
+        return getProperty(sRtServerHost, false);
+    }
+
+    public static String getRt2ServerHost() {
+        return getProperty(sRt2ServerHost, false);
+    }
+
+    public static String getUiServerHost() {
+        return getProperty(sUiServerHost, false);
+    }
+
+    public static String getUi2ServerHost() {
+        return getProperty(sUi2ServerHost, false);
+    }
+
+    public static String getMqServerHost() {
+        return getProperty(sMqServerHost, false);
+    }
+
+    public static String getFullHostname(String host) {
+        switch (host) {
+            case "BATCH":
+                return getBatchServerHost();
+            case "RTDE":
+                return getRtdeServerHost();
+            case "RT":
+                return getRtServerHost();
+            case "RT2":
+                return getRt2ServerHost();
+            case "UI":
+                return getUiServerHost();
+            case "UI2":
+                return getUi2ServerHost();
+            case "MQ":
+                return getMqServerHost();
+            default:
+                return null;
+        }
     }
 }
