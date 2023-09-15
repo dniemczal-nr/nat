@@ -4305,11 +4305,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param label e.g. label="Customer Type"
      */
-    @And("^I click on column header with label: \"([^\"]*)\" to sort$")
+    @When("^I click on column header with label: \"([^\"]*)\" to sort$")
     public void iClickOnColumnHeaderWithLabelToSort(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_NAME"), label);
         utils.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
         iWaitForProcessingEnd();
     }
 
