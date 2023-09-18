@@ -1266,7 +1266,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public void linkCustomerIfThereIsNoCustomerLinked() {
         waits.waitForElementVisibility(customersSection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel)  || !utils.isElementPresent(firstLinkedType)) {
             waits.waitForElementVisibility(customersSection);
             waits.waitForElementToBeClickableAndClick(linkCustomerToCaseArrow);
             waits.waitForElementVisibility(customerIdField);

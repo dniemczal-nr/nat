@@ -771,6 +771,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         }
         String path = "//tr[1]/td[contains(@class,'LINK_TYPE')][contains(text(),'" + value + "')]";
         waits.waitForElementVisibility(firstEntitiesRow);
+        waits.waitForElementVisibility(By.xpath(path));
         return utils.isElementPresent(By.xpath(path));
     }
 
