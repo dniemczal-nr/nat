@@ -130,7 +130,7 @@ public class SshStepDefs {
     }
 
     @When("^I open connection with the \"([^\"]*)\" and send the \"([^\"]*)\"$")
-    public void iOpenConnectionWithTheAndSendTheCommand(String hostname, String command) {
+    public void iOpenConnectionWithTheAndSendThe(String hostname, String command) {
         String fullHostname = Config.getFullHostname(hostname);
         this.response = remoteServerConnection.sendSshCommand(username, fullHostname, port, privateKeyPath, command);
     }

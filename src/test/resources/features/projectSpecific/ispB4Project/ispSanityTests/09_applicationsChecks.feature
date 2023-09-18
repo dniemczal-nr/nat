@@ -4,7 +4,7 @@
 @IspSanity
 @09appCheck
 
-Feature: Checking the statuses of applications
+Feature: 09 Checking the statuses of applications
 
   Scenario Outline: Checking the status of "<applicationHost>"
     When I open connection with the "<applicationHost>" and send the "<command>"
