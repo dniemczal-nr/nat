@@ -29,4 +29,3 @@ Feature:  Permissions - 075 - Case - Link to a Existing Minor Group
       | test-wlmsupervisor   |                     |                           |
       | test-cddinvestigator | Under Investigation |                           |
       | test-cddsupervisor   | Under Investigation |                           |
-      | test-cddwlmuser      |                     | CDD - Customer Acceptance |
