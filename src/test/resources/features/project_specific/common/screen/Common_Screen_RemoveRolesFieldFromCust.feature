@@ -13,12 +13,13 @@ Feature: [Common][P2][DNBPLATMIG-4486] Screen - Remove 'Roles' field from Custom
     And I go to Customer with name: "<custName>"
     Then I see page with title: "EIM: Customer: <custName>"
     When I click icon button with hint: "View Full Details"
-    Then I do not see any element with label: "Roles"
+    Then I see value: "<segment>" in field: "pairRight fieldspan_EIM_FullCustomerRecord_Segment"
+    But I do not see any element with label: "Roles"
     And I logout from application
 
     Examples:
-      | user  | password | custName       |
+      | user  | password | custName         | segment |
       #personal
-      | admin | password | HENRY CAVILL   |
+      | admin | password | JOSE MARIA SISON | PERS    |
       #corporate
-      | admin | password | DORDA Abu Zaid |
+      | admin | password | GEORGE YOUNG-SGL | CORP    |

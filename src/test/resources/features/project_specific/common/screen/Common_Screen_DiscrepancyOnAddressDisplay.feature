@@ -11,15 +11,15 @@ Feature: [COMMON][P2][DNBPLATMIG-3193] Screen - Discrepancy on Address display i
   Scenario Outline: [AC S12] Discrepancy on Address display in UI on 2 different screens
     When I log into application by login: "<user>" and password: "<password>"
     And I go to Customer with id: "<custID>"
-    And I see page with title: "EIM: Customer: <custName>"
-    And I click on tab with part of label: "<tabName>"
+    Then I see page with title: "EIM: Customer: <custName>"
+    When I click on tab with part of label: "<tabName>"
     Then I see value: "<address>" in field: "pairRight fieldspan_EIM_BioSummary_Address"
     And I logout from application
 
 
     Examples:
-      | user  | password | custName       | custID    | tabName              | address                           |
+      | user  | password | custName         | custID      | tabName              | address                                |
       # personal
-      | admin | password | Romelu Lukaku  | 900187753 | Biographical Summary | Stoltenbergvegen 6, OSLO, 191, NO |
+      | admin | password | JOSE MARIA SISON | 19801050000 | Biographical Summary | Kolola Pushta Street, City, 555000, AF |
       # corp
-      | admin | password | ROSA PRATT-HJE | 300105000 | Company Overview     | 8731 RUSSIA LANE, City, 30066, CD |
+      | admin | password | ROSA PRATT-HJE   | 300105000   | Company Overview     | 8731 RUSSIA LANE, City, 30066, CD      |

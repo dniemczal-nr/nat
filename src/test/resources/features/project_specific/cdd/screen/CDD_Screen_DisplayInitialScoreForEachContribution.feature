@@ -22,14 +22,14 @@ Feature: [CDD][P1][DNBPLATMIG-5056] Screen - Display unweighted risk score (Init
     And I am validating Weighted Score column
 
     Examples:
-      | custID      | pillar           |
-      | DNNO5015016 | Override         |
-      | DNNO5015016 | Geography        |
-      | DNNO5015016 | Customer         |
-      | DNNO5015016 | Channel          |
-      | DNNO5015016 | Product          |
-      | DNNO5015016 | Transactions (X) |
-      | DNNO5015016 | Other            |
+      | custID      | pillar       |
+      | DNNO5015016 | Override     |
+      | DNNO5015016 | Geography    |
+      | DNNO5015016 | Customer     |
+      | DNNO5015016 | Channel      |
+      | DNNO5015016 | Product      |
+      | DNNO5015016 | Transactions |
+      | DNNO5015016 | Other        |
 
   @DNBPLATMIG-5056_2
   Scenario Outline: Alerts tab

@@ -2553,11 +2553,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @And("^I assert that there are at least \"(\\d*)\" rows in section \"([^\"]*)\"$")
+    @Then("^I assert that there are at least \"(\\d*)\" rows in section \"([^\"]*)\"$")
     public int iAssertThatThereAreAtLeastRowsInSection(int desiredRowsNum, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
-        List<WebElement> listOfRows = section.findElements(By.xpath("//tr[@role='row' and (@class='odd' or "
-                + "@class='even')]"));
+        List<WebElement> listOfRows = section.findElements(By.xpath(String.format("//a[contains(text(), '%s')]"
+                + "//ancestor::div//tr[@role='row' and (@class='odd' or @class='even')]", sectionName)));
         assertThat(listOfRows.size()).isAtLeast(desiredRowsNum);
         return listOfRows.size();
     }
@@ -4305,11 +4305,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param label e.g. label="Customer Type"
      */
-    @And("^I click on column header with label: \"([^\"]*)\" to sort$")
+    @When("^I click on column header with label: \"([^\"]*)\" to sort$")
     public void iClickOnColumnHeaderWithLabelToSort(String label) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_NAME"), label);
         utils.waitForElementVisibility(By.xpath(xpath));
-        driver.findElement(By.xpath(xpath)).click();
+        JavascriptExecutor executor = (JavascriptExecutor) driver;
+        executor.executeScript("arguments[0].click();", driver.findElement(By.xpath(xpath)));
         iWaitForProcessingEnd();
     }
 

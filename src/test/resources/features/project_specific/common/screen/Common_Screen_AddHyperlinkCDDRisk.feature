@@ -19,8 +19,8 @@ Feature: [Common][P3][DNBPLATMIG-4295] Screen - Add hyperlink CDD risk functiona
     And I logout from application
 
     Examples:
-      | user  | password | custName       |
+      | user  | password | custName         |
       #personal
-      | admin | password | HENRY CAVILL   |
+      | admin | password | JOSE MARIA SISON |
       #corporate
-      | admin | password | DORDA Abu Zaid |
+      | admin | password | GEORGE YOUNG-SGL |

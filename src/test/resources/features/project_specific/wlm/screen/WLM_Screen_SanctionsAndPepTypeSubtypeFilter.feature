@@ -12,6 +12,7 @@ Feature: [WLM][P1] Screen - Sanctions & PEP type/subtype filter is not working
   Scenario Outline: [AC S12][DNBPLATMIG-4434] My active alerts screen
     When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I select View with name: "Generic"
+    And I maximise section: "Search My Alerts"
     And I select value: "<mainValue>" from dropdown list with name: "<dropdownName>"
     And I click button with label: "Search"
     Then I assert that all values in column: "Type/Sub-Type" with FieldName: "DOMAIN_NAME" have expected value: "<mainValue>" in section name: "My Alerts"
