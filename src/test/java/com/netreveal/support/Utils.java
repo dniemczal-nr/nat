@@ -130,6 +130,8 @@ public class Utils extends BasePage<Utils> {
 
 
     public String getVariable(String variable) {
+        //using space in value throws Invalid column name exception
+        variable = variable.replaceAll("\\s", "");
         return replacementContainer.get(variable);
     }
 

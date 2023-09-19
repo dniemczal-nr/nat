@@ -12,7 +12,7 @@ Feature: [WLM][P2][DNBPLATMIG-3983] Screen - Two new fields related to Swift ISO
     When I log into application by login: "<user>" and password: "<password>"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
-    And I enter today's date into the field with name "Created Between From" from section with name "Search for WLM Alerts"
+    And I select current date from
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<datasource>" from dropdown list with name: "AT_DATASOURCE_ID"
     And I click button with label: "Search"

@@ -11,7 +11,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
     Given I open environment
 
   @DNBPLATMIG-1202
-    @DNBPLATMIG-1772
+  @DNBPLATMIG-1772
   Scenario: [DNBPLATMIG-1202][DNBPLATMIG-1772] Check CDD Risk Popup on WLM Home Page in WLM Batch Alert main screen.
     When I log into application by login: "admin" and password: "password"
     Then I click on tab with label: "WLM Batch Alerts"
@@ -74,15 +74,21 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
     And I logout from application
 
   @DNBPLATMIG-2775
-  Scenario: [AC S3][DNBPLATMIG-2775] All alerts screen: For WLM RT alerts source should be displayed  as Real Time (not Batch)
+    @alamakota1
+  Scenario Outline: [AC S3][DNBPLATMIG-2775] All alerts screen: For WLM RT alerts source should be displayed as Real Time (not Batch)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
+    And I select View with name: "<view>"
     And I click button with label: "Clear"
-    And I select value: "ALERT_IDENTIFIER" from "SELECT_MAX_WLM_RT_ALERT" where "SOURCE_SYSTEM <> INPUT_TYPE"
-    And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
+    And I select value: "MAX (ALERT_IDENTIFIER)" from "ALERT_HEADER" where "SOURCE_SYSTEM = 'WLM RT'"
+    And I enter value: "[MAX (ALERT_IDENTIFIER)]" to text field: "ALERT_IDENTIFIER"
     And I click button with label: "Search"
     And I see column with name: "Source"
     And I wait for end of the processing
-    Then I see value: "Real Time" in field: "SOURCE_SYSTEM" in row: "1" in section name: "Matching Alerts"
+    Then I see value: "Real Time" in field: "SOURCE_SYSTEM" in row: "1" in section name: "<section>"
     And I logout from application
+
+    Examples:
+      | view               | section             |
+      | Generic            | Matching Alerts     |
+      | Watch List Manager | Matching WLM Alerts |

@@ -105,13 +105,13 @@ Feature: Alert Users Permissions
     And I select View with name: "Watch List Manager"
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
-    Then I see following values in field
+    Then I see following values in dropdown field
       | VALUE                        | FIELD NAME |
       | WLM - Sanctions & PEP        | DOMAIN_ID  |
       | WLM - Filtering Transactions | DOMAIN_ID  |
       | WLM - Employee               | DOMAIN_ID  |
-    And I do not see following values in list
-      | VALUE                     | list NAME |
+    But I do not see following values in list
+      | VALUE                     | LIST NAME |
       | AML                       | DOMAIN_ID |
       | AML - External            | DOMAIN_ID |
       | AML - Manual              | DOMAIN_ID |
@@ -128,7 +128,7 @@ Feature: Alert Users Permissions
     When I select View with name: "Generic"
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
-    Then I see following values in field
+    Then I see following values in dropdown field
       | VALUE                        | FIELD NAME |
       | AML - External               | DOMAIN_ID  |
       | AML - Manual                 | DOMAIN_ID  |
@@ -142,15 +142,15 @@ Feature: Alert Users Permissions
       | WLM - Sanctions & PEP        | DOMAIN_ID  |
       | WLM - Filtering Transactions | DOMAIN_ID  |
       | WLM - Employee               | DOMAIN_ID  |
-    And I do not see following values in list
-      | VALUE | list NAME |
+    But I do not see following values in list
+      | VALUE | LIST NAME |
       | AML   | DOMAIN_ID |
       | CDD   | DOMAIN_ID |
       | ODD   | DOMAIN_ID |
       | WLM   | DOMAIN_ID |
     When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I select View with name: "Generic"
-    Then I see following values in field
+    Then I see following values in dropdown field
       | VALUE                        | FIELD NAME |
       | AML - External               | DOMAIN_ID  |
       | AML - Manual                 | DOMAIN_ID  |
@@ -164,21 +164,21 @@ Feature: Alert Users Permissions
       | WLM - Sanctions & PEP        | DOMAIN_ID  |
       | WLM - Filtering Transactions | DOMAIN_ID  |
       | WLM - Employee               | DOMAIN_ID  |
-    And I do not see following values in list
-      | VALUE | list NAME |
+    But I do not see following values in list
+      | VALUE | LIST NAME |
       | AML   | DOMAIN_ID |
       | CDD   | DOMAIN_ID |
       | ODD   | DOMAIN_ID |
       | WLM   | DOMAIN_ID |
     And I select View with name: "Watch List Manager"
     And I open section with text: "Supplementary Attributes" if it is not opened
-    Then I see following values in field
+    Then I see following values in dropdown field
       | VALUE                        | FIELD NAME |
       | WLM - Sanctions & PEP        | DOMAIN_ID  |
       | WLM - Filtering Transactions | DOMAIN_ID  |
       | WLM - Employee               | DOMAIN_ID  |
-    And I do not see following values in list
-      | VALUE                     | list NAME |
+    But I do not see following values in list
+      | VALUE                     | LIST NAME |
       | AML                       | DOMAIN_ID |
       | CDD                       | DOMAIN_ID |
       | ODD                       | DOMAIN_ID |

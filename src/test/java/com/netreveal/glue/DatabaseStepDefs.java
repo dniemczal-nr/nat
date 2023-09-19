@@ -115,6 +115,8 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
     @Given("^I select value: \"([^\"]*)\" from \"([^\"]*)\" where \"([^\"]*)\"$")
     public void iSelectValueFromWhere(String value, String queryName, String stepCondition)
             throws Throwable, SQLException, IOException {
+        //using space in value throws Invalid column name exception
+        value = value.replaceAll("\\s", "");
         String sql = "SELECT " + value + " FROM " + queryName + " WHERE " + stepCondition;
         final String count = "SELECT COUNT(*) FROM (" + sql + ")";
 
@@ -133,8 +135,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         utils.putVariable("cellsNum", rsCount.getString("COUNT(*)"));
 
         // Execute the SQL Query. Store results in ResultSet
-        final ResultSet rs = stm.executeQuery(sql);
-
+        ResultSet rs = stm.executeQuery(sql);
 
         // Search for index of the requested column
         int columnNo;
