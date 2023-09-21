@@ -437,7 +437,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
     }
 
-    public void selectFirstNotLockedCase() {
+    public void selectFirstNotLockedCase() throws InterruptedException {
         goToNextPageIfNotLockedCaseIsNotPresent();
         waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
         int counter = 0;
@@ -449,7 +449,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
     }
 
-    public void clickAssignIcon() {
+    public void clickAssignIcon() throws InterruptedException {
         waits.waitForElementToBeClickableAndClick(assignIcon);
     }
 
