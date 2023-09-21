@@ -90,6 +90,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
+        waits.waitForElementVisibility(By.xpath(path));
         return utils.isElementPresent(By.xpath(path));
     }
 
