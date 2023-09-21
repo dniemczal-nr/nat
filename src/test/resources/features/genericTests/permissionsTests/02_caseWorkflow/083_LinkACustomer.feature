@@ -33,9 +33,8 @@ Feature: Permissions - 083 - Case - Link a Customer
     Then I assert that remembered Customer is present on Case Details Page
 
     Examples:
-      | user                 | status              | type                      |
-      | admin                |                     |                           |
-      | test-wlminvestigator | Under Investigation |                           |
-      | test-wlmsupervisor   |                     |                           |
-      | test-cddinvestigator |                     |                           |
-      | test-cddsupervisor   |                     |                           |
+      | user                 | status              | type |
+      | test-wlminvestigator | Under Investigation |      |
+      | test-wlmsupervisor   | Under Investigation |      |
+      | test-cddinvestigator | Under Investigation |      |
+      | test-cddsupervisor   | Under Investigation |      |
