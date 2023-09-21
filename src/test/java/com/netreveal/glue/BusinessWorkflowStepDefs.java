@@ -615,14 +615,14 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
      * @param assignTo e.g. assignTo="admin lastname"
      * @throws Throwable exception
      */
-    @And("^I run action: \"([^\"]*)\", status in: \"([^\"]*)\", status out: \"([^\"]*)\", reason: \"([^\"]*)\", "
+    @When("^I run action: \"([^\"]*)\", status in: \"([^\"]*)\", status out: \"([^\"]*)\", reason: \"([^\"]*)\", "
             + "assign to: \"([^\"]*)\"$")
     public void iRunPredefinedWorkflowAction(String actionName, String statusIn, String statusOut, String reason,
                                              String assignTo) throws Throwable {
         genericStep.iClickOnTabWithLabel("Alert Details");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iStoreValueInField("DATA_SOURCE_NAME");
-        genericStep.iSeeValueInFieldWithLabel(statusIn, "STATUS_RESOURCE_KEY");
+        genericStep.iSeeValueInFieldWithLabel(statusIn, "pairRight fieldspan_WLM_AlertDetails_Status");
         genericStep.iClickOnTabWithLabel("Message Details");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iStoreValueInFieldInRowInSectionName("Currency", "1", "Message Details");

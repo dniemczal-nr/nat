@@ -9,7 +9,7 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] Workflow - Reason codes for
     And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-4786_1
-  Scenario Outline: Customer
+  Scenario Outline: Verify if customer is created
     When I select menu option: "Back Office->Subjects->Customers" to call screen
     And I enter value: "<custID>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
@@ -21,7 +21,7 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] Workflow - Reason codes for
 
   @DNBPLATMIG-4786_2
   Scenario Outline: DB update
-    When I run DB update: "<query>" and expect failure
+    When I run DB update: "<query>"
 
     Examples:
       | query                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -67,9 +67,9 @@ Feature: [WLM][P2][DNBPLATMIG-4548][DNBPLATMIG-4786] Workflow - Reason codes for
     And I click on tab with part of label: "Override"
     And I wait here for several seconds
     Then I see following values in field
-      | VALUE                                                                                   | FIELD NAME                                                          |
-      | SC015 Confirmed transactions Sanction Stop                                              | pairRight fieldspan_DNB_CDD_OverridesActived  platformRedBackground |
-      | Blocked WLM realtime transaction [Y/N]: Yes.                                            | cell_CDD_ContributionInfo_1                                         |
+      | VALUE                                        | FIELD NAME                                                          |
+      | SC015 Confirmed transactions Sanction Stop   | pairRight fieldspan_DNB_CDD_OverridesActived  platformRedBackground |
+      | Blocked WLM realtime transaction [Y/N]: Yes. | cell_CDD_ContributionInfo_1                                         |
 
     Examples:
       | custName        | custID               |

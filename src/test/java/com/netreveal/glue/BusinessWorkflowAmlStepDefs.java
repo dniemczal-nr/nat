@@ -1078,7 +1078,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iWaitForProcessingEnd();
     }
 
-    @And("^I assign to me Alert with id: \"([^\"]*)\" relating customerId: \"([^\"]*)\" with view: \"([Generic|Watch "
+    @When("^I assign to me Alert with id: \"([^\"]*)\" relating customerId: \"([^\"]*)\" with view: \"([Generic|Watch "
             + "List Manager]*)\" and go to it$")
     public void iAssignToMeAlertWithIdRelatingCustomerIdWithViewAndGoToIt(String alertId, String customerId,
                                                                           String view) throws Throwable {
@@ -1098,7 +1098,8 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iOpenSectionWithTextIfItIsNotOpened("Linked To");
         genericStep.iEnterValueToTextField(customerId, fieldName);
         genericStep.iClickButtonWithLabel("Search");
-        genericStep.iClickOnLinkWithText("Assign To Me");
+        genericStep.iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(String.format(utils.getLocatorPropValue(
+                "XPATH_LINK_BY_TEXT"), "Assign To Me"));
         genericStep.iWaitForProcessingEnd();
     }
 

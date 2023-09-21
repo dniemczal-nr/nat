@@ -4821,12 +4821,26 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param variableName e.g. variableName="ALERT_IDENTIFIER"
      * @param sectionName e.g. variableName="ALERT_IDENTIFIER"
      */
-    @And("^I store value in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
+    @When("^I store value in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
     public void iStoreValueInField(String variableName, String sectionName) {
         WebElement section = utils.getSectionByName(sectionName);
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ANY_FIELD"), variableName);
         utils.waitForElementVisibility(By.xpath(xpath));
         String value = section.findElement(By.xpath(xpath)).getAttribute("value");
+        utils.putVariable(variableName, value);
+    }
+
+    /**
+     * It reads the value of the filed and stores it under variable name given in the parameter
+     *
+     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
+     * @param variableName e.g. secondCaseName"
+     */
+    @When("^I store value in field: \"([^\"]*)\" under variable with name: \"([^\"]*)\"$")
+    public void iStoreValueInFieldUnderVariableWithName(String fieldName, String variableName) {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_ANY_FIELD"), fieldName);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        String value = driver.findElement(By.xpath(xpath)).getAttribute("value");
         utils.putVariable(variableName, value);
     }
 

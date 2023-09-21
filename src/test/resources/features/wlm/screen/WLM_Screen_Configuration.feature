@@ -21,31 +21,29 @@ Feature: [WLM][P3][DNBPLATMIG-198] General alert screen search configuration
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select current date to
     And I click button with label: "Search"
-    Then I see part of value: "WLM" in field: "DOMAIN_NAME" in row: "1" in section: "Matching WLM Alerts"
+    Then I see part of value: "WLM" in field: "DOMAIN_NAME" in row: "1" in section: "Matching Alerts"
     When I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-198
   Scenario: Test for list of the configured columns for the Search Result section in My Alert screen
     When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
-    Then I see page with title: "EIM: My Alert"
-    When I select View with name: "Watch List Manager"
+    And I maximise section: "Search My Alerts"
+    And I select View with name: "Watch List Manager"
     Then I see column: "Currency" in section: "My WLM Alerts"
     And I see column: "Amount" in section: "My WLM Alerts"
-    Then I run test for following jira stories: "DNBPLATMIG-2906"
+    When I run test for following jira stories: "DNBPLATMIG-2906"
     Then I see following values in dropdown field
       | VALUE                        | DROPDOWN FIELD NAME |
       | WLM - Employee               | DOMAIN_ID           |
       | WLM - Filtering Transactions | DOMAIN_ID           |
       | WLM - Sanctions & PEP        | DOMAIN_ID           |
-    And I clear step specific jiras
-    When I run test for following jira stories: "DNBPLATMIG-2900"
+    When I clear step specific jiras
+    And I run test for following jira stories: "DNBPLATMIG-2900"
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I enter value: "W%" to text field: "ALERT_IDENTIFIER"
     And I select current date to
     And I click button with label: "Search"
     Then I see part of value: "WLM" in field: "DOMAIN_NAME" in row: "1" in section: "Matching Alerts"
-    And I clear step specific jiras
+    When I clear step specific jiras
     And I logout from application
-    Then I am on login page

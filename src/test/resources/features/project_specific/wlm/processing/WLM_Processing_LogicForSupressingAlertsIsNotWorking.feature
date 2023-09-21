@@ -9,8 +9,9 @@ Feature: [WLM][P1][DNBPLATMIG-4621] Processing - Logic for supressing alerts in 
     Given I open environment
 
   @DNBPLATMIG-4621
-  Scenario Outline: Changing Address for out of Norway
+  Scenario Outline: [AC S14] Changing Address for out of Norway
     When I log into application by login: "admin" and password: "password"
+    And I send "1" number of messages with name: "DNBPLATMIG-4621_Cust.xml"
     And I go to Customer with name: "<custName>"
     And I click on tab with label: "Alerts"
     Then I see following values in table

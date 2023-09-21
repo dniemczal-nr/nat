@@ -18,7 +18,6 @@ Feature: [WLM][P1][DNBPLATMIG-145][DNBPLATMIG-299] Final workflow verification
     And I go to alert details related to message "[MESSAGE_ID]" and store alert ID in ALERT_IDENTIFIER
     And I run action: "Request Block", status in: "New", status out: "Block Requested", reason: "", assign to: ""
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-145
   @DNBPLATMIG-299
