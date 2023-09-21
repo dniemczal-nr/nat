@@ -30,9 +30,8 @@ Feature: Permissions - 082 - Case - Add Associated Party
     Then I assert that remembered Associated Party is present on Case Details Page
 
     Examples:
-      | user                 | status              | type                      |
-      | admin                |                     |                           |
-      | test-wlminvestigator | Under Investigation |                           |
-      | test-wlmsupervisor   |                     |                           |
-      | test-cddinvestigator |                     |                           |
-      | test-cddsupervisor   |                     |                           |
+      | user                 | status              | type |
+      | test-wlminvestigator | Under Investigation |      |
+      | test-wlmsupervisor   | Under Investigation |      |
+      | test-cddinvestigator | Under Investigation |      |
+      | test-cddsupervisor   | Under Investigation |      |

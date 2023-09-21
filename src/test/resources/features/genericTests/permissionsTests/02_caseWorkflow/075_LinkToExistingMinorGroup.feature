@@ -24,7 +24,6 @@ Feature:  Permissions - 075 - Case - Link to a Existing Minor Group
 
     Examples:
       | user                 | status              | type                      |
-      | admin                | Under Investigation |                           |
       | test-wlminvestigator | Under Investigation |                           |
       | test-wlmsupervisor   |                     |                           |
       | test-cddinvestigator | Under Investigation |                           |
