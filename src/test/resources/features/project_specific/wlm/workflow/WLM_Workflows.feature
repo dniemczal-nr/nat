@@ -42,7 +42,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     Then I see alert status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.UNDER_INVESTIGATION.ACTIONS"
     When I click on tab with label: "Alert Management"
-    Then I see value: "userek test" in field: "ASSIGNED_TO_NAME"
+    Then I see value: "userek test" in field: "pairRight fieldspan_WLM_assignedToName"
     When I run test for following jira stories: "DNBPLATMIG-1737"
     And I run test for following jira stories: "DNBPLATMIG-1922"
     When I click WLM Key Action button with label: "Request For Information"
@@ -77,7 +77,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I clear step specific jiras
     Then I see alert status: "Under Investigation"
     When I click on tab with label: "Alert Management"
-    Then I see value: "userek test" in field: "ASSIGNED_TO_NAME"
+    Then I see value: "userek test" in field: "pairRight fieldspan_WLM_assignedToName"
     When I run test for following jira stories: "DNBPLATMIG-1737"
     And I click WLM Key Action button with label: "Assign To Me"
     And I clear step specific jiras
@@ -129,7 +129,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I clear step specific jiras
     Then I see alert status: "Under Investigation"
     When I click on tab with label: "Alert Management"
-    Then I see value: "WLM Batch" in field: "ASSIGNED_TO_NAME"
+    Then I see value: "WLM Batch" in field: "pairRight fieldspan_WLM_assignedToName"
     When I run test for following jira stories: "DNBPLATMIG-1737"
     And I click WLM Key Action button with label: "Assign To Me"
     And I clear step specific jiras
@@ -220,7 +220,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I select value: "HIGH RISK" in row: "1" from dropdown list with name: "ROLE_PEP_TYPE"
     And I click button with label: "Update"
     And I click WLM Key Action button with label: "Match"
-    Then I see selected radio button with id: "WLM__ReasonCommentFlags__WLM__PEP"
+    Then I see checkbox with name: "PEP_FLAG" is selected
     And I see html attribute: disabledButton in radio button with name: "PEP_FLAG"
     And I see html attribute: disabledButton in radio button with name: "SANCTIONED_FLAG"
     When I click button with label: "Save"
@@ -485,23 +485,21 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [DNBPLATMIG-2835] WLM Case: Related case tab, user is directed to the case detail screen
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "test", type: "WLM - Sanctions & PEP", organizationUnit: "Norway LC"
-    And I store value in field: "CASE_NAME"
+    And I store value in field: "CASE_NAME" under variable with name: "firstCaseName"
     And I create new Case with narrativeCase: "test2", type: "WLM - Sanctions & PEP", organizationUnit: "Norway LC"
+    And I store value in field: "CASE_NAME" under variable with name: "secondCaseName"
     And I select menu option: "Group Work->All Cases" to call screen
-    And I go to Case with id: "[CASE_NAME]"
+    And I go to Case with id: "[firstCaseName]"
     And I click on tab with part of label: "Related Cases"
     And I click icon button with hint: "Link another case to this case"
-    And I enter value: "* " to text field: "CASE_IDENTIFIER"
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Under Investigation" from dropdown list with name: "STATUS_ID"
-    And I select value: "Norway LC" from dropdown list with name: "ORGUNIT_ID"
+    And I enter value: "[secondCaseName]" to text field: "CASE_IDENTIFIER"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     And I click on link in row: "1" in field "ASSOC_CASE_NAME" in section name: "Related Cases (1)"
-    But I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
-    And I see value: "[CASE_NAME]" in field: "CASE_NAME" in row: "1" in section name: "Related Cases (1)"
+    Then I do not see value: "[firstCaseName]" in field: "pairRight fieldspan_AML__CaseName_Edit"
+    But I see value: "[firstCaseName]" in field: "CASE_NAME" in row: "1" in section name: "Related Cases (1)"
     When I click on link in row: "1" in field "ASSOC_CASE_NAME" in section name: "Related Cases (1)"
-    Then I see value: "[CASE_NAME]" in field: "CASE_NAME"
+    Then I see value: "[firstCaseName]" in field: "CASE_NAME"
     And I logout from application
 
   @DNBPLATMIG-1847

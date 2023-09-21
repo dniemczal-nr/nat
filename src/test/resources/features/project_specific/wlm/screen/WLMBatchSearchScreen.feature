@@ -74,7 +74,6 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
     And I logout from application
 
   @DNBPLATMIG-2775
-    @alamakota1
   Scenario Outline: [AC S3][DNBPLATMIG-2775] All alerts screen: For WLM RT alerts source should be displayed as Real Time (not Batch)
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
