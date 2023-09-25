@@ -4,9 +4,12 @@ import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.support.*;
 import com.util.Config;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+
+import java.io.File;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -32,11 +35,16 @@ public class TestFilesStepDefs {
     @Given("I set connection with SMBD server")
     public void iSetConnectionWithSmbdServer() {
         remoteServerConnection.setConnection(Config.getSmbdServerUserName(), Config.getSmbdServerHost(),
-                Integer.parseInt(Config.getSmbdServerHost()), Config.getSmbdServerPrivateKeyLocalPath());
+                Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath());
     }
 
     @Given("I set SFTP Channel connection with BATCH server")
     public void iSetSftpChannelConnectionWithBatchServer() {
+        remoteServerConnection.setSftpChannelConnection();
+    }
+
+    @And("I set SFTP Channel connection with SMBD server")
+    public void iSetSFTPChannelConnectionWithSMBDServer() {
         remoteServerConnection.setSftpChannelConnection();
     }
 
@@ -80,6 +88,25 @@ public class TestFilesStepDefs {
         utils.putVariable("newTestFileName", newFileName);
     }
 
+    @And("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" orgunit directory")
+    public void iInsertFileFromWithCorrectEndofdayIntoOrgunitDirectory(String filename, String filepath,
+                                                                           String orgunit) {
+        String outputPath = filepath + filename.replace("YYYYMMDD", utils.getVariable("endofday"));
+        testDataHandler.copyExplicitFile(filepath + filename, outputPath);
+        remoteServerConnection.putFileInRemoteDirectory(outputPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath().replace("80026", orgunit));
+        File fileToRemove = new File(outputPath);
+        fileToRemove.delete();
+    }
+
+    @And("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" SMBD directory")
+    public void smbdIInsertFileFromWithCorrectEndofdayIntoOrgunitDirectory(String filename, String filepath,
+                                                                       String orgunit) {
+        String outputPath = filepath + filename;
+        testDataHandler.copyExplicitFile(filepath + filename, outputPath);
+        remoteServerConnection.putFileInRemoteDirectory(outputPath,
+                Config.getSmbdTransactionDirectory().replace("80026", orgunit));
+    }
 
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType) {

@@ -35,6 +35,10 @@ public class Config {
         }
     }
 
+    public static String getSmbdTransactionDirectory() {
+        return sSmbdTransactionDirectory;
+    }
+
     public static String getCurrentPropertyFile() {
         return properties;
     }
@@ -217,12 +221,16 @@ public class Config {
         return getProperty(sBatchServerPort, false);
     }
 
+    public static String getSmbdServerPort() {
+        return getProperty(sSmbdServerPort, false);
+    }
+
     public static String getUserDataPassword1() {
         return getProperty(sUserDataPassword1, false);
     }
 
     public static String getSmbdServerUserName() {
-        return null;
+        return getProperty(sSmbdServerUserName, false);
     }
 
     public static String getSmbdServerPrivateKeyLocalPath() {

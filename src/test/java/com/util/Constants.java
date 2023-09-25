@@ -50,7 +50,10 @@ public class Constants {
     public static final String sSmbdServerPrivateKeyLocalPath = "smbdServerPrivateKeyLocalPath";
 
     public static final String sBatchServerPort = "batchServerPort";
+    public static final String sSmbdServerPort = "smbdServerPort";
+    public static final String sSmbdServerUserName = "smbdServerUserName";
     public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal_batch/data/acquisition80026";
+    public static final String sSmbdTransactionDirectory = "/opt/netreveal_smbd/amldet/data/SUSPICIOUS_ACTIVITY/transactions/transactions_80026";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
