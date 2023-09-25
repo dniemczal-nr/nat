@@ -43,7 +43,7 @@ public class TestFilesStepDefs {
         remoteServerConnection.setSftpChannelConnection();
     }
 
-    @And("I set SFTP Channel connection with SMBD server")
+    @Given("I set SFTP Channel connection with SMBD server")
     public void iSetSFTPChannelConnectionWithSMBDServer() {
         remoteServerConnection.setSftpChannelConnection();
     }
@@ -88,7 +88,7 @@ public class TestFilesStepDefs {
         utils.putVariable("newTestFileName", newFileName);
     }
 
-    @And("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" orgunit directory")
+    @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" orgunit directory")
     public void iInsertFileFromWithCorrectEndofdayIntoOrgunitDirectory(String filename, String filepath,
                                                                            String orgunit) {
         String outputPath = filepath + filename.replace("YYYYMMDD", utils.getVariable("endofday"));
@@ -99,8 +99,8 @@ public class TestFilesStepDefs {
         fileToRemove.delete();
     }
 
-    @And("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" SMBD directory")
-    public void smbdIInsertFileFromWithCorrectEndofdayIntoOrgunitDirectory(String filename, String filepath,
+    @When("^I insert file \"([^\"]*)\" from \"([^\"]*)\" with correct end of day into \"([^\"]*)\" SMBD directory")
+    public void iInsertFileFromWithCorrectEndofdayIntoSmbdDirectory(String filename, String filepath,
                                                                        String orgunit) {
         String outputPath = filepath + filename;
         testDataHandler.copyExplicitFile(filepath + filename, outputPath);
