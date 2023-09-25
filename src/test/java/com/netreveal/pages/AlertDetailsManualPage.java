@@ -315,7 +315,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'SELECT_EMPLOYEE')]/a)[1]")
     private WebElement firstSearchedEmployee;
 
-    @FindBy(xpath = "c")
+    @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "(//table[contains(@id,'AMLOpenForCust')]//"

@@ -121,25 +121,12 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     }
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
-        boolean found;
-        boolean nextPagePresent = utils.isElementPresent(goToNextPage);
-        while (nextPagePresent) {
-            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
-                    + scenarioDataContainer.getValue("caseName") + "')]";
-            waits.waitForElementVisibility(firstEntityRow);
-            found = utils.isElementPresent(By.xpath(path));
-
-            if (found) {
-                return true;
-            }
-            goToNextPage.click();
-            Thread.sleep(3000);
-            nextPagePresent = utils.isElementPresent(goToNextPage);
-        }
-
+        caseNameField.sendKeys(scenarioDataContainer.getValue("caseName"));
+        Thread.sleep(3000);
         String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                 + scenarioDataContainer.getValue("caseName") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
+        boolean found;
         found = utils.isElementPresent(By.xpath(path));
         return found;
     }
