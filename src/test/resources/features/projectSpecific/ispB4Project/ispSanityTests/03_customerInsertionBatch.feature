@@ -5,7 +5,7 @@
 @IspSanity
 @IspBatch
 
-Feature: Put data to be processed by BatchBridge Data Acquisition
+Feature: 03 Put data to be processed by BatchBridge Data Acquisition
 
   Background:
     Given I increment endofday by one for orgUnit code: "80026"
@@ -13,7 +13,7 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I set SFTP Channel connection with BATCH server
 
   Scenario: Put CUSTOMERS files to be processed by BatchBridge Data Acquisition
-    And I read and store date from endofday file from BATCH server for orgUnit code: "80026"
+    When I read and store date from endofday file from BATCH server for orgUnit code: "80026"
     And I copy file "CUSTOMERS_YYYYMMDD.txt" and name it using stored endofday date and remember it
     Then I put remembered test file with CUSTOMER Entity Type into waiting folder
     And I assert that remembered test file with CUSTOMER Entity Type is in done folder

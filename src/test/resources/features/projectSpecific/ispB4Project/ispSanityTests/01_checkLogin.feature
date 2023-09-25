@@ -6,7 +6,7 @@
 @OOTB_Sanity
 @IspSanity
 
-Feature: NetReveal login permission procedure tests per user
+Feature: 01 NetReveal login permission procedure tests per user
 
   Background:
     Given I open NetReveal Environment

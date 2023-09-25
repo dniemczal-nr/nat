@@ -5,7 +5,7 @@
 @NetRevealMenuItems
 @IspSanity
 
-Feature: Test of accessibility of NetReveal menu items for ISP users
+Feature: 02 Test of accessibility of NetReveal menu items for ISP users
 
   Background:
     Given I open NetReveal Environment

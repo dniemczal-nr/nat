@@ -5,7 +5,7 @@
 @IspSanity
 @IspOdd
 
-Feature: Check if the customer marked for scoring is getting ODD rescore
+Feature: 04 Check if the customer marked for scoring is getting ODD rescore
 
   Scenario Outline: Mark the customer for rescore and check if the rescore happens
     Given The "<customer>" is present in Customers table

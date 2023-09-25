@@ -40,9 +40,20 @@ public class Constants {
 
     public static final String sBatchServerUserName = "batchServerUserName";
     public static final String sBatchServerHost = "batchServerHost";
+    public static final String sSmbdServerHost = "smbdServerHost";
+    public static final String sUi2ServerHost = "ui2ServerHost";
+    public static final String sUiServerHost = "uiServerHost";
+    public static final String sRtServerHost = "rtServerHost";
+    public static final String sRt2ServerHost = "rt2ServerHost";
+    public static final String sMqServerHost = "mqServerHost";
     public static final String sBatchServerPrivateKeyLocalPath = "batchServerPrivateKeyLocalPath";
+    public static final String sSmbdServerPrivateKeyLocalPath = "smbdServerPrivateKeyLocalPath";
+
     public static final String sBatchServerPort = "batchServerPort";
+    public static final String sSmbdServerPort = "smbdServerPort";
+    public static final String sSmbdServerUserName = "smbdServerUserName";
     public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal_batch/data/acquisition80026";
+    public static final String sSmbdTransactionDirectory = "/opt/netreveal_smbd/amldet/data/SUSPICIOUS_ACTIVITY/transactions/transactions_80026";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
