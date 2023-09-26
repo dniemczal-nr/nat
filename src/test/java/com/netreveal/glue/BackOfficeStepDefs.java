@@ -1159,7 +1159,7 @@ public class BackOfficeStepDefs {
     public void iLinkCardToExistingCaseOnCardDetailsPage() {
         cardDetailsPage = CardDetailsPage.initCardDetailsPage();
         cardDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        cardDetailsPage.findCaseById("%A%");
+        cardDetailsPage.findCaseById("%C%");
         cardDetailsPage.getFirstCaseName();
         cardDetailsPage.selectFirstCase();
     }
@@ -1183,7 +1183,7 @@ public class BackOfficeStepDefs {
     public void iLinkEmployeeToExistingCaseOnEmployeeDetailsPage() {
         employeeDetailsPage = EmployeeDetailsPage.initEmployeeDetailsPage();
         employeeDetailsPage.clickMainActionButtonWithOption("Link entity to existing case");
-        employeeDetailsPage.findCaseById("%A%");
+        employeeDetailsPage.findCaseById("%C%");
         employeeDetailsPage.getFirstCaseName();
         employeeDetailsPage.selectFirstCase();
     }

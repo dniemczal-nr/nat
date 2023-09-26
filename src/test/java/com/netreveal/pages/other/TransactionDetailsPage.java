@@ -43,7 +43,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "//img[@src='/netreveal/imgs/LinkNewCases.png']")
     private WebElement linkTransactionToNewCaseButton;
 
-    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    @FindBy(xpath = "//input[contains(@title,'Case Name')]")
     private WebElement caseNameField;
 
     @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
@@ -122,7 +122,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
         caseNameField.sendKeys(scenarioDataContainer.getValue("caseName"));
-        Thread.sleep(3000);
+        wait.wait(3);
         String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                 + scenarioDataContainer.getValue("caseName") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
