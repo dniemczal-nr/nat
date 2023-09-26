@@ -22,6 +22,14 @@ public class DatabaseStepDefs {
         databaseDataHandler.storeAllUsersData();
     }
 
+    @Then("I assert that there are new detections present")
+    public void iAssertThatThereAreNewDetectionsPresent() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        int numberOfNewDetections = databaseDataHandler.getNumberOfNewDetections();
+        System.out.println("Number of new detections: " + numberOfNewDetections);
+        assertThat(numberOfNewDetections).isAtLeast(1);
+    }
+
     @Given("I get and store example WLM alerts from DB")
     public void iGetAndStoreExampleWlmAlertsFromDb() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
