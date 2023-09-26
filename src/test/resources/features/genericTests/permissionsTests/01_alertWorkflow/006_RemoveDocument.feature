@@ -14,6 +14,7 @@ Feature: Permissions - 006 - Alert - Remove Document
   Scenario Outline: Checking if user with permissions can remove document
     When I log into NetReveal as "<user>"
     And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                     |
       | Date From       | 01/01/2000                |

@@ -197,7 +197,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I select the first not locked Case on All Cases Page$")
-    public void iSelectTheFirstNotLockedCaseOnAllCasesPage() {
+    public void iSelectTheFirstNotLockedCaseOnAllCasesPage() throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.selectFirstNotLockedCase();
     }
@@ -1048,6 +1048,7 @@ public class GroupWorkStepDefs {
     public void iAmSearchingForAnAlertWithARememberedIdOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.fillAlertIdFieldWithRememberedValue();
+        allAlertsPage.clickSearch();
     }
 
     @When("^I delete first task assigned to \"(.*)\" using trash icon on Alert Details Page$")
@@ -1451,7 +1452,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I assign case to user \"(.*)\" \\(mass action\\) with reason \"(.*)\" on All Cases Page$")
-    public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String user, String reason) {
+    public void iAssignCaseToUserMassActionWithReasonOnAllCasesPage(String user, String reason) throws InterruptedException {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickAssignIcon();
         allCasesPage.selectUserToWhomCaseWillBeAssigned(user);

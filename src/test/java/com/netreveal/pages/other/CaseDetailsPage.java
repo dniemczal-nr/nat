@@ -1304,7 +1304,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void linkAccountIfThereIsNoAccountLinked() {
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstUnlinkButton)) {
             waits.waitForElementToBeClickableAndClick(linkAccountToCaseArrow);
             waits.waitForElementVisibility(accountNameField);
             accountNameField.clear();
@@ -1350,7 +1350,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void linkEmployeeIfThereIsNoEmployeeLinked() {
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstUnlinkButton)) {
             waits.waitForElementToBeClickableAndClick(linkEmployeeToCaseButton);
             waits.waitForElementVisibility(employeeIdField);
             employeeIdField.clear();
