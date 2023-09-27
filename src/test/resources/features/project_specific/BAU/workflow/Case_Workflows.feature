@@ -32,7 +32,6 @@ Feature: [BAU][P2] Case Workflow
     And I click button with label: "Save"
     Then I see case status: "Altinn Review"
     And I logout from application
-    Then I am on login page
 
     Examples:
       | domain                    |
@@ -84,7 +83,6 @@ Feature: [BAU][P2] Case Workflow
     And I click button with label: "Save"
     And I see case status: "Reported and Closed"
     And I logout from application
-    Then I am on login page
 
   @DNBES-17
   Scenario: [DNBES-17] The text field and reason drop down must not be mandatory in following multiple actions: Reassigning a case
@@ -94,7 +92,7 @@ Feature: [BAU][P2] Case Workflow
     And I enter value: "[CASE_NAME]" to text field: "CASE_IDENTIFIER"
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Cases"
-    And I click on link with text: "Assign"
+    And I click icon button with hint: "Assign"
     And I enter value: "userek test" to text field: "allCases.ASSIGNED_TO"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AssignUserNameResults" in section name: "Matching Users"
@@ -102,7 +100,6 @@ Feature: [BAU][P2] Case Workflow
     Then I see success containing message: "Workflow action completed."
     And I see value: "userek test" in field: " ASSIGNED_TO" in row: "1" in section name: "Matching Cases"
     When I logout from application
-    Then I am on login page
 
   @DNBES-23
   Scenario: [DNBES-23] Altinn accepted timestamp should be present

@@ -26,6 +26,7 @@ Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] Case Processing Customer Account-S
     When I unlock all entities
     And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
     And I link Case to New Customer as Main Subject with customerId: "[CUSTOMER_ID]"
     And I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
