@@ -12,7 +12,7 @@ import static com.google.common.truth.Truth.assertThat;
 public class OddSanityIspSteps {
 
     private DatabaseDataHandler databaseDataHandler;
-    private Waits waits;
+    private Waits waits = new Waits();
 
     @Given("^The \"(.*)\" is present in Customers table")
     public void theCustomerIsPresentInCustomersTable(String customer) throws Exception {
@@ -26,9 +26,17 @@ public class OddSanityIspSteps {
 
     @Given("^The \"(.*)\"'s is not marked for rescore")
     public void theCustomerSIsNotMarkedForRescore(String customer) throws Exception {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
-        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        String result;
+        int tries = 3;
+        do {
+            if (tries < 3) {
+                waits.waitForSeconds("60");
+            }
+            databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+            String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
+            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        }
+        while (result.contains("1") && tries-- > 0);
         if (result.equalsIgnoreCase("1")) {
             throw (new Exception("Customer is awaiting scoring already"));
         }
