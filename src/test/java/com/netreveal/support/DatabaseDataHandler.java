@@ -268,4 +268,11 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         queries[0] = query;
         netRevealDatabase.executeSqlUpdateQuery(queries);
     }
+
+    public int getNumberOfNewDetections() {
+        String query = "SELECT COUNT(1) AS NEW_DETECTIONS FROM SMBD_DETECTION\n"
+                + "WHERE DETECTION_TIMESTAMP > CURRENT_TIMESTAMP - 0.4";
+        String result = executeSelectStatementAndGetSpecificColumn(query, "NEW_DETECTIONS");
+        return Integer.parseInt(result);
+    }
 }
