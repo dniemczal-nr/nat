@@ -42,7 +42,7 @@ Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-
     When I clear step specific jiras
     And I run test for following jira stories: "DNBPLATMIG-783,DNBPLATMIG-576"
     Then I see value: "Norway Eiendom" in field: "ORGUNIT_NAME"
-    And I see value: "Nei" in field: "MT2_TERR_FIN"
+    And I see value: "Nei" in dropdown list with name: "MT2_TERR_FIN"
     When I click button with label: "Save"
     And I run test for following jira stories: "DNBPLATMIG-428,DNBPLATMIG-576"
     And I select value: "Ja" from dropdown list with name: "MT2_TERR_FIN"

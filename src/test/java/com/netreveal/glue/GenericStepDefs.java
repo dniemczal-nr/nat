@@ -1774,8 +1774,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param linkText e.g. linkText="Save View"
      * @throws Throwable exception
      */
-    @And("^I click on link with text: \"([^\"]*)\"$")
+    @When("^I click on link with text: \"([^\"]*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
+        linkText = utils.getOrConvertValue(linkText);
         utils.waitForElementVisibility(By.xpath(String.format(utils.getLocatorPropValue("XPATH_LINK_BY_TEXT"),
                 linkText)));
         try {

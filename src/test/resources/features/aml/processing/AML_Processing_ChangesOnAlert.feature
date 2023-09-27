@@ -14,9 +14,9 @@ Feature: [AML][P2] Processing - Changes on Alert
   Scenario: [DNBPLATMIG-34][DNBPLATMIG-529][DNBPLATMIG-789] Changes on Alert
     When I create new Alert with alertDescription: "Test request information", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     Then I see following values in field
-      | VALUE         | FIELD NAME                                  |
-      | admin lastnam | pairRight fieldspan_AML__AlertLastUpdatedBy |
-      | Triage        | pairRight fieldspan_AML__Status             |
+      | VALUE          | FIELD NAME                                  |
+      | admin lastname | pairRight fieldspan_AML__AlertLastUpdatedBy |
+      | Triage         | pairRight fieldspan_AML__Status             |
     When I run test for following jira stories: "DNBPLATMIG-406"
     And I click AML Key Action button with label: "Request for Information"
     And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
@@ -144,7 +144,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I enter value: "Change status Test" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see value: "Awaiting Information" in field: "pairRight fieldspan_AML__Status"
-    When I click on link with text: "My Alerts"
+    When I click icon button with hint: "My Alerts"
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     Then I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "My Alerts"
     And I logout from application
@@ -170,16 +170,16 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I create new Alert with alertDescription: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "HABIB AL-LOUBIRI HABIB"
     And I link Case to Alert
-    Then I see value: "AL-LOUBIRI HABIB, HABIB" in field: "pairRight fieldspan_AML__CaseName "
+    Then I see value: "AL-LOUBIRI HABIB, HABIB" in field: "pairRight fieldspan_AML__CaseName"
     When I create new Alert with alertDescription: "Test1", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "AMOS MIDZI BERNARD"
     And I click on link with text: "Alert Details"
     And I click AML Key Action button with label: "Link To New Case"
-    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit "
+    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit"
     When I enter value: "Test2" to text field: "CASE_NARRATIVE"
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit "
+    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit"
     And I logout from application
 
   @DNBPLATMIG-1116

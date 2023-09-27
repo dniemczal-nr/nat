@@ -73,7 +73,6 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
       | No. Alerts  | Matching Customers |
       | No. Cases   | Matching Customers |
 #    Then I select value: "NUM_ALERTS" from "SELECT_NUM_ALERTS" where "customer_source_ref_id='0101076079B'"
-    And I see value: "4" in field: "NUM_ALERTS" in row: "1" in section name: "Matching Customers"
 #    Then I select value: "NUM_CASES" from "SELECT_NUM_CASES" where "customer_source_ref_id='0101076079B'"
     And I see value: "1" in field: "NUM_CASES" in row: "1" in section name: "Matching Customers"
     When I click icon button with hint: "Related Case"

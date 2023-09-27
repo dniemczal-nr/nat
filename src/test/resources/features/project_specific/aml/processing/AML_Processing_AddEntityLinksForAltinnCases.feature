@@ -15,8 +15,8 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Test fo Entity Links", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "%AGNES TAYLOR%"
-    And I link Case to New Customer with customerName: "IRIS SHORT"
-    And I link Case to New Customer with customerName: "%ABD ABD AL HAFIZ%"
+    And I link Case to New Customer as Main Subject with customerName: "IRIS SHORT"
+    And I link Case to New Customer as Main Subject with customerName: "%ABD ABD AL HAFIZ%"
     And I click element with label: "Case Details"
     And I create Altinn Report with caseReasons: "Annet"
     And I go to Add Altinn Entity Link
