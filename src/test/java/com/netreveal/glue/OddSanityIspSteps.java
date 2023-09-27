@@ -43,7 +43,7 @@ public class OddSanityIspSteps {
     }
 
     @When("^I mark the \"(.*)\" for rescore by changing the flag")
-    public void iMarkTheCustomerForRescoreByChangingTheFlag(String customer) {
+    public void iMarkTheCustomerForRescoreByChangingTheFlag(String customer) throws Exception {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String query = String.format("UPDATE CUSTOMER_DYNAMIC SET NEED_RESCORE_FLAG='Y' WHERE CUSTOMER_ID='%s'", customer);
         databaseDataHandler.executeUpdateStatementAndCommit(query);
