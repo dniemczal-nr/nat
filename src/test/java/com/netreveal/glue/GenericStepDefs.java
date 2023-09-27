@@ -31,11 +31,9 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
-    private Generic generic;
-    private Waits waits = new Waits();
-    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
-    private TestDataHandler testDataHandler = new TestDataHandler();
-    private GenericProjectWorkflowActions genericProjectWorkflowActions;
+    private final Generic generic;
+    private final Waits waits = new Waits();
+    private final GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {
         this.utils = utils;
@@ -368,12 +366,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             expectedWWActionsList.remove(element.getText());
         }
 
-        String redundantErrorMessage = "\nFollowing redundant workflow actions are visible:";
+        StringBuilder redundantErrorMessage = new StringBuilder("\nFollowing redundant workflow actions are visible:");
         String missingErrorMessage = "\nFollowing workflow actions are missing:";
         boolean testPassed = true;
 
         for (String redundantWWAction : redundantWWActions) {
-            redundantErrorMessage += "\n  - " + redundantWWAction;
+            redundantErrorMessage.append("\n  - ").append(redundantWWAction);
             testPassed = false;
         }
 
@@ -1007,7 +1005,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I do not see field: \"([^\"]*)\"$")
-    public void iDoNotSeeFieldWithGivenName(String fieldName) throws Throwable {
+    public void iDoNotSeeFieldWithGivenName(String fieldName) {
         iDoNotSeeFieldWithGivenName(fieldName, "");
     }
 
@@ -1107,7 +1105,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @Then("^I see part of value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iSeePartOfValueInTable(String partOfValue, String fieldName, String rowNumber, String sectionName)
             throws Throwable {
-        String text = ".//td/textarea[contains(text(),'" + partOfValue + "')]";
         int finalRowNumber = utils.getRowNumber(rowNumber);
         String xpath = ".//h3/a[text()='" + sectionName + "']/ancestor::div";
         waits.waitForElementVisibility(By.xpath(xpath));
@@ -1123,7 +1120,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = ".//th/div[contains(text(),'" + headerName + "')] | .//th[@class='"
                 + headerName + "'] | .//h3/a[text()='" + headerName + "']";
         waits.waitForElementVisibility(By.xpath(xpath));
-        String convertedValue = utils.getOrConvertValue(value);
     }
 
     @Then("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
@@ -1131,7 +1127,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         Select select = new Select(driver.findElement(
                 By.xpath(".//select[@name='" + dropdownName + "' and option[contains(text(),'" + value + "')]]")));
         WebElement option = select.getFirstSelectedOption();
-        String defaultItem = option.getText();
     }
 
     @When("^I store value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in popup section name: \"([^\"]*)\"$")
@@ -1200,7 +1195,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @Then("^I see status: \"([^\"]*)\"$")
     public void iSeeStatus(String statusName) {
-        String currentStatus = "";
+        String currentStatus;
         String xpath = ".//h3/a[@id='EIM_CaseKeyActiontab']";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         currentStatus = element.getText().substring(0, element.getText().indexOf(":"));
