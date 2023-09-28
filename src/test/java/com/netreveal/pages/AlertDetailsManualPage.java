@@ -1926,9 +1926,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     public boolean isRememberedDocumentPresentOnAlertPage() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(alertStatus);
-        By locator = By.xpath("//td[contains(@class,'documentDescription')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("documentComment")
-                + "')] | //td[contains(@class,'AttachedFiles_Comment') and contains(text(),'"
+        By locator = By.xpath("//table[contains(@id,'EIM_AlertContentAttachedFile')]/tbody/tr/td[contains(text(),'"
                 + scenarioDataContainer.getValue("documentComment") + "')]");
         return utils.isElementPresent(locator);
     }

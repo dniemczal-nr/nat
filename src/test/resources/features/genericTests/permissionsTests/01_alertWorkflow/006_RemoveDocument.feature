@@ -21,7 +21,7 @@ Feature: Permissions - 006 - Alert - Remove Document
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
     And I select the first not locked alert on All Alerts Page
-#    And I navigate to "Content" tab on Alert Details Page
+    And I navigate to "Content" tab on Alert Details Page
     And I navigate to "Attached Files" Tab in Content Tab on Alert Details Page
     And I attach document on Alert Details Page
     Then I assert that remembered document is present on Alert Details Page
