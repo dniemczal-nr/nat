@@ -70,7 +70,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//span[contains(@id,'Save')]")
+    @FindBy(xpath = "//img[contains(@alt,'Save')]")
     private WebElement saveButton;
 
     @FindBy(xpath = "//input[contains(@name,'ALERT_SCORE')]")
@@ -340,7 +340,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//input[contains(@name, 'DUE_DATE')]")
     private WebElement dueDateField;
 
-    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     public static AssociatedPartyDetailsPage initAssociatedPartyDetailsPage() {
@@ -676,6 +676,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
         if (utils.isElementPresent(noRowsFoundLabel)) {
             waits.waitForElementToBeClickableAndClick(attachFileButton);
             fillRequiredToAttachFileFields();
+            waits.waitForElementToBeClickableAndClick(saveButton);
+
         }
     }
 
