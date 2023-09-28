@@ -55,6 +55,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     Then I see value: "Test External Comment" in text field: "DNB_EXTERNAL_COMMENT"
     When I enter value: "Change External Comment" to text field: "DNB_EXTERNAL_COMMENT"
     And I click button with label: "Save"
+    And I select tab: "External Comment" in Assemble and View Case Information menu
     Then I see value: "Change External Comment" in text field: "DNB_EXTERNAL_COMMENT"
     When I run test for following jira stories: "DNBPLATMIG-699,DNBPLATMIG-750"
     And I select tab: "Audit" in Assemble and View Case Information menu

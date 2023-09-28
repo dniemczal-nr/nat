@@ -844,9 +844,10 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER",
+                "Matching Customers");
         genericStep.iWaitHereForSeconds("3");
-        genericStep.iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector("Make Main");
+        genericStep.iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector("//a[contains(text(), 'Make Main')]");
     }
 
     /**
