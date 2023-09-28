@@ -18,6 +18,7 @@ Feature: Permissions - 071 - Case - Add Document
     And I am providing and submitting a search criteria on All Cases:
       | field           | value                     |
       | Date From       | 01/01/2000                |
+      | Status          | Under Investigation       |
     And I select the first not locked Case on All Cases Page
     And I navigate to "Content" tab on Case Details Page
     And I navigate to "Attached Files" Tab in Content Tab on Case Details Page
