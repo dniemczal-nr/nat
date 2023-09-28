@@ -35,9 +35,10 @@ Feature: [BAU][P2][DNBES-8] Case Command and Control
   @DNBES-8
   Scenario: Additional columns in Command and Control Configuration report for Cases
     When I select menu option: "Command And Control->Configuration" to call screen
-    And I click on link with text: "AML"
-    And I click on tab with label: "Data Sources"
-    And I click on link with text: "Cases"
+    And I click on first link in field "cell_sys_cc_channel_name_field" in section name: "Channels"
+    Then I see value: "AML" in text field: "CHANNEL_NAME"
+    When I click on tab with label: "Data Sources"
+    And I click element with label: "Name: Cases"
     And I click on tab with label: "Fields"
     And I see following headers in table in section
       | HEADER NAME      | SECTION NAME |

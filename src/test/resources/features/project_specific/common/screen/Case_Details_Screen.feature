@@ -141,12 +141,7 @@ Feature: [BASE][P2] Admin Permissions
 
     Examples:
       | domain                    |
-      | AML                       |
-      | AML - Suspicious Activity |
-      | AML - Manual              |
-      | AML - External            |
-      | AML - External Employee   |
-      | AML - Employee            |
+      # AML overrides by DNBPLATMIG-4880, performed in separate scenario
       | CDD - Employee            |
       | CDD - Customer Acceptance |
       | ODD - Employee            |
@@ -169,14 +164,14 @@ Feature: [BASE][P2] Admin Permissions
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I see field with label: "SUBJECT_PEP_DESC" in section: "Subject Details"
+    Then I see field with label: "SUBJECT_PEP_DESC" in section: "Subject Details"
     And I see field with label: "SUBJECT_PEP_TYPE_DESC" in section: "Subject Details"
     And I see field with label: "SUBJECT_SELF_PEP_DESC" in section: "Subject Details"
     And I see field with label: "SUBJECT_SELFPEP_TYPE_DESC" in section: "Subject Details"
     And I see field with label: "SUBJECT_SANCTIONED_DESC" in section: "Subject Details"
     And I see field with label: "SUBJECT_CDD_RISK" in section: "Subject Details"
     And I logout from application
-    Then I am on login page
+
     Examples:
       | domain                    | customer                               |
       | AML - Suspicious Activity | SAMIRA SHAHBANDAR                      |

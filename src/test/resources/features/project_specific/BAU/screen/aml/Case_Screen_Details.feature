@@ -29,7 +29,7 @@ Feature: [BAU][P2] Case Screen Details
     When I log into application by login: "admin" and password: "password"
     And I create new Case from Home Page by toolbar button with caseNarrative: "Test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
-    Then I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
+    And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
     And I link Case to New Customer as Main Subject with customerId: "[CUSTOMER_ID]"
     And I select menu option: "Group Work->All Cases" to call screen
     And I enter value: "[CASE_NAME]" to text field: "CASE_IDENTIFIER"
@@ -40,18 +40,18 @@ Feature: [BAU][P2] Case Screen Details
     And I enter value: "* " to text field: "ACCOUNT_NAME"
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Accounts"
-    And I store value in field: "ACCOUNT_NAME" in row: "1" in section name: "Matching Accounts"
+    And I store value in field: "cell_EIM__SearchAccountResult_SelectAccount" in row: "1" in section name: "Matching Accounts"
     And I click on select check box in row: "2" in section name: "Matching Accounts"
     And I store value in field: "ACCOUNT_SOURCE_REF_ID" in row: "2" in section name: "Matching Accounts"
     And I click element by id: "DNB__SearchAccount_SearchResult_ToCase_1DNB_SaveAccountLinkToCaseBtn_110_spanicon"
-    And I see success containing message: "Workflow action completed."
-    And I see value: "[ACCOUNT_NAME]" in field: " ACCOUNT_NAME" in row: "1" in section: "Accounts"
+    Then I see success containing message: "Workflow action completed."
+    And I see value: "[cell_EIM__SearchAccountResult_SelectAccount]" in field: " ACCOUNT_NAME" in row: "1" in section: "Accounts"
 #    And I see value: "[ACCOUNT_SOURCE_REF_ID]" in field: " ACCOUNT_SOURCE_REF_ID" in row: "2" in section: "Accounts"
-    And I click icon button with hint: "Link an account to the Case"
-    And I see section with name: "Existing Accounts"
-    And I see value: "[ACCOUNT_NAME]" in field: " ACCOUNT_NAME" in row: "1" in section: "Existing Accounts"
+    When I click icon button with hint: "Link an account to the Case"
+    Then I see section with name: "Existing Accounts"
+    And I see value: "[cell_EIM__SearchAccountResult_SelectAccount]" in field: " ACCOUNT_NAME" in row: "1" in section: "Existing Accounts"
 #    And I see value: "[ACCOUNT_SOURCE_REF_ID]" in field: "ACCOUNT_SOURCE_REF_ID" in row: "2" in section: "Accounts"
-    And I click element by id: "DNB__SearchAccount_SearchResult_ToCase_1DNB_CancelAccountLinkToCaseBtn10_spanicon"
+    When I click element by id: "DNB__SearchAccount_SearchResult_ToCase_1DNB_CancelAccountLinkToCaseBtn10_spanicon"
     And I logout from application
 
   @DNBES-15
@@ -66,7 +66,7 @@ Feature: [BAU][P2] Case Screen Details
     And I enter value: "<custID>" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Accounts"
-    And I store value in field: "cell_EIM__SearchAccountResult_AccountName" in row: "1" in section name: "Matching Accounts"
+    And I store value in field: "ACCOUNT_SOURCE_REF_ID" in row: "1" in section name: "Matching Accounts"
     And I click on select check box in row: "2" in section name: "Matching Accounts"
     And I store value in field: "ACCOUNT_SOURCE_REF_ID" in row: "2" in section name: "Matching Accounts"
     And I click icon button with hint: "Link selected account(s) to an existing case"
@@ -78,6 +78,7 @@ Feature: [BAU][P2] Case Screen Details
     Then I see value: "[cell_EIM__SearchAccountResult_AccountName]" in field: " ACCOUNT_NAME" in row: "1" in section: "Accounts"
 #    And I see value: "[ACCOUNT_SOURCE_REF_ID]" in field: " ACCOUNT_SOURCE_REF_ID" in row: "2" in section: "Accounts"
     And I see value: "Showing 1 to 2 records" in field: "dataTables_info"
+    And I logout from application
 
     Examples:
       | custID      |
@@ -148,6 +149,7 @@ Feature: [BAU][P2] Case Screen Details
     And I click button with label: "Today"
     And I store value in field: "ACTION_DATE_CASE_TO"
     And I click button with label: "Search"
+    And I wait here for several seconds
     Then I see value: "[ACTION_DATE_CASE_TO]" in field: "cell_DNB_AuditLogCase_Date" in row: "1" in section: "Audit Log"
     And I see value: "External Comment updated: Test." in field: "cell_EIM_AuditLog_CommentText" in row: "1" in section: "Audit Log"
     When I logout from application
@@ -218,7 +220,8 @@ Feature: [BAU][P2] Case Screen Details
     And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "%RUDD%"
     And I select tab: "Audit" in Assemble and View Case Information menu
-    And I see value: "Link a Customer (Single Action)" in field: "cell_EIM_AuditLog_Action" in row: "1" in section: "Audit Log"
+    And I wait here for several seconds
+    Then I see value: "Link a Customer (Single Action)" in field: "cell_EIM_AuditLog_Action" in row: "1" in section: "Audit Log"
     And I logout from application
 
   @DNBES-261

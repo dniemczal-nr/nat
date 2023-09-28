@@ -27,7 +27,7 @@ Feature: [BASE][P2] Screen - Check All Alerts/My Active Alerts search screen
     When I enter value: "CDD - Customer Acceptance" to filter field: "Type/Sub-Type"
     Then I see value: "CDD - Customer Acceptance" in field: "DOMAIN_NAME" in row: "1" in section name: "Matching Alerts"
     When I clear filters on interactive section
-    And I enter value: "WLM - Sanctions" to filter field: "Type/Sub-Type"
+    And I enter value: "WLM - Sanctions & PEP" to filter field: "Type/Sub-Type"
     Then I see value: "WLM - Sanctions & PEP" in field: "DOMAIN_NAME" in row: "1" in section name: "Matching Alerts"
 #    Watch List Manager
     When I select View with name: "Watch List Manager"
@@ -95,6 +95,7 @@ Feature: [BASE][P2] Screen - Check All Alerts/My Active Alerts search screen
     Then I see value: "Assign To Me" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
     When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I select View with name: "Generic"
+    And I maximise section: "Search My Alerts"
     And I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
     And I select current date to

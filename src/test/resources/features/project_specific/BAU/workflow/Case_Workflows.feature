@@ -93,7 +93,7 @@ Feature: [BAU][P2] Case Workflow
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Cases"
     And I click icon button with hint: "Assign"
-    And I enter value: "userek test" to text field: "allCases.ASSIGNED_TO"
+    And I enter value: "userek test" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AssignUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"

@@ -24,6 +24,7 @@ Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] Case Processing Customer Account-S
   @DNBPLATMIG-1268_2
   Scenario: Linking customer
     When I unlock all entities
+    And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_NAME_WITH_ACCOUNTS" having "COUNT(account_id) > 1"
     And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing

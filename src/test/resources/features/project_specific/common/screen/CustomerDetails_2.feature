@@ -45,7 +45,7 @@ Feature: [BASE][P1][DNBPLATMIG-1781] Customer Details Screen
     And I see field with label: "BANKRUPT_FLAG" in section: "Full Customer Record"
     And I see field with label: "DNB_NEGATIVE_MEDIA" in section: "Full Customer Record"
     And I see field with label: "DNB_SOURCE_OF_FUNDS" in section: "Full Customer Record"
-    And I see field with label: "LINK_TYPE" in section: "Full Customer Record"
+    But I do not see field with label: "LINK_TYPE" in section: "Full Customer Record"
     And I see field with label: "DNB_NA_COUNTRY_CONCAT" in section: "Full Customer Record"
     And I see field with label: "DNB_TH_COUNTRY_CONCAT" in section: "Full Customer Record"
     And I see field with label: "DNB_SOURCE_OF_FUNDS_INFO" in section: "Full Customer Record"

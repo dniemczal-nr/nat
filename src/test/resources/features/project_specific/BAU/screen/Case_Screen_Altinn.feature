@@ -159,7 +159,7 @@ Feature: [BAU][P2] Case Altinn
     And I link Case to New Customer as Main Subject with customerName: "PAUL RUDD"
     And I click Key Action button with label: "Create Altinn Report"
     And I run test for following jira stories: "DNBPLATMIG-3292"
-    Then I see following values in field
+    Then I see following values in dropdown field
       | VALUE                                                 | FIELD NAME                   |
       | Stråperson                                            | INTERNAL_CASE_REASON_MODUS   |
       | DNB Boligkreditt                                      | INTERNAL_CASE_REASON_PRODUKT |
@@ -169,7 +169,7 @@ Feature: [BAU][P2] Case Altinn
       | Annen Økonomisk Kriminalitet Andre straffbare forhold | INTERNAL_CASE_REASON_STRAFF  |
       | Utbytte bedrageri Bedrageri                           | INTERNAL_CASE_REASON_STRAFF  |
       | Prostitusjon/ menneskehandel Menneskehandel           | INTERNAL_CASE_REASON_STRAFF  |
-    And I clear step specific jiras
+    When I clear step specific jiras
     And I select value: "Annet" from dropdown list with name: "MT2_REASON_ID"
     And I select value: "Korrupsjon" from dropdown list with name: "INTERNAL_CASE_REASON_STRAFF"
     And I select value: "Digitalvaluta Kryptovaluta" from dropdown list with name: "INTERNAL_CASE_REASON_PRODUKT"
@@ -177,20 +177,20 @@ Feature: [BAU][P2] Case Altinn
     And I select value: "Kontaktet annet finansforetak" from dropdown list with name: "INTERNAL_CASE_REASON_TILTAK"
     And I select value: "BM - 07700" from dropdown list with name: "MT2_BUS_AREA"
     And I click button with label: "Save"
-    And I see case status: "Altinn Review"
-    And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
-    And I see following values in field
+    Then I see case status: "Altinn Review"
+    When I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
+    Then I see following values in field
       | VALUE                         | FIELD NAME      |
       | Korrupsjon                    | IREASON_STRAFF  |
       | CEO/BEC Fraud                 | IREASON_MODUS   |
       | Digitalvaluta Kryptovaluta    | IREASON_PRODUKT |
       | Kontaktet annet finansforetak | IREASON_TILTAK  |
-    And I click Key Action button with label: "Return for Update"
+    When I click Key Action button with label: "Return for Update"
     And I click button with label: "Save"
     And I click Key Action button with label: "Create Altinn Report"
     And I click button with label: "Save"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
-    And I see following values in field
+    Then I see following values in field
       | VALUE                         | FIELD NAME      |
       | Korrupsjon                    | IREASON_STRAFF  |
       | CEO/BEC Fraud                 | IREASON_MODUS   |
@@ -200,8 +200,7 @@ Feature: [BAU][P2] Case Altinn
 
   @DNBES-289
   Scenario: [DNBES-289] We are not able to create Altinn cases on the AML-Employee type/sub-type cases
-    When I log into application by login: "admin" and password: "password"
-    And I create case with type: "AML - Employee", org_unit: "Norway Eiendom" and run Create Altinn Report
+    When I create case with type: "AML - Employee", org_unit: "Norway Eiendom" and run Create Altinn Report
     Then I see success containing message: "Workflow action completed."
     And I logout from application
 

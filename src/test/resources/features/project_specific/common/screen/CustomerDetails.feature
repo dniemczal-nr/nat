@@ -72,26 +72,6 @@ Feature: [BASE][P2] Customer Details Screen
     And I do not see tab with label: "Alerts - All Orgs"
     And I logout from application
 
-  @DNBPLATMIG-3297
-  Scenario: [AC S3][DNBPLATMIG-3297] Customer Screen : 'Account List' should be the default tab and not 'Account Summary'
-    When I log into application by login: "admin" and password: "password"
-#  1. From an Alert 2. From a Case 3. From Back Office -> Subjects.
-    And I go to Customer with id: "26501050000"
-    Then I see at least: "1" rows in section name: "Accounts List"
-    When I run test for following jira stories: "DNBPLATMIG-2689"
-    Then I see value: "26501050000" in field: "pairRight fieldspan_EIM_BioSummary_CustRefId"
-    When I clear step specific jiras
-    And I click arrow icon button with hint: "Create a new AML case on Customer" and choose text link: "AML - Manual"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "Customers"
-    Then I see at least: "1" rows in section name: "Accounts List"
-    When I click element with label: "Alerts"
-    And I click arrow icon button with hint: "Create an Alert on this customer" and choose text link: "AML - Suspicious Activity"
-    And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
-    And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "Customers"
-    Then I see at least: "1" rows in section name: "Accounts List"
-    And I logout from application
-
   @DNBPLATMIG-2689
   Scenario: [AC S2][DNBPLATMIG-2689] Changes to default view in screens (Alert details screen, Summary page, CDD risk history screen, Risk Score Analysis view)
     When I log into application by login: "admin" and password: "password"

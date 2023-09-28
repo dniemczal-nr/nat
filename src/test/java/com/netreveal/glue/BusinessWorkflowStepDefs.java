@@ -962,6 +962,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
             + "([^\"]*)\", groups: \"([^\"]*)\"$")
     public void iCreateNewUserWithManyGroups(String login, String firstName, String lastName, String password,
                                              String groups) throws Throwable {
+        login = utils.getOrConvertValue(login);
         genericStep.iSelectMenuOptionToCallScreen("Administration->Authentication->Create User");
         genericStep.iEnterValueToTextField(login, "LOGIN");
         genericStep.iWaitHereForSeconds("1");

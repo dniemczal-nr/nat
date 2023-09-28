@@ -41,7 +41,7 @@ Feature: [Case][P2] WLM Case Details
     And I click WLM Key Action button with label: "Assign"
     And I enter value: "DNB WLM Investigator" to text field: "USER_NAME"
     And I click button with label: "Search"
-    And I click on link in row: "4" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
+    And I click on first link in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I enter value: "Assign to dnb_wlm_investigator" to text field: "COMMENT"
     And I click button with label: "Save"
     And I click on tab with label: "Audit Logs"
