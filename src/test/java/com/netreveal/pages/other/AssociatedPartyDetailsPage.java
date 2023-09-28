@@ -146,7 +146,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_NAME')]/a)[1]")
     private WebElement firstCustomerName;
 
-    @FindBy(xpath = "(//img[contains(@alt,'Unlink')])[1]")
+    @FindBy(xpath = "(//table[contains(@id,'EIM_AssociatedParties')]/tbody/tr"
+            +"[not(td/img[@alt='Row locked'])])/td/a/img[contains(@alt,'Unlink')]")
     private WebElement unlinkFirstEntityButton;
 
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Customers')]")
@@ -158,7 +159,8 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'OtherAssociatedParties')]")
     private WebElement otherAssociatePartySectionForCaseEntity;
 
-    @FindBy(xpath = "(//img[contains(@alt,'Related As')])[1]")
+    @FindBy(xpath = "(//table[contains(@id,'EIM_AssociatedParties')]/tbody/tr"
+            + "[not(td/img[@alt='Row locked'])])/td/a/img[@alt='Related As']")
     private WebElement firstRelatedAsButton;
 
     @FindBy(xpath = "//tr[1]/td[contains(@class,'LINK_TYPE')][contains(text(),'Business Associate')]")
@@ -809,7 +811,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void linkAssociatedPartyIfThereIsNoAssociatedPartyLinked(String associatedPartyName) {
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(unlinkFirstEntityButton)) {
             waits.waitForElementToBeClickableAndClick(linkAnotherAssociatedPartyButton);
             waits.waitForElementVisibility(associatedPartyNameField);
             associatedPartyNameField.clear();
@@ -897,6 +899,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     public boolean isRememberedPepTypeFactorPresent() {
         String path = "(//span[contains(@class,'AssocPartyPEP_TYPE')])[2]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("pepSelectedOption") + "')]";
+        waits.waitForElementVisibility(By.xpath(path));
         return utils.isElementPresent(By.xpath(path));
     }
 
