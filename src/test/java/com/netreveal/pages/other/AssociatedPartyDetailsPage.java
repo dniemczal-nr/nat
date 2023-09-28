@@ -147,7 +147,7 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     private WebElement firstCustomerName;
 
     @FindBy(xpath = "(//table[contains(@id,'EIM_AssociatedParties')]/tbody/tr"
-            +"[not(td/img[@alt='Row locked'])])/td/a/img[contains(@alt,'Unlink')]")
+            +   "[not(td/img[@alt='Row locked'])])/td/a/img[contains(@alt,'Unlink')]")
     private WebElement unlinkFirstEntityButton;
 
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'Customers')]")
