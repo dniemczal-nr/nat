@@ -54,7 +54,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
 #    Left CDD Risk Score
     When I run test for following jira stories: "DNBPLATMIG-1841"
     And I store value in field: "cell_CDD_RiskScore_1" in row: "1" in section id: "CDD_CDDScoreHistoryLeft_listTable"
-    Then I see value: "[cell_CDD_RiskScore_1]" in field: "pairRight fieldspan_CDD_Score" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft"
+    Then I see value: "[cell_CDD_RiskScore_1]" in field: "pairRight fieldspan_CDD_Score" in section id: "CRR_CDDRiskPillarsScoreListLeft"
     And I see value: "CDD Risk Score:" in field: "DNB_CDD_CDDRiskPillarsScoreListLeft__CDD_Score"
     When I run test for following jira stories: "DNBPLATMIG-2201"
 #    SM Config Left and Right

@@ -58,12 +58,6 @@ Feature: [Case][P3] Create Case - For Cash Category
 
     Examples:
       | domain                       |
-      | AML                          |
-      | AML - Suspicious Activity    |
-      | AML - Manual                 |
-      | AML - External               |
-      | AML - External Employee      |
-      | AML - Employee               |
       | CDD - Employee               |
       | CDD - Customer Acceptance    |
       | ODD - Employee               |

@@ -33,14 +33,14 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2161][DNBPLATMIG-2722] WLM Batch - Exclusion
     When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I select menu option: "Back Office->Risk Evaluated Relationships" to call screen
     Then I see no rows in section name: "Results"
-    And I click button with label: "Submit"
+    When I click button with label: "Submit"
     Then I see warning containing message: "You must enter a search criteria."
-    And I enter value: "* " to text field: "CUSTOMER_SOURCE_REF_ID"
+    When I enter value: "* " to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Submit"
-    And I see at least: "1" rows in section: "Results"
-    And I see column: " CP_CUSTOMER_SOURCE_REF_ID" in section: "Results"
-    And I click on link in row: "1" in field " CP_CUSTOMER_SOURCE_REF_ID" in section name: "Results"
-    And I see section with name: "Related Party Information"
+    Then I see at least: "1" rows in section: "Results"
+    And I see column: "Main Customer ID" in section: "Results"
+    When I click on link in row: "1" in field " CP_CUSTOMER_SOURCE_REF_ID" in section name: "Results"
+    Then I see section with name: "Related Party Information"
     And I see section with name: "Active Relationships Evaluation"
     And I logout from application
 

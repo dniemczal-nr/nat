@@ -45,7 +45,6 @@ Feature: [WLM][P2] WLM Screen
     When I select menu option: "Group Work->WLM Historical Alerts" to call screen
     And I click button with label: "Clear"
     And I enter value: "A190411593716" to text field: "ALERT_IDENTIFIER"
-    And I select current date to
     And I click button with label: "Search"
     Then I see at least: "1" rows in section name: "Matching WLM Alerts"
     When I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"

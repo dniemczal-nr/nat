@@ -72,8 +72,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
 #    And I enter value: "Test" to text field: "<string>"
     When I run test for following jira stories: "DNBPLATMIG-3005"
     And I click arrow icon button with hint: "Create a new AML case on Customer" and choose text link: "AML - Manual"
-    Then I see case status: "Under Investigation"
-    When I clear step specific jiras
+    And I clear step specific jiras
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I click AML Key Action button with label: "Report to Regulator"

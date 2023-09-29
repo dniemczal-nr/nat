@@ -19,6 +19,7 @@ Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] Case Processing Customer Account-S
     And I enter value: "[CUSTOMER_ID]" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     Then I see warning containing message: "The customer with this Customer ID is not linked to the case."
+    And I logout from application
 
   @DNBES-88_2
   @DNBPLATMIG-1268_2
@@ -39,3 +40,4 @@ Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] Case Processing Customer Account-S
     And I click button with label: "Save"
     Then I see success containing message: "Workflow action completed."
     And I see value: "[ACCOUNT_ID]" in field: "ACCOUNT_SOURCE_REF_ID"
+    And I logout from application

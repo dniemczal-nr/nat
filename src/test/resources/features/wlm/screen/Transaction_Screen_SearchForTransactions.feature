@@ -10,7 +10,7 @@ Feature: [WLM][P2][DNBPLATMIG-34] Verification of filtering on the transaction s
 
   @DNBPLATMIG-34_Prerequirements
   Scenario: Send RT message
-    When I send "7" number of messages with name: "SWIFT_transatction_check.txt"
+    When I send "7" number of messages with name: "SWIFT_transaction_check.txt"
 
   @DNBPLATMIG-34
   Scenario Outline: Load RT transactions from file and perform search
