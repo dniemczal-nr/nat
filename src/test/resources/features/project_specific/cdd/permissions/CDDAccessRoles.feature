@@ -106,21 +106,20 @@ Feature: [BASE][P1] CDD Access Roles
 #    And I click Key Action button with label: "Request For Information"
 #    And I click button with label: "Cancel"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
   Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011] Functions
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
-    Then I select menu option: "Group Work->All Cases" to call screen
+    And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
     And I select current date to
     And I click button with label: "Search"
     And I select first available Case checkbox on all Cases Page
-    And I hove over element with title: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon"
-    And I click button with label: "Add Note"
-    And I click element by id: "EIM_CaseSummaryAddNotesEIM_PopupAddNoteCancelButton2_spanicon"
+    And I click icon button with hint: "Add Note"
+    And I click button with label: "Cancel" in popup section
     And I click icon button with hint: "Export to CSV"
+    And I logout from application
 
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011

@@ -37,7 +37,7 @@ Feature: [BASE][P1] CDD Workflow
     Then I see value: "Assign to dnb_norwegian_aml_investigator" in text field: "CASE_NARRATIVE"
     When I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
-    Then I see value: "Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
+    Then I see value: "Assign to dnb_norwegian_aml_investigator" in text field: "CASE_NARRATIVE"
     When I click icon button with hint: "Create New Case"
     Then I do not see value: "Assign to dnb_norwegian_aml_investigator" in field: "CASE_NARRATIVE"
     And I logout from application
