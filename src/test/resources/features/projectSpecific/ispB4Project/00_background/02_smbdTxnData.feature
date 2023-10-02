@@ -15,6 +15,6 @@ Feature: 02 Inserting transactions into SMBD
 
 
     Examples:
-      | filename                  | filepath                                                              | orgunit |
-      | TRANSACTIONS_20210131.txt | ./testFiles/watchlist/testDataAcquisition/CUSTOMERS/ISPB4/SMBD/80026/ | 80026   |
-      | TRANSACTIONS_20210207.txt | ./testFiles/watchlist/testDataAcquisition/CUSTOMERS/ISPB4/SMBD/80026/ | 80026   |
+      | filename                  | filepath                                | orgunit |
+      | TRANSACTIONS_20210131.txt | ./testFiles/isp/aml/TRANSACTIONS/80026/ | 80026   |
+      | TRANSACTIONS_20210207.txt | ./testFiles/isp/aml/TRANSACTIONS/80026/ | 80026   |

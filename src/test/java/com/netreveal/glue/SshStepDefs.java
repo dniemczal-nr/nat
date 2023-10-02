@@ -102,7 +102,7 @@ public class SshStepDefs {
     @When("^I increment endofday by one for orgUnit code: \"([^\"]*)\"")
     public void iIncrementEndofdayByOne(String orgunit) {
         String command = "cd ../../opt/netreveal_batch/data/acquisition" + orgunit + "\n"
-                + "filename=\"endofday80026.txt\"\ncurrent_date=$(cat \"$filename\")\n"
+                + "filename=\"endofday" + orgunit + ".txt\"\ncurrent_date=$(cat \"$filename\")\n"
                 + "current_timestamp=$(date -d \"$current_date\" +%s)\nnext_timestamp="
                 + "$((current_timestamp + 86400)) # Adding 24 hours (in seconds)\nnext_date"
                 + "=$(date -d \"@$next_timestamp\" +%Y%m%d)\necho \"$next_date\" > \"$filename\"";
@@ -164,8 +164,8 @@ public class SshStepDefs {
                 Integer.parseInt(Config.getSmbdServerPort()), Config.getSmbdServerPrivateKeyLocalPath(), command);
     }
 
-    @Then("^I assert that that there are no failed expots for tested \"([^\"]*)\"$")
-    public void iAssertThatThatThereAreNoFailedExpotsForTested(String orgunit) {
+    @Then("^I assert that that there are no failed exports for tested \"([^\"]*)\"$")
+    public void iAssertThatThatThereAreNoFailedExportsForTested(String orgunit) {
         String command = "search_dir=\"/opt/netreveal_batch/data/bd_extract/" + orgunit + "\"\n"
                 + "count=$(find \"$search_dir\" -type f -name \"*.status\" -exec grep -q \"FAILED\" {"
                 + "} \\; -print | wc -l)\n"

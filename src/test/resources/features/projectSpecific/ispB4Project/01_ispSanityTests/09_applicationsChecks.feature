@@ -1,6 +1,5 @@
 #mvn clean verify -Dcucumber.filter.tags="@09appCheck" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-@IspBfd
 @IspSanity
 @09appCheck
 
