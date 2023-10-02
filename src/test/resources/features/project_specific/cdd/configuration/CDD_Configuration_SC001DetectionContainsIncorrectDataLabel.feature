@@ -15,18 +15,17 @@ Feature: [CDD][P1][DNBPLATMIG-4463] Configuration - SC001 Detection contains inc
 
     Examples:
       | messageName              |
-      | DNBPLATMIG-4463_DNGB.xml |
       | DNBPLATMIG-4463_LCGB.xml |
-      | DNBPLATMIG-4463_MAGB.xml |
-      | DNBPLATMIG-4463_MASG.xml |
       | DNBPLATMIG-4463_MAXX.xml |
       | DNBPLATMIG-4463_PBDE.xml |
-      | DNBPLATMIG-4463_PBGB.xml |
       | DNBPLATMIG-4463_PBSE.xml |
       | DNBPLATMIG-4463_SMDE.xml |
-      | DNBPLATMIG-4463_SMGB.xml |
       | DNBPLATMIG-4463_SMSE.xml |
-    
+      | DNBPLATMIG-4463_AMNO.xml |
+      | DNBPLATMIG-4463_OTHR.xml |
+      | DNBPLATMIG-4463_PBFI.xml |
+      | DNBPLATMIG-4463_SMFI.xml |
+
   @DNBPLATMIG-4463_1
   Scenario: [AC S12] Configuration validation
     When I select menu option: "Scenario Manager - CDD->Scenario Manager" to call screen
