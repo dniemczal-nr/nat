@@ -2,7 +2,7 @@
 
 @NetReveal
 @NetRevealSanity
-@NetRevealMenuItems
+@IspMenuItems
 @IspSanity
 
 Feature: 02 Test of accessibility of NetReveal menu items for ISP users
@@ -114,11 +114,11 @@ Feature: 02 Test of accessibility of NetReveal menu items for ISP users
       | 80026_cdd_aml_fx_user | Watchlist Manager->Administration                                        |                                      | is              | is not       |
       | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager              | is              | is           |
       | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Model Repository                      | Model Repository                     | is not          | is not       |
-      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Text Normalization Rule Sets          | Text Normalization Rule Sets         | is not          | is not       |
-      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules | is not          | is not       |
-      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules  | is not          | is not       |
-      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test              | is not          | is not       |
-      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Normalization Manager                 | Normalization Manager                | is not          | is not       |
+      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Text Normalization Rule Sets          | Normalization Rule Sets              | is              | is           |
+      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules | is              | is           |
+      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules  | is              | is           |
+      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test              | is              | is           |
+      | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->Normalization Manager                 | Normalization Manager                | is              | is           |
       | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                          | is not          | is not       |
       | 80026_cdd_aml_fx_user | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report              | is not          | is not       |
       | 80026_cdd_aml_fx_user | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                        | is not          | is not       |
@@ -211,7 +211,7 @@ Feature: 02 Test of accessibility of NetReveal menu items for ISP users
       | cdd_gov2_user         | Administration->Operations->Server States                                | Server States                        | is not          | is not       |
       | cdd_gov2_user         | Administration->Operations->Database Release History                     | Database Release History             | is not          | is not       |
       | cdd_gov2_user         | Administration->Operations->Login Notices                                | Login Notices                        | is not          | is not       |
-      | cdd_gov2_user         | Administration->Batch Process Monitor                                    | Batch Processes                      | is not          | is not       |
+      | cdd_gov2_user         | Administration->Batch Process Monitor                                    | Batch Processes                      | is              | is           |
       | cdd_gov2_user         | Administration->Queuing and Routing                                      |                                      | is              | is not       |
       | cdd_gov2_user         | Administration->Queuing and Routing->Manage Queues                       | Manage Queues                        | is              | is           |
       | cdd_gov2_user         | Administration->Queuing and Routing->Manage Subscribers                  | Manage Subscribers                   | is              | is           |
@@ -223,13 +223,13 @@ Feature: 02 Test of accessibility of NetReveal menu items for ISP users
       | cdd_gov2_user         | Watchlist Manager->Administration                                        |                                      | is              | is not       |
       | cdd_gov2_user         | Watchlist Manager->Administration->Data Source Checks                    | Detection Check Manager              | is              | is           |
       | cdd_gov2_user         | Watchlist Manager->Administration->Model Repository                      | Model Repository                     | is              | is           |
-      | cdd_gov2_user         | Watchlist Manager->Administration->Text Normalization Rule Sets          | Text Normalization Rule Sets         | is not          | is not       |
-      | cdd_gov2_user         | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules | is not          | is not       |
-      | cdd_gov2_user         | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules  | is not          | is not       |
-      | cdd_gov2_user         | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test              | is not          | is not       |
-      | cdd_gov2_user         | Watchlist Manager->Administration->Normalization Manager                 | Normalization Manager                | is not          | is not       |
-      | cdd_gov2_user         | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                          | is not          | is not       |
-      | cdd_gov2_user         | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report              | is not          | is not       |
+      | cdd_gov2_user         | Watchlist Manager->Administration->Text Normalization Rule Sets          | Normalization Rule Sets              | is              | is           |
+      | cdd_gov2_user         | Watchlist Manager->Administration->Text Normalization Data Source Rules  | Text Normalization Data Source Rules | is              | is           |
+      | cdd_gov2_user         | Watchlist Manager->Administration->Text Normalization Watch List Rules   | Text Normalization Watch List Rules  | is              | is           |
+      | cdd_gov2_user         | Watchlist Manager->Administration->Text Normalization Test               | Text Normalization Test              | is              | is           |
+      | cdd_gov2_user         | Watchlist Manager->Administration->Normalization Manager                 | Normalization Manager                | is              | is           |
+      | cdd_gov2_user         | Watchlist Manager->Administration->WLM Indexes Metrics                   | WLM Metrics                          | is              | is           |
+      | cdd_gov2_user         | Watchlist Manager->Administration->WLM List Metrics                      | WLM Metrics List Report              | is              | is           |
       | cdd_gov2_user         | Watchlist Manager->Processing->Single Lookup                             | Single Lookup                        | is              | is           |
       | cdd_gov2_user         | Watchlist Manager->Processing->Batch Processing                          | Batch Processing                     | is              | is           |
       | cdd_gov2_user         | Watchlist Manager->Processing->Business Area processing                  | Business Area Processing             | is              | is           |

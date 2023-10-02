@@ -9,10 +9,10 @@ import io.cucumber.java.en.When;
 import static com.google.common.truth.Truth.assertThat;
 
 
-public class OddSanityIspSteps {
+public class OddIspStepDefs {
 
     private DatabaseDataHandler databaseDataHandler;
-    private Waits waits;
+    private Waits waits = new Waits();
 
     @Given("^The \"(.*)\" is present in Customers table")
     public void theCustomerIsPresentInCustomersTable(String customer) throws Exception {
@@ -26,9 +26,17 @@ public class OddSanityIspSteps {
 
     @Given("^The \"(.*)\"'s is not marked for rescore")
     public void theCustomerSIsNotMarkedForRescore(String customer) throws Exception {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
-        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        String result;
+        int tries = 3;
+        do {
+            if (tries < 3) {
+                waits.waitForSeconds("60");
+            }
+            databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+            String query = String.format("select count(1) as customerCount from V_CDD_CUSTOMER_INSCOPE where customer_id = '%s'", customer);
+            result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "customerCount");
+        }
+        while (result.contains("1") && tries-- > 0);
         if (result.equalsIgnoreCase("1")) {
             throw (new Exception("Customer is awaiting scoring already"));
         }
@@ -81,5 +89,18 @@ public class OddSanityIspSteps {
         String query = String.format("SELECT CALCULATED_SCORE FROM CUSTOMER_DYNAMIC WHERE CUSTOMER_ID = '%s'", customer);
         String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "CALCULATED_SCORE");
         assertThat(result).contains(score);
+    }
+
+    @Then("^I assert that \"(.*)\" is contributing for \"(.*)\" with \"(.*)\"$")
+    public void iAssertThatIsContributingForWith(String checkName, String customer, String value) {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = String.format("SELECT CONTRIB.CONTRIBUTION AS CONTRIBUTION FROM CDD_CUSTOMER_SCORE_CONTRIB CONTRIB "
+                + "LEFT JOIN CDD_CUSTOMER_SCORE SCORE ON "
+                + "CONTRIB.SCORE_ID = SCORE.ID "
+                + "WHERE CUSTOMER_ID = '%s' "
+                + "AND CHECK_NAME = '%s'", customer, checkName);
+        System.out.println(query);
+        String result = databaseDataHandler.executeSelectStatementAndGetSpecificColumn(query, "CONTRIBUTION");// %1$s - first string; %2$s - second string
+        assertThat(result).contains(value);
     }
 }

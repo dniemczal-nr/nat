@@ -2371,7 +2371,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("I click on CDD alert on the summary page")
     public void iClickOnCDDAlertOnTheSummaryPage() {
-        By xpath = By.xpath("//a[contains(@title, 'Alert Identifier') and contains(@title, 'CDD')]");
+        By xpath = By.xpath("//table[@id='EIM_CustomerAlertsList_interactiveListTable']/tbody/tr[last()]//a[contains(@title, 'Alert Identifier') and contains(@title, 'CDD')]");
         waits.waitForElementToBeClickableAndClick(xpath);
     }
 }
