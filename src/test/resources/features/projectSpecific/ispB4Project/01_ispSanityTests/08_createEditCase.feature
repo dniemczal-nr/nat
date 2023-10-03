@@ -6,7 +6,7 @@
 @IspWorkflow
 @IspSanity
 
-Feature: AML - Permissions - 02 - Case - Edit Case
+Feature: 08 AML - Permissions - 02 - Case - Edit Case
 
   Background:
     Given I open NetReveal Environment
