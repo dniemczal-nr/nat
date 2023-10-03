@@ -11,7 +11,8 @@ Feature: [WLM][P1][DNBPLATMIG-145][DNBPLATMIG-299] Final workflow verification
   @DNBPLATMIG-145
   @DNBPLATMIG-299
   Scenario:  Check actions Reassign for Investigation and Request Block on alert in status New
-    When I select menu option: "Group Work->All Alerts" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
     And I set variable: "MESSAGE_ID" with value: "%0%"
     And I go to alert details related to message "[MESSAGE_ID]" and store alert ID in ALERT_IDENTIFIER
     And I run action: "Reassign for Investigation", status in: "New", status out: "New", reason: "", assign to: "admin lastname"

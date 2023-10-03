@@ -163,8 +163,6 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
     And I select current date to
-    And I open section with text: "Linked To" if it is not opened
-    And I enter value: "Hanna GRONKIEWICZ WALTZ" to text field: "SUBJECT_NAME"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
@@ -221,8 +219,8 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click button with label: "Update"
     And I click WLM Key Action button with label: "Match"
     Then I see checkbox with name: "PEP_FLAG" is selected
-    And I see html attribute: disabledButton in radio button with name: "PEP_FLAG"
-    And I see html attribute: disabledButton in radio button with name: "SANCTIONED_FLAG"
+    And Field with name: "PEP_FLAG" is disabled
+    And Field with name: "SANCTIONED_FLAG" is disabled
     When I click button with label: "Save"
     And I clear step specific jiras
     Then I see alert status: "Confirmed"
@@ -297,7 +295,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I run test for following jira stories: "DNBPLATMIG-1850"
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
-    Then I see value: "WLM - Sanctions & PEP" in field: "DOMAIN_CODE"
+    Then I see value: "WLM - Sanctions & PEP" in field: "pairRight fieldspan_AML__TypeSubType"
     When I clear step specific jiras
     And I run test for following jira stories: "DNBPLATMIG-1985"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.CASE.STATUS.UNDER_INVESTIGATION.ACTIONS"
@@ -357,8 +355,6 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I select View with name: "Watch List Manager"
     And I click button with label: "Clear"
     And I select current date to
-    And I open section with text: "Linked To" if it is not opened
-    And I enter value: "Hanna GRONKIEWICZ WALTZ" to text field: "SUBJECT_NAME"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
@@ -527,7 +523,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I run test for following jira stories: "DNBPLATMIG-1850"
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
-    Then I see value: "WLM - Sanctions & PEP" in field: "DOMAIN_CODE"
+    Then I see value: "WLM - Sanctions & PEP" in field: "pairRight fieldspan_AML__TypeSubType"
     When I clear step specific jiras
     And I run test for following jira stories: "DNBPLATMIG-1985"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.CASE.ALTINN_STATUS.UNDER_INVESTIGATION.ACTIONS"
@@ -609,7 +605,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click button with label: "Save"
     Then I see alert status: "Closed"
     When I store value in field: "CLOSED_ON"
-    Then I see value: "[CLOSED_ON]" in field: "CLOSED_ON"
+    Then I see value: "[CLOSED_ON]" in field: "pairRight fieldspan_WLM_Alert_Closed_On"
     When I click WLM Key Action button with label: "Reopen"
     And I click button with label: "Save"
     Then I see alert status: "Under Investigation"

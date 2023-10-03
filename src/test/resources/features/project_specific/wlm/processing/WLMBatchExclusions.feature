@@ -258,8 +258,6 @@ Feature: [WLM_BATCH][P2] WLM Batch - Exclusions
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
     And I select current date to
-    And I open section with text: "Linked To" if it is not opened
-    And I enter value: "Hanna GRONKIEWICZ WALTZ" to text field: "SUBJECT_NAME"
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "WLM - Sanctions & PEP" from dropdown list: "DOMAIN_ID"
     And I select value: "Active" from dropdown list: "ACTIVE_FLAG"

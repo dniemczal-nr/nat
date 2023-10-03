@@ -9,7 +9,7 @@ Feature: [WLM][P2][DNBPLATMIG-4638] Permission - Access to AdHoc lookup
     Given I open environment
     When I log into application by login: "test_lookup" and password: "Password1"
 
-    @DNBPLATMIG-4638_1
+  @DNBPLATMIG-4638_1
   Scenario Outline: [AC S13] Validating pages
     When I select menu option: "<menuPath>" to call screen
     Then I see page with title: "<pageTitle>"
@@ -59,15 +59,17 @@ Feature: [WLM][P2][DNBPLATMIG-4638] Permission - Access to AdHoc lookup
       | SWIFT_US  | REVOLUTIONARY ORGANIZATION 17 | REVOLUTIONARY ORGANIZATION 17 | REVOLUTIONARY ORGANIZATION 17 | 50_na      | 50b        | 50l        |
 
   @DNBPLATMIG-4638_3
-  Scenario Outline: [AC S13] Alert validation
+  Scenario: [AC S13] Alert validation
     When I go to Alert with id: "WSS*"
     Then I see following values in field
-      | VALUE    | FIELD NAME   |
-      | <value1> | <fieldName1> |
-      | <value2> | <fieldName2> |
-      | <value3> | <fieldName3> |
+      | VALUE | FIELD NAME         |
+      | 50_na | map-table-key-cell |
+      | 50b   | map-table-key-cell |
+      | 50l   | map-table-key-cell |
+      | 50l   | map-table-key-cell |
+    And I see following values in table
+      | VALUE                         | FIELD NAME          | ROW NUMBER | SECTION NAME  |
+      | REVOLUTIONARY ORGANIZATION 17 | platformHighlighted | 1          | Parsed Fields |
+      | REVOLUTIONARY ORGANIZATION 17 | platformHighlighted | 2          | Parsed Fields |
+      | REVOLUTIONARY ORGANIZATION 17 | platformHighlighted | 3          | Parsed Fields |
     And I logout from application
-
-    Examples:
-      | value1                        | value2                        | value3                        | fieldName1 | fieldName2 | fieldName3 |
-      | REVOLUTIONARY ORGANIZATION 17 | REVOLUTIONARY ORGANIZATION 17 | REVOLUTIONARY ORGANIZATION 17 | 50_na      | 50b        | 50l        |
