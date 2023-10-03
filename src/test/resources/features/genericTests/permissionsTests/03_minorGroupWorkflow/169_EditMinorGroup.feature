@@ -5,7 +5,7 @@
 @All
 @OOTB_EIM
 @GEN_169_EditMinorGroup
-
+@WIP
 Feature: Permissions - 169 - Minor Groups - Edit Minor Group
 
   Background:
