@@ -958,11 +958,11 @@ public class BackOfficeStepDefs {
         customerDetailsPage.fillRequiredToCreateNewCaseFields();
     }
 
-    @When("^I link Customer To new Case on Customers Page \\(Mass Action\\)$")
-    public void iLinkCustomerToNewCaseOnCustomersPageMassAction() {
+    @When("I link Customer To new {string} Case on Customers Page - Mass Action")
+    public void iLinkCustomerToNewCaseOnCustomersPageMassAction(String caseType) {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.clickLinkCustomerToNewCaseIcon();
-        customersPage.fillRequiredToCreateNewCaseFields();
+        customersPage.fillRequiredToCreateNewCaseFields(caseType);
     }
 
     @When("^I link Customer to new Case on Customer Details Page$")
