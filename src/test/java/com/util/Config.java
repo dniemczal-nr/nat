@@ -12,7 +12,7 @@ import static com.util.Constants.*;
 public class Config {
 
     private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
-    private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname);
+    private static final String appHostName = System.getProperty(appHostnameKey, sAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
     private static ResourceBundle bundle;
 
