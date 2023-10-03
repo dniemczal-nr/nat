@@ -879,7 +879,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         action.moveToElement(subjectsHover)
                 .build()
                 .perform();
-        String path = "//span[contains(text(),'" + tabName + "')]";
+        String path = "//a[contains(@id,'EIM_ViewAssemble')]/span[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
