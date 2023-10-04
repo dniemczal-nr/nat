@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.backOffice.TransactionsPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.AssociatedPartiesPage;
 import com.netreveal.pages.menuItems.backOffice.subjects.CustomersPage;
 import com.netreveal.pages.other.*;
+import com.netreveal.support.ScenarioDataContainer;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -24,6 +25,7 @@ public class BackOfficeStepDefs {
     private EmployeeDetailsPage employeeDetailsPage;
     private TransactionDetailsPage transactionDetailsPage;
     private TransactionsPage transactionsPage;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("^I am searching for all customers on Customers Page$")
     public void iAmSearchingForAllCustomersOnCustomersPage() {
@@ -636,6 +638,12 @@ public class BackOfficeStepDefs {
         customersPage.chooseFirstCustomerCheckbox();
     }
 
+    @When("^I get and store first Customer Id on Customers Page$")
+    public void iGetAndStoreFirstCustomerIdOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.getFirstAvailableCustomerId();
+    }
+
     @When("^I link Customer To new Alert on Customers Page \\(Mass Action\\)$")
     public void iLinkCustomerToNewAlertOnCustomersPageMassAction() {
         customersPage = CustomersPage.initCustomersPage();
@@ -991,9 +999,18 @@ public class BackOfficeStepDefs {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.clickLinkCustomerToExistingCaseIcon();
         customersPage.findCaseById("%C%");
+        caseDetailsPage.getFirstAvailableCustomerId();
         customersPage.getFirstCaseName();
         customersPage.selectFirstCase();
         customersPage.getSecondCaseName();
+    }
+
+    @When("^I link Customer to remembered Existing Case on Customers Page \\(Mass Action\\)$")
+    public void iLinkCustomerToNewCreatedExistingCaseOnCustomersPageMassAction() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.clickLinkCustomerToExistingCaseIcon();
+        customersPage.findCaseById(scenarioDataContainer.getValue("caseId"));
+        customersPage.selectFirstCase();
     }
 
     @When("^I link Account To new Case in Summary tab on Account Details Page$")
