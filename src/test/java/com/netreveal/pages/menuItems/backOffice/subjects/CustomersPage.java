@@ -74,6 +74,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//span[contains(@id,'LinkToCurrentAlert')]/img")
     private WebElement linkCustomerToCurrentAlertIcon;
 
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    private WebElement domainType;
+
     @FindBy(xpath = "//span[contains(@id,'CreateCase')]/img")
     private WebElement linkCustomerToNewCaseIcon;
 
@@ -279,12 +282,13 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementToBeClickableAndClick(linkCustomerToNewCaseIcon);
     }
 
-    public void fillRequiredToCreateNewCaseFields() {
+    public void fillRequiredToCreateNewCaseFields(String caseType) {
         waits.waitForElementVisibility(caseNameField);
         caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
         scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test text"));
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
+        utils.chooseValueFromSelectDropdown(domainType, caseType);
         clickContinue();
         dueDate.click();
         dueDate.clear();
