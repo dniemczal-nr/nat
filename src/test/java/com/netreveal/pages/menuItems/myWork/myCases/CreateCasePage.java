@@ -58,8 +58,12 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     }
 
     public void fillCreateCaseFieldsWlm(CreateCase createCase) {
+        String nameToPass = createCase.getName();
+        if (nameToPass.contains("timestamp")) {
+            nameToPass = nameToPass.replace("timestamp", utils.getTextWithUniqueTimestamp(""));
+        }
         waits.waitForElementVisibility(name);
-        name.sendKeys(createCase.getName());
+        name.sendKeys(nameToPass);
         waits.waitForElementVisibility(description);
         description.sendKeys(createCase.getDescription());
         waits.waitForElementVisibility(domainType);

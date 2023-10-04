@@ -17,6 +17,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')][1]/a")
     private WebElement firstMatchingAlertIdentifier;
 
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')])[1]")
+    private WebElement firstAvailableToSelectCustomerId;
+
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -333,5 +336,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(caseNameField);
         String caseName = caseNameField.getAttribute("value");
         scenarioDataContainer.putValue("caseNameDetails", caseName);
+    }
+
+    public void getFirstAvailableCustomerId() {
+        String firstCustomerId = firstAvailableToSelectCustomerId.getText();
+        scenarioDataContainer.putValue("customerId", firstCustomerId);
     }
 }
