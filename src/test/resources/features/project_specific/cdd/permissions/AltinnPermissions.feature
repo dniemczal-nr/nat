@@ -159,7 +159,7 @@ Feature: [CDD][P1] Altinn Permissions CDD and ODD
   Scenario: [DNBPLATMIG-2783][DNBPLATMIG-2944] Post submission data on case the post submission tab
     When I log into application by login: "admin" and password: "password"
     And I create case with type: "AML - Suspicious Activity" and Submit to Altinn
-    And I store value in field: "[CASE_NAME]"
+    And I store value in field: "CASE_NAME"
     And I go to Case with name: "[CASE_NAME]" and status: "Altinn Accepted"
     And I click AML Key Action button with label: "Enter Post Submission Data"
     And I enter random value to text field: "PS_CASE_NO_OKO"

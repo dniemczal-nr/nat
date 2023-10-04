@@ -166,7 +166,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I logout from application
     And I log into application by login: "controllertest" and password: "Password1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
-    Then I see value: "Linked" in field: "pairRight fieldspan_AML__Status "
+    Then I see value: "Linked" in field: "pairRight fieldspan_AML__Status"
     But I do not see button with label: "Unlink"
     When I logout from application
     And I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"

@@ -43,6 +43,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
     And I click button with label: "Save"
     And I go to Customer with id: "<custID>"
     And I click on tab with part of label: "CDD Risk"
+    And I wait and refresh after rescore
+    And I wait and refresh after rescore
     Then I see following values in table
       | VALUE                                               | FIELD NAME | ROW NUMBER | SECTION NAME              |
       | Automated Rescore after Close action in a WLM alert | Comment    | 1          | Customer CDD Risk History |
@@ -79,6 +81,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
       | Disprove | actionDescription | 3          | Audit Logs   |
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
+    And I wait and refresh after rescore
+    And I wait and refresh after rescore
     Then I see following values in table
       | VALUE                                                  | FIELD NAME  | ROW NUMBER | SECTION NAME              |
       | admin lastname                                         | PerformedBy | 1          | Customer CDD Risk History |
@@ -98,7 +102,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
     And I run PEP Risk Relationship Evaluation with data: rows: "1" - "1", PEP Risk: "HIGH RISK" and Comment
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
-    And I click refresh button
+    And I wait and refresh after rescore
+    And I wait and refresh after rescore
     Then I see following values in table
       | VALUE                                       | FIELD NAME  | ROW NUMBER | SECTION NAME              |
       | admin lastname                              | PerformedBy | 1          | Customer CDD Risk History |
@@ -152,9 +157,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
     And I run PEP Exclusion with data: label: "PEP Matches", PEP Exclusion List: "<exclusionList>", Category: "<category>" and Comment
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
-    And I wait here for: "30" seconds
-    And I click refresh button
-    And I wait here for: "30" seconds
+    And I wait and refresh after rescore
+    And I wait and refresh after rescore
     Then I see following values in table
       | VALUE                                          | FIELD NAME  | ROW NUMBER | SECTION NAME              |
       | admin lastname                                 | PerformedBy | 1          | Customer CDD Risk History |
@@ -194,7 +198,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
       | Exclusion Cleared | reason            | 1          | Audit Logs   |
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
-    And I click refresh button
+    And I wait and refresh after rescore
+    And I wait and refresh after rescore
     Then I see following values in table
       | VALUE                                          | FIELD NAME  | ROW NUMBER | SECTION NAME              |
       | admin lastname                                 | PerformedBy | 1          | Customer CDD Risk History |
@@ -223,7 +228,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
     And I run PEP Exclusion with data: label: "PEP Matches", PEP Exclusion List: "Confirmed Self Declared PEP list", Category: "National PEP" and Comment
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
-    And I click refresh button
+    And I wait and refresh after rescore
+    And I wait and refresh after rescore
     Then I see following values in table
       | VALUE                                          | FIELD NAME  | ROW NUMBER | SECTION NAME              |
       | admin lastname                                 | PerformedBy | 1          | Customer CDD Risk History |
@@ -261,6 +267,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
     Then I see at least: "1" rows in section name: "Results"
     When I go to Customer with id: "<custID>"
     And I click on tab with part of label: "CDD Risk"
+    And I wait and refresh after rescore
+    And I wait and refresh after rescore
     Then I see following values in table
       | VALUE                                       | FIELD NAME | ROW NUMBER | SECTION NAME              |
       | Automated Rescore after PEP Risk Evaluation | Comment    | 1          | Customer CDD Risk History |
@@ -295,6 +303,8 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
     Then I see: "1" rows in section: "DNB_SearchResultRiskEvaluatedRelationship_interactiveListTable"
     When I go to Customer with id: "<custID>"
     And I click on tab with part of label: "CDD Risk"
+    And I wait and refresh after rescore
+    And I wait and refresh after rescore
     Then I see: "4" rows in section: "CDD_CDDScoreHistory_listTable"
     When I click on tab with part of label: "Audit Log"
     Then I see: "4" rows in section: "EIM_CustHistoryAuditLogMatchingList_listTable"

@@ -21,16 +21,15 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     When I clear step specific jiras
     And I run rescore on current customer
     And I run test for following jira stories: "DNBPLATMIG-2962"
-    Then I see element with label: "Warning: A new score will be calculated one minute after you click the submit button."
-    And I see value: "Warning: A new score will be calculated 20 seconds after you click the submit button." in field: "WARNING_1"
-    When I clear step specific jiras
-    And I enter value: "New Rescore" to text field: "COMMENTS" in popup section
-    And I click button with label: "Submit" in popup section
+    When I click button with label: "Rescore"
+    Then I see value: "Warning: A new score will be calculated 20 seconds after you click the submit button." in field: "WARNING_1" in popup section
+    When I click button with label: "Cancel" in popup section
+    And I clear step specific jiras
     And I wait and refresh after rescore
     And I wait and refresh after rescore
     Then I see following values in table
       | VALUE          | FIELD NAME           | ROW NUMBER | SECTION NAME              |
-      | New Rescore    | cell_CDD_Comment     | 1          | Customer CDD Risk History |
+      | AT Comment     | cell_CDD_Comment     | 1          | Customer CDD Risk History |
       | admin lastname | cell_CDD_PerformedBy | 1          | Customer CDD Risk History |
     When I logout from application
     And I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"

@@ -30,7 +30,7 @@ Feature: [CDD][P2][DNBPLATMIG-2765][DNBPLATMIG-2018][DNBPLATMIG-3170][DNBPLATMIG
     When I click popup with hint: "CDD Risk", in row: "1" in field " CDD_RISK_POPUP" in section name: "CDD Alerts"
     Then I see value: "[FINAL_RISK_SCORE]" in field: "pairRight fieldspan_DNB_AML_HMPG_CDDRisk_RiskScore" in popup section
     When I click icon button with hint: "Close"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
 #  CDD Alert Page -> CDD Score History & Score Contributions
     Then I see value: "[FINAL_RISK_SCORE]" in field: "cell_CDD_CDDRiskScore" in row: "1" in section name: "CDD Score History"
     When I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"

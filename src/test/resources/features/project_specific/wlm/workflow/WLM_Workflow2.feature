@@ -19,9 +19,6 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I open section with text: "Linked To" if it is not opened
-    And I enter value: "Jens Stoltenberg" to text field: "SUBJECT_NAME"
-    And I enter value: "0101075079A" to text field: "SUBJECT_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I enter value: "WC_PEP" to filter field: "Detection Check"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"

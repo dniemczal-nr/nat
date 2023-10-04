@@ -15,8 +15,8 @@ Feature: [WLM][P2][DNBPLATMIG-4448] Processing - Assign To Me mass action on WLM
     And I select "<numberOfCheckboxes>" checkboxes not for assigned user "<username>" from section with name "WLM Payments"
     And I remember data from "<numberOfCheckboxes>" rows for section "WLM Payments"
     And I click button with label: "Assign To Me"
-    And I maximise section: "Search My WLM Alerts"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+    And I maximise section: "Search My WLM Alerts"
     And I enter today's date into the field with name "Last Updated Between From" from section with name "Search My Alerts"
     And I click button with label: "Search"
     Then I assert that number of rows is: "<numberOfCheckboxes>" for username "<username>" in section with name: "My Alerts"
@@ -37,8 +37,8 @@ Feature: [WLM][P2][DNBPLATMIG-4448] Processing - Assign To Me mass action on WLM
     And I select "<numberOfCheckboxes>" checkboxes not for assigned user "<username>" from section with name "Matching Alerts"
     And I remember data from "<numberOfCheckboxes>" rows for section "Matching Alerts"
     And I click button with label: "Assign To Me"
-    And I maximise section: "Search My Alerts"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
+    And I maximise section: "Search My Alerts"
     And I enter today's date into the field with name "Last Updated Between From" from section with name "Search My Alerts"
     And I click button with label: "Search"
     Then I assert that number of rows is: "<numberOfCheckboxes>" for username "<username>" in section with name: "My Alerts"

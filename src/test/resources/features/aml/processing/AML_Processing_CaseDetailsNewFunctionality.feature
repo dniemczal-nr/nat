@@ -51,9 +51,11 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click on link with text: "External Comment"
     And I enter value: "Test External Comment" to text field: "DNB_EXTERNAL_COMMENT"
     And I click button with label: "Save"
+    And I select tab: "External Comment" in Assemble and View Case Information menu
     Then I see value: "Test External Comment" in text field: "DNB_EXTERNAL_COMMENT"
     When I enter value: "Change External Comment" to text field: "DNB_EXTERNAL_COMMENT"
     And I click button with label: "Save"
+    And I select tab: "External Comment" in Assemble and View Case Information menu
     Then I see value: "Change External Comment" in text field: "DNB_EXTERNAL_COMMENT"
     When I run test for following jira stories: "DNBPLATMIG-699,DNBPLATMIG-750"
     And I select tab: "Audit" in Assemble and View Case Information menu
@@ -112,7 +114,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
   @DNBPLATMIG-389
     @DNBPLATMIG-839
     @DNBPLATMIG-959
-  Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959] Case details -  Length of case name, containing implicated person
+  Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959] Case details - Length of case name, containing implicated person
     When I run test for following jira stories: "DNBPLATMIG-761"
     And I log into application by login: "admin" and password: "password"
     And I go to Customer with name: "<custName>"
@@ -127,7 +129,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
     And I click AML Key Action button with label: "Link To New Case"
     And I run test for following jira stories: "DNBPLATMIG-389,DNBPLATMIG-987"
-    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName "
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
     When I enter value: "TEST" to text field: "CASE_NARRATIVE"
     And I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-389"
     And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
@@ -136,7 +138,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     Then I see value: "Further Investigation on Case" in field: "REASONS_FOR_SUSPICIONS_DESC"
     When I click button with label: "Save"
     And I run test for following jira stories: "DNBPLATMIG-389"
-    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName "
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
     When I select value: "Low" from dropdown list with name: "CASE_RISK"
     And I click button with label: "Update Case Details"
     And I run test for following jira stories: "DNBPLATMIG-959"
@@ -189,7 +191,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I wait here for: "5" seconds
     And I click element with label: "Case Details"
-    And I store value in field: "pairRight fieldspan_DNB_AML__CaseName "
+    And I store value in field: "pairRight fieldspan_DNB_AML__CaseName"
     And I link Case to New Customer as Main Subject with customerName: "<custName>"
     And I link Case to New Customer with customerName: "AMOS MIDZI BERNARD"
     And I click element with label: "Case Details"
@@ -201,7 +203,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I clear filters on interactive section
     And I click element with label: "Case Details"
-    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName "
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "<custName>" to filter field: "Name"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
@@ -234,7 +236,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
     And I link to new Case with organization unit: "Norway Eiendom"
-    Then I see value: "MAZUTI, ABDELGHANI" in field: "pairRight fieldspan_DNB_AML__CaseName "
+    Then I see value: "MAZUTI, ABDELGHANI" in field: "pairRight fieldspan_DNB_AML__CaseName"
     And I logout from application
 
     Examples:

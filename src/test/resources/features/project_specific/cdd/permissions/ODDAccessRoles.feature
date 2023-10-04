@@ -64,14 +64,15 @@ Feature: [BASE][P1] ODD Access Roles
   @DNBPLATMIG-2011
   Scenario: [DNBPLATMIG-2368][DNBPLATMIG-2011] Functions
     When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
-    Then I select menu option: "Group Work->All Cases" to call screen
+    And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
+    And I enter value: "C*" to text field: "NAME"
     And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     And I hove over element with title: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon"
     And I click icon button with hint: "Add Note"
-    And I click element by id: "EIM_CaseSummaryAddNotesEIM_PopupAddNoteCancelButton2_spanicon"
+    And I click button with label: "Cancel" in popup section
     And I click icon button with hint: "Export to CSV"
     And I logout from application
 
@@ -106,29 +107,27 @@ Feature: [BASE][P1] ODD Access Roles
   @DNBPLATMIG-2011
   Scenario: [DNBPLATMIG-2368][DNBPLATMIG-2011] Create Case
     When I log into application by login: "admin" and password: "password"
-    And I select menu option: "My Work->My Cases->Create AML Case" to call screen
-    And I enter value: "Test" to text field: "CASE_NARRATIVE"
+    And I create new Case with narrativeCase: "Test", type: "CDD - Customer Acceptance", organizationUnit: "Bank"
     And I run test for following jira stories: "DNBPLATMIG-3000"
-    And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
-    And I click button with label: "Save"
-    And I see value: "CDD - Customer Acceptance" in text field: "pairRight fieldspan_AML__TypeSubType_RO_v32 "
-    And I clear step specific jiras
-    And I see success containing message: "Workflow action completed"
-    And I click element by id: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_spanicon"
+    Then I see value: "CDD - Customer Acceptance" in text field: "pairRight fieldspan_AML__TypeSubType_RO_v32 "
+    When I clear step specific jiras
+    Then I see success containing message: "Workflow action completed"
+    When I click element by id: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_spanicon"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed"
-    And I hove over element with title: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_dd_icon"
+    Then I see success containing message: "Workflow action completed"
+    When I hove over element with title: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_dd_icon"
     And I click element by id: "EIM_buttonSection_1AML_M_CreateCaseOneClickEIM_Toolbar_Item_1684_button15_spanicon"
-    And I see success containing message: "Workflow action completed"
+    Then I see success containing message: "Workflow action completed"
     And I logout from application
 
   @DNBPLATMIG-2368
   @DNBPLATMIG-2011
   Scenario: [DNBPLATMIG-2368][DNBPLATMIG-2011] Send email, notification, add note
     When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
-    Then I select menu option: "Group Work->All Cases" to call screen
+    And I select menu option: "Group Work->All Cases" to call screen
     And I click button with label: "Clear"
+    And I enter value: "C*" to text field: "NAME"
     And I select current date to
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Cases"
@@ -140,8 +139,8 @@ Feature: [BASE][P1] ODD Access Roles
     And I click on link in row: "1" in field "cell_EIM_SelectEIMUserResults_userName_1" in section name: "Matching Users"
     And I enter value: "test" to text field: "NOTIFICATION"
     And I click button with label: "Send"
-    And I see success containing message: "Workflow action completed"
-    And I click icon button with hint: "Send Email"
+    Then I see success containing message: "Workflow action completed"
+    When I click icon button with hint: "Send Email"
     And I enter value: "test@baesystems.com" to text field: "USER_EMAIL"
     And I enter value: "test" to text field: "MESSAGE_BODY"
     And I click button with label: "Cancel"

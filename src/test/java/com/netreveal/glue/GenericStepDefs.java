@@ -1754,10 +1754,19 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I convert xpath: \"([^\"]*)\" to cssSelector and click on element using cssSelector$")
     public void iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(String xpath) throws Throwable {
         WebElement element = driver.findElement(By.xpath(xpath));
-        String id = element.getAttribute("id");
-        String tagName = element.getTagName();
-        String cssSelector = tagName + "#" + id;
-        WebElement finalWebElement = driver.findElement(By.cssSelector(cssSelector));
+        String cssSelector;
+        WebElement finalWebElement;
+        try { // by id
+            String id = element.getAttribute("id");
+            String tagName = element.getTagName();
+            cssSelector = tagName + "#" + id;
+            finalWebElement = driver.findElement(By.cssSelector(cssSelector));
+        } catch (org.openqa.selenium.InvalidSelectorException e) { //by class
+            String classElement = element.getAttribute("class");
+            String tagName = element.getTagName();
+            cssSelector = tagName + "." + classElement;
+            finalWebElement = driver.findElement(By.cssSelector(cssSelector));
+        }
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].click();", finalWebElement);
         iWaitForProcessingEnd();
@@ -1774,8 +1783,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param linkText e.g. linkText="Save View"
      * @throws Throwable exception
      */
-    @And("^I click on link with text: \"([^\"]*)\"$")
+    @When("^I click on link with text: \"([^\"]*)\"$")
     public void iClickOnLinkWithText(String linkText) throws Throwable {
+        linkText = utils.getOrConvertValue(linkText);
         utils.waitForElementVisibility(By.xpath(String.format(utils.getLocatorPropValue("XPATH_LINK_BY_TEXT"),
                 linkText)));
         try {
@@ -2548,7 +2558,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + value + "')] | //span[contains(@class, '" + fieldName + "') and contains(text(), '" + value + "')]"
                 + " | //input[contains(@name, '" + fieldName + "')]//ancestor::span[contains(text(), '" + value + "')] "
                 + "| //input[contains(@name, '" + fieldName + "')]//preceding-sibling::span[contains(text(), '" + value
-                + "')]";
+                + "')] //span[contains(@class, '" + fieldName + "')]//span[contains(text(), '" + value + "')] | "
+                + ".//td[contains(@class,'" + fieldName + "') and contains(text(),'" + value + "')] | "
+                + "//span[contains(@class, '" + fieldName + "')]//a//b[contains(text(), '" + value + ")]";
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
@@ -4070,13 +4082,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iMaximiseSection(String sectionName) throws Throwable {
         WebElement section = utils.getSectionByName(sectionName);
         if (sectionName.contains("My")) {
-            if (section.findElement(By.className("minMaxButton")).getAttribute("title").contains("Minimise")) {
-                section.findElement(By.className("minMaxButton")).click();
+            if (driver.findElement(By.className("minMaxButton")).getAttribute("title").contains("Minimise")) {
+                driver.findElement(By.className("minMaxButton")).click();
                 iWaitHereForSeconds("3");
             }
         } else {
-            if (section.findElement(By.className("minMaxButton")).getAttribute("title").contains("Maximise")) {
-                section.findElement(By.className("minMaxButton")).click();
+            if (driver.findElement(By.className("minMaxButton")).getAttribute("title").contains("Maximise")) {
+                driver.findElement(By.className("minMaxButton")).click();
                 iWaitHereForSeconds("3");
             }
         }

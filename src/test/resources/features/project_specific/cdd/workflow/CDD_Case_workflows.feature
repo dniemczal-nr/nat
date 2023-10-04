@@ -31,7 +31,7 @@ Feature: [CDD][P2] CDD Case Workflow
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
-    And I select value: "Wolfgang Edmund Lillemork, AB Number: BA86764" from dropdown list with name: "DNB_REPORTING_EMPLOYEE"
+    And I select value: "Wolfgang Edmund Lillemork, AB Number: BA86764" from tokenized list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
     And I click Key Action button with label: "Close"
     And I click button with label: "Save"

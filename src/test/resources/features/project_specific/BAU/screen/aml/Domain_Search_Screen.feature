@@ -13,7 +13,7 @@ Feature: [BAU][P2] Domains Search Details
     And I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I select View with name: "Generic"
-    And I maximize Search My Alerts section
+    And I maximise section: "Search My Alerts"
     And I click button with label: "Clear"
     And I enter value: "* " to text field: "ALERT_IDENTIFIER"
     And I select value: "AML - Employee" from dropdown list with name: "DOMAIN_ID"

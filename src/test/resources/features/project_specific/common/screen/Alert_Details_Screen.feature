@@ -106,10 +106,10 @@ Feature: Alert Users Permissions
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
     Then I see following values in dropdown field
-      | VALUE                        | FIELD NAME |
-      | WLM - Sanctions & PEP        | DOMAIN_ID  |
-      | WLM - Filtering Transactions | DOMAIN_ID  |
-      | WLM - Employee               | DOMAIN_ID  |
+      | VALUE                        | DROPDOWN FIELD NAME |
+      | WLM - Sanctions & PEP        | DOMAIN_ID           |
+      | WLM - Filtering Transactions | DOMAIN_ID           |
+      | WLM - Employee               | DOMAIN_ID           |
     But I do not see following values in list
       | VALUE                     | LIST NAME |
       | AML                       | DOMAIN_ID |
@@ -129,19 +129,19 @@ Feature: Alert Users Permissions
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
     Then I see following values in dropdown field
-      | VALUE                        | FIELD NAME |
-      | AML - External               | DOMAIN_ID  |
-      | AML - Manual                 | DOMAIN_ID  |
-      | AML - Suspicious Activity    | DOMAIN_ID  |
-      | AML - Employee               | DOMAIN_ID  |
-      | AML - External Employee      | DOMAIN_ID  |
-      | CDD - Customer Acceptance    | DOMAIN_ID  |
-      | CDD - Employee               | DOMAIN_ID  |
-      | CDD - ODD                    | DOMAIN_ID  |
-      | ODD - Employee               | DOMAIN_ID  |
-      | WLM - Sanctions & PEP        | DOMAIN_ID  |
-      | WLM - Filtering Transactions | DOMAIN_ID  |
-      | WLM - Employee               | DOMAIN_ID  |
+      | VALUE                        | DROPDOWN FIELD NAME |
+      | AML - External               | DOMAIN_ID           |
+      | AML - Manual                 | DOMAIN_ID           |
+      | AML - Suspicious Activity    | DOMAIN_ID           |
+      | AML - Employee               | DOMAIN_ID           |
+      | AML - External Employee      | DOMAIN_ID           |
+      | CDD - Customer Acceptance    | DOMAIN_ID           |
+      | CDD - Employee               | DOMAIN_ID           |
+      | CDD - ODD                    | DOMAIN_ID           |
+      | ODD - Employee               | DOMAIN_ID           |
+      | WLM - Sanctions & PEP        | DOMAIN_ID           |
+      | WLM - Filtering Transactions | DOMAIN_ID           |
+      | WLM - Employee               | DOMAIN_ID           |
     But I do not see following values in list
       | VALUE | LIST NAME |
       | AML   | DOMAIN_ID |
@@ -151,19 +151,19 @@ Feature: Alert Users Permissions
     When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I select View with name: "Generic"
     Then I see following values in dropdown field
-      | VALUE                        | FIELD NAME |
-      | AML - External               | DOMAIN_ID  |
-      | AML - Manual                 | DOMAIN_ID  |
-      | AML - Suspicious Activity    | DOMAIN_ID  |
-      | AML - Employee               | DOMAIN_ID  |
-      | AML - External Employee      | DOMAIN_ID  |
-      | CDD - Customer Acceptance    | DOMAIN_ID  |
-      | CDD - Employee               | DOMAIN_ID  |
-      | CDD - ODD                    | DOMAIN_ID  |
-      | ODD - Employee               | DOMAIN_ID  |
-      | WLM - Sanctions & PEP        | DOMAIN_ID  |
-      | WLM - Filtering Transactions | DOMAIN_ID  |
-      | WLM - Employee               | DOMAIN_ID  |
+      | VALUE                        | DROPDOWN FIELD NAME |
+      | AML - External               | DOMAIN_ID           |
+      | AML - Manual                 | DOMAIN_ID           |
+      | AML - Suspicious Activity    | DOMAIN_ID           |
+      | AML - Employee               | DOMAIN_ID           |
+      | AML - External Employee      | DOMAIN_ID           |
+      | CDD - Customer Acceptance    | DOMAIN_ID           |
+      | CDD - Employee               | DOMAIN_ID           |
+      | CDD - ODD                    | DOMAIN_ID           |
+      | ODD - Employee               | DOMAIN_ID           |
+      | WLM - Sanctions & PEP        | DOMAIN_ID           |
+      | WLM - Filtering Transactions | DOMAIN_ID           |
+      | WLM - Employee               | DOMAIN_ID           |
     But I do not see following values in list
       | VALUE | LIST NAME |
       | AML   | DOMAIN_ID |
@@ -173,10 +173,10 @@ Feature: Alert Users Permissions
     And I select View with name: "Watch List Manager"
     And I open section with text: "Supplementary Attributes" if it is not opened
     Then I see following values in dropdown field
-      | VALUE                        | FIELD NAME |
-      | WLM - Sanctions & PEP        | DOMAIN_ID  |
-      | WLM - Filtering Transactions | DOMAIN_ID  |
-      | WLM - Employee               | DOMAIN_ID  |
+      | VALUE                        | DROPDOWN FIELD NAME |
+      | WLM - Sanctions & PEP        | DOMAIN_ID           |
+      | WLM - Filtering Transactions | DOMAIN_ID           |
+      | WLM - Employee               | DOMAIN_ID           |
     But I do not see following values in list
       | VALUE                     | LIST NAME |
       | AML                       | DOMAIN_ID |

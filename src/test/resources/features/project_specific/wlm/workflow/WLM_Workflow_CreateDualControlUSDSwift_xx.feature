@@ -19,7 +19,7 @@ Feature: [WLM][P2][DNBPLATMIG-4549] Workflow - Create dual control for usd payme
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     Then I see page with title: "EIM: Alert: "
-    And I see value: "USD" in field: "Currency"
+    And I see value: "USD" in field: "cell_WLM_MessageDetailsCurrency"
     When I click on tab with label: "Alert Details"
     And I store value in field: "pairRight fieldspan_WLM_AlertDetails_AlertID "
     When I select value: "Release" from dropdown list with name: "workflowActionId"

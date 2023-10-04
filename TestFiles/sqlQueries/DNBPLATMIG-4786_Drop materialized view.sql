@@ -1,0 +1,1 @@
+drop materialized view "DNB_UPGRADE_LOT3_AT"."V_DNB_LIST_CONTENT_BLOCKED"

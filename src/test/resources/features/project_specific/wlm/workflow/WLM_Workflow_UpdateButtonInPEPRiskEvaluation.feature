@@ -14,7 +14,7 @@ Feature: [WLM][P2][DNBPLATMIG-3979] Workflow - Error is showing first click on U
     And I select View with name: "Watch List Manager"
     And I enter value: "WCR%" to text field: "ALERT_IDENTIFIER"
     And I open section with text: "Assignment Attributes" if it is not opened
-    And I click radio button with label: "Unassigned"
+    And I click radio button with value : "U" on field name: "ASSIGNMENT_STATUS"
     And I click button with label: "Search"
     And I enter value: "<checkReason>" to filter field: "Check Reason"
     And I click on link with text: "Assign To Me"

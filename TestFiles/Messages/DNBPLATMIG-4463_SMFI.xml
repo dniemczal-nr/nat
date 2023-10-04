@@ -1,6 +1,6 @@
 <Message>
 <Id>
-<![CDATA[ Romelu_PBGB ]]>
+<![CDATA[ Romelu_SMFI ]]>
 </Id>
 <Type>
 <![CDATA[ XML-XSLT ]]>
@@ -25,11 +25,11 @@
 <contName>TESTBRUKER 2 ASAP</contName> 
 <createdBy>0</createdBy> 
 <creationTimestamp>201905030000</creationTimestamp> 
-<customerId>PBGB187753</customerId> 
+<customerId>SMFI187753</customerId> 
 <customerIdType>CO</customerIdType> 
 <customerProspect>C</customerProspect> 
 <customerType>R</customerType> 
-<CustomerId77>PBGB187753</CustomerId77> 
+<CustomerId77>SMFI187753</CustomerId77> 
 <customerStatus77>A</customerStatus77> 
 <customerType77>P</customerType77> 
 <deceasedflag>N</deceasedflag> 
@@ -55,16 +55,16 @@
 <maxIntTrxSize>A</maxIntTrxSize> 
 <meansofintroduction>-1</meansofintroduction> 
 <nationalityCode>NO</nationalityCode> 
-<nationalId>9001877531817161514</nationalId> 
+<nationalId>90018775312</nationalId> 
 <negativemedia>N</negativemedia> 
 <nrIntTrx>A</nrIntTrx> 
 <nrTrxNaCountries>A</nrTrxNaCountries> 
 <occupation>NA</occupation> 
 <organizationUnit> 
-<code>PBGB</code> 
+<code>SMFI</code> 
 </organizationUnit> 
 <organizationUnit77> 
-<code>PBGB</code> 
+<code>SMFI</code> 
 </organizationUnit77> 
 <parentName>DNB ASA</parentName> 
 <PartyId>DN190503510016906Y</PartyId> 
@@ -91,16 +91,16 @@
 <firstName>Romelu</firstName> 
 <gender>M</gender> 
 <lastName>Lukaku</lastName> 
-<nationalId>9001877531817161514</nationalId> 
+<nationalId>90018775312</nationalId> 
 <nationalityCode>NO</nationalityCode> 
-<PersonNationalId>9001877531817161514</PersonNationalId> 
+<PersonNationalId>90018775312</PersonNationalId> 
 <PersonPartyId>DN190503510016906A</PersonPartyId> 
 <personType>OWNR</personType> 
 </cicPerson> 
 </cicPersons> 
 <cicAddresses> 
 <cicAddress> 
-<CustomerId77>PBDE187753</CustomerId77> 
+<CustomerId77>SMFI187753</CustomerId77> 
 <line1>Stoltenbergvegen 6</line1> 
 <addressType>MAIN</addressType> 
 <AddressId>MAIN_Newonce505 </AddressId> 
@@ -112,7 +112,7 @@
 <zipCode>191</zipCode> 
 </cicAddress> 
 <cicAddress> 
-<CustomerId77>PBGB187753</CustomerId77> 
+<CustomerId77>SMFI187753</CustomerId77> 
 <line1>MAIN</line1> 
 <addressType>CONTR</addressType> 
 <AddressId>CONTR_Newonce505 </AddressId> 
@@ -124,7 +124,7 @@
 <zipCode>-1</zipCode> 
 </cicAddress> 
 <cicAddress> 
-<CustomerId77>PBGB187753</CustomerId77> 
+<CustomerId77>SMFI187753</CustomerId77> 
 <line1>MAIN</line1> 
 <addressType>COM</addressType> 
 <AddressId>COM_Newonce505 </AddressId> 
@@ -160,11 +160,11 @@
 <customercategory>CU</customercategory> 
 <customerStatus77>A</customerStatus77> 
 <customerType77>P</customerType77> 
-<CustomerId77>PBGB187753</CustomerId77> 
+<CustomerId77>SMFI187753</CustomerId77> 
 <organizationUnit77> 
-<code>PBGB</code> 
+<code>SMFI</code> 
 </organizationUnit77> 
-<PEPCustomerId77>PBGBDN190503510016906A</PEPCustomerId77> 
+<PEPCustomerId77>SMFIDN190503510016906A</PEPCustomerId77> 
 <PEPPartyId>DN190503510016906A</PEPPartyId> 
 </PEPPerson> 
 </PEPRelationLists> 
@@ -178,25 +178,25 @@
 <customercategory>CU</customercategory> 
 <customerStatus77>A</customerStatus77> 
 <customerType77>P</customerType77> 
-<CustomerId77>PBGB187753</CustomerId77> 
+<CustomerId77>SMFI187753</CustomerId77> 
 <dob>1986/03/16</dob> 
 <firstName>Romelu</firstName> 
 <gender>M</gender> 
 <lastName>Lukaku</lastName> 
-<nationalId>9001877531817161514</nationalId> 
+<nationalId>90018775312</nationalId> 
 <nationalityCode>NO</nationalityCode> 
 <organizationUnit77> 
-<code>PBGB</code> 
+<code>SMFI</code> 
 </organizationUnit77> 
-<PersonNationalId>9001877531817161514</PersonNationalId> 
+<PersonNationalId>90018775312</PersonNationalId> 
 <PersonPartyId>DN190503510016906A</PersonPartyId> 
 <publicidtype>OP</publicidtype> 
 </cicPerson77> 
 </cicPersons77> 
 <ConnectedParties> 
 <ConnectedParty> 
-<CustomerId1>PBGB187753</CustomerId1> 
-<CustomerId2>PBGB187753</CustomerId2> 
+<CustomerId1>SMFI187753</CustomerId1> 
+<CustomerId2>SMFI187753</CustomerId2> 
 <Deleted>N</Deleted> 
 <FromTimestamp>201905030000</FromTimestamp> 
 <LinkType>OWNER</LinkType> 
@@ -204,8 +204,8 @@
 <UBOFlag>N</UBOFlag> 
 </ConnectedParty> 
 <ConnectedParty> 
-<CustomerId1>PBGB187753</CustomerId1> 
-<CustomerId2>PBGB187753</CustomerId2> 
+<CustomerId1>SMFI187753</CustomerId1> 
+<CustomerId2>SMFI187753</CustomerId2> 
 <Deleted>N</Deleted> 
 <FromTimestamp>202106240720</FromTimestamp> 
 <LinkType>SLFPEP</LinkType> 
