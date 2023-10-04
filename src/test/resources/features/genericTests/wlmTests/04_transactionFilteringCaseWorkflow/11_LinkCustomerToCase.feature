@@ -93,7 +93,6 @@ Feature: WLM - TF - 011 - Case - Link Customer to Current Case
       | user  |
       | admin |
 
-  @aaa
   Scenario Outline: Link Customer to New Case from Customers Page (mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
