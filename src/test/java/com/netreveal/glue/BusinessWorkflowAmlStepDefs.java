@@ -652,7 +652,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iEnterValueToTextField(username, "USER_NAME");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_AlertUserNameResults", "Matching Users");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iSeeValueInFieldWithLabel(username, "ASSIGNED_TO");
+        genericStep.iSeeValueInField(username, "ASSIGNED_TO");
         genericStep.iWaitForProcessingEnd();
     }
 
@@ -670,7 +670,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_UserNameResults", "Matching Users");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickButtonWithLabel("Save");
-        genericStep.iSeeValueInFieldWithLabel(username, "ASSIGNED_TO");
+        genericStep.iSeeValueInField(username, "ASSIGNED_TO");
         genericStep.iWaitForProcessingEnd();
     }
 

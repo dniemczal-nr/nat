@@ -129,7 +129,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I log into application by login: "test_aml_control" and password: "Password1"
     And I go to Case with id: "[CASE_NAME]"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    Then I see value: "Permission denied" in field: " CHANGE_IMPLICATED"
+    Then I see value: "Permission denied" in field: "CHANGE_IMPLICATED" in the table
     And I do not see icon button with hint: "Create Customer"
     And I logout from application
 
