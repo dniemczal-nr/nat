@@ -8,9 +8,9 @@ Feature: 01 Verifying specific CDD contributions for scored customers (ODD) cust
 
   Scenario Outline:
     Given The "<customer>" is present in Customers table
+    When I open NetReveal Environment
     And I wait for the "<customer>" to be out of the view V_CDD_CUSTOMER_INSCOPE
     Then I assert that "<checkName>" is contributing for "<customer>" with "<value>"
-    And I open NetReveal Environment
 
     Examples:
       | customer            | checkName                                                 | value   |
