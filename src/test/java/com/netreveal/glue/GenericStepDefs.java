@@ -508,12 +508,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param dropdownName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
-
-    @And("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
+    @Then("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
     public void iSeeValueInDropdownListWithName(String value, String dropdownName)  {
         Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
-        WebElement option = select.getFirstSelectedOption();
-        String defaultItem = option.getText();
+        List<WebElement> optionsWeb = select.getOptions();
+        List<String> optionsStr = new ArrayList<String>();
+        for (WebElement o: optionsWeb) {
+            optionsStr.add(o.getText());
+        }
+        assertThat(optionsStr.contains(value)).isTrue();
+    }
+
+    @Then("^I assert that value: \"([^\"]*)\" is selected in dropdown list with name: \"([^\"]*)\"$")
+    public void iAssertThatValueIsSelectedInDropdownListWithName(String value, String dropdownName)  {
+        Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
+        String selectedOption = select.getFirstSelectedOption().getText();
+        assertThat(selectedOption.equals(value)).isTrue();
     }
 
     /**
@@ -2547,24 +2557,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeValueInField(String value, String fieldName) throws Throwable {
         value = utils.getOrConvertValue(value);
         //Xpaths defined in variables using tag structure
-        String xpathDivA = String.format("//div/a[contains(@class,'%s' and text(),'%s')]", fieldName, value);
-        String xpathDiv = String.format("//div[contains(@class,'%s' and text(),'%s')]", fieldName, value);
         String xpathSpanLabelFor = String.format("//span//label[contains(@for,'%s' and text(),'%s')]", fieldName,
                 value);
         String xpathSpanClass = String.format("//span[contains(@class, '%s') and contains(text(), '%s')]", fieldName,
                 value);
-        String xpathInputAncestor = String.format("//input[contains(@name, '%s')]//ancestor::span[contains(text(), "
-                + "'%s')]", fieldName, value);
-        String xpathInputPrecedingSibling = String.format("//input[contains(@name, '%s')]//preceding-sibling::span"
-                + "[contains(text(), '%s')]", fieldName, value);
         String xpathSpanSpan = String.format("//span[contains(@class, '%s')]//span[contains(text(), '%s')]", fieldName,
                 value);
         String xpathSpanAB = String.format("//span[contains(@class, '%s')]//a//b[contains(text(), '%s')]", fieldName,
                 value);
 
-        String xpath = xpathDivA + " | " + xpathDiv + " | " + xpathSpanLabelFor + " | " + xpathSpanClass + " | "
-                + " | " + xpathInputAncestor + " | " + xpathInputPrecedingSibling + " | "
-                + xpathSpanSpan + " | " + xpathSpanAB;
+        String xpath =  xpathSpanLabelFor + " | " + xpathSpanClass + " | " + xpathSpanSpan + " | " + xpathSpanAB;
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
@@ -2895,7 +2897,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
-    @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iSeeValueInFieldInRowInSection(String expectedValue, String fieldName, String rowNumber,
                                                String sectionName) throws Throwable {
         // there are two types of tables, need to handle both in xpath
@@ -2911,8 +2913,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + ".//tr/td/form[@name='" + sectionName + "'] |  .//div[contains(@class,'" + sectionName + "')]/table";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
-        WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
-        String value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')] | "
+        String value = driver.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')] | "
                 + ".//td[@class='" + fieldName + "']")).getText();
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }

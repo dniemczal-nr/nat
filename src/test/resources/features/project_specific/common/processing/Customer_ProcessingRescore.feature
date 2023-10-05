@@ -16,6 +16,7 @@ Feature: [CUSTOMER][P3][DNBPLATMIG-3304] Customer Processing Rescore/Change Risk
     And I click button with label: "Rescore"
     And I enter value: "Test1" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section
+    And I wait and refresh after rescore
     And I wait and refresh after rescore, check value with name: "Test1"
     Then I see value: "Test1" in field: "cell_CDD_Comment" in row: "1" in section name: "Customer CDD Risk History"
     When I click button with label: "Change Risk"

@@ -27,7 +27,7 @@ Feature: [BAU][P2] Alert Workflow
     And I click button with label: "Save"
     And I clear filters on interactive section
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
-    Then I see value: "aml controller" in field: "ASSIGNED_TO"
+    Then I see value: "aml controller" in field: "pairRight fieldspan_AML__AssignedTo"
 
     Examples:
       | type                      |

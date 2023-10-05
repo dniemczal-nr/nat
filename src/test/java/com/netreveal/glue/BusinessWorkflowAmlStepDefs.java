@@ -1690,8 +1690,9 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param label e.g. label="Assign"
      * @throws Throwable exception
      */
-    @And("^I click WLM Key Action button with label: \"([^\"]*)\"$")
+    @When("^I click WLM Key Action button with label: \"([^\"]*)\"$")
     public void iClickKeyActionWLMButtonWithLabel(String label) throws Throwable {
+        genericStep.iHoveOverKeyActions();
         genericStep.iClickButtonWithLabel(label);
         genericStep.iWaitForProcessingEnd();
     }

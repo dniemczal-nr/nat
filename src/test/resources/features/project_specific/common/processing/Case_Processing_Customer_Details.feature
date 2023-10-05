@@ -12,10 +12,10 @@ Feature: [BASE][P1][DNBPLATMIG-3002] Admin Permissions
     When I log into application by login: "admin" and password: "password"
 #    And I select value: "CUSTOMER_ID" from "SELECT_FIRST_CUSTOMER_ID_CUSTOMERS" where "LENGTH(CUSTOMER_NAME)>50 AND CUSTOMER_TYPE_CODE='P'"
     And I create new Case with narrativeCase: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
-    And I store value in field: "CASE_NAME"
 #    And I link Case to New Customer as Main Subject with customerId: "[CUSTOMER_ID]"
     And I link Case to New Customer as Main Subject with customerId: "<custID>"
     And I click on link with text: "Case Details"
+    And I store value in field: "CASE_NAME"
     And I select tab: "External Comment" in Assemble and View Case Information menu
     And I enter value: "test" to text field: "DNB_EXTERNAL_COMMENT"
     And I click button with label: "Save"

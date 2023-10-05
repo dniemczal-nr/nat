@@ -267,7 +267,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I see value: "Recommend To Reject" in field: "cell_EIM_AuditAction" in row: "2" in section id: "WLM_AlertAuditLog_EimInt_v46"
     When I select tab: "Audit" in Assemble and View Alert Information menu
     And I select value: "Assign To Me" from dropdown list: "DNB_ACTION_ALERT"
-    And I enter today's date into the field with name "Performed between From" from section with name "Search Audit Log"
+    And I select current date for field: "Performed between From Calendar Control"
     And I click button with label: "Search"
     Then I see "1" rows in table with ID: "EIM_AlertAuditLogResults_listTable"
     And I see value: "Assign To Me" in column: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
@@ -423,6 +423,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
   Scenario: [AC S5][DNBPLATMIG-2779] Mass assign and mass close should only be available where the workflow charts (alert
   lifecycle) allows single-action assign or -close (WLM Awaiting Information)
     When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"

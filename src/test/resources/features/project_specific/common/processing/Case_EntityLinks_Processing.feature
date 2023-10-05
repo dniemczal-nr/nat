@@ -12,11 +12,11 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
   Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed before
   Create Altinn Report)
     When I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
-    And I link Alert to New Customer as Main Subject with customerName: "SAMI ELSSEID"
+    And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I link Alert to New Customer as Main Subject with customerName: "SAMI ELSSEID"
+    And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
-    And I link Alert to New Customer as Main Subject with customerName: "SAMI ELSSEID"
+    And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -53,7 +53,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
       | domain                    | status | customer     | customer2          | poSelectedNumberA_B               |
       | AML - Suspicious Activity | Triage | SAMI ELSSEID | HASSAN STAREJJI    | 13001050000 - , HASSAN STAREJJI   |
       | AML - Manual              | Triage | SAMI ELSSEID | JOSEPH MADE        | 88010500000 - MADE JOSEPH, JOSEPH |
-      | AML - External            | New    | a            | SELINA POTE SELINA | 18201050000 - POTE SELINA, SELINA |
+      | AML - External            | New    | SAMI ELSSEID | SELINA POTE SELINA | 18201050000 - POTE SELINA, SELINA |
       | AML - Employee            | Triage | SAMI ELSSEID | HASSAN STAREJJI    | 13001050000 - , HASSAN STAREJJI   |
 
   @DNBPLATMIG-3174
@@ -149,11 +149,11 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
   Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed after
   Create Altinn Report)
     When I create new Alert with alertDescription: "test", type: "AML - Employee", organizationUnit: "Norway Eiendom", score: "99"
-    And I link Alert to New Customer as Main Subject with customerName: "SAMI ELSSEID"
+    And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I create new Alert with alertDescription: "test", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
-    And I link Alert to New Customer as Main Subject with customerName: "SAMI ELSSEID"
+    And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway Eiendom", score: "99"
-    And I link Alert to New Customer as Main Subject with customerName: "SAMI ELSSEID"
+    And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -194,11 +194,11 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
     And I logout from application
 
     Examples:
-      | domain                    | status | customer         | action   |
-      | AML - Suspicious Activity | Triage | SAMI ELSSEID     | Reassign |
-      | AML - Manual              | Triage | SAMI ELSSEID     | Reassign |
-      | AML - External            | New    | Jens Stoltenberg | Assign   |
-      | AML - Employee            | Triage | SAMI ELSSEID     | Reassign |
+      | domain                    | status | customer     | action   |
+      | AML - Suspicious Activity | Triage | SAMI ELSSEID | Reassign |
+      | AML - Manual              | Triage | SAMI ELSSEID | Reassign |
+      | AML - External            | New    | SAMI ELSSEID | Assign   |
+      | AML - Employee            | Triage | SAMI ELSSEID | Reassign |
 
   @DNBPLATMIG-3174
   Scenario Outline: Case Entity Links - Customer removed from CDD Case but still visible in Entity link (removed after

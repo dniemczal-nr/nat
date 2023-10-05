@@ -151,8 +151,8 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click button with label: "Search"
     And I store value in field: "CUSTOMER_NAME" in row: "1" in section name: "Matching Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link To Current Case"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Link To Current Case"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
@@ -242,8 +242,8 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click button with label: "Search"
     And I store value in field: "CUSTOMER_NAME" in row: "1" in section name: "Matching Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link To Current Case"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Link To Current Case"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I do not see value: "[CASE_NAME]" in field: "CASE_NAME"
@@ -276,7 +276,7 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I create new Alert with alertDescription: "test", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
-    And I link Case to New Customer with customerName: "TOM HOLLAND"
+    And I link Case to New Customer as Main Subject with customerName: "TOM HOLLAND"
     And I select tab: "Case Details" in Assemble and View Case Information menu
     And I store value in field: "CASE_NAME"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -318,7 +318,7 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     @DNBPLATMIG-3414
   Scenario Outline: [AC S1][AC S7][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3414] WLM alert - Link To Current CDD/ODD and WLM Case without main Customer
     When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
-    And I link Case to New Customer with customerName: "TOM HOLLAND"
+    And I link Case to New Customer as Main Subject with customerName: "TOM HOLLAND"
     And I select tab: "Case Details" in Assemble and View Case Information menu
     And I store value in field: "CASE_NAME"
     And I select menu option: "Group Work->All Alerts" to call screen
@@ -370,7 +370,7 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I link Alert to New Customer as Main Subject with customerName: "<customer>"
     And I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
-    And I link Case to New Customer with customerName: "RACHID AMINE DEL BELGIO"
+    And I link Case to New Customer as Main Subject with customerName: "RACHID AMINE DEL BELGIO"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -413,7 +413,7 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
   Scenario Outline: [AC S1][DNBPLATMIG-3136][DNBPLATMIG-3206][DNBPLATMIG-3414][DNBPLATMIG-3165] Link To Existing CDD/WLM Case without main customer
     When I create new Case with narrativeCase: "test", type: "<domain>", organizationUnit: "Norway Eiendom"
     And I store value in field: "CASE_NAME"
-    And I link Case to New Customer with customerName: "RACHID AMINE DEL BELGIO"
+    And I link Case to New Customer as Main Subject with customerName: "RACHID AMINE DEL BELGIO"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
@@ -524,8 +524,8 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click button with label: "Search"
     And I store value in field: "CUSTOMER_NAME" in row: "1" in section name: "Matching Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link To Existing Case"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Link To Existing Case"
     And I enter value: "[CASE_NAME]" to text field: "CASE_IDENTIFIER"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
@@ -540,7 +540,7 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
     When I clear step specific jiras
-    Then I logout from application
+    And I logout from application
 
     Examples:
       | domain                    | status |
@@ -640,5 +640,5 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
       | CDD - Employee            | New    | Jens Stoltenberg |
 #      | CDD - ODD                 | New    |
 #      | ODD - Employee            | New    |
-      | WLM - Sanctions & PEP     | New    | *                |
-      | WLM - Employee            | New    | *                |
+      | WLM - Sanctions & PEP     | New    | * *              |
+      | WLM - Employee            | New    | * *              |
