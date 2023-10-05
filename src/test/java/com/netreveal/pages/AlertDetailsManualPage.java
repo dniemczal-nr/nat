@@ -1928,7 +1928,6 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(alertStatus);
         By locator = By.xpath("//table[contains(@id,'AttachedFile')]/tbody/tr/td[contains(text(),'"
                 + scenarioDataContainer.getValue("documentComment") + "')]");
-        waits.waitForElementVisibility(locator);
         return utils.isElementPresent(locator);
     }
 
