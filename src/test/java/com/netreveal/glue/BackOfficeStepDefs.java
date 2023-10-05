@@ -999,7 +999,6 @@ public class BackOfficeStepDefs {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.clickLinkCustomerToExistingCaseIcon();
         customersPage.findCaseById("%C%");
-        caseDetailsPage.getFirstAvailableCustomerId();
         customersPage.getFirstCaseName();
         customersPage.selectFirstCase();
         customersPage.getSecondCaseName();
