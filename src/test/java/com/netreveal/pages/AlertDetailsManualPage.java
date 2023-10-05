@@ -1917,17 +1917,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         waits.waitForElementVisibility(firstDeleteTrashIcon);
         waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
         waits.waitForProcessingToFinish(processingTable);
-        if (utils.isElementPresent(firstDeleteTrashIcon)) {
-            waits.waitForElementToBeClickableAndClick(firstDeleteTrashIcon);
-            waits.waitForProcessingToFinish(processingTable);
-        }
     }
 
     public boolean isRememberedDocumentPresentOnAlertPage() {
         waits.waitForProcessingToFinish(processingTable);
         waits.waitForElementVisibility(alertStatus);
-        By locator = By.xpath("//table[contains(@id,'AttachedFile')]/tbody/tr/td[contains(text(),'"
-                + scenarioDataContainer.getValue("documentComment") + "')]");
+        By locator = By.xpath("//table[contains(@id,'Attached')]//td[contains(@class,'Comment')"
+                + " and contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]");
         return utils.isElementPresent(locator);
     }
 
