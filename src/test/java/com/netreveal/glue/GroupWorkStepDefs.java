@@ -6,6 +6,7 @@ import com.netreveal.pages.menuItems.groupWork.AllCasesPage;
 import com.netreveal.pages.menuItems.groupWork.AllMinorGroupsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import com.netreveal.pages.other.MinorGroupDetailsPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.Utils;
 import io.cucumber.datatable.DataTable;
@@ -28,6 +29,7 @@ public class GroupWorkStepDefs {
     private MinorGroupDetailsPage minorGroupDetailsPage;
     private SimpleSupport simpleSupport;
     private Utils utils;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @When("I assign one of alerts to me on All Alerts screen")
     public void iAssignOneOfAlertsToMeOnAllAlertsScreen() {
@@ -433,10 +435,10 @@ public class GroupWorkStepDefs {
         assertThat(alertDetailsManualPage.isCorrectWaringPresent()).isTrue();
     }
 
-    @When("^I fill required fields and save to create a Minor Group$")
-    public void iFillRequiredFieldsAndSaveToCreateAMinorGroup() {
+    @When("I fill required fields to create {string} Minor Group, remember its name and click save")
+    public void iFillRequiredFieldsAndSaveToCreateAMinorGroup(String minorGroupType) {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
-        allMinorGroupsPage.fillRequiredFields();
+        allMinorGroupsPage.fillRequiredFields(minorGroupType);
         allMinorGroupsPage.clickSave();
     }
 
@@ -850,14 +852,14 @@ public class GroupWorkStepDefs {
     public void iSearchForStoredCaseIdOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickClearButton();
-        allCasesPage.fillCaseIdField(allCasesPage.scenarioDataContainer.getValue("caseId"));
+        allCasesPage.fillCaseIdField(scenarioDataContainer.getValue("caseId"));
         allCasesPage.clickSearch();
     }
 
     @When("I search for stored Alternative Case ID on All Cases Page")
     public void iSearchForStoredAlternativeCaseIdOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
-        allCasesPage.fillAlternativeCaseIdField(allCasesPage.scenarioDataContainer.getValue("altCaseID "));
+        allCasesPage.fillAlternativeCaseIdField(scenarioDataContainer.getValue("altCaseID "));
         allCasesPage.clickSearch();
     }
 
@@ -896,6 +898,16 @@ public class GroupWorkStepDefs {
 
     @When("^I link Case to existing Minor Group \\(mass action\\) on all Cases Page$")
     public void iLinkCaseToExistingMinorGroupMassActionOnAllCasesPage() {
+        allCasesPage = AllCasesPage.initAllCasesPage();
+        allCasesPage.clickLinkCaseToExistingMinorGroupButton();
+        allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
+        allMinorGroupsPage.fillMinorGroupName(scenarioDataContainer.getValue("minorGroupName"));
+        allCasesPage.clickSearch();
+        allCasesPage.selectFirstAvailableMinorGroup();
+    }
+
+    @When("^I link Case to remembered existing Minor Group \\(mass action\\) on all Cases Page$")
+    public void iLinkCaseToRememberedExistingMinorGroupMassActionOnAllCasesPage() {
         allCasesPage = AllCasesPage.initAllCasesPage();
         allCasesPage.clickLinkCaseToExistingMinorGroupButton();
         allCasesPage.clickSearch();

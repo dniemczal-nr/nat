@@ -30,7 +30,6 @@ Feature: WLM - S&P - 012 - Case - Link Customer to Case
       | user  |
       | admin |
 
-  @aaa
   Scenario Outline: Link Customer to Existing Case from Customers Page (mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu

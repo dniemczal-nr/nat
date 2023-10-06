@@ -66,7 +66,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     private WebElement assignToTextArea;
 
     @FindBy(xpath = "(//table[contains(@id,'EIM_ListCaseSearch')]/tbody/tr"
-            + "[not(td/img[@alt='Row locked'])]/td/input)[1]")
+            + "[not(td/img[@alt='Row locked'])]/td/label)[1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_IDENTIFIER')]"
@@ -374,8 +374,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isExistingMinorGroupLinked() {
-        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("firstAvailableMinorGroupName") + "')]";
+        String path = "//td//span[contains(text(),'" + scenarioDataContainer.getValue("minorGroupName") + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
     }
