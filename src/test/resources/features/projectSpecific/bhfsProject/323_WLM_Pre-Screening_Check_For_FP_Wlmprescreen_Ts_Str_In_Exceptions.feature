@@ -8,8 +8,7 @@
 @screenshot
 
 Feature: Project Specific - 323 - WLM Pre-Screening Check For FP Wlmprescreen Ts Str In Exceptions
-
-
+  
   Background:
     Given I open NetReveal Environment
 
@@ -30,7 +29,7 @@ Feature: Project Specific - 323 - WLM Pre-Screening Check For FP Wlmprescreen Ts
       | admin | Delta Personal Account Holder Name against Prescreening Sanctions  |
       | admin | Delta Corporate Account Holder Name against Prescreening Sanctions |
       | admin | Delta Bank Institution Name against Prescreening Sanctions         |
-    
+
   Scenario Outline: Check if FP Wlmprescreen Ts Str is present in Exceptions
     When I log into NetReveal as "<user>"
     And I am on Main Menu
