@@ -3,6 +3,7 @@
 @IspAml
 @IspBackground
 @IspAmlCat
+@IspSanity
 
 Feature: 01 Processing CAT data for SMBD
 

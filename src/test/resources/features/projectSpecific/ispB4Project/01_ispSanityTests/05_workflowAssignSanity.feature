@@ -16,7 +16,7 @@ Feature: 05 ODD Workflow Sanity
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for the customer with id "ODDKD_101"
     And I select the first available Customer on Customers Page
-    And I click on CDD alert on the summary page
+    And I click on "New" CDD alert on the summary page
     And I select key action "Assign" on CDD Alert Details Page
     Then I assert that the title of the page contains: "Search EIM User"
     When I search for "System User" user and select it in group on the Search EIM User Page

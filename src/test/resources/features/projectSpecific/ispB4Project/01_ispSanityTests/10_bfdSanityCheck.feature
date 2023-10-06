@@ -13,7 +13,6 @@ Feature: 10 BFD triggering for different orgunits
     When I trigger BFD extraction for orgunit: "<orgunit>"
     And I wait here for: "<thatMany>" seconds
     Then I assert that that there are no failed exports for tested "<orgunit>"
-    And I open NetReveal Environment
 
     Examples:
       | orgunit | thatMany |
