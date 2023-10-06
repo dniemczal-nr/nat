@@ -30,3 +30,18 @@ Feature: Project Specific - 323 - WLM Pre-Screening Check For FP Wlmprescreen Ts
       | admin | Delta Personal Account Holder Name against Prescreening Sanctions  |
       | admin | Delta Corporate Account Holder Name against Prescreening Sanctions |
       | admin | Delta Bank Institution Name against Prescreening Sanctions         |
+    
+  Scenario Outline: Check if FP Wlmprescreen Ts Str is present in Exceptions
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Watchlist Manager->Lists->Standard Lists"
+    And I enter value: "Prescreening" to text field with title: "List Name"
+    And I click on link with text: "Prescreening DJ Exclusion List"
+    And I see text: "fp_wlmprescreen_ts_str" in: "sys_wlm_section_SearchIndexes_listTable"
+    And I see following values in dropdown field
+      | VALUE                               | DROPDOWN FIELD NAME |
+      | FP_WLMPRESCREEN_TS_STR              | COLUMN_NAME         |
+
+    Examples:
+      | user  |
+      | admin |
