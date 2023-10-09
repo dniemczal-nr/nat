@@ -37,7 +37,7 @@ Feature: Project Specific - 323 - WLM Pre-Screening Check For FP Wlmprescreen Ts
     And I enter value: "Prescreening" to text field with title: "List Name"
     And I click on link with text: "Prescreening DJ Exclusion List"
     And I see text: "fp_wlmprescreen_ts_str" in: "sys_wlm_section_SearchIndexes_listTable"
-    And I see following values in dropdown field
+    Then I see following values in dropdown field
       | VALUE                               | DROPDOWN FIELD NAME |
       | FP_WLMPRESCREEN_TS_STR              | COLUMN_NAME         |
 
