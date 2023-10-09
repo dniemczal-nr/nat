@@ -2374,4 +2374,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         By xpath = By.xpath("//table[@id='EIM_CustomerAlertsList_interactiveListTable']/tbody/tr[last()]//a[contains(@title, 'Alert Identifier') and contains(@title, 'CDD')]");
         waits.waitForElementToBeClickableAndClick(xpath);
     }
+
+    @When("^I click on \"([^\"]*)\" CDD alert on the summary page$")
+    public void iClickOnStatusCddAlertOnTheSummaryPage(String status) {
+        By xpath = By.xpath(String.format(
+                "//table[@id='EIM_CustomerAlertsList_interactiveListTable']/tbody//td[@class=' STATUS_RESOURCE_KEY' and "
+                        + "contains(text(), '%s')]/..//a[contains(@title, 'Identifier')]", status));
+        waits.waitForElementToBeClickableAndClick(xpath);
+    }
 }

@@ -8,15 +8,25 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import static com.util.Constants.*;
+import static com.util.Constants.sDefaultTestEnvironment;
 
 public class Config {
 
-    private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
+    private static String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
+    private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
     private static ResourceBundle bundle;
 
+    public static void setCustomPropertiesFileName() {
+        String customPropertiesFilePath = "src/test/resources/config/";
+        if (!appTestEnvironment.equals(sDefaultTestEnvironment)) {
+            properties = customPropertiesFilePath + "environment_" + appTestEnvironment;
+        }
+    }
+
     private static ResourceBundle getResourceBundle() {
+        setCustomPropertiesFileName();
         System.out.println("Loading Properties File: '" + properties + "'");
         if (properties.equals(sDefaultPropertyFilePath)) {
             return ResourceBundle.getBundle(properties);

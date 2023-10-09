@@ -3,6 +3,7 @@
 @IspAml
 @IspBackground
 @IspAmlTxn
+@IspSanity
 
 Feature: 02 Inserting transactions into SMBD
 
