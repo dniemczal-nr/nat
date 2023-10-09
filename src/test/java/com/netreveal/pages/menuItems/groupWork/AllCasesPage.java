@@ -366,7 +366,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void iGetFirstSearchedMinorGroupName() {
         String minorGroupName = firstAvailableMinorGroupName.getText().substring(8);
-        scenarioDataContainer.putValue("firstAvailableMinorGroupName", minorGroupName);
+        scenarioDataContainer.putValue("minorGroupName", minorGroupName);
     }
 
     public void selectFirstAvailableMinorGroup() {
