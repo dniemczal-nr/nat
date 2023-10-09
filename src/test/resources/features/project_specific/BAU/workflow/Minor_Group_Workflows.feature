@@ -8,6 +8,7 @@ Feature: [BAU][P2][DNBES-259] Minor Group Workflow
     Given I open environment
 
   @DNBES-259
+    @alamakota1
   Scenario: Key Actions in Minor Group
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "My Work->My Minor Groups->Create Minor Group" to call screen

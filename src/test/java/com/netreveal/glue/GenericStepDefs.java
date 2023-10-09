@@ -2560,18 +2560,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      */
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iSeeValueInField(String value, String fieldName) throws Throwable {
-        value = utils.getOrConvertValue(value);
-        //Xpaths defined in variables using tag structure
-        String xpathSpanLabelFor = String.format("//span//label[contains(@for,'%s' and text(),'%s')]", fieldName,
-                value);
-        String xpathSpanClass = String.format("//span[contains(@class, '%s') and contains(text(), '%s')]", fieldName,
-                value);
-        String xpathSpanSpan = String.format("//span[contains(@class, '%s')]//span[contains(text(), '%s')]", fieldName,
-                value);
-        String xpathSpanAB = String.format("//span[contains(@class, '%s')]//a//b[contains(text(), '%s')]", fieldName,
-                value);
-
-        String xpath =  xpathSpanLabelFor + " | " + xpathSpanClass + " | " + xpathSpanSpan + " | " + xpathSpanAB;
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_FIELDNAME_AND_VALUE"), fieldName,
+                utils.getOrConvertValue(value));
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
