@@ -63,7 +63,6 @@ Feature: WLM - S&P - 010 - Case - Link Case to existing Minor Group
       | user  |
       | admin |
 
-  @aa
   Scenario Outline: Link Case to existing Minor Group (single action) from Minor Group Cases screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
