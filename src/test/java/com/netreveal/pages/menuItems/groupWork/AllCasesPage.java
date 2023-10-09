@@ -374,8 +374,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isExistingMinorGroupLinked() {
-        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("firstAvailableMinorGroupName") + "')]";
+        String path = "//td//span[contains(text(),'" + scenarioDataContainer.getValue("minorGroupName") + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
     }

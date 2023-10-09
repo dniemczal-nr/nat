@@ -33,14 +33,27 @@ Feature: WLM - S&P - 012 - Case - Link Customer to Case
   Scenario Outline: Link Customer to Existing Case from Customers Page (mass action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
+    And I open menu item: "My Work->My Cases->Create Case"
+    And I create WLM case with following data and save:
+      | field             | value                  |
+      | Name              | TF Case Test timestamp |
+      | Description       | Test Create TF Case    |
+      | Type/Sub-Type     | Sanctions & PEP        |
+      | Organization Unit | Group                  |
+    Then I see successfully created Case on case Details Page
+    When I am getting Case ID from main content on Case Details Page
+    And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I am searching for all customers on Customers Page
-    And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
-    And I link Customer To existing Case on Customers Page (Mass Action)
+    And I get and store first Customer Id on Customers Page
+    And I link Customer to remembered Existing Case on Customers Page (Mass Action)
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
-    Then I assert that remembered Customer is present on Case Details Page
+    And I apply the following filters in Customers view on Case Details Page:
+      | field      | value                |
+      | customerId | rememberedCustomerId |
+    Then I assert that remembered Customer Id is present on Case Details Page
 
     Examples:
       | user  |

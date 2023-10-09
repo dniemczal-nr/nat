@@ -1491,7 +1491,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isRememberedLinkedCasePresent() {
         String caseId = scenarioDataContainer.getValue("caseName");
-        String path = "//td[contains(text(),'" + caseId + "')]/..//img";
+        String path = "//td[contains(@class,'CASE_IDENTIFIER') and contains(text(),'" + caseId + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 
