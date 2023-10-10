@@ -14,11 +14,11 @@ Feature: WLM - S&P - 006 - Case - Reopen case from Closed status
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create WLM case with following data and save:
-      | field             | value                  |
+      | field             | value            |
       | Name              | Case Name        |
       | Description       | Case Description |
-      | Type/Sub-Type     | WLM                    |
-      | Organization Unit | Group                  |
+      | Type/Sub-Type     | WLM              |
+      | Organization Unit | Group            |
     Then I am logging out
 
   Scenario Outline: Checking if user with permissions can perform Reopen from Closed status action
