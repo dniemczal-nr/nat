@@ -217,3 +217,25 @@ Feature: QA Data - Generate Single Lookup Alerts in Transaction Filtering type
       | admin |
       | admin |
       | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |
+      | admin |

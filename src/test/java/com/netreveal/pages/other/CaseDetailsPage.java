@@ -971,6 +971,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isRememberedCustomerPresent() {
         waits.waitForElementVisibility(customersSection);
+        waits.waitForProcessingToFinish(processingTable);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
