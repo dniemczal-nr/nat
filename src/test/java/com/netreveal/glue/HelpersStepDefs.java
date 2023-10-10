@@ -292,4 +292,10 @@ public class HelpersStepDefs extends BasePage<HelpersStepDefs> {
         matchExclusionRulesPage = MatchExclusionRulesPage.initMatchExclusionRulesPage();
         matchExclusionRulesPage.openRuleWithName(ruleName);
     }
+
+    @Then("^I check if the \"(.*)\" is active$")
+    public void iCheckIfTheUserIsActive(String user) {
+        userListPage = UserListPage.initUserListPage();
+        assertThat(userListPage.checkUserDisability(user)).isTrue();
+    }
 }
