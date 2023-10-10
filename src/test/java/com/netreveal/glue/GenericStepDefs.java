@@ -47,7 +47,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         this.utils = utils;
         this.generic = new Generic(utils);
         driver.manage().timeouts().pageLoadTimeout(10, TimeUnit.MINUTES);
-        driver.manage().deleteAllCookies();
     }
 
     public String randomValueGenerator() {
@@ -173,6 +172,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
         utils.waitForElementVisibility(By.xpath(utils.getLocatorPropValue("XPATH_LOGINPAGE")));
         iWaitForProcessingEnd();
+        driver.manage().deleteAllCookies();
     }
 
     /**

@@ -84,9 +84,10 @@ Feature: [COMMON][P2][DNBPLATMIG-4625] Oueuing and Routing
 
     Examples:
       | user             | option                                                     |
-      | queue_manager    | Administration->Queuing and Routing->Manage Workflow Rules |
-      | queue_manager    | Administration->Queuing and Routing->Manage Expressions    |
+      # Commented options need to be imported to the environment
+      #| queue_manager    | Administration->Queuing and Routing->Manage Workflow Rules |
+      #| queue_manager    | Administration->Queuing and Routing->Manage Expressions    |
       | queue_manager    | Administration->Queuing and Routing->Import Configuration  |
       | queue_manager    | Administration->Queuing and Routing->Export Configuration  |
       | queue_manager    | Administration->Queuing and Routing->Reload Configuration  |
-      | queue_subscriber | Administration->Queuing and Routing->Manage Subscribers    |
+      #| queue_subscriber | Administration->Queuing and Routing->Manage Subscribers    |
