@@ -2,6 +2,8 @@
 @bau
 @P2
 @CaseProcessingCustomerAccountBAU
+@alamakota1
+
 Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] Case Processing Customer Account-Should receive a warning when trying to add an account to a customer who is not linked to the case
 
   Background:
@@ -37,7 +39,9 @@ Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] Case Processing Customer Account-S
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Accounts"
     And I get first Account Id on Search Accounts Page and store it as variable: "ACCOUNT_ID"
-    And I click button with label: "Save"
+    # Button with label Save. Standard method throws NotInterceptedException, because there are unvisible elements
+    # under the same xpath
+    And I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_SaveAccountLinkToCaseBtn_1_110"
     Then I see success containing message: "Workflow action completed."
     And I see value: "[ACCOUNT_ID]" in field: "ACCOUNT_SOURCE_REF_ID"
     And I logout from application

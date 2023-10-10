@@ -3,7 +3,6 @@ package com.netreveal.glue;
 import com.frameworkium.core.ui.pages.BasePage;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.Generic;
-import com.netreveal.pages.LoginPage;
 import com.netreveal.support.DatabaseConnection;
 import com.netreveal.support.Queries;
 import com.netreveal.support.Utils;
@@ -35,14 +34,12 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
-import static com.util.Config.getLoginURL;
 import static java.lang.Thread.sleep;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     private final Generic generic;
     public Utils utils;
-    private LoginPage loginPage;
     static List<Map<String, String>> initialAlerts;
     static int numberOfRows;
 
@@ -71,10 +68,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      */
     @Given("^I open environment$")
     public void iOpenEnvironment() {
-        //String environment = System.getProperty("env");
-        //driver.get(environment);
-        //testing timeout removal - if helps -> replace iOpenEnvironment by iOpenNetRevealEnvironment
-        loginPage = LoginPage.open(getLoginURL());
+        String environment = System.getProperty("env");
+        driver.get(environment);
     }
 
     /**
