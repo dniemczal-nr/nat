@@ -1,12 +1,12 @@
 package com.netreveal.pages.other;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import com.netreveal.support.Utils;
+import com.util.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.remote.LocalFileDetector;
-import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
@@ -15,6 +15,9 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
 
     @FindBy(xpath = "//a[contains(@title,'Add New Associated Information Item')]//img")
     private WebElement addItemButton;
+
+    @FindBy(xpath = "//textarea[contains(@name,'DESCRIPTION')]")
+    private WebElement attachedDocumentComment;
 
     @FindBy(xpath = "//span[contains(@id,'AddArrestDetailItem')]")
     private WebElement arrestDetailsOption;
@@ -653,19 +656,21 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
     }
 
     public void fillRequiredToAttachFileFields() {
-        String fileName = "Test.png";
-        scenarioDataContainer.putValue("documentName", fileName);
-        File file = new File("testFiles/attachments/" + fileName + "");
-        String absolutePath = file.getAbsolutePath();
-        WebElement addFile = driver.findElement(By.xpath("//input[contains(@id,'EIM_SelectFiles-file-input')]"));
-        ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-        addFile.sendKeys(absolutePath);
+        waits.waitForProcessingToFinish(processingTable);
+        String fileName = "Test.jpg";
+        String uniqueText = utils.getTextWithUniqueTimestamp(fileName);
+        scenarioDataContainer.putValue("documentComment", uniqueText);
+        File file = new File(Config.getAttachmentsTestFilesFolderPath() + File.separator + fileName);
+        attachedDocumentComment.sendKeys(uniqueText);
+        WebElement dropArea = driver.findElement(By.xpath("//div[contains(@id,'drag')]"));
+        Utils.dropFileInDragAndDropField(file, dropArea, 0, 0);
     }
 
     public boolean isRememberedDocumentPresent() {
-        String path = "//td[contains(@class,'docName')]/a[contains(text(),'"
-                + scenarioDataContainer.getValue("documentName") + "')]";
-        return utils.isElementPresent(By.xpath(path));
+        waits.waitForProcessingToFinish(processingTable);
+        By locator = By.xpath("//table[contains(@id,'Attached')]//td[contains(@class,'Comment')"
+                + "]//span[contains(text(),'" + scenarioDataContainer.getValue("documentComment") + "')]");
+        return utils.isElementPresent(locator);
     }
 
     public boolean isWorkflowActionCompletedLabelPresent() {
