@@ -29,7 +29,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
             + "[not(following-sibling::td/img[@alt='Row locked'])]//label)[1]")
     private WebElement firstAvailableMinorGroupNameCheckbox;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_ListMinorGroupResults_listTable')]/tbody//td/a[not(following-sibling::td/img[@alt='Row locked'])])[1]")
+    @FindBy(xpath = "(//table[contains(@id,'EIM_ListMinorGroupResults_listTable')]/tbody/tr[not(td/img[@alt='Row locked'])]/td/a)[1]")
     private WebElement firstAvailableMinorGroupName;
 
     @FindBy(xpath = "(//td[contains(@class,'EIM_Name')][not(following-sibling::td[contains(@class, 'NumCases')]"

@@ -11,12 +11,21 @@ import static com.util.Constants.*;
 
 public class Config {
 
-    private static final String properties = System.getProperty(propertyFileKey, sDefaultPropertyFilePath);
     private static final String appHostName = System.getProperty(appHostnameKey, sDefaultAppHostname);
     private static final String appPort = System.getProperty(appPortKey, sDefaultAppPort);
+    private static final String appTestEnvironment = System.getProperty(appTestEnvironmentKey, sDefaultTestEnvironment);
+    private static String properties = sDefaultPropertyFilePath;
     private static ResourceBundle bundle;
 
+    public static void setCustomPropertiesFileName() {
+        String customPropertiesFilePath = "src/test/resources/config/";
+        if (!appTestEnvironment.equals(sDefaultTestEnvironment)) {
+            properties = customPropertiesFilePath + "environment_" + appTestEnvironment;
+        }
+    }
+
     private static ResourceBundle getResourceBundle() {
+        setCustomPropertiesFileName();
         System.out.println("Loading Properties File: '" + properties + "'");
         if (properties.equals(sDefaultPropertyFilePath)) {
             return ResourceBundle.getBundle(properties);
@@ -70,6 +79,10 @@ public class Config {
         return sAcquisitionFolderOnBatchServerPath;
     }
 
+    public static String getBatchwatchFolderOnBatchServerPath() {
+        return sBatchwatchFolderOnBatchServerPath;
+    }
+
     public static String getAcquisitionWaitingFolderOnBatchServerPath() {
         return sAcquisitionWaitingFolderOnBatchServerPath;
     }
@@ -82,16 +95,28 @@ public class Config {
         return sAcquisitionBadFolderOnBatchServerPath;
     }
 
-    public static String getTestDataAcquisitionFolderPath() {
-        return sTestDataAcquisitionFolderPath;
-    }
-
     public static String getTransactionTestFilesPath() {
         return sTransactTestFilesPath;
     }
 
     public static String getCustomerTestFilesPath() {
-        return sCustomerTestFilesPath;
+        return sCustomerTestFilesPath + File.separator + appTestEnvironment;
+    }
+
+    public static String getBatchwatchCustomerTestFilesPath() {
+        return sBatchwatchCustomerTestFilesPath;
+    }
+
+    public static String getTestDataAcquisitionFolderPath() {
+        return sTestDataAcquisitionFolderPath;
+    }
+
+    public static String getSqlQueriesFolderPath() {
+        return sSqlQueriesFolderPath;
+    }
+
+    public static String getTestDataFolderPath() {
+        return sTestDataFolderPath;
     }
 
     public static String getGroupsTestFilesFolderPath() {
@@ -115,7 +140,7 @@ public class Config {
     }
 
     public static String getDBConnectString() {
-        return getProperty(sDBConnectionString, false);
+        return getProperty(sDefaultDBConnectionString, false);
     }
 
     public static String getDBUserName() {
@@ -130,20 +155,25 @@ public class Config {
         return getProperty(Constants.sDBDriverName, false);
     }
 
-    public static String getRestApiLoginName()  {
+    public static String getRestApiLoginName() {
         return getProperty(sRestApiLoginName, false);
     }
 
-    public static String getRestApiPassword()  {
+    public static String getRestApiPassword() {
         return getProperty(sRestApiPassword, false);
     }
 
-    public static String getRestApiUrlToGetToken()  {
-        return sRestApiUrlToGetToken;
+    public static String getRestApiEnvironment() {
+        return getProperty(sRestApiPassword, false);
     }
 
-    public static String getRestApiUrlToProcessRtMessage()  {
-        return sRestApiUrlToProcessRtMessage;
+    public static String getRestApiUrlToGetToken() {
+        return getProperty(sRestApiUrlToGetToken, false);
+
+    }
+
+    public static String getRestApiUrlToProcessRtMessage() {
+        return getProperty(sRestApiUrlToProcessRtMessage, false);
     }
 
     public static String getAppHostName() {
@@ -152,13 +182,7 @@ public class Config {
     }
 
     public static String getAppPort() {
-        String port;
-        if (properties.equals(sDefaultPropertyFilePath)) {
-            port = appPort;
-        } else {
-            port = getProperty(appPortKey, false);
-        }
-        return port;
+        return appPort;
     }
 
     public static String getSvnUsername() {
@@ -169,8 +193,15 @@ public class Config {
         return getProperty(sSVNPassword, false);
     }
 
-    public static String getSvnMessageDirectory() {
-        return getProperty(sSVNMessageDirectory, false);
+    public static String getSvnBatchwatchCustomersFileDirectory() {
+        return sSvnBatchwatchCustomersFileDirectory;
+    }
+
+    public static String getSvnAutomationTestsWorkspaceDirectory() {
+        return sSvnAutomationTestsWorkspaceDirectory + File.separator + appTestEnvironment;
+    }
+    public static String getSvnSqlFilesDirectory() {
+        return sSvnSqlFilesDirectory;
     }
 
     public static String getSvnTestUsersDirectory() {
@@ -197,19 +228,43 @@ public class Config {
         return getProperty(sUserDataDefaultPassword, false);
     }
 
-    public static String getBatchServerUserName() {
-        return getProperty(sBatchServerUserName, false);
+    public static String getBatchServerUserName(int batchServerNo) {
+        switch (batchServerNo) {
+            case 2:
+                return getProperty(sBatchServerUserName2, false);
+            case 1:
+            default:
+                return getProperty(sBatchServerUserName, false);
+        }
     }
 
-    public static String getBatchServerHost() {
-        return getProperty(sBatchServerHost, false);
+    public static String getBatchServerHost(int batchServerNo) {
+        switch (batchServerNo) {
+            case 2:
+                return getProperty(sBatchServerHost2, false);
+            case 1:
+            default:
+                return getProperty(sBatchServerHost, false);
+        }
     }
 
-    public static String getBatchServerPrivateKeyLocalPath() {
-        return getProperty(sBatchServerPrivateKeyLocalPath, false);
+    public static String getBatchServerPrivateKeyLocalPath(int batchServerNo) {
+        switch (batchServerNo) {
+            case 2:
+                return getProperty(sBatchServerPrivateKeyLocalPath2, false);
+            case 1:
+            default:
+                return getProperty(sBatchServerPrivateKeyLocalPath, false);
+        }
     }
 
-    public static String getBatchServerPort() {
-        return getProperty(sBatchServerPort, false);
+    public static String getBatchServerPort(int batchServerNo) {
+        switch (batchServerNo) {
+            case 2:
+                return getProperty(sBatchServerPort2, false);
+            case 1:
+            default:
+                return getProperty(sBatchServerPort, false);
+        }
     }
 }

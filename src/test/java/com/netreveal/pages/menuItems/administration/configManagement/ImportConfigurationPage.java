@@ -28,6 +28,12 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
     @FindBy(xpath = "//a[@type='button']/span[contains(text(),'Import')]")
     private WebElement importButton;
 
+    @FindBy(xpath = "//div[contains(@class,'success')]")
+    private WebElement successNotification;
+
+    @FindBy(xpath = "//p[contains(text(), 'Configuration successfully loaded')]")
+    private WebElement actionCompletedMessage;
+
     public void chooseUsersConfigFile(String usersConfigFileName) {
         RemoteWebElement uploadInputElement = (RemoteWebElement) driver.findElement(
                 By.xpath("//input[contains(@name,'file')]"));
@@ -47,5 +53,9 @@ public class ImportConfigurationPage extends CommonNetRevealPage<ImportConfigura
 
     public void clickOnImportButton() {
         importButton.click();
+    }
+
+    public boolean isSuccessNotificationPresent() {
+        return utils.isElementPresent(successNotification);
     }
 }

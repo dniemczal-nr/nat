@@ -8,12 +8,12 @@ public enum EntityType {
     ACCOUNT("", "", "", ""),
     CARD("", "", "", ""),
     DOCUMENT("", "", "", ""),
-    CUSTOMER(Config.getCustomerTestFilesPath(), "CUSTOMERS_00000000.txt",
+    CUSTOMER(Config.getCustomerTestFilesPath(), "DEFAULT_CUSTOMERS_00000000.txt",
             Config.getCustomerTestFilesPath() + "/filespec_CUSTOMERS.xml", "CustomerSourceUniqueId");
 
     private String defaultTestFilesPath;
     private String defaultTestFileName;
-    private String defaultIdNameOfTestFile;
+    private String defaultTestFileIdName;
     private String specFilePath;
 
     public String getDefaultTestFilesPath() {
@@ -28,15 +28,15 @@ public enum EntityType {
         return this.defaultTestFileName;
     }
 
-    public String getDefaultIdNameOfTestFile() {
-        return defaultIdNameOfTestFile;
+    public String getDefaultTestFileIdName() {
+        return defaultTestFileIdName;
     }
 
     EntityType(String defaultTestFilesPath, String defaultTestFileName, String specFilePath,
-               String defaultIdNameOfTestFile) {
+               String defaultTestFileIdName) {
         this.defaultTestFilesPath = defaultTestFilesPath;
         this.defaultTestFileName = defaultTestFileName;
         this.specFilePath = specFilePath;
-        this.defaultIdNameOfTestFile = defaultIdNameOfTestFile;
+        this.defaultTestFileIdName = defaultTestFileIdName;
     }
 }

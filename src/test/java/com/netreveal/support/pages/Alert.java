@@ -8,7 +8,6 @@ public class Alert {
     private String typeSubType;
     private String actionInAuditLog;
     private String actionNotInAuditLog;
-
     private String matchScore;
     private String subjectName;
     private String subjectId;
@@ -16,6 +15,7 @@ public class Alert {
     private String checkName;
     private String allMatchData;
     private String sourceSystem;
+    private String watchlistIndex;
 
     public Alert() {
     }
@@ -40,7 +40,7 @@ public class Alert {
     }
 
     public Alert(String alertId, String matchScore, String subjectName, String subjectId, String listName,
-                 String checkName, String allMatchData, String sourceSystem) {
+                 String checkName, String allMatchData, String sourceSystem, String watchlistIndex) {
         this.alertId = alertId;
         this.matchScore = matchScore;
         this.subjectName = subjectName;
@@ -49,6 +49,7 @@ public class Alert {
         this.checkName = checkName;
         this.allMatchData = allMatchData;
         this.sourceSystem = sourceSystem;
+        this.watchlistIndex = watchlistIndex;
     }
 
     public String getAlertId() {
@@ -97,6 +98,10 @@ public class Alert {
 
     public String getSourceSystem() {
         return sourceSystem;
+    }
+
+    public String getWatchlistIndex() {
+        return watchlistIndex;
     }
 
     public void setAlertId(String alertId) {
