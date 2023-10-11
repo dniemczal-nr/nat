@@ -172,7 +172,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
         utils.waitForElementVisibility(By.xpath(utils.getLocatorPropValue("XPATH_LOGINPAGE")));
         iWaitForProcessingEnd();
-        driver.manage().deleteAllCookies();
     }
 
     /**
