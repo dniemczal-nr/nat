@@ -879,7 +879,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         action.moveToElement(subjectsHover)
                 .build()
                 .perform();
-        String path = "//span[contains(text(),'" + tabName + "')]";
+        String path = "//a[contains(@id,'EIM_ViewAssemble')]/span[contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
@@ -971,6 +971,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isRememberedCustomerPresent() {
         waits.waitForElementVisibility(customersSection);
+        waits.waitForProcessingToFinish(processingTable);
         if (utils.isElementPresent(noRecordsFoundLabel)) {
             return false;
         } else {
@@ -1304,7 +1305,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void linkAccountIfThereIsNoAccountLinked() {
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstUnlinkButton)) {
             waits.waitForElementToBeClickableAndClick(linkAccountToCaseArrow);
             waits.waitForElementVisibility(accountNameField);
             accountNameField.clear();
@@ -1350,7 +1351,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     }
 
     public void linkEmployeeIfThereIsNoEmployeeLinked() {
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !utils.isElementPresent(firstUnlinkButton)) {
             waits.waitForElementToBeClickableAndClick(linkEmployeeToCaseButton);
             waits.waitForElementVisibility(employeeIdField);
             employeeIdField.clear();
@@ -1491,7 +1492,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     public boolean isRememberedLinkedCasePresent() {
         String caseId = scenarioDataContainer.getValue("caseName");
-        String path = "//td[contains(text(),'" + caseId + "')]/..//img";
+        String path = "//td[contains(@class,'CASE_IDENTIFIER') and contains(text(),'" + caseId + "')]";
         return utils.isElementPresent(By.xpath(path));
     }
 

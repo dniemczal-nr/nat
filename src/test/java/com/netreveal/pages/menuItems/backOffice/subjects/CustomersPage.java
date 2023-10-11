@@ -17,6 +17,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//td[contains(@class,'ALERT_IDENTIFIER')][1]/a")
     private WebElement firstMatchingAlertIdentifier;
 
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_SOURCE_REF_ID')])[1]")
+    private WebElement firstAvailableToSelectCustomerId;
+
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
@@ -73,6 +76,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(xpath = "//span[contains(@id,'LinkToCurrentAlert')]/img")
     private WebElement linkCustomerToCurrentAlertIcon;
+
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    private WebElement domainType;
 
     @FindBy(xpath = "//span[contains(@id,'CreateCase')]/img")
     private WebElement linkCustomerToNewCaseIcon;
@@ -279,12 +285,13 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementToBeClickableAndClick(linkCustomerToNewCaseIcon);
     }
 
-    public void fillRequiredToCreateNewCaseFields() {
+    public void fillRequiredToCreateNewCaseFields(String caseType) {
         waits.waitForElementVisibility(caseNameField);
         caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
         scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test text"));
         waits.waitForElementVisibility(caseDescriptionField);
         caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
+        utils.chooseValueFromSelectDropdown(domainType, caseType);
         clickContinue();
         dueDate.click();
         dueDate.clear();
@@ -329,5 +336,10 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementVisibility(caseNameField);
         String caseName = caseNameField.getAttribute("value");
         scenarioDataContainer.putValue("caseNameDetails", caseName);
+    }
+
+    public void getFirstAvailableCustomerId() {
+        String firstCustomerId = firstAvailableToSelectCustomerId.getText();
+        scenarioDataContainer.putValue("customerId", firstCustomerId);
     }
 }
