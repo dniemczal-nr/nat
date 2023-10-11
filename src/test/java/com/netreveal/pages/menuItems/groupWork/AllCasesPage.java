@@ -65,8 +65,8 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
     private WebElement assignToTextArea;
 
-    @FindBy(xpath = "//table[contains(@id, 'ListCaseSearchResults')]//tbody//tr[not(.//img)]"
-            + "//label[contains(@for, 'checkedRow')][1]")
+    @FindBy(xpath = "(//table[contains(@id,'EIM_ListCaseSearch')]/tbody/tr"
+            + "[not(td/img[@alt='Row locked'])]/td/label)[1]")
     private WebElement firstAvailableCheckbox;
 
     @FindBy(xpath = "(//td[contains(@class,'CASE_IDENTIFIER')]"
@@ -366,7 +366,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
 
     public void iGetFirstSearchedMinorGroupName() {
         String minorGroupName = firstAvailableMinorGroupName.getText().substring(8);
-        scenarioDataContainer.putValue("firstAvailableMinorGroupName", minorGroupName);
+        scenarioDataContainer.putValue("minorGroupName", minorGroupName);
     }
 
     public void selectFirstAvailableMinorGroup() {
@@ -374,8 +374,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
     }
 
     public boolean isExistingMinorGroupLinked() {
-        String path = "//td[contains(@class,'CaseEntities')]//span[contains(text(),'"
-                + scenarioDataContainer.getValue("firstAvailableMinorGroupName") + "')]";
+        String path = "//td//span[contains(text(),'" + scenarioDataContainer.getValue("minorGroupName") + "')]";
         waits.waitForElementVisibility(minorGroupNameColumn);
         return utils.isElementPresent(By.xpath(path));
     }
@@ -437,7 +436,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
     }
 
-    public void selectFirstNotLockedCase() {
+    public void selectFirstNotLockedCase() throws InterruptedException {
         goToNextPageIfNotLockedCaseIsNotPresent();
         waits.waitForElementToBeClickableAndClick(firstNotLockedCase);
         int counter = 0;
@@ -449,7 +448,7 @@ public class AllCasesPage extends CommonNetRevealPage<AllCasesPage> {
         }
     }
 
-    public void clickAssignIcon() {
+    public void clickAssignIcon() throws InterruptedException {
         waits.waitForElementToBeClickableAndClick(assignIcon);
     }
 

@@ -15,7 +15,7 @@ Feature: Permissions - 165 - Minor Groups - Create Minor Group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "My Work->My Minor Groups->Create Minor Group"
-    And I fill required fields and save to create a Minor Group
+    And I fill required fields to create "AML" Minor Group, remember its name and click save
     Then I assert that Minor Group is created successfully and is in status: "New"
 
     Examples:

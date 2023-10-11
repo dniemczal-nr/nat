@@ -29,7 +29,7 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
             + "[not(following-sibling::td/img[@alt='Row locked'])]//label)[1]")
     private WebElement firstAvailableMinorGroupNameCheckbox;
 
-    @FindBy(xpath = "(//table[contains(@id,'EIM_ListMinorGroupResults_listTable')]/tbody//td/a[not(following-sibling::td/img[@alt='Row locked'])])[1]")
+    @FindBy(xpath = "(//table[contains(@id,'EIM_ListMinorGroupResults_listTable')]/tbody/tr[not(td/img[@alt='Row locked'])]/td/a)[1]")
     private WebElement firstAvailableMinorGroupName;
 
     @FindBy(xpath = "(//td[contains(@class,'EIM_Name')][not(following-sibling::td[contains(@class, 'NumCases')]"
@@ -48,13 +48,23 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     @FindBy(xpath = "//a[contains(@title,'Assign Minor Group')]")
     private WebElement assignIcon;
 
+    @FindBy(xpath = "//input[contains(@id,'MinorGroupName')]")
+    private WebElement minorGroupNameField;
+
     public static AllMinorGroupsPage initAllMinorGroupsPage() {
         return new AllMinorGroupsPage().get();
     }
 
-    public void fillRequiredFields() {
+    public void fillRequiredFields(String minorGroupType) {
         waits.waitForElementVisibility(getHeader());
-        nameField.sendKeys("Test-TEST");
+        String name = utils.getTextWithUniqueTimestamp("test Minor Group");
+        nameField.sendKeys(name);
+        scenarioDataContainer.putValue("minorGroupName", name);
+        utils.chooseValueFromSelectDropdown(typeSubTypeDropDown, minorGroupType);
+    }
+
+    public void fillMinorGroupName(String name) {
+        minorGroupNameField.sendKeys(name);
     }
 
     public void clickSave() {
