@@ -22,6 +22,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
     private WebElement alertStatus;
 
+    @FindBy(xpath = "//span[contains(@class,'change') and contains(@class,'view')]//parent::a")
+    private WebElement changeOrResetViewDropdown;
+
+    @FindBy(xpath = "(//a[contains(@class,'reset') and contains(@class,'button')])[1]")
+    private WebElement resetResultViewButton;
+
     @FindBy(xpath = "//span[contains(@id,'OpenAMLALertsKeyActions')]/img")
     private WebElement keyActionHover;
 
@@ -1929,6 +1935,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void clickAttachFileButton() {
         waits.waitForElementToBeClickableAndClick(attachFileButton);
+    }
+
+    public void resetResultView() {
+        waits.waitForProcessingToFinish(processingTable);
+        waits.waitForElementToBeClickableAndClick(changeOrResetViewDropdown);
+        waits.waitForElementToBeClickableAndClick(resetResultViewButton);
     }
 
     public void clickUploadFileButton() {
