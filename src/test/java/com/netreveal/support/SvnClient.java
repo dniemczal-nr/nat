@@ -1,8 +1,9 @@
 package com.netreveal.support;
 
-import org.tmatesoft.svn.core.SVNException;
-import org.tmatesoft.svn.core.SVNProperties;
-import org.tmatesoft.svn.core.SVNURL;
+import com.util.Config;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.tmatesoft.svn.core.*;
 import org.tmatesoft.svn.core.auth.ISVNAuthenticationManager;
 import org.tmatesoft.svn.core.internal.io.dav.DAVRepositoryFactory;
 import org.tmatesoft.svn.core.io.ISVNEditor;
@@ -14,7 +15,10 @@ import org.tmatesoft.svn.core.wc.SVNWCUtil;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
 import static com.util.Config.getSvnPassword;
 import static com.util.Config.getSvnUsername;
@@ -23,6 +27,7 @@ public class SvnClient {
 
     private static final String username = getSvnUsername();
     private static final String password = getSvnPassword();
+    private static final Logger logger = LogManager.getLogger();
 
     public ByteArrayOutputStream getFileByteStreamFromSvnRepository(SVNRepository repository, String fileName) {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -110,6 +115,80 @@ public class SvnClient {
             editor.closeEdit();
         } catch (SVNException | IOException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    public void createDirectoryOnSvnRepository(String svnDirectory, String newDirName, String commitMessage) {
+        SVNRepository repository = getRepositoryOfDirectory(svnDirectory);
+        try {
+            ISVNEditor editor = repository.getCommitEditor(commitMessage, null, true, null);
+            editor.openRoot(-1);
+            editor.addDir(newDirName, null, -1);
+            editor.applyTextDelta(newDirName, null);
+            editor.closeDir();
+            editor.closeEdit();
+            logger.info(" >>> Directory '" + newDirName + "' was added to the repository");
+        } catch (SVNException e) {
+            if (e.getMessage().toLowerCase().contains("already exists")) {
+                String message = " >>> Directory already exists in the repository";
+                logger.info(message);
+            } else {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    public boolean doesEntryExistInSvnRepository(String svnDirectory, String expectedEntryName) {
+        Map<String, String> repoContent = getMapOfFilesThatRepositoryContains(svnDirectory);
+        for (Map.Entry<String, String> entry : repoContent.entrySet()) {
+            if (entry.getKey().equals(expectedEntryName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Map<String, String> getMapOfFilesThatRepositoryContains(String svnRepositoryDirectory) {
+        SVNRepository repository = getRepositoryOfDirectory(svnRepositoryDirectory);
+
+        Map<String, String> repoContentMap = new HashMap<>();
+        Collection entries = null;
+        try {
+            entries = repository.getDir("", -1, null, (Collection) null);
+        } catch (SVNException e) {
+            throw new RuntimeException(e);
+        }
+        Iterator iterator = entries.iterator();
+        while (iterator.hasNext()) {
+            SVNDirEntry entry = (SVNDirEntry) iterator.next();
+            if (entry.getKind() == SVNNodeKind.DIR) {
+                repoContentMap.put(entry.getName(), "DIR");
+            } else {
+                repoContentMap.put(entry.getName(), "FILE");
+            }
+        }
+        return repoContentMap;
+    }
+
+    public String getFileNameThatContainsStringFromSvnRepo(String str, String repoSvnDirectory) {
+        Map<String, String> repoContent = getMapOfFilesThatRepositoryContains(repoSvnDirectory);
+        String result = null;
+        for (Map.Entry<String, String> entry : repoContent.entrySet()) {
+            result = entry.getKey().contains(str) ? entry.getKey() : result;
+        }
+        return result;
+    }
+
+    public String getSpecifiedTestFilesSvnPath(String svnTestFilesName) {
+        switch (svnTestFilesName) {
+            case "CUSTOMERS":
+                return Config.getSvnCustomersFileDirectory();
+            case "SQL queries":
+                return Config.getSvnSqlFilesDirectory();
+            case "Batchwatch CUSTOMERS":
+                return Config.getSvnBatchwatchCustomersFileDirectory();
+            default:
+                return null;
         }
     }
 }
