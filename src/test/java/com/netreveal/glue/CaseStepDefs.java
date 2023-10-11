@@ -216,12 +216,14 @@ public class CaseStepDefs {
     @Then("^I assert that remembered Customer is present on Case Details Page$")
     public void iAssertThatRememberedCustomerIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.resetResultView();
         assertThat(caseDetailsPage.isRememberedCustomerPresent()).isTrue();
     }
 
     @Then("^I assert that remembered Customer Id is present on Case Details Page$")
     public void iAssertThatRememberedCustomerIdIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.resetResultView();
         assertThat(caseDetailsPage.isRememberedCustomerIdPresent()).isTrue();
     }
 
