@@ -6,6 +6,8 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import java.util.Objects;
+import static com.google.common.truth.Truth.assertThat;
 
 public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage> {
 
@@ -277,6 +279,58 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 + scenarioDataContainer.getValue("valueOfChargedOffenceField") + "')]";
         waits.waitForElementVisibility(getHeader());
         return utils.isElementPresent(By.xpath(path));
+    }
+
+    public void selectedValuesOfAlertArePresent() {
+
+        String orbisId =  driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='Bvd_Id_Number' and //span[string-length(text()) > 0]]  |"
+                        + " //table/tbody//tr/td[@class='Bvd_Id_Number']//span[string-length(text()) > 0]  |"
+                        + " .//span[contains(@class,'Bvd_Id_Number')]//span[string-length(text()) > 0]"
+        )).getText();
+
+        String adminUrl = driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='KYB_KYP_URL' and //span[string-length(text()) > 0]]  |"
+                        + " //table/tbody//tr/td[@class='KYB_KYP_URL']//span[string-length(text()) > 0]  |"
+                        + " .//span[contains(@class,'KYB_KYP_URL')]//span[string-length(text()) > 0] |"
+                        + " .//span[contains(@class,'KYB_KYP_URL')]//a[string-length(text()) > 0] |"
+                        + " .//span[contains(@class,'KYB_KYP_URL')]//a[string-length(text()) > 0]"
+        )).getText();
+
+        String searchResult = driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='KYB_BvD_Search_Result' and //span[string-length(text()) > 0]]  |"
+                        + " //table/tbody//tr/td[@class='KYB_BvD_Search_Result']//span[string-length(text()) > 0]  |"
+                        + " .//span[contains(@class,'KYB_BvD_Search_Result')]//span[string-length(text()) > 0]"
+        )).getText();
+
+        String businessEntityReviewResult = driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='KYB_BvD_Review_Result' and //span[string-length(text()) > 0]]  |"
+                        + " //table/tbody//tr/td[@class='KYB_BvD_Review_Result']//span[string-length(text()) > 0]  |"
+                        + " .//span[contains(@class,'KYB_BvD_Review_Result')]//span[string-length(text()) > 0]"
+        )).getText();
+
+        String source = driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='KYB_BvD_Source' and //span[string-length(text()) > 0]]  |"
+                        + " //table/tbody//tr/td[@class='KYB_BvD_Source']//span[string-length(text()) > 0]  |"
+                        + " .//span[contains(@class,'KYB_BvD_Source')]//span[string-length(text()) > 0]"
+        )).getText();
+
+        String sourceDate = driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='KYB_BvD_Source_Date' and //span[string-length(text()) > 0]]  |"
+                        + " //table/tbody//tr/td[@class='KYB_BvD_Source_Date']//span[string-length(text()) > 0]  |"
+                        + " .//span[contains(@class,'KYB_BvD_Source_Date')]//span[string-length(text()) > 0]"
+        )).getText();
+
+        String path = "//div[contains(@id,'Arrest Details')]/div/a[contains(text(),'"
+                + scenarioDataContainer.getValue("valueOfChargedOffenceField") + "')]";
+
+        assertThat(Objects.equals(orbisId, scenarioDataContainer.getValue("orbisId"))).isTrue();
+        assertThat(Objects.equals(adminUrl, scenarioDataContainer.getValue("adminUrl"))).isTrue();
+        assertThat(Objects.equals(searchResult, scenarioDataContainer.getValue("searchResult"))).isTrue();
+        assertThat(Objects.equals(businessEntityReviewResult, scenarioDataContainer.getValue(
+                "businessEntityReviewResult"))).isTrue();
+        assertThat(Objects.equals(source, scenarioDataContainer.getValue("source"))).isTrue();
+        assertThat(Objects.equals(sourceDate, scenarioDataContainer.getValue("sourceDate"))).isTrue();
     }
 
     public void copyArrestDetailsAssociatedInformation() {

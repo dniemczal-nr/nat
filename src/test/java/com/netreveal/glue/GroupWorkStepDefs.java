@@ -990,6 +990,12 @@ public class GroupWorkStepDefs {
         alertDetailsManualPage.selectFirstAvailableCustomer();
     }
 
+    @When("^I save selected values of alert details on Alert Details Page$")
+    public void iSaveSelectedValuesOfAlertDetailsOnAlertDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getSelectedValuesOfAlert();
+    }
+
     @When("^I navigate to \"(.*)\" Tab in Entities Tab on Alert Details Page$")
     public void iNavigateToTabInEntitiesTabOnAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();

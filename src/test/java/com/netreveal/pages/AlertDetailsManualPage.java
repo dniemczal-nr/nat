@@ -1354,6 +1354,46 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         scenarioDataContainer.putValue("customerName", customerName);
     }
 
+    public void getSelectedValuesOfAlert() {
+        String orbisId =  driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='KYB_Orbis_ID' and //span[string-length(text()) > 0]]  |"
+                + " //table/tbody//tr/td[@class='KYB_Orbis_ID']//span[string-length(text()) > 0]  |"
+                + " .//span[contains(@class,'KYB_Orbis_ID')]//span[string-length(text()) > 0]")).getText();
+
+        String adminUrl = driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='KYB_KYP_URL' and //span[string-length(text()) > 0]]  |"
+                + " //table/tbody//tr/td[@class='KYB_KYP_URL']//span[string-length(text()) > 0]  |"
+                + " .//span[contains(@class,'KYB_KYP_URL')]//span[string-length(text()) > 0] |"
+                + " .//span[contains(@class,'KYB_KYP_URL')]//a[string-length(text()) > 0]")).getText();
+
+        String searchResult = driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='KYB_BvD_Search_Result' and //span[string-length(text()) > 0]]  |"
+                + " //table/tbody//tr/td[@class='KYB_BvD_Search_Result']//span[string-length(text()) > 0]  |"
+                + " .//span[contains(@class,'KYB_BvD_Search_Result')]//span[string-length(text()) > 0]")).getText();
+
+        String businessEntityReviewResult = driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='KYB_BvD_Review_Result' and //span[string-length(text()) > 0]]  |"
+                + " //table/tbody//tr/td[@class='KYB_BvD_Review_Result']//span[string-length(text()) > 0]  |"
+                + " .//span[contains(@class,'KYB_BvD_Review_Result')]//span[string-length(text()) > 0]")).getText();
+
+        String source = driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='KYB_BvD_Source' and //span[string-length(text()) > 0]]  |"
+                + " //table/tbody//tr/td[@class='KYB_BvD_Source']//span[string-length(text()) > 0]  |"
+                + " .//span[contains(@class,'KYB_BvD_Source')]//span[string-length(text()) > 0]")).getText();
+
+        String sourceDate = driver.findElement(By.xpath(
+                ".//table/tbody//tr/td[@class='KYB_BvD_Source_Date' and //span[string-length(text()) > 0]]  |"
+                + " //table/tbody//tr/td[@class='KYB_BvD_Source_Date']//span[string-length(text()) > 0]  |"
+                + " .//span[contains(@class,'KYB_BvD_Source_Date')]//span[string-length(text()) > 0]")).getText();
+
+        scenarioDataContainer.putValue("orbisId", orbisId);
+        scenarioDataContainer.putValue("adminUrl", adminUrl);
+        scenarioDataContainer.putValue("searchResult", searchResult);
+        scenarioDataContainer.putValue("businessEntityReviewResult", businessEntityReviewResult);
+        scenarioDataContainer.putValue("source", source);
+        scenarioDataContainer.putValue("sourceDate", sourceDate);
+    }
+
     public void navigateToSpecifiedTabInEntitiesTab(String tabName) {
         String path = "//a[contains(@id,'tab')][contains(text(),'" + tabName + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));

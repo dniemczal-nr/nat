@@ -1,18 +1,18 @@
-#mvn clean verify -Dcucumber.filter.tags="@PRO_323_WLM_Pre-Screening_Check_For_FP_Wlmprescreen_Ts_Str_In_Exceptions" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@326_KYB_Alert_Access_And_Screen_Details" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@PRO_323_WLM_Pre-Screening_Check_For_FP_Wlmprescreen_Ts_Str_In_Exceptions
+@326_KYB_Alert_Access_And_Screen_Details
 @BHFS-4024
 @screenshot
-@WIP
-Feature: Project Specific - 323 - WLM Pre-Screening Check For FP Wlmprescreen Ts Str In Exceptions
+
+Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if FP Wlmprescreen Ts Str is present in Exceptions
+  Scenario Outline: Check if KYC Alert Screen accessible and is properly propagated
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -33,19 +33,16 @@ Feature: Project Specific - 323 - WLM Pre-Screening Check For FP Wlmprescreen Ts
     And I see text: "KYB Details" in section: "ab-collapse expanded"
     And I see text: "People And Dates" in section: "ab-collapse expanded"
     And I see any text in section: "CustRefID"
-    
-
-#  - Subject ID
- # - Subject Name
- # - Type/Sub-Type
- # - Organisation Unit
- # - Description
- # - "Orbis ID",
- # - "KYP Admin URL",
- # - "BvD Search Result",
- # - "BvD Business Entity Review Result",
- # - "BvD Source",
- # - "BvD Source Date"
+    And I see any text in section: "CDDKYB_SubjectName"
+    And I see any text in section: "TypeSubType"
+    And I see any text in section: "OrgUnit"
+    And I am updating description area with text on Alert Details Page
+    And I see any text in section: "KYB_Orbis_ID"
+    And I see any text in section: "KYB_KYP_URL"
+    And I see any text in section: "KYB_BvD_Search_Result"
+    And I see any text in section: "KYB_BvD_Review_Result"
+    And I see any text in section: "KYB_BvD_Source "
+    And I see any text in section: "KYB_BvD_Source_Date"
 
     Examples:
       | user  |
