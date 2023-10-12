@@ -18,6 +18,12 @@ Feature: 145 CSS Workflow Sanity actions
 
   Scenario Outline: 145 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2
 
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    Then I open menu item: "Administration->Authentication->Users"
+    And I check if the "<User>" is active
+    And I am on Main Menu
+    And I log out
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -53,9 +59,9 @@ Feature: 145 CSS Workflow Sanity actions
     @EbBE00320-7073
     @Batch
     Examples:
-      | User Role           | Status Before | Key action | Outcome        | Status After | Action Comment Section |
-      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
-      | L1 CSS Investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | User Role           | User                   | Status Before | Key action | Outcome        | Status After | Action Comment Section |
+      | L1 CSS Investigator | qa_l1_css_investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
+      | L1 CSS Investigator | qa_l1_css_investigator | L1 New        | Escalate   | Escalate to L2 | L2 Pending   | Comment save and stay  |
 
   @CssUser
     @CssSanity
