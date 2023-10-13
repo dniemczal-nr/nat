@@ -16,7 +16,6 @@ Feature: [BASE][P1][DNBPLATMIG-34] Login verification
   Scenario: A test for NetReveal Login
     When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I maximize Search My Alerts section
-    And I see value: "<string>" in field: "<string>"
     And I logout from application
 
   @DNBPLATMIG-34

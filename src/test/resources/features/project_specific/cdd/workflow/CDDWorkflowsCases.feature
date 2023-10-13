@@ -109,7 +109,7 @@ Feature: [BASE][P1] CDD Workflow
     And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
     And I run test for following jira stories: "DNBPLATMIG-1852"
-    And I select value: "Rolf Fred Hatledal, AB Number: BA86762" from tokenized list with name: "DNB_REPORTING_EMPLOYEE"
+    And I select value: "Rolf Fred Hatledal, AB Number: BA86762" from tokenized list with name: "DNB_AML_CreateCase_ReportingEmployeeAB_tokenised_dropdown_AML__DNB_CreateCase_select_tokenised_chosen"
     And I enter value: "Institution" to text field: "DNB_REPORTING_EXTERNAL_INST"
     And I click button with label: "Save"
     Then I see following values in field

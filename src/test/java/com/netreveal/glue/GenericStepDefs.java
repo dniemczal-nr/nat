@@ -5627,14 +5627,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
      */
-    @And("^I see following values in field$")
+    @Then("^I see following values in field$")
     public void iSeeFollowingValuesInField(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
-            try {
-                iSeeValueInField(valueRow.get("VALUE"), valueRow.get("FIELD NAME"));
-            } catch (org.openqa.selenium.StaleElementReferenceException ex) {
-                iSeeValueInField(valueRow.get("VALUE"), valueRow.get("FIELD NAME"));
-            }
+            iSeeValueInField(valueRow.get("VALUE"), valueRow.get("FIELD NAME"));
         }
     }
 
