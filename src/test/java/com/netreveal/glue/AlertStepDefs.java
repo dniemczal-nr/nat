@@ -104,6 +104,12 @@ public class AlertStepDefs {
         allAlertsPage.getAlertIdFromFirstAlert();
     }
 
+    @When("^I am getting Customer ID on Alert Details Page$")
+    public void iSelectRememberedCustomerOnCaseDetailsPage() {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.getFirstAvailableCustomerNameCddKyb();
+    }
+
     @Then("^I assert that first Alert is assigned to user \"(.*)\" on All Alerts Page$")
     public void iAssertThatFirstAlertIsAssignedToUserOnAllAlertsPage(String assignment) {
         assertThat(allAlertsPage.getAssignment().contains(assignment));

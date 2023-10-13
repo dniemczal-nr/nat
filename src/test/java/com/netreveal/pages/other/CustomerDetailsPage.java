@@ -293,8 +293,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
                 ".//table/tbody//tr/td[@class='KYB_KYP_URL' and //span[string-length(text()) > 0]]  |"
                         + " //table/tbody//tr/td[@class='KYB_KYP_URL']//span[string-length(text()) > 0]  |"
                         + " .//span[contains(@class,'KYB_KYP_URL')]//span[string-length(text()) > 0] |"
-                        + " .//span[contains(@class,'KYB_KYP_URL')]//a[string-length(text()) > 0] |"
-                        + " .//span[contains(@class,'KYB_KYP_URL')]//a[string-length(text()) > 0]"
+                        + " .//span[contains(@class,'KYB_KYP_URL')]//a[string-length(text()) > 0] "
         )).getText();
 
         String searchResult = driver.findElement(By.xpath(

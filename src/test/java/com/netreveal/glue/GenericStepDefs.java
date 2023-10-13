@@ -29,6 +29,7 @@ import java.util.regex.Pattern;
 import static com.google.common.truth.Truth.assertThat;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
+    public ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     public Utils utils;
     private Generic generic;
     private Waits waits = new Waits();
@@ -2087,8 +2088,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
-    @When("I click link in section \"([^\"]*)\"$")
-    public void iClicklinkInSection( String section) {
+    @When("I click on link in section \"([^\"]*)\"$")
+    public void iClickOnLinkInSection( String section) {
         By elementXpath = By.xpath("//span[contains(@class, '"
                 + section + "')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
@@ -2177,7 +2178,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I see any text in section: \"(.*)\"$")
-    public void iSeeTextIn(String sectionName) throws Throwable {
+    public void iSeeAnyTextInSection(String sectionName) throws Throwable {
         String xpath = ".//table/tbody//tr/td[@class='" + sectionName + "' and //span[string-length(text()) > 0]]  |"
                 + " //table/tbody//tr/td[@class='" + sectionName + "']//span[string-length(text()) > 0]  |"
                 + " .//span[contains(@class,'" + sectionName + "')]//span[string-length(text()) > 0] |"
@@ -2353,6 +2354,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementVisibility(By.name(fieldId));
         driver.findElement(By.name(fieldId)).clear();
         driver.findElement(By.name(fieldId)).sendKeys(utils.getOrConvertValue(value));
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter remembered value: \"([^\"]*)\" to text field with ValueName: \"([^\"]*)\"$")
+    public void iEnterRememberedValueToTextFieldWithValueName(String value, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.name(fieldId));
+        driver.findElement(By.name(fieldId)).clear();
+        driver.findElement(By.name(fieldId)).sendKeys(utils.getOrConvertValue(scenarioDataContainer.getValue(value)));
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I enter remembered value: \"([^\"]*)\" to text field with ID: \"([^\"]*)\"$")
+    public void iEnterRememberedValueToTextFieldWithID(String value, String fieldId) throws Throwable {
+        waits.waitForElementVisibility(By.id(fieldId));
+        driver.findElement(By.id(fieldId)).clear();
+        driver.findElement(By.id(fieldId)).sendKeys(utils.getOrConvertValue(scenarioDataContainer.getValue(value)));
         iWaitForProcessingEnd();
     }
 
