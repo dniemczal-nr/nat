@@ -1099,6 +1099,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String convertedValue = utils.getOrConvertValue(value);
     }
 
+    @Then("^I see header with name: \"([^\"]*)\"$")
+    public void iSeeHeaderWithName(String headerName) throws Throwable {
+        String xpath = ".//th/div[contains(text(),'" + headerName + "')] | .//th[@class='"
+                + headerName + "'] | .//h3/a[text()='" + headerName + "']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
     @Then("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
     public void iSeeValueInDropdownListWithName(String value, String dropdownName) {
         Select select = new Select(driver.findElement(
@@ -1762,20 +1769,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I see text: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iSeeTextInSection(String text, String sectionName) throws Throwable {
-        String xpath = ".//tr/td/span[text()= '" + text + "'] | .//text()[.='"
-                + text + "'] | .//span[contains(text()='" + text + "')] | .//table/tbody/tr/td/span[text()='"
-                + text + "'] | .//span/label[contains(text(),'"
-                + text + "')] | .//tr/td[@class='dataTables_empty' and text()='"
-                + text + "'] | .//span[contains(text(),'" + text + "')]";
+        String xpath = ".//tr/td/span[text()= '" + text + "'] |"
+                + " .//text()[.='" + text + "'] |"
+                + " .//span[contains(text(),'" + text + "')] |"
+                + " .//table/tbody/tr/td/span[text()='" + text + "'] |"
+                + " .//span/label[contains(text(),'" + text + "')] |"
+                + " .//tr/td[@class='dataTables_empty' and text()='" + text + "'] |"
+                + " .//span[contains(text(),'" + text + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(text);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
-            if (!driver.findElement(By.xpath(".//input[@name='"
-                    + sectionName + "']/ancestor::span | .//h3/a[text()='"
-                    + sectionName + "']/ancestor::div | .//tbody/tr/td[@class='"
-                    + sectionName + "] | .//div[@class='"
-                    + sectionName + "'] | .//div[contains(@id,'"
-                    + sectionName + "')]")).getText()
+            if (!driver.findElement(By.xpath(".//input[@name='" + sectionName + "']/ancestor::span |"
+                            + " .//h3/a[text()='" + sectionName + "']/ancestor::div |"
+                            + " .//tbody/tr/td[@class='" + sectionName + "] |"
+                            + " .//div[@class='" + sectionName + "'] |"
+                            + " .//div[contains(@id,'" + sectionName + "')]")).getText()
                     .contains(convertedValue)) {
                 assertThat(driver.findElement(By.xpath(xpath)).getAttribute(text)).contains(convertedValue);
             }
@@ -2079,6 +2087,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
+    @When("I click on link in section \"([^\"]*)\"$")
+    public void iClickOnLinkInSection( String section) {
+        By elementXpath = By.xpath("//span[contains(@class, '"
+                + section + "')]/a");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
     @When("^I see link with text: \"([^\"]*)\"$")
     public void iSeeLinkWithText(String linkText) throws Throwable {
         try {
@@ -2152,11 +2167,21 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     @When("^I see text: \"(.*)\" in: \"(.*)\"$")
     public void iSeeTextIn(String text, String sectionName) throws Throwable {
         String xpath = ".//table/tbody//tr"
-                + "/td[@class='" + sectionName + "' and text()='" + text + "'] | .//table/tbody//tr"
-                + "/td[@class='" + sectionName + "']//span[text()='" + text + "'] |"
-                + "//table/tbody/tr[1]/td[4] | //span/label[contains(text(),'" + text + "')] |"
-                + "//tr/td/span[text()= '" + text + "'] | .//span[contains(@class,'"
-                + sectionName + "')]//span[text()='" + text + "']";
+                + " /td[@class='" + sectionName + "' and text()='" + text + "'] |"
+                + " //table/tbody//tr/td[@class='" + sectionName + "']//span[text()='" + text + "'] |"
+                + " //table/tbody/tr[1]/td[4] |"
+                + " //span/label[contains(text(),'" + text + "')] |"
+                + " //tr/td/span[text()= '" + text + "'] |"
+                + " .//span[contains(@class,'" + sectionName + "')]//span[text()='" + text + "']";
+        waits.waitForElementVisibility(By.xpath(xpath));
+    }
+
+    @When("^I see any text in section: \"(.*)\"$")
+    public void iSeeTextInSection(String sectionName) throws Throwable {
+        String xpath = ".//table/tbody//tr/td[@class='" + sectionName + "' and //span[string-length(text()) > 0]]  |"
+                + " //table/tbody//tr/td[@class='" + sectionName + "']//span[string-length(text()) > 0]  |"
+                + " .//span[contains(@class,'" + sectionName + "')]//span[string-length(text()) > 0] |"
+                + " .//span[contains(@class,'" + sectionName + "')]//a[string-length(text()) > 0]";
         waits.waitForElementVisibility(By.xpath(xpath));
     }
 
@@ -2513,10 +2538,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iMakeSureThatSupplementaryAttrViewIsSetToOnAllAlertsPage(String view) {
         if (view.equals("ab-collapse collapsed")) {
             By selectCollapsedView = By.xpath("//a[@id='WLMBHFS_AlertsSearch_SupplementaryAttr_Static'][@class='"
+                    + view + "'] |"
+                    + "//a[@id='EIMBHFS__AllAlerts_SupplementaryAttributes'][@class='"
                     + view + "']");
             waits.waitForElementToBeClickableAndClick(selectCollapsedView);
         } else if (view.equals("ab-collapse expanded")) {
             By selectExpandView = By.xpath("//a[@id='WLMBHFS_AlertsSearch_SupplementaryAttr_Static'][@class='"
+                    + view + "'] |"
+                    + "//a[@id='EIMBHFS__AllAlerts_SupplementaryAttributes'][@class='"
                     + view + "']");
             waits.waitForElementVisibility(selectExpandView);
         }

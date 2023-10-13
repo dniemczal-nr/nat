@@ -200,6 +200,12 @@ public class BackOfficeStepDefs {
         assertThat(customerDetailsPage.isRememberedAssociatedInformationAboutArrestDetailsPresent()).isFalse();
     }
 
+    @Then("I assert that selected values of alert details are present on Customer Details Page$")
+    public void iAssertThatSelectedValuesOfAlertDetailsArePresentOnCustomerDetailsPage() {
+        customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
+        customerDetailsPage.selectedValuesOfAlertArePresent();
+    }
+
     @When("^I navigate to first available editing section on Customer Details Page$")
     public void iNavigateToFirstAvailableEditingSectionOnCustomerDetailsPage() {
         customerDetailsPage = CustomerDetailsPage.initCustomerDetailsPage();
