@@ -2119,7 +2119,7 @@ public class GroupWorkStepDefs {
     public void iContinueMassActionFillingCommentInMassActionPopupOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
         utils = Utils.getInstance();
-        allAlertsPage.fillAndRememberCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("BEAST"));
+        allAlertsPage.fillAndRememberCommentFieldOnMassActionPopup(utils.getTextWithUniqueTimestamp("Test"));
     }
 
     @When("I continue mass action clicking Save in Mass Action Popup on All Alerts Page")
@@ -2138,14 +2138,14 @@ public class GroupWorkStepDefs {
     public void iFillAndRememberCommentOnAllAlertsPage() {
         AllAlertsPage allAlertsPage = AllAlertsPage.initAllAlertsPage();
         utils = Utils.getInstance();
-        allAlertsPage.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("BEAST"));
+        allAlertsPage.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
     }
 
     @When("I fill and remember Comment on Alert Details Page")
     public void iFillAndRememberCommentOnAlertDetailsPage() {
         AlertDetailsManualPage alertDetailsManualPage1 = AlertDetailsManualPage.initAlertDetailsManualPage();
         utils = Utils.getInstance();
-        alertDetailsManualPage1.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("BEAST"));
+        alertDetailsManualPage1.fillAndRememberCommentField(utils.getTextWithUniqueTimestamp("Test"));
     }
 
     @When("I find and select user {string} to assign on All Alerts Page")

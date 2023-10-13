@@ -69,7 +69,7 @@ public class WatchlistManagerStepDefs {
     public void iCreateProcessingGroupWithNameOnModelRepositoryPage(String processingGroupName) {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         modelRepositoryPage.clickCreateProcessingGroupButton();
-        String testText = utils.getTextWithUniqueTimestamp("BEAST");
+        String testText = utils.getTextWithUniqueTimestamp("Test");
         modelRepositoryPage.fillProcessingGroupNameField(processingGroupName);
         modelRepositoryPage.fillProcessingGroupDescriptionTextField("Processing group for 2nd node (created by "
                 + testText + ")");
