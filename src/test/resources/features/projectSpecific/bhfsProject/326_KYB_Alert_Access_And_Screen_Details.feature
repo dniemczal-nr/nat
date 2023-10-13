@@ -36,8 +36,8 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
     And I see any text in section: "CDDKYB_SubjectName"
     And I see any text in section: "TypeSubType"
     And I see any text in section: "OrgUnit"
-    And I am updating description area with text on Alert Details Page
-    And I see any text in section: "KYB_Orbis_ID"
+    When I am updating description area with text on Alert Details Page
+    Then I see any text in section: "KYB_Orbis_ID"
     And I see any text in section: "KYB_KYP_URL"
     And I see any text in section: "KYB_BvD_Search_Result"
     And I see any text in section: "KYB_BvD_Review_Result"

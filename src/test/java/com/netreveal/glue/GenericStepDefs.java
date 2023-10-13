@@ -2087,8 +2087,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         waits.waitForElementToBeClickableAndClick(elementXpath);
     }
 
-    @When("I click link in section \"([^\"]*)\"$")
-    public void iClicklinkInSection( String section) {
+    @When("I click on link in section \"([^\"]*)\"$")
+    public void iClickOnLinkInSection( String section) {
         By elementXpath = By.xpath("//span[contains(@class, '"
                 + section + "')]/a");
         waits.waitForElementToBeClickableAndClick(elementXpath);
@@ -2177,7 +2177,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I see any text in section: \"(.*)\"$")
-    public void iSeeTextIn(String sectionName) throws Throwable {
+    public void iSeeTextInSection(String sectionName) throws Throwable {
         String xpath = ".//table/tbody//tr/td[@class='" + sectionName + "' and //span[string-length(text()) > 0]]  |"
                 + " //table/tbody//tr/td[@class='" + sectionName + "']//span[string-length(text()) > 0]  |"
                 + " .//span[contains(@class,'" + sectionName + "')]//span[string-length(text()) > 0] |"
