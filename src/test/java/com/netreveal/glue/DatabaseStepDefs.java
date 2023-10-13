@@ -85,7 +85,6 @@ public class DatabaseStepDefs {
         assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
     }
 
-    //zurichonly
     @Then("I assert that data for generated Batch alerts in DB is correct")
     public void iAssertThatAllMatchDataForGeneratedBatchAlertInDbIsContainsFieldsNamesIncludedInSubjectId()
             throws Exception {
