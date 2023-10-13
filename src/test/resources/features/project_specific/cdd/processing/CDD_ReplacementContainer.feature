@@ -17,7 +17,7 @@ Feature: [CDD][P1][DNBPLATMIG-2463] Processing - Replacement Container
     And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I enter value: "123456789" to text field: "ALTERNATE_CASE_ID"
-    And I select value: "Wolfgang Edmund Lillemork, AB Number: BA86764" from tokenized list with name: "DNB_REPORTING_EMPLOYEE"
+    And I select value: "Wolfgang Edmund Lillemork, AB Number: BA86764" from tokenized list with name: "DNB_AML_CreateCase_ReportingEmployeeAB_tokenised_dropdown_AML__DNB_CreateCase_select_tokenised_chosen"
     And I click button with label: "Save"
     And I click on tab with label: "ODD Alerts"
     And I enter value: "New" to filter field: "Status"

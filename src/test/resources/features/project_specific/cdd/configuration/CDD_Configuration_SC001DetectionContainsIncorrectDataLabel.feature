@@ -35,27 +35,27 @@ Feature: [CDD][P1][DNBPLATMIG-4463] Configuration - SC001 Detection contains inc
     And I select value: "CustomerCDD" from dropdown list with id: "detection-form-entity"
     And I click on link with text: "SC001 AML SAR (Customer)"
     Then I see following org units on the list
-      | FIRST ELEMENT | ORGUNIT |
-      | PBNO          | PBNO    |
-      | PBNO          | PBDK    |
-      | PBNO          | PBFI    |
-      | PBNO          | PBDE    |
-      | PBNO          | PBSE    |
-      | PBNO          | PMNO    |
-      | PBNO          | PMSE    |
-      | PBNO          | LCSE    |
-      | PBNO          | LCDK    |
-      | PBNO          | LCFI    |
-      | PBNO          | LCDE    |
-      | PBNO          | SMNO    |
-      | PBNO          | SMSE    |
-      | PBNO          | SMDK    |
-      | PBNO          | SMFI    |
-      | PBNO          | SMDE    |
-      | PBNO          | LINO    |
-      | PBNO          | AMNO    |
-      | PBNO          | MAXX    |
-      | PBNO          | OTHR    |
+      | ORGUNIT |
+      | PBNO    |
+      | PBDK    |
+      | PBFI    |
+      | PBDE    |
+      | PBSE    |
+      | PMNO    |
+      | PMSE    |
+      | LCSE    |
+      | LCDK    |
+      | LCFI    |
+      | LCDE    |
+      | SMNO    |
+      | SMSE    |
+      | SMDK    |
+      | SMFI    |
+      | SMDE    |
+      | LINO    |
+      | AMNO    |
+      | MAXX    |
+      | OTHR    |
     And I logout from application
 
   @DNBPLATMIG-4463_2

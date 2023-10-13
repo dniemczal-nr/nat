@@ -71,8 +71,11 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     And I run test for following jira stories: "DNBPLATMIG-385,DNBPLATMIG-473"
+    # Attach file
     And I click element with label: "Case Details"
-    And I click browse button with name: "DOCUMENT_URL" and upload file: "test.txt"
+    And I select tab: "Attached files" in Assemble and View Case Information menu
+    And I click icon button with hint: "Attach File"
+    And I attach document on Case Details Page
     And I logout from application
     And I run test for following jira stories: "DNBPLATMIG-1645"
     And I log into application by login: "test_nor_oddcasereadonly" and password: "Password1"

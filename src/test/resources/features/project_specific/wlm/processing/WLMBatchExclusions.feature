@@ -280,9 +280,9 @@ Feature: [WLM_BATCH][P2] WLM Batch - Exclusions
     And I click element with label: "PEP Risk Relationship Evaluation"
     Then I see following values in dropdown field
       | VALUE     | DROPDOWN FIELD NAME |
-      | HIGH_RISK | ROLE_PEP_TYPE       |
-      | LOW_RISK  | ROLE_PEP_TYPE       |
-      | NON_PEP   | ROLE_PEP_TYPE       |
+      | HIGH RISK | ROLE_PEP_TYPE       |
+      | LOW RISK  | ROLE_PEP_TYPE       |
+      | NO PEP    | ROLE_PEP_TYPE       |
       | UNKNOWN   | ROLE_PEP_TYPE       |
     When I select value: "HIGH RISK" from dropdown list with name: "ROLE_PEP_TYPE"
     And I click button with label: "Update"

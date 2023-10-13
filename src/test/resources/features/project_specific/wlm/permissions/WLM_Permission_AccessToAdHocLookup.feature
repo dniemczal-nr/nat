@@ -61,12 +61,9 @@ Feature: [WLM][P2][DNBPLATMIG-4638] Permission - Access to AdHoc lookup
   @DNBPLATMIG-4638_3
   Scenario: [AC S13] Alert validation
     When I go to Alert with id: "WSS*"
-    Then I see following values in field
-      | VALUE | FIELD NAME         |
-      | 50_na | map-table-key-cell |
-      | 50b   | map-table-key-cell |
-      | 50l   | map-table-key-cell |
-      | 50l   | map-table-key-cell |
+    Then I see value: "50_na" in field: "map-table-key-cell" in the table
+    And I see value: "50b" in field: "map-table-key-cell" in the table
+    And I see value: "50l" in field: "map-table-key-cell" in the table
     And I see following values in table
       | VALUE                         | FIELD NAME          | ROW NUMBER | SECTION NAME  |
       | REVOLUTIONARY ORGANIZATION 17 | platformHighlighted | 1          | Parsed Fields |

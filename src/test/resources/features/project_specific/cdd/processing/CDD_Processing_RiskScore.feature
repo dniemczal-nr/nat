@@ -29,7 +29,7 @@ Feature: [CDD][P2][DNBPLATMIG-2765][DNBPLATMIG-2018][DNBPLATMIG-3170][DNBPLATMIG
 #Home Page -> CDD Alerts Tab -> CDD Risk Pop up
     When I click popup with hint: "CDD Risk", in row: "1" in field " CDD_RISK_POPUP" in section name: "CDD Alerts"
     Then I see value: "[FINAL_RISK_SCORE]" in field: "pairRight fieldspan_DNB_AML_HMPG_CDDRisk_RiskScore" in popup section
-    When I click icon button with hint: "Close"
+    When I click icon button with hint: "Close" in popup section
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
 #  CDD Alert Page -> CDD Score History & Score Contributions
     Then I see value: "[FINAL_RISK_SCORE]" in field: "cell_CDD_CDDRiskScore" in row: "1" in section name: "CDD Score History"
@@ -74,6 +74,5 @@ Feature: [CDD][P2][DNBPLATMIG-2765][DNBPLATMIG-2018][DNBPLATMIG-3170][DNBPLATMIG
     And I click element with label: "Subjects"
     And I enter value: "[CUSTOMER_SOURCE_REF_ID]" to filter field: "ID"
     Then I see value: "[CUSTOMER_SOURCE_REF_ID]" in field: "CUSTOMER_SOURCE_REF_ID" in row: "1" in section name: "Customers"
-    And I clear step specific jiras
+    When I clear step specific jiras
     And I logout from application
-

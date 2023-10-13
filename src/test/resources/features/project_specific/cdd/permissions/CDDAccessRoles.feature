@@ -166,6 +166,14 @@ Feature: [BASE][P1] CDD Access Roles
   @DNBPLATMIG-2402
   @DNBPLATMIG-2011
   @DNBPLATMIG-2650
+  Scenario: Unlocking entities for the next scenario
+    When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
+    And I logout from application
+
+  @DNBPLATMIG-2402
+  @DNBPLATMIG-2011
+  @DNBPLATMIG-2650
   Scenario: [DNBPLATMIG-2402][DNBPLATMIG-2011][DNBPLATMIG-2650] Send email, notification, Add document
     When I log into application by login: "testuesercddwriteaccess" and password: "Password1"
     Then I select menu option: "Group Work->All Cases" to call screen

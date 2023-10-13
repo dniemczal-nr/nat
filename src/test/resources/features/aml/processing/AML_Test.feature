@@ -2,7 +2,6 @@
 @common
 @P2
 @Test13
-@alamakota1
 
   ##### DRAFT FOR CREATING FEATURE FILES. READY FEATURES ARE MIGRATED FROM HERE ####
 
