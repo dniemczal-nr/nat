@@ -18,7 +18,7 @@ public class Config {
     private static ResourceBundle bundle;
 
     public static void setCustomPropertiesFileName() {
-        String customPropertiesFilePath = "src/test/resources/config/";
+        String customPropertiesFilePath = "src/test/resources/config/customEnvironments";
         if (!appTestEnvironment.equals(sDefaultTestEnvironment)) {
             properties = customPropertiesFilePath + "environment_" + appTestEnvironment;
         }
@@ -174,11 +174,6 @@ public class Config {
 
     public static String getRestApiUrlToProcessRtMessage() {
         return getProperty(sRestApiUrlToProcessRtMessage, false);
-    }
-
-    public static String getAppHostName() {
-        System.out.println("Application Host Name: '" + appHostName + "'");
-        return appHostName;
     }
 
     public static String getAppPort() {
