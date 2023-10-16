@@ -48,7 +48,7 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
       | user  |
       | admin |
 
-@BHFS-4025
+
 
   Scenario Outline: Check if KYC Alert Screen accessible and is properly propagated from Customer Page
     When I log into NetReveal as "<user>"
