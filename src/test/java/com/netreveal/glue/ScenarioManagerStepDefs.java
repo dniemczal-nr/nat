@@ -8,6 +8,7 @@ import org.openqa.selenium.By;
 
 import java.util.List;
 import java.util.Map;
+
 public class ScenarioManagerStepDefs extends BasePage<ScenarioManagerStepDefs> {
     private final GenericStepDefs genericStep;
     public Utils utils;
