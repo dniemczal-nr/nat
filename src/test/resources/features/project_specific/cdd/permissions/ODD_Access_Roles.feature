@@ -62,6 +62,13 @@ Feature: [BASE][P1] ODD Access Roles
 
   @DNBPLATMIG-2368
   @DNBPLATMIG-2011
+  Scenario: Unlock entities for the next scenario
+    When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
+    And I logout from application
+
+  @DNBPLATMIG-2368
+  @DNBPLATMIG-2011
   Scenario: [DNBPLATMIG-2368][DNBPLATMIG-2011] Functions
     When I log into application by login: "testueseroddwriteaccess" and password: "Password1"
     And I select menu option: "Group Work->All Cases" to call screen
@@ -116,9 +123,11 @@ Feature: [BASE][P1] ODD Access Roles
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     Then I see success containing message: "Workflow action completed"
-    When I hove over element with title: "EIM_buttonSection_1EIM_Toolbar_Item_1684_button20_dd_icon"
-    And I click element by id: "EIM_buttonSection_1AML_M_CreateCaseOneClickEIM_Toolbar_Item_1684_button15_spanicon"
-    Then I see success containing message: "Workflow action completed"
+    When I click icon button with hint: "Create New Case"
+    Then I see page with title: "Create Case"
+    And I click button with label: "Cancel"
+    # Step necessary to the next scenario
+    And I unlock all entities
     And I logout from application
 
   @DNBPLATMIG-2368

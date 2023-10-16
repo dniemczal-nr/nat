@@ -18,7 +18,7 @@ Feature: [Case][P2] Case Screen Permission
     When I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I select tab: "Case Details" in Assemble and View Case Information menu
-    Then I see value: "Test" in field: "CASE_NARRATIVE"
+    Then I see value: "Test" in text field: "CASE_NARRATIVE"
     And I logout from application
 
   @DNBPLATMIG-3006
@@ -82,25 +82,51 @@ Feature: [Case][P2] Case Screen Permission
       | ODD - Employee            | Denmark PB |
       | WLM - Employee            | Denmark PB |
 
+      #dnbplatmig3215a groups:
+      #Prg-NR_Login-DNB
+      #Prg-NR_Norway_PB_AML-DNB
+      #Prg-NR_Norway_PB_Case_Employee-DNB
+      #Prg-NR_Norway_PM_Case_Employee-DNB
+
+      #dnbplatmig3215 groups:
+      #Prg-NR_Login-DNB
+      #Prg-NR_Denmark_PB_Case-DNB
+      #Prg-NR_Denmark_PB_Case_Employee-DNB
+      #Prg-NR_Finland_PB_Case_Employee-DNB
+  @DNBPLATMIG-2971
+    @DNBPLATMIG-3215
+  Scenario Outline: [AC S4][DNBPLATMIG-2971][DNBPLATMIG-3215] Type/Sub-type to be default set as AML - Manual - Creating case validation
+    When I log into application by login: "<user>" and password: "Password1"
+    And I select menu option: "My Work->My Cases->Create AML Case" to call screen
+    Then I assert that value: "AML - Manual" is selected in dropdown list with name: "DOMAIN_ID"
+    And I see following values in dropdown field
+      | VALUE                      | DROPDOWN FIELD NAME |
+      | AML - Employee             | DOMAIN_ID           |
+      | AML - External             | DOMAIN_ID           |
+      | AML - External Employee    | DOMAIN_ID           |
+      | AML - Manual               | DOMAIN_ID           |
+      | AML - Suspicious Activity  | DOMAIN_ID           |
+      | CDD - Employee             | DOMAIN_ID           |
+      | ODD - Employee             | DOMAIN_ID           |
+      | WLM - Employee             | DOMAIN_ID           |
+    When I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
+    And I enter value: "Test Narrative" to text field: "CASE_NARRATIVE"
+    And I select value: "<value>" from dropdown list with name: "ORGANIZATION_UNIT"
+    And I click button with label: "Save"
+    Then I see message with text: "<message>"
+    And I logout from application
+
+    Examples:
+      | user            | message                                                                                          | value     |
+      | dnbplatmig3215a | You do not have sufficient privileges to Create Case with selected Domain and Organization Unit. | Norway PB |
+      | dnbplatmig3215a | You do not have sufficient privileges to Create Case with selected Domain and Organization Unit. | Shared    |
+      | dnbplatmig3215  | Workflow action completed.                                                                       | Shared    |
+
   @DNBPLATMIG-2971
   @DNBPLATMIG-3215
-  Scenario: [AC S4][DNBPLATMIG-2971][DNBPLATMIG-3215] Type/Sub-type to be default set as AML - Manual
-    When I log into application by login: "3215a" and password: "Password1"
+  Scenario: [AC S4][DNBPLATMIG-2971][DNBPLATMIG-3215] Type/Sub-type to be default set as AML - Manual - dnbplatmig3215a dropdown validation
+    When I log into application by login: "dnbplatmig3215a" and password: "Password1"
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
-    And I see value: "AML - Manual" in field: "DOMAIN_ID"
-    And I enter value: "Test Narrative" to text field: "CASE_NARRATIVE"
-    And I click button with label: "Save"
-    Then I see warning containing message: "You do not have sufficient privileges to Create Case with selected Domain and Organization Unit."
-    And I see following values in field
-      | VALUE                     | FIELD NAME |
-      | AML - Employee            | DOMAIN_ID  |
-      | AML - External            | DOMAIN_ID  |
-      | AML - External Employee   | DOMAIN_ID  |
-      | AML - Manual              | DOMAIN_ID  |
-      | AML - Suspicious Activity | DOMAIN_ID  |
-      | CDD - Employee            | DOMAIN_ID  |
-      | ODD - Employee            | DOMAIN_ID  |
-      | WLM - Employee            | DOMAIN_ID  |
     When I select value: "CDD - Employee" from dropdown list with name: "DOMAIN_ID"
     Then I see following values in field
       | VALUE     | FIELD NAME        |
@@ -119,24 +145,14 @@ Feature: [Case][P2] Case Screen Permission
       | Norway PB | ORGANIZATION_UNIT |
       | Norway PM | ORGANIZATION_UNIT |
       | Shared    | ORGANIZATION_UNIT |
-    When I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
-    And I enter value: "Test Narrative" to text field: "CASE_NARRATIVE"
-    And I select value: "Norway PB" from dropdown list with name: "ORGANIZATION_UNIT"
-    And I click button with label: "Save"
-    Then I see warning containing message: "You do not have sufficient privileges to Create Case with selected Domain and Organization Unit."
-    When I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
-    And I enter value: "Test Narrative" to text field: "CASE_NARRATIVE"
-    And I select value: "Shared" from dropdown list with name: "ORGANIZATION_UNIT"
-    And I click button with label: "Save"
-    Then I see warning containing message: "You do not have sufficient privileges to Create Case with selected Domain and Organization Unit."
+    When I click button with label: "Cancel"
     And I logout from application
-    When I log into application by login: "3215b" and password: "Password1"
+
+  @DNBPLATMIG-2971
+  @DNBPLATMIG-3215
+  Scenario: [AC S4][DNBPLATMIG-2971][DNBPLATMIG-3215] Type/Sub-type to be default set as AML - Manual - dnbplatmig3215 dropdown validation
+    When I log into application by login: "dnbplatmig3215" and password: "Password1"
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
-    And I enter value: "Test Narrative" to text field: "CASE_NARRATIVE"
-    And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
-    And I click button with label: "Save"
-    And I see success containing message: "Workflow action completed."
-    When I select menu option: "My Work->My Cases->Create AML Case" to call screen
     And I select value: "AML - Employee" from dropdown list with name: "DOMAIN_ID"
     Then I see following values in field
       | VALUE      | FIELD NAME        |
@@ -197,6 +213,7 @@ Feature: [Case][P2] Case Screen Permission
       | VALUE      | FIELD NAME        |
       | Denmark PB | ORGANIZATION_UNIT |
       | Shared     | ORGANIZATION_UNIT |
-    Then I logout from application
+    When I click button with label: "Cancel"
+    And I logout from application
 
 

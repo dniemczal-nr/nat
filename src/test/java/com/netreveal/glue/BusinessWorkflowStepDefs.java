@@ -622,7 +622,7 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         genericStep.iClickOnTabWithLabel("Alert Details");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iStoreValueInField("DATA_SOURCE_NAME");
-        genericStep.iSeeValueInFieldWithLabel(statusIn, "pairRight fieldspan_WLM_AlertDetails_Status");
+        genericStep.iSeeValueInField(statusIn, "pairRight fieldspan_WLM_AlertDetails_Status");
         genericStep.iClickOnTabWithLabel("Message Details");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iStoreValueInFieldInRowInSectionName("Currency", "1", "Message Details");

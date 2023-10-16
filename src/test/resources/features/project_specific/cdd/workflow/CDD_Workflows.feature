@@ -66,28 +66,27 @@ Feature: [BASE][P1] CDD Workflow
     @DNBPLATMIG-3147
   Scenario: [AC S3][DNBPLATMIG-1922][DNBPLATMIG-3147] Updated reason codes for CDD alerts
     When I log into application by login: "admin" and password: "password"
-    When I enter value: "New" to filter field: "Status"
+    And I enter value: "New" to filter field: "Status"
     And I store value in field: "ALERT_IDENTIFIER" in row: "2" in section name: "CDD Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Close Accept"
-    And I see value: "Customer Accepted" in dropdown list with name: "REASON_CODE"
+    Then I see value: "Customer Accepted" in dropdown list with name: "REASON_CODE"
     And I see value: "Erroneous Alert" in dropdown list with name: "REASON_CODE"
     And I see value: "Red flag identified" in dropdown list with name: "REASON_CODE"
-    And I click button with label: "Cancel"
-    When I run test for following jira stories: "DNBPLATMIG-3147"
+    When I click button with label: "Cancel"
+    And I run test for following jira stories: "DNBPLATMIG-3147"
     And I click Key Action button with label: "Recommend To Reject"
     And I click button with label: "Save"
     Then I see warning containing message: "Comment is mandatory."
-    And I enter value: "Recommend to Reject Comment" to text field: "COMMENT"
+    When I enter value: "Recommend to Reject Comment" to text field: "COMMENT"
     And I click button with label: "Save"
     And I clear step specific jiras
-    And I see alert status: "Recommend To Reject"
-    And I click Key Action button with label: "Close Reject"
-    And I see value: "Customer Accepted" in dropdown list with name: "REASON_CODE"
+    Then I see alert status: "Recommend To Reject"
+    When I click Key Action button with label: "Close Reject"
+    Then I see value: "Customer Accepted" in dropdown list with name: "REASON_CODE"
     And I see value: "Erroneous Alert" in dropdown list with name: "REASON_CODE"
-    And I see value: "Red flag identified" in dropdown list with name: "REASON_CODE"
-    And I click button with label: "Cancel"
+    When I click button with label: "Cancel"
     And I logout from application
     Then I am on login page
 

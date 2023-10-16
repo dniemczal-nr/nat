@@ -508,12 +508,22 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param dropdownName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
-
-    @And("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
+    @Then("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
     public void iSeeValueInDropdownListWithName(String value, String dropdownName)  {
         Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
-        WebElement option = select.getFirstSelectedOption();
-        String defaultItem = option.getText();
+        List<WebElement> optionsWeb = select.getOptions();
+        List<String> optionsStr = new ArrayList<String>();
+        for (WebElement o: optionsWeb) {
+            optionsStr.add(o.getText());
+        }
+        assertThat(optionsStr.contains(value)).isTrue();
+    }
+
+    @Then("^I assert that value: \"([^\"]*)\" is selected in dropdown list with name: \"([^\"]*)\"$")
+    public void iAssertThatValueIsSelectedInDropdownListWithName(String value, String dropdownName)  {
+        Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
+        String selectedOption = select.getFirstSelectedOption().getText();
+        assertThat(selectedOption.equals(value)).isTrue();
     }
 
     /**
@@ -2544,23 +2554,32 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @throws Throwable exception
      */
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
-    public void iSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
+    public void iSeeValueInField(String value, String fieldName) throws Throwable {
+        String xpath = String.format(utils.getLocatorPropValue("XPATH_FIELDNAME_AND_VALUE"), fieldName,
+                utils.getOrConvertValue(value));
+        utils.waitForElementVisibility(By.xpath(xpath));
+        iWaitForProcessingEnd();
+    }
+
+    /**
+     * It checks if the given value is in the given field in the table. If no the step (scenario) will fail.
+     * The field name is a name of the database column from the field definition. Use this method, when there is a <td>
+     *</td> tag
+     *
+     * @param value e.g. value="CDD2" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle brackets
+     * {@code <textarea>Text area value</textarea>}
+     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
+     * @throws Throwable exception
+     */
+    @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in the table$")
+    public void iSeeValueInFieldInTheTable(String value, String fieldName) throws Throwable {
         value = utils.getOrConvertValue(value);
-        String xpath = " .//span[@class='" + fieldName + "' and text()='"
-                + value + "'] |" + " .//div/a[@class='" + fieldName + "' and text()='"
-                + value + "'] |" + " .//span/label[text()='" + value + "'] |" + " .//span/label[@for='" + fieldName
-                + "' and text()='" + value + "'] |" + " .//div[@class='" + fieldName + "' and text()='" + value + "']"
-                + " | .//td[@class='" + fieldName + "' and text()='" + value + "'] | .//span//label[@for='"
-                + fieldName + "' and text()='" + value + "'] | .//td[contains(@class,'" + fieldName + "') "
-                + "and text()='" + value + "'] | //td[text()='" + fieldName + "']/following-sibling::td|/span[text()="
-                + "'" + value + "'] | .//td[contains(@class,'" + fieldName + "')]"
-                + "/a[contains(text(),'" + value + "')] | .//span[@class='" + fieldName + "' and contains(text(),'"
-                + value + "')] | //span[contains(@class, '" + fieldName + "') and contains(text(), '" + value + "')]"
-                + " | //input[contains(@name, '" + fieldName + "')]//ancestor::span[contains(text(), '" + value + "')] "
-                + "| //input[contains(@name, '" + fieldName + "')]//preceding-sibling::span[contains(text(), '" + value
-                + "')] //span[contains(@class, '" + fieldName + "')]//span[contains(text(), '" + value + "')] | "
-                + ".//td[contains(@class,'" + fieldName + "') and contains(text(),'" + value + "')] | "
-                + "//span[contains(@class, '" + fieldName + "')]//a//b[contains(text(), '" + value + ")]";
+        //Xpaths defined in variables using tag structure
+        String xpathTdFollowingSibling  = String.format("//td[contains(text(),'%s')]/following-sibling::td|"
+                + "/span[contains(text(),'%s')] ", fieldName, value);
+        String xpathTdClass = String.format("//td[contains(@class,'%s') and contains(text(),'%s')]", fieldName, value);
+
+        String xpath = xpathTdFollowingSibling + " | " + xpathTdClass ;
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
@@ -2868,7 +2887,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
-    @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iSeeValueInFieldInRowInSection(String expectedValue, String fieldName, String rowNumber,
                                                String sectionName) throws Throwable {
         // there are two types of tables, need to handle both in xpath
@@ -2884,8 +2903,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + ".//tr/td/form[@name='" + sectionName + "'] |  .//div[contains(@class,'" + sectionName + "')]/table";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElements(By.xpath(xpath)).size()).isAtLeast(finalRowNumber);
-        WebElement row = driver.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
-        String value = row.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')] | "
+        String value = driver.findElement(By.xpath(".//td[contains(@class,'" + fieldName + "')] | "
                 + ".//td[@class='" + fieldName + "']")).getText();
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
@@ -5609,14 +5627,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
      */
-    @And("^I see following values in field$")
+    @Then("^I see following values in field$")
     public void iSeeFollowingValuesInField(List<Map<String, String>> valueList) throws Throwable {
         for (Map<String, String> valueRow : valueList) {
-            try {
-                iSeeValueInFieldWithLabel(valueRow.get("VALUE"), valueRow.get("FIELD NAME"));
-            } catch (org.openqa.selenium.StaleElementReferenceException ex) {
-                iSeeValueInFieldWithLabel(valueRow.get("VALUE"), valueRow.get("FIELD NAME"));
-            }
+            iSeeValueInField(valueRow.get("VALUE"), valueRow.get("FIELD NAME"));
         }
     }
 

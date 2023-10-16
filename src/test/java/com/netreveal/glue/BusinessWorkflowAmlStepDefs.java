@@ -652,7 +652,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iEnterValueToTextField(username, "USER_NAME");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_AlertUserNameResults", "Matching Users");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iSeeValueInFieldWithLabel(username, "ASSIGNED_TO");
+        genericStep.iSeeValueInField(username, "ASSIGNED_TO");
         genericStep.iWaitForProcessingEnd();
     }
 
@@ -670,7 +670,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_UserNameResults", "Matching Users");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickButtonWithLabel("Save");
-        genericStep.iSeeValueInFieldWithLabel(username, "ASSIGNED_TO");
+        genericStep.iSeeValueInField(username, "ASSIGNED_TO");
         genericStep.iWaitForProcessingEnd();
     }
 
@@ -867,7 +867,7 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "SELECT_CUSTOMER", "Matching Customers");
         genericStep.iWaitHereForSeconds("1");
-        genericStep.iClickOnLinkWithText("Make Main");
+        genericStep.iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector("//a[contains(text(), 'Make Main')]");
     }
 
     /**
@@ -1690,8 +1690,9 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param label e.g. label="Assign"
      * @throws Throwable exception
      */
-    @And("^I click WLM Key Action button with label: \"([^\"]*)\"$")
+    @When("^I click WLM Key Action button with label: \"([^\"]*)\"$")
     public void iClickKeyActionWLMButtonWithLabel(String label) throws Throwable {
+        genericStep.iHoveOverKeyActions();
         genericStep.iClickButtonWithLabel(label);
         genericStep.iWaitForProcessingEnd();
     }

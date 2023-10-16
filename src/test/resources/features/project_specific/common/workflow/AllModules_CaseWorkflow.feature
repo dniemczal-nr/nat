@@ -157,27 +157,20 @@ Feature: [AML][P1] All modules - Case workflows
     Then I logout from application
 
   @DNBPLATMIG-1651
-  Scenario: [DNBPLATMIG-1651] Toolbar button - Create Case by toolbar button
+  Scenario Outline: [DNBPLATMIG-1651] Toolbar button - Create <value> Case by toolbar button
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
-#    Create AML - Suspicious Activity Case by toolbar button
-    And I hove over element with title: "Create New Case"
-    And I click on link with text: "AML - Suspicious Activity"
-    Then I do not see value: "New Case" in field: "CASE_NAME"
-    And I see value: "AML - Suspicious Activity" in dropdown list with name: "DOMAIN_ID"
+    And I click arrow icon button with hint: "Create New Case" and choose text link: "<value>"
+    Then I see value: "New Case" in field: "pairRight fieldspan_DNB_AML__CaseName_Edit"
+    And I assert that value: "<value>" is selected in dropdown list with name: "DOMAIN_ID"
     When I click button with label: "Cancel"
-#    Create Transaction Filtering Case by toolbar button
-    And I hove over element with title: "Create New Case"
-    And I click on link with text: "WLM - Transaction Filtering"
-    Then I do not see value: "New Case" in field: "CASE_NAME"
-    And I see value: "WLM - Filtering Transactions" in field: "DOMAIN_ID"
-    When I click button with label: "Cancel"
-#    Create WLM Case by toolbar button
-    And I hove over element with title: "Create New Case"
-    And I click on link with text: "WLM"
-    Then I do not see value: "New Case" in field: "CASE_NAME"
-    And I see value: "WLM" in field: "DOMAIN_ID"
     And I logout from application
+
+    Examples:
+      | value                        |
+      | AML - Suspicious Activity    |
+      | WLM - Filtering Transactions |
+      | WLM                          |
 
 
   @DNBPLATMIG-2102

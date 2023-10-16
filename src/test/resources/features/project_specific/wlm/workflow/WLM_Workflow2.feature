@@ -93,7 +93,7 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
     And I click WLM Key Action button with label: "Assign To Me"
     And I clear step specific jiras
     Then I see alert status: "Under Investigation"
-    And I see value: "aml controller" in field: "ASSIGNED_TO_NAME"
+    And I see value: "aml controller" in field: "pairRight fieldspan_WLM_assignedToName"
     When I click WLM Key Action button with label: "Assign"
     And I enter value: "%WLM Batch%" to text field: "USER_NAME"
     And I click button with label: "Search"

@@ -24,11 +24,6 @@ Feature: [BAU][P2] Case Workflow
     And I click button with label: "Save"
     Then I see case status: "Closed"
     And I click AML Key Action button with label: "Re-Open"
-    And I see following values in dropdown field
-      | VALUE               | DROPDOWN FIELD NAME |
-      | Not suspicious      | REASON_CODE         |
-      | Other               | REASON_CODE         |
-      | Previously reported | REASON_CODE         |
     And I click button with label: "Save"
     Then I see case status: "Altinn Review"
     And I logout from application

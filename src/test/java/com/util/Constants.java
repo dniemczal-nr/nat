@@ -4,11 +4,11 @@ package com.util;
 public class Constants {
 
     public static final String propertyFileKey = "prop.file";
-    public static final String appHostnameKey = "iedc1nkmdevv0624";
+    public static final String appHostnameKey = "10.222.97.120";
     public static final String appPortKey = "9081";
     public static final String sQueriesPath = "/com/netreveal/support/queries/";
 
-    public static final String sDefaultAppHostname = "iedc1nkmdevv0624";
+    public static final String sDefaultAppHostname = "10.222.97.120";
     public static final String sDefaultAppPort = "9081";
     public static final String appsLoginURL = "/netreveal/login.do";
     public static final String appsLogoutURL = "/netreveal/logout.do";

@@ -191,45 +191,45 @@ Feature: [AML][P1] All modules - Alerts workflows
     And I enter value: "userek test" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    And I see following values in dropdown field
+    Then I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME |
-      | Alert Ready for Treatment | REASON_CODE         |
+      | Alert ready for treatment | REASON_CODE         |
       | Other                     | REASON_CODE         |
       | Re-assign in absence      | REASON_CODE         |
-    And I click button with label: "Save"
+    When I click button with label: "Save"
     And I click WLM Key Action button with label: "Close"
-    And I see following values in dropdown field
+    Then I see following values in dropdown field
       | VALUE                        | DROPDOWN FIELD NAME |
       | Closed Without Investigation | REASON_CODE         |
       | Duplicate Alert              | REASON_CODE         |
       | Erroneous Alert              | REASON_CODE         |
-    And I click button with label: "Save"
+    When I click button with label: "Save"
     Then I see warning containing message: "Comment is mandatory."
-    And I enter value: "Test123" to text field: "COMMENT"
+    When I enter value: "Test123" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see success containing message: "Workflow action completed."
-    And I clear step specific jiras
+    When I clear step specific jiras
     And I click WLM Key Action button with label: "Reopen"
-    And I see following values in dropdown field
+    Then I see following values in dropdown field
       | VALUE                  | DROPDOWN FIELD NAME |
       | Justification Received | REASON_CODE         |
       | Other                  | REASON_CODE         |
       | Received Information   | REASON_CODE         |
-    And I enter value: "Close Comment" to text field: "COMMENT"
+    When I enter value: "Close Comment" to text field: "COMMENT"
     And I click button with label: "Save"
     And I click WLM Key Action button with label: "Request For Information"
-    And I see following values in dropdown field
+    Then I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME |
       | Investigation in Progress | REASON_CODE         |
-    And I click button with label: "Save"
-    When I run test for following jira stories: "DNBPLATMIG-3147"
+    When I click button with label: "Save"
+    And I run test for following jira stories: "DNBPLATMIG-3147"
     And I click WLM Key Action button with label: "Information Received"
-    And I see following values in dropdown field
+    Then I see following values in dropdown field
       | VALUE                                | DROPDOWN FIELD NAME |
       | Further Information Received from BU | REASON_CODE         |
-    And I click button with label: "Save"
+    When I click button with label: "Save"
     Then I see warning containing message: "Comment is mandatory."
-    And I enter value: "Test123" to text field: "COMMENT"
+    When I enter value: "Test123" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see success containing message: "Workflow action completed."
     And I logout from application

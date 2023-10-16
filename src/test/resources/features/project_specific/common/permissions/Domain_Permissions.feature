@@ -13,6 +13,7 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Processing - Domains permissions
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I maximize Search My Alerts section
     And I select View with name: "Generic"
+    And I wait here for several seconds
     And I click button with label: "Clear"
     Then I see following values in field
       | VALUE                     | FIELD NAME |
@@ -145,6 +146,7 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Processing - Domains permissions
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I maximize Search My Alerts section
     And I select View with name: "Generic"
+    And I wait here for several seconds
     And I click button with label: "Clear"
     Then I see following values in field
       | VALUE                     | FIELD NAME |

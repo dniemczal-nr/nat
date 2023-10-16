@@ -34,7 +34,7 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4551] Workflow - Cannot delete internal
 
     Examples:
       | caseName          | fileName | deleteElementID                                                                                                                    |
-      | (H) Haavi, Emilie | test.txt | imgH_ALTINN_section_Details_LST_Documents_DNB__H_ALTINN_field_Docs_CLst_Delete_DNB__H_ALTINN_section_Details_LST_Documents_DNBrow0 |
+      | (H) Haavi, Emilie | test.txt | imgH_ALTINN_section_Details_LST_Documents_DNB__H_ALTINN_field_Docs_CLst_Delete_DNB__H_ALTINN_section_Details_LST_Documents_DNBrow3 |
 
 
   @DNBPLATMIG-4551_2

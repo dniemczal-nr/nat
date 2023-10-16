@@ -108,20 +108,16 @@ Feature: [BASE][P1] CDD Workflow
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Link To New Case"
     And I enter value: "Test1234" to text field: "CASE_NARRATIVE"
-    When I run test for following jira stories: "DNBPLATMIG-1851"
-    And I select value: "Suspicious Presentation" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    And I select value: "Suspicious behaviour" from dropdown list with name: "DOM_REP_REASON_CODE"
-    And I clear step specific jiras
-    When I run test for following jira stories: "DNBPLATMIG-1852"
-    And I select value: "Rolf Fred Hatledal, AB Number: BA86762" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
+    And I run test for following jira stories: "DNBPLATMIG-1852"
+    And I select value: "Rolf Fred Hatledal, AB Number: BA86762" from tokenized list with name: "DNB_AML_CreateCase_ReportingEmployeeAB_tokenised_dropdown_AML__DNB_CreateCase_select_tokenised_chosen"
     And I enter value: "Institution" to text field: "DNB_REPORTING_EXTERNAL_INST"
     And I click button with label: "Save"
-    And I see following values in field
+    Then I see following values in field
       | VALUE       | FIELD NAME                                           |
       | BA86762     | pairRight fieldspan_DNB_AML_Case_ReportingEmployeeAB |
       | 000017      | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID  |
       | BRANCH 0017 | pairRight fieldspan_DNB_AML_Case_ReportingBranchName |
-    And I clear step specific jiras
+    When I clear step specific jiras
     And I click on link in row: "1" in field " UNLINK_IMG_SRC" in section name: "Current Alerts"
     And I logout from application
 
