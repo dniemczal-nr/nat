@@ -8,9 +8,6 @@ import org.openqa.selenium.By;
 
 import java.util.List;
 import java.util.Map;
-
-import static com.google.common.truth.Truth.assertThat;
-
 public class ScenarioManagerStepDefs extends BasePage<ScenarioManagerStepDefs> {
     private final GenericStepDefs genericStep;
     public Utils utils;
