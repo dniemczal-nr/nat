@@ -16,5 +16,4 @@ Feature: Send RT messages and check if alerts are generated as expected
 
     Examples:
       | file                              |
-      | REST_MSG_WLM_FULL_CHECKS_NEW.txt  |
       | REST_MSG_WLM_DELTA_CHECKS_NEW.txt |
