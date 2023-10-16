@@ -10,7 +10,6 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
-import java.util.LinkedHashMap;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -313,9 +312,8 @@ public class TestFilesStepDefs {
             + "file {string}")
     public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent(String fileName)
             throws Exception {
-        LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedRealTimeAlerts(fileName);
-        assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))
-                .isTrue();
+        boolean result = testDataHandler.verifyDbDataOfAllGeneratedRealTimeAlerts(fileName);
+        assertWithMessage(scenarioDataContainer.getTestFinalMessage().toString()).that(result).isTrue();
     }
 
     @Then("I assert that selected data for generated Batch alert"

@@ -173,7 +173,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "  AH.alert_identifier as alert_id,\n"
                 + "  AR.reason_score as match_score,\n"
                 + "  AH.subject_name as subject_name,\n"
-                + "  AH.subject_id as subject_id,\n"
+                + "  AH.subject_source_ref_id as subject_id,\n"
                 + "  AR.reason_raised_on_list_name as list_name,\n"
                 + "  AR.reason_group AS check_name,\n"
                 + "  ARC.context as all_match_data,\n"

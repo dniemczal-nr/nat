@@ -28,10 +28,23 @@ public class ScenarioDataContainer {
     private List<Alert> alertList = new ArrayList<>();
     private List<Map<String, String>> listOfMaps = new ArrayList<>();
     private Map<String, Map<String, String>> mapOfMaps = new HashMap<>();
+    private StringBuilder testFinalMessage = new StringBuilder();
 
     public void putValue(String key, String value) {
         Thread currentThread = Thread.currentThread();
         valueContainer.put(key + currentThread.getId(), value);
+    }
+
+    public StringBuilder getTestFinalMessage() {
+        return testFinalMessage;
+    }
+
+    public void appendToTestFinalMessage(String messageToAppend) {
+        testFinalMessage.append("\n").append(messageToAppend);
+    }
+
+    public void appendToTestFinalMessage(StringBuilder messageToAppend) {
+        testFinalMessage.append("\n").append(messageToAppend);
     }
 
     public String getValue(String key) {
