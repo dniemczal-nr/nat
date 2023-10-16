@@ -47,3 +47,35 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
     Examples:
       | user  |
       | admin |
+
+@BHFS-4025
+  Scenario Outline: Check if KYC Alert Screen accessible and is properly propagated from Customer Page
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I make sure that select view is set to "Watch List Manager" on All Alerts Page
+    And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
+    And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
+    And I click element by id: "Search"
+    And I select the first available alert on All Alerts Page
+    And I get Alert ID from main content on Alert Details Page
+    And I navigate to "Subjects" tab on Alert Details Page
+    And I am getting Customer ID on Alert Details Page
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I enter remembered value: "customerName" to text field with ValueName: "CUSTOMER_SOURCE_REF_ID"
+    And I click element by id: "Search"
+    And I select the first available Customer on Customers Page
+    And I click first link in field id: "EIM_SubjectDetAlertsHeadAlertstab"
+    And I enter remembered value: "alertId" to text field with ID: "EIMBHFS_CustomerAlerts_AllAlerts_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
+    And I select the first available alert on Customer Page
+    And I click first link in field id: "back"
+    And I navigate to "Summary" tab on Customer Details Page
+    And I click first link in field id: "EIMBHFS_CustomerAlertsListtab"
+    And I navigate to "Summary" tab on Customer Details Page
+    And I enter remembered value: "alertId" to text field with ID: "EIMBHFS_CustomerAlertsList_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
+    And I select the first available alert on Customer Page
+
+    Examples:
+      | user  |
+      | admin |
