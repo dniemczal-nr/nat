@@ -2,9 +2,9 @@
 
 @NetReveal
 @NetRevealSanity
-@NetRevealBatchwatchAlert
+@NetRevealAlertFromBatchwatch
 
-Feature: Send RT messages and check if alerts are generated as expected
+Feature: Check if Batchwatch alerts were generated as expected
 
   Scenario Outline: A test to check if batchwatch CUSTOMERS "<file>" are properly processed to generate alerts
     When I get and store Batchwatch CUSTOMERS data from file "<file>"

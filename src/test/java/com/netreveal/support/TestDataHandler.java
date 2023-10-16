@@ -418,27 +418,30 @@ public class TestDataHandler {
         return resultMap;
     }
 
-    public List<String> isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
+    public boolean isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
                                                                      Map<String, Map<String, String>> realResult) {
         boolean finalResult = true;
-        String finalMessage = "";
+        String message = "";
+        StringBuilder finalMessage = new StringBuilder();
         for (Map.Entry<String, Map<String, String>> entryOfExpectedResult : expectedResult.entrySet()) {
             String currentKey = entryOfExpectedResult.getKey();
             String expectedValue = entryOfExpectedResult.getValue().get("expected_response");
             String receivedValueForCurrentKey = realResult.get(currentKey).get("hitOrNot");
             if (!expectedValue.equals(receivedValueForCurrentKey)) {
                 finalResult = false;
-                String message = "Response from REST API is not as expected for RT messageId: " + currentKey
+                message = "Response from REST API is not as expected for RT messageId: " + currentKey
                         + " | >>>> expected: \""
                         + expectedValue + "\" BUT is \"" + receivedValueForCurrentKey + "\" <<<<";
-                finalMessage = finalMessage + "\n" + message;
-                logger.info(message);
+            } else {
+                finalResult = true;
+                message = "Response from REST API is as expected for RT messageId: " + currentKey
+                        + " >>>> \"" + receivedValueForCurrentKey + "\" <<<<"
+                        + " | the NEXT STEP is to verify the alert data in DB.";
             }
+            logInfoAndBuildFinalMessage(new StringBuilder(message), null, finalMessage);
         }
-        List<String> result = new ArrayList<>();
-        result.add(finalMessage);
-        result.add(String.valueOf(finalResult));
-        return result;
+        scenarioDataContainer.appendToTestFinalMessage(finalMessage);
+        return finalResult;
     }
 
     public void getAndStoreListOfAtTransactionGroupIdsFromResponseInfo() {
@@ -814,7 +817,6 @@ public class TestDataHandler {
                     + "\" - checking the associated BATCH alert ---"), null, finalMessage);
             finalMessage.append("\n---\n");
             String messageFromAllMatchDataCheck = "";
-
 
             if (!alreadyVerifiedSubjectIds.contains(currentSubjectId)) {
                 alreadyVerifiedSubjectIds.add(currentSubjectId);
@@ -1233,7 +1235,7 @@ public class TestDataHandler {
         return subtractionResult;
     }
 
-    public LinkedHashMap<String, String> verifyDbDataOfAllGeneratedRealTimeAlerts(String fileName) throws Exception {
+    public boolean verifyDbDataOfAllGeneratedRealTimeAlerts(String fileName) throws Exception {
         StringBuilder message = new StringBuilder("===== VERIFICATION OF DB DATA FOR REAL TIME ALERTS GENERATED from "
                 + "file '" + fileName + "' =====");
 
@@ -1392,17 +1394,15 @@ public class TestDataHandler {
                     }
                 } else {
                     logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any RT alert associated with"
-                            + " the subjectID does NOT exist in DB for analyzed date.\n"
+                            + " the subjectID does NOT exist in DB for this test run.\n"
                             + "(The SQL query below have not returned such alert)\n"
                             + scenarioDataContainer.getValue("justUsedSqlQuery")), null, finalMessage);
                     verificationResult = false;
                 }
             }
         }
-        LinkedHashMap<String, String> result = new LinkedHashMap<>();
-        result.put("verificationResult", Boolean.toString(verificationResult));
-        result.put("finalMessage", finalMessage.toString());
-        return result;
+        scenarioDataContainer.appendToTestFinalMessage(finalMessage);
+        return verificationResult;
     }
 
     public boolean isExpectedAlertDataAndDataFromDbConsistent(List<Map<String, String>> listOfFieldMaps) {
@@ -1544,10 +1544,11 @@ public class TestDataHandler {
 
             for (int i = 0; i < listOfIdsToVerify.size(); i++) {
                 String subjectIdForPotentialUpdate = listOfIdsToVerify.get(i);
-
-                while (alreadyUsedIds.contains(subjectIdForPotentialUpdate)) {
+                String currentLetterFromId = String.valueOf(subjectIdForPotentialUpdate.charAt(3));
+                while (alreadyUsedIds.contains(subjectIdForPotentialUpdate) || currentLetterFromId.equals("A")) {
                     subjectIdForPotentialUpdate = changeSomeCharsInSubjectIdToMakeItDifferent(
                             subjectIdForPotentialUpdate, "[M-Z]");
+                    currentLetterFromId = String.valueOf(subjectIdForPotentialUpdate.charAt(3));
                 }
 
                 LinkedHashMap<String, String> singleRow = getRowFromTestFile(i, EntityType.CUSTOMER,
