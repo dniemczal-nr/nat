@@ -19,7 +19,6 @@ import static com.google.common.truth.Truth.assertWithMessage;
 public class AdministrationStepDefs {
 
     private GroupsPage groupsPage;
-    private CommonNetRevealPage commonNetRevealPage;
     private Utils utils = Utils.getInstance();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private MainMenuPage mainMenuPage;

@@ -1324,7 +1324,6 @@ public class BackOfficeStepDefs {
     @When("^I attach document on Associated Party Details Page$")
     public void iAttachDocumentOnAssociatedPartyDetailsPage() {
         associatedPartyDetailsPage = AssociatedPartyDetailsPage.initAssociatedPartyDetailsPage();
-        associatedPartyDetailsPage.clickAttachFileButton();
         associatedPartyDetailsPage.fillRequiredToAttachFileFields();
         associatedPartyDetailsPage.clickSave();
     }

@@ -44,8 +44,11 @@ public class RestApiOperations extends CommonNetRevealPage<RestApiOperations> {
         try {
             response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
             root = jsonMapper.readTree(response.body().toString());
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+            if (root.get("error").asText() != null) {
+                throw new RuntimeException("Response ERROR description:" + root.get("error_description").asText());
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
         return root.get("access_token").asText();
     }

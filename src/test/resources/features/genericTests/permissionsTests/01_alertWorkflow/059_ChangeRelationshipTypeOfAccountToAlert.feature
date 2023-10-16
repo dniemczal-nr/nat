@@ -18,8 +18,8 @@ Feature: Permissions - 059 - Alert - Change relationship type of Account to Aler
     And I am providing and submitting a search criteria on All Alerts:
       | field           | value                     |
       | Date From       | 01/01/2000                |
-      | Type/Sub-Type   | AML - Suspicious Activity |
-      | Status          | Under Investigation       |
+      | Active/Inactive | Active                    |
+      | Status          | New                       |
     And I select the first not locked alert on All Alerts Page
     And I navigate to "Entities" tab on Alert Details Page
     And I navigate to "Accounts" Tab in Entities Tab on Alert Details Page

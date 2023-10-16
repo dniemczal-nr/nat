@@ -51,7 +51,7 @@ public class CaseStepDefs {
     @Then("I assert that first current linked S&P alert has status {string} on Case Details Page")
     public void iAssertThatFirstCurrentLinkedSpAlertHasStatusOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status));
+        assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status)).isTrue();
     }
 
     @When("I continue action choosing reason {string} on Case Details Page")
@@ -216,12 +216,14 @@ public class CaseStepDefs {
     @Then("^I assert that remembered Customer is present on Case Details Page$")
     public void iAssertThatRememberedCustomerIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.resetResultView();
         assertThat(caseDetailsPage.isRememberedCustomerPresent()).isTrue();
     }
 
     @Then("^I assert that remembered Customer Id is present on Case Details Page$")
     public void iAssertThatRememberedCustomerIdIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.resetResultView();
         assertThat(caseDetailsPage.isRememberedCustomerIdPresent()).isTrue();
     }
 

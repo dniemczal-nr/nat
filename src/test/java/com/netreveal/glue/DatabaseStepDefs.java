@@ -12,7 +12,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class DatabaseStepDefs {
@@ -86,7 +85,6 @@ public class DatabaseStepDefs {
         assertWithMessage(scenarioDataContainer.getValue("finalMessage")).that(result).isTrue();
     }
 
-    //zurichonly
     @Then("I assert that data for generated Batch alerts in DB is correct")
     public void iAssertThatAllMatchDataForGeneratedBatchAlertInDbIsContainsFieldsNamesIncludedInSubjectId()
             throws Exception {

@@ -16,13 +16,11 @@ Feature: Permissions - 006 - Alert - Remove Document
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value                     |
-      | Date From       | 01/01/2000                |
-      | Active/Inactive | Active                    |
-      | Type/Sub-Type   | AML - Suspicious Activity |
+      | field           | value                 |
+      | Type/Sub-Type   | Transaction Filtering |
+      | Active/Inactive | Active                |
     And I select the first not locked alert on All Alerts Page
-    And I navigate to "Content" tab on Alert Details Page
-    And I navigate to "Attached Files" Tab in Content Tab on Alert Details Page
+    And I navigate to "Attached Files" tab on TF Alert Details Page
     And I attach document on Alert Details Page
     Then I assert that remembered document is present on Alert Details Page
     And I delete first attached document using trash icon on Alert Details Page

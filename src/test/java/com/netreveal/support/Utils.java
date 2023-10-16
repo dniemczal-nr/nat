@@ -643,14 +643,6 @@ public class Utils extends BasePage<Utils> {
         return peersNameBegining;
     }
 
-    public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
-        if (map1.size() != map2.size()) {
-            return false;
-        }
-        return map1.entrySet().stream()
-                .allMatch(entry -> entry.getValue().equals(map2.get(entry.getKey())));
-    }
-
     public String getUserSystemName(String user) {
         switch (user) {
             case "admin":

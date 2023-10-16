@@ -1429,4 +1429,16 @@ public class TestDataHandler {
         }
         return resultMap;
     }
+
+    public void renameLocalFile(String sourceFilePath, String oldFileName, String newFileName) {
+        String fullInputPath = sourceFilePath + "/" + oldFileName;
+        String fullOutputPath = sourceFilePath + "/" + newFileName;
+        File file = new File(fullInputPath);
+        if (file.renameTo(new File(fullOutputPath))) {
+            logger.info(fullInputPath + " RENAMED TO: " + fullOutputPath);
+        } else {
+            logger.error(" <<< File \"" + oldFileName + "\" was NOT renamed >>> ");
+            throw new RuntimeException();
+        }
+    }
 }
