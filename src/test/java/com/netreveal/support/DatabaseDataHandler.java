@@ -5,6 +5,7 @@ import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -12,6 +13,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private SimpleSupport simpleSupport;
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
     public static DatabaseDataHandler initDatabaseDataHandler() {
         return new DatabaseDataHandler().get();
@@ -65,6 +67,25 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             alertList.add(new Alert(alertIdList.get(i), statusesList.get(i), numberOfMatchesList.get(i)));
         }
         scenarioDataContainer.putAlerts(alertList);
+    }
+
+    public LinkedHashMap<String, String> getMapOfCountryCodesAndNamesFromDb() {
+        String query = "SELECT \n"
+                + "  c.country_code as country_code,\n"
+                + "  c.country_name as country_name\n"
+                + "FROM country c\n";
+        netRevealDatabase.loadQueryResultSet(query);
+
+        ArrayList<String> countryCodeList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "country_code");
+        ArrayList<String> countryNameList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "country_name");
+
+        LinkedHashMap<String, String> countryCodesAndNamesMap = new LinkedHashMap<>();
+        for (int i = 0; i < countryCodeList.size(); i++) {
+            countryCodesAndNamesMap.put(countryCodeList.get(i), countryNameList.get(i));
+        }
+        return countryCodesAndNamesMap;
     }
 
     public void getAndStoreWlmAlertIdThatMeetsConditions(List<Map<String, String>> listOfFieldMaps) {
@@ -121,7 +142,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + conditions
                 + "limit 1\n";
         netRevealDatabase.loadQueryResultSet(query);
-
+        scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "wl_counts");
         ArrayList<String> statusesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -146,7 +167,6 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             inCondition = inCondition == null ? "'" + atTransactionGroupId + "'" : inCondition + ",'"
                     + atTransactionGroupId + "'";
         }
-
         String query = "SELECT \n"
                 + "  AH.alert_identifier as alert_id,\n"
                 + "  AR.reason_score as match_score,\n"
@@ -155,13 +175,14 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "  AR.reason_raised_on_list_name as list_name,\n"
                 + "  AR.reason_group AS check_name,\n"
                 + "  ARC.context as all_match_data,\n"
-                + "  ARC.source_system as source_system\n"
+                + "  AH.source_system as source_system,\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
                 + "where AH.at_transaction_group_id in (" + inCondition + ")";
         netRevealDatabase.loadQueryResultSet(query);
-
+        scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
         ArrayList<String> matchScoreList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -178,6 +199,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 "all_match_data");
         ArrayList<String> sourceSystemDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "source_system");
+        ArrayList<String> watchlistIndexList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "watchlist_index");
 
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
@@ -188,7 +211,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                     listNameList.get(i),
                     checkNameList.get(i),
                     allMatchDataList.get(i),
-                    sourceSystemDataList.get(i)
+                    sourceSystemDataList.get(i),
+                    watchlistIndexList.get(i)
             ));
         }
         scenarioDataContainer.putAlerts(alertList);
@@ -196,13 +220,13 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(List<String> subjectIdSourceList,
                                                                                   String alertsGenerationDate) {
+        logger.info("I assume that alerts were generated after: " + alertsGenerationDate);
         String inCondition = null;
 
         for (String subjectId : subjectIdSourceList) {
             inCondition = inCondition == null ? "'" + subjectId + "'" : inCondition + ",'"
                     + subjectId + "'";
         }
-
         String query = "SELECT \n"
                 + "  AH.alert_identifier as alert_id,\n"
                 + "  AR.reason_score as match_score,\n"
@@ -211,14 +235,16 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "  AR.reason_raised_on_list_name as list_name,\n"
                 + "  AR.reason_group AS check_name,\n"
                 + "  ARC.context as all_match_data,\n"
-                + "  AH.source_system as source_system\n"
+                + "  AH.source_system as source_system,\n"
+                + "  AR.reason_raised_on_ref_id as watchlist_index\n"
                 + "FROM alert_reasons AR\n"
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
                 + "where AH.subject_id in (" + inCondition + ")\n"
                 + "and source_system = 'WLM BATCH'\n"
-                + "and date(ww_creation_timestamp) = '" + alertsGenerationDate + "'";
+                + "and date(ww_creation_timestamp) >= '" + alertsGenerationDate + "'";
         netRevealDatabase.loadQueryResultSet(query);
+        scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
@@ -236,6 +262,8 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 "all_match_data");
         ArrayList<String> sourceSystemDataList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "source_system");
+        ArrayList<String> watchlistIndexList = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "watchlist_index");
 
         List<Alert> alertList = new ArrayList<>();
         for (int i = 0; i < alertIdList.size(); i++) {
@@ -246,15 +274,36 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                     listNameList.get(i),
                     checkNameList.get(i),
                     allMatchDataList.get(i),
-                    sourceSystemDataList.get(i)
+                    sourceSystemDataList.get(i),
+                    watchlistIndexList.get(i)
             ));
         }
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    public String getDateOfLastQaBuild() {
+    public void changeZurichOrgUnitFlags() {
+        String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/zic_orgunits_flags.txt");
+        netRevealDatabase.loadQueryResultSet(query);
+    }
+
+    public String getDateTimeOfLastQaBuild() {
         String query = "select max(last_updated_timestamp) from applications";
         netRevealDatabase.loadQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
+    }
+
+    public boolean isExampleZurichOrgUnitFlagSetToYes() {
+        netRevealDatabase.loadQueryResultSet("select \n"
+                + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"
+                + "WHERE ORGUNIT_CODE IN\n"
+                + "      (\n"
+                + "          SELECT ouc.ORGUNIT_CODE\n"
+                + "            FROM ORGANIZATION_UNITS ouc\n"
+                + "            JOIN ORGANIZATION_LINKS ol ON ol.CHILD_ID=ouc.ID\n"
+                + "            JOIN ORGANIZATION_UNITS oup ON oup.ID=ol.PARENT_ID\n"
+                + "           WHERE oup.ORGUNIT_CODE='ITA'\n"
+                + "      )\n"
+                + "limit 1; ");
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("SANC_FLAG").get(0).equals("Y");
     }
 }

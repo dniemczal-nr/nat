@@ -26,6 +26,9 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
+    @FindBy(xpath = "//input[contains(@id, 'SearchCustomerId')]")
+    private WebElement mainCustomerId;
+
     @FindBy(xpath = "//span[contains(@id,'ontextSwitch')]/img/parent::span")
     private WebElement chooseViewDropdown;
 
@@ -1134,6 +1137,11 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
         } else {
             return false;
         }
+    }
+
+    public void fillSearchMainCustomerIdField(String id) {
+        mainCustomerId.clear();
+        mainCustomerId.sendKeys(id);
     }
 
     public void selectTheFirstCddCheckbox() {

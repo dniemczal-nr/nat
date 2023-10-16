@@ -53,8 +53,8 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
     }
 
     public String logProblemWithGroup(String groupName) {
-        logger.warn("{}", "There is a problem with group: " + groupName);
-        return "There is a problem with group: " + groupName;
+        logger.warn("{}", "!!! --- PROBLEM -> There is a problem with group: " + groupName + " --- !!!");
+        return "!!! --- PROBLEM -> There is a problem with group: " + groupName + " --- !!!";
     }
 
     public String logSuccessfulGroupSearch(String groupName) {

@@ -16,13 +16,13 @@ import java.util.Scanner;
 import java.util.Vector;
 import java.util.concurrent.TimeUnit;
 
-public class RemoteServerConnection {
+public class RemoteServerOperations {
 
     private final JSch jsch = new JSch();
     private static final Logger logger = LogManager.getLogger();
     private Session session = null;
     private ChannelSftp sftpChannel = null;
-    private TestDataHandler testDataHandler = new TestDataHandler();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
 
     public void setConnection(String username, String host, int port, String privKeyPath) {
         try {
@@ -53,7 +53,6 @@ public class RemoteServerConnection {
             sftpChannel.connect();
             logger.info("Remote Server Connection: {}", "SFTP CHANNEL CONNECTED");
         } catch (JSchException e) {
-            e.printStackTrace();
             throw new RuntimeException(e);
         }
     }
@@ -62,15 +61,10 @@ public class RemoteServerConnection {
         sftpChannel.disconnect();
     }
 
-    public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) {
-        try {
-            sftpChannel.cd(remoteDirectoryPath);
-            sftpChannel.put(sourceFilePath, remoteDirectoryPath);
-            logger.info("Remote Server Connection: {}", "Put file in a remote directory - SUCCESS");
-        } catch (SftpException e) {
-            logger.warn("Possible solution -> check sAcquisitionFolderOnBatchServerPath variable in Constants.java");
-            throw new RuntimeException(e.getMessage());
-        }
+    public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) throws SftpException {
+        sftpChannel.cd(remoteDirectoryPath);
+        sftpChannel.put(sourceFilePath, remoteDirectoryPath);
+        logger.info("Remote Server Connection: {}", "Put file in a remote directory - SUCCESS");
     }
 
     public String readFileFromRemoteDirectory(String fileName, String remoteDirectoryPath) {
@@ -159,6 +153,20 @@ public class RemoteServerConnection {
         }
     }
 
+    public void renameFileInRemoteDirectory(String remoteDirectoryPath, String oldFileName, String newFileName) {
+        try {
+            sftpChannel.cd(remoteDirectoryPath);
+            String fileToRenamePath = remoteDirectoryPath + "/" + oldFileName;
+            String newFilePath = remoteDirectoryPath + "/" + newFileName;
+            logger.info("Remote Server Connection: {}", "Old file: \"" + oldFileName + "\" will be renamed to: \""
+                    + newFileName + "\"");
+            sftpChannel.rename(fileToRenamePath, newFilePath);
+            logger.info("Remote Server Connection: {}", "Rename file from the remote directory - SUCCESS");
+        } catch (SftpException e) {
+            throw new RuntimeException(e.getMessage());
+        }
+    }
+
     public List<String> getListOfTxtFilesFromRemoteDirectory(String remoteDirectoryPath) {
         Vector filelist = null;
         List<String> filesNameList = new ArrayList<>();
@@ -198,6 +206,15 @@ public class RemoteServerConnection {
         } catch (JSchException | IOException ex) {
             ex.printStackTrace();
             return null;
+        }
+    }
+
+    public String getSpecifiedRemoteServerPath(String directoryName) {
+        switch (directoryName) {
+            case "Batchwatch":
+                return Config.getBatchwatchFolderOnBatchServerPath();
+            default:
+                return null;
         }
     }
 }

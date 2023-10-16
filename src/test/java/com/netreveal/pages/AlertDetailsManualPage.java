@@ -22,6 +22,12 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "//a[contains(@id,'KeyAction')]")
     private WebElement alertStatus;
 
+    @FindBy(xpath = "//td[contains(@class,'LINK_TYPE') and not(contains(text(),'Automatic'))]")
+    private WebElement firstLinkTypeOfNonAutomaticallyLinkedAccount;
+
+    @FindBy(xpath = "//td[contains(@class,'LINK_TYPE')]//a[contains(@id,'LinkedAs')]")
+    private WebElement firstLinkedTypeIcon;
+
     @FindBy(xpath = "//span[contains(@class,'change') and contains(@class,'view')]//parent::a")
     private WebElement changeOrResetViewDropdown;
 
@@ -278,6 +284,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     @FindBy(xpath = "//input[contains(@id,'SearchAccount_AccountName')]")
     private WebElement accountNameField;
+
+    @FindBy(xpath = "//input[contains(@title,'Status')]")
+    private WebElement accountStatusField;
 
     @FindBy(xpath = "(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a)[1]")
     private WebElement firstAvailableToSelectAccount;
@@ -1861,9 +1870,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     }
 
     public void changeRelationshipType() {
-        waits.waitForElementVisibility(firstLinkedType);
-        String firstLinkedTypeText = firstLinkedType.getText();
-        waits.waitForElementToBeClickableAndClick(firstLinkedTypeCloud);
+        waits.waitForElementVisibility(firstLinkTypeOfNonAutomaticallyLinkedAccount);
+        String firstLinkedTypeText = firstLinkTypeOfNonAutomaticallyLinkedAccount.getText();
+        waits.waitForElementToBeClickableAndClick(firstLinkedTypeIcon);
         waits.waitForElementToBeClickableAndClick(linkedTypeDropdown);
         if (firstLinkedTypeText.equals("Referential Information")) {
             waits.waitForElementToBeClickableAndClick(linkedTypeEvidence);
@@ -1873,6 +1882,24 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
             scenarioDataContainer.putValue("linkedType", "Referential Information");
         }
         waits.waitForElementToBeClickableAndClick(updateRelationshipType);
+    }
+
+    public boolean isAnyAccountLinkedAsNonAutomatic() {
+        waits.waitForProcessingToFinish(processingTable);
+        return utils.isElementPresent(firstLinkTypeOfNonAutomaticallyLinkedAccount);
+    }
+
+    public void changeRelationshipTypeOfAccount(String newRelationshipType) {
+        if (isAnyAccountLinkedAsNonAutomatic()) {
+            String firstLinkedTypeText = firstLinkTypeOfNonAutomaticallyLinkedAccount.getText();
+            scenarioDataContainer.putValue("previousRelationshipType", firstLinkedTypeText);
+            scenarioDataContainer.putValue("newRelationshipType", newRelationshipType);
+            waits.waitForElementToBeClickableAndClick(firstLinkedTypeIcon);
+            utils.chooseValueFromSelectDropdown(linkedTypeDropdown, newRelationshipType);
+            waits.waitForElementVisibility(linkedTypeDropdown);
+            waits.waitForElementToBeClickableAndClick(updateRelationshipType);
+        }
+
     }
 
     public void clickLinkAssociatedPartyToCurrentAlertIcon() {
@@ -2016,11 +2043,13 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
 
     public void linkAccountIfThereIsNoAccountLinked(String accountName) {
         waits.waitForElementVisibility(accountsSection);
-        if (utils.isElementPresent(noRecordsFoundLabel)) {
+        if (utils.isElementPresent(noRecordsFoundLabel) || !isAnyAccountLinkedAsNonAutomatic()) {
             waits.waitForElementToBeClickableAndClick(linkAccountToAlertArrow);
             waits.waitForElementVisibility(accountNameField);
             accountNameField.clear();
+            accountStatusField.clear();
             accountNameField.sendKeys(accountName);
+            accountStatusField.sendKeys("is active");
             searchButton.click();
             waits.waitForElementToBeClickableAndClick(firstAvailableToSelectAccount);
         }

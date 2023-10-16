@@ -12,8 +12,8 @@ Feature: Publish model to Processing group
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Watchlist Manager->Administration->Model Repository"
-    And I Create Snapshot and remember model name on Model Repository Page
-    Then I publish Processing Group with remembered model from first row on Model Repository Page
+    And I create Snapshot with name "BEAST Snapshot" and remember model name on Model Repository Page
+    Then I publish first Processing Group choosing remembered model on Model Repository Page
     And I assert that Workflow completion success message is visible on Model Repository Page
 
     Examples:
