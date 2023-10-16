@@ -162,15 +162,15 @@ Feature: [AML][P1] All modules - Case workflows
     And I select menu option: "Group Work->All Alerts" to call screen
     And I click arrow icon button with hint: "Create New Case" and choose text link: "<value>"
     Then I see value: "New Case" in field: "pairRight fieldspan_DNB_AML__CaseName_Edit"
-    And I see value: "<value>" in dropdown list with name: "DOMAIN_ID"
+    And I assert that value: "<value>" is selected in dropdown list with name: "DOMAIN_ID"
     When I click button with label: "Cancel"
     And I logout from application
 
     Examples:
-      | value                       |
-      | AML - Suspicious Activity   |
-      | WLM - Transaction Filtering |
-      | WLM                         |
+      | value                        |
+      | AML - Suspicious Activity    |
+      | WLM - Filtering Transactions |
+      | WLM                          |
 
 
   @DNBPLATMIG-2102

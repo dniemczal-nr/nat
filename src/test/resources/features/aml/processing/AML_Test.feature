@@ -1,5 +1,4 @@
 @ignore
-@common
 @P2
 @Test13
 

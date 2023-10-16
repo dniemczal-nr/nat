@@ -114,14 +114,14 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I enter value: "[CUSTOMER_NAME]" to filter field: "Name"
     Then I see value: "No" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
-    And I see value: "Default" in field: " LINK_CODE" in row: "1" in section: "Customers"
+    And I see value: "Unknown" in field: " LINK_CODE" in row: "1" in section: "Customers"
     When I clear filters on interactive section
     And I run test for following jira stories: "DNBPLATMIG-3417"
     And I enter value: "MOUNIR YARRAYA" to filter field: "Name"
     Then I see value: "Yes" in field: " IS_IMPLICATED" in row: "1" in section: "Customers"
     And I see value: "Main Subject" in field: " LINK_CODE" in row: "1" in section: "Customers"
     When I clear step specific jiras
-    Then I logout from application
+    And I logout from application
 
     Examples:
       | domain                    | status | customer          |
@@ -335,8 +335,8 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click button with label: "Search"
     And I store value in field: "CUSTOMER_NAME" in row: "1" in section name: "Matching Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link To Current Case"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Link To Current Case"
     And I enter value: "Test" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I do not see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
@@ -619,8 +619,8 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I click button with label: "Search"
     And I store value in field: "CUSTOMER_NAME" in row: "1" in section name: "Matching Alerts"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click Key Action button with label: "Assign To Me"
-    And I click Key Action button with label: "Link To Existing Case"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I click WLM Key Action button with label: "Link To Existing Case"
     And I enter value: "[CASE_NAME]" to text field: "CASE_IDENTIFIER"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"

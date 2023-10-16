@@ -53,7 +53,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
       | domain                    | status | customer     | customer2          | poSelectedNumberA_B               |
       | AML - Suspicious Activity | Triage | SAMI ELSSEID | HASSAN STAREJJI    | 13001050000 - , HASSAN STAREJJI   |
       | AML - Manual              | Triage | SAMI ELSSEID | JOSEPH MADE        | 88010500000 - MADE JOSEPH, JOSEPH |
-      | AML - External            | New    | SAMI ELSSEID | SELINA POTE SELINA | 18201050000 - POTE SELINA, SELINA |
+      | AML - External            | Triage | SAMI ELSSEID | SELINA POTE SELINA | 18201050000 - POTE SELINA, SELINA |
       | AML - Employee            | Triage | SAMI ELSSEID | HASSAN STAREJJI    | 13001050000 - , HASSAN STAREJJI   |
 
   @DNBPLATMIG-3174
@@ -197,7 +197,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
       | domain                    | status | customer     | action   |
       | AML - Suspicious Activity | Triage | SAMI ELSSEID | Reassign |
       | AML - Manual              | Triage | SAMI ELSSEID | Reassign |
-      | AML - External            | New    | SAMI ELSSEID | Assign   |
+      | AML - External            | Triage | SAMI ELSSEID | Assign   |
       | AML - Employee            | Triage | SAMI ELSSEID | Reassign |
 
   @DNBPLATMIG-3174
