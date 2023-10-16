@@ -32,7 +32,7 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
     }
 
     public List<Map<String,String>> getAuditLogEntries() {
-        By auditLogRowsXpath = By.xpath("//tbody/tr[contains(@id, 'row')]");
+        By auditLogRowsXpath = By.xpath("//tbody/tr[contains(@class, 'odd')]");
         List<WebElement> auditLogRows = driver.findElements(auditLogRowsXpath);
         List<Map<String, String>> listOfMaps = new ArrayList<>();
 
@@ -40,22 +40,22 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
             Map<String, String> map = new HashMap<>();
 
             map.put("Action", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'AuditLog_Action')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'ACTION_RESOURCE_KEY')])[" + i + "]")).getText());
 
             map.put("Comment", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'CommentText')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'COMMENT_TEXT')])[" + i + "]")).getText());
 
             map.put("Performed By", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'PerformedBy')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'PERFORMED_BY')])[" + i + "]")).getText());
 
             map.put("From Status", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'FromStatus')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'FROM_STATUS_RESOURCE')])[" + i + "]")).getText());
 
             map.put("To Status", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'ToStatus')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'TO_STATUS_RESOURCE')])[" + i + "]")).getText());
 
             map.put("Reason", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'Reason')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'REASON_RESOURCE')])[" + i + "]")).getText());
 
             listOfMaps.add(map);
         }

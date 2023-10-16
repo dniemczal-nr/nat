@@ -324,7 +324,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
     private WebElement firstAvailableCheckbox;
 
-    @FindBy(xpath = "(//table[contains(@id,'AMLOpenForCust')]//"
+    @FindBy(xpath = "(//table[contains(@id,'AlertsSearchResults')]//"
             + "td[contains(@class,'check')]/label[contains(@class,'checkbox')])[1]")
     private WebElement firstOpenAmlAvailableCheckbox;
 
