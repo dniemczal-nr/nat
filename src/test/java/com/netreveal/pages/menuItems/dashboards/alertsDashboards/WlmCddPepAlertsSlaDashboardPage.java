@@ -9,7 +9,10 @@ import java.util.List;
 public class WlmCddPepAlertsSlaDashboardPage extends CommonNetRevealPage<WlmCddPepAlertsSlaDashboardPage> {
 
     @FindBy(xpath = "//td[@class='dc-table-column _6']")
-    List<WebElement> status;
+    List<WebElement> statuses;
+
+    @FindBy(xpath = "//td[@class='dc-table-column _3']")
+    List<WebElement> types;
 
     @FindBy(xpath = "//div[@id='bottomButtons-DNB_WLM_CDD_DashboardSearch']//span[text()='Search']")
     WebElement secondSearchBtn;
@@ -21,8 +24,12 @@ public class WlmCddPepAlertsSlaDashboardPage extends CommonNetRevealPage<WlmCddP
         return new WlmCddPepAlertsSlaDashboardPage().get();
     }
 
-    public List<WebElement> getStatus() {
-        return status;
+    public List<WebElement> getStatuses() {
+        return statuses;
+    }
+
+    public List<WebElement> getTypes() {
+        return types;
     }
 
     public String getChartBarXpath() {

@@ -130,27 +130,27 @@ Feature: [BAU][P2] Case Altinn
     And I select value: "Kontaktet annet finansforetak" from dropdown list with name: "INTERNAL_CASE_REASON_TILTAK"
     And I select value: "BM - 07700" from dropdown list with name: "MT2_BUS_AREA"
     And I click button with label: "Save"
-    And I see case status: "Altinn Review"
-    And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
-    And I see following values in field
-      | VALUE                         | FIELD NAME      |
-      | Korrupsjon                    | IREASON_STRAFF  |
-      | CEO/BEC Fraud                 | IREASON_MODUS   |
-      | Digitalvaluta Kryptovaluta    | IREASON_PRODUKT |
-      | Kontaktet annet finansforetak | IREASON_TILTAK  |
-    And I click Key Action button with label: "Change Altinn Case Reason"
+    Then I see case status: "Altinn Review"
+    When I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
+    Then I see following values in field
+      | VALUE                         | FIELD NAME                                         |
+      | Korrupsjon                    | pairRight fieldspan_DNB_Altinn_Straffebestemmelser |
+      | CEO/BEC Fraud                 | pairRight fieldspan_DNB_Altinn_Modus               |
+      | Digitalvaluta Kryptovaluta    | pairRight fieldspan_DNB_Altinn_Produkt             |
+      | Kontaktet annet finansforetak | pairRight fieldspan_DNB_Altinn_Tiltak              |
+    When I click Key Action button with label: "Change Altinn Case Reason"
     And I select value: "Narkotika" from dropdown list with name: "INTERNAL_CASE_REASON_STRAFF"
     And I select value: "Internasjonale betalinger" from dropdown list with name: "INTERNAL_CASE_REASON_PRODUKT"
     And I select value: "Dokumentfalsk" from dropdown list with name: "INTERNAL_CASE_REASON_MODUS"
     And I select value: "Sendt avvikling" from dropdown list with name: "INTERNAL_CASE_REASON_TILTAK"
     And I click button with label: "Save"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
-    And I see following values in field
-      | VALUE                     | FIELD NAME      |
-      | Narkotika                 | IREASON_STRAFF  |
-      | Dokumentfalsk             | IREASON_MODUS   |
-      | Internasjonale betalinger | IREASON_PRODUKT |
-      | Sendt avvikling           | IREASON_TILTAK  |
+    Then I see following values in field
+      | VALUE                     | FIELD NAME                                         |
+      | Narkotika                 | pairRight fieldspan_DNB_Altinn_Straffebestemmelser |
+      | Dokumentfalsk             | fieldspan_DNB_Altinn_Modus                         |
+      | Internasjonale betalinger | fieldspan_DNB_Altinn_Produkt                       |
+      | Sendt avvikling           | fieldspan_DNB_Altinn_Tiltak                        |
     And I logout from application
 
   @DNBES-301
@@ -160,7 +160,7 @@ Feature: [BAU][P2] Case Altinn
     And I click Key Action button with label: "Create Altinn Report"
     And I run test for following jira stories: "DNBPLATMIG-3292"
     Then I see following values in dropdown field
-      | VALUE                                                 | FIELD NAME                   |
+      | VALUE                                                 | DROPDOWN FIELD NAME          |
       | Stråperson                                            | INTERNAL_CASE_REASON_MODUS   |
       | DNB Boligkreditt                                      | INTERNAL_CASE_REASON_PRODUKT |
       | Digitalvaluta Kryptovaluta                            | INTERNAL_CASE_REASON_PRODUKT |

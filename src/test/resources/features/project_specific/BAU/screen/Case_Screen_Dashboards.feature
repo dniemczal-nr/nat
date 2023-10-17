@@ -30,10 +30,10 @@ Feature: [BAU][P2] Case Dashboard
     And I enter value: "<branchID>" to text field: "DNB_REPORTING_BRANCH"
     And I click button with label: "Save"
     Then I see following values in field
-      | VALUE        | FIELD NAME                                             |
-      | <branchID>   | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID    |
-      | <branchName> | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID    |
-      | Internal     | pairRight fieldspan_DNB_AML_Case_ReportingExternalInst |
+      | VALUE        | FIELD NAME                                                     |
+      | <branchID>   | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID            |
+      | <branchName> | pairRight pairRight fieldspan_DNB_AML_Case_ReportingBranchName |
+      | Internal     | pairRight fieldspan_DNB_AML_Case_ReportingExternalInst         |
     When I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I select current date to
     And I select value: "OTHR Other" from tokenized list with name: "CasesDashboardOrgunitId"

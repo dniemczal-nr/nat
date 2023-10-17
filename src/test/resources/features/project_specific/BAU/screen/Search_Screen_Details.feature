@@ -64,9 +64,15 @@ Feature: [BAU][P2] Search Screen Details
     And I select value: "AML - External Employee" from tokenized list with name: "EIM__AlertsDashboardTypeSubType_tokenised_dropdown_EIM_AlertsDashboardSearch_select_tokenised_chosen"
 
   @DNBES-252
-  Scenario: [DNBES-252] Add new domain in searching screen for Cases Dashboard search screen
+  Scenario Outline: [DNBES-252] Add new domain in searching screen for Cases Dashboard search screen
     When I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I maximise section: "Search for Cases"
-    And I select value: "AML - External Employee" from tokenized list with name: "DNB_EIM__CasesDashboardDomain_tokenised_dropdown_DNB_EIM_CasesDashboardSearch_select_tokenised_chosen"
-    Then I see value: "AML - External Employee" in dropdown list with name: "DOMAIN_ID"
+    And I select value: "<typeSubtype>" from tokenized list with name: "DNB_EIM__CasesDashboardDomain_tokenised_dropdown_DNB_EIM_CasesDashboardSearch_select_tokenised_chosen"
+    And I click button with label: "Search"
+    Then I see only cases with type: "<typeSubtype>" on Dashboards Page
+    And I logout from application
+
+    Examples:
+      | typeSubtype             |
+      | AML - External Employee |
 

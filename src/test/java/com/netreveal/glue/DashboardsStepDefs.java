@@ -17,9 +17,19 @@ public class DashboardsStepDefs extends BasePage<DashboardsStepDefs> {
     public void iSeeOnlyAlertsWithStatusOnDashboardsPage(String status) {
         WlmCddPepAlertsSlaDashboardPage wlmCddPepAlertsSlaDashboardPage =
                 WlmCddPepAlertsSlaDashboardPage.initWlmCddPepAlertsSlaDashboardPage();
-        List<WebElement> statuses = wlmCddPepAlertsSlaDashboardPage.getStatus();
+        List<WebElement> statuses = wlmCddPepAlertsSlaDashboardPage.getStatuses();
         for (WebElement s: statuses) {
             assertThat(status.equals(s.getText())).isTrue();
+        }
+    }
+
+    @Then("^I see only cases with type: \"(.*)\" on Dashboards Page$")
+    public void iSeeOnlyCasesWithTypeOnDashboardsPage(String type) {
+        WlmCddPepAlertsSlaDashboardPage wlmCddPepAlertsSlaDashboardPage =
+                WlmCddPepAlertsSlaDashboardPage.initWlmCddPepAlertsSlaDashboardPage();
+        List<WebElement> types = wlmCddPepAlertsSlaDashboardPage.getTypes();
+        for (WebElement t: types) {
+            assertThat(type.equals(t.getText())).isTrue();
         }
     }
 

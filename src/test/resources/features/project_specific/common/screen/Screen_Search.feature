@@ -18,8 +18,7 @@ Feature: [BASE][P2] Screen - Check All Alerts/My Active Alerts search screen
     And I select current date to
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I search for dropdown called: "DOMAIN_ID"
-    Then I see value: "CDD" in dropdown list with name: "DOMAIN_ID"
-    And I see value: "CDD - Customer Acceptance" in dropdown list with name: "DOMAIN_ID"
+    Then I see value: "CDD - Customer Acceptance" in dropdown list with name: "DOMAIN_ID"
     When I select values: "CDD - Customer Acceptance|WLM - Sanctions & PEP" from multi-choice list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     Then I see at least: "1" rows in section name: "Matching Alerts"

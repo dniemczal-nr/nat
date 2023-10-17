@@ -629,6 +629,12 @@ public class BackOfficeStepDefs {
         accountsPage.getAccountFromSearchAccountsPageAsVariable(variable);
     }
 
+    @When("^I get \"(\\d*)\" Account Id on Search Accounts Page and store it as variable: \"(.*)\"$")
+    public void iGetAccountIdOnSearchAccountsPageAndStoreItAsVariable(int row, String variable) {
+        accountsPage = AccountsPage.initAccountsPage();
+        accountsPage.getAccountFromSearchAccountsPageAsVariable(row, variable);
+    }
+
     @When("^I select first Account checkbox on Accounts Page$")
     public void iSelectFirstAccountCheckboxOnAccountsPage() {
         accountsPage = AccountsPage.initAccountsPage();
