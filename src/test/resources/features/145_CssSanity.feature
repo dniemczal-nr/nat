@@ -1,4 +1,4 @@
-#mvn clean verify -Dtags="@145" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64 -Dapplication.port=9090 -DisCurrentIterationDelta=true -DcurrentIterationNumber=44
+#mvn clean verify -Dtags="@145" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.139 -Dapplication.port=9090 -DisCurrentIterationDelta=true -DcurrentIterationNumber=44
 
 
 @Css
