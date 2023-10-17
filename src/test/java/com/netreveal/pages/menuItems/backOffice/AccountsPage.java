@@ -87,7 +87,8 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
         waits.waitForElementVisibility(accountIdWithSelect);
         String [] splittedAcc = accountIdWithSelect.getText().split(":");
         String accountNo = splittedAcc[1];
-        scenarioDataContainer.putValue(variable, accountNo);
+        //TO DO - testing solution!
+        utils.putVariable(variable, accountNo);
     }
 
     public void getAccountFromSearchAccountsPageAsVariable(int row, String variable) {

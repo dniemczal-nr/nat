@@ -662,15 +662,15 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param username e.g. username="Test 1"
      * @throws Throwable exception
      */
-    @And("^I reassign case with username: \"([^\"]*)\"$")
-    public void iReassignCase(String username) throws Throwable {
+    @When("^I reassign case with username: \"([^\"]*)\"$")
+    public void iReassignCaseWithUsername(String username) throws Throwable {
         iClickKeyActionButtonWithLabel("Assign");
         genericStep.iEnterValueToTextField(username, "USER_NAME");
         genericStep.iClickButtonWithLabel("Search");
         genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_UserNameResults", "Matching Users");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iClickButtonWithLabel("Save");
-        genericStep.iSeeValueInField(username, "ASSIGNED_TO");
+        genericStep.iSeeValueInField(username, "pairRight fieldspan_AML__AssignedTo");
         genericStep.iWaitForProcessingEnd();
     }
 
