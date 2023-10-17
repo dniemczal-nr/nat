@@ -100,15 +100,15 @@ Feature: [Case][P2] Case Screen Permission
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
     Then I assert that value: "AML - Manual" is selected in dropdown list with name: "DOMAIN_ID"
     And I see following values in dropdown field
-      | VALUE                      | DROPDOWN FIELD NAME |
-      | AML - Employee             | DOMAIN_ID           |
-      | AML - External             | DOMAIN_ID           |
-      | AML - External Employee    | DOMAIN_ID           |
-      | AML - Manual               | DOMAIN_ID           |
-      | AML - Suspicious Activity  | DOMAIN_ID           |
-      | CDD - Employee             | DOMAIN_ID           |
-      | ODD - Employee             | DOMAIN_ID           |
-      | WLM - Employee             | DOMAIN_ID           |
+      | VALUE                     | DROPDOWN FIELD NAME |
+      | AML - Employee            | DOMAIN_ID           |
+      | AML - External            | DOMAIN_ID           |
+      | AML - External Employee   | DOMAIN_ID           |
+      | AML - Manual              | DOMAIN_ID           |
+      | AML - Suspicious Activity | DOMAIN_ID           |
+      | CDD - Employee            | DOMAIN_ID           |
+      | ODD - Employee            | DOMAIN_ID           |
+      | WLM - Employee            | DOMAIN_ID           |
     When I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
     And I enter value: "Test Narrative" to text field: "CASE_NARRATIVE"
     And I select value: "<value>" from dropdown list with name: "ORGANIZATION_UNIT"
@@ -154,65 +154,65 @@ Feature: [Case][P2] Case Screen Permission
     When I log into application by login: "dnbplatmig3215" and password: "Password1"
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
     And I select value: "AML - Employee" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE      | FIELD NAME        |
-      | Denmark PB | ORGANIZATION_UNIT |
-      | Finland PB | ORGANIZATION_UNIT |
-      | Shared     | ORGANIZATION_UNIT |
+    Then I see following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | Denmark PB | ORGANIZATION_UNIT   |
+      | Finland PB | ORGANIZATION_UNIT   |
+      | Shared     | ORGANIZATION_UNIT   |
     When I select value: "AML - External" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE      | FIELD NAME        |
-      | Denmark PB | ORGANIZATION_UNIT |
-      | Shared     | ORGANIZATION_UNIT |
+    Then I see following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | Denmark PB | ORGANIZATION_UNIT   |
+      | Shared     | ORGANIZATION_UNIT   |
     When I select value: "AML - External Employee" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE      | FIELD NAME        |
-      | Denmark PB | ORGANIZATION_UNIT |
-      | Finland PB | ORGANIZATION_UNIT |
-      | Shared     | ORGANIZATION_UNIT |
+    Then I see following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | Denmark PB | ORGANIZATION_UNIT   |
+      | Finland PB | ORGANIZATION_UNIT   |
+      | Shared     | ORGANIZATION_UNIT   |
     When I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE      | FIELD NAME        |
-      | Denmark PB | ORGANIZATION_UNIT |
-      | Shared     | ORGANIZATION_UNIT |
+    Then I see following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | Denmark PB | ORGANIZATION_UNIT   |
+      | Shared     | ORGANIZATION_UNIT   |
     When I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE      | FIELD NAME        |
-      | Denmark PB | ORGANIZATION_UNIT |
-      | Shared     | ORGANIZATION_UNIT |
+    Then I see following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | Denmark PB | ORGANIZATION_UNIT   |
+      | Shared     | ORGANIZATION_UNIT   |
     When I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE      | FIELD NAME        |
-      | Denmark PB | ORGANIZATION_UNIT |
-      | Shared     | ORGANIZATION_UNIT |
+    Then I see following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | Denmark PB | ORGANIZATION_UNIT   |
+      | Shared     | ORGANIZATION_UNIT   |
     When I select value: "CDD - Employee" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE      | FIELD NAME        |
-      | Denmark PB | ORGANIZATION_UNIT |
-      | Finland PB | ORGANIZATION_UNIT |
-      | Shared     | ORGANIZATION_UNIT |
+    Then I see following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | Denmark PB | ORGANIZATION_UNIT   |
+      | Finland PB | ORGANIZATION_UNIT   |
+      | Shared     | ORGANIZATION_UNIT   |
     When I select value: "CDD - ODD" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE      | FIELD NAME        |
-      | Denmark PB | ORGANIZATION_UNIT |
-      | Shared     | ORGANIZATION_UNIT |
+    Then I see following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | Denmark PB | ORGANIZATION_UNIT   |
+      | Shared     | ORGANIZATION_UNIT   |
     When I select value: "ODD - Employee" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE      | FIELD NAME        |
-      | Denmark PB | ORGANIZATION_UNIT |
-      | Finland PB | ORGANIZATION_UNIT |
-      | Shared     | ORGANIZATION_UNIT |
+    Then I see following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | Denmark PB | ORGANIZATION_UNIT   |
+      | Finland PB | ORGANIZATION_UNIT   |
+      | Shared     | ORGANIZATION_UNIT   |
     When I select value: "WLM - Employee" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE      | FIELD NAME        |
-      | Denmark PB | ORGANIZATION_UNIT |
-      | Finland PB | ORGANIZATION_UNIT |
-      | Shared     | ORGANIZATION_UNIT |
+    Then I see following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | Denmark PB | ORGANIZATION_UNIT   |
+      | Finland PB | ORGANIZATION_UNIT   |
+      | Shared     | ORGANIZATION_UNIT   |
     When I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE      | FIELD NAME        |
-      | Denmark PB | ORGANIZATION_UNIT |
-      | Shared     | ORGANIZATION_UNIT |
+    Then I see following values in dropdown field
+      | VALUE      | DROPDOWN FIELD NAME |
+      | Denmark PB | ORGANIZATION_UNIT   |
+      | Shared     | ORGANIZATION_UNIT   |
     When I click button with label: "Cancel"
     And I logout from application
 
