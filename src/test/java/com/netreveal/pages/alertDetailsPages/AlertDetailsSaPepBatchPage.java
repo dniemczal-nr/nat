@@ -63,10 +63,13 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
     @FindBy(xpath = "//table[contains(@id,\"BatchMatchResult\")]//tbody")
     private WebElement allMatchesTable;
 
-    @FindBy(xpath = "//a[contains(@id, \"AuditLogs\")][contains(@id, \"tab\")]")
+    @FindBy(xpath = "//a[contains(@id, \"AuditLog\")][contains(@id, \"tab\")]")
     private WebElement auditLogTab;
 
-    @FindBy(xpath = "//table[contains(@id,\"AuditLogs\")]//tbody")
+    @FindBy(xpath = "//a[contains(@id, \"AuditLog\")]")
+    private WebElement auditLog;
+
+    @FindBy(xpath = "//table[contains(@id,\"AuditLog\")]//tbody")
     private WebElement auditLogTable;
 
     @FindBy(xpath = "//a[contains(@id, \"SubjectAlertDetails\")][contains(@id, \"tab\")]")
@@ -301,5 +304,33 @@ public class AlertDetailsSaPepBatchPage extends AlertDetailsPage<AlertDetailsSaP
         maximizeSection("All Matches Section");
         waits.waitForElementVisibility(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")]"));
         return !driver.findElements(By.xpath("//td[contains(@class, \"MATCH_OUTCOME\")][text()]")).isEmpty();
+    }
+
+    public String getReasonValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Reason')]"))
+                .getText();
+    }
+
+    public String getToStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'ToStatus')]"))
+                .getText();
+    }
+
+    public String getFromStatusValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'FromStatus')]"))
+                .getText();
+    }
+
+    public String getActionValueFromLatestAuditLogEntry() {
+        waits.waitForElementVisibility(auditLogTable);
+        return auditLogTable.findElement(By.xpath("//tr[contains(@id,'row0')]/td[contains(@class,'Action')]"
+                + "[not(contains(@class,'Date'))]")).getText();
+    }
+
+    public void openAuditLog() {
+        waits.waitForElementToBeClickableAndClick(auditLog);
     }
 }

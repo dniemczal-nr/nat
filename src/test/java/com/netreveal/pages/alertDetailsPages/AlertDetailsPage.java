@@ -103,7 +103,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
     @FindBy(xpath = "//span[contains(@id, 'Save_Bottom')]")
     private WebElement outcomeSaveButton;
 
-    @FindBy(xpath = "//a[contains(@id,'Actions_EimInt_v47_1tab')]")
+    @FindBy(xpath = "//a[contains(@id, 'Actions_EimInt_v47_1tab')]")
     private WebElement cssAlertStatus;
 
     @FindBy(xpath = "//label[contains(text(), 'Stay')]")
@@ -198,6 +198,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 alertDetailsPage = AlertDetailsWlmSwiftPage.initAlertDetailsWlmSwiftPage();
                 break;
             case "WLM__BatchAlertDetails_Swift_EimInt_v46":
+            case "NORDWLM__CSSBatchAlertDetails":
                 alertDetailsPage = AlertDetailsWlmSwiftBatchPage.initAlertDetailsWlmSwiftBatchPage();
                 break;
             case "AMLNORD__iAlertDetails_SM_v45":
@@ -211,7 +212,7 @@ public abstract class AlertDetailsPage<T extends AlertDetailsPage<T>> extends Co
                 alertDetailsPage = AlertDetailsSaPepBatchPage.initAlertDetailsSaPepBatchPage();
                 break;
             case "NORDWLM__RTAlertDetails":
-            case "NORDWLM__CSSBatchAlertDetails":
+            //            case "NORDWLM__CSSBatchAlertDetails":
             case "NORDWLM_CSSSelectReasonAndComment_Email":
             case "WLM__SelectReasonAndComment_Edit":
             case "WLM__SelectReasonCommentFlags":

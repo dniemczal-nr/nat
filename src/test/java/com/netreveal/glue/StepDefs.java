@@ -78,6 +78,7 @@ public class StepDefs {
     private AlertDetailsAmlManualPage alertDetailsAmlManualPage;
     private AlertDetailsAmlPage alertDetailsAmlPage;
     private AlertDetailsPage alertDetailsPage;
+    private AlertDetailsSaPepBatchPage alertDetailsSaPepBatchPage;
     private AlertDetailsWlmSepaPage alertDetailsWlmSepaPage;
     private AlertDetailsWlmSwiftPage alertDetailsWlmSwiftPage;
     private AlertingSubjectsPage alertingSubjectsPage;
@@ -722,6 +723,51 @@ public class StepDefs {
         }
     }
 
+    @Then("^I assert that jobs are finished and I am able to see detection in SMBD_detection DB table$")
+    public void iAssertThatJobsAreFinishedAndIAmAbleToSeeDetectionInSmbdDetectionDbTable(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> element : data) {
+            await()
+                    .atMost(1, TimeUnit.MINUTES)
+                    .pollDelay(100, TimeUnit.MILLISECONDS)
+                    .pollInterval(1, TimeUnit.SECONDS)
+                    .until(() -> new Queries()
+                            .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"),
+                                    element.get("DATASOURCE_ID"), element.get("EVENT_TIMESTAMP"),
+                                    element.get("VIEW_ID"), element.get("CHECK_GROUP"),
+                                    element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == 1);
+        }
+    }
+
+    @Then("^I assert that jobs are finished and I am not able to see detection in SMBD_detection DB table$")
+    public void iAssertThatJobsAreFinishedAndIAmNotAbleToSeeDetectionInSmbdDetectionDbTable(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> element : data) {
+            await()
+                    .atMost(5, TimeUnit.MINUTES)
+                    .pollDelay(100, TimeUnit.MILLISECONDS)
+                    .pollInterval(1, TimeUnit.SECONDS)
+                    .until(() -> new Queries()
+                            .getNumberOfDesiredSmbdDetections(element.get("CHECK_NAME"),
+                                    element.get("DATASOURCE_ID"), element.get("EVENT_TIMESTAMP"),
+                                    element.get("VIEW_ID"), element.get("CHECK_GROUP"),
+                                    element.get("CHECK_TIME_PERIOD"), element.get("VALID")) == 0);
+        }
+    }
+
+    @Then("^I assert that I am not able to see any detection in SMBD_detection DB table$")
+    public void iAssertThatIAmNotAbleToSeeAnyDetectionInSmbdDetectionDbTable(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        for (Map<String, String> element : data) {
+            await()
+                    .atMost(5, TimeUnit.MINUTES)
+                    .pollDelay(100, TimeUnit.MILLISECONDS)
+                    .pollInterval(1, TimeUnit.SECONDS)
+                    .until(() -> new Queries()
+                            .getNumberOfCheckNameSmbdDetections(element.get("CHECK_NAME")) == 0);
+        }
+    }
+
     @When("^I search for the customer: \"(.*)\" and I click on the value in Name column to go to EIM: Customer screen$")
     public void iSearchForTheCustomerAndIClickOnTheValueInNameColumnToGoToEimCustomerScreen(String customerID) {
         customersPage = CustomersPage.initCustomersPage();
@@ -776,6 +822,95 @@ public class StepDefs {
             assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).isEqualTo(element.get("Scenario Name"));
             assertThat(alertDetailsAmlPage.getFirstMatchingAccountId())
                     .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Account ID")));
+        }
+    }
+
+    @Then("^I assert that the following detection with reason in Alert Score section on AML Alert Details screen:$")
+    public void iAssertThatTheFollowingDetectionWithReasonInAlertScoreSectionOnAmlAlertDetailsScreen(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+
+        for (Map<String, String> element : data) {
+            alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                    element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                    element.get("Scenario Group"));
+            if (alertDetailsAmlPage.isTableContainingText("No records found")) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+            }
+            if (!element.get("Scenario Name").isEmpty()
+                    && Objects.equals(alertDetailsAmlPage.getFirstMatchingScenarioName(),
+                    element.get("Scenario Name"))) {
+                assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).isEqualTo(element.get("Scenario Name"));
+            } else if (!element.get("Scenario Name").isEmpty()) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+                assertThat(alertDetailsAmlPage.getFirstMatchingScenarioName()).isEqualTo(element.get("Scenario Name"));
+            }
+            if (!element.get("Account ID").isEmpty()
+                    && Objects.equals(alertDetailsAmlPage.getFirstMatchingAccountId(),
+                    alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Account ID")))) {
+                assertThat(alertDetailsAmlPage.getFirstMatchingAccountId())
+                        .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Account ID")));
+            } else if (!element.get("Account ID").isEmpty()) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+                assertThat(alertDetailsAmlPage.getFirstMatchingAccountId())
+                        .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Account ID")));
+            }
+            if (!element.get("Scenario Group").isEmpty()
+                    && Objects.equals(alertDetailsAmlPage.getFirstMatchingScenarioGroup(),
+                    element.get("Scenario Group"))) {
+                assertThat(alertDetailsAmlPage.getFirstMatchingScenarioGroup())
+                        .isEqualTo(element.get("Scenario Group"));
+            } else if (!element.get("Scenario Group").isEmpty()) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+                assertThat(alertDetailsAmlPage.getFirstMatchingScenarioGroup())
+                        .isEqualTo(element.get("Scenario Group"));
+            }
+            if (!element.get("Transaction ID").isEmpty()
+                    && Objects.equals(alertDetailsAmlPage.getFirstMatchingTransactionId(),
+                    alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Transaction ID")))) {
+                assertThat(alertDetailsAmlPage.getFirstMatchingTransactionId())
+                        .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Transaction ID")));
+            } else if (!element.get("Transaction ID").isEmpty()) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+                assertThat(alertDetailsAmlPage.getFirstMatchingTransactionId())
+                        .isEqualTo(alertDetailsAmlPage.getElementWithAttentionToPrefix(element.get("Transaction ID")));
+            }
+            if (!element.get("Reason").isEmpty()
+                    && alertDetailsAmlPage.checkFirstMatchingReason(element.get("Reason"))) {
+                assertThat(alertDetailsAmlPage.checkFirstMatchingReason(element.get("Reason"))).isTrue();
+            } else if (!element.get("Reason").isEmpty()) {
+                alertDetailsAmlPage.returnAndOpenSecondAlert();
+                alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                        element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                        element.get("Scenario Group"));
+                assertThat(alertDetailsAmlPage.checkFirstMatchingReason(element.get("Reason"))).isTrue();
+            }
+        }
+    }
+
+    @Then("^I enter following filtering data on AML Alert Details screen:$")
+    public void iEnterFollowingFilteringDataOnAmlAlertDetailsScreen(DataTable table) {
+        List<Map<String, String>> data = table.asMaps(String.class, String.class);
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        for (Map<String, String> element : data) {
+            alertDetailsAmlPage.alertScoreTabInsertReasonFilterCriteria(
+                    element.get("Scenario Name"), element.get("Account ID"), element.get("Transaction ID"),
+                    element.get("Scenario Group"));
         }
     }
 
@@ -2084,6 +2219,12 @@ public class StepDefs {
         sharedListManagementPage.openTheFirstVisibleConfiguration();
     }
 
+    @When("^I open Currently In Production configuration on Shared Lists Management screen$")
+    public void iOpenCurrentlyInProductionConfigurationOnSharedListsManagementScreen() {
+        sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
+        sharedListManagementPage.openCurrentlyInProductionConfiguration();
+    }
+
     @Then("^I assert that folder \"(.*)\" is visible in Shared Lists section on Shared Lists Management screen$")
     public void iAssertThatFolderIsVisibleInSharedListsSectionOnSharedListsManagementScreen(String folderName) {
         sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
@@ -2108,6 +2249,14 @@ public class StepDefs {
     public void iClickOnLinkCustomerToCaseIconOnCaseDetailsScreen() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.clickLinkCustomerToCaseIcon();
+    }
+
+    @When("^I provide and submit a delta search criteria on EIM Search Subjects screen:$")
+    public void iProvideAndSubmitADeltaSearchCriteriaOnEimSearchSubjectsScreen(DataTable dataTable) {
+        simpleSupport = new SimpleSupport();
+        simpleSupport.setEimDeltaSearchSubjects(dataTable.asMaps(String.class, String.class));
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        eimSearchSubjectsPage.fillSearchForSubject(simpleSupport.getEimSearchSubjects());
     }
 
     @When("^I provide and submit a search criteria on EIM Search Subjects screen:$")
@@ -3286,6 +3435,21 @@ public class StepDefs {
         assertThat(dbChecks).isEmpty();
     }
 
+    @Then("^I execute mass close query for alert type: \"(.*)\" and matched name: \"(.*)\":$")
+    public void iExecuteMassCloseQueryForAlertTypeAndMatchedName(String type, String matchedName) throws Exception {
+        alertDetailsWlmSepaPage = AlertDetailsWlmSepaPage.initAlertDetailsWlmSepaPage();
+        if (type.equals("CSS")) {
+            alertDetailsWlmSepaPage.openTab("Alert Management");
+            ScenarioDataContainer.getInstance().putValue(watchlistId, alertDetailsWlmSepaPage.getWatchlistIdKey());
+            Queries.executeMassCloseLowQualityCss(ScenarioDataContainer.getInstance().getValue(watchlistId),
+                    alertDetailsWlmSepaPage.getCreatedOn(), matchedName);
+        } else if (type.equals("TSS")) {
+            ScenarioDataContainer.getInstance().putValue(watchlistId, alertDetailsWlmSepaPage.getWatchlistId());
+            Queries.executeMassCloseLowQualityTss(alertDetailsWlmSepaPage.getWatchlistId(),
+                    alertDetailsWlmSepaPage.getCreatedOnTss(), matchedName);
+        }
+    }
+
     @When("^I create CFTM checks:$")
     public void iCreateCftmChecks(DataTable dataTable) throws SQLException {
         List<Map<String, String>> maps = dataTable.asMaps(String.class, String.class);
@@ -3621,6 +3785,12 @@ public class StepDefs {
     @Given("^There is an alert with \"(.*)\" ID in the database$")
     public void thereIsAnAlertWithIdInTheDatabase(String alertId) throws SQLException {
         assertThat(new Queries().isAlertWithGivenIdPresent(alertId)).isTrue();
+    }
+
+    @When("^I open last closed alert on Customers page")
+    public void iOpenLastClosedAlertOnCustomersPage() {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.openLastOpenedAlert();
     }
 
     @Then("^I assert that 'About NetReveal' window is displayed and I am able to close it by clicking 'Ok'$")
@@ -6678,6 +6848,22 @@ public class StepDefs {
             assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsWlmSepaPage
                     .getToStatusValueFromLatestAuditLogEntry2());
         }
+    }
+
+    @Then("^I assert that latest entry in the Audit Log contains following data on CSS Batch Alert Details screen:$")
+    public void iAssertThatLatestEntryInTheAuditLogContainsFollowingDataOnCssBatchAlertDetailsScreen(
+            DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        alertDetailsSaPepBatchPage = AlertDetailsSaPepBatchPage.initAlertDetailsSaPepBatchPage();
+        alertDetailsSaPepBatchPage.openAuditLog();
+        assertThat(list.get(0).get("Action")).isEqualTo(alertDetailsSaPepBatchPage
+                .getActionValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("From Status")).isEqualTo(alertDetailsSaPepBatchPage
+                .getFromStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("To Status")).isEqualTo(alertDetailsSaPepBatchPage
+                .getToStatusValueFromLatestAuditLogEntry());
+        assertThat(list.get(0).get("Reason")).isEqualTo(alertDetailsSaPepBatchPage
+                .getReasonValueFromLatestAuditLogEntry());
     }
 
     @Then("^I assert that Audit log contains latest action, before and after statuses on Alert Details Page:$")

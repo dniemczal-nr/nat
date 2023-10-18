@@ -370,7 +370,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
             maximiseButton.click();
         }
         waits.waitForElementVisibility(By.className("popupImg"));
-        allMatchesTable.findElements(By.className("popupImg")).get(0).click();
+        allMatchesTable.findElements(By.className("popupImg")).get(1).click();
         waits.waitForElementVisibility(screenPopupContainer);
     }
 
@@ -385,7 +385,7 @@ public class AlertDetailsWlmSwiftPage extends AlertDetailsPage<AlertDetailsWlmSw
         waits.waitForElementVisibility(screenPopupContainer);
         List<Map<String, String>> popupTableAsMaps = utils.getMapsFromTable(
                 screenPopupContainer.findElement(By.xpath(".//table//tbody")),
-                screenPopupContainer.findElement(By.xpath(".//table//tr[contains(@id, 'Header')]")));
+                screenPopupContainer.findElement(By.xpath(".//table//tr")));
         return utils.getCommonRowsFromTwoMapLists(popupTableAsMaps, expected);
     }
 

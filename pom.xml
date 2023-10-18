@@ -8,8 +8,8 @@
     <name>BEAST</name>
     <description>NetReveal BEAST</description>
     <scm>
-        <connection>ssh://git@10.37.0.35:7999/testautoai/bae-sbe.git</connection>
-        <developerConnection>ssh://git@10.37.0.35:7999/testautoai/beast.git</developerConnection>
+        <connection>ssh://git@netreveal-bitbucket.valiantys.net:7999/testautoai/beast.git</connection>
+        <developerConnection>ssh://git@netreveal-bitbucket.valiantys.net:7999/testautoai/beast.git</developerConnection>
         <tag>HEAD</tag>
         <url>https://engineering/bitbucket/scm/testautoai/beast.git</url>
     </scm>

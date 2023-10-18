@@ -20,6 +20,9 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
     @FindBy(xpath = "//input[@name='ALERT_IDENTIFIER']")
     private WebElement alertId;
 
+    @FindBy(xpath = "//input[@name='STATUS_RESOURCE_KEY']/parent::span")
+    private WebElement alertStatus;
+
     @FindBy(xpath = "//div[contains(@id, 'outerSection') and contains(@id, 'KeyActions_Sepa')]"
             + "[not(contains(@id, 'Sepa_1'))]")
     private WebElement primaryKeyActionsSection;
@@ -32,6 +35,21 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @FindBy(xpath = "//span[contains(@class, 'Complete')]")
     private WebElement completeSwiftMessage;
+
+    @FindBy(xpath = "//tr//td[contains(@class, 'ROW_KEY')]/a")
+    private WebElement watchlistEntryIdKey;
+
+    @FindBy(xpath = "//tr//td[contains(@class, 'ROW_ID')]/a")
+    private WebElement watchlistEntryId;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_WLMCSS_Alert_CreatedOn_v47_1 ')]")
+    private WebElement createdOn;
+
+    @FindBy(xpath = "//span[contains(@class, 'pairRight fieldspan_WLMCSS_Alert_CreatedOn_v47_1 ')]/input")
+    private WebElement createdOnInput;
+
+    @FindBy(xpath = "//span[contains(@class, 'fieldspan_WLM_AlertDetails_CreatedOn')]")
+    private WebElement createdOnTss;
 
     @FindBy(xpath = "//a[contains(@id, 'CreateTaskButton')]")
     private WebElement createNewTaskButton;
@@ -127,6 +145,24 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
                 .stream().map(WebElement::getText).collect(Collectors.toList());
     }
 
+    public String getWatchlistId() {
+        waits.waitForElementVisibility(watchlistEntryId);
+        return watchlistEntryId.getText();
+    }
+
+    public String getWatchlistIdKey() {
+        waits.waitForElementVisibility(watchlistEntryIdKey);
+        return watchlistEntryIdKey.getText();
+    }
+
+    public String getCreatedOn() {
+        return createdOn.getText();
+    }
+
+    public String getCreatedOnTss() {
+        return createdOnTss.getText();
+    }
+
     public List<String> getListOfPrimaryKeyActions() {
         By xpath = By.xpath("(//div[contains(@class, 'collapsibleButtons full')])[1]");
         Actions action = new Actions(driver);
@@ -211,7 +247,8 @@ public class AlertDetailsWlmSepaPage extends AlertDetailsPage<AlertDetailsWlmSep
 
     @Override
     public String getAlertsStatus() {
-        return null;
+        openTab("Alert Details");
+        return alertStatus.getText();
     }
 
     @Override

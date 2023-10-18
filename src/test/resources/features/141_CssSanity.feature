@@ -1,22 +1,22 @@
-#mvn clean verify -Dtags="@145" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.139 -Dapplication.port=9090 -DisCurrentIterationDelta=true -DcurrentIterationNumber=44
+#mvn clean verify -Dtags="@141" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true -Dapplication.hostname=10.222.21.64 -Dapplication.port=9090 -DisCurrentIterationDelta=true -DcurrentIterationNumber=44
 
 
 @Css
 @CssUser
 @CssSanity
-@145
+@141
 @Sanity
-@Sanity145
+@Sanity141
 @EBE000320-7071
 @EbBE00320-7073
 @Batch
 
-Feature: 145 CSS Workflow Sanity actions
+Feature: 141 CSS Workflow Sanity actions
 
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: 145 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2
+  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 1 to level 2
 
     When I log into NetReveal as "admin"
     And I am on Main Menu
@@ -54,7 +54,7 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL1User
     @Sanity
-    @Sanity145
+    @Sanity141
     @EBE000320-7071
     @EbBE00320-7073
     @Batch
@@ -67,12 +67,12 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL2User
     @Sanity
-    @Sanity145-1
+    @Sanity141-1
     @EBE000320-7071
     @EBE00320-7073
     @Batch
 
-  Scenario Outline: 145 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3
+  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 2 to level 3
 
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -104,7 +104,7 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL2User
     @Sanity
-    @Sanity145-1
+    @Sanity141-1
     @EBE000320-7071
     @EbBE00320-7073
     @Batch
@@ -117,12 +117,12 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL3User
     @Sanity
-    @Sanity145-2
+    @Sanity141-2
     @EBE000320-7071
     @EbBE00320-7073
     @Batch
 
-  Scenario Outline: 145 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3
+  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the <Key action> action on level 3
 
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -156,7 +156,7 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL3User
     @Sanity
-    @Sanity145-2
+    @Sanity141-2
     @EBE000320-7071
     @EbBE00320-7073
     @Batch
@@ -202,12 +202,12 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL1KycUser
     @Sanity
-    @Sanity145-3
+    @Sanity141-3
     @EBE000320-7071
     @EbBE00320-7073
     @Batch
 
-  Scenario Outline: 145 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 1 to level 2
+  Scenario Outline: 141 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 1 to level 2
 
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -239,7 +239,7 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL1KycUser
     @Sanity
-    @Sanity145-3
+    @Sanity141-3
     @EBE000320-7071
     @EbBE00320-7073
     @Batch
@@ -255,12 +255,12 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL2KycUser
     @Sanity
-    @Sanity145-4
+    @Sanity141-4
     @EBE000320-7071
     @EBE00320-7073
     @Batch
 
-  Scenario Outline: 145 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 2 to level 3
+  Scenario Outline: 141 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 2 to level 3
 
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -292,7 +292,7 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL2KycUser
     @Sanity
-    @Sanity145-4
+    @Sanity141-4
     @EBE000320-7071
     @EbBE00320-7073
     @Batch
@@ -308,12 +308,12 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL3KycUser
     @Sanity
-    @Sanity145-5
+    @Sanity141-5
     @EBE000320-7071
     @EbBE00320-7073
     @Batch
 
-  Scenario Outline: 145 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user
+  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user
 
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -345,7 +345,7 @@ Feature: 145 CSS Workflow Sanity actions
     @CssL3KycUser
     @CssSanity
     @Sanity
-    @Sanity145-5
+    @Sanity141-5
     @EBE000320-7071
     @EbBE00320-7073
     @Batch
@@ -361,12 +361,12 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL1KycUser
     @Sanity
-    @Sanity145-6
+    @Sanity141-6
     @EBE000320-7071
     @EbBE00320-7073
     @RealTime
 
-  Scenario Outline: 145 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 1 to level 2
+  Scenario Outline: 141 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 1 to level 2
 
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -398,7 +398,7 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL1KycUser
     @Sanity
-    @Sanity145-6
+    @Sanity141-6
     @EBE000320-7071
     @EbBE00320-7073
     @RealTime
@@ -413,12 +413,12 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL2KycUser
     @Sanity
-    @Sanity145-7
+    @Sanity141-7
     @EBE000320-7071
     @EBE00320-7073
     @RealTime
 
-  Scenario Outline: 145 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 2 to level 3
+  Scenario Outline: 141 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 2 to level 3
 
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -450,7 +450,7 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL2KycUser
     @Sanity
-    @Sanity145-7
+    @Sanity141-7
     @EBE000320-7071
     @EBE00320-7073
     @RealTime
@@ -465,12 +465,12 @@ Feature: 145 CSS Workflow Sanity actions
     @CssSanity
     @CssL3KycUser
     @Sanity
-    @Sanity145-8
+    @Sanity141-8
     @EBE000320-7071
     @EbBE00320-7073
     @RealTime
 
-  Scenario Outline: 145 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user
+  Scenario Outline: 141 Verify that a CSS user with the <User Role> role can perform the Escalate action on level 3 for Kyc user
 
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
@@ -502,7 +502,7 @@ Feature: 145 CSS Workflow Sanity actions
     @CssL3KycUser
     @CssSanity
     @Sanity
-    @Sanity145-8
+    @Sanity141-8
     @EBE000320-7071
     @EbBE00320-7073
     @RealTime

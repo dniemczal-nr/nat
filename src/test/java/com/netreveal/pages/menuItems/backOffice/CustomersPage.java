@@ -19,8 +19,11 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//td[contains(@class,\"CUSTOMER_NAME\")][1]/a")
     private WebElement firstMatchingCustomerName;
 
-    @FindBy(xpath = "//td[contains(@class,\"ALERT_IDENTIFIER\")][1]/a")
+    @FindBy(xpath = "(//td[contains(@class,\"ALERT_IDENTIFIER\")][1]/a)[1]")
     private WebElement firstMatchingAlertIdentifier;
+
+    @FindBy(xpath = "(//td[contains(@class,\"ALERT_IDENTIFIER\")][1]/a)[2]")
+    private WebElement secondMatchingAlertIdentifier;
 
     @FindBy(id = "Search_spanicon")
     private WebElement searchButton;
@@ -45,6 +48,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tbody")
     private WebElement disclosuresTableBody;
+
+    @FindBy(xpath = "(//span[contains(@class, 'TopLevel')]/a[contains(@id, 'EIM_Toolbar_Item_GoToAlertDetails')])[1]")
+    private WebElement lastOpenedAlert;
 
     @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tr[contains(@id, 'Header')]")
     private WebElement disclosuresTableHead;
@@ -77,8 +83,16 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         waits.waitForElementToBeClickableAndClick(alertsTab);
     }
 
+    public void openLastOpenedAlert() {
+        waits.waitForElementToBeClickableAndClick(lastOpenedAlert);
+    }
+
     public void clickOnTheFirstAlert() {
         waits.waitForElementToBeClickableAndClick(firstMatchingAlertIdentifier);
+    }
+
+    public void clickOnTheSecondAlert() {
+        waits.waitForElementToBeClickableAndClick(secondMatchingAlertIdentifier);
     }
 
     public void alertTabInsertFilterCriteria(String description) {
