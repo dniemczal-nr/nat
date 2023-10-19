@@ -19,7 +19,7 @@ Feature: AML - 004 - Alert - Assign an Alert
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
       | Type/Sub-Type   | AML - Suspicious Activity |
-      | Alert ID        | A202211251007             |
+
     And I assign first not locked Alert using first Related Cases hyperlink on Alert Details Page
     And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Triage" on Alert Details Page

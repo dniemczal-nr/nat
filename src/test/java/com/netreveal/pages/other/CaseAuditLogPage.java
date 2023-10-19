@@ -49,13 +49,13 @@ public class CaseAuditLogPage extends CommonNetRevealPage<CaseAuditLogPage> {
                     "(//td[contains(@class, 'PERFORMED_BY')])[" + i + "]")).getText());
 
             map.put("From Status", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'FROM_STATUS_RESOURCE')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'FROM_STATUS')])[" + i + "]")).getText());
 
             map.put("To Status", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'TO_STATUS_RESOURCE')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'TO_STATUS')])[" + i + "]")).getText());
 
             map.put("Reason", driver.findElement(By.xpath(
-                    "(//td[contains(@class, 'REASON_RESOURCE')])[" + i + "]")).getText());
+                    "(//td[contains(@class, 'REASON')])[" + i + "]")).getText());
 
             listOfMaps.add(map);
         }

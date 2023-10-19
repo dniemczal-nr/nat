@@ -22,7 +22,7 @@ Feature: WLM - TF - 020 - Alert - Assign
       | Type/Sub-Type   | Transaction Filtering |
       | Active/Inactive | Active                |
       | Status          | New                   |
-    And I assign first not locked Alert to me (using hyperlink) on Alert Details Page
+    And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     And I make sure that Alert Details information are visible on SL Alert Details Page
     Then I assert that Alert is assigned to user "System User" on SL Alert Details Page
 
