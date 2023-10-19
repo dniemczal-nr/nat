@@ -222,6 +222,9 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
     @FindBy(xpath = "(//td[contains(@class,'SELECT_CUSTOMER')]/a)[1]")
     private WebElement firstAvailableToSelectCustomer;
 
+    @FindBy(xpath = "(//td[contains(@class,'CUSTOMER_SOURCE')])[1]")
+    private WebElement firstAvailableToSelectCustomerCddKyb;
+
     @FindBy(xpath = "//span[contains(@id,'LinkAccToAlert')]/img")
     private WebElement linkAccountToAlertArrow;
 
@@ -1352,6 +1355,11 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         String firstCustomerName = firstAvailableToSelectCustomer.getText();
         String customerName = firstCustomerName.substring(7);
         scenarioDataContainer.putValue("customerName", customerName);
+    }
+
+    public void getFirstAvailableCustomerNameCddKyb() {
+        String firstCustomerName = firstAvailableToSelectCustomerCddKyb.getText();
+        scenarioDataContainer.putValue("customerName", firstCustomerName);
     }
 
     public void getSelectedValuesOfAlert() {
