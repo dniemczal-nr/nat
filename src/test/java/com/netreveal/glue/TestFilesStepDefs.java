@@ -82,12 +82,38 @@ public class TestFilesStepDefs {
         utils.putVariable("newTestFileName", newFileName);
     }
 
+    @When("I copy file {string} with EntityType {}, name it using stored endofday date and remember it")
+    public void iCopyEntityTypeFileNameItUsingStoredEndofdayDateAndRememberIt(String fileName, EntityType entityType) {
+        String newFileName = fileName.replace("YYYYMMDD", utils.getVariable("endofday"));
+        testDataHandler.copyFile(entityType, fileName, newFileName);
+        utils.putVariable("newTestFileName", newFileName);
+    }
+
     @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
     public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedCustomersFile() {
         String rememberedName = utils.getVariable("newTestFileName");
         testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
                 rememberedName, "RunTimestamp", utils.getVariable("endofday")
                         + "111111");
+    }
+
+    @When("I create related random CUSTOMER-ACCOUNT-TRANSACTION identifiers referring to TRANSACTION file {string} "
+            + " and store them")
+    public void iCreateRelatedRandomCustomerAccountTransactionIdentifiersAndStoreThem(String transactionFileName) {
+        int numberOfRowsInReferenceFile = testDataHandler.readLocalFileAndGetNotEmptyRows(transactionFileName).size();
+        LinkedHashMap<String, String> customerAccountPairs
+                = testDataHandler.createCustomerAccountRandomPairs(numberOfRowsInReferenceFile);
+        LinkedHashMap<String, Map.Entry<String, String>> relatedCustomerAccountTransactionIds
+                = testDataHandler.createRandomTransactionIdsForCustomerAccountPairs(customerAccountPairs);
+        scenarioDataContainer.putListOfEntries(relatedCustomerAccountTransactionIds);
+    }
+
+    @When("I change all {string} column values to random using stored endofday in remembered EntityType {} file")
+    public void iChangeAllColumnValuesToRandomUsingStoredEndofdayInRememberedEntityTypeFile(
+            String columnNameFromFileSpec, EntityType entityType) {
+//        List<String> newIdsList = scenarioDataContainer.putListOfEntries();
+//        testDataHandler.copyTestFileChangingAllIdsToThoseInList(
+//                entityType, rememberedName, rememberedName, columnNameFromFileSpec, new List<String>);
     }
 
     @When("I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process")
@@ -212,11 +238,11 @@ public class TestFilesStepDefs {
         utils.putVariable("newTestFileName", outputFileName);
         testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType,
                 entityType.getDefaultTestFileName(),
-                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
-                        .generateRandomCustomerId(), "");
+                outputFileName, entityType.getDefaultTestFileIdName(),
+                entityType.getRandomEntityTypeId(), "");
         testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType, outputFileName,
-                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
-                        .generateRandomCustomerId(), "");
+                outputFileName, entityType.getDefaultTestFileIdName(),
+                entityType.getRandomEntityTypeId(), "");
     }
 
     @When("I search for an Alert related with stored {string} value in {int} attempts")
@@ -277,8 +303,15 @@ public class TestFilesStepDefs {
     }
 
     @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")
-    public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
+    public void iReadDateFromEndofdayFileOnBatchServerForOrgunitCode(String orgUnitCode) {
         String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
+        utils.putVariable("endofday", endOfday);
+    }
+
+    @When("I read and store date from endofday file from BATCH server")
+    public void iReadDateFromEndofdayFileOnBatchServer() {
+        String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
         utils.putVariable("endofday", endOfday);
     }
@@ -303,6 +336,16 @@ public class TestFilesStepDefs {
                 + fileName;
         List<String> contentList = testDataHandler.readLocalFileAndGetNotEmptyRows(sourceFileLocalPath);
         scenarioDataContainer.putList("rememberedList", contentList);
+    }
+
+    @Given("I assert that file {string} with EntityType {} has as many not empty rows as file {string} "
+            + "with EntityType {}")
+    public void iAssertThatFileWithEntityTypeHasTheSameAmountOfNotEmptyRowsAsFileWithEntityType(
+            String fileName1, EntityType entityType1, String fileName2, EntityType entityType2) {
+        String path1 = entityType1.getFileLocalPath(fileName1);
+        String path2 = entityType2.getFileLocalPath(fileName2);
+        assertWithMessage("Files do not have equal number of rows.")
+                .that(testDataHandler.doFilesHaveTheSameAmountOfNotEmptyRows(path1, path2)).isTrue();
     }
 
     @Then("I remove new created EntityType {} test file")

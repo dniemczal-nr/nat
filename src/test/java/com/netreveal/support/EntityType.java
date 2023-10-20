@@ -2,14 +2,19 @@ package com.netreveal.support;
 
 import com.util.Config;
 
+import java.io.File;
+
 public enum EntityType {
-    TRANSACTION(Config.getTransactionTestFilesPath(), "TRANSACTIONS_00000000.txt",
+    TRANSACTION(Config.getTransactionTestFilesPath(), "TRANSACTIONS_YYYYMMDD.txt",
             Config.getTransactionTestFilesPath() + "/filespec_TRANSACTIONS.xml", ""),
-    ACCOUNT("", "", "", ""),
+    ACCOUNT("", "ACCOUNTS_YYYYMMDD.txt",
+            Config.getAccountTestFilesPath() + "/filespec_ACCOUNTS.xml", ""),
     CARD("", "", "", ""),
     DOCUMENT("", "", "", ""),
-    CUSTOMER(Config.getCustomerTestFilesPath(), "DEFAULT_CUSTOMERS_00000000.txt",
-            Config.getCustomerTestFilesPath() + "/filespec_CUSTOMERS.xml", "CustomerSourceUniqueId");
+    CUSTOMER(Config.getCustomerTestFilesPath(), "CUSTOMERS_YYYYMMDD.txt",
+            Config.getCustomerTestFilesPath() + "/filespec_CUSTOMERS.xml", "CustomerSourceUniqueId"),
+    CUSTOMER_ACCOUNT_LINKS("", "CUSTOMER_ACCOUNT_LINK_YYYYMMDD",
+            Config.getCustomerAccountLinkTestFilesPath() + "/filespec_CUSTOMER_ACCOUNT_LINK.xml", "");
 
     private String defaultTestFilesPath;
     private String defaultTestFileName;
@@ -38,5 +43,37 @@ public enum EntityType {
         this.defaultTestFileName = defaultTestFileName;
         this.specFilePath = specFilePath;
         this.defaultTestFileIdName = defaultTestFileIdName;
+    }
+
+    public String getRandomEntityTypeId() {
+        switch (this) {
+            case CUSTOMER:
+                return generateRandomCustomerId();
+            case TRANSACTION:
+                return generateRandomTransactionId();
+            case ACCOUNT:
+                return generateRandomAccountId();
+            default:
+                return null;
+        }
+    }
+
+    public String getFileLocalPath(String fileName) {
+        return this.defaultTestFilesPath + File.separator + fileName;
+    }
+
+    private String generateRandomCustomerId() {
+        int random = (int) (Math.random() * 1000000 + 1);
+        return "CUSTEST-" + random;
+    }
+
+    private String generateRandomAccountId() {
+        int random = (int) (Math.random() * 1000000 + 1);
+        return "ACCTEST-" + random;
+    }
+
+    private String generateRandomTransactionId() {
+        int random = (int) (Math.random() * 1000000 + 1);
+        return "TRATEST-" + random;
     }
 }

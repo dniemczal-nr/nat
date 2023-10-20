@@ -189,6 +189,49 @@ public class TestDataHandler {
         createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
     }
 
+    public void copyTestFileChangingAllIdsToThoseInList(EntityType entityType, String sourceFileName,
+                                                        String outputFileName, String idColumnName,
+                                                        List<String> newIdsList) {
+        StringBuilder newFileContent = new StringBuilder();
+        int rowNo = 0;
+        LinkedHashMap<String, String> currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+        while (currentRowMap != null) {
+            newFileContent.append(getSingleRowFromTestFileWithChangedColumnValue(currentRowMap, idColumnName,
+                    newIdsList.get(rowNo)));
+            rowNo++;
+            currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+            if (currentRowMap != null) {
+                newFileContent.append("\n");
+            }
+        }
+        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+    }
+
+    public LinkedHashMap<String, String> createCustomerAccountRandomPairs(int numberOfPairs) {
+        LinkedHashMap<String, String> mapToReturn = new LinkedHashMap<>();
+        while (numberOfPairs > 0) {
+            mapToReturn.put(EntityType.CUSTOMER.getRandomEntityTypeId(), EntityType.ACCOUNT.getRandomEntityTypeId());
+            numberOfPairs--;
+        }
+        return mapToReturn;
+    }
+
+    public LinkedHashMap<String, Map.Entry<String, String>> createRandomTransactionIdsForCustomerAccountPairs(
+            LinkedHashMap<String, String> customerAccountPairs) {
+        LinkedHashMap<String, Map.Entry<String, String>> mapToReturn = new LinkedHashMap<>();
+        for (Map.Entry<String, String> customerAccountPair : customerAccountPairs.entrySet()) {
+            mapToReturn.put(EntityType.TRANSACTION.getRandomEntityTypeId(), customerAccountPair);
+        }
+        return mapToReturn;
+    }
+
+    public boolean doFilesHaveTheSameAmountOfNotEmptyRows(String file1LocalPath, String file2LocalPath) {
+        List<String> file1RowList = readLocalFileAndGetNotEmptyRows(file1LocalPath);
+        List<String> file2RowList = readLocalFileAndGetNotEmptyRows(file2LocalPath);
+
+        return file1RowList.size() == file2RowList.size();
+    }
+
     public void copyTestFileReplacingCharsetInValueOfSpecifiedColumn(EntityType entityType, String sourceFileName,
                                                                      String outputFileName, String columnName,
                                                                      String valueToBeReplaced, String newValue) {
@@ -247,7 +290,7 @@ public class TestDataHandler {
             System.out.println(fullInputPath + " RENAMED TO: " + fullOutputPath);
         }
     }
-    
+
     public void copyFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
         String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName;
@@ -268,11 +311,6 @@ public class TestDataHandler {
         } catch (IOException ex) {
             throw new RuntimeException(ex.getMessage());
         }
-    }
-
-    public String generateRandomCustomerId() {
-        int random = (int) (Math.random() * 1000000 + 1);
-        return "CUSTEST-" + random;
     }
 
     public String getNewTestFileName(EntityType entityType, String newDate) {

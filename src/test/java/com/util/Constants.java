@@ -56,7 +56,7 @@ public class Constants {
     public static final String sBatchServerPort2 = "batchServerPort2";
     public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/batchwatch/"
             + "Subject@GSV";
-    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_ST_BATCH_1/data/acquisition";
+    public static final String sAcquisitionFolderOnBatchServerPath = "/opt/NetReveal_BATCH_1/data/acquisition";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
@@ -65,6 +65,9 @@ public class Constants {
     public static final String sTestDataAcquisitionFolderPath = "./testFiles/watchlist/testDataAcquisition";
     public static final String sTransactTestFilesPath = sTestDataAcquisitionFolderPath + "/TRANSACTIONS";
     public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath + "/CUSTOMERS";
+    public static final String sAccountTestFilesPath = sTestDataAcquisitionFolderPath + "/ACCOUNTS";
+    public static final String sCustomerAccountLinkTestFilesPath = sTestDataAcquisitionFolderPath
+            + "/CUSTOMER_ACCOUNT_LINKS";
     public static final String sBatchwatchCustomerTestFilesPath = sTestDataAcquisitionFolderPath
             + "/batchwatch/CUSTOMERS";
     public static final String sGroupsTestFilesFolderPath = "./testFiles/groups";

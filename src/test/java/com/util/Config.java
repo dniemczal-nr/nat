@@ -96,11 +96,16 @@ public class Config {
     }
 
     public static String getTransactionTestFilesPath() {
-        return sTransactTestFilesPath;
+        return sTransactTestFilesPath + File.separator + appTestEnvironment;
     }
-
     public static String getCustomerTestFilesPath() {
         return sCustomerTestFilesPath + File.separator + appTestEnvironment;
+    }
+    public static String getAccountTestFilesPath() {
+        return sAccountTestFilesPath + File.separator + appTestEnvironment;
+    }
+    public static String getCustomerAccountLinkTestFilesPath() {
+        return sCustomerAccountLinkTestFilesPath + File.separator + appTestEnvironment;
     }
 
     public static String getBatchwatchCustomerTestFilesPath() {
