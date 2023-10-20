@@ -100,10 +100,10 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             SimpleDateFormat outputDateFormat =  new SimpleDateFormat("yyyy-MM-dd");
             Date date = inputDateFormat.parse(scenarioDataContainer.getValue("sourceDate"));
             String inputString = scenarioDataContainer.getValue("adminUrl");
-            String last8Chars = inputString.substring(inputString.length() - 7);
+            String last7Chars = inputString.substring(inputString.length() - 7);
 
             assertThat(orbisId.get(0).equals(scenarioDataContainer.getValue("orbisId"))).isTrue();
-            assertThat(kypAdminUrl.get(0).equals(last8Chars)).isTrue();
+            assertThat(kypAdminUrl.get(0).equals(last7Chars)).isTrue();
             assertThat(bvdSearchResult.get(0).equals(scenarioDataContainer.getValue("searchResult"))).isTrue();
             assertThat(brResult.get(0).equals(scenarioDataContainer.getValue("businessEntityReviewResult"))).isTrue();
             assertThat(bvdSource.get(0).equals(scenarioDataContainer.getValue("source"))).isTrue();
