@@ -64,6 +64,12 @@ public class BackOfficeStepDefs {
         customersPage.accessFirstAvailableCustomer();
     }
 
+    @When("^I make sure that supplementary view is set to \"(.*)\" on Customers Page$")
+    public void iMakeSureThatSupplementaryViewIsSetToOnCustomersPage(String view) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.supplementaryAttrViewIsSet(view);
+    }
+
     @When("^I assure that in Open AML Alerts Tab has at least one record on Customer Page$")
     public void iAssureThatInOpenAMLAlertsTabHasAtLeastOneRecordOnCustomerPage() {
         customersPage = CustomersPage.initCustomersPage();
