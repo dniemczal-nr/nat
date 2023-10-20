@@ -189,14 +189,14 @@ public class TestDataHandler {
         createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
     }
 
-    public void copyTestFileChangingAllIdsToThoseInList(EntityType entityType, String sourceFileName,
-                                                        String outputFileName, String idColumnName,
+    public void copyTestFileChangingColumnValuesToThoseInList(EntityType entityType, String sourceFileName,
+                                                        String outputFileName, String columnName,
                                                         List<String> newIdsList) {
         StringBuilder newFileContent = new StringBuilder();
         int rowNo = 0;
         LinkedHashMap<String, String> currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
         while (currentRowMap != null) {
-            newFileContent.append(getSingleRowFromTestFileWithChangedColumnValue(currentRowMap, idColumnName,
+            newFileContent.append(getSingleRowFromTestFileWithChangedColumnValue(currentRowMap, columnName,
                     newIdsList.get(rowNo)));
             rowNo++;
             currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);

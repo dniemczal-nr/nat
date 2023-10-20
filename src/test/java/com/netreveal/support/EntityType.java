@@ -13,7 +13,7 @@ public enum EntityType {
     DOCUMENT("", "", "", ""),
     CUSTOMER(Config.getCustomerTestFilesPath(), "CUSTOMERS_YYYYMMDD.txt",
             Config.getCustomerTestFilesPath() + "/filespec_CUSTOMERS.xml", "CustomerSourceUniqueId"),
-    CUSTOMER_ACCOUNT_LINKS("", "CUSTOMER_ACCOUNT_LINK_YYYYMMDD",
+    CUSTOMER_ACCOUNT_LINK("", "CUSTOMER_ACCOUNT_LINK_YYYYMMDD",
             Config.getCustomerAccountLinkTestFilesPath() + "/filespec_CUSTOMER_ACCOUNT_LINK.xml", "");
 
     private String defaultTestFilesPath;
@@ -56,6 +56,10 @@ public enum EntityType {
             default:
                 return null;
         }
+    }
+
+    public String getGenericFileDescription() {
+        return this.name().toLowerCase() + "FileName";
     }
 
     public String getFileLocalPath(String fileName) {
