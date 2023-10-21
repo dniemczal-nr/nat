@@ -179,8 +179,8 @@ public class AlertStepDefs {
         alertDetailsManualPage.goToAlertManagementTab();
     }
 
-    @When("I assign first not locked Alert to me \\(using hyperlink) on Alert Details Page")
-    public void iAssignFirstNotLockedAlertToMeUsingHyperlinkOnAlertDetailsPage() {
+    @When("I assign first not locked Alert to me \\(using hyperlink) on All Alerts Page")
+    public void iAssignFirstNotLockedAlertToMeUsingHyperlinkOnAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.assignFirstNotLockedAlertToMeUsingHyperlink();
     }
