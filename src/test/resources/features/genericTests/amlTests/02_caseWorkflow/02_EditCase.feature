@@ -53,7 +53,7 @@ Feature: AML - Permissions - 02 - Case - Edit Case
     Then I assert that following keys and values are present in audit log entries on Case Audit Log page:
       | Comment      | Update Case Details |
       | Performed By | System User         |
-      | Action       | Update Case Details |
+      | Action       | Edit Case           |
       | From Status  | Under Investigation |
       | To Status    | Under Investigation |
       | Reason       | Update Required     |
