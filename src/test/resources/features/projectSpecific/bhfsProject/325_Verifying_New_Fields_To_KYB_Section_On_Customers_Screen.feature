@@ -35,7 +35,6 @@ Scenario Outline: Check if KYC Alert Screen are accessible and is properly propa
       | admin |
 
 @BHFS-4004
-  @WIP
   Scenario Outline: Check if KYC Alerts Screens are accessible
     When I log into NetReveal as "<user>"
     And I am on Main Menu
