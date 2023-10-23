@@ -69,8 +69,6 @@ Scenario Outline: Check if KYC Alert Screen are accessible and is properly propa
     And I select the first available Customer on Customers Page
     Then I see text: "Retail" in section: ""
 
-
-
     Examples:
       | user  |
       | admin |
