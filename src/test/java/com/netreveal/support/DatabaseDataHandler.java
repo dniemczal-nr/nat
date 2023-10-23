@@ -4,9 +4,13 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import static com.google.common.truth.Truth.assertThat;
 
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
 
@@ -65,6 +69,50 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             alertList.add(new Alert(alertIdList.get(i), statusesList.get(i), numberOfMatchesList.get(i)));
         }
         scenarioDataContainer.putAlerts(alertList);
+    }
+
+    public boolean checkKYBFieldsCustomers() throws ParseException {
+        netRevealDatabase.loadQueryResultSet("SELECT "
+                + "ORBIS_ID,"
+                + "KYP_ADMIN_URL,"
+                + "BVD_SEARCH_RESULT,"
+                + "BR_RESULT,"
+                + "BVD_SOURCE,"
+                + "BVD_SOURCE_DATE "
+                + "FROM"
+                + " BHFS_CUSTOMERS_EXT "
+                +  "WHERE CUSTOMER_ID = '" + scenarioDataContainer.getValue("customerId") + "'");
+
+        ArrayList<String> orbisId = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "ORBIS_ID");
+        ArrayList<String> kypAdminUrl = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "KYP_ADMIN_URL");
+        ArrayList<String> bvdSearchResult = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "BVD_SEARCH_RESULT");
+        ArrayList<String> brResult = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "BR_RESULT");
+        ArrayList<String> bvdSource = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "BVD_SOURCE");
+        ArrayList<String> bvdSourceDate = netRevealDatabase.getSingleColumnValuesFromResultSet(
+                "BVD_SOURCE_DATE");
+        if (orbisId.get(0) != null) {
+            SimpleDateFormat inputDateFormat =  new SimpleDateFormat("dd/MM/yyyy, HH:mm:ss");
+            SimpleDateFormat outputDateFormat =  new SimpleDateFormat("yyyy-MM-dd");
+            Date date = inputDateFormat.parse(scenarioDataContainer.getValue("sourceDate"));
+            String inputString = scenarioDataContainer.getValue("adminUrl");
+            String last7Chars = inputString.substring(inputString.length() - 7);
+
+            assertThat(orbisId.get(0).equals(scenarioDataContainer.getValue("orbisId"))).isTrue();
+            assertThat(kypAdminUrl.get(0).equals(last7Chars)).isTrue();
+            assertThat(bvdSearchResult.get(0).equals(scenarioDataContainer.getValue("searchResult"))).isTrue();
+            assertThat(brResult.get(0).equals(scenarioDataContainer.getValue("businessEntityReviewResult"))).isTrue();
+            assertThat(bvdSource.get(0).equals(scenarioDataContainer.getValue("source"))).isTrue();
+            assertThat(bvdSourceDate.get(0).equals(outputDateFormat.format(date))).isTrue();
+            return true;
+        } else {
+
+            return false;
+        }
     }
 
     public void getAndStoreWlmAlertIdThatMeetsConditions(List<Map<String, String>> listOfFieldMaps) {

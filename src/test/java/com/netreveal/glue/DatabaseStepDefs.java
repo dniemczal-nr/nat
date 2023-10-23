@@ -6,6 +6,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.text.ParseException;
 import java.util.List;
 import java.util.Map;
 
@@ -54,6 +55,12 @@ public class DatabaseStepDefs {
         String dateOfLastQaBuild = scenarioDataContainer.getValue("dateOfLastQaBuild");
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessOnDateSpecified(
                 testDataHandler.getListOfCustomerIdsFromCustomerFile(fileName), dateOfLastQaBuild);
+    }
+
+    @Then("I assert that selected values of customer details are present on DB$")
+    public void iAssertThatSelectedValuesOfAlertDetailsArePresentOnCustomerDetailsPage() throws ParseException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        assertThat(databaseDataHandler.checkKYBFieldsCustomers()).isTrue();
     }
 
     @When("I get and store the date of the last QA build from the DB")

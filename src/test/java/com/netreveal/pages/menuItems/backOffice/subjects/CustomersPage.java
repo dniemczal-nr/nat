@@ -159,6 +159,18 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
         searchButton.click();
     }
 
+    public void supplementaryAttrViewIsSet(String view) {
+        if (view.equals("ab-collapse collapsed")) {
+            By selectCollapsedView = By.xpath("//a[@id='EIMBHFS_OtherCustAttributesPartition'][@class='"
+                        + view + "']");
+            waits.waitForElementToBeClickableAndClick(selectCollapsedView);
+        } else if (view.equals("ab-collapse expanded")) {
+            By selectExpandView = By.xpath("//a[@id='EIMBHFS_OtherCustAttributesPartition'][@class='"
+                        + view + "']");
+            waits.waitForElementVisibility(selectExpandView);
+        }
+    }
+
     private void expandSupplementaryAttributesLabel() {
         if (!customerCategorySelect.isDisplayed()) {
             supplementaryAttributesLabel.click();
