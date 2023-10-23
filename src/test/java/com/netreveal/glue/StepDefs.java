@@ -6921,4 +6921,10 @@ public class StepDefs {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.searchCssAlertWithCustomerId(customerId);
     }
+
+    @When("^I enter \"([^\"]*)\" into Alert Identifier filter field on Customer Details screen$")
+    public void iEnterIntoAlertIdentifierFilterFieldOnCustomerDetailsScreen(String alertId) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.filterByAlertIdentifier(alertId);
+    }
 }
