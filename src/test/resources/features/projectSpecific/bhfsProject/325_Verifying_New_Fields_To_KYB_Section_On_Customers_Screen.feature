@@ -35,6 +35,7 @@ Scenario Outline: Check if KYC Alert Screen are accessible and is properly propa
       | admin |
 
 @BHFS-4004
+  @WIP
   Scenario Outline: Check if KYC Alerts Screens are accessible
     When I log into NetReveal as "<user>"
     And I am on Main Menu
@@ -45,25 +46,31 @@ Scenario Outline: Check if KYC Alert Screen are accessible and is properly propa
     And I enter value: "%C%" to text field with Id: "EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerSourceRefId"
     And I click element by id: "Search"
     And I select the first available Customer on Customers Page
-    And I am on Main Menu
+    Then I see text: "Connected Party" in section: ""
+    When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I select value: "Corporate" from dropdown list with name: "CUSTOMER_TYPE_CODE"
     And I select value: "IDV-Review" from dropdown list with name: "CUSTOMER_CATEGORY_CODE"
     And I enter value: "%C%" to text field with Id: "EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerSourceRefId"
     And I click element by id: "Search"
     And I select the first available Customer on Customers Page
-    And I am on Main Menu
+    Then I see text: "IDV-Review" in section: ""
+    When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I select value: "Corporate" from dropdown list with name: "CUSTOMER_TYPE_CODE"
     And I select value: "Prospect" from dropdown list with name: "CUSTOMER_CATEGORY_CODE"
     And I click element by id: "Search"
     And I select the first available Customer on Customers Page
-    And I am on Main Menu
+    Then I see text: "Prospect" in section: ""
+    When I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I select value: "Corporate" from dropdown list with name: "CUSTOMER_TYPE_CODE"
     And I select value: "Retail" from dropdown list with name: "CUSTOMER_CATEGORY_CODE"
     And I click element by id: "Search"
     And I select the first available Customer on Customers Page
+    Then I see text: "Retail" in section: ""
+
+
 
     Examples:
       | user  |
