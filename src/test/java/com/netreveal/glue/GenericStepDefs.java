@@ -55,7 +55,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
         StringBuilder sb = new StringBuilder(capacity);
         for (int i = 0; i < capacity; i++) {
-            int index = (int)(alphaNumericString.length() * Math.random());
+            int index = (int) (alphaNumericString.length() * Math.random());
             sb.append(alphaNumericString.charAt(index));
         }
         return sb.toString();
@@ -75,7 +75,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It logs into the application with username and password
      *
-     * @param login e.g. login="admin"
+     * @param login    e.g. login="admin"
      * @param password e.g. password="password"
      * @throws Throwable exception
      */
@@ -125,7 +125,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It checks logs into the application with username (disabled or deleted) and password
      *
-     * @param login e.g. login="admin"
+     * @param login    e.g. login="admin"
      * @param password e.g. password="password"
      * @throws Throwable exception
      */
@@ -188,7 +188,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It selects menu option and calls the given screen (link).
      *
      * @param menuItem e.g. menuItem="Group Work->All Alerts" - this is a full path to the final menu option. {@code
-     * -&gt} is a separator
+     *                 -&gt} is a separator
      * @throws Throwable exception
      */
     @And("^I select menu option: \"([^\"]*)\" to call screen$")
@@ -202,7 +202,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It checks if given menu option is not visible.
      *
      * @param menuItem e.g. menuItem="Group Work->All Alerts" - this is a full path to the final menu option. {@code
-     * -&gt} is a separator
+     *                 -&gt} is a separator
      * @throws Throwable exception
      */
     @And("^I do not see menu option: \"([^\"]*)\"$")
@@ -215,7 +215,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It checks if given menu option is visible.
      *
      * @param menuItem e.g. menuItem="Group Work->All Alerts" - this is a full path to the final menu option. {@code
-     * -&gt} is a separator
+     *                 -&gt} is a separator
      * @throws Throwable exception
      */
     @And("^I see menu option: \"([^\"]*)\"$")
@@ -264,8 +264,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * </select>
      * }</p>
      *
-     * @param value e.g. value="Customer" or value="[SUBJECT]" : SUBJECT is a name of the variable and "[]" makes
-     * function to treat SUBJECT as variable and get it from replacement container.
+     * @param value    e.g. value="Customer" or value="[SUBJECT]" : SUBJECT is a name of the variable and "[]" makes
+     *                 function to treat SUBJECT as variable and get it from replacement container.
      * @param listName e.g. listName="SUBJECT_SOURCE"
      * @throws Throwable exception
      */
@@ -308,8 +308,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * </select>
      * }</p>
      *
-     * @param value e.g. value="Customer" or value="[SUBJECT]" : SUBJECT is a name of the variable and "[]" makes
-     * function to treat SUBJECT as variable and get it from replacement container.
+     * @param value    e.g. value="Customer" or value="[SUBJECT]" : SUBJECT is a name of the variable and "[]" makes
+     *                 function to treat SUBJECT as variable and get it from replacement container.
      * @param listName e.g. listName="SUBJECT_SOURCE"
      * @throws Throwable exception
      */
@@ -328,7 +328,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It selects one value from the dropdown list having id
-     * @param id e.g. listName="detection-form-entity"
+     *
+     * @param id    e.g. listName="detection-form-entity"
      * @param value e.g. value which should be selected
      * @throws Throwable exception
      */
@@ -368,8 +369,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * </select>
      * }</p>
      *
-     * @param value e.g. value="Customer" or value="[SUBJECT]" : SUBJECT is a name of the variable and "[]" makes
-     * function to treat SUBJECT as variable and get it from replacement container.
+     * @param value    e.g. value="Customer" or value="[SUBJECT]" : SUBJECT is a name of the variable and "[]" makes
+     *                 function to treat SUBJECT as variable and get it from replacement container.
      * @param listName e.g. listName="SUBJECT_SOURCE"
      * @throws Throwable exception
      */
@@ -397,8 +398,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * </select>
      * }</p>
      *
-     * @param value e.g. value="Customer" or value="[SUBJECT]" : SUBJECT is a name of the variable and "[]" makes
-     * function to treat SUBJECT as variable and get it from replacement container.
+     * @param value    e.g. value="Customer" or value="[SUBJECT]" : SUBJECT is a name of the variable and "[]" makes
+     *                 function to treat SUBJECT as variable and get it from replacement container.
      * @param listName e.g. listName="SUBJECT_SOURCE"
      * @throws Throwable exception
      */
@@ -444,8 +445,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
      * name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between
-     * angle brackets {@code <textarea>Text area value</textarea>}
+     * @param value     e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]"
+     *                  or value between
+     *                  angle brackets {@code <textarea>Text area value</textarea>}
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
@@ -473,8 +475,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
      * name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between
-     * angle brackets {@code <textarea>Text area value</textarea>}
+     * @param value     e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]"
+     *                  or value between
+     *                  angle brackets {@code <textarea>Text area value</textarea>}
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
@@ -503,17 +506,18 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
      * name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between
-     * angle brackets {@code <textarea>Text area value</textarea>}
+     * @param value        e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]"
+     *                     or value between
+     *                     angle brackets {@code <textarea>Text area value</textarea>}
      * @param dropdownName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
     @Then("^I see value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
-    public void iSeeValueInDropdownListWithName(String value, String dropdownName)  {
+    public void iSeeValueInDropdownListWithName(String value, String dropdownName) {
         Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
         List<WebElement> optionsWeb = select.getOptions();
         List<String> optionsStr = new ArrayList<String>();
-        for (WebElement o: optionsWeb) {
+        for (WebElement o : optionsWeb) {
             optionsStr.add(o.getText());
             System.out.println(o.getText());
         }
@@ -521,7 +525,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @Then("^I assert that value: \"([^\"]*)\" is selected in dropdown list with name: \"([^\"]*)\"$")
-    public void iAssertThatValueIsSelectedInDropdownListWithName(String value, String dropdownName)  {
+    public void iAssertThatValueIsSelectedInDropdownListWithName(String value, String dropdownName) {
         Select select = new Select(driver.findElement(By.xpath(".//select[@name='" + dropdownName + "']")));
         String selectedOption = select.getFirstSelectedOption().getText();
         assertThat(selectedOption.equals(value)).isTrue();
@@ -535,12 +539,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
      * name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between
-     * angle brackets {@code <textarea>Text area value</textarea>}
+     * @param value        e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value
+     *                     between
+     *                     angle brackets {@code <textarea>Text area value</textarea>}
      * @param dropdownName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      */
     @And("^I see part of value: \"([^\"]*)\" in dropdown list with name: \"([^\"]*)\"$")
-    public void iSeePartOfValueInDropdownListWithName(String value, String dropdownName)  {
+    public void iSeePartOfValueInDropdownListWithName(String value, String dropdownName) {
         Select select = new Select(driver.findElement(
                 By.xpath(".//select[@name='" + dropdownName + "']/" + "option[contains(text(),'" + value + "')]")));
         WebElement option = select.getFirstSelectedOption();
@@ -622,6 +627,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     // ----------- MULTICHOICE DROPDOWN -----------
+
     /**
      * It selects multi-values from the multi-choice list with the given name - this is a name of the database column
      * from the field definition.
@@ -632,8 +638,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * </select>
      * }</p>
      *
-     * @param values e.g. values="DNB Bank Chile" or values="DNB Bank Chile|DNB Bank Denmark" - multi-values is
-     * delimited by | (pipeline). Instead of value we can use a variable [STORED_VARIABLE]
+     * @param values   e.g. values="DNB Bank Chile" or values="DNB Bank Chile|DNB Bank Denmark" - multi-values is
+     *                 delimited by | (pipeline). Instead of value we can use a variable [STORED_VARIABLE]
      * @param listName e.g. listName="ORGUNIT_ID"
      * @throws Throwable exception
      */
@@ -660,7 +666,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * .............
      * </select>}<p>
      *
-     * @param value e.g. value="DS_CN" or value="[DATASOURCE_NAME]
+     * @param value    e.g. value="DS_CN" or value="[DATASOURCE_NAME]
      * @param listName e.g. listName="DATASOURCE"
      * @throws Throwable exception
      */
@@ -699,11 +705,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It checks if value is selected. Can be used for single or multichoice dropdowns as well.
      *
-     * @param listName e.g. name of dropdown i.e. <select name="ROLE_PEP_TYPE"...
-     * @param firstValue - we choose value, which should be selected; in the page source:
-     * <option value="NON_PEP" selected="selected">NO RISK</option>
+     * @param listName    e.g. name of dropdown i.e. <select name="ROLE_PEP_TYPE"...
+     * @param firstValue  - we choose value, which should be selected; in the page source:
+     *                    <option value="NON_PEP" selected="selected">NO RISK</option>
      * @param secondValue - if dropdown is multiple, it's second value accordingly to the firstValue; else ignored
-     * and pass "-" in the parameter
+     *                    and pass "-" in the parameter
      * @throws Throwable exception
      */
     @And("^I see in dropdown with name: \"([^\"]*)\" selected values: \"([^\"]*)\", \"([^\"]*)\"$")
@@ -721,13 +727,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     // ----------- TEXT FIELD METHODS -----------
+
     /**
      * It enters a value to the given text filed - this is a name of the database column from the field definition.
      * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
      * maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
-     *
-     * @param value the value can be just a string or the variable from the replacement container e.g. value="Mizgajski"
-     * or value="[CUSTOMER_NAME]"
+     * @param value     the value can be just a string or the variable from the replacement container e.g.
+     *                  value="Mizgajski" or value="[CUSTOMER_NAME]"
      * @param fieldName e.g. fieldName="SUBJECT_SOURCE_REF_ID"
      * @throws Throwable exception
      */
@@ -798,8 +804,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
      * maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
      *
-     * @param value the value can be just a string or the variable from the replacement container e.g. value="Mizgajski"
-     * or value="[CUSTOMER_NAME]"
+     * @param value     the value can be just a string or the variable from the replacement container e.g.
+     *                  value="Mizgajski"
+     *                  or value="[CUSTOMER_NAME]"
      * @param fieldName e.g. fieldName="SUBJECT_SOURCE_REF_ID"
      * @throws Throwable exception
      */
@@ -831,8 +838,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It enters given data to the field in the interactive filter section. Applicable only for columns having
      * possibility to enter single value in filter section.
      *
-     * @param value e.g. value=0
-     * @param columnName e.g. columnName=ALERT_SCORE
+     * @param value       e.g. value=0
+     * @param columnName  e.g. columnName=ALERT_SCORE
      * @param sectionName e.g. columnName=Matching Alerts
      * @throws Throwable exception
      */
@@ -861,8 +868,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * the database column from the fieldName definition.
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param fieldName     e.g. fieldName="ALERT_IDENTIFIER"
+     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
      * @throws Throwable exception
      */
     @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in popup section$")
@@ -890,7 +897,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * the database column from the fieldName definition.
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
+     * @param fieldName     e.g. fieldName="ALERT_IDENTIFIER"
      * @throws Throwable exception
      */
     @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in popup section$")
@@ -954,12 +961,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * I enter value to filter field
      * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
      * maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
-     *
-     * @param value the value can be just a string or the variable from the replacement container e.g. value="Mizgajski"
-     * or value="[CUSTOMER_NAME]"
+     * @param value          the value can be just a string or the variable from the replacement container
+     *                       e.g. value="Mizgajski" or value="[CUSTOMER_NAME]"
      * @param shortFieldName e.g. all
-     * fieldId="base_userSearchResults_interactiveListTable_base_Users_Login_RO_filterCell_0"
-     * and I select only text f.ex shortFieldId='Users_Login'
+     *                       fieldId="base_userSearchResults_interactiveListTable_base_Users_Login_RO_filterCell_0"
+     *                       and I select only text f.ex shortFieldId='Users_Login'
      * @throws Throwable exception
      */
     @And("^I enter value: \"([^\"]*)\" to filter field: \"([^\"]*)\"$")
@@ -980,9 +986,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It enters a value to the given text filed identified by ID.
      * <p>HTML snippet to inspect: {@code <input type="text" id="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
      * maxlength="32" value="" name="SUBJECT_SOURCE_REF_ID"> }</p>
-     *
-     * @param value the value can be just a string or the variable from the replacement container e.g. value="Mizgajski"
-     * or value="[CUSTOMER_NAME]"
+     * @param value   the value can be just a string or the variable from the replacement container e.g.
+     *                value="Mizgajski" or value="[CUSTOMER_NAME]"
      * @param fieldId e.g. fieldName="WLM_AlertsSearch__WLM_AlertsSearch_SubjectID"
      * @throws Throwable exception
      */
@@ -994,7 +999,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /** It enters value into field with providing particular row
+    /**
+     * It enters value into field with providing particular row
      */
     @And("^I enter value: \"([^\"]*)\" in row: \"([^\"]*)\" to field with name: \"([^\"]*)\"$")
     public void iEnterValueInRowToFieldWithName(String value, String row, String fieldName) throws Throwable {
@@ -1030,8 +1036,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It enters given data to the RANGE_FROM field in the interactive filter section Applicable only for columns having
      * possibility to enter range of values.
      *
-     * @param value e.g. value=0
-     * @param columnName e.g. columnName=ALERT_SCORE
+     * @param value       e.g. value=0
+     * @param columnName  e.g. columnName=ALERT_SCORE
      * @param sectionName e.g. columnName=Matching Alerts
      * @throws Throwable exception
      */
@@ -1053,8 +1059,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It enters given data to the RANGE_TO field in the interactive filter section Applicable only for columns having
      * possibility to enter range of values.
      *
-     * @param value e.g. value=100
-     * @param columnName e.g. columnName=ALERT_SCORE
+     * @param value       e.g. value=100
+     * @param columnName  e.g. columnName=ALERT_SCORE
      * @param sectionName e.g. columnName=Matching Alerts
      * @throws Throwable exception
      */
@@ -1076,9 +1082,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It enters given data to the RANGE_FROM and RANGE_TO fields in the interactive filter in section Applicable only
      * for columns having possibility to enter range of values.
      *
-     * @param firstValue e.g. value=0
+     * @param firstValue  e.g. value=0
      * @param secondValue e.g. value=100
-     * @param columnName e.g. columnName=ALERT_SCORE
+     * @param columnName  e.g. columnName=ALERT_SCORE
      * @param sectionName e.g. columnName=Matching Alerts
      * @throws Throwable exception
      */
@@ -1095,8 +1101,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It selects given value from the dropdown field in the interactive filter section Applicable only for dropdown
      * columns in the interactive filter section
      *
-     * @param option e.g. value=High
-     * @param columnName e.g. columnName=PRIORITY
+     * @param option      e.g. value=High
+     * @param columnName  e.g. columnName=PRIORITY
      * @param sectionName e.g. columnName=Matching Alerts
      * @throws Throwable exception
      */
@@ -1151,6 +1157,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     // ----------- CLICKING ELEMENTS METHODS -----------
+
     /**
      * It clicks a clickable element with id. It can be used when other more complicated navigating steps don't work
      * <p>HTML snippet to inspect: {@code
@@ -1255,7 +1262,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * .do?secure=l9QJ7LCm4HaG-J6Sf4Kk9bQ_ygTwoKO8CbpTqevRyNvVZby7gcAdU4TZAFHAmmcOgCPKP5DxSa2g7d4NQzHd3i3Q7K0*"
      * id="back" accesskey="B" title="[Alt+B] Back">
      * <img src="/netreveal/imgs/toolbar-back.png" alt="Back "></a>}</p>
-     *
      */
     @And("^I click refresh button$")
     public void iClickRefreshButton() throws Throwable {
@@ -1321,9 +1327,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <a class="textbutton right" id="Search" onclick="cursorWait();abCommon.test('WLM_AlertsSearchForm');"><span
      * id="Search_spanicon" style="">Search</span></a> }</p>
      *
-     * @param fileName e.g. fileName="test.txt"
+     * @param fileName   e.g. fileName="test.txt"
      * @param buttonName e.g. buttonName="Choose File" //     * @param absolutePathToMyFile e.g.
-     * absolutePathToMyFile="/src/res/test.pdf"
+     *                   absolutePathToMyFile="/src/res/test.pdf"
      * @throws Throwable exception
      */
     @And("^I click browse button with name: \"([^\"]*)\" and upload file: \"([^\"]*)\"$")
@@ -1423,7 +1429,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * style="">Generic</span>
      * </a>}</p>
      *
-     * @param label e.g. label="Generic"
+     * @param label       e.g. label="Generic"
      * @param sectionName e.g. sectionName="Assemble and View Case Information"
      */
     @And("^I click element with label: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
@@ -1444,13 +1450,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /** It clicks on the icon button with hint in the given field, row and section, e.g. link on the alert identifier to
+    /**
+     * It clicks on the icon button with hint in the given field, row and section, e.g. link on the alert identifier to
      * jump to its details There are two ways to find the section name used in the application builder. The field name
      * is a name of the database column from the field definition.
      *
      * @param rowNumber e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param hint e.g. hint="Unlink"
-     * @param field e.g. field="ALERT_IDENTIFIER"
+     * @param hint      e.g. hint="Unlink"
+     * @param field     e.g. field="ALERT_IDENTIFIER"
      * @param sectionId e.g. sectionId="WLM_AlertAuditLog_EimInt_v46"
      * @throws Throwable exception
      */
@@ -1475,8 +1482,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * name of the database column from the field definition.
      *
      * @param rowNumber e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param hint e.g. hint="Unlink"
-     * @param field e.g. field="ALERT_IDENTIFIER"
+     * @param hint      e.g. hint="Unlink"
+     * @param field     e.g. field="ALERT_IDENTIFIER"
      * @param sectionId e.g. sectionId="WLM_AlertAuditLog_EimInt_v46"
      * @throws Throwable exception
      */
@@ -1500,9 +1507,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * to its details There are two ways to find the section name used in the application builder. The field name  is a
      * name of the database column from the field definition.
      *
-     * @param rowNumber e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param hint e.g. hint="Unlink"
-     * @param field e.g. field="ALERT_IDENTIFIER"
+     * @param rowNumber   e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
+     * @param hint        e.g. hint="Unlink"
+     * @param field       e.g. field="ALERT_IDENTIFIER"
      * @param sectionName e.g. sectionName="CDD Score History"
      * @throws Throwable exception
      */
@@ -1527,9 +1534,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * jump to its details There are two ways to find the section name used in the application builder. The field name
      * is a name of the database column from the field definition.
      *
-     * @param rowNumber e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param hint e.g. hint="Unlink"
-     * @param field e.g. field="ALERT_IDENTIFIER"
+     * @param rowNumber   e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
+     * @param hint        e.g. hint="Unlink"
+     * @param field       e.g. field="ALERT_IDENTIFIER"
      * @param sectionName e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
      * @throws Throwable exception
      */
@@ -1626,8 +1633,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * details There are two ways to find the section name used in the application builder. The field name  is a name of
      * the database column from the field definition.
      *
-     * @param rowNumber e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param fieldName e.g. fieldName="Edit"
+     * @param rowNumber   e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
+     * @param fieldName   e.g. fieldName="Edit"
      * @param sectionName e.g. sectionName="Entity Links"
      * @throws Throwable exception
      */
@@ -1656,7 +1663,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <span id="EIM__AlertsList_AddNoteEIM__AlertsList_AddNote_Save20_spanicon" style="">Save</span></a>
      * <div style="clear:both;"></div></div>}</p>
      *
-     * @param label e.g. label="Save"
+     * @param label       e.g. label="Save"
      * @param sectionName e.g. sectionId="Matching Alerts"
      * @throws Throwable exception
      */
@@ -1680,7 +1687,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <span id="EIM__AlertsList_AddNoteEIM__AlertsList_AddNote_Save20_spanicon" style="">Save</span></a>
      * <div style="clear:both;"></div></div>}</p>
      *
-     * @param label e.g. label="Save"
+     * @param label       e.g. label="Save"
      * @param sectionName e.g. sectionId="Matching Alerts"
      * @throws Throwable exception
      */
@@ -1703,7 +1710,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <span id="EIM__AlertsList_AddNoteEIM__AlertsList_AddNote_Save20_spanicon" style="">Save</span></a>
      * <div style="clear:both;"></div></div>}</p>
      *
-     * @param hint e.g. hint="Save"
+     * @param hint        e.g. hint="Save"
      * @param sectionName e.g. sectionId="Matching Alerts"
      * @throws Throwable exception
      */
@@ -1726,7 +1733,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <span id="EIM__AlertsList_AddNoteEIM__AlertsList_AddNote_Save20_spanicon" style="">Save</span></a>
      * <div style="clear:both;"></div></div>}</p>
      *
-     * @param hint e.g. hint="Save"
+     * @param hint        e.g. hint="Save"
      * @param sectionName e.g. sectionId="Matching Alerts"
      * @throws Throwable exception
      */
@@ -1742,7 +1749,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It clicks column displayed in the given section. Step (scenario) will fail if column is not clicked.
      *
-     * @param columnName e.g. columnName="Currency"
+     * @param columnName  e.g. columnName="Currency"
      * @param sectionName e.g. sectionName="My Alerts"
      * @throws Throwable exception
      */
@@ -1784,6 +1791,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     // ----------- CLICKING LINKS METHODS -----------
+
     /**
      * It clicks on the link containing linkText. It's not used very often
      * <p>HTML snippet to inspect: {@code
@@ -1856,7 +1864,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It selects one value from the tokenized list having a list name listName - this is a name of the database column
      * from the field definition. The value can be from the replacement container variable [STORED_VARIABLE]"
      *
-     * @param value e.g. value="(BRANCH 0022)"
+     * @param value    e.g. value="(BRANCH 0022)"
      * @param listName e.g. listName="Branch No"
      * @throws Throwable exception
      */
@@ -1878,8 +1886,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * details There are two ways to find the section name used in the application builder. The field name  is a name of
      * the database column from the field definition.
      *
-     * @param rowNumber e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param field e.g. field="ALERT_IDENTIFIER"
+     * @param rowNumber   e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
+     * @param field       e.g. field="ALERT_IDENTIFIER"
      * @param sectionName e.g. sectionName="Matching Alert"
      * @throws Throwable exception
      */
@@ -1904,7 +1912,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * database column from the field definition.
      *
      * @param rowNumber e.g. rowNumber="2" or rowNumber="[ROW_NUMBER]"
-     * @param field e.g. field="ALERT_IDENTIFIER"
+     * @param field     e.g. field="ALERT_IDENTIFIER"
      * @param popupName e.g. popupName="Matching Alert"
      * @throws Throwable exception
      */
@@ -1947,9 +1955,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * -> Ad Hoc Lookup".
      *
      * @param fieldId e.g. fieldId="popup_WLM_SingleLookupResults_EimInt_v"
-     * <p>HTML snippet to inspect:
-     * <a id="popup_WLM_SingleLookupResults_EimInt_v46row27_AlertID__WLM_SingleLookup_AlertsListPopUp">
-     * <img src="/netreveal/imgs/popup-more.png" alt="Alert ID" class="popupImg"></a></p>
+     *                <p>HTML snippet to inspect:
+     *                <a id="popup_WLM_SingleLookupResults_EimInt_v46row27_AlertID__WLM_SingleLookup_AlertsListPopUp">
+     *                <img src="/netreveal/imgs/popup-more.png" alt="Alert ID" class="popupImg"></a></p>
      */
     @And("^I click first link in field id: \"([^\"]*)\"")
     public void iClickFirstLinkInFieldId(String fieldId) {
@@ -1963,7 +1971,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * details There are two ways to find the section name used in the application builder. The field name  is a name of
      * the database column from the field definition.
      *
-     * @param field e.g. field="ALERT_IDENTIFIER"
+     * @param field       e.g. field="ALERT_IDENTIFIER"
      * @param sectionName e.g. sectionName="Matching Alert"
      * @throws Throwable exception
      */
@@ -2021,12 +2029,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     // ----------- VALIDATION METHODS (SEE / DO NOT SEE AND ASSERTION METHODS) -----------
+
     /**
      * It checks if in given row, section and field there is empty value. There are two ways to find the section name
      * used in the application builder.
      *
-     * @param rowNumber e.g. rowNumber=1, value 1 check if the table is not empty
-     * @param fieldName e.g. rowNumber=1, value 1 check if the table is not empty
+     * @param rowNumber   e.g. rowNumber=1, value 1 check if the table is not empty
+     * @param fieldName   e.g. rowNumber=1, value 1 check if the table is not empty
      * @param sectionName e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
      * @throws Throwable exception
      */
@@ -2072,7 +2081,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)).isTrue();
     }
 
-    /** It checks presence of icon button called "Key Actions - shouldn't be found"
+    /**
+     * It checks presence of icon button called "Key Actions - shouldn't be found"
      */
     @And("^I do not see any key actions$")
     public void iDoNotSeeAnyKeyActions() throws Throwable {
@@ -2083,7 +2093,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /** It checks presence of icon button called "Key Actions - should be found"
+    /**
+     * It checks presence of icon button called "Key Actions - should be found"
      */
     @And("^I see any key actions$")
     public void iSeeAnyKeyActions() throws Throwable {
@@ -2271,7 +2282,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It checks that table section with the section name, displays at least the given number of rows. There are two
      * ways to find the section name used in the application builder.
      *
-     * @param rowNumber e.g. rowNumber=1, value 1 check if the table is not empty
+     * @param rowNumber   e.g. rowNumber=1, value 1 check if the table is not empty
      * @param sectionName e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
      */
     @And("^I see at least: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
@@ -2289,7 +2300,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It checks that table section with the section name, displays the given number of rows. There are two
      * ways to find the section name used in the application builder.
      *
-     * @param rowNumber e.g. rowNumber=1, value 1 check if the table is not empty
+     * @param rowNumber   e.g. rowNumber=1, value 1 check if the table is not empty
      * @param sectionName e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
      */
     @And("^I see: \"([^\"]*)\" rows in section: \"([^\"]*)\"$")
@@ -2308,7 +2319,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It checks that table section with the section name, displays at least the given number of rows. There are two
      * ways to find the section name used in the application builder.
      *
-     * @param rowNumber e.g. rowNumber=1, value 1 check if the table is not empty
+     * @param rowNumber   e.g. rowNumber=1, value 1 check if the table is not empty
      * @param sectionName e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
      */
     @And("^I see at least: \"([^\"]*)\" rows in section name: \"([^\"]*)\"$")
@@ -2323,8 +2334,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It searches for warning background for given field in section in name. Warning background should be set - red
      * background
      *
-     * @param rowNumber e.g. rowNumber="1"
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
+     * @param rowNumber   e.g. rowNumber="1"
+     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER"
      * @param sectionName e.g. sectionName="Matching Alerts"
      * @throws Throwable exception
      */
@@ -2372,7 +2383,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * green
      * background
      *
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
+     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER"
      * @param sectionName e.g. sectionName="Matching Alerts"
      * @throws Throwable exception
      */
@@ -2419,10 +2430,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It checks that table section with the section name, displays row the given value in specific field. There are two
      * ways to find the section name used in the application builder.
      *
-     * @param rowNumber e.g. rowNumber=1, value 1 check if the table is not empty
+     * @param rowNumber     e.g. rowNumber=1, value 1 check if the table is not empty
      * @param expectedValue e.g. rowNumber=1, value 1 check if the table is not empty
-     * @param fieldName e.g. rowNumber=1, value 1 check if the table is not empty
-     * @param sectionName e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
+     * @param fieldName     e.g. rowNumber=1, value 1 check if the table is not empty
+     * @param sectionName   e.g. sectionName="WLM_AlertAuditLog_EimInt_v46"
      * @throws Throwable exception
      */
     @And("^I see value: \"([^\"]*)\" in row: \"([^\"]*)\" in field with header: \"([^\"]*)\" in section name: \""
@@ -2445,9 +2456,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * you can use method below
      *
      * @param expectedValue e.g. expectedValue="AT-wlmAA AT-investigatorAA" as a username and password
-     * @param rowNumber e.g. rowNumber="1" as a first row from table
-     * @param fieldName e.g. fieldName="Assigned To" as a field that is labeled with text "Assigned To"
-     * @param sectionName e.g. sectionName="Matching Alerts" as a name of a section
+     * @param rowNumber     e.g. rowNumber="1" as a first row from table
+     * @param fieldName     e.g. fieldName="Assigned To" as a field that is labeled with text "Assigned To"
+     * @param sectionName   e.g. sectionName="Matching Alerts" as a name of a section
      * @throws Throwable exception
      */
     @And("^I see value: \"([^\"]*)\" in row: \"([^\"]*)\" in column with text: \"([^\"]*)\" in section name: \""
@@ -2469,9 +2480,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * results you can use method below It's a step for table without headers and specific name of rows
      *
      * @param expectedValue e.g. expectedValue="AT-wlmAA AT-investigatorAA" as a username and password
-     * @param rowNumber e.g. rowNumber="1" as a first row from table
-     * @param fieldName e.g. fieldName="acctno" as value in column next to the right column
-     * @param sectionName e.g. sectionName="Matching Alerts" as a name of a section
+     * @param rowNumber     e.g. rowNumber="1" as a first row from table
+     * @param fieldName     e.g. fieldName="acctno" as value in column next to the right column
+     * @param sectionName   e.g. sectionName="Matching Alerts" as a name of a section
      * @throws Throwable exception
      */
     @And("^I see value: \"([^\"]*)\" in row: \"([^\"]*)\" with field name: \"([^\"]*)\" in specific table in section:"
@@ -2549,8 +2560,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <input type="hidden" value="WSR1812" name="ALERT_IDENTIFIER">}</p>
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_" name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param value e.g. value="CDD2" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle brackets
-     * {@code <textarea>Text area value</textarea>}
+     * @param value     e.g. value="CDD2" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle
+     *                  brackets {@code <textarea>Text area value</textarea>}
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
@@ -2565,10 +2576,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It checks if the given value is in the given field in the table. If no the step (scenario) will fail.
      * The field name is a name of the database column from the field definition. Use this method, when there is a <td>
-     *</td> tag
+     * </td> tag
      *
-     * @param value e.g. value="CDD2" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle brackets
-     * {@code <textarea>Text area value</textarea>}
+     * @param value     e.g. value="CDD2" or stored variable name value="[ALERT_IDENTIFIER]" or value between angle
+     *                 brackets {@code <textarea>Text area value</textarea>}
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
@@ -2576,11 +2587,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSeeValueInFieldInTheTable(String value, String fieldName) throws Throwable {
         value = utils.getOrConvertValue(value);
         //Xpaths defined in variables using tag structure
-        String xpathTdFollowingSibling  = String.format("//td[contains(text(),'%s')]/following-sibling::td|"
+        String xpathTdFollowingSibling = String.format("//td[contains(text(),'%s')]/following-sibling::td|"
                 + "/span[contains(text(),'%s')] ", fieldName, value);
         String xpathTdClass = String.format("//td[contains(@class,'%s') and contains(text(),'%s')]", fieldName, value);
 
-        String xpath = xpathTdFollowingSibling + " | " + xpathTdClass ;
+        String xpath = xpathTdFollowingSibling + " | " + xpathTdClass;
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
@@ -2594,10 +2605,11 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         return listOfRows.size();
     }
 
-    /** Used for validating ID of the screen
+    /**
+     * Used for validating ID of the screen
      */
     @And("^I see screen ID: \"([^\"]*)\"$")
-    public void iSeeScreenId(String fieldName)  {
+    public void iSeeScreenId(String fieldName) {
         String xpath = ".//span[@class='screenID']/a";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(fieldName);
@@ -2611,8 +2623,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
      * name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between
-     * angle brackets {@code <textarea>Text area value</textarea>}
+     * @param value     e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]"
+     *                  or value between angle brackets {@code <textarea>Text area value</textarea>}
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
@@ -2630,14 +2642,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.waitForElementVisibility(By.xpath(xpath));
         List<WebElement> elements = driver.findElements(By.xpath(xpath));
         List<String> elementsStr = new ArrayList<>();
-        for (WebElement e: elements) {
+        for (WebElement e : elements) {
             elementsStr.add(e.getText());
         }
         String convertedValue = utils.getOrConvertValue(value);
         assertThat(elementsStr.contains(convertedValue)).isFalse();
         iWaitForProcessingEnd();
     }
-
 
     /**
      * I do not see field on currently opened given screen The field name  is a name of the database column from the
@@ -2656,7 +2667,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @And("^I do not see field with label: \"([^\"]*)\" in section: \"([^\"]*)\"$")
-    public void iDoNotSeeFieldWithGivenName(String fieldName, String sectionName)  {
+    public void iDoNotSeeFieldWithGivenName(String fieldName, String sectionName) {
         By xpath = By.xpath(String.format(utils.getLocatorPropValue("XPATH_FIELD_BASED_ON_LABEL"), fieldName));
         List<WebElement> fields;
         if (sectionName.isEmpty()) {
@@ -2715,9 +2726,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
      * name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between
-     * angle brackets {@code <textarea>Text area value</textarea>}
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
+     * @param value       e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]"
+     *                    or value between angle brackets {@code <textarea>Text area value</textarea>}
+     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @param sectionName e.g. sectionName="Alert Management"
      * @throws Throwable exception
      */
@@ -2740,8 +2751,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
      * name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between
-     * angle brackets {@code <textarea>Text area value</textarea>}
+     * @param value     e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]"
+     *                  or value between angle brackets {@code <textarea>Text area value</textarea>}
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @param sectionId e.g. sectionId="Alert Management"
      * @throws Throwable exception
@@ -2764,16 +2775,15 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
      * name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between
-     * angle brackets {@code <textarea>Text area value</textarea>}
+     * @param value     e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]"
+     *                  or value between angle brackets {@code <textarea>Text area value</textarea>}
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
-    @And("^I see value: \"([^\"]*)\" in text field: \"([^\"]*)\"$")
-    public void iSeeValueInTextFieldWithLabel(String value, String fieldName) throws Throwable {
+    @Then("^I see value: \"([^\"]*)\" in text field: \"([^\"]*)\"$")
+    public void iSeeValueInTextField(String value, String fieldName) throws Throwable {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_FIELD_WITH_VALUE"), fieldName,
                 utils.getOrConvertValue(value));
-
         utils.waitForElementVisibility(By.xpath(xpath));
         iWaitForProcessingEnd();
     }
@@ -2802,8 +2812,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * name="COMMENT" >Text area value</textarea>}</p>
      *
      * @param partOfValue e.g. partOfValue="CDD2018122500002" or stored variable name partOfValue="[ALERT_IDENTIFIER]"
-     * or partOfValue between angle brackets {@code <textarea >Text area partOfValue</textarea>}
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
+     *                    or partOfValue between angle brackets {@code <textarea >Text area partOfValue</textarea>}
+     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
     @And("^I see part of value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
@@ -2835,9 +2845,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * name="COMMENT" >Text area value</textarea>}</p>
      *
      * @param partOfValue e.g. partOfValue="CDD2018122500002" or stored variable name partOfValue="[ALERT_IDENTIFIER]"
-     * or partOfValue between angle brackets {@code <textarea >Text area partOfValue</textarea>}
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
-     * @param rowNumber e.g. rowNumber="1"
+     *                    or partOfValue between angle brackets {@code <textarea >Text area partOfValue</textarea>}
+     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
+     * @param rowNumber   e.g. rowNumber="1"
      * @param sectionName e.g. sectionName="Audit Log"
      * @throws Throwable exception
      */
@@ -2864,7 +2874,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
      * name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param value e.g. value="CDD2018122500002" {@code <textarea>Text area value</textarea>}
+     * @param value      e.g. value="CDD2018122500002" {@code <textarea>Text area value</textarea>}
      * @param headerName e.g. headerName="Transaction Id" or "Counterparty Name"
      * @throws Throwable exception
      */
@@ -2883,9 +2893,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * database column from the fieldName definition.
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
+     * @param fieldName     e.g. fieldName="ALERT_IDENTIFIER"
+     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionName   e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
     @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section: \"([^\"]*)\"$")
@@ -2915,9 +2925,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * is a name of the database column from the fieldName definition.
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param columnName e.g. fieldName="Number of Matches"
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
+     * @param columnName    e.g. fieldName="Number of Matches"
+     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionName   e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
     @And("^I see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
@@ -2953,8 +2963,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(value).contains(utils.getOrConvertValue(expectedValue));
     }
 
-    /** It checks, if all values in the specific column are equal to expected value
+    /**
+     * It checks, if all values in the specific column are equal to expected value
      * i.e. we want to check, if all alerts are WLM - Sanctions & PEP
+     *
      * @param columnName
      * @param expectedValue
      * @param sectionName
@@ -2991,9 +3003,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * is a name of the database column from the fieldName definition.
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param columnName e.g. fieldName="Number of Matches"
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
+     * @param columnName    e.g. fieldName="Number of Matches"
+     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionName   e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
     @And("^I do not see value: \"([^\"]*)\" in column: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)"
@@ -3030,9 +3042,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * database column from the fieldName definition.
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
+     * @param fieldName     e.g. fieldName="ALERT_IDENTIFIER"
+     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionName   e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
     @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
@@ -3107,9 +3119,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * database column from the fieldName definition.
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or "[ALERT_IDENTIFIER]"
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
+     * @param fieldName     e.g. fieldName="ALERT_IDENTIFIER"
+     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionName   e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
     @And("^I see value: \"([^\"]*)\" in editable field: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)"
@@ -3168,9 +3180,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * database column from the fieldName definition.
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
+     * @param fieldName     e.g. fieldName="ALERT_IDENTIFIER"
+     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionName   e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
     @And("^I do not see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
@@ -3222,9 +3234,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * database column from the fieldName definition.
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionId e.g. sectionId="WLM_AlertDetailsAllMatches_EimInt_v46"
+     * @param fieldName     e.g. fieldName="ALERT_IDENTIFIER"
+     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionId     e.g. sectionId="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
     @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section id: \"([^\"]*)\"$")
@@ -3276,9 +3288,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * database column from the fieldName definition.
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param formName e.g. sectionId="WLM_AlertDetailsAllMatches_EimInt_v46"
+     * @param fieldName     e.g. fieldName="ALERT_IDENTIFIER"
+     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param formName      e.g. sectionId="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
     @And("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in form name: \"([^\"]*)\"$")
@@ -3329,7 +3341,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * There are two ways to find the section name used in the application builder. The field name  is a name of the
      * database column from the fieldName definition.
      *
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
+     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER"
      * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      */
     @And("^I do not see any value in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
@@ -3348,14 +3360,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * it checks if the value is duplicated. Example of duplicated value on the website:
      * mti | x
-     *     | x
+     * | x
      */
     @And("^I assert that value \"([^\"]*)\" in field \"([^\"]*)\" is not duplicated$")
     public void iAssertThatValueInFieldIsNotDuplicated(String fieldName, String value) {
         String elementXpath = "//td[text()='" + fieldName + "']/following-sibling::td|/span[text()='" + value + "']";
-        String [] element = driver.findElement(By.xpath(elementXpath)).getText().split("\\s+");
+        String[] element = driver.findElement(By.xpath(elementXpath)).getText().split("\\s+");
 
-        for (int i = 0 ; i < element.length; i++) {
+        for (int i = 0; i < element.length; i++) {
             if (element.length > 1) {
                 if (element[0].equals(element[1]) || element[element.length - 1].equals(element[element.length - 2])) {
                     Assert.fail("Value " + fieldName + " is duplicated");
@@ -3369,8 +3381,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * There are two ways to find the section name used in the application builder. The field name  is a name of the
      * database column from the fieldName definition.
      *
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param fieldName   e.g. fieldName="ALERT_IDENTIFIER"
+     * @param rowNumber   e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
      * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
@@ -3395,7 +3407,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * There are two ways to find the section name used in the application builder. The field name  is a name of the
      * database column from the fieldName definition.
      *
-     * @param columnName e.g. fieldName="ALERT_IDENTIFIER"
+     * @param columnName  e.g. fieldName="ALERT_IDENTIFIER"
      * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      */
     @And("^I do not see any value in column name: \"([^\"]*)\" in section: \"([^\"]*)\"$")
@@ -3418,7 +3430,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * fail. There are two ways to find the section name used in the application builder. The field name  is a name of
      * the database column from the fieldName definition.
      *
-     * @param columnName e.g. fieldName="ALERT_IDENTIFIER"
+     * @param columnName  e.g. fieldName="ALERT_IDENTIFIER"
      * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      */
     @And("^I do not see certain value: \"([^\"]*)\" in column name: \"([^\"]*)\" in section: \"([^\"]*)\"$")
@@ -3444,9 +3456,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section \"([^\"]*)\"}</p>
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param cellNumber e.g. cellMumber=1, starts from 1
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionId e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
+     * @param cellNumber    e.g. cellMumber=1, starts from 1
+     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionId     e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
     @And("^I see value: \"([^\"]*)\" in cell: \"([^\"]*)\" in row: \"([^\"]*)\" in section id: \"([^\"]*)\"$")
@@ -3476,9 +3488,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * value: \"([^\"]*)\" in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section \"([^\"]*)\"}</p>
      *
      * @param expectedValue e.g. expectedValue="CDD2018122500002" or variable name expectedValue="[ALERT_IDENTIFIER]"
-     * @param cellNumber e.g. cellMumber=1, starts from 1
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
+     * @param cellNumber    e.g. cellMumber=1, starts from 1
+     * @param rowNumber     e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionName   e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
     @And("^I see locked value: \"([^\"]*)\" in cell: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
@@ -3543,7 +3555,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It checks if the column is displayed in the given section. If no then try to display using +/- Columns button.
      * Step (scenario) will fail if column is not displayed and cannot be added.
      *
-     * @param columnName e.g. columnName="Currency"
+     * @param columnName  e.g. columnName="Currency"
      * @param sectionName e.g. sectionName="My Alerts"
      */
     @And("^I see column: \"([^\"]*)\" in section: \"([^\"]*)\"$")
@@ -3597,7 +3609,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * rowNumber, String sectionName)       I see value: \"([^\"]*)\" in cell: \"([^\"]*)\" in row: \"([^\"]*)\" in
      * section \"([^\"]*)\"}</p>
      *
-     * @param elementId e.g. elementId="Search"
+     * @param elementId   e.g. elementId="Search"
      * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      */
     @And("^I do not see any element with id: \"([^\"]*)\" in section: \"([^\"]*)\"$")
@@ -3655,7 +3667,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param elementId e.g. elementId="DNB_WLM_buttonSection_14_context_alertEIM_Toolbar_Item_1684_button_120"
      */
     @And("^I see any element with id: \"([^\"]*)\"$")
-    public void iSeeAnyElementId(String elementId)  {
+    public void iSeeAnyElementId(String elementId) {
         int isPresent = driver.findElements(By.xpath(".//*[contains(@id,'" + elementId + "')]")).size();
         assertThat(isPresent > 0);
     }
@@ -3675,8 +3687,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It checks if the element with tabClass in sectionName section does not contain any image. If so the step
      * (scenario) will fail.
      *
-     * @param imageAlt e.g. imageAlt="Descending"
-     * @param tabClass e.g. tabClass="cell_CDD_ContributionScore_1"
+     * @param imageAlt    e.g. imageAlt="Descending"
+     * @param tabClass    e.g. tabClass="cell_CDD_ContributionScore_1"
      * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      */
     @And("^I do not see any element with image alt: \"([^\"]*)\" in tab with class: \"([^\"]*)\" in section: \""
@@ -3698,7 +3710,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
      * name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param text e.g. text="AML - Suspicious Activity"
+     * @param text        e.g. text="AML - Suspicious Activity"
      * @param sectionName e.g. sectionName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
@@ -3771,9 +3783,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * name="COMMENT" >Text area value</textarea>}</p>
      *
      * @param numberOfCharacters e.g. numberOfCharacters =4
-     * @param text e.g. text="AGNO"
-     * @param value e.g. value="C2020012901616AGNO"
-     * @param fieldName e.g. fieldName="CASE_NAME"
+     * @param text               e.g. text="AGNO"
+     * @param value              e.g. value="C2020012901616AGNO"
+     * @param fieldName          e.g. fieldName="CASE_NAME"
      * @throws Throwable exception
      */
     @And("^I see last: \"([^\"]*)\" characters as text: \"([^\"]*)\" from value: \"([^\"]*)\" in field with name: \""
@@ -3845,6 +3857,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     // ----------- HOVING ELEMENTS METHODS -----------
+
     /**
      * It hoves over element to open e.g view menu
      * <p>HTML snippet to inspect: {@code
@@ -3960,7 +3973,32 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         action.moveToElement(element).pause(3000).perform();
     }
 
+    @Then("^I am validating filtering for column with fieldname: \"([^\"]*)\" and value: \"([^\"]*)\"$")
+    public void iAmValidatingFilteringForColumnWithFieldnameAndValue(String fieldname, String value) throws Throwable {
+        WebElement nextButton = driver.findElement(By.xpath(
+                "//a[contains(@class,'fg-button ui-button ui-state-default next')]"));
+        String columnXpath = String.format("//td[contains(@class, '%s')]", fieldname);
+        List<WebElement> pageElements;
+
+        //Collecting all elements from column
+        while (true) {
+            pageElements = driver.findElements(By.xpath(columnXpath));
+            //validating if table is successfully filtered
+            for (WebElement e : pageElements) {
+                assertThat(value.equals(e.getText())).isTrue();
+            }
+            try {
+                nextButton.click();
+                iWaitForProcessingEnd();
+            } catch (Exception e) {
+                break;
+            }
+        }
+    }
+
+
     // ----------- DATE METHODS -----------
+
     /**
      * It selects current date (TODAY) in date field with given name
      *
@@ -3999,7 +4037,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * .do?secure=l9QJ7LCm4HaG-J6Sf4Kk9bQ_ygTwoKO8CbpTqevRyNvVZby7gcAdU4TZAFHAmmcOgCPKP5DxSa2g7d4NQzHd3i3Q7K0*"
      * id="back" accesskey="B" title="[Alt+B] Back">
      * <img src="/netreveal/imgs/toolbar-back.png" alt="Back "></a>}</p>
-     *
      */
     @And("^I click calendar icon button performed to$")
     public void iClickCalendarIconButtonPerformedTo() throws Throwable {
@@ -4017,7 +4054,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * .do?secure=l9QJ7LCm4HaG-J6Sf4Kk9bQ_ygTwoKO8CbpTqevRyNvVZby7gcAdU4TZAFHAmmcOgCPKP5DxSa2g7d4NQzHd3i3Q7K0*"
      * id="back" accesskey="B" title="[Alt+B] Back">
      * <img src="/netreveal/imgs/toolbar-back.png" alt="Back "></a>}</p>
-     *
      */
     @And("^I click calendar icon button performed from$")
     public void iClickCalendarIconButtonPerformedFrom() throws Throwable {
@@ -4036,8 +4072,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <textarea id="DNB_WLM_RTAlertComment__DNB_WLM_RTAlertCommentBox"
      * name="COMMENT" >Text area value</textarea>}</p>
      *
-     * @param value e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]" or value between
-     * angle brackets {@code <textarea>Text area value</textarea>}
+     * @param value     e.g. value="CDD2018122500002" or stored variable name value="[ALERT_IDENTIFIER]"
+     *                  or value between angle brackets {@code <textarea>Text area value</textarea>}
      * @param dateField e.g. dateField="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
@@ -4050,7 +4086,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /** Validating if date is expired
+    /**
+     * Validating if date is expired
      */
     @And("^I see expired date in field: \"([^\"]*)\"$")
     public void iSeeExpiredDateInField(String dateField) throws Throwable {
@@ -4074,6 +4111,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     // ----------- MAXIMIZING METHODS -----------
+
     /**
      * It opens section like "Supplementary Attributes" if it is not opened
      *
@@ -4081,7 +4119,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @throws Throwable exception
      */
     @And("^I open section with text: \"([^\"]*)\" if it is not opened$")
-    public void iOpenSectionWithTextIfItIsNotOpened(String label)  {
+    public void iOpenSectionWithTextIfItIsNotOpened(String label) {
         String minusSign = "//div[span[@class='SectionDivider '][contains(text(),'" + label
                 + "')]]//img[contains(@src,'minus')]";
         boolean isSectionOpened = driver.findElements(By.xpath(minusSign)).isEmpty();
@@ -4156,7 +4194,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    /** It resets to default view on interactive section
+    /**
+     * It resets to default view on interactive section
      *
      * @throws Throwable exception
      */
@@ -4216,7 +4255,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iGetTheCounterFromTabAndAssertIfItIsCorrect(String tabName) {
         String tabXpath = "//h3//a[contains(text(), '" + tabName + "')]";
         String tabText = driver.findElement(By.xpath(tabXpath)).getText();
-        String []value = tabText.split("\\D+");
+        String[] value = tabText.split("\\D+");
         int counter = Integer.parseInt(value[1]);
         assertThat(counter).isEqualTo(numberOfRows);
     }
@@ -4316,7 +4355,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
      *
      * @param label e.g. label="Case Details"
-     * @param id e.g. id="DNB_CDD_PillarGeoAnalysisDetailsLefttab"
+     * @param id    e.g. id="DNB_CDD_PillarGeoAnalysisDetailsLefttab"
      */
     @And("^I see tab with id: \"([^\"]*)\" and label: \"([^\"]*)\"$")
     public void iSeeTabWithId(String id, String label) {
@@ -4352,15 +4391,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * null)) return false; return abTabs.getTabData(this.id);" id="WLM_AlertAuditLog_EimInt_v46tab"
      * href="screen/view.do?screenId=2204&amp;secure=H5JVQ6DaIkF_BHmiaIW-VgcftGjCj-**">Audit Log</a>}</p>
      *
-     * @param label e.g. label="Customer Type"
+     * @param label     e.g. label="Customer Type"
      * @param sectionId e.g. sectionId="topButtons-DNB_CDD_PillarOvrAnalysisDetailsLeft"
-     *
      */
     @And("^I click on column header with label: \"([^\"]*)\" in section with id: \"([^\"]*)\" to sort$")
     public void iClickOnColumnHeaderWithLabelInSectionIdToSort(String label, String sectionId) throws Throwable {
         WebElement section = utils.getSectionById(sectionId);
         section.findElement(By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_NAME"), label)))
-                    .click();
+                .click();
         iWaitForProcessingEnd();
     }
 
@@ -4404,7 +4442,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * column order can be different but we detect it and set the required one by clicking.
      *
      * @param columnLabel e.g. columnLabel="Alert identifier"
-     * @param order e.g. order="desc", it must be Asc|Desc|asc|desc|ASC|DESC
+     * @param order       e.g. order="desc", it must be Asc|Desc|asc|desc|ASC|DESC
      */
     //@And("^I sort by column: \"([^\"]*)\" in \"(Asc|Desc|asc|desc|ASC|DESC)\" order$")
     @Deprecated
@@ -4439,6 +4477,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     // ----------- CHECKBOX METHODS -----------
+
     /**
      * It clicks on the tab with the given label.
      * <p>HTML snippet to inspect: {@code
@@ -4460,9 +4499,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It clicks on the checkbox with particular identifier.
      *
      * @param identifier e.g. case name or alert id-> (H) CASE_LF_002"
-     * @param fieldname e.g. field name of the identifier -> CASE_NAME
-     * @param iterator e.g. used when there are more than one the same identifiers. We select which one we want to
-     * use. Default value is 1.
+     * @param fieldname  e.g. field name of the identifier -> CASE_NAME
+     * @param iterator   e.g. used when there are more than one the same identifiers. We select which one we want to
+     *                   use. Default value is 1.
      */
     @And("^I click on checkbox with Identifier: \"([^\"]*)\" in Field with Name: \"([^\"]*)\"$")
     public void iClickOnCheckBoxWithIdentifierInFieldWithName(String identifier, String fieldname, String iterator)
@@ -4531,7 +4570,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It clicks on the checkbox in the given row and section to select it for multi-records workflow actions.
      *
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param rowNumber   e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
      * @param sectionName e.g. sectionName="Matching Alerts"
      * @throws Throwable exception
      */
@@ -4546,8 +4585,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It selects particular number of  checkboxes in the given section
      *
      * @param numberOfCheckboxes e.g. numberOfCheckboxes="2" for 2 selected checkboxes"
-     * @param sectionName e.g. sectionName="Matching Alerts"
-     * @param username - necessary for usage in Group Work. If you do not need a condition of user, write -
+     * @param sectionName        e.g. sectionName="Matching Alerts"
+     * @param username           - necessary for usage in Group Work. If you do not need a condition of user, write -
      */
     @And("^I select \"(\\d*)\" checkboxes not for assigned user \"([^\"]*)\" from section with name \"([^\"]*)\"$")
     public int iSelectCheckboxesFromSectionWithName(int numberOfCheckboxes, String username, String sectionName) {
@@ -4595,9 +4634,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * field definition.
      *
      * @param variableName e.g. variableName="ALERT_IDENTIFIER", this is a name of the field and a new variable with the
-     * same name will be created in the replacement container
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
+     *                     same name will be created in the replacement container
+     * @param rowNumber    e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionName  e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
     @And("^I store value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in popup section name: \"([^\"]*)\"$")
@@ -4617,7 +4656,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         if (value.isEmpty()) { //this is a link
             value = row.findElement(
                             By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"),
-                             variableName)))
+                                    variableName)))
                     .getText();
         }
         utils.putVariable(variableName, value);
@@ -4629,9 +4668,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * field definition.
      *
      * @param variableName e.g. variableName="ALERT_IDENTIFIER", this is a name of the field and a new variable with the
-     * same name will be created in the replacement container
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionName e.g. sectionName="Message Details"
+     *                     same name will be created in the replacement container
+     * @param rowNumber    e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionName  e.g. sectionName="Message Details"
      * @throws Throwable exception
      */
     @And("^I store value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
@@ -4661,8 +4700,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * field definition.
      *
      * @param variableName e.g. variableName="ALERT_IDENTIFIER", this is a name of the field and a new variable with the
-     * same name will be created in the replacement container
-     * @param sectionName e.g. sectionName="Message Details"
+     *                     same name will be created in the replacement container
+     * @param sectionName  e.g. sectionName="Message Details"
      * @throws Throwable exception
      */
     @And("^I store values in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
@@ -4711,9 +4750,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * field definition.
      *
      * @param variableName e.g. variableName="ALERT_IDENTIFIER", this is a name of the field and a new variable with the
-     * same name will be created in the replacement container
-     * @param rowNumber e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
-     * @param sectionId e.g. sectionId="Message Details"
+     *                     same name will be created in the replacement container
+     * @param rowNumber    e.g. rowNumber="1" or rowNumber="[ROW_NUMBER]"
+     * @param sectionId    e.g. sectionId="Message Details"
      * @throws Throwable exception
      */
     @And("^I store value in field: \"([^\"]*)\" in row: \"([^\"]*)\" in section id: \"([^\"]*)\"$")
@@ -4742,7 +4781,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * found it, the row number is stored in the ROW_NUMBER variable in the replacement container. If not the step and
      * scenario fail There are two ways to find the section name used in the application builder.
      *
-     * @param value e.g. value="John Brown" or value="[CUSTOMER_NAME]"
+     * @param value     e.g. value="John Brown" or value="[CUSTOMER_NAME]"
      * @param fieldName e.g. fieldName="CUSTOMER_NAME"
      * @param sectionId e.g. sectionId="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
@@ -4778,8 +4817,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * found it, the row number is stored in the ROW_NUMBER variable in the replacement container. If not the step and
      * scenario fail There are two ways to find the section name used in the application builder.
      *
-     * @param value e.g. value="John Brown" or value="[CUSTOMER_NAME]"
-     * @param fieldName e.g. fieldName="CUSTOMER_NAME"
+     * @param value       e.g. value="John Brown" or value="[CUSTOMER_NAME]"
+     * @param fieldName   e.g. fieldName="CUSTOMER_NAME"
      * @param sectionName e.g. sectionName="WLM_AlertDetailsAllMatches_EimInt_v46"
      * @throws Throwable exception
      */
@@ -4814,7 +4853,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * unique login all the time.
      *
      * @param variableName e.g. variableName="LOGIN"
-     * @param prefix e.g. prefix='at_user_"
+     * @param prefix       e.g. prefix='at_user_"
      */
     @And("^I generate random value in variable: \"([^\"]*)\" with prefix: \"([^\"]*)\"$")
     public void iGenerateRandomValueInVariableWithPrefix(String variableName, String prefix) {
@@ -4826,7 +4865,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It sets the variable in the replacement container with the value.
      *
      * @param variable e.g. variable="MESSAGE_ID"
-     * @param value e.g. value="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#MM"
+     * @param value    e.g. value="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#MM"
      */
     @And("^I set variable: \"([^\"]*)\" with value: \"([^\"]*)\"$")
     public void iSetVariableWithValue(String variable, String value) {
@@ -4850,7 +4889,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It reads the value of the filed and stores it in the variable
      *
      * @param variableName e.g. variableName="ALERT_IDENTIFIER"
-     * @param sectionName e.g. variableName="ALERT_IDENTIFIER"
+     * @param sectionName  e.g. variableName="ALERT_IDENTIFIER"
      */
     @When("^I store value in field: \"([^\"]*)\" in section name: \"([^\"]*)\"$")
     public void iStoreValueInField(String variableName, String sectionName) {
@@ -4864,7 +4903,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It reads the value of the filed and stores it under variable name given in the parameter
      *
-     * @param fieldName e.g. fieldName="ALERT_IDENTIFIER"
+     * @param fieldName    e.g. fieldName="ALERT_IDENTIFIER"
      * @param variableName e.g. secondCaseName"
      */
     @When("^I store value in field: \"([^\"]*)\" under variable with name: \"([^\"]*)\"$")
@@ -4906,7 +4945,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * </p>
      *
      * @param messageNumber e.g. messageNumber="1"  or messageNumber="[MESSAGE_NUMBER]"
-     * @param fileName e.g. fileName="DS_msg_20181228.txt"
+     * @param fileName      e.g. fileName="DS_msg_20181228.txt"
      * @throws Throwable exception
      */
     @And("^I read message with number: \"([^\"]*)\" from file: \"([^\"]*)\"$")
@@ -4923,7 +4962,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * </p>
      *
      * @param messageId e.g. messageNumber="LON/00XXX9561941/2018-10-15-14.49.27.147417"  or messageId="[MESSAGE_ID]"
-     * @param fileName e.g. fileName="DS_msg_20181228.txt"
+     * @param fileName  e.g. fileName="DS_msg_20181228.txt"
      * @throws Throwable exception
      */
     @And("^zI read message with id: \"([^\"]*)\" from file: \"([^\"]*)\"$")
@@ -4940,8 +4979,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It reads message from the queue and checks if the msg exists, next if it contains Id and next if it contains the
      * given text (text can be reg expression.
      *
-     * @param queueName e.g. queueName="DNB_QA_UI.RESPONSEQUEUEDE"
-     * @param messageId e.g. messageId="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#MM" or messageId="[MESSAGE_ID]"
+     * @param queueName    e.g. queueName="DNB_QA_UI.RESPONSEQUEUEDE"
+     * @param messageId    e.g. messageId="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#MM" or messageId="[MESSAGE_ID]"
      * @param textToSearch e.g. textToSearch="HIT|HOLDING"
      * @throws Throwable exception
      */
@@ -4970,8 +5009,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * message is sent, it creates the variable MESSAGE_ID in RC. It can be used in the next steps.
      *
      * @param messageNumber e.g. messageNumber="2"
-     * @param fileName fileName="SWIFT_msg_20181228.txt"
-     * @param queueName e.g. queueName="DNB_QA_UI.REALTIMEQUEUE"
+     * @param fileName      fileName="SWIFT_msg_20181228.txt"
+     * @param queueName     e.g. queueName="DNB_QA_UI.REALTIMEQUEUE"
      * @throws Throwable exception
      */
     @And("^I read message with number: \"([^\"]*)\" from file: \"([^\"]*)\" and send it to queue: \"([^\"]*)\"$")
@@ -4984,7 +5023,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * This is alternative to msg pump. It reads a msg with Id from the file and sends it to the queue.
      *
      * @param messageId e.g. messageNumber="IBOFE11E2DXX103WBK#0#367E2286FFFFE02E#0"
-     * @param fileName fileName="SWIFT_msg_20181228.txt"
+     * @param fileName  fileName="SWIFT_msg_20181228.txt"
      * @param queueName e.g. queueName="DNB_QA_UI.REALTIMEQUEUE"
      * @throws Throwable exception
      */
@@ -4995,6 +5034,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     // ----------- RADIO BUTTON METHODS -----------
+
     /**
      * It checks if the radio button is selected by default . If no the step (scenario) will fail.
      *
@@ -5011,7 +5051,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It checks if the radio button is selected by default . If no the step (scenario) will fail.
      *
-     * @param name e.g. name="DNB_DOC_CLASSIFICATION"
+     * @param name  e.g. name="DNB_DOC_CLASSIFICATION"
      * @param value e.g. value="External"
      */
     @And("^I see selected value: \"([^\"]*)\" in radio button with name: \"([^\"]*)\"$")
@@ -5032,7 +5072,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>Alternately use : {@link #iClickRadioButtonWithLabel(String label) I click radio button with label: \"
      * ([^\"]*)\"}</p>
      *
-     * @param value e.g. value="U"
+     * @param value     e.g. value="U"
      * @param fieldName e.g. fieldName="ASSIGNMENT_STATUS"
      */
 
@@ -5050,6 +5090,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     // ----------- PAGE METHODS -----------
+
     /**
      * It clicks on the button with the label "Next".
      * <p>HTML snippet to inspect: {@code <a class="textbutton right" id="Search" onclick="cursorWait();
@@ -5164,7 +5205,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It checks if given values are selected
-     *
+     * <p>
      * | DROPDOWN NAME                          | FIRST VALUE          | SECOND VALUE |
      * | MT2_REASON_ID                          | Dokumentasjon        | Annet        |
      * | INTERNAL_CASE_REASON_STRAFF           | Narkotika             | Korrupsjon   |
@@ -5188,10 +5229,10 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     /**
      * It selects 2 values in the given dropdowns
-     *
-     *    | FIRST VALUE    | SECOND VALUE | DROPDOWN NAME                |
-     *    | Dokumentasjon  | Annet        | MT2_REASON_ID               |
-     *    | Narkotika      | Korrupsjon   | INTERNAL_CASE_REASON_STRAFF |
+     * <p>
+     * | FIRST VALUE    | SECOND VALUE | DROPDOWN NAME                |
+     * | Dokumentasjon  | Annet        | MT2_REASON_ID               |
+     * | Narkotika      | Korrupsjon   | INTERNAL_CASE_REASON_STRAFF |
      *
      * @param valueList e.g. single row= "|No. of Alerts | Selected Transactions |"
      * @throws Throwable exception
@@ -5477,11 +5518,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
     }
+
     /**
      * It checks if value is not duplicated. Step (scenario) will fail if value is duplicated i.e.following
      * configuration:
      * mti | valuex
-     *       valuex
+     * valuex
      * Step bases on dataTable so first row is treated as header and it is omitted, e.g.
      * | FIELD NAME               | IS EDITABLE |-- this row will be omitted
      * |cell_EIM_AuditComment    | Y            |
@@ -5575,9 +5617,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It checks if the value is displayed in the given table. Step (scenario) will fail if value is not displayed. Step
      * bases on dataTable so first row is treated as header and it is omitted, e.g.
-     *| VALUE       | FIELD NAME            | ROW NUMBER | SECTION ID                      |
-     *| Test        | cell_EIM_AuditComment | 1          | DNB_EIM_65_AlertAuditLogResults |
-     *| Add Comment | STATUS_ID             | 1          | DNB_EIM_65_AlertAuditLogResults |
+     * | VALUE       | FIELD NAME            | ROW NUMBER | SECTION ID                      |
+     * | Test        | cell_EIM_AuditComment | 1          | DNB_EIM_65_AlertAuditLogResults |
+     * | Add Comment | STATUS_ID             | 1          | DNB_EIM_65_AlertAuditLogResults |
      *
      * @param valueList e.g. single row= "|New | STATUS_ID |"
      * @throws Throwable exception
@@ -5761,6 +5803,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     // ----------- FILE HANDLING METHODS -----------
+
     /**
      * It selects file with to be load, e.g. batch file. The file can contain the path which is relative to the
      * BROWSER_CONTAINER_DIRECTORY parameter from mainParameters.properties. The browser validate the absolute file path
@@ -5770,7 +5813,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * <p>HTML snippet to inspect: {@code <input type="file"
      * id="sectionBatchProcessing_input__sys_wlm_field_entirefilepath" name="FILE_PATH">}</p>
      *
-     * @param fileName e.g. fileName="WLM_trx_20181325.txt"
+     * @param fileName   e.g. fileName="WLM_trx_20181325.txt"
      * @param buttonName e.g. buttonName="FILE_PATH"
      * @throws Throwable exception
      */
@@ -5781,7 +5824,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement fileElement = driver.findElement(By.xpath(xpath));
         ((RemoteWebElement) fileElement).setFileDetector(new LocalFileDetector());
         String atFilesDir = utils.getPropertyValue("BROWSER_CONTAINER_DIRECTORY");
-        String canonicalFileName =  new File(atFilesDir + "/" + fileName).getCanonicalPath();
+        String canonicalFileName = new File(atFilesDir + "/" + fileName).getCanonicalPath();
         fileElement.sendKeys(canonicalFileName);
     }
 
@@ -6039,7 +6082,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It compares two value
      *
-     * @param firstValue e.g. value1="[REPLACEMENT_CONTAINER_VALUE]"
+     * @param firstValue  e.g. value1="[REPLACEMENT_CONTAINER_VALUE]"
      * @param secondValue e.g. value2="ExpectedValue"
      * @throws Throwable exception
      */
@@ -6088,7 +6131,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iSwitchToTheNewlyOpenedTab() {
         Set<String> handles = driver.getWindowHandles();
         String currentHandle = driver.getWindowHandle();
-        for (String actual: handles) {
+        for (String actual : handles) {
             if (!actual.equalsIgnoreCase(currentHandle)) {
                 driver.switchTo().window(actual);
             }

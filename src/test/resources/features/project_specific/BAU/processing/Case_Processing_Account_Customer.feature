@@ -2,7 +2,6 @@
 @bau
 @P2
 @CaseProcessingCustomerAccountBAU
-@alamakota1
 
 Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] Case Processing Customer Account-Should receive a warning when trying to add an account to a customer who is not linked to the case
 
