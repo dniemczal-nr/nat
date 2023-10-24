@@ -37,10 +37,10 @@ Feature: [BAU][P2][DNBES-88][DNBPLATMIG-1268] Case Processing Customer Account-S
     And I enter value: "[CUSTOMER_ID]" to text field: "CUSTOMER_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I click on select check box in row: "1" in section name: "Matching Accounts"
-    And I get first Account Id on Search Accounts Page and store it as variable: "ACCOUNT_ID"
+    And I get first Account Id on Search Accounts Page and store it as variable: "accountId"
     # Button with label Save. Standard method throws NotInterceptedException, because there are unvisible elements
     # under the same xpath
     And I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_SaveAccountLinkToCaseBtn_1_110"
     Then I see success containing message: "Workflow action completed."
-    And I see value: "[ACCOUNT_ID]" in field: "ACCOUNT_SOURCE_REF_ID"
+    And I see Account stored as a variable "accountId" on Case Details Page
     And I logout from application
