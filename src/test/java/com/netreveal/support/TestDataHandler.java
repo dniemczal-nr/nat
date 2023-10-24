@@ -98,7 +98,12 @@ public class TestDataHandler {
                                 .getNodeValue(),
                         rowData[i]);
             }
-            mappedData.put(singleRowMappedData.get(entityType.getDefaultTestFileIdName()), singleRowMappedData);
+            String entityTypeIdName = entityType.getDefaultTestFileIdName();
+            if (entityTypeIdName != null) {
+                mappedData.put(singleRowMappedData.get(entityType.getDefaultTestFileIdName()), singleRowMappedData);
+            } else {
+                logger.error("EntityType Id Name CANNOT be null.");
+            }
         }
         return mappedData;
     }
@@ -150,7 +155,7 @@ public class TestDataHandler {
         int counter = 0;
         while (counter <= rowNo) {
             if (!iterator.hasNext()) {
-                logger.info("This is the end of the file - no more rows");
+                logger.info("There is no more rows in the file: '" + sourceFileName + "'");
                 return null;
             }
             Map.Entry<String, LinkedHashMap<String, String>> mappedDataEntry = iterator.next();
@@ -190,14 +195,14 @@ public class TestDataHandler {
     }
 
     public void copyTestFileChangingColumnValuesToThoseInList(EntityType entityType, String sourceFileName,
-                                                        String outputFileName, String columnName,
-                                                        List<String> newIdsList) {
+                                                              String outputFileName, String columnName,
+                                                              List<String> newValuesList) {
         StringBuilder newFileContent = new StringBuilder();
         int rowNo = 0;
         LinkedHashMap<String, String> currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
         while (currentRowMap != null) {
             newFileContent.append(getSingleRowFromTestFileWithChangedColumnValue(currentRowMap, columnName,
-                    newIdsList.get(rowNo)));
+                    newValuesList.get(rowNo)));
             rowNo++;
             currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
             if (currentRowMap != null) {
@@ -207,22 +212,14 @@ public class TestDataHandler {
         createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
     }
 
-    public LinkedHashMap<String, String> createCustomerAccountRandomPairs(int numberOfPairs) {
-        LinkedHashMap<String, String> mapToReturn = new LinkedHashMap<>();
-        while (numberOfPairs > 0) {
-            mapToReturn.put(EntityType.CUSTOMER.getRandomEntityTypeId(), EntityType.ACCOUNT.getRandomEntityTypeId());
-            numberOfPairs--;
-        }
-        return mapToReturn;
-    }
+    public List<String> createAndStoreRandomIdsLists(int numberOfIds, EntityType entityType) {
+        List<String> randomIdsList = new ArrayList<>();
 
-    public LinkedHashMap<String, Map.Entry<String, String>> createRandomTransactionIdsForCustomerAccountPairs(
-            LinkedHashMap<String, String> customerAccountPairs) {
-        LinkedHashMap<String, Map.Entry<String, String>> mapToReturn = new LinkedHashMap<>();
-        for (Map.Entry<String, String> customerAccountPair : customerAccountPairs.entrySet()) {
-            mapToReturn.put(EntityType.TRANSACTION.getRandomEntityTypeId(), customerAccountPair);
+        while (numberOfIds > 0) {
+            randomIdsList.add(entityType.getRandomEntityTypeId());
+            numberOfIds--;
         }
-        return mapToReturn;
+        return randomIdsList;
     }
 
     public boolean doFilesHaveTheSameAmountOfNotEmptyRows(String file1LocalPath, String file2LocalPath) {
@@ -443,7 +440,7 @@ public class TestDataHandler {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        scenarioDataContainer.putMapOfMaps("rtMessagesDataFromFile", resultMap);
+        scenarioDataContainer.putMap("rtMessagesDataFromFile", resultMap);
         return resultMap;
     }
 

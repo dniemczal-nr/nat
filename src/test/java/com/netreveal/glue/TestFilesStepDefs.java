@@ -91,23 +91,38 @@ public class TestFilesStepDefs {
                         + "111111");
     }
 
-    @When("I create related random CUSTOMER-ACCOUNT-TRANSACTION identifiers referring to TRANSACTION file {string} "
-            + " and store them")
-    public void iCreateRelatedRandomCustomerAccountTransactionIdentifiersAndStoreThem(String transactionFileName) {
-        int numberOfRowsInReferenceFile = testDataHandler.readLocalFileAndGetNotEmptyRows(transactionFileName).size();
-        LinkedHashMap<String, String> customerAccountPairs
-                = testDataHandler.createCustomerAccountRandomPairs(numberOfRowsInReferenceFile);
-        LinkedHashMap<String, Map.Entry<String, String>> relatedCustomerAccountTransactionIds
-                = testDataHandler.createRandomTransactionIdsForCustomerAccountPairs(customerAccountPairs);
-        scenarioDataContainer.putListOfEntries(relatedCustomerAccountTransactionIds);
+    @When("I change all {string} column values adding prefix {string} to them in remembered EntityType {} file")
+    public void iChangeAllColumnValuesAddingPrefixToThemInRememberedEntityTypeFile(String columnNameFromFileSpec,
+                                                                                   String prefix,
+                                                                                   EntityType entityType) {
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
+        testDataHandler.copyTestFileReplacingSubstringInValueOfSpecifiedColumn(entityType, rememberedName,
+                rememberedName, columnNameFromFileSpec, 0, 0, prefix);
     }
 
-    @When("I change all {string} column values to in remembered EntityType {} file")
-    public void iChangeAllColumnValuesToRandomUsingStoredEndofdayInRememberedEntityTypeFile(
+    @When("I create as many random {} IDs as rows in {} file {string} and store them as list with name {string}")
+    public void iCreateAsManyRandomIdentifiersAsRowsInFileAndStoreThem(EntityType entityTypeOfNewIds,
+                                                                       EntityType referenceFileType,
+                                                                       String fileName, String listName) {
+        String localPath = referenceFileType.getFileLocalPath(fileName);
+        int numberOfRowsInReferenceFile = testDataHandler.readLocalFileAndGetNotEmptyRows(localPath).size();
+        List<String> listOfRandomIds = testDataHandler.createAndStoreRandomIdsLists(numberOfRowsInReferenceFile,
+                entityTypeOfNewIds);
+        scenarioDataContainer.putList(listName, listOfRandomIds);
+    }
+
+    @When("I change all {string} column values to those in remembered list in remembered EntityType {} file")
+    public void iChangeAllColumnValuesToThoseInRememberedEntityTypeFile(
             String columnNameFromFileSpec, EntityType entityType) {
-//        List<String> newIdsList = scenarioDataContainer.putListOfEntries();
-//        testDataHandler.copyTestFileChangingColumnValuesToThoseInList(
-//                entityType, rememberedName, rememberedName, columnNameFromFileSpec, new List<String>);
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
+        List<String> rememberedList = scenarioDataContainer.getList("rememberedList");
+        testDataHandler.copyTestFileChangingColumnValuesToThoseInList(entityType, rememberedName, rememberedName,
+                columnNameFromFileSpec, rememberedList);
+    }
+
+    @When("I set remembered list to {string}")
+    public void iSetRememberedListTo(String listName) {
+        scenarioDataContainer.putList("rememberedList", scenarioDataContainer.getList(listName));
     }
 
     @When("I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process")
@@ -325,7 +340,7 @@ public class TestFilesStepDefs {
         TestDataHandler testDataHandler = TestDataHandler.getInstance();
         Map<String, Map<String, String>> fileData = testDataHandler.readTestFileWithFirstRowAsHeader(
                 Config.getCustomerTestFilesPath(), fileName, ",", "subject_id");
-        scenarioDataContainer.putMapOfMaps("batchwatchFileData", fileData);
+        scenarioDataContainer.putMap("batchwatchFileData", fileData);
     }
 
     @When("I get and store as list rows of {string} file from local {string} test files directory")

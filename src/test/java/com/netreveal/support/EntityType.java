@@ -6,15 +6,15 @@ import java.io.File;
 
 public enum EntityType {
     TRANSACTION(Config.getTransactionTestFilesPath(), "TRANSACTIONS_YYYYMMDD.txt",
-            Config.getTransactionTestFilesPath() + "/filespec_TRANSACTIONS.xml", ""),
-    ACCOUNT("", "ACCOUNTS_YYYYMMDD.txt",
-            Config.getAccountTestFilesPath() + "/filespec_ACCOUNTS.xml", ""),
+            Config.getTransactionTestFilesPath() + "/filespec_TRANSACTIONS.xml", "SourceTxnUniqueId"),
+    ACCOUNT(Config.getAccountTestFilesPath(), "ACCOUNTS_YYYYMMDD.txt",
+            Config.getAccountTestFilesPath() + "/filespec_ACCOUNTS.xml", "AccountSourceUniqueId"),
     CARD("", "", "", ""),
     DOCUMENT("", "", "", ""),
     CUSTOMER(Config.getCustomerTestFilesPath(), "CUSTOMERS_YYYYMMDD.txt",
             Config.getCustomerTestFilesPath() + "/filespec_CUSTOMERS.xml", "CustomerSourceUniqueId"),
-    CUSTOMER_ACCOUNT_LINK("", "CUSTOMER_ACCOUNT_LINK_YYYYMMDD",
-            Config.getCustomerAccountLinkTestFilesPath() + "/filespec_CUSTOMER_ACCOUNT_LINK.xml", "");
+    CUSTOMER_ACCOUNT_LINK(Config.getCustomerAccountLinkTestFilesPath(), "CUSTOMER_ACCOUNT_LINK_YYYYMMDD",
+            Config.getCustomerAccountLinkTestFilesPath() + "/filespec_CUSTOMER_ACCOUNT_LINK.xml", "AccountSourceUniqueId");
 
     private String defaultTestFilesPath;
     private String defaultTestFileName;

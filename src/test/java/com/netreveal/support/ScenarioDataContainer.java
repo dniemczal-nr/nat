@@ -64,20 +64,12 @@ public class ScenarioDataContainer {
         return listOfMaps;
     }
 
-    public void putMapOfMaps(String mapName, Map<String, Map<String, String>> mapOfMaps) {
-        mapsContainer.put(mapName, mapOfMaps);
+    public void putMap(String mapName, Map map) {
+        mapsContainer.put(mapName, map);
     }
 
     public Map<String, Map<String, String>> getMapOfMaps(String mapName) {
         return mapsContainer.get(mapName);
-    }
-
-    public void putListOfEntries(Map<String, Map.Entry<String, String>> mapOfEntries) {
-        this.mapOfEntries = mapOfEntries;
-    }
-
-    public Map<String, Map.Entry<String, String>> getMapOfEntries(String mapName) {
-        return this.mapOfEntries;
     }
 
     public void putList(String listName, List<String> list) {
