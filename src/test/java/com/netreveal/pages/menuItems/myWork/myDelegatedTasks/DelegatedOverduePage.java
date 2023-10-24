@@ -97,7 +97,6 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
         waits.waitForElementToBeClickableAndClick(By.xpath(path));
     }
 
-
     public boolean isCorrectDelegationPresent(String delegation) {
         String path = "//span[contains(@class,'DelegatedTo')]//span[contains(text(),'" + delegation + "')]";
         return utils.isElementPresent(By.xpath(path));

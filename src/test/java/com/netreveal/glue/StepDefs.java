@@ -23,7 +23,7 @@ public class StepDefs {
     }
 
     @Then("^I assert that I am on the NetReveal LoginPage$")
-    public void iAmOnTheNetRevealLoginPage() {
+    public void iAssertThatIAmOnTheNetRevealLoginPage() {
         assertThat(loginPage.getLoginButtonText())
                 .contains("Login");
     }

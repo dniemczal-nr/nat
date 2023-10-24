@@ -251,7 +251,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I filter results by \"(.*)\" column with \"(.*)\" value$")
-    public void iFilterResultsByColumnWithValueOnCplRequestsScreen(String columnName, String filterValue) {
+    public void iFilterResultsByColumnWithValue(String columnName, String filterValue) {
         Utils utils = new Utils();
         utils.filterResultsByColumnAndValue(columnName, filterValue);
     }
@@ -436,7 +436,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I fill required fields to create {string} Minor Group, remember its name and click save")
-    public void iFillRequiredFieldsAndSaveToCreateAMinorGroup(String minorGroupType) {
+    public void iFillRequiredFieldsToCreateAMinorGroupRememberItsNameAndClickSave(String minorGroupType) {
         allMinorGroupsPage = AllMinorGroupsPage.initAllMinorGroupsPage();
         allMinorGroupsPage.fillRequiredFields(minorGroupType);
         allMinorGroupsPage.clickSave();
@@ -604,7 +604,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("^I navigate to \"(.*)\" tab on TF Alert Details Page$")
-    public void iNavigateToTabOnTFAlertDetailsPage(String tabName) {
+    public void iNavigateToTabOnTfAlertDetailsPage(String tabName) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.navigateToWlmSlTab(tabName);
     }
@@ -2264,7 +2264,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I search and select for {string} user in group on the Search EIM User Page")
-    public void iSearchForUserInGroupOnTheSearchEIMUserPage(String user) {
+    public void iSearchAndSelectForUserInGroupOnTheSearchEimUserPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.searchForUserToAssignTo(user);
     }
@@ -2276,7 +2276,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I select Audit button on the CDD Alert Details screen")
-    public void iSelectAuditButtonOnTheCDDAlertDetailsScreen() {
+    public void iSelectAuditButtonOnTheCddAlertDetailsScreen() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.selectAuditButton();
     }
@@ -2294,7 +2294,7 @@ public class GroupWorkStepDefs {
     }
 
     @When("I select the first not locked CDD Alert on the All Alerts Page")
-    public void iSelectTheFirstNotLockedCDDAlertOnTheAllAlertsPage() {
+    public void iSelectTheFirstNotLockedCddAlertOnTheAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectFirstNotLockedCddAlert();
     }
@@ -2306,13 +2306,13 @@ public class GroupWorkStepDefs {
     }
 
     @Then("I select first checkbox on CDD All Alerts Page")
-    public void iSelectFirstCheckboxOnCDDAllAlertsPage() {
+    public void iSelectFirstCheckboxOnCddAllAlertsPage() {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.selectTheFirstCddCheckbox();
     }
 
     @Then("I assign alert to {string} using Mass Action Assign on the CDD All Alerts Page")
-    public void iAssignAlertToUsingMassActionAssignOnTheCDDAllAlertsPage(String user) {
+    public void iAssignAlertToUsingMassActionAssignOnTheCddAllAlertsPage(String user) {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         alertDetailsManualPage.assignUserMassActionCDD(user);
     }

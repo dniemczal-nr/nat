@@ -1133,11 +1133,7 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
                 driver.findElement(By.xpath("//td[contains(@class,'STATUS_CODE')][1]"));
         String firstStatus = firstRowStatus.getText();
         String expectedStatus = status;
-        if (firstStatus.equals(expectedStatus)) {
-            return true;
-        } else {
-            return false;
-        }
+        return (firstStatus.equals(expectedStatus));
     }
 
     public void fillSearchMainCustomerIdField(String id) {
@@ -1148,7 +1144,6 @@ public class AllAlertsPage extends CommonNetRevealPage<AllAlertsPage> {
     public void selectTheFirstCddCheckbox() {
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].scrollIntoView(true);", firstCddCheckbox);
-
         wait.until(ExpectedConditions.elementToBeClickable(firstCddCheckbox));
         firstCddCheckbox.click();
     }

@@ -122,7 +122,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
         caseNameField.sendKeys(scenarioDataContainer.getValue("caseName"));
-        wait.wait(3);
+        utils.wait(3);
         String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                 + scenarioDataContainer.getValue("caseName") + "')]";
         waits.waitForElementVisibility(firstEntityRow);

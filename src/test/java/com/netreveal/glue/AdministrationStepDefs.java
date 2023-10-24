@@ -85,7 +85,7 @@ public class AdministrationStepDefs {
     }
 
     @When("I choose Users configuration file {string} on Import Configuration Page")
-    public void iUploadUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) {
+    public void iChooseUserConfigurationFileOnImportConfigurationPage(String usersConfigFileName) {
         importConfigurationPage = ImportConfigurationPage.initImportConfigurationPage();
         importConfigurationPage.chooseUsersConfigFile(usersConfigFileName);
     }

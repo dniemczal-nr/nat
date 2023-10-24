@@ -682,7 +682,6 @@ public class AssociatedPartyDetailsPage extends CommonNetRevealPage<AssociatedPa
             waits.waitForElementToBeClickableAndClick(attachFileButton);
             fillRequiredToAttachFileFields();
             waits.waitForElementToBeClickableAndClick(saveButton);
-
         }
     }
 
