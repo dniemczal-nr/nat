@@ -8,11 +8,11 @@ Feature: 180 Smbd regression
     Given I open NetReveal Environment
 
   @180-1
-    @NetReveal
-    @P1
-    @Smbd
-    @EBE000320
-  Scenario Outline: 180-1 Smbd regression EBE000320-535 for <CHECK_NAME>
+  @NetReveal
+  @P1
+  @Smbd
+  @EBE000320
+  Scenario Outline: 180-1 Smbd regression EBE000320-535 for <CHECK_NAME> <VIEW_ID>
     When I log into NetReveal as "admin"
     And I am on Main Menu
     Then I assert that jobs are finished and I am able to see detection in SMBD_detection DB table
@@ -169,7 +169,7 @@ Feature: 180 Smbd regression
       | RMF06 Domestic Cash in Local Currency to Domestic Cash in Foreign Currency for a New Customer       | 809_UQ_CUST_RMF06_02   | Weekly            | 1     |                                 | RMF:Rapid Movements of Funds Cash Deposits New Customer                                            |                     | *RMF06_02*  | RMF06 Domestic Cash in Local Currency to Domestic Cash in Foreign Currency for a New Customer       |                        | RMF06: Domestic cash in local currency to domestic cash in foreign currency of similar amount for a new customer.;In the previous week the customer made 1 domestic cash deposit/s in local currency totalling 170.00 EUR followed by 1 cash withdrawals domestically in foreign currency totalling 210.00 EUR.;Risk indicators:;- Rapid Movement of funds                                                                                                                                                                                                                                       |                                 | RMF:Rapid Movements of Funds Cash Deposits New Customer                                            |          |
 
   @180-2
-  Scenario Outline: 180-2 Smbd regression EBE000320 should not be detected for <CHECK_NAME>
+  Scenario Outline: 180-2 Smbd regression EBE000320 should not be detected for <CHECK_NAME> <VIEW_ID>
     When I log into NetReveal as "admin"
     And I am on Main Menu
     Then I assert that jobs are finished and I am not able to see detection in SMBD_detection DB table
@@ -208,7 +208,7 @@ Feature: 180 Smbd regression
       | KYC06 Transactions to a new HR country                                          | 3287_UQ_ACCT_KYC06_01  | ForEachRecord     | 1     | 3287-TX20161004000000-KYC06-1.8 |                                                                      |                     |
 
   @180-3
-  Scenario Outline: 180-3 Smbd regression EBE000320 alert should not exist
+  Scenario Outline: 180-3 Smbd regression EBE000320 alert for <Id> <Account ID> should not exist
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
@@ -235,7 +235,7 @@ Feature: 180 Smbd regression
       | *DA03*      | DA03 Large cross-border wire transfer on account dormant within previous month  | 1222_RF_ACCT_DA03_04 | 1222-TX20160430000000-DA03-4.2 | Wholesale Banking Dormant Account/Customer Relationships (DA02/DA03) |
 
   @180-4
-  Scenario Outline: 180-4 Smbd regression EBE000320 alert should not exist
+  Scenario Outline: 180-4 Smbd regression EBE000320 alert <Id> should not exist
     When I log into NetReveal as "admin"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
@@ -254,7 +254,7 @@ Feature: 180 Smbd regression
       | *1026*DS02* |
 
   @180-5
-  Scenario Outline: 180-5 Smbd regression EBE000320 should not be detected
+  Scenario Outline: 180-5 Smbd regression EBE000320 <Id> <VIEW_ID> should not be detected
     When I log into NetReveal as "admin"
     And I am on Main Menu
     Then I assert that jobs are finished and I am able to see detection in SMBD_detection DB table
