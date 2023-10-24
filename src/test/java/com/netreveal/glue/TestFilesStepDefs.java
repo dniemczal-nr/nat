@@ -71,14 +71,14 @@ public class TestFilesStepDefs {
     @When("I copy CUSTOMER file {string} and name it using orgUnit {string} and stored endofday date and remember it")
     public void iCopyFileAndNameItUsingOrgunitAndStoredEndofdayDateAndRememberIt(String fileName, String orgUnitCode) {
         String newFileName = fileName.replace("ORGCODE", orgUnitCode).replace("YYYYMMDD",
-                utils.getVariable("endofday"));
+                scenarioDataContainer.getValue("endofday"));
         testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
         scenarioDataContainer.putValue(EntityType.CUSTOMER.getGenericFileDescription(), newFileName);
     }
 
     @When("I copy file {string} with EntityType {}, name it using stored endofday date and remember it")
     public void iCopyEntityTypeFileNameItUsingStoredEndofdayDateAndRememberIt(String fileName, EntityType entityType) {
-        String newFileName = fileName.replace("YYYYMMDD", utils.getVariable("endofday"));
+        String newFileName = fileName.replace("YYYYMMDD", scenarioDataContainer.getValue("endofday"));
         testDataHandler.copyFile(entityType, fileName, newFileName);
         scenarioDataContainer.putValue(entityType.getGenericFileDescription(), newFileName);
     }
@@ -87,7 +87,7 @@ public class TestFilesStepDefs {
     public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedEntityTypeFile(EntityType entityType) {
         String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
         testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(entityType, rememberedName,
-                rememberedName, "RunTimestamp", utils.getVariable("endofday")
+                rememberedName, "RunTimestamp", scenarioDataContainer.getValue("endofday")
                         + "111111");
     }
 
@@ -304,13 +304,22 @@ public class TestFilesStepDefs {
         netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
         String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
         System.out.println("CURRENTDAY: " + currentDay);
-        utils.putVariable("CURRENTDAY", currentDay);
+        scenarioDataContainer.putValue("CURRENTDAY", currentDay);
     }
 
-    @When("I put new date in endofday file on BATCH server")
+    @When("I put remembered date in endofday file on BATCH server")
     public void iPutNewDateInEndofdayFileOnBatchServer() throws SftpException {
         String filePath = Config.getTestDataAcquisitionFolderPath();
-        testDataHandler.createNewFile(filePath, "endofday.txt", utils.getVariable("CURRENTDAY"));
+        testDataHandler.createNewFile(filePath, "endofday.txt",
+                scenarioDataContainer.getValue("CURRENTDAY"));
+        remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
+    }
+
+    @When("I set date {string} in endofday file on BATCH server")
+    public void iSetNewDateInEndofdayFileOnBatchServer(String newDate) throws SftpException {
+        String filePath = Config.getTestDataAcquisitionFolderPath();
+        testDataHandler.createNewFile(filePath, "endofday.txt", newDate);
         remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
     }
@@ -319,14 +328,14 @@ public class TestFilesStepDefs {
     public void iReadDateFromEndofdayFileOnBatchServerForOrgunitCode(String orgUnitCode) {
         String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
-        utils.putVariable("endofday", endOfday);
+        scenarioDataContainer.putValue("endofday", endOfday);
     }
 
     @When("I read and store date from endofday file from BATCH server")
     public void iReadDateFromEndofdayFileOnBatchServer() {
         String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
-        utils.putVariable("endofday", endOfday);
+        scenarioDataContainer.putValue("endofday", endOfday);
     }
 
     @When("I get and store RT messages data from file {string}")

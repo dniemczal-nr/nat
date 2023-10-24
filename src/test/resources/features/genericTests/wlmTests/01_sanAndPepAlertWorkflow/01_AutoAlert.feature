@@ -17,7 +17,7 @@ Feature: WLM - S&P - 001 - Alert - Generate an Alert from data provided by Batch
 
   Scenario Outline: Check if New Alert is generated from data provided by BatchBridge Data Acquisition
     When I check & store CURRENTDAY date in NetReveal DB
-    And I put new date in endofday file on BATCH server
+    And I put remembered date in endofday file on BATCH server
     And I create EntityType <entityType> random test file with date on CURRENTDAY and store its name
     And I remove EntityType <entityType> file with the same name as the newly created one from Acquisition Done folder if exists
     And I put new created EntityType <entityType> test file into a waiting folder
