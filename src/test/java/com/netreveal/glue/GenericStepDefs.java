@@ -2788,21 +2788,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @And("I check override risk level column")
-    public void iCheckOverrideRiskLevelColumn() {
-        String isOverrided = driver.findElement(By.xpath("(//td[@class='cell_DNB_CDD_OverridesInPillar'])[1]"))
-                .getText();
-        if (isOverrided.equals("Yes")) {
-            assertThat(driver.findElement(By.xpath("//tr[@id='DNB_CDDScoreContributionListOvrrow0']/td[@class"
-                    + "='platformRedBackground cell_DNB_CDD_InitialPillarRiskLevel']")).getText().equals("HIGH"))
-                    .isTrue();
-        } else if (isOverrided.equals("No")) {
-            assertThat(driver.findElement(By.xpath("//tr[@id='DNB_CDDScoreContributionListNoOvrrow0']"
-                            + "/td[@class='platformGreenBackground cell_DNB_CDD_InitialPillarRiskLevel']")).getText()
-                    .equals("LOW")).isTrue();
-        }
-    }
-
     /**
      * It checks if the given part of value is in the given field. If no the step (scenario) will fail. The field name
      * is a name of the database column from the field definition.

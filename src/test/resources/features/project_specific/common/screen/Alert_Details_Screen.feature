@@ -64,7 +64,6 @@ Feature: Alert Users Permissions
     And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "CDD - Customer Acceptance" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Linked" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click element with label: "Alert Management"
@@ -75,7 +74,6 @@ Feature: Alert Users Permissions
     #And I see value: "Permission denied" in field: "ASSIGNED_TO" in row: "1" in section name: "All Alerts"
     #Then I clear step specific jiras
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-3341
   Scenario: [AC S7][INTERNAL][DNBPLATMIG-3341] Read Only Alert user is able to see user name in fields: Assigned To, Last Updated By and

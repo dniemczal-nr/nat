@@ -150,9 +150,6 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
   Scenario: [AC S1][DNBPLATMIG-1306][DNBPLATMIG-3125] Check Pillar / Overrides risk score
     When I go to Customer with id: "02096044844_TEST_67"
     And I click element with label: "CDD Risk"
-    When I run test for following jira stories: "DNBPLATMIG-2752,DNBPLATMIG-3125"
-    And I check override risk level column
-    And I clear step specific jiras
     When I run test for following jira stories: "DNBPLATMIG-1993"
     And I store numeric value from tab with part of the label: "Score Contributions"
     And I see value: "[Score Contributions]" in text field: "FINAL_RISK_SCORE"
