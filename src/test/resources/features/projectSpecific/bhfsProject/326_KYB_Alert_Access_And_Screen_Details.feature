@@ -19,12 +19,12 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
-    And I click element by id: "Search"
+    And I am searching for all alerts on All Alerts Page
     Then I am getting Alert ID from first Alert on All Alerts Page
     When I make sure that select view is set to "Generic" on All Alerts Page
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
-    And I click element by id: "Search"
+    And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     Then I see page with title: "CDD - KYB Alert"
     And I see header with name: "Assemble and View Alert Information"
@@ -56,7 +56,7 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
     And I make sure that select view is set to "Watch List Manager" on All Alerts Page
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
-    And I click element by id: "Search"
+    And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     And I get Alert ID from main content on Alert Details Page
     And I navigate to "Subjects" tab on Alert Details Page
@@ -64,7 +64,7 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
     And I enter remembered value: "customerName" to text field with ValueName: "CUSTOMER_SOURCE_REF_ID"
-    And I click element by id: "Search"
+    And I am searching for all alerts on All Alerts Page
     And I select the first available Customer on Customers Page
     And I click first link in field id: "EIM_SubjectDetAlertsHeadAlertstab"
     And I enter remembered value: "alertId" to text field with ID: "EIMBHFS_CustomerAlerts_AllAlerts_interactiveListTable_EIMBHFS_SubjectDetAlertsList_alertID_filterCell_0"
