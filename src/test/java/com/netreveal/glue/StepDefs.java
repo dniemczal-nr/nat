@@ -4133,6 +4133,25 @@ public class StepDefs {
         assertThat(dataSourceManagerPage.isTableContainingText(expectedText)).isTrue();
     }
 
+    @Then("^I assert that I see \"(.*)\" on AML Alert Details screen$")
+    public void iAssertThatISeeOnAmlAlertDetailsScreen(String expectedText) {
+        alertDetailsAmlPage = AlertDetailsAmlPage.initAlertDetailsAmlPage();
+        assertThat(alertDetailsAmlPage.isTableContainingText(expectedText)).isTrue();
+    }
+
+    @Then("^I assert that I see \"(.*)\" on EIM Search Subjects screen$")
+    public void iAssertThatISeeOnEimSearchSubjectsScreen(String expectedText) {
+        eimSearchSubjectsPage = EimSearchSubjectsPage.initEimSearchSubjectsPage();
+        assertThat(eimSearchSubjectsPage.isTableContainingText(expectedText)).isTrue();
+    }
+
+    @Then("^I check that \"(.*)\" column exists in \"(.*)\" list in \"(.*)\" folder$")
+    public void iCheckThatColumnExistsInListInFolder(String columnName, String listName, String folderName)
+            throws InterruptedException {
+        sharedListManagementPage = SharedListManagementPage.initSharedListManagementPage();
+        assertThat(sharedListManagementPage.isColumnInList(columnName, listName, folderName)).isTrue();
+    }
+
     @Then("^I assert that I can see all disclosures in matching disclosures are filled by \"(.*)\" "
             + "on Eim Search Disclosures screen$")
     public void iAssertThatICanSeeAllDisclosuresInMatchingDisclosuresAreFilledByOnEimSearchDisclosuresScreen(
@@ -6901,5 +6920,11 @@ public class StepDefs {
     public void iSearchForAlertWithIdOnAllAlertPage(String customerId) {
         allAlertsPage = AllAlertsPage.initAllAlertsPage();
         allAlertsPage.searchCssAlertWithCustomerId(customerId);
+    }
+
+    @When("^I enter \"([^\"]*)\" into Alert Identifier filter field on Customer Details screen$")
+    public void iEnterIntoAlertIdentifierFilterFieldOnCustomerDetailsScreen(String alertId) {
+        customersPage = CustomersPage.initCustomersPage();
+        customersPage.filterByAlertIdentifier(alertId);
     }
 }

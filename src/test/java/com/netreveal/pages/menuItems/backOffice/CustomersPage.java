@@ -49,6 +49,9 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
     @FindBy(xpath = "//table[contains(@id, 'Disclosure')]//tbody")
     private WebElement disclosuresTableBody;
 
+    @FindBy(xpath = "//input[contains(@title, 'Alert Identifier')]")
+    private WebElement alertIdentifierFilter;
+
     @FindBy(xpath = "(//span[contains(@class, 'TopLevel')]/a[contains(@id, 'EIM_Toolbar_Item_GoToAlertDetails')])[1]")
     private WebElement lastOpenedAlert;
 
@@ -134,5 +137,12 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
             entityId = messagePrefix + entityId;
         }
         return entityId;
+    }
+
+    public void filterByAlertIdentifier(String alertId) {
+        waits.waitForElementToBeClickableAndClick(alertIdentifierFilter);
+        alertIdentifierFilter.clear();
+        alertIdentifierFilter.sendKeys(alertId);
+        waitProcessingToFinish();
     }
 }
