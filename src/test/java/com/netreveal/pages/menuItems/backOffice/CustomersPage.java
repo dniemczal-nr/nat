@@ -141,6 +141,7 @@ public class CustomersPage extends CommonNetRevealPage<CustomersPage> {
 
     public void filterByAlertIdentifier(String alertId) {
         waits.waitForElementToBeClickableAndClick(alertIdentifierFilter);
+        alertIdentifierFilter.clear();
         alertIdentifierFilter.sendKeys(alertId);
         waitProcessingToFinish();
     }
