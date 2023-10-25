@@ -4488,11 +4488,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param iterator   e.g. used when there are more than one the same identifiers. We select which one we want to
      *                   use. Default value is 1.
      */
-    @And("^I click on checkbox with Identifier: \"([^\"]*)\" in Field with Name: \"([^\"]*)\"$")
+    @When("^I click on checkbox with Identifier: \"([^\"]*)\" in Field with Name: \"([^\"]*)\"$")
     public void iClickOnCheckBoxWithIdentifierInFieldWithName(String identifier, String fieldname, String iterator)
             throws Throwable {
-        String xpath = "(//a[contains(text(),'" + identifier + "')]/ancestor::td[contains(@class, '" + fieldname + "')"
-                + "]/preceding-sibling::td//input[@type='checkbox'])[" + iterator + "]";
+        String xpath = "(//a[contains(text(),'" + utils.getOrConvertValue(identifier) + "')]"
+                + "/ancestor::td[contains(@class, '" + fieldname + "')]/preceding-sibling::td//input[@type='checkbox'])"
+                + "[" + iterator + "]";
         utils.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();

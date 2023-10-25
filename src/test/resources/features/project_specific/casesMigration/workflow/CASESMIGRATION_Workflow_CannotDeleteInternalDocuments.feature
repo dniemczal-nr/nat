@@ -22,8 +22,7 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4551] Workflow - Cannot delete internal
     And I click button with label: "Save"
     Then I see page with title: "Case Details"
     When I click on tab with part of label: "Documents"
-    Then I see any element with id: "<deleteElementID>"
-    When I click element by id: "<deleteElementID>"
+    And I convert xpath: "<deleteElementXpath>" to cssSelector and click on element using cssSelector
     Then I do not see certain value: "<fileName>" in column name: "File name" in section: "Documents"
     When I click on tab with part of label: "Audit logs"
     Then I see following values in table
@@ -33,8 +32,8 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4551] Workflow - Cannot delete internal
     And I logout from application
 
     Examples:
-      | caseName          | fileName | deleteElementID                                                                                                                    |
-      | (H) Haavi, Emilie | test.txt | imgH_ALTINN_section_Details_LST_Documents_DNB__H_ALTINN_field_Docs_CLst_Delete_DNB__H_ALTINN_section_Details_LST_Documents_DNBrow3 |
+      | caseName          | fileName | deleteElementXpath             |
+      | (H) Haavi, Emilie | test.txt | //img[contains(@id, 'DNBrow')] |
 
 
   @DNBPLATMIG-4551_2

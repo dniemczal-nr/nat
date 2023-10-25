@@ -2,7 +2,7 @@
 @screen
 @P1
 @DashboardScreen
-Feature: [Dasboard][P1] Dashboard Screen
+Feature: [Dashboard][P1] Dashboard Screen
 
   Background:
     Given I open environment

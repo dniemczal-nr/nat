@@ -176,6 +176,72 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
         }
     }
 
+    @Given("^I select value: \"([^\"]*)\" from \"([^\"]*)\" where \"([^\"]*)\" and store it as a variable: "
+            + "\"([^\"]*)\"$")
+    public void iSelectValueFromWhereAndStoreItAsAVariable(String value, String queryName, String stepCondition,
+                                                           String variable)
+            throws Throwable {
+        //using space in value throws Invalid column name exception
+        value = value.replaceAll("\\s", "");
+        String sql = "SELECT " + value + " FROM " + queryName + " WHERE " + stepCondition;
+        final String count = "SELECT COUNT(*) FROM (" + sql + ")";
+
+        //Create Statement Object
+        String stmCondition = "";
+        if (!stepCondition.isEmpty()) {
+            stmCondition = " WHERE \n" + stepCondition;
+        }
+
+        PreparedStatement stm = DatabaseConnection.connection
+                .prepareStatement(Queries.getQuery(queryName) + stmCondition);
+
+        //Counting cells returned in query and storing value in variable cellsNum
+        ResultSet rsCount = stm.executeQuery(count);
+        assertThat(rsCount.next()).isTrue();
+        utils.putVariable("cellsNum", rsCount.getString("COUNT(*)"));
+
+        // Execute the SQL Query. Store results in ResultSet
+        ResultSet rs = stm.executeQuery(sql);
+
+        // Search for index of the requested column
+        int columnNo;
+        boolean columnFound = false;
+        ResultSetMetaData rsmd = rs.getMetaData();
+        // SQL Indexing starting with 1 (not 0).
+        for (columnNo = 1; columnNo <= rsmd.getColumnCount(); columnNo++) {
+            if (rsmd.getColumnName(columnNo).equals(value)) {
+                columnFound = true;
+                break;
+            }
+        }
+
+        // Check if query returns any data
+        assertThat(rs.next()).isTrue();
+
+        //if there is only one cell, loop while(rs.next()) is not executing
+        if (utils.getVariable("cellsNum").equals("1")) {
+            utils.putVariable(value, rs.getString(value));
+        } else {
+            //printing results on console and putting them into variable
+            int columnsNumber = rsmd.getColumnCount();
+            while (rs.next()) {
+                for (int i = 1; i <= columnsNumber; i++) {
+                    if (i > 1) {
+                        System.out.print(",  ");
+                    }
+                    String columnValue = rs.getString(i);
+                    //workaround because it throws NullPointerException when there are nulls in the table
+                    if (columnValue == null) {
+                        columnValue = "null";
+                    }
+                    System.out.print(columnValue + " " + rsmd.getColumnName(i));
+                    utils.putVariable(variable, columnValue);
+                }
+                System.out.println("");
+            }
+        }
+    }
+
     /**
      * It executes database query based on the queryName parameter and saves result (single column value)
      * to the replacement container.
