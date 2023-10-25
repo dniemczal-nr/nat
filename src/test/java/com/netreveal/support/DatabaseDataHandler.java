@@ -313,7 +313,6 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public void updateCurrentdayInDb(String newCurrentday) {
-
         String query = "UPDATE CALENDAR_STATE SET currentday = '" + newCurrentday + "'\n"
                 + "WHERE ROWNUM = 1";
         netRevealDatabase.loadQueryResultSet(query);
