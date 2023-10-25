@@ -306,4 +306,17 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "limit 1; ");
         return netRevealDatabase.getSingleColumnValuesFromResultSet("SANC_FLAG").get(0).equals("Y");
     }
+
+    public String getFromQueryResultFirstValueOfColumn(String query, String columnName) {
+        netRevealDatabase.loadQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet(columnName).get(0);
+    }
+
+    public void updateCurrentdayInDb(String newCurrentday) {
+
+        String query = "UPDATE CALENDAR_STATE SET currentday = '" + newCurrentday + "'\n"
+                + "WHERE ROWNUM = 1";
+        netRevealDatabase.loadQueryResultSet(query);
+        logger.info("CURRENTDAY updated in DB to '" + newCurrentday + "'");
+    }
 }

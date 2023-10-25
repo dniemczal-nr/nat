@@ -10,6 +10,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.text.ParseException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -299,16 +300,8 @@ public class TestFilesStepDefs {
         alertDetailsManualPage.isCorrectStatusPresent(status);
     }
 
-    @When("I check & store CURRENTDAY date in NetReveal DB")
-    public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
-        netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
-        String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
-        System.out.println("CURRENTDAY: " + currentDay);
-        scenarioDataContainer.putValue("CURRENTDAY", currentDay);
-    }
-
-    @When("I put remembered date in endofday file on BATCH server")
-    public void iPutNewDateInEndofdayFileOnBatchServer() throws SftpException {
+    @When("I put remembered CURRENTDAY in endofday file on BATCH server")
+    public void iPutRememberedCurrentdayInEndofdayFileOnBatchServer() throws SftpException {
         String filePath = Config.getTestDataAcquisitionFolderPath();
         testDataHandler.createNewFile(filePath, "endofday.txt",
                 scenarioDataContainer.getValue("CURRENTDAY"));
@@ -322,6 +315,23 @@ public class TestFilesStepDefs {
         testDataHandler.createNewFile(filePath, "endofday.txt", newDate);
         remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
+    }
+
+    @When("I set date to 'remembered date + {int} days' in endofday file on BATCH server and remember new ENDOFDAY")
+    public void iSetRememberedDateInEndofdayFileOnBatchServerAsRe(int days) throws SftpException, ParseException {
+        String filePath = Config.getTestDataAcquisitionFolderPath();
+        String rememberedDate = scenarioDataContainer.getValue("rememberedDate");
+        String increasedDate = utils.getDateIncreasedByDays(rememberedDate, "yyyy-MM-dd", days);
+        increasedDate = increasedDate.replace("-", "");
+        testDataHandler.createNewFile(filePath, "endofday.txt", increasedDate);
+        remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
+        scenarioDataContainer.putValue("endofday", increasedDate);
+    }
+
+    @When("I set remembered date to {string}")
+    public void iSetRememberedDateTo(String rememberedDateName) {
+        scenarioDataContainer.putValue("rememberedDate", scenarioDataContainer.getValue(rememberedDateName));
     }
 
     @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")

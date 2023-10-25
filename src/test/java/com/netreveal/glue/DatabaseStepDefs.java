@@ -6,8 +6,11 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.File;
+import java.text.ParseException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,8 +18,11 @@ import java.util.Map;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class DatabaseStepDefs {
-    private ScenarioDataContainer scenarioDataContainer;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DatabaseDataHandler databaseDataHandler;
+    private static final Logger logger = LogManager.getLogger();
+
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = Utils.getInstance();
 
@@ -76,6 +82,39 @@ public class DatabaseStepDefs {
         String date = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
+    }
+
+    @When("I check & store CURRENTDAY date in NetReveal DB")
+    public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String currentDay = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
+                "select CURRENTDAY from calendar_state", "CURRENTDAY");
+        logger.info("CURRENTDAY: " + currentDay);
+        scenarioDataContainer.putValue("CURRENTDAY", currentDay);
+    }
+
+    @When("I get and store last date of event timestamp from smbd_detection DB table")
+    public void iGetLastDateOfEventTimestampFromSmbdDetectionDbTable() throws ParseException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String lastEventTimestamp = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
+                "SELECT event_timestamp\n"
+                        + "FROM smbd_detection sd\n"
+                        + "ORDER BY sd.event_timestamp DESC\n"
+                        + "FETCH FIRST 1 ROWS ONLY", "event_timestamp");
+        lastEventTimestamp = utils.getDateFormatted(lastEventTimestamp, "yyyy-MM-dd");
+        scenarioDataContainer.putValue("lastEventTimestamp", lastEventTimestamp);
+    }
+
+    @When("I update CURRENTDAY value in calendar_state DB table if the date is earlier than ENDOFDAY date")
+    public void iUpdateCurrentdayValueInCalendarStateDbTableIfTheDateIsEarlierThanEndofdayDate() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String endOfDay = utils.getDateFromValueWithoutSeparators(scenarioDataContainer.getValue("endofday"));
+        String currentDay = utils.getDateFromValueWithoutSeparators(scenarioDataContainer.getValue("CURRENTDAY"));
+        boolean isCurrentDayEarlierThanEndOfDay = utils.compareTwoStringDates(currentDay, "yyyy-MM-dd",
+                endOfDay, "yyyy-MM-dd") < 0;
+        if (isCurrentDayEarlierThanEndOfDay) {
+            databaseDataHandler.updateCurrentdayInDb(endOfDay);
+        }
     }
 
     @Then("I assert that data for generated Batch alert in DB is consistent with values below:")
