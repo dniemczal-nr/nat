@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_AmlCreateCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
+@OOTB_AML
 @AmlSaCases
 @01_AmlCreateCase
 
@@ -16,7 +17,7 @@ Feature: AML - Permissions - 01 - Case - Create Case
     And I create case with following data and save:
       | field             | value                     |
       | Name              | Create Case Test          |
-      | Description       | Beast Create Case         |
+      | Description       | Test Create Case         |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
     Then I see successfully created Case on case Details Page
@@ -35,7 +36,7 @@ Feature: AML - Permissions - 01 - Case - Create Case
     And I create case with following data and save:
       | field             | value                     |
       | Name              | Create Case Test          |
-      | Description       | Beast Create Case         |
+      | Description       | Test Create Case         |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
     Then I see successfully created Case on case Details Page

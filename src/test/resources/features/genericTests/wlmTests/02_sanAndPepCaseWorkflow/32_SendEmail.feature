@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@32_SendEmail" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @32_SendEmail
@@ -18,13 +19,13 @@ Feature: WLM - S&P - 032 - Case - Send Email
     And I create a new WLM case with following data and save
       | field             | value             |
       | Name              | Create Case Test  |
-      | Description       | Beast Create Case |
+      | Description       | Create Case |
       | Type/Sub-Type     | Sanctions & PEP   |
       | Organization Unit | Group             |
     Then I see successfully created Case on case Details Page
     When I navigate to "Content" tab on Case Details Page
     And I navigate to "Email" Tab in Content Tab on Case Details Page
-    And I send Email to "user@baesystems.com" on on Case Details Page
+    And I send Email to "user@netreveal.ai" on on Case Details Page
     Then I assert that remembered email is present on Case Details Page
 
     Examples:
@@ -42,7 +43,7 @@ Feature: WLM - S&P - 032 - Case - Send Email
       | Date From     | 01/05/2009          |
     And I store first available Case ID on All Cases Page
     And I select first available Case checkbox on all Cases Page
-    And I send Email to "user@baesystems.com" on all Cases Page
+    And I send Email to "user@netreveal.ai" on all Cases Page
     And I search for stored Case ID on All Cases Page
     And I select the first available case on All Cases Page
     And I navigate to "Content" tab on Case Details Page

@@ -16,6 +16,9 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
     @FindBy(xpath = "//span[contains(@id,'Save')]")
     private WebElement saveButton;
 
+    @FindBy(xpath = "//span[contains(@class,' cs-icon cs-icon-chevron-right')]")
+    private WebElement goToNextPage;
+
     @FindBy(xpath = "//textarea[contains(@id,'TaskDescription')]")
     private WebElement descriptionField;
 
@@ -39,7 +42,7 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
 
     public void createNewTask() {
         waits.waitForElementToBeClickableAndClick(newTaskButton);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -66,7 +69,6 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
                 }
                 if (utils.isElementPresent(nextPageButton) && nextPageButton.isDisplayed()) {
                     nextPageButton.click();
-                    Thread.sleep(2000);
                 }
                 isNextPagePresent = utils.isElementPresent(nextPageButton);
             }
@@ -74,7 +76,22 @@ public class DelegatedOverduePage extends CommonNetRevealPage<DelegatedOverduePa
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public void accessSpecifiedTask() {
+    public void accessSpecifiedTask()  throws InterruptedException {
+        String caseName = scenarioDataContainer.getValue("caseName");
+        boolean found = false;
+        String nextPageNumberButton = "//nav[contains(@class,'btn-group cs-pagination-btn-group ')]"
+                    + "/span/following-sibling::a";
+        boolean nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+        while (nextPagePresent && !found) {
+            String path = "//td[contains(@class,'Task')]//span[contains(text(),'"
+                            + scenarioDataContainer.getValue("sampleText") + "')]";
+
+            waits.waitForElementToBeClickableAndClick(By.xpath(path));
+            found = utils.isElementPresent(By.xpath(path));
+            goToNextPage.click();
+            utils.wait(3000);
+            nextPagePresent = utils.isElementPresent(By.xpath(nextPageNumberButton));
+        }
         String path = "//td[contains(@class,'Task')]//span[contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(path));

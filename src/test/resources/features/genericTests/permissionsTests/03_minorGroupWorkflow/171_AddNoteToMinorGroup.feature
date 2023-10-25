@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsMinorGroup
 @All
+@OOTB_EIM
 @GEN_171_AddNote
 
 Feature: Permissions - 171 - Minor Groups - Add Note to Minor Group

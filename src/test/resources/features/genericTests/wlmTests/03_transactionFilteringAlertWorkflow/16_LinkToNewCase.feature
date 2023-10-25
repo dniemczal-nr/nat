@@ -1,12 +1,13 @@
 #mvn clean verify -Dcucumber.filter.tags="@16_WlmTFLinkToNewCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @WlmSa
+@OOTB_WLM
 @WlmSaAlerts
 @WlmTf
 @WlmTfAlerts
 @16_WlmTFLinkToNewCase
 
-Feature: WLM - TF - 16 - Alert - Link Alert to New Case
+Feature: WLM - TF - 016 - Alert - Link Alert to New Case
 
   Background:
     Given I open NetReveal Environment
@@ -22,7 +23,7 @@ Feature: WLM - TF - 16 - Alert - Link Alert to New Case
       | Active/Inactive | Inactive              |
       | Status          | Unlinked              |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to New Case" on WLM Alert Details Page
+    And I select key action "Link to New Case" on Alert Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     And I create a new WLM case and fill the Case Details Pages with following data and save:
       | field       | value              |
@@ -46,12 +47,13 @@ Feature: WLM - TF - 16 - Alert - Link Alert to New Case
       | Active/Inactive | Inactive              |
       | Status          | Blocked               |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to New Case" on WLM Alert Details Page
+    And I select key action "Link to New Case" on Alert Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     And I create a new WLM case and fill the Case Details Pages with following data and save:
       | field       | value              |
       | Name        | NewCaseName        |
       | Description | NewCaseDescription |
+    And I reset result view on Case Details Page
     And I select the first available alert on Case Details Page
     Then I assert that Alert status is "Linked"
 
@@ -70,7 +72,7 @@ Feature: WLM - TF - 16 - Alert - Link Alert to New Case
       | Active/Inactive | Inactive              |
       | Status          | Released              |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Link to New Case" on WLM Alert Details Page
+    And I select key action "Link to New Case" on Alert Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     And I create a new WLM case and fill the Case Details Pages with following data and save:
       | field       | value              |

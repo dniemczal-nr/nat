@@ -2,8 +2,9 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
+import com.netreveal.support.ScenarioDataContainer;
 import com.netreveal.support.SimpleSupport;
-import com.netreveal.support.TestFilesSupplier;
+import com.netreveal.support.TestDataHandler;
 import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
@@ -14,6 +15,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.core.IsCollectionContaining.hasItem;
 import static org.hamcrest.core.IsCollectionContaining.hasItems;
@@ -22,7 +24,9 @@ public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
-    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
@@ -40,14 +44,14 @@ public class CaseStepDefs {
     @Then("^I enter the comment on Action Comment Section on Case Details Page$")
     public void iEnterTheCommentOnActionCommentSectionOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        caseDetailsPage.fillCommentField();
+        caseDetailsPage.fillCommentFieldWithDefaultText();
         caseDetailsPage.clickSave();
     }
 
     @Then("I assert that first current linked S&P alert has status {string} on Case Details Page")
     public void iAssertThatFirstCurrentLinkedSpAlertHasStatusOnCaseDetailsPage(String status) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
-        assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status));
+        assertThat(caseDetailsPage.isFirstCurrentAlertStatusCorrect(status)).isTrue();
     }
 
     @When("I continue action choosing reason {string} on Case Details Page")
@@ -191,10 +195,36 @@ public class CaseStepDefs {
         caseDetailsPage.selectFirstAvailableCustomer();
     }
 
+    @When("^I link Customer to current Case in Customers tab and store its ID on Case Details Page$")
+    public void iLinkCustomerToCurrentCaseInCustomersTabAndStoreItsIdOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkCustomerToCaseArrow();
+        caseDetailsPage.findCustomerById("%C%");
+        caseDetailsPage.getFirstAvailableCustomerId();
+        caseDetailsPage.selectFirstAvailableCustomer();
+    }
+
+    @When("I link Customer with remembered customerId to current Case in Customers tab on Case Details Page")
+    public void iLinkCustomerWithRememberedIdToCurrentCaseInCustomersTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.clickLinkCustomerToCaseArrow();
+        caseDetailsPage.findCustomerById(scenarioDataContainer.getValue("customerId"));
+        caseDetailsPage.getFirstAvailableCustomerId();
+        caseDetailsPage.selectFirstAvailableCustomer();
+    }
+
     @Then("^I assert that remembered Customer is present on Case Details Page$")
     public void iAssertThatRememberedCustomerIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.resetResultView();
         assertThat(caseDetailsPage.isRememberedCustomerPresent()).isTrue();
+    }
+
+    @Then("^I assert that remembered Customer Id is present on Case Details Page$")
+    public void iAssertThatRememberedCustomerIdIsPresentOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.resetResultView();
+        assertThat(caseDetailsPage.isRememberedCustomerIdPresent()).isTrue();
     }
 
     @When("^I select remembered Customer on Case Details Page$")
@@ -505,6 +535,18 @@ public class CaseStepDefs {
         caseDetailsPage.findCaseById("%C%");
         caseDetailsPage.getFirstCaseNameAvailableToSelect();
         caseDetailsPage.selectFirstCase();
+        int counter = 0;
+        while (caseDetailsPage.isEntityLockedNotificationPresent() && counter < 5) {
+            caseDetailsPage.selectAnotherCaseThanRememberedOneAndSaveItsName();
+            counter++;
+        }
+        if (caseDetailsPage.isEntityLockedNotificationPresent()) {
+            try {
+                caseDetailsPage.logThatEntityIsLocked();
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
     @Then("^I assert that remembered Case is present on Case Details Page$")
@@ -549,10 +591,23 @@ public class CaseStepDefs {
         caseDetailsPage.changeRelationshipType();
     }
 
+    @When("I change Customer relationship type to {string} on Case Details Page")
+    public void iChangeRelationshipTypeToOnCaseDetailsPage(String newRelationshipType) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.changeRelationshipType(newRelationshipType);
+    }
+
     @Then("^I assert that remembered relationship type is present on Case Details Page$")
     public void iAssertThatRememberedRelationshipTypeIsPresentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         assertThat(caseDetailsPage.isRememberedRelationshipTypePresent()).isTrue();
+    }
+
+    @Then("I assert that relationship type is changed on Case Details Page")
+    public void iAssertThatRelationshipTypeIsChangedOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        assertWithMessage("Check logs for more info.")
+                .that(caseDetailsPage.isRelationshipTypeChanged()).isTrue();
     }
 
     @When("^I send Notification to \"(.*)\" on Case Details Page$")
@@ -688,8 +743,22 @@ public class CaseStepDefs {
         caseDetailsPage.clickSearch();
         caseDetailsPage.selectFirstNotLockedAlert();
         caseDetailsPage.selectReason("Doubt Present");
-        caseDetailsPage.fillCommentField();
+        caseDetailsPage.fillCommentFieldWithDefaultText();
         caseDetailsPage.clickSave();
+    }
+
+    @When("I link Alert to current Case in Related Alerts tab on Case Details Page")
+    public void iLinkAlertToCurrentCaseInRelatedAlertsTabOnCaseDetailsPage() {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.fillStatusFilter("New");
+        caseDetailsPage.selectFirstAvailableAlertInRelatedAlertTab();
+    }
+
+    @When("^I apply the following filters in Customers view on Case Details Page:$")
+    public void iApplyTheFollowingFiltersInCustomersViewOnCaseDetailsPage(DataTable dataTable) {
+        List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        caseDetailsPage.applyFiltersToCustomersView(list);
     }
 
     @Then("I assert that Case Reason value is: \"(.*)\"$")
@@ -758,14 +827,14 @@ public class CaseStepDefs {
         caseDetailsPage.iWaitRefreshAndCheckStatus(statusName);
     }
 
-    @When("I create test file {string} in deafult test files directory")
-    public void iCreateTestFileInDefaultTestFilesDirectory(String fileName) {
-        testFilesSupplier.createNewFile(Config.getBeastTestFilesFolderPath(), fileName, "t");
+    @When("I create test file {string} with content {string} in CUSTOMERS test files directory")
+    public void iCreateTestFileWithContentInCustomersTestFilesDirectory(String fileName, String content) {
+        testDataHandler.createNewFile(Config.getCustomerTestFilesPath(), fileName, content);
     }
 
     @Then("I remove test file from default test files directory")
     public void iRemoveTestFileFromDefaultTestFilesDirectory(String fileName) {
-        testFilesSupplier.removeFileFromLocalDirectory(Config.getBeastTestFilesFolderPath(), fileName);
+        testDataHandler.removeFileFromLocalDirectory(Config.getTestDataAcquisitionFolderPath(), fileName);
     }
 
     @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier "

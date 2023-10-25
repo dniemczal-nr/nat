@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@36_RemoveTask" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @36_RemoveTask
@@ -22,6 +23,7 @@ Feature: WLM - TF - 036 - Case - Remove Task from existing Case
     And I select the first not locked Case on All Cases Page
     And I navigate to "Tasks" tab on Case Details Page
     And I add a Task if there is no Task added on Case Details Page
+    And I get task description from first available task on Case Details Page
     And I delete first task using trash icon on Case Details Page
     Then I assert that task is deleted on Case Details Page
 

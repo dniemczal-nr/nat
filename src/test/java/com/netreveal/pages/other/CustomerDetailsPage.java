@@ -100,7 +100,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//input[contains(@id,'CustomerAssociatedParty_LastName')]")
     private WebElement associatedPartyLastNameField;
 
-    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]"
+            + "| //div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     @FindBy(xpath = "(//a[contains(@id,'Association')]/img)[1]")
@@ -128,7 +129,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//select[contains(@id,'LINKED')]/option[contains(text(),'Business')]")
     private WebElement businessRelationshipType;
 
-    @FindBy(xpath = "//td[contains(@class,'RELATED_AS')][contains(text(),'Business')]")
+    @FindBy(xpath = "//td[contains(@class,'LINKED_AS')][contains(text(),'Business')]")
     private WebElement businessRelationshipTypeOfCustomerToCustomer;
 
     @FindBy(xpath = "//td[contains(@class,'RELATED_AS')][contains(text(),'Business')]")
@@ -215,9 +216,6 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
     private WebElement caseDescriptionField;
 
-    @FindBy(xpath = "//td[contains(text(),'No records found')]")
-    private WebElement noRecordsFound;
-
     @FindBy(xpath = "(//tr[contains(@id,'CurrentExemptionsrow')])[1]")
     private WebElement firstCurrentExemptionsRow;
 
@@ -227,8 +225,11 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     @FindBy(xpath = "//div[contains(@class,'screenCellContent')]/div[contains(@id,'CustCurrentMonitors')]")
     private WebElement customersCurrentMonitorsSection;
 
-    @FindBy(xpath = "//input[contains(@id, 'alertID')]")
+    @FindBy(xpath = "//input[contains(@id, 'AlertID')]")
     private WebElement alertIdValue;
+
+    @FindBy(xpath = "//input[contains(@id, 'Description')]")
+    private WebElement alertDescriptionValue;
 
     @FindBy(xpath = "//span[contains(@class,'chevron-right')]")
     private WebElement nextPageButton;
@@ -257,7 +258,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(dateChargedField);
         dateChargedField.sendKeys(utils.getSampleDate());
         waits.waitForElementVisibility(chargedOffenceField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         chargedOffenceField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -286,7 +287,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(editArrestDetailsHeader);
         waits.waitForElementVisibility(chargedOffenceField);
         chargedOffenceField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         chargedOffenceField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -341,7 +342,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredField() {
         waits.waitForElementVisibility(newAssociatedPartyHeader);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         associatedPartyLastNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -405,7 +406,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void addNote() {
         waits.waitForElementToBeClickableAndClick(addNoteIcon);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         noteTextField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -502,7 +503,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void fillRequiredFieldsToUpdateCustomerExemptionStatus() {
         waits.waitForElementVisibility(getHeader());
         newExpiryDateField.sendKeys(utils.getSampleDate());
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         commentField.clear();
         commentField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
@@ -522,7 +523,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void fillRequiredFieldsToUpdateCustomerMonitoringStatus() {
         waits.waitForElementVisibility(getHeader());
         newExpiryDateField.sendKeys(utils.getSampleDate());
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         commentField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -534,25 +535,12 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         return utils.isElementPresent(By.xpath(path));
     }
 
-    public boolean isRememberedAlertDescriptionPresent() throws InterruptedException {
+    public boolean isRememberedAlertDescriptionPresent() {
         waits.waitForElementVisibility(endOfInteractiveTable);
+        alertDescriptionValue.sendKeys(scenarioDataContainer.getValue("sampleText"));
+        waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
-        boolean isNextPagePresent = utils.isElementPresent(
-                driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
-        while (isNextPagePresent) {
-            Thread.sleep(3000);
-            if (utils.isElementPresent(By.xpath(path))) {
-                return true;
-            }
-            waits.waitForProcessingToFinish(processingTable);
-            driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")).click();
-            Thread.sleep(3000);
-            waits.waitForProcessingToFinish(processingTable);
-
-            isNextPagePresent = utils.isElementPresent(
-                    driver.findElement(By.xpath("//span[contains(@title, 'Go To Next Page')]")));
-        }
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -573,6 +561,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForProcessingToFinish(processingTable);
         alertIdValue.click();
         alertIdValue.clear();
+        alertDescriptionValue.click();
+        alertDescriptionValue.clear();
         String alertId = scenarioDataContainer.getValue("alertId");
         alertIdValue.sendKeys(alertId);
         waits.waitForProcessingToFinish(processingTable);
@@ -584,7 +574,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementVisibility(firstEntityRow);
         waits.waitForProcessingToFinish(processingTable);
         alertIdValue.click();
-        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
+        String path = "//td[contains(@class,'ALERT_IDENTIFIER')]//a[contains(text(),'"
                 + alertId + "')]";
         String path2 = "//td[contains(@class,'ALERT_IDENTIFIER')][contains(text(),'"
                 + alertId + "')]";
@@ -596,11 +586,13 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        dueDate.click();
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -704,11 +696,13 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
         clickContinue();
+        dueDate.click();
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
         clickSave();
     }
@@ -788,7 +782,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
             waits.waitForElementVisibility(dateChargedField);
             dateChargedField.sendKeys(utils.getSampleDate());
             waits.waitForElementVisibility(chargedOffenceField);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
             chargedOffenceField.sendKeys(uniqueText);
             waits.waitForElementToBeClickableAndClick(saveAssociatedInformationButton);
         }
@@ -803,8 +797,8 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
     public void rescoreCustomerCddRiskWithReason(String reason) {
         waits.waitForElementToBeClickableAndClick(rescoreButton);
         utils.chooseValueFromSelectDropdown(cddRescoringReasonDropdown, reason);
-        String commentValue = utils.getTextWithUniqueTimestamp("BEAST rescoring comment");
-        scenarioDataContainer.putValue("beastComment", commentValue);
+        String commentValue = utils.getTextWithUniqueTimestamp("Test rescoring comment");
+        scenarioDataContainer.putValue("testComment", commentValue);
         cddRescoringCommentFiled.sendKeys(commentValue);
         waits.waitForElementToBeClickableAndClick(cddRescoringAddCustomerNotesCheckbox);
         cddRescoringSubmitButton.click();
@@ -814,16 +808,17 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
         waits.waitForElementToBeClickableAndClick(adjustRiskButton);
         externalInfoScoreContributionField.clear();
         externalInfoScoreContributionField.sendKeys("150");
-        utils.clickElementUntilIsPresented(cddRiskAdjustmentReasonChoiceCloseButton);
+        utils.clickElementUntilIsPresented(cddRiskAdjustmentReasonChoiceCloseButton, initCommonNetRevealPage()
+                .getErrorOrWarningMessageWebElement());
         utils.chooseElementFromTokenizedDropdown(cddRiskAdjustmentReasonDropdown, reason);
-        String commentValue = utils.getTextWithUniqueTimestamp("BEAST rescoring comment");
-        scenarioDataContainer.putValue("beastComment", commentValue);
+        String commentValue = utils.getTextWithUniqueTimestamp("Test rescoring comment");
+        scenarioDataContainer.putValue("testComment", commentValue);
         cddRiskAdjustmentCommentFiled.sendKeys(commentValue);
         saveButton.click();
     }
 
     public boolean isCommentValuePresentOnPage() {
-        String commentXpath = "//*[contains(text(),'" + scenarioDataContainer.getValue("beastComment") + "')]";
+        String commentXpath = "//*[contains(text(),'" + scenarioDataContainer.getValue("testComment") + "')]";
         boolean isPresent = utils.isElementPresent(By.xpath(commentXpath));
         while (!isPresent && goToNextPageIfExists()) {
             waits.waitForElementVisibility(getHeader());

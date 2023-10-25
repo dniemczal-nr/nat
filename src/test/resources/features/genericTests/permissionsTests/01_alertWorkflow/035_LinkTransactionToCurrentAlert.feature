@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_035_LinkTransactionToCurrentAlert
 
 Feature: Permissions - 035 - Alert - Link Transaction To Current Alert
@@ -14,7 +15,11 @@ Feature: Permissions - 035 - Alert - Link Transaction To Current Alert
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I am searching for all alerts on All Alerts Page
+    And I am providing and submitting a search criteria on All Alerts:
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
+      | Active/Inactive | Active                    |
+      | Type/Sub-Type   | AML - Suspicious Activity |
     And I select the first not locked alert on All Alerts Page
     And I am getting Alert ID from main content on Alert Details Page
     And I navigate to "Entities" tab on Alert Details Page

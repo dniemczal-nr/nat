@@ -75,7 +75,7 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
     private WebElement userMenuButton;
 
     protected Waits waits = new Waits();
-    private Utils utils = new Utils();
+    private Utils utils = Utils.getInstance();
 
     public static MainMenuPage initMainMenuPage() {
         return new MainMenuPage().get();
@@ -108,7 +108,6 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
         return (CommonNetRevealPage) new CommonNetRevealPage().get();
     }
 
-    //FORBEASTCORE
     public boolean isMenuItemPresent(String menuOption) {
         List<String> extractedMenuItemLevels = new ArrayList<>(Arrays.asList(menuOption.split("->")));
         Deque<String> stackOfMenuLevels = new ArrayDeque<>(extractedMenuItemLevels);
@@ -123,8 +122,9 @@ public class MainMenuPage extends BasePage<MainMenuPage> {
             WebElement parent = driver.findElement(lowestStackLevel);
             waits.waitForElementToBeClickableAndClick(parent);
             popValue = stackOfMenuLevels.pop();
-            lowestStackLevelXpath = "//nav//a[text()='" + popValue + "']//parent::li"
-                    + " | //nav//span[text()='" + popValue + "']//parent::li";
+            lowestStackLevelXpath = "(" + lowestStackLevelXpath + ")//a[text()='" + popValue
+                    + "']//parent::li | " + "(" + lowestStackLevelXpath + ")//span[text()='"
+                    + popValue + "']//parent::li";
             lowestStackLevel = By.xpath(lowestStackLevelXpath);
             isLowestStackLevelPresent = utils.isElementPresent(lowestStackLevel)
                     ? driver.findElement(lowestStackLevel).isDisplayed() : false;

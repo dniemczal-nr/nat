@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@16_UnlinkCustomerFromCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @16_UnlinkCustomerFromCase
@@ -18,7 +19,7 @@ Feature: WLM - S&P - 016 - Case - Unlink Customer from Case
     And I am searching for all customers on Customers Page
     And I get first Customer Name on Customers Page
     And I select first Customer checkbox on Customers Page
-    And I link Customer To new Case on Customers Page (Mass Action)
+    And I link Customer To new "Sanctions & PEP" Case on Customers Page - Mass Action
     And I navigate to "Subjects" tab on Case Details Page
     And I navigate to "Customers" Tab in Subjects Tab on Case Details Page
     Then I assert that remembered Customer is present on Case Details Page

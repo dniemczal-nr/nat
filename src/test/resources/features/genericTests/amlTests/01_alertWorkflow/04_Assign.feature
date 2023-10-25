@@ -1,8 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@04_Assign" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-  #todo
-
 @AmlSa
+@OOTB_AML
 @AmlSaAlerts
 @04_Assign
 
@@ -11,7 +10,7 @@ Feature: AML - 004 - Alert - Assign an Alert
   Background:
     Given I open NetReveal Environment
 
-  Scenario Outline: Check if specified user can assign Alert to him using hyperlink
+  Scenario Outline: Check if specified user can assign Alert to him using Related Cases hyperlink
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -19,9 +18,10 @@ Feature: AML - 004 - Alert - Assign an Alert
       | field           | value                     |
       | Date From       | 01/01/2000                |
       | Active/Inactive | Active                    |
-      | Status          | New                       |
       | Type/Sub-Type   | AML - Suspicious Activity |
-    And I assign first not locked Alert to me (using hyperlink) on Alert Details Page
+
+    And I assign first not locked Alert using first Related Cases hyperlink on Alert Details Page
+    And I select the first not locked alert on All Alerts Page
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page

@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@23_Reopen" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
+@OOTB_AML
 @AmlSaAlerts
 @23_Reopen
 
@@ -14,14 +15,15 @@ Feature: AML - 023 - Alert - Reopen an Alert
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
     And I am providing and submitting a search criteria on All Alerts:
-      | field           | value      |
-      | Date From       | 01/01/2000 |
-      | Active/Inactive | Inactive   |
-      | Status          | <status>   |
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
+      | Active/Inactive | Inactive                  |
+      | Type/Sub-Type   | AML - Suspicious Activity |
+    And I enter value: "<status>" to filter field: "Status"
     And I select the first not locked alert on All Alerts Page
     And I select key action "Reopen" on Alert Details Page
     And I continue reopening action "without" removing from Exclusion List & reason "Other" on Alert Details Page
-    Then I assert that Alert status is "Assigned" on Alert Details Page
+    Then I assert that Alert status is "Triage" on Alert Details Page
 
     Examples:
       | user  | status                |

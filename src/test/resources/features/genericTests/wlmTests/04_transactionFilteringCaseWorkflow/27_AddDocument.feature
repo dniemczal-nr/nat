@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@27_AddDocument" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @27_AddDocument
@@ -18,7 +19,7 @@ Feature: WLM - TF - 027 - Case - Add Document to Case
     And I create a new WLM case with following data and save
       | field             | value                 |
       | Name              | Create Case Test      |
-      | Description       | Beast Create Case     |
+      | Description       | Test Create Case     |
       | Type/Sub-Type     | Transaction Filtering |
       | Organization Unit | Group                 |
     Then I see successfully created Case on case Details Page

@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@05_AmlCloseCaseFromCaseQaStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
+@OOTB_AML
 @AmlSaCases
 @05_AmlCloseCaseFromCaseQaStatus
 
@@ -13,8 +14,8 @@ Feature: AML - Permissions - 05 - Case - Close case from Case Qa status
     And I open menu item: "My Work->My Cases->Create Case"
     And I create case with following data and save:
       | field             | value                     |
-      | Name              | Beast Case Name           |
-      | Description       | Beast Case Description    |
+      | Name              | Test Case Name           |
+      | Description       | Test Case Description    |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
     And I click key action type: "Close" on Case Details Page

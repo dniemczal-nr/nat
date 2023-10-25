@@ -2,6 +2,7 @@ package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -29,10 +30,13 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
     @FindBy(xpath = "//textarea[contains(@id,'DescriptionCreateAlert')]")
     private WebElement descriptionField;
 
+    @FindBy(xpath = "//input[contains(@id,'AlertShortDescription')]")
+    private WebElement transactionAlertDescriptionField;
+
     @FindBy(xpath = "//span[contains(@id,'Continue')]")
     private WebElement continueButton;
 
-    @FindBy(xpath = "//input[contains(@id,'Alert_Score')]")
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
@@ -101,7 +105,7 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
@@ -118,6 +122,9 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
                 + scenarioDataContainer.getValue("sampleText") + "')]";
         waits.waitForElementVisibility(firstAlertRow);
+        transactionAlertDescriptionField.sendKeys(scenarioDataContainer.getValue("sampleText")
+                + Keys.ENTER);
+        waits.waitForElementVisibility(By.xpath(path));
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -135,11 +142,11 @@ public class TransactionsPage extends CommonNetRevealPage<TransactionsPage> {
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         caseNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("caseName", uniqueText);
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
     }
 
     public void clickContinue() {

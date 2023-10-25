@@ -1,0 +1,62 @@
+#mvn clean verify -Dcucumber.filter.tags="@NetRevealAlertFromBatch" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+
+@NetReveal
+@NetRevealSanity
+@NetRevealAlertFromBatch
+
+Feature: Check if Batch alerts were generated as expected
+
+  @NetRevealAlertFromBatch_DbCheck_ITA
+  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
+    When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
+    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
+    And I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file
+    Then I assert that data for generated Batch alerts in DB is correct
+
+    Examples:
+      | orgUnit |
+      | ITA     |
+
+  @NetRevealAlertFromBatch_DbCheck_ARG
+  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
+    When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
+    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
+    And I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file
+    Then I assert that data for generated Batch alerts in DB is correct
+
+    Examples:
+      | orgUnit |
+      | CAN     |
+
+  @NetRevealAlertFromBatch_DbCheck_CAN
+  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
+    When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
+    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
+    And I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file
+    Then I assert that data for generated Batch alerts in DB is correct
+
+    Examples:
+      | orgUnit |
+      | ARG     |
+
+  @NetRevealAlertFromBatch_DbCheck_USA
+  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
+    When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
+    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
+    And I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file
+    Then I assert that data for generated Batch alerts in DB is correct
+
+    Examples:
+      | orgUnit |
+      | USA     |
+
+  @NetRevealAlertFromBatch_DbCheck_LUX
+  Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
+    When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
+    And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
+    And I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file
+    Then I assert that data for generated Batch alerts in DB is correct
+
+    Examples:
+      | orgUnit |
+      | LUX     |

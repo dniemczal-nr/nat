@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsAlert
 @All
+@OOTB_EIM
 @GEN_007_AddNote
 
 Feature: Permissions - 007 - Alert - Add Note
@@ -16,7 +17,7 @@ Feature: Permissions - 007 - Alert - Add Note
     And I open menu item: "Group Work->All Alerts"
     And I am searching for all alerts on All Alerts Page
     And I select the first not locked alert on All Alerts Page
-    And I navigate to "Content" tab on Alert Details Page
+#    And I navigate to "Content" tab on Alert Details Page
     And I navigate to "Notes" Tab in Content Tab on Alert Details Page
     And I add a note on Alert Details Page
     Then I assert that new Note is created on Alert Details Page

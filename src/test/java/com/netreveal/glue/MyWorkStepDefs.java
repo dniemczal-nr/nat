@@ -58,7 +58,9 @@ public class MyWorkStepDefs {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
         simpleSupport.setCreateAlert(list);
+        createAlertPage = CreateAlertPage.initCreateAlertPage();
         createAlertPage.fillCreateAlertFirstFields(simpleSupport.getCreateAlert());
+        createAlertPage.fillCreateAlertSecondFields(simpleSupport.getCreateAlert());
     }
 
     @Then("^I add the \"(.*)\" column to the result section on my alerts$")
@@ -139,7 +141,7 @@ public class MyWorkStepDefs {
         createCasePage.fillCreateCaseFieldsAml(simpleSupport.getCreateCase());
     }
 
-    @Then("^I create WLM case with following data and save:$")
+    @Then("I create WLM case with following data and save:")
     public void iCreateWlmCaseWithFollowingDataAndSave(DataTable dataTable) {
         List<Map<String, String>> list = dataTable.asMaps(String.class, String.class);
         simpleSupport = new SimpleSupport();
@@ -578,7 +580,7 @@ public class MyWorkStepDefs {
     }
 
     @When("^I access specified Task by clicking Task description on Delegated Task Overdue Page$")
-    public void iAccessSpecifiedTaskByClickingTaskDescriptionOnDelegatedTaskOverduePage() {
+    public void iAccessSpecifiedTaskByClickingTaskDescriptionOnDelegatedTaskOverduePage() throws InterruptedException  {
         delegatedOverduePage = DelegatedOverduePage.initMyDelegatedTasksOverduePage();
         delegatedOverduePage.accessSpecifiedTask();
     }

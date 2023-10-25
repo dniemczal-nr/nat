@@ -10,7 +10,12 @@ import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
@@ -19,6 +24,7 @@ import org.w3c.dom.NodeList;
 import java.io.*;
 import java.nio.file.Path;
 import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -42,6 +48,17 @@ public class Utils extends BasePage<Utils> {
     private Hashtable<String, String> replacementContainer = new Hashtable<>();
     private Properties locatorProperties = new Properties();
     private Properties configurationProperties = new Properties();
+    private static Utils instance;
+
+    public static Utils getInstance() {
+        if (instance == null) {
+            instance = new Utils();
+        }
+        return instance;
+    }
+
+    @FindBy(xpath = ".//div[contains(@class, 'dataTables_processing')]")
+    protected WebElement processingTable;
 
     public Utils() {
         String appVersion = System.getProperty("appVersion");
@@ -88,6 +105,12 @@ public class Utils extends BasePage<Utils> {
         } else {
             replacementContainer.put(variable, value);
         }
+    }
+
+    public String getCurrentDateFormatted(String pattern) {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+        Calendar c = Calendar.getInstance();
+        return simpleDateFormat.format(c.getTime());
     }
 
     public void goToMainMenuSection() throws InterruptedException {
@@ -170,14 +193,12 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
-    //FORBEASTCORE
     public Map<String, String> convertListOfMapsIntoMap(List<Map<String, String>> listOfMaps) {
         return listOfMaps
                 .stream()
                 .collect(Collectors.toMap(listEntry -> listEntry.get("field"), listEntry -> listEntry.get("value")));
     }
 
-    //FORBEASTCORE
     public boolean areMapsEqual(Map<String, String> map1, Map<String, String> map2) {
         if (map1.size() != map2.size()) {
             return false;
@@ -307,6 +328,51 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public static void dropFileInDragAndDropField(File filePath, WebElement dragAndDropField, int offsetX,
+                                                  int offsetY) {
+        if (!filePath.exists()) {
+            throw new WebDriverException("File not found: " + filePath);
+        }
+
+        RemoteWebElement target = (RemoteWebElement) dragAndDropField;
+        WebDriver driver = target.getWrappedDriver();
+        JavascriptExecutor jse = (JavascriptExecutor) driver;
+        WebDriverWait wait = new WebDriverWait(driver, 30);
+
+        String jsDropFile =
+                "var target = arguments[0],"
+                        + " offsetX = arguments[1],"
+                        + " offsetY = arguments[2],"
+                        + " document = target.ownerDocument || document,"
+                        + " window = document.defaultView || window;"
+                        + ""
+                        + "var input = document.createElement('INPUT');"
+                        + "input.type = 'file';"
+                        + "input.style.display = 'none';"
+                        + "input.onchange = function () {"
+                        + " var rect = target.getBoundingClientRect(),"
+                        + " x = rect.left + (offsetX || (rect.width >> 1)),"
+                        + " y = rect.top + (offsetY || (rect.height >> 1)),"
+                        + " dataTransfer = { files: this.files };"
+                        + ""
+                        + " ['dragenter', 'dragover', 'drop'].forEach(function (name) {"
+                        + " var evt = document.createEvent('MouseEvent');"
+                        + " evt.initMouseEvent(name, !0, !0, window, 0, 0, 0, x, y, !1, !1, !1, !1, 0, null);"
+                        + " evt.dataTransfer = dataTransfer;"
+                        + " target.dispatchEvent(evt);"
+                        + " });"
+                        + ""
+                        + " setTimeout(function () { document.body.removeChild(input); }, 25);"
+                        + "};"
+                        + "document.body.appendChild(input);"
+                        + "return input;";
+
+        RemoteWebElement input = (RemoteWebElement) jse.executeScript(jsDropFile, target, offsetX, offsetY);
+        input.setFileDetector(new LocalFileDetector());
+        input.sendKeys(filePath.getAbsolutePath().replace("\\", "/"));
+        wait.until(ExpectedConditions.stalenessOf(input));
+    }
+
     public boolean isElementPresent(By by) {
         return (driver.findElements(by).size() != 0);
     }
@@ -382,6 +448,14 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public void filterResultsByColumnAndValue(String columnName, String filterValue) {
+        waitForTableProcessingToFinish();
+        WebElement filter = driver.findElement(By.xpath("//input[@title='" + columnName + "']"));
+        filter.clear();
+        filter.sendKeys(filterValue + Keys.ENTER);
+        waitForTableProcessingToFinish();
+    }
+
     public void chooseElementFromTokenizedDropdown(WebElement dropdownElement, String value) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         String resultChildPath = "//ul[contains(@class,'result')]/li";
@@ -403,16 +477,18 @@ public class Utils extends BasePage<Utils> {
         waits.waitForElementToBeClickableAndClick(byElement);
     }
 
-    //FORBEASTCORE
     public void chooseValueFromAnyDropdown(WebElement dropdownElement, WebElement elementToChoose) {
         waits.waitForElementToBeClickableAndClick(dropdownElement);
         waits.waitForElementToBeClickableAndClick(elementToChoose);
     }
 
-    //FORBEASTCORE
-    public void clickElementUntilIsPresented(WebElement webElement) {
-        while (isElementPresent(webElement)) {
+    public void clickElementUntilIsPresented(WebElement webElement, WebElement loopStopIndicator) {
+        while (isElementPresent(webElement) && !isElementPresent(loopStopIndicator)) {
             waits.waitForElementToBeClickableAndClick(webElement);
+            waits.waitForProcessingToFinish(processingTable);
+        }
+        if (isElementPresent(loopStopIndicator)) {
+            throw new RuntimeException("The loop was unexpectedly stopped");
         }
     }
 
@@ -517,7 +593,6 @@ public class Utils extends BasePage<Utils> {
         } catch (Exception ex) {
             throw new RuntimeException("Error converting to String", ex);
         }
-
         return messages;
     }
 
@@ -550,7 +625,6 @@ public class Utils extends BasePage<Utils> {
         return String.format("Configuration parameter with name %1$s was not found", configParameterName);
     }
 
-    //FORBEASTCORE
     public String getUserPeersBeginning(String user) {
         String peersNameBegining = "";
         switch (user) {
@@ -569,7 +643,6 @@ public class Utils extends BasePage<Utils> {
         return peersNameBegining;
     }
 
-    //FORBEASTCORE
     public String getUserSystemName(String user) {
         switch (user) {
             case "admin":
@@ -587,7 +660,6 @@ public class Utils extends BasePage<Utils> {
         return user;
     }
 
-    //FORBEASTCORE
     public void fillTextField(WebElement field, String text) {
         if (!text.isEmpty()) {
             field.clear();
@@ -600,6 +672,19 @@ public class Utils extends BasePage<Utils> {
         }
     }
 
+    public String addZeroPrefixToGetTargetLength(String initialValue, int targetNumberLength) {
+        int numberOfZerosToAdd = 0;
+        if (initialValue.length() < targetNumberLength) {
+            numberOfZerosToAdd = targetNumberLength - initialValue.length();
+        }
+        StringBuilder numberBuilder = new StringBuilder(initialValue);
+        while (numberOfZerosToAdd > 0) {
+            numberBuilder.insert(0,"0");
+            numberOfZerosToAdd--;
+        }
+        return numberBuilder.toString();
+    }
+
     public void waitForTableProcessingToFinish() {
         String tableProcessing = ".//div[contains(@class, 'dataTables_processing')]";
         try {
@@ -607,5 +692,35 @@ public class Utils extends BasePage<Utils> {
             waits.waitForElementInvisibility(By.xpath(tableProcessing));
         } catch (Exception ignored) {
         }
+    }
+
+    public String getListAsSingleMultilineValue(List<String> list) {
+        StringBuilder content = new StringBuilder();
+        for (String singleRow : list) {
+            content.append(singleRow);
+            if (!content.toString().equals("")) {
+                content.append("\n");
+            }
+        }
+        return content.toString();
+    }
+
+    public String getNextAlphabetLetterFromSpecifiedRange(char currentLetter, String regex) throws Exception {
+        int nextLetter = -1;
+        for (int i = 65; i < 91; i++) {
+            if ((int) currentLetter == i) {
+                for (int j = i; j < 91; j++) {
+                    if (String.valueOf((char) (j + 1)).matches(regex)) {
+                        nextLetter = j + 1;
+                        i = 91;
+                        j = 91;
+                    }
+                }
+            }
+        }
+        if (nextLetter == -1) {
+            throw new Exception("There is no next letter in specified range");
+        }
+        return String.valueOf((char) nextLetter);
     }
 }

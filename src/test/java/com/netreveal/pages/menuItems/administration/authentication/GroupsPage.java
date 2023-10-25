@@ -5,10 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
-//FORBEASTCORE
 public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
     @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]")
     private WebElement groupsTable;
@@ -22,18 +18,24 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
     @FindBy(xpath = "//table[contains(@id, 'interactiveListTable')]/tbody/tr[1]/td[contains(@class, 'NAME')]/a")
     private WebElement firstGroupNameOnGroupsList;
 
+    @FindBy(xpath = "//span[text()='Disable']")
+    private WebElement disableButton;
+
     public static GroupsPage initGroupsPage() {
         return new GroupsPage().get();
     }
 
-    public void selectFirstGroupFromGroupsList() {
-        utils.waitForTableProcessingToFinish();
-        waits.waitForElementToBeClickableAndClick(firstGroupNameOnGroupsList);
+    public WebElement getDisableButton() {
+        return disableButton;
     }
 
     public void selectGroupWithName(String groupName) {
         groupsTable.findElement(By.xpath("//td[contains(@class, 'NAME')]/a[text()='" + groupName
                 + "']")).click();
+    }
+
+    public void waitForDisableButtonToBeClickable() {
+        waits.waitForElementToBeClickable(disableButton);
     }
 
     public void searchGroupWithName(String groupName) {
@@ -44,18 +46,19 @@ public class GroupsPage extends CommonNetRevealPage<GroupsPage> {
         utils.waitForTableProcessingToFinish();
     }
 
-    public List<String> getListOfNamesOfAvailableGroups() {
-        waits.waitForElementVisibility(groupsTable);
-        utils.waitForTableProcessingToFinish();
-        waits.waitForElementVisibility(groupsTableBody);
-        return groupsTable.findElements(By.xpath(".//tr/td[contains(@class,'NAME')]/a"))
-                .stream().map(WebElement::getText).collect(Collectors.toList());
-    }
-
     public boolean doesGroupExistOnPage(String groupName) {
         waits.waitForProcessingToFinish(processingTable);
         String xpath = "//td[contains(@class,'NAME')]//a[ contains(text(),'" + groupName + "')]";
         return utils.isElementPresent(By.xpath(xpath));
     }
 
+    public String logProblemWithGroup(String groupName) {
+        logger.warn("{}", "!!! --- PROBLEM -> There is a problem with group: " + groupName + " --- !!!");
+        return "!!! --- PROBLEM -> There is a problem with group: " + groupName + " --- !!!";
+    }
+
+    public String logSuccessfulGroupSearch(String groupName) {
+        logger.info("SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED");
+        return "SUCCESS -> Group '" + groupName + "' EXISTS and IS ENABLED";
+    }
 }

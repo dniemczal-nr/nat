@@ -27,13 +27,14 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public Utils utils;
     private Generic generic;
     private Waits waits = new Waits();
-    private RemoteServerConnection remoteServerConnection = new RemoteServerConnection();
-    private TestFilesSupplier testFilesSupplier = new TestFilesSupplier();
+    private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private GenericProjectWorkflowActions genericProjectWorkflowActions;
 
     public GenericStepDefs(Utils utils) {
@@ -56,7 +57,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             loginAtempts++;
             iSetVariableWithValue("LOGGED_USER", utils.getOrConvertValue(login).toLowerCase());
 
-            PreparedStatement stm = DatabaseConnection.connection
+            PreparedStatement stm = DatabaseOperations.connection
                     .prepareStatement(Queries.getQuery("SELECT_USER_FULLNAME"));
             stm.setString(1, utils.getOrConvertValue("[LOGGED_USER]"));
 
@@ -191,7 +192,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I enter value: \"([^\"]*)\" to filter field: \"([^\"]*)\"$")
     public void iEnterValueToFilterField(String value, String shortFieldName) throws Throwable {
-        String xpath = ".//input[contains(@id,'" + shortFieldName + "') and @placeholder='Type a value']";
+        String xpath = ".//input[contains(@title,'" + shortFieldName +  "')][contains(@class, 'ui-autocomplete-input')]";
         WebElement element = waits.getElementWithWaitForElementVisibility(By.xpath(xpath));
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         executor.executeScript("arguments[0].value='" + utils.getOrConvertValue(value)
@@ -891,6 +892,13 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(label);
     }
 
+    @Then("^I see success notification")
+    public void iSeeSuccessNotification() {
+        String path = "//div[contains(@class, 'notification success')]";
+        assertWithMessage("ERROR: Success notification is not visible")
+                .that(utils.isElementPresent(By.xpath(path))).isTrue();
+    }
+
     @Then("^I see section with name: \"([^\"]*)\"$")
     public void iSeeSectionithLabelAndCounter(String sectionName) throws Throwable {
         String counter = "";
@@ -986,7 +994,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 + fieldName + "']//a[contains(text(),'" + value + "')] | .//div[@class='"
                 + fieldName + "']//b[contains(text(),'" + value + "')] | .//tbody//tr/td[@class='"
                 + fieldName + "']//a[contains(text(),'" + value + "')] | //a[@id='"
-                + fieldName + "' and contains(text(),'" + value + "')]" ;
+                + fieldName + "' and contains(text(),'" + value + "')]";
         waits.waitForElementVisibility(By.xpath(xpath));
         String convertedValue = utils.getOrConvertValue(value);
         if (!driver.findElement(By.xpath(xpath)).getText().contains(convertedValue)) {
@@ -1910,7 +1918,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
 
     @When("^I check menu items access of logged user based on assigned roles based on file: \"([^\"]*)\"$")
     public void iCheckUserAccessToMenuBasedOnRole(String templateFile) throws Throwable {
-        PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries
+        PreparedStatement stm = DatabaseOperations.connection.prepareStatement(Queries
                 .getQuery("SELECT_GET_USER_ROLES"));
         stm.setString(1, utils.getOrConvertValue("[LOGGED_USER]"));
         ResultSet rs = stm.executeQuery();
@@ -2057,7 +2065,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
                 iEnterValueToTextField("[MESSAGE_CONTENT]", "MESSAGE_TEXT");
                 iWaitHereForSeconds("5");
 
-                PreparedStatement stm = DatabaseConnection.connection.prepareStatement(Queries
+                PreparedStatement stm = DatabaseOperations.connection.prepareStatement(Queries
                         .getQuery("SELECT_CHECK_IF_ALERT_FOR_MESSAGE_ID_EXIST"));
                 stm.setString(1, utils.getOrConvertValue(fileRow.get(1)));
                 // Execute the SQL Query. Store results in ResultSet
@@ -2325,7 +2333,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("I \"(.*)\" link with title: \"(.*)\"$")
-    public void iLinkWithTitle(String title, String fieldText ) {
+    public void iLinkWithTitle(String title, String fieldText) {
         if (fieldText.equals("see")) {
             By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
             waits.waitForElementVisibility(elementXpath);
@@ -2337,19 +2345,24 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
+    @When("I click link with title: \"(.*)\"$")
+    public void iLinkClickWithTitle(String title) {
+        By elementXpath = By.xpath("//a[contains(@title,'" + title + "')]");
+        waits.waitForElementToBeClickableAndClick(elementXpath);
+    }
+
     @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String text) {
         String expanded = "//a[contains(@class,'expanded')][contains(@id,'"
-                        + text.replaceAll("\\s+","") + "')]";
+                + text.replaceAll("\\s+", "") + "')]";
         boolean isSectionOpened = driver.findElements(By.xpath(expanded)).isEmpty();
         if (isSectionOpened) {
             String collapsed = "//a[contains(@class,'collapsed')][contains(@id,'"
-                    + text.replaceAll("\\s+","") + "')]";
+                    + text.replaceAll("\\s+", "") + "')]";
             driver.findElement(By.xpath(collapsed)).click();
         }
     }
 
-    //FORBEASTCORE
     @Then("^I assert that button with label \"(.*)\" is present on Common NetReveal screen$")
     public void iAssertThatButtonWithLabelIsPresentOnCommonNetRevealScreen(String label) {
         By xpath = By.xpath("//span[text()='" + label + "']");

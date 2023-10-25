@@ -2,18 +2,18 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>com.baesystems</groupId>
-    <artifactId>beast</artifactId>
-    <version>4.0.0-ALPHA</version>
-    <name>NetReveal BEAST</name>
-    <description>NetReveal BEAST</description>
+    <groupId>ai.netreveal</groupId>
+    <artifactId>nat</artifactId>
+    <version>4.0.0-BETA</version>
+    <name>NAT Framework</name>
+    <description>NetReveal Automation Test Framework</description>
 
     <prerequisites>
         <maven>3.1.1</maven>
     </prerequisites>
     <scm>
-        <connection>ssh://git@10.37.0.35:7999/testautoai/bae-sbe.git</connection>
-        <developerConnection>ssh://git@10.37.0.35:7999/testautoai/beast.git</developerConnection>
+        <connection>ssh://git@netreveal-bitbucket.valiantys.net:7999/testautoai/beast.git</connection>
+        <developerConnection>ssh://git@netreveal-bitbucket.valiantys.net:7999/testautoai/beast.git</developerConnection>
         <tag>HEAD</tag>
         <url>https://engineering/bitbucket/scm/testautoai/beast.git</url>
     </scm>
@@ -22,7 +22,7 @@
         <!-- Versions need to match those in Frameworkium-core -->
         <aspectj.version>1.9.4</aspectj.version>
         <allure.version>2.13.6</allure.version>
-        <cucumber.version>6.8.0</cucumber.version>
+        <cucumber.version>6.11.0</cucumber.version>
         <!-- Default - can be overridden by -DpropName=n at maven cmd line -->
         <threads>1</threads>
         <tags>~@ignore</tags>
@@ -128,6 +128,22 @@
             <artifactId>postgresql</artifactId>
             <version>42.5.1</version>
         </dependency>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>31.1-jre</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-xml</artifactId>
+            <version>2.11.1</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.tmatesoft.svnkit/svnkit -->
+        <dependency>
+            <groupId>org.tmatesoft.svnkit</groupId>
+            <artifactId>svnkit</artifactId>
+            <version>1.9.3</version>
+        </dependency>
     </dependencies>
 
     <repositories>
@@ -148,7 +164,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>3.1.0</version>
+                <version>3.1.2</version>
                 <executions>
                     <execution>
                         <id>validate</id>
@@ -169,7 +185,7 @@
                     <dependency>
                         <groupId>com.puppycrawl.tools</groupId>
                         <artifactId>checkstyle</artifactId>
-                        <version>8.22</version>
+                        <version>10.3.1</version>
                     </dependency>
                 </dependencies>
             </plugin>
@@ -215,10 +231,10 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
+                <version>3.10.1</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <source>11</source>
+                    <target>11</target>
                 </configuration>
             </plugin>
 

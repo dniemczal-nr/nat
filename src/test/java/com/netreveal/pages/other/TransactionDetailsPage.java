@@ -25,7 +25,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "//span[@class='ab-icon ab-icon-chevron-right']")
     private WebElement goToNextPage;
 
-    @FindBy(xpath = "//input[contains(@id,'Alert_Score')]")
+    @FindBy(xpath = "//input[contains(@id,'AlertScore')]")
     private WebElement scoreField;
 
     @FindBy(xpath = "//span[contains(@id,'Save')]")
@@ -43,7 +43,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     @FindBy(xpath = "//img[@src='/netreveal/imgs/LinkNewCases.png']")
     private WebElement linkTransactionToNewCaseButton;
 
-    @FindBy(xpath = "//input[contains(@name,'CASE_NAME')]")
+    @FindBy(xpath = "//input[contains(@title,'Case Name')]")
     private WebElement caseNameField;
 
     @FindBy(xpath = "//textarea[contains(@name,'CASE_DESCRIPTION')]")
@@ -67,7 +67,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
@@ -90,6 +90,7 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
         String path = "//td[contains(@class,'ALERT_IDENTIFIER')]/a[contains(text(),'"
                 + scenarioDataContainer.getValue("alertId") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
+        waits.waitForElementVisibility(By.xpath(path));
         return utils.isElementPresent(By.xpath(path));
     }
 
@@ -104,11 +105,11 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(caseNameField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         caseNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("caseName", uniqueText);
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
     }
 
     public void clickContinue() {
@@ -120,25 +121,12 @@ public class TransactionDetailsPage extends CommonNetRevealPage<TransactionDetai
     }
 
     public boolean isRememberedCaseNamePresent() throws InterruptedException {
-        boolean found;
-        boolean nextPagePresent = utils.isElementPresent(goToNextPage);
-        while (nextPagePresent) {
-            String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
-                    + scenarioDataContainer.getValue("caseName") + "')]";
-            waits.waitForElementVisibility(firstEntityRow);
-            found = utils.isElementPresent(By.xpath(path));
-
-            if (found) {
-                return true;
-            }
-            goToNextPage.click();
-            Thread.sleep(3000);
-            nextPagePresent = utils.isElementPresent(goToNextPage);
-        }
-
+        caseNameField.sendKeys(scenarioDataContainer.getValue("caseName"));
+        utils.wait(3);
         String path = "//td[contains(@class,'CASE_NAME')][contains(text(),'"
                 + scenarioDataContainer.getValue("caseName") + "')]";
         waits.waitForElementVisibility(firstEntityRow);
+        boolean found;
         found = utils.isElementPresent(By.xpath(path));
         return found;
     }

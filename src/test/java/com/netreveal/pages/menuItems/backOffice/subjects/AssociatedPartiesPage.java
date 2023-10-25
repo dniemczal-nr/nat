@@ -13,7 +13,8 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "//span[contains(@id,'Search')][contains(text(),'Search')]")
     private WebElement searchButton;
 
-    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')]/a)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'ASSOCIATED_PARTY_NAME')][not(preceding-sibling::td"
+            + "[contains(@class,'ROW_LOCK')]/img)])[1]")
     private WebElement firstAssociatedParty;
 
     @FindBy(xpath = "//span[contains(@class, 'right iconButtonDropdown')]")
@@ -43,7 +44,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
     @FindBy(xpath = "//select[contains(@id,'PARTY_TYPE_CODE')]")
     private WebElement associatedPartyTypeField;
 
-    @FindBy(xpath = "(//td[contains(@class,'check')]/label)[1]")
+    @FindBy(xpath = "(//td[contains(@class,'check')][not(following-sibling::td/img[@alt='Row locked'])]/label)[1]")
     private WebElement firstCheckboxButton;
 
     @FindBy(xpath = "//span[contains(@id,'LinkCurrentAlert')]/img")
@@ -121,7 +122,7 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void fillRequiredField() {
         waits.waitForElementVisibility(newAssociatedPartyHeader);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         associatedPartyLastNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
     }
@@ -174,11 +175,13 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void fillRequiredToCreateNewAlertFields() {
         waits.waitForElementVisibility(descriptionField);
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(continueButton);
         scoreField.sendKeys("5");
+        dueDate.click();
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
         waits.waitForElementToBeClickableAndClick(saveButton);
     }
@@ -189,11 +192,13 @@ public class AssociatedPartiesPage extends CommonNetRevealPage<AssociatedParties
 
     public void fillRequiredToCreateNewCaseFields() {
         waits.waitForElementVisibility(createCaseNameField);
-        createCaseNameField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
-        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("BEAST text"));
+        createCaseNameField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
+        scenarioDataContainer.putValue("caseName", utils.getTextWithUniqueTimestamp("Test text"));
         waits.waitForElementVisibility(caseDescriptionField);
-        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("BEAST text"));
+        caseDescriptionField.sendKeys(utils.getTextWithUniqueTimestamp("Test text"));
         clickContinue();
+        dueDate.click();
+        dueDate.clear();
         dueDate.sendKeys(utils.getSampleDueDate());
         clickSave();
     }

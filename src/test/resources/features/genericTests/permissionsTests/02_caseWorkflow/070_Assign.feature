@@ -3,6 +3,7 @@
 @NetRevealGenericPermissions
 @NetRevealGenericPermissionsCase
 @All
+@OOTB_EIM
 @GEN_070_Assign
 
 Feature:  Permissions - 070 - Case - Assign (Single Action)
@@ -14,6 +15,10 @@ Feature:  Permissions - 070 - Case - Assign (Single Action)
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field           | value                     |
+      | Date From       | 01/01/2000                |
+      | Status          | Under Investigation       |
     And I select the first not locked Case on All Cases Page
     And I click key action type: "Assign" on Case Details Page
     And I select user "<actionUser>" to whom the Case will be assigned on Case Details Page

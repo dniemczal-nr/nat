@@ -61,4 +61,6 @@ test-output/
 logs/
 screenshots/
 temp/
+chromedriver
 chromedriver.exe
+./testFiles/watchlist/testDataAcquisition/CUSTOMERS/lastCustomersPutDate.txt

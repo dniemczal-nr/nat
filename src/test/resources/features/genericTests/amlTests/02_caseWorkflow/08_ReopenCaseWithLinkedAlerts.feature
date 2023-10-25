@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@08_AmlReopenCaseWithLinkedAlerts" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
+@OOTB_AML
 @AmlSaCases
 @08_AmlReopenCaseWithLinkedAlerts
 
@@ -13,8 +14,8 @@ Feature: AML - Permissions - 08 - Case - Reopen case with linked alerts
     And I open menu item: "My Work->My Cases->Create Case"
     And I create case with following data and save:
       | field             | value                     |
-      | Name              | Beast Case Name           |
-      | Description       | Beast Case Description    |
+      | Name              | Test Case Name           |
+      | Description       | Test Case Description    |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Organization Unit | Group                     |
     Then I am logging out

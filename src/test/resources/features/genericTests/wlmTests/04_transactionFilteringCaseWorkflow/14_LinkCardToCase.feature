@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@14_LinkCardToCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmTf
 @14_LinkCardToCase
@@ -54,6 +55,7 @@ Feature: WLM - TF - 014 - Case - Link Card to Case
       | field         | value                 |
       | Date From     | 01/05/2009            |
       | Type/Sub-Type | Transaction Filtering |
+      | Status        | Under Investigation   |
     And I store first available Case Name on All Cases Page
     And I select the first available case on All Cases Page
     And I am on Main Menu

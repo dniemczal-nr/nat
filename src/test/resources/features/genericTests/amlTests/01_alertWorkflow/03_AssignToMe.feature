@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@03_AssignToMe" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
+@OOTB_AML
 @AmlSaAlerts
 @03_AssignToMe
 
@@ -19,7 +20,7 @@ Feature: AML - 003 - Alert - Assign an Alert
       | Active/Inactive | Active                    |
       | Status          | New                       |
       | Type/Sub-Type   | AML - Suspicious Activity |
-    And I assign first not locked Alert to me (using hyperlink) on Alert Details Page
+    And I assign first not locked Alert to me (using hyperlink) on All Alerts Page
     Then I assert that Alert status is "Triage" on Alert Details Page
     When I make sure that information about assignment is visible on Alert Details Page
     Then I assert that Alert is assigned to user "<assignedToUser>" on Alert Details Page

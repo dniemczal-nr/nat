@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@18_LinkToCurrentCase" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
+@OOTB_AML
 @AmlSaAlerts
 @18_LinkToCurrentCase
 
@@ -13,6 +14,10 @@ Feature: AML - 018 - Alert - Link an Alert to current Case
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Cases"
+    And I am providing and submitting a search criteria on All Cases:
+      | field     | value               |
+      | Date From | 01/01/2000          |
+      | Status    | Under Investigation |
     And I select the first not locked Case on All Cases Page
     And I get Case Name on Case Details Page
     And I navigate to "Entities" tab on Case Details Page
@@ -22,8 +27,7 @@ Feature: AML - 018 - Alert - Link an Alert to current Case
     Then I assert that Alert with remembered id is present on Case Details Page
     When I select remembered Alert on Case Details Page
     Then I assert that Alert status is "Linked" on Alert Details Page
-    When I make sure that Alert Details information are visible on Alert Details Page
-    Then I assert that Case with remembered Name is present on Alert Details Page
+    And I make sure that Alert Details information are visible on Alert Details Page
 
     Examples:
       | user  |

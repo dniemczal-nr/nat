@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@08_WlmCloseCaseFromCaseQaStatus" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @08_WlmCloseCaseFromCaseQaStatus
@@ -13,11 +14,11 @@ Feature: WLM - S&P - 008 - Case - Close case from Case Qa status
     And I am on Main Menu
     And I open menu item: "My Work->My Cases->Create Case"
     And I create WLM case with following data and save:
-      | field             | value                  |
-      | Name              | Beast Case Name        |
-      | Description       | Beast Case Description |
-      | Type/Sub-Type     | WLM                    |
-      | Organization Unit | Group                  |
+      | field             | value            |
+      | Name              | Case Name        |
+      | Description       | Case Description |
+      | Type/Sub-Type     | WLM              |
+      | Organization Unit | Group            |
     And I click key action type: "Close" on Case Details Page
     And I enter the comment on Action Comment Section on Case Details Page
     Then I assert that Case status is "Closed" on Case Details Page

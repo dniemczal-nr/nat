@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_CreateAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @AmlSa
+@OOTB_AML
 @AmlSaAlerts
 @01_CreateAlert
 
@@ -18,10 +19,10 @@ Feature: AML - 001 - Alert - Create an Alert
       | Assignment        | <user>                    |
       | Type/Sub-Type     | AML - Suspicious Activity |
       | Description       | BEST                      |
-      | Organization Unit | Head Office               |
+      | Organization Unit | Europe                    |
       | Score             | 55                        |
     Then I assert that Alert is created on Alert Details Page
-    And I assert that Alert status is "Assigned" on Alert Details Page
+    And I assert that Alert status is "Triage" on Alert Details Page
 
     Examples:
       | user  |

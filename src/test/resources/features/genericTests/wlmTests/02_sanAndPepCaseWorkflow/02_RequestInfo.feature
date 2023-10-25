@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@02_WlmRequestInfo" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmCases
 @WlmSanAndPep
 @02_WlmRequestInfo
@@ -14,8 +15,8 @@ Feature: WLM - S&P - 002 - Case - Request Info
     And I open menu item: "My Work->My Cases->Create Case"
     And I create WLM case with following data and save:
       | field             | value                  |
-      | Name              | Beast Case Name        |
-      | Description       | Beast Case Description |
+      | Name              | Test Case Name        |
+      | Description       | Test Case Description |
       | Type/Sub-Type     | WLM                    |
       | Organization Unit | Group                  |
     Then I am logging out

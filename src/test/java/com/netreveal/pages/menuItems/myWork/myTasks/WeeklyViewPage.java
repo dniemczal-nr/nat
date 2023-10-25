@@ -94,7 +94,8 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     @FindBy(xpath = "//a[contains(@id,'Friday')]/span[contains(@id,'ToDo')]")
     private WebElement fridayMarkAsToDoHyperlink;
 
-    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]")
+    @FindBy(xpath = "//div[contains(@class,'success')][contains(text(),'Workflow action completed')]"
+            + "| //div[contains(@class,'success')]/p[contains(text(),'Workflow action completed')]")
     private WebElement workflowActionCompletedLabel;
 
     @FindBy(xpath = "//textarea[contains(@id,'EditDescription')]")
@@ -132,7 +133,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
         String output = today.substring(0, 1).toUpperCase() + today.substring(1);
         String newTaskButton = "//span[contains(@id,'TaskCreateNew')][contains(@id,'" + output + "')]";
         waits.waitForElementToBeClickableAndClick(By.xpath(newTaskButton));
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         descriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(saveButton);
@@ -316,7 +317,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     public void updateTaskDescription() {
         waits.waitForElementVisibility(editableDescriptionField);
         editableDescriptionField.clear();
-        String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+        String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
         editableDescriptionField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("sampleText", uniqueText);
         waits.waitForElementToBeClickableAndClick(updateTaskButton);
@@ -348,7 +349,7 @@ public class WeeklyViewPage extends CommonNetRevealPage<WeeklyViewPage> {
     public void createANewWeeklyTaskIfThereIsNoWeeklyTaskAdded() {
         if (!utils.isElementPresent(taskRecord)) {
             waits.waitForElementToBeClickableAndClick(newTaskButton);
-            String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
+            String uniqueText = utils.getTextWithUniqueTimestamp("Test text");
             descriptionField.sendKeys(uniqueText);
             scenarioDataContainer.putValue("sampleText", uniqueText);
             waits.waitForElementToBeClickableAndClick(saveButton);

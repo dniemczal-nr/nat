@@ -23,7 +23,7 @@ public class UsersPage extends CommonNetRevealPage<UsersPage> {
     @FindBy(css = "#base_userSearchResults_interactiveListTable > tbody > tr:nth-child(1) > td.LOGIN.sorting_1 > a")
     private WebElement existedUserByLogin;
 
-    private void searchUserByLogin(String login) {
+    public void searchUserByLogin(String login) {
         waits.waitForElementToBeClickableAndClick(searchUsersLoginTextbox);
         searchUsersLoginTextbox.sendKeys(login);
         waits.waitForElementInvisibility(interactiveListTableProcessing);

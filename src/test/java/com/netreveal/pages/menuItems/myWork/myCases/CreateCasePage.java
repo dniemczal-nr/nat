@@ -58,8 +58,12 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
     }
 
     public void fillCreateCaseFieldsWlm(CreateCase createCase) {
+        String nameToPass = createCase.getName();
+        if (nameToPass.contains("timestamp")) {
+            nameToPass = nameToPass.replace("timestamp", utils.getTextWithUniqueTimestamp(""));
+        }
         waits.waitForElementVisibility(name);
-        name.sendKeys(createCase.getName());
+        name.sendKeys(nameToPass);
         waits.waitForElementVisibility(description);
         description.sendKeys(createCase.getDescription());
         waits.waitForElementVisibility(domainType);
@@ -67,9 +71,9 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementVisibility(orgUnit);
         utils.chooseValueFromSelectDropdown(orgUnit, createCase.getOrgUnit());
         waits.waitForElementToBeClickableAndClick(continueButton);
-        waits.waitForElementToBeClickableAndClick(dueDate);
         waits.waitForElementVisibility(riskDropdown);
         utils.chooseValueFromSelectDropdown(riskDropdown, "High");
+        waits.waitForElementToBeClickableAndClick(dueDate);
         int i = 0;
         while (i < 5) {
             try {
@@ -92,7 +96,6 @@ public class CreateCasePage extends CommonNetRevealPage<CreateCasePage> {
         waits.waitForElementToBeClickableAndClick(continueButton);
         waits.waitForElementVisibility(dueDate);
         waits.waitForElementToBeClickableAndClick(dueDate);
-        waits.waitForElementVisibility(todayButton);
         waits.waitForElementToBeClickableAndClick(todayButton);
         waits.waitForElementToBeClickableAndClick(saveButton);
     }

@@ -1,6 +1,7 @@
 #mvn clean verify -Dcucumber.filter.tags="@02_Release" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @Wlm
+@OOTB_WLM
 @WlmAlerts
 @WlmTf
 @WlmTfAlerts
@@ -23,7 +24,7 @@ Feature: WLM - TF - 002 - Alert - Release key action
       | Active/Inactive | Active                |
       | Status          | New                   |
     And I select the first not locked alert on All Alerts Page
-    And I select key action "Release" on WLM Alert Details Page
+    And I select key action "Release" on Alert Details Page
     And I enter the comment on Action Comment Section and choosing checkbox "Stay on this alert" on Alert Details Page
     Then I assert that Workflow completion success message is visible on Alert Details Page
     And I assert that Alert status is exactly "Released" on Alert Details Page

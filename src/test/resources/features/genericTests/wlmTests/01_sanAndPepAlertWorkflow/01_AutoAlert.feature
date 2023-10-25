@@ -1,10 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@01_AutoAlert" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
-#@Wlm
-#@WlmAlerts
-#@WlmSanAndPep
-#@WlmSanAndPepAlerts
-#@01_AutoAlert
+@Wlm
+@OOTB_WLM
+@WlmAlerts
+@WlmSanAndPep
+@WlmSanAndPepAlerts
+@01_AutoAlert
 @TESTAUTOAI-603
 
 Feature: WLM - S&P - 001 - Alert - Generate an Alert from data provided by BatchBridge Data Acquisition
@@ -18,10 +19,10 @@ Feature: WLM - S&P - 001 - Alert - Generate an Alert from data provided by Batch
     When I check & store CURRENTDAY date in NetReveal DB
     And I put new date in endofday file on BATCH server
     And I create EntityType <entityType> random test file with date on CURRENTDAY and store its name
-    And I remove new created test file from Acquisition Done folder if exists
+    And I remove file with the same name as the newly created one from Acquisition Done folder if exists
     And I put new created EntityType <entityType> test file into a waiting folder
-    And I wait 30 seconds for new created test file in Acquisition Done folder
-    And I get & store "CustomerSourceRefId" column value from new created test file with EntityType <entityType>
+    And I wait 90 seconds for new created test file in Acquisition Done folder
+    And I get & store "CustomerSourceRefId" column value from row 1 from new created test file with EntityType <entityType>
     And I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
