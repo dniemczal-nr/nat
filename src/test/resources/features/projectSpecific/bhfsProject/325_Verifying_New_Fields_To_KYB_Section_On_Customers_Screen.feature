@@ -75,7 +75,7 @@ Scenario Outline: Check if KYC Alert Screen are accessible and is properly propa
       | admin |
 
 @BHFS-4005
-  Scenario Outline: Check if KYC Alerts Tab is appear on other alerts
+  Scenario Outline: Check if KYC Alerts Tab not appear on other alerts
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Back Office->Subjects->Customers"
