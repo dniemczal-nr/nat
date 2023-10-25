@@ -29,7 +29,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I select value: "Further Information Received from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status Test" to text field: "COMMENT"
     And I click button with label: "Save"
-    Then I see value: "Triage" in field: "STATUS_RESOURCE_KEY"
+    Then I see value: "Triage" in field: "pairRight fieldspan_AML__Status"
     When I run test for following jira stories: "DNBPLATMIG-478,DNBPLATMIG-407,DNBPLATMIG-405,DNBPLATMIG-409"
     And I click AML Key Action button with label: "Close"
     Then I see following values in dropdown field
@@ -175,9 +175,8 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I link Alert to New Customer as Main Subject with customerName: "AMOS MIDZI BERNARD"
     And I click on link with text: "Alert Details"
     And I click AML Key Action button with label: "Link To New Case"
-    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit"
+    Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_DNB_AML__CaseName_Edit"
     When I enter value: "Test2" to text field: "CASE_NARRATIVE"
-    And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
     And I click button with label: "Save"
     Then I see value: "MIDZI BERNARD (MUGENVA) AMOS, AMOS" in field: "pairRight fieldspan_AML__CaseName_Edit"
     And I logout from application

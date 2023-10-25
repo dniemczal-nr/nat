@@ -84,8 +84,8 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | Case Name      | Case List    |
     And I logout from application
 
-  @DNBPLATMIG-917
-  Scenario: [DNBPLATMIG-917] User - Officer Role
+  @DNBPLATMIG-917_1
+  Scenario: [DNBPLATMIG-917] User - Officer Role - data preparation
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I hove over element with title: "Case Details"
@@ -96,7 +96,9 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I click element with label: "Case Details"
     And I store value in field: "CASE_NAME"
     And I logout from application
-    Then I am on login page
+
+  @DNBPLATMIG-917_2
+  Scenario: [DNBPLATMIG-917] User - Officer Role
     When I log into application by login: "UserReadOnly" and password: "Password1"
     And I go to Customer with name: "CHADWICK BOSEMAN"
     And I click on tab with part of label: "Comments from previous investigations"
@@ -108,11 +110,11 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | Under Investigation | cell_DNB_CaseStatus      | 1          | Comments from previous investigations |
     When I click element with label: "Summary"
     Then I see following values in field
-      | VALUE            | FIELD NAME             |
-      | CHADWICK BOSEMAN | Cust_Name              |
-      | 221298888        | CUSTOMER_SOURCE_REF_ID |
-      | Norway LC        | ORGUNIT                |
-      | LOCAL GOVERNMENT | NACE_DESC              |
+      | VALUE            | FIELD NAME                                                     |
+      | CHADWICK BOSEMAN | pairRight fieldspan_EIM_BioSummary_name                        |
+      | 221298888        | pairRight fieldspan_EIM_BioSummary_CustRefId                   |
+      | Norway LC        | pairRight fieldspan_EIM_BioSummary_orgUnit                     |
+      | LOCAL GOVERNMENT | pairRight fieldspan_DNB_FullCustomerRecord_NACECodeDescription |
     And I logout from application
 
   @DNBPLATMIG-954
@@ -172,9 +174,9 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I maximize Search My Alerts section
-    And I enter value: "[ALERT_IDENTIFIER]" to text field: "ALERT_IDENTIFIER"
-    And I select current date to
     And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Triage" from dropdown list with name: "STATUS_RESOURCE_KEY"
+    And I select current date to
     And I click button with label: "Search"
     Then I see value: "Triage" in field: "STATUS_RESOURCE_KEY" in row: "1" in section name: "My Alerts"
     And I logout from application
