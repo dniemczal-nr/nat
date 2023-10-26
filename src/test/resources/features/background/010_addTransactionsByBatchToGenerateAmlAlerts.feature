@@ -5,9 +5,9 @@
 @NetRevealSanity
 @NetRevealCustomerAccountTransactionBatchAcquisition
 
-Feature: Put data to be processed by BatchBridge Data Acquisition
+Feature: Put CUSTOMERS ACCOUNTS and TRANSACTION files to be processed by BatchBridge Data Acquisition
 
-  Scenario Outline: Put CUSTOMERS files to be processed by BatchBridge Data Acquisition
+  Scenario Outline: Put CUSTOMERS ACCOUNTS and TRANSACTION files to be processed by BatchBridge Data Acquisition
     Given I set connection with 1 BATCH server
     And I set SFTP Channel connection with BATCH server
     And I assert that file "TRANSACTIONS_YYYYMMDD.txt" with EntityType TRANSACTION has as many not empty rows as file "ACCOUNTS_YYYYMMDD.txt" with EntityType ACCOUNT

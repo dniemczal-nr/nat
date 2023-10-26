@@ -93,6 +93,39 @@ public class DatabaseStepDefs {
         scenarioDataContainer.putValue("CURRENTDAY", currentDay);
     }
 
+    @Then("I check if there exists new AML detection process for current ENDOFDAY in amlorch_job_run "
+            + "DB table")
+    public void iCheckIfThereExistsNewAmlDetectionProcessForCurrentEndofdayInAmlorchJobRunDbTable() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String endOfDayFormatted = utils.getDateFromValueWithoutSeparators(
+                scenarioDataContainer.getValue("endofday"));
+        String query = "SELECT amr.START_DATE FROM amlorch_job_run amr\n"
+                + "WHERE 1=1 \n"
+                + "AND amr.START_DATE = '" + endOfDayFormatted + "'\n"
+                + "AND amr.STATUS in ('RUNNING', 'SUCCEEDED')\n"
+                + "AND amr.DOMAIN_CODE = 'SUSPICIOUS_ACTIVITY'\n"
+                + "AND amr.PROCESS_NAME = 'AML_ProcessingAndTagging'";
+        int attempts = 300;
+        boolean doesEntryExist = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
+                query, "START_DATE") != null;
+        while (!doesEntryExist && attempts > 0) {
+            utils.waitFor("1");
+            doesEntryExist = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
+                    query, "START_DATE") != null;
+            if (!doesEntryExist) {
+                String message = "Waiting to find expected entry in amlorch_job_run. " + --attempts
+                        + " attempts left.";
+                logger.info(message);
+            }
+        }
+        String startDateColumnValue = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
+                query, "START_DATE");
+        String message = "I checked if the entry in amlorch_job_run exists for current ENDOFDAY using the query: \n"
+                + query;
+        logger.info(message);
+        assertWithMessage(message).that(startDateColumnValue != null).isTrue();
+    }
+
     @When("I get and store last date of event timestamp from smbd_detection DB table")
     public void iGetLastDateOfEventTimestampFromSmbdDetectionDbTable() throws ParseException {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();

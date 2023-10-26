@@ -309,7 +309,12 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
     public String getFromQueryResultFirstValueOfColumn(String query, String columnName) {
         netRevealDatabase.loadQueryResultSet(query);
-        return netRevealDatabase.getSingleColumnValuesFromResultSet(columnName).get(0);
+        ArrayList<String> resultList = netRevealDatabase.getSingleColumnValuesFromResultSet(columnName);
+        if (resultList.size() == 0) {
+            return null;
+        } else {
+            return netRevealDatabase.getSingleColumnValuesFromResultSet(columnName).get(0);
+        }
     }
 
     public void updateCurrentdayInDb(String newCurrentday) {

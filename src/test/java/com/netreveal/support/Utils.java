@@ -284,6 +284,14 @@ public class Utils extends BasePage<Utils> {
         return sw.toString();
     }
 
+    public void waitFor(String seconds) {
+        try {
+            waits.waitForSeconds(seconds);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public String getPropertyValue(String propertyName) throws Throwable {
         String result = "";
         InputStream inputStream = null;
