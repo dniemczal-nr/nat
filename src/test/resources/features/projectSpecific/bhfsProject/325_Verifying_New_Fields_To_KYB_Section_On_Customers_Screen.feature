@@ -12,6 +12,7 @@ Feature: Project Specific - 323 - Check for KYB Customers Screen Details and Acc
   Background:
     Given I open NetReveal Environment
 
+@BHFS-4003
 Scenario Outline: Check if KYC Alert Screen are accessible and is properly propagated
   When I log into NetReveal as "<user>"
   And I am on Main Menu
@@ -73,4 +74,19 @@ Scenario Outline: Check if KYC Alert Screen are accessible and is properly propa
       | user  |
       | admin |
 
+@BHFS-4005
+  Scenario Outline: Check if KYC Alerts Tab not appear on other alerts
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Back Office->Subjects->Customers"
+    And I make sure that supplementary view is set to "ab-collapse collapsed" on Customers Page
+    And I select value: "Personal" from dropdown list with name: "CUSTOMER_TYPE_CODE"
+    And I enter value: "%C%" to text field with Id: "EIMBHFS_SearchCustomer__EIMBHFS_SearchCustomerSourceRefId"
+    And I click element by id: "Search"
+    And I select the first available Customer on Customers Page
+    Then I do not see link with text: "KYB"
+
+    Examples:
+      | user  |
+      | admin |
 
