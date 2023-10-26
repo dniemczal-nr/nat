@@ -12,7 +12,7 @@ public class SvnStepDefs {
     private Utils utils = Utils.getInstance();
 
     @When("I get Test Users xml file from SVN and put it locally")
-    public void iGetTestUsersXmlFileFromSvnAndPutItOnLocalMachineToUseItInNextSteps() {
+    public void iGetTestUsersXmlFileFromSvnAndPutItLocally() {
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(Config.getSvnTestUsersDirectory(), "test_data-users.xml",
                 Config.getUsersTestFilesFolderPath());
     }

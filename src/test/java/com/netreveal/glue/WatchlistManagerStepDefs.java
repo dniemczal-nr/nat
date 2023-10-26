@@ -93,7 +93,7 @@ public class WatchlistManagerStepDefs {
     }
 
     @Then("I publish {string} Processing Group with remembered model on Model Repository Page")
-    public void iPublishProcessingGroupWithRememberedModelModelRepositoryPage(String processingGroupName) {
+    public void iPublishProcessingGroupWithRememberedModelOnModelRepositoryPage(String processingGroupName) {
         modelRepositoryPage = ModelRepositoryPage.initModelRepositoryPage();
         boolean isPublished = false;
         int attempts = 300;

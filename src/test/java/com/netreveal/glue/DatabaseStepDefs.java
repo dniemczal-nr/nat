@@ -77,7 +77,7 @@ public class DatabaseStepDefs {
     }
 
     @When("I get and store the date of the last QA build from the DB")
-    public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
+    public void iGetAndStoreTheDateOfTheLastQaBuildFromDb() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String date = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
         scenarioDataContainer = ScenarioDataContainer.getInstance();
@@ -125,7 +125,7 @@ public class DatabaseStepDefs {
     }
 
     @Then("I assert that data for generated Batch alerts in DB is correct")
-    public void iAssertThatAllMatchDataForGeneratedBatchAlertInDbIsContainsFieldsNamesIncludedInSubjectId()
+    public void iAssertThatDataForGeneratedBatchAlertInDbIsCorrect()
             throws Exception {
         String fileName = utils.getVariable("rememberedFileName");
         LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedBatchAlerts(fileName);

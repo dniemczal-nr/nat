@@ -1005,7 +1005,7 @@ public class BackOfficeStepDefs {
     }
 
     @When("^I link Customer to remembered Existing Case on Customers Page \\(Mass Action\\)$")
-    public void iLinkCustomerToNewCreatedExistingCaseOnCustomersPageMassAction() {
+    public void iLinkCustomerToRememberedExistingCaseOnCustomersPageMassAction() {
         customersPage = CustomersPage.initCustomersPage();
         customersPage.clickLinkCustomerToExistingCaseIcon();
         customersPage.findCaseById(scenarioDataContainer.getValue("caseId"));

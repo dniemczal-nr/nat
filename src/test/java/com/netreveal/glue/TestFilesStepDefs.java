@@ -127,7 +127,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process")
-    public void iChangeAllCustSourceUniqueIdAndCustSourceRefIdColumnValuesUsingStoredEndofdayInRememberedCustFile()
+    public void iChangeSubjectIdsValuesInRememberedCustomersFileIfWereAlreadyEnteredByBatchProcess()
             throws Exception {
         String rememberedName = scenarioDataContainer.getValue(EntityType.CUSTOMER.getGenericFileDescription());
         testDataHandler.changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(rememberedName,
@@ -335,7 +335,7 @@ public class TestFilesStepDefs {
     }
 
     @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")
-    public void iReadDateFromEndofdayFileOnBatchServerForOrgunitCode(String orgUnitCode) {
+    public void iReadAndStoreDateFromEndofdayFileFromBatchServerForOrgUnitCode(String orgUnitCode) {
         String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
         scenarioDataContainer.putValue("endofday", endOfday);
@@ -388,7 +388,7 @@ public class TestFilesStepDefs {
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent from "
             + "file {string}")
-    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent(String fileName)
+    public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSentFromF(String fileName)
             throws Exception {
         LinkedHashMap<String, String> result = testDataHandler.verifyDbDataOfAllGeneratedRealTimeAlerts(fileName);
         assertWithMessage(result.get("finalMessage")).that(Boolean.parseBoolean(result.get("verificationResult")))

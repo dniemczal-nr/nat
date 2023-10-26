@@ -50,6 +50,23 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
 
     @FindBy(xpath = "//input[contains(@id,'MinorGroupName')]")
     private WebElement minorGroupNameField;
+    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
+    private WebElement typeSubTypeDropDown;
+
+    @FindBy(xpath = "//select[contains(@id,'STATUS_CODE')]")
+    private WebElement caseStatusDropDown;
+
+    @FindBy(xpath = "//select[contains(@name,'ORG')]")
+    private WebElement caseOrgUnitDropDown;
+
+    @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
+    private WebElement assignedToField;
+
+    @FindBy(xpath = "//select[contains(@name,'RISK')]")
+    private WebElement riskDropDown;
+
+    @FindBy(xpath = "//input[contains(@name,'MINORGROUP_NAME')]")
+    private WebElement nameSearchField;
 
     public static AllMinorGroupsPage initAllMinorGroupsPage() {
         return new AllMinorGroupsPage().get();
@@ -155,24 +172,6 @@ public class AllMinorGroupsPage extends CommonNetRevealPage<AllMinorGroupsPage> 
     public void chooseAssignIcon() {
         waits.waitForElementToBeClickableAndClick(assignIcon);
     }
-
-    @FindBy(xpath = "//select[contains(@id,'DOMAIN_ID')]")
-    private WebElement typeSubTypeDropDown;
-
-    @FindBy(xpath = "//select[contains(@id,'STATUS_CODE')]")
-    private WebElement caseStatusDropDown;
-
-    @FindBy(xpath = "//select[contains(@name,'ORG')]")
-    private WebElement caseOrgUnitDropDown;
-
-    @FindBy(xpath = "//input[contains(@id,'SearchAssignedTo')]")
-    private WebElement assignedToField;
-
-    @FindBy(xpath = "//select[contains(@name,'RISK')]")
-    private WebElement riskDropDown;
-
-    @FindBy(xpath = "//input[contains(@name,'MINORGROUP_NAME')]")
-    private WebElement nameSearchField;
 
     public void fillAllMinorGroupsFields(List<Map<String, String>> mapList) {
         for (Map<String, String> minorGroupsList : mapList) {
