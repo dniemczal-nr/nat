@@ -108,12 +108,13 @@ public class DatabaseStepDefs {
     @When("I update CURRENTDAY value in calendar_state DB table if the date is earlier than ENDOFDAY date")
     public void iUpdateCurrentdayValueInCalendarStateDbTableIfTheDateIsEarlierThanEndofdayDate() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String endOfDay = utils.getDateFromValueWithoutSeparators(scenarioDataContainer.getValue("endofday"));
-        String currentDay = utils.getDateFromValueWithoutSeparators(scenarioDataContainer.getValue("CURRENTDAY"));
-        boolean isCurrentDayEarlierThanEndOfDay = utils.compareTwoStringDates(currentDay, "yyyy-MM-dd",
-                endOfDay, "yyyy-MM-dd") < 0;
+        String endOfDate = scenarioDataContainer.getValue("endofday");
+        String endOfDayFormatted = utils.getDateFromValueWithoutSeparators(endOfDate);
+        String currentDayFormatted = utils.getDateFromValueWithoutSeparators(scenarioDataContainer.getValue("CURRENTDAY"));
+        boolean isCurrentDayEarlierThanEndOfDay = utils.compareTwoStringDates(currentDayFormatted, "yyyy-MM-dd",
+                endOfDayFormatted, "yyyy-MM-dd") < 0;
         if (isCurrentDayEarlierThanEndOfDay) {
-            databaseDataHandler.updateCurrentdayInDb(endOfDay);
+            databaseDataHandler.updateCurrentdayInDb(endOfDate);
         }
     }
 
