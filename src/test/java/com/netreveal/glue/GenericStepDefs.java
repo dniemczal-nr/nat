@@ -2628,7 +2628,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param fieldName e.g. fieldName="ALERT_IDENTIFIER" or "COMMENT"
      * @throws Throwable exception
      */
-    @And("^I do not see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
+    @Then("^I do not see value: \"([^\"]*)\" in field: \"([^\"]*)\"$")
     public void iDoNotSeeValueInFieldWithLabel(String value, String fieldName) throws Throwable {
         String xpath = ".//input[@name='" + fieldName + "'] | .//td/textarea[@name='" + fieldName
                 + "'] | .//select[@name='" + fieldName + "'] | .//select[@id='" + fieldName
@@ -2666,7 +2666,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iDoNotSeeFieldWithGivenName(fieldName, "");
     }
 
-    @And("^I do not see field with label: \"([^\"]*)\" in section: \"([^\"]*)\"$")
+    @Then("^I do not see field with label: \"([^\"]*)\" in section: \"([^\"]*)\"$")
     public void iDoNotSeeFieldWithGivenName(String fieldName, String sectionName) {
         By xpath = By.xpath(String.format(utils.getLocatorPropValue("XPATH_FIELD_BASED_ON_LABEL"), fieldName));
         List<WebElement> fields;
@@ -3981,7 +3981,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         }
     }
 
-
     // ----------- DATE METHODS -----------
 
     /**
@@ -4103,7 +4102,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param label e.g. label="Supplementary Attributes"
      * @throws Throwable exception
      */
-    @And("^I open section with text: \"([^\"]*)\" if it is not opened$")
+    @When("^I open section with text: \"([^\"]*)\" if it is not opened$")
     public void iOpenSectionWithTextIfItIsNotOpened(String label) {
         String minusSign = "//div[span[@class='SectionDivider '][contains(text(),'" + label
                 + "')]]//img[contains(@src,'minus')]";
@@ -4184,7 +4183,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @throws Throwable exception
      */
-    @And("^I reset to default view on interactive section$")
+    @When("^I reset to default view on interactive section$")
     public void iResetViewOnInteractiveSection() throws Throwable {
         iClickButtonWithLabel(utils.getLocatorPropValue("STATIC_OPEN_LOAD_VIEW_POPUP"));
         int counter = 0;
@@ -4236,7 +4235,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * It gets the number of rows from tab i.e.
      * Tab: Related Alerts(4) -> returns 4
      */
-    @And("^I get the counter from tab \"([^\"]*)\" and assert if it is correct")
+    @Then("^I get the counter from tab \"([^\"]*)\" and assert if it is correct")
     public void iGetTheCounterFromTabAndAssertIfItIsCorrect(String tabName) {
         String tabXpath = "//h3//a[contains(text(), '" + tabName + "')]";
         String tabText = driver.findElement(By.xpath(tabXpath)).getText();
@@ -4638,12 +4637,12 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         WebElement row = section.findElements(By.xpath(xpath)).get(finalRowNumber - 1);
 
         String value = row.findElement(
-                By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), variableName))).getText();
+                By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL"), variableName)))
+                .getText();
         if (value.isEmpty()) { //this is a link
             value = row.findElement(
                             By.xpath(String.format(utils.getLocatorPropValue("XPATH_TABLE_COLUMN_CELL_LINK"),
-                                    variableName)))
-                    .getText();
+                                    variableName))).getText();
         }
         utils.putVariable(variableName, value);
     }
