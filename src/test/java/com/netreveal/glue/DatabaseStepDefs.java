@@ -106,6 +106,7 @@ public class DatabaseStepDefs {
                 + "AND amr.DOMAIN_CODE = 'SUSPICIOUS_ACTIVITY'\n"
                 + "AND amr.PROCESS_NAME = 'AML_ProcessingAndTagging'";
         int attempts = 300;
+        String message = "";
         boolean doesEntryExist = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
                 query, "START_DATE") != null;
         while (!doesEntryExist && attempts > 0) {
@@ -113,29 +114,39 @@ public class DatabaseStepDefs {
             doesEntryExist = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
                     query, "START_DATE") != null;
             if (!doesEntryExist) {
-                String message = "Waiting to find expected entry in amlorch_job_run. " + --attempts
+                message = "Waiting to find expected entry in amlorch_job_run. " + --attempts
                         + " attempts left.";
                 logger.info(message);
             }
         }
         String startDateColumnValue = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
                 query, "START_DATE");
-        String message = "I checked if the entry in amlorch_job_run exists for current ENDOFDAY using the query: \n"
-                + query;
-        logger.info(message);
+        message = "I checked if the entry in amlorch_job_run exists for current ENDOFDAY using the query: \n"
+                + query + "\n";
+        if (attempts > 0) {
+            logger.info(message);
+        } else {
+            message += "\nThere is no expected entry in amlorch_job_run.\n";
+            logger.error(message);
+        }
         assertWithMessage(message).that(startDateColumnValue != null).isTrue();
     }
 
-    @When("I get and store last date of event timestamp from smbd_detection DB table")
+    @When("I get and store START_DATE of last AML detection entry from amlorch_job_run DB table")
     public void iGetLastDateOfEventTimestampFromSmbdDetectionDbTable() throws ParseException {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
-        String lastEventTimestamp = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
-                "SELECT event_timestamp\n"
-                        + "FROM smbd_detection sd\n"
-                        + "ORDER BY sd.event_timestamp DESC\n"
-                        + "FETCH FIRST 1 ROWS ONLY", "event_timestamp");
-        lastEventTimestamp = utils.getDateFormatted(lastEventTimestamp, "yyyy-MM-dd");
-        scenarioDataContainer.putValue("lastEventTimestamp", lastEventTimestamp);
+        String query = "SELECT amr.START_DATE FROM amlorch_job_run amr\n"
+                + "WHERE 1=1 \n"
+                + "AND amr.STATUS in ('RUNNING', 'SUCCEEDED')\n"
+                + "AND amr.DOMAIN_CODE = 'SUSPICIOUS_ACTIVITY'\n"
+                + "AND amr.PROCESS_NAME = 'AML_ProcessingAndTagging'"
+                + "ORDER BY amr.CREATED_TIMESTAMP DESC\n"
+                + "FETCH FIRST 1 ROWS ONLY";
+        String startDate = databaseDataHandler.getFromQueryResultFirstValueOfColumn(query, "START_DATE");
+        logger.info("START_DATE of last AML detection entry: '" + startDate + "'\n -> obtained as result of the query:\n"
+                + query + "\n");
+        startDate = utils.getDateFormatted(startDate, "yyyy-MM-dd");
+        scenarioDataContainer.putValue("startDate", startDate);
     }
 
     @When("I update CURRENTDAY value in calendar_state DB table if the date is earlier than ENDOFDAY date")

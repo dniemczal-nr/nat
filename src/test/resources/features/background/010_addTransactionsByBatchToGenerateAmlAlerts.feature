@@ -14,8 +14,8 @@ Feature: Put CUSTOMERS ACCOUNTS and TRANSACTION files to be processed by BatchBr
     And I assert that file "ACCOUNTS_YYYYMMDD.txt" with EntityType ACCOUNT has as many not empty rows as file "CUSTOMER_ACCOUNT_LINK_YYYYMMDD.txt" with EntityType CUSTOMER_ACCOUNT_LINK
     And I assert that file "ACCOUNTS_YYYYMMDD.txt" with EntityType ACCOUNT has as many not empty rows as file "CUSTOMERS_YYYYMMDD.txt" with EntityType CUSTOMER
 
-    When I get and store last date of event timestamp from smbd_detection DB table
-    And I set remembered date to "lastEventTimestamp"
+    When I get and store START_DATE of last AML detection entry from amlorch_job_run DB table
+    And I set remembered date to "startDate"
     And I set date to 'remembered date + 1 days' in endofday file on BATCH server and remember new ENDOFDAY
     And I check & store CURRENTDAY date in NetReveal DB
     And I update CURRENTDAY value in calendar_state DB table if the date is earlier than ENDOFDAY date
