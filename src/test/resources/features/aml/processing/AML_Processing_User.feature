@@ -84,8 +84,8 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
       | Case Name      | Case List    |
     And I logout from application
 
-  @DNBPLATMIG-917_1
-  Scenario: [DNBPLATMIG-917] User - Officer Role - data preparation
+  @DNBPLATMIG-917
+  Scenario: [DNBPLATMIG-917] User - Officer Role
     When I log into application by login: "admin" and password: "password"
     And I create new Case with narrativeCase: "Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I hove over element with title: "Case Details"
@@ -96,10 +96,7 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
     And I click element with label: "Case Details"
     And I store value in field: "CASE_NAME"
     And I logout from application
-
-  @DNBPLATMIG-917_2
-  Scenario: [DNBPLATMIG-917] User - Officer Role
-    When I log into application by login: "UserReadOnly" and password: "Password1"
+    And I log into application by login: "UserReadOnly" and password: "Password1"
     And I go to Customer with name: "CHADWICK BOSEMAN"
     And I click on tab with part of label: "Comments from previous investigations"
     Then I see following values in table

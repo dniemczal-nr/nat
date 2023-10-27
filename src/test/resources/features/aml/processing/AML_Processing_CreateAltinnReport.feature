@@ -23,11 +23,11 @@ Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-
     And I enter value: "Institution" to text field: "DNB_REPORTING_EXTERNAL_INST"
     And I click button with label: "Save"
     Then I see following values in field
-      | VALUE       | FIELD NAME                  |
-      | BA86762     | DNB_REPORTING_EMPLOYEE      |
-      | 000017      | DNB_REPORTING_BRANCH        |
-      | BRANCH 0017 | DNB_REPORTING_BRANCH_NAME   |
-      | Institution | DNB_REPORTING_EXTERNAL_INST |
+      | VALUE       | FIELD NAME                                             |
+      | BA86762     | pairRight fieldspan_DNB_AML_Case_ReportingEmployeeAB   |
+      | 000017      | pairRight fieldspan_DNB_AML_Case_ReportingEmployeeAB   |
+      | BRANCH 0017 | pairRight fieldspan_DNB_AML_Case_ReportingBranchName   |
+      | Institution | pairRight fieldspan_DNB_AML_Case_ReportingExternalInst |
     When I click button with label: "Change Reported By"
     And I enter value: "BA86763" to text field: "DNB_REPORTING_EMPLOYEE"
     And I enter value: "000018" to text field: "DNB_REPORTING_BRANCH"
