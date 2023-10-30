@@ -96,9 +96,7 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
         waits.waitForElementVisibility(account);
         String [] splittedAcc = account.getText().split(":");
         String accountNo = splittedAcc[1];
-        System.out.println(accountNo);
         scenarioDataContainer.putValue(variable, accountNo);
-        System.out.println(variable);
     }
 
     public void chooseFirstAccountCheckbox() {

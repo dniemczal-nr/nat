@@ -11,7 +11,7 @@ public class WlmCddPepAlertsSlaDashboardPage extends CommonNetRevealPage<WlmCddP
     @FindBy(xpath = "//td[@class='dc-table-column _6']")
     List<WebElement> statuses;
 
-    @FindBy(xpath = "//td[@class='dc-table-column _3']")
+    @FindBy(xpath = "//td[contains(@class,'dc-table-column _3')]")
     List<WebElement> types;
 
     @FindBy(xpath = "//div[@id='bottomButtons-DNB_WLM_CDD_DashboardSearch']//span[text()='Search']")
