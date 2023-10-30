@@ -12,10 +12,10 @@ Feature: Put Batchwatch data to be processed to give an alert as a result
     And I set SFTP Channel connection with BATCH server
 
     When I create test file "lastBatchwatchCustomersPutDate.txt" with content "CURRENT TIME" in "Batchwatch CUSTOMERS" test files directory
-    And I get file "BATCHWATCH.txt" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files
-    And I get file "BATCHWATCH.txt.flag" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files
-    And I put file "BATCHWATCH.txt" from "Batchwatch CUSTOMERS" local test files into "Batchwatch" remote server folder
-    And I put file "BATCHWATCH.txt.flag" from "Batchwatch CUSTOMERS" local test files into "Batchwatch" remote server folder
+    And I get file "BATCHWATCH_DETECTION.txt" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files
+    And I get file "BATCHWATCH_DETECTION.txt.flag" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files
+    And I put file "BATCHWATCH_DETECTION.txt" from "Batchwatch CUSTOMERS" local test files into "Batchwatch" remote server folder
+    And I put file "BATCHWATCH_DETECTION.txt.flag" from "Batchwatch CUSTOMERS" local test files into "Batchwatch" remote server folder
     And I put file "lastBatchwatchCustomersPutDate.txt" from "Batchwatch CUSTOMERS" local test files to SVN automationTestsWorkspace folder
 
     Examples:

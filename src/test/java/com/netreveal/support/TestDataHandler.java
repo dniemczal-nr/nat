@@ -98,7 +98,12 @@ public class TestDataHandler {
                                 .getNodeValue(),
                         rowData[i]);
             }
-            mappedData.put(singleRowMappedData.get(entityType.getDefaultTestFileIdName()), singleRowMappedData);
+            String entityTypeIdName = entityType.getDefaultTestFileIdName();
+            if (entityTypeIdName != null) {
+                mappedData.put(singleRowMappedData.get(entityType.getDefaultTestFileIdName()), singleRowMappedData);
+            } else {
+                logger.error("EntityType Id Name CANNOT be null");
+            }
         }
         return mappedData;
     }
@@ -150,7 +155,7 @@ public class TestDataHandler {
         int counter = 0;
         while (counter <= rowNo) {
             if (!iterator.hasNext()) {
-                logger.info("This is the end of the file - no more rows");
+                logger.info("There is no more rows in the file: '" + sourceFileName + "'");
                 return null;
             }
             Map.Entry<String, LinkedHashMap<String, String>> mappedDataEntry = iterator.next();
@@ -419,7 +424,7 @@ public class TestDataHandler {
     }
 
     public boolean isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
-                                                                     Map<String, Map<String, String>> realResult) {
+                                                                Map<String, Map<String, String>> realResult) {
         boolean finalResult = true;
         String message = "";
         StringBuilder finalMessage = new StringBuilder();
@@ -1584,6 +1589,42 @@ public class TestDataHandler {
         }
     }
 
+    public void writeToConsoleZurichGroupsNames() {
+        String [] list = {"DK_S_ZHA",
+                "DK_S_ZHD",
+                "DK_S_ZHC",
+                "DK_S_PRE",
+                "FI_S_ZHA",
+                "FI_S_ZHD",
+                "FI_S_ZHC",
+                "FI_S_PRE",
+                "FI_P_ZHA",
+                "FI_P_ZHD",
+                "FI_P_ZHC",
+                "NO_S_ZHA",
+                "NO_S_ZHD",
+                "NO_S_ZHC",
+                "NO_S_PRE",
+                "NO_P_ZHA",
+                "NO_P_ZHD",
+                "NO_P_ZHC",
+                "SGP_CLAIMS",
+                "SGP_POLICY",
+                "SE_S_ZHA",
+                "SE_S_ZHD",
+                "SE_S_ZHC",
+                "SE_S_PRE"};
+
+        for (String name : list) {
+            System.out.println(name + "_CMPLNC_PRD");
+            System.out.println(name + "_CMPLNC_STG");
+            System.out.println(name + "_CMPLNC_UAT");
+            System.out.println(name + "_INVSTGTR_PRD");
+            System.out.println(name + "_INVSTGTR_STG");
+            System.out.println(name + "_INVSTGTR_UAT");
+        }
+    }
+
     public Map<String, Map<String, String>> readTestFileWithFirstRowAsHeader(String localPath, String fileName,
                                                                              String separator, String fileRowIdName) {
         String fullPath = localPath + File.separator + fileName;
@@ -1619,8 +1660,8 @@ public class TestDataHandler {
                 resultMap.put(columnNameList.get(v), valuesArray[v]);
             }
         } else {
-            throw new RuntimeException("The size of the passed list of column names is different from the "
-                    + "passed number of values");
+            throw new RuntimeException(" Current subjectId: " + valuesArray[0] + " -> The size of the passed list of "
+                    + "column names is different from the passed number of values.");
         }
         return resultMap;
     }

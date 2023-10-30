@@ -172,6 +172,11 @@ public class TestFilesStepDefs {
                 utils.getVariable("newTestFileName"), seconds);
     }
 
+    @When("^I write Zurich groups names")
+    public void iWriteZurichGroupNames() {
+        testDataHandler.writeToConsoleZurichGroupsNames();
+    }
+
     @When("I remove test file {string} from Acquisition Done folder if exists")
     public void iRemoveTestFileFromAcquisitionDoneFolderIfExists(String fileName) {
         if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),

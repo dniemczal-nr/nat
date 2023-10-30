@@ -12,5 +12,5 @@ Feature: Check if Batchwatch alerts were generated as expected
     Then I assert that data for generated Batchwatch alerts from stored file data is correct in DB
 
     Examples:
-      | file           |
-      | BATCHWATCH.txt |
+      | file                     |
+      | BATCHWATCH_DETECTION.txt |
