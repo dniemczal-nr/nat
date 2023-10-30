@@ -18,7 +18,9 @@ Feature: [BAU][P2] Domains Search Details
     And I enter value: "* " to text field: "ALERT_IDENTIFIER"
     And I select value: "AML - Employee" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
+    And I add the "Type/Sub-Type" column to the result section on my alerts
     Then I see value: "AML - Employee" in field: " DOMAIN_NAME" in row: "1" in section name: "My Alerts"
+    And I logout from application
 
   @DNBES-13
   Scenario: [DNBES-13] AML - Employee in All Alerts Screen

@@ -32,7 +32,7 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     And I run test for following jira stories: "DNBPLATMIG-847,DNBPLATMIG-474"
     Then I see header with name: "Internal ID" in field: "cell_DNB_ALT_EntityLinks_InternalNo"
     When I run test for following jira stories: "DNBPLATMIG-1218"
-    Then I see value: "13901050000 - AGNES, TAYLOR" in field: "cell_DNB_ALT_EntityLinks_PO_NameA" in row: "1" in section id: "DNB_ALT_InfoEntityLinksList"
+    Then I see value: "13901050000 - AGNES, TAYLOR" in field: "cell_DNB_ALT_EntityLinks_PO_NameA" in the table
     When I click on link with text: "Add Entity Link"
     Then I see header with name: "Internal ID" in field: "cell_DNB_ALT_EntityLinks_InternalNo"
     When I run test for following jira stories: "DNBPLATMIG-474"

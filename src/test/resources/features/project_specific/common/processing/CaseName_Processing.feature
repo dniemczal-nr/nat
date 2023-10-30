@@ -52,7 +52,7 @@ Feature: [Case][P2][DNBPLATMIG-3120] Case Name processing
 
   @DNBPLATMIG-3120
   Scenario Outline: [AC S1] Case Name is not updating as Case id (Create Case via OneClick)
-    When I click value: "<domain>" from toolbar button with name: "Create New Case"
+    When I click arrow icon button with hint: "Create New Case" and choose text link: "<domain>"
     Then I see value: "New Case" in field: "pairRight fieldspan_DNB_AML__CaseName"
     When I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I select value: "Norway LC" from dropdown list with name: "ORGANIZATION_UNIT"

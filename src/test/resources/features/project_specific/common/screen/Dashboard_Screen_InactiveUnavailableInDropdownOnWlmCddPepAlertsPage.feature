@@ -54,7 +54,7 @@ Feature: [Common][P3][DNBPLATMIG-4451] Screen - Inactive filter unavailable in t
     When I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
     Then I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME |
-      | Block                     | ALERT_STATUS        |
+      | Blocked                   | ALERT_STATUS        |
       | Blocked - Not Reported    | ALERT_STATUS        |
       | Closed                    | ALERT_STATUS        |
       | Closed - Accepted         | ALERT_STATUS        |
@@ -94,7 +94,7 @@ Feature: [Common][P3][DNBPLATMIG-4451] Screen - Inactive filter unavailable in t
     When I select value: "Inactive" from dropdown list with name: "ACTIVE_FLAG"
     Then I see following values in dropdown field
       | VALUE                     | DROPDOWN FIELD NAME |
-      | Block                     | ALERT_STATUS        |
+      | Blocked                   | ALERT_STATUS        |
       | Blocked - Not Reported    | ALERT_STATUS        |
       | Closed                    | ALERT_STATUS        |
       | Closed - Accepted         | ALERT_STATUS        |

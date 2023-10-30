@@ -74,7 +74,6 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     # Attach file
     And I click element with label: "Case Details"
     And I select tab: "Attached files" in Assemble and View Case Information menu
-    And I click icon button with hint: "Attach File"
     And I attach document on Case Details Page
     And I logout from application
     And I run test for following jira stories: "DNBPLATMIG-1645"
@@ -165,7 +164,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-797"
     And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
     And I run test for following jira stories: "DNBPLATMIG-475,DNBPLATMIG-797,DNBPLATMIG-762"
-    Then I see value: "Further Investigation on Case" in field: "REASONS_FOR_SUSPICIONS_DESC"
+    Then I see value: "Further Investigation on Case" in field: "pairRight fieldspan_DNB_AML_CreateCase_CaseReason"
     When I click button with label: "Save"
     And I run test for following jira stories: "DNBPLATMIG-389"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"

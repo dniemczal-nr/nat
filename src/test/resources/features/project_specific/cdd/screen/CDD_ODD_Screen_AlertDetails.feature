@@ -83,8 +83,6 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
     And I enter value: "Reported" to filter field: "Status"
     Then I see value: "Reported" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Cases"
     When I click on tab with label: "CDD Risk"
-    And I run test for following jira stories: "DNBPLATMIG-2752,DNBPLATMIG-3125"
-    And I check override risk level column
     And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "1" in section id: "DNB_CDDScoreContributionListNoOvr_listTable"
     Then I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "cell_DNB_CDD_WeightedScore" in row: "1" in section id: "DNB_CDDScoreContributionListNoOvr_listTable"
     When I clear step specific jiras

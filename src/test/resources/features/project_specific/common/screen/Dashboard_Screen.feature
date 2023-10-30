@@ -2,7 +2,7 @@
 @screen
 @P1
 @DashboardScreen
-Feature: [Dasboard][P1] Dashboard Screen
+Feature: [Dashboard][P1] Dashboard Screen
 
   Background:
     Given I open environment
@@ -87,8 +87,8 @@ Feature: [Dasboard][P1] Dashboard Screen
       | WLM - Filtering Transactions |
       | WLM - Sanctions & PEP        |
 
-  @DNBPLATMIG-1282
-  Scenario: [AC S3][DNBPLATMIG-1282] More historic data available in dashboard
+  @DNBPLATMIG-1282_1
+  Scenario: [AC S3][DNBPLATMIG-1282] More historic data available in dashboard - validating dates
     #Test 1
    # And I select menu option: "Application Builder->Application Parameters" to call screen
    # And I select value: "DNB_MAIN" from dropdown list with name: "APPLICATION_ID"
@@ -116,59 +116,42 @@ Feature: [Dasboard][P1] Dashboard Screen
     When I select menu option: "Dashboards->Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard" to call screen
     Then I see value: "[AT_TXN_UPDATE_DATE_FROM]" in field: "WW_CREATION_TIMESTAMP_FROM" in section name: "Search for Alerts"
     And I see value: "[AT_TXN_UPDATE_DATE_TO]" in field: "WW_CREATION_TIMESTAMP_TO" in section name: "Search for Alerts"
+    And I logout from application
+
     #Test 3 & 4
-    When I select menu option: "Dashboards->WLM - Transaction Filtering MIS" to call screen
-    And I enter value: "01/03/2021" to text field: "AT_TXN_UPDATE_DATE_FROM"
-    And I enter value: "02/03/2022" to text field: "AT_TXN_UPDATE_DATE_TO"
+  @DNBPLATMIG-1282_2
+  Scenario Outline: [AC S3][DNBPLATMIG-1282] More historic data available in dashboard - validation dates on Dashboard page: <menuItem>
+    When I select menu option: "Dashboards-><menuItem>" to call screen
+    And I enter value: "<dateFrom>" to text field: "<fieldFrom>"
+    And I enter value: "<dateTo>" to text field: "<fieldTo>"
     And I click button with label: "Submit"
     Then I see warning containing message: "The allowed difference between Alert Date Between From and To dates is exceeded"
-    When I enter value: "01/03/2021" to text field: "AT_TXN_UPDATE_DATE_FROM"
-    And I enter value: "01/03/2022" to text field: "AT_TXN_UPDATE_DATE_TO"
-    And I click button with label: "Submit"
-    Then I do not see warning containing message: "The allowed difference between Alert Date Between From and To dates is exceeded"
-    When I enter value: "28/02/2020" to text field: "AT_TXN_UPDATE_DATE_FROM"
-    And I enter value: "28/02/2021" to text field: "AT_TXN_UPDATE_DATE_TO"
-    And I click button with label: "Submit"
-    Then I do not see warning containing message: "The allowed difference between Alert Date Between From and To dates is exceeded"
-    When I enter value: "28/02/2021" to text field: "AT_TXN_UPDATE_DATE_FROM"
-    And I enter value: "28/02/2022" to text field: "AT_TXN_UPDATE_DATE_TO"
-    And I click button with label: "Submit"
-    Then I do not see warning containing message: "The allowed difference between Alert Date Between From and To dates is exceeded"
-    When I select menu option: "Dashboards->Alerts dashboards->WLM - Transaction Filtering MIS Alerts" to call screen
-    And I enter value: "01/03/2021" to text field: "WW_CREATION_TIMESTAMP_FROM"
-    And I enter value: "02/03/2022" to text field: "WW_CREATION_TIMESTAMP_TO"
-    And I click button with label: "Submit"
-    Then I see warning containing message: "The allowed difference between Alert Date Between From and To dates is exceeded"
-    When I enter value: "01/03/2021" to text field: "WW_CREATION_TIMESTAMP_FROM"
-    And I enter value: "01/03/2022" to text field: "WW_CREATION_TIMESTAMP_TO"
-    And I click button with label: "Submit"
-    Then I do not see warning containing message: "The allowed difference between Alert Date Between From and To dates is exceeded"
-    When I enter value: "28/02/2020" to text field: "WW_CREATION_TIMESTAMP_FROM"
-    And I enter value: "28/02/2021" to text field: "WW_CREATION_TIMESTAMP_TO"
-    And I click button with label: "Submit"
-    Then I do not see warning containing message: "The allowed difference between Alert Date Between From and To dates is exceeded"
-    When I enter value: "28/02/2021" to text field: "WW_CREATION_TIMESTAMP_FROM"
-    And I enter value: "28/02/2022" to text field: "WW_CREATION_TIMESTAMP_TO"
-    And I click button with label: "Submit"
-    Then I do not see warning containing message: "The allowed difference between Alert Date Between From and To dates is exceeded"
-    When I select menu option: "Dashboards->Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard" to call screen
-    And I enter value: "01/03/2021" to text field: "WW_CREATION_TIMESTAMP_FROM"
-    And I enter value: "02/03/2022" to text field: "WW_CREATION_TIMESTAMP_TO"
-    And I click button with label: "Search"
-    Then I see warning containing message: "The allowed difference between Created Between From and To dates is exceeded."
-    When I enter value: "01/03/2021" to text field: "WW_CREATION_TIMESTAMP_FROM"
-    And I enter value: "01/03/2022" to text field: "WW_CREATION_TIMESTAMP_TO"
-    And I click button with label: "Search"
-    Then I do not see warning containing message: "The allowed difference between Created Between From and To dates is exceeded."
-    When I enter value: "28/02/2020" to text field: "WW_CREATION_TIMESTAMP_FROM"
-    And I enter value: "28/02/2021" to text field: "WW_CREATION_TIMESTAMP_TO"
-    And I click button with label: "Search"
-    Then I do not see warning containing message: "The allowed difference between Created Between From and To dates is exceeded."
-    When I enter value: "28/02/2021" to text field: "WW_CREATION_TIMESTAMP_FROM"
-    And I enter value: "28/02/2022" to text field: "WW_CREATION_TIMESTAMP_TO"
-    And I click button with label: "Search"
-    Then I do not see warning containing message: "The allowed difference between Created Between From and To dates is exceeded."
+    And I logout from application
+
+    Examples:
+      | menuItem                                                  | dateFrom   | fieldFrom                  | dateTo     | fieldTo                  |
+      # > 1 year
+      | WLM - Transaction Filtering MIS                           | 01/03/2021 | AT_TXN_UPDATE_DATE_FROM    | 02/03/2022 | AT_TXN_UPDATE_DATE_TO    |
+      # = 1 year
+      | WLM - Transaction Filtering MIS                           | 01/03/2021 | AT_TXN_UPDATE_DATE_FROM    | 01/03/2022 | AT_TXN_UPDATE_DATE_TO    |
+      | WLM - Transaction Filtering MIS                           | 28/02/2020 | AT_TXN_UPDATE_DATE_FROM    | 28/02/2021 | AT_TXN_UPDATE_DATE_TO    |
+      | WLM - Transaction Filtering MIS                           | 28/02/2021 | AT_TXN_UPDATE_DATE_FROM    | 28/02/2022 | AT_TXN_UPDATE_DATE_TO    |
+      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO |
+      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 01/03/2022 | WW_CREATION_TIMESTAMP_TO |
+      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2020 | WW_CREATION_TIMESTAMP_FROM | 28/02/2021 | WW_CREATION_TIMESTAMP_TO |
+      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO |
+      # > 1 year
+      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 02/03/2022 | WW_CREATION_TIMESTAMP_TO |
+      # = 1 year
+      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 02/03/2022 | WW_CREATION_TIMESTAMP_TO |
+      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 01/03/2022 | WW_CREATION_TIMESTAMP_TO |
+      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 28/02/2020 | WW_CREATION_TIMESTAMP_FROM | 28/02/2021 | WW_CREATION_TIMESTAMP_TO |
+      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO |
+
+
     #Test 5
+  @DNBPLATMIG-1282_3
+  Scenario: [AC S3][DNBPLATMIG-1282] More historic data available in dashboard - adding parameters to Application Builder
     When I select menu option: "Application Builder->Application Parameters" to call screen
     And I enter value: "%MaxMonthsSpan" to text field: "APP_PARAM_NAME"
     And I enter value: "9" in row: "1" to field with name: "APP_PARAM_VALUE"
@@ -184,53 +167,31 @@ Feature: [Dasboard][P1] Dashboard Screen
     And I enter value: "9" in row: "11" to field with name: "APP_PARAM_VALUE"
     And I enter value: "9" in row: "13" to field with name: "APP_PARAM_VALUE"
     And I click on checkbox with name: "allbox"
-    Then I click button with label: "Update"
-    And I see success containing message: "Action completed successfully."
-    When I select menu option: "Dashboards->Customers dashboards->CDD Customer Risk Overview" to call screen
+    And I click button with label: "Update"
+    Then I see success containing message: "Action completed successfully."
+    And I logout from application
+
+  @DNBPLATMIG-1282_4
+  Scenario Outline: [AC S3][DNBPLATMIG-1282] More historic data available in dashboard - popup validation in <menuItem>
+    When I select menu option: "Dashboards-><menuItem>" to call screen
     And I click icon button with hint: "Search Help"
-    Then I see value: "Scored Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_DNB_EIM__CustomerDashboardScoredBetweenHelp" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I select menu option: "Dashboards->Customers dashboards->CDD Customer Risk Contributions" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "Scored Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_DNB_EIM__CustomerDashboardScoredBetweenHelp" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "Created Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_DNB_EIM__CasesDashboardCreatedBetweenHelp" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I select menu option: "Dashboards->Cases dashboards->Case Overview - Case Reason" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "Created Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_DNB_EIM__CasesDashboardCreatedBetweenHelp" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I select menu option: "Dashboards->Cases dashboards->Case Overview - WLM Lists" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "Created Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_DNB_EIM__CasesDashboardCreatedBetweenHelp" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I select menu option: "Dashboards->Alerts dashboards->Alerts Dashboard" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "Created Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_EIM__AlertsDashboardCreatedBetweenHelp" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I select menu option: "Dashboards->Alerts dashboards->CDD Alerts Risk Contributions" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "Created Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_DNB_CDD_AlertsDashboardCreatedBetweenHelp" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I select menu option: "Dashboards->Alerts dashboards->AML Alerts Dashboard" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "Created Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_DNB_AML_AlertsDashboardCreatedBetweenHelp" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I select menu option: "Dashboards->Alerts dashboards->WLM - Transaction Filtering MIS Alerts" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "Alert Date Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_DNB_TransactionFilteringDashboardAlertdateBetweenHelp" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I select menu option: "Dashboards->Alerts dashboards->WLM - Sanctions & PEP MIS Alerts" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "Alert Date Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_DNB_TransactionFilteringDashboardAlertdateBetweenHelp" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I select menu option: "Dashboards->Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "Created Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_EIM__AlertsDashboardCreatedBetweenHelp" in popup section
-    And I click icon button with hint: "Close" in popup section
-    When I select menu option: "WLM - Transaction Filtering MIS" to call screen
-    And I click icon button with hint: "Search Help"
-    Then I see value: "Alert Date Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_DNB_TransactionFilteringDashboardAlertdateBetweenHelp " in popup section
+    Then I see value: "<messageBegin> Between From date must be no more than 9 months earlier than To date." in field: "fieldspan_<fieldName>" in popup section
+    When I click icon button with hint: "Close" in popup section
+    And I logout from application
+
+
+    Examples:
+      | menuItem                                                  | fieldName                                             | messageBegin |
+      | Customers dashboards->CDD Customer Risk Overview          | DNB_EIM__CustomerDashboardScoredBetweenHelp           | Scored       |
+      | Customers dashboards->CDD Customer Risk Contributions     | DNB_EIM__CustomerDashboardScoredBetweenHelp           | Scored       |
+      | Cases dashboards->Cases Dashboard                         | DNB_EIM__CasesDashboardCreatedBetweenHelp             | Created      |
+      | Cases dashboards->Case Overview - Case Reason             | DNB_EIM__CasesDashboardCreatedBetweenHelp             | Created      |
+      | Cases dashboards->Case Overview - WLM Lists               | DNB_EIM__CasesDashboardCreatedBetweenHelp             | Created      |
+      | Alerts dashboards->Alerts Dashboard                       | EIM__AlertsDashboardCreatedBetweenHelp                | Created      |
+      | Alerts dashboards->CDD Alerts Risk Contributions          | DNB_CDD_AlertsDashboardCreatedBetweenHelp             | Created      |
+      | Alerts dashboards->AML Alerts Dashboard                   | DNB_AML_AlertsDashboardCreatedBetweenHelp             | Created      |
+      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | DNB_TransactionFilteringDashboardAlertdateBetweenHelp | Created      |
+      | Alerts dashboards->WLM - Sanctions & PEP MIS Alerts       | DNB_TransactionFilteringDashboardAlertdateBetweenHelp | Created      |
+      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | EIM__AlertsDashboardCreatedBetweenHelp                | Created      |
+      | WLM - Transaction Filtering MIS                           | DNB_TransactionFilteringDashboardAlertdateBetweenHelp | Alert Date   |
 

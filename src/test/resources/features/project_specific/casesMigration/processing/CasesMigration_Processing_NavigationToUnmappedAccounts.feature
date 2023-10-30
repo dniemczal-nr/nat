@@ -28,7 +28,6 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4296] Processing - User should not be a
     And I go to Case with name: "<caseName>"
     And I click on tab with part of label: "Accounts"
     And I click on link with text: "<accountNo>"
-    Then I see value: "Error:" in field: "EIM__NoAccountInDatabase__EIM__ErrorNoAccount"
     Then I see part of value: "find this account in our database" in field: "pairRight fieldspan_EIM__ErrorNoAccount "
     And I logout from application
 

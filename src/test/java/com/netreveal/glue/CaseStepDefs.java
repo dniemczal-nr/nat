@@ -1,13 +1,16 @@
 package com.netreveal.glue;
 
+import com.netreveal.pages.menuItems.backOffice.AccountsPage;
 import com.netreveal.pages.other.CaseDetailsPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.WebElement;
 
 import static com.google.common.truth.Truth.assertThat;
 
 public class CaseStepDefs {
     private CaseDetailsPage caseDetailsPage;
+    private AccountsPage accountsPage;
 
     @Then("^I see successfully created Case on case Details Page$")
     public void iSeeSuccessfullyCreatedCaseOnCaseDetailsPage() {
@@ -45,6 +48,15 @@ public class CaseStepDefs {
     public void iAmGettingCaseIdFromMainContentOnCaseDetailsPage() {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.getCaseIdFromMainContent();
+    }
+
+    @Then("^I see Account stored as a variable \"(.*)\" on Case Details Page$")
+    public void iSeeAccountStoredAsAVariableOnCaseDetailsPage(String variable) {
+        caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
+        accountsPage = AccountsPage.initAccountsPage();
+        for (WebElement e: caseDetailsPage.getAccountFields()) {
+            assertThat(e.getText().equals(accountsPage.scenarioDataContainer.getValue(variable))).isTrue();
+        }
     }
 
     @Then("^I check if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab on Case Details "

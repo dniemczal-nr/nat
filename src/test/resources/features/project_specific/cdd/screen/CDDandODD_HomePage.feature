@@ -166,5 +166,5 @@ Feature: [CDD][P2] CDD_ODD Home Page
     And I click element by id: "EIM_buttonSection_1EIM_Toolbar_Item_GoToAlertDetails110_spanicon"
     And I enter value: "[CASE_NAME]" to filter field: "Case Name"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "All Cases"
-    And I see value: "[CASE_NAME]" in field: "CASE_NAME"
-    Then I logout from application
+    Then I see value: "[CASE_NAME]" in field: "pairRight fieldspan_AML__CaseName"
+    And I logout from application

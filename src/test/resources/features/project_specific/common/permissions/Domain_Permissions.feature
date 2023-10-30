@@ -15,14 +15,14 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Processing - Domains permissions
     And I select View with name: "Generic"
     And I wait here for several seconds
     And I click button with label: "Clear"
-    Then I see following values in field
-      | VALUE                     | FIELD NAME |
-      | AML - External            | DOMAIN_ID  |
-      | AML - Manual              | DOMAIN_ID  |
-      | AML - Suspicious Activity | DOMAIN_ID  |
-      | CDD - Customer Acceptance | DOMAIN_ID  |
-      | CDD - ODD                 | DOMAIN_ID  |
-      | WLM - Sanctions & PEP     | DOMAIN_ID  |
+    Then I see following values in dropdown field
+      | VALUE                     | DROPDOWN FIELD NAME |
+      | AML - External            | DOMAIN_ID           |
+      | AML - Manual              | DOMAIN_ID           |
+      | AML - Suspicious Activity | DOMAIN_ID           |
+      | CDD - Customer Acceptance | DOMAIN_ID           |
+      | CDD - ODD                 | DOMAIN_ID           |
+      | WLM - Sanctions & PEP     | DOMAIN_ID           |
     And I do not see following values in list
       | VALUE                        | list NAME |
       | AML                          | DOMAIN_ID |
@@ -50,14 +50,14 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Processing - Domains permissions
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
-    Then I see following values in field
-      | VALUE                     | FIELD NAME |
-      | AML - External            | DOMAIN_ID  |
-      | AML - Manual              | DOMAIN_ID  |
-      | AML - Suspicious Activity | DOMAIN_ID  |
-      | CDD - Customer Acceptance | DOMAIN_ID  |
-      | CDD - ODD                 | DOMAIN_ID  |
-      | WLM - Sanctions & PEP     | DOMAIN_ID  |
+    Then I see following values in dropdown field
+      | VALUE                     | DROPDOWN FIELD NAME |
+      | AML - External            | DOMAIN_ID           |
+      | AML - Manual              | DOMAIN_ID           |
+      | AML - Suspicious Activity | DOMAIN_ID           |
+      | CDD - Customer Acceptance | DOMAIN_ID           |
+      | CDD - ODD                 | DOMAIN_ID           |
+      | WLM - Sanctions & PEP     | DOMAIN_ID           |
     And I do not see following values in list
       | VALUE                        | LIST NAME |
       | AML                          | DOMAIN_ID |
@@ -148,14 +148,14 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Processing - Domains permissions
     And I select View with name: "Generic"
     And I wait here for several seconds
     And I click button with label: "Clear"
-    Then I see following values in field
-      | VALUE                     | FIELD NAME |
-      | AML - External            | DOMAIN_ID  |
-      | AML - Manual              | DOMAIN_ID  |
-      | AML - Suspicious Activity | DOMAIN_ID  |
-      | CDD - Customer Acceptance | DOMAIN_ID  |
-      | CDD - ODD                 | DOMAIN_ID  |
-      | WLM - Sanctions & PEP     | DOMAIN_ID  |
+    Then I see following values in dropdown field
+      | VALUE                     | DROPDOWN FIELD NAME |
+      | AML - External            | DOMAIN_ID           |
+      | AML - Manual              | DOMAIN_ID           |
+      | AML - Suspicious Activity | DOMAIN_ID           |
+      | CDD - Customer Acceptance | DOMAIN_ID           |
+      | CDD - ODD                 | DOMAIN_ID           |
+      | WLM - Sanctions & PEP     | DOMAIN_ID           |
     And I do not see following values in list
       | VALUE                        | list NAME |
       | AML                          | DOMAIN_ID |
@@ -183,14 +183,14 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Processing - Domains permissions
     And I select View with name: "Generic"
     And I click button with label: "Clear"
     And I open section with text: "Supplementary Attributes" if it is not opened
-    Then I see following values in field
-      | VALUE                     | FIELD NAME |
-      | AML - External            | DOMAIN_ID  |
-      | AML - Manual              | DOMAIN_ID  |
-      | AML - Suspicious Activity | DOMAIN_ID  |
-      | CDD - Customer Acceptance | DOMAIN_ID  |
-      | CDD - ODD                 | DOMAIN_ID  |
-      | WLM - Sanctions & PEP     | DOMAIN_ID  |
+    Then I see following values in dropdown field
+      | VALUE                     | DROPDOWN FIELD NAME |
+      | AML - External            | DOMAIN_ID           |
+      | AML - Manual              | DOMAIN_ID           |
+      | AML - Suspicious Activity | DOMAIN_ID           |
+      | CDD - Customer Acceptance | DOMAIN_ID           |
+      | CDD - ODD                 | DOMAIN_ID           |
+      | WLM - Sanctions & PEP     | DOMAIN_ID           |
     And I do not see following values in list
       | VALUE                        | LIST NAME |
       | AML                          | DOMAIN_ID |

@@ -128,14 +128,14 @@ Feature: [USER][P2][DNBPLATMIG-1628] Processing - Copying Groups from User
       | Prg-NR_admin-DNB                      | cell_DNB_CopyEffectivePermissions_SearchUser_NewGroups | 4          | Groups For User aml analyst |
     When I click button with label: "Save"
     Then I see success containing message: "Workflow action completed."
-    And I see following values in field
-      | VALUE                                 | FIELD NAME |
-      | Prg-NR_AML_Scenario_Administrator-DNB | LIST_TO    |
-      | Prg-NR_Lock_Manager-DNB               | LIST_TO    |
-      | Prg-NR_Login-DNB                      | LIST_TO    |
-      | Prg-NR_admin-DNB                      | LIST_TO    |
-      | Prg-NR_Denmark_LC_CDD-DNB             | LIST_TO    |
-      | Prg-NR_Denmark_LC_CDD_Dashboard-DNB   | LIST_TO    |
+    And I see following values in dropdown field
+      | VALUE                                 | DROPDOWN FIELD NAME |
+      | Prg-NR_AML_Scenario_Administrator-DNB | LIST_TO             |
+      | Prg-NR_Lock_Manager-DNB               | LIST_TO             |
+      | Prg-NR_Login-DNB                      | LIST_TO             |
+      | Prg-NR_admin-DNB                      | LIST_TO             |
+      | Prg-NR_Denmark_LC_CDD-DNB             | LIST_TO             |
+      | Prg-NR_Denmark_LC_CDD_Dashboard-DNB   | LIST_TO             |
     When I click element with label: "Audit Log"
     And I enter value: "Prg-NR_AML_Scenario_Administrator-DNB" to filter field: "Group/Role Action"
     Then I see following values in table in section with following name

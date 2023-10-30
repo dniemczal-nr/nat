@@ -31,7 +31,7 @@ Feature: [BAU][P2] Transaction Type
 #    And I logout from application
 
   @DNBES-187
-  Scenario: [DNBES-187] Not filtering
+  Scenario: [DNBES-187] Not filtering - Back Office->Transactions
     When I select menu option: "Back Office->Transactions" to call screen
     And I click button with label: "Clear"
     And I enter value: "* " to text field: "SOURCE_TXN_NUM"
@@ -39,20 +39,28 @@ Feature: [BAU][P2] Transaction Type
     And I enter value: "BRANCH 0012" to text field: "BENEFICIARY_BANK"
     And I enter value: "BANCO DE PONCE" to text field: "ORIGINATING_BANK"
     And I click button with label: "Search"
-    And I see value: "CREDIT TRANSFER" in field: " TXN_TYPE_NAME" in row: "1" in section name: "List View"
-    And I select menu option: "Back Office->Accounts" to call screen
-    And I enter value: "* " to text field: "ACCOUNT_NAME"
-    And I enter value: "YE KYAW SWAR SWE" to text field: "CUSTOMER_NAME"
+    Then I see value: "Samletrans" in field: " TXN_TYPE_NAME" in row: "1" in section name: "List View"
+    And I logout from application
+
+  @DNBES-187
+  Scenario Outline: [DNBES-187] Not filtering - Back Office->Accounts
+    When I select menu option: "Back Office->Accounts" to call screen
+    And I enter value: "<accountNo> " to text field: "ACCOUNT_SOURCE_REF_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "ACCOUNT_SOURCE_REF_ID" in section name: "Matching Accounts"
     And I click element with label: "Transactions"
     And I click button with label: "Clear"
     And I click icon button with hint: "Transaction Date Between To Calendar Control"
     And I click button with label: "Today"
-    And I select value: "SAMPLE_TYPE" from tokenized list with name: "DNB_EIM_CustTransSearch_txType"
+    And I select value: "Fondshendelse" from tokenized list with name: "DNB_EIM_CustTransSearch_txType"
     And I click button with label: "Search"
-#    And I see value: "SAMPLE_TYPE" in field: "TXN_TYPE_NAME" in row: "1" in section name: "List View - Export"
+    # TODO General method for validation filtering
+    Then I see value: "Fondshendelse" in field: "TXN_TYPE_NAME" in row: "1" in section name: "List View - Export"
     And I logout from application
+
+    Examples:
+      | accountNo             |
+      | REFACCTEST10320090105 |
 
   @DNBES-192
   Scenario: [DNBES-192] Failure in Customers Interface of Tab Transactions
@@ -66,8 +74,8 @@ Feature: [BAU][P2] Transaction Type
     And I store value in field: "SOURCE_TXN_NUM" in row: "1" in section name: "List View"
     And I enter value: "[SOURCE_TXN_NUM]" to text field: "SOURCE_TXN_NUM"
     And I click button with label: "Search"
-    And I see part of value: "[SOURCE_TXN_NUM]" in field: "SOURCE_TXN_NUM" in row: "1" in section: "List View"
-    And I see value: "Showing 1 to 1 records" in field: "dataTables_info"
+    Then I see part of value: "[SOURCE_TXN_NUM]" in field: "SOURCE_TXN_NUM" in row: "1" in section: "List View"
+    And I see: "1" rows in section: "List View"
     And I logout from application
 
   @DNBPLATMIG-2942

@@ -82,10 +82,10 @@ Feature: [BASE][P2] Customer Details Screen
     And I see value: "200" in field: "cell_DNB_CRR_WeightedScore" in section name: "Score Contributions"
     When I go to Customer with id: "2102115100_TEST_050"
     And I click on tab with label: "CDD Risk"
-    Then I see value: "200" in field: "cell_DNB_CDD_InitialPillarScore" in section name: "Score Contributions"
-    And I see value: "SC011 Manually Increased AML risk identified" in field: "cell_CDD_ContributionCheckName_1" in section name: "Override (X)"
-    And I see value: "0" in field: "cell_CDD_ContributionScore_1" in section name: "Override (X)"
-    And I see value: "233.25" in field: "cell_CDD_RiskScore" in section name: "Customer CDD Risk History"
+    Then I see value: "200" in field: "cell_DNB_CDD_InitialPillarScore" in the table
+    And I see value: "SC011 Manually Increased AML risk identified" in field: "cell_CDD_ContributionCheckName" in the table
+    And I see value: "0" in field: "cell_CDD_ContributionScore_1" in the table
+    And I see value: "233.25" in field: "cell_CDD_RiskScore" in the table
     And I logout from application
 
   @DNBPLATMIG-3239

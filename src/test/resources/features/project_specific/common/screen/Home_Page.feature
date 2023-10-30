@@ -35,7 +35,7 @@ Feature: [CDD][P2] Investigator HomePage
 
     Examples:
       | status                  |
-      | Pending Approval Altinn |
+      | Pending approval Altinn |
       | Altinn Review           |
       | Submission Failed       |
 
@@ -113,17 +113,19 @@ Feature: [CDD][P2] Investigator HomePage
     Then I logout from application
 
   @DNBPLATMIG-3535
-  Scenario: [AC S7][DNBPLATMIG-3535] Investigator Home Page not working
+  Scenario Outline: [AC S7][DNBPLATMIG-3535] Investigator Home Page not working
     When I log into application by login: "aml_invest" and password: "Password1"
     And I go to Home Page
     Then I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-    And I see at least: "10" rows in section name: "Case List"
-    When I enter value: "admin" to filter field: "Assigned to"
-    Then I see at least: "10" rows in section name: "Case List"
+    When I enter value: "<filteredValue>" to filter field: "Assigned to"
+    Then I am validating filtering for column with fieldname: "ASSIGNED_TO" and value: "<filteredValue>"
     When I select menu option: "Group Work->All Alerts" to call screen
     And I go to Home Page
     Then I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-    And I see at least: "10" rows in section name: "Case List"
-    When I enter value: "admin" to filter field: "Assigned to"
-    Then I see at least: "10" rows in section name: "Case List"
+    When I enter value: "<filteredValue>" to filter field: "Assigned to"
+    Then I am validating filtering for column with fieldname: "ASSIGNED_TO" and value: "<filteredValue>"
     And I logout from application
+
+    Examples:
+      | filteredValue  |
+      | admin lastname |

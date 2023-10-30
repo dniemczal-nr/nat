@@ -1,6 +1,7 @@
 package com.netreveal.pages.menuItems.backOffice;
 
 import com.netreveal.pages.CommonNetRevealPage;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -85,6 +86,15 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
     public void getAccountFromSearchAccountsPageAsVariable(String variable) {
         waits.waitForElementVisibility(accountIdWithSelect);
         String [] splittedAcc = accountIdWithSelect.getText().split(":");
+        String accountNo = splittedAcc[1];
+        scenarioDataContainer.putValue(variable, accountNo);
+    }
+
+    public void getAccountFromSearchAccountsPageAsVariable(int row, String variable) {
+        String xpath = String.format("(//td[contains(@class,'SearchAccountResult_SelectAccount')])[%d]", row);
+        WebElement account = driver.findElement(By.xpath(xpath));
+        waits.waitForElementVisibility(account);
+        String [] splittedAcc = account.getText().split(":");
         String accountNo = splittedAcc[1];
         scenarioDataContainer.putValue(variable, accountNo);
     }

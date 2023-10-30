@@ -10,6 +10,7 @@ import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.io.File;
+import java.util.List;
 
 public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
     public static CaseDetailsPage initCaseDetailsPage() {
@@ -409,6 +410,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
 
     @FindBy(xpath = "//span[contains(@class,'MessageBody')]/textarea[contains(@name,'MESSAGE_BODY')]")
     private WebElement messageBodyField;
+
+    @FindBy(xpath = "//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]")
+    private List<WebElement> accountFields;
 
     private final String successLabelCorrect = "CFG-20009 - Workflow action completed. ";
 
@@ -1379,5 +1383,9 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             addFile.sendKeys(absolutePath);
             waits.waitForElementToBeClickableAndClick(saveButton);
         }
+    }
+
+    public List<WebElement> getAccountFields() {
+        return accountFields;
     }
 }

@@ -35,9 +35,6 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     And I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I go to Customer with id: "0101070010B"
     And I click element with label: "CDD Risk"
-    And I run test for following jira stories: "DNBPLATMIG-2752,DNBPLATMIG-3125"
-    And I check override risk level column
-    And I clear step specific jiras
     And I click button with label: "Rescore"
     And I enter value: "New Rescore 2" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section
@@ -78,9 +75,6 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     And I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I go to Customer with id: "0101070010B"
     And I click element with label: "CDD Risk"
-    And I run test for following jira stories: "DNBPLATMIG-2752,DNBPLATMIG-3125"
-    And I check override risk level column
-    And I clear step specific jiras
     And I click button with label: "Rescore"
     And I enter value: "New Rescore 2" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section

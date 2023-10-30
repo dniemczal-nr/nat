@@ -4,6 +4,8 @@
 @CaseDetailsScreen
 Feature: [BASE][P2] Admin Permissions
 
+  # DNBPLATMIG-2970 overrides by DNBPLATMIG-4880
+
   Background:
     Given I open environment
     And I log into application by login: "admin" and password: "password"
@@ -22,14 +24,14 @@ Feature: [BASE][P2] Admin Permissions
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
     And I click on tab with label: "Alert Management"
     And I click on link with text: "CHINAMASA, PATRICK"
-    Then I see value: "CHINAMASA, PATRICK" in field: "CASE_NAME"
+    Then I see value: "CHINAMASA, PATRICK" in field: "pairRight fieldspan_AML__CaseName"
     And I logout from application
 
   @DNBPLATMIG-3189
   Scenario Outline: [AC S1][DNBPLATMIG-3189] Case Name - Case Name is not displayed correctly (Create a new AML Case on Customer via one click)
     When I go to Customer with name: "FREYA ALLAN"
     And I hove toolbar button with name: "Create a new AML case on Customer" and select value: "<domain>"
-    And I see value: "ALLAN, FREYA" in field: "CASE_NAME"
+    Then I see value: "ALLAN, FREYA" in field: "pairRight fieldspan_DNB_AML_CreateCaseTC_CaseName"
     And I logout from application
 
     Examples:
@@ -47,7 +49,7 @@ Feature: [BASE][P2] Admin Permissions
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
-    And I see value: "<caseName>" in field: "CASE_NAME"
+    And I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML_CreateCaseTC_CaseName"
     And I logout from application
 
     Examples:
@@ -93,62 +95,22 @@ Feature: [BASE][P2] Admin Permissions
     And I do not see warning containing message: "CFG-10011"
     And I logout from application
 
-  @DNBPLATMIG-2970
-  Scenario Outline: [AC S1][DNBPLATMIG-2970] Check drop-down values in 'Category' and 'Sub-category' fields
-    When I select menu option: "My Work->My Cases->Create AML Case" to call screen
-    And I enter value: "test" to text field: "CASE_NARRATIVE"
+  @DNBPLATMIG-3361_prerequirement
+  Scenario Outline: Linking customer to the <domain> alert
+    When I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I click button with label: "Clear"
+    And I enter value: "* " to text field: "ALERT_IDENTIFIER"
+    And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Cash" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    And I see following values in dropdown field
-      | VALUE                           | DROPDOWN FIELD NAME |
-      | Large cash deposit amount(s)    | DOM_REP_REASON_CODE |
-      | Large cash withdrawal amount(s) | DOM_REP_REASON_CODE |
-      | Large volume of cash deposits   | DOM_REP_REASON_CODE |
-      | Multiple cash deposits          | DOM_REP_REASON_CODE |
-      | Multiple cash withdrawals       | DOM_REP_REASON_CODE |
-      | Unusual foreign exchange        | DOM_REP_REASON_CODE |
-    And I select value: "Cheque" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    And I see following values in dropdown field
-      | VALUE                                   | DROPDOWN FIELD NAME |
-      | Large cheque transaction amount(s)      | DOM_REP_REASON_CODE |
-      | Large volume of cheque transactions     | DOM_REP_REASON_CODE |
-      | Multiple cheques from different sources | DOM_REP_REASON_CODE |
-    And I select value: "Deposits" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    And I see following values in dropdown field
-      | VALUE                             | DROPDOWN FIELD NAME |
-      | Deposit(s) from high risk country | DOM_REP_REASON_CODE |
-      | Multiple Branches                 | DOM_REP_REASON_CODE |
-      | Unusual safe deposit box activity | DOM_REP_REASON_CODE |
-      | Unusually high deposit amount(s)  | DOM_REP_REASON_CODE |
-      | Unusually high deposit volume     | DOM_REP_REASON_CODE |
-    And I select value: "Other" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    And I see following values in dropdown field
-      | VALUE               | DROPDOWN FIELD NAME |
-      | Intended Use breach | DOM_REP_REASON_CODE |
-      | Tip off             | DOM_REP_REASON_CODE |
-    And I select value: "Suspicious Presentation" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    And I see following values in dropdown field
-      | VALUE                                        | DROPDOWN FIELD NAME |
-      | Branch distant from customer address         | DOM_REP_REASON_CODE |
-      | Customer reluctant to provide information    | DOM_REP_REASON_CODE |
-      | Identification concerns                      | DOM_REP_REASON_CODE |
-      | Incomplete/Inconsistent customer information | DOM_REP_REASON_CODE |
-      | Suspicious behaviour                         | DOM_REP_REASON_CODE |
-    And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from multi-choice dropdown list with name: "DNB_REPORTING_EMPLOYEE"
-    And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
-    And I click button with label: "Save"
+    And I click button with label: "Search"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I link Case to New Customer as Main Subject with customerName: "<custName>"
     And I logout from application
 
     Examples:
-      | domain                    |
-      # AML overrides by DNBPLATMIG-4880, performed in separate scenario
-      | CDD - Employee            |
-      | CDD - Customer Acceptance |
-      | ODD - Employee            |
-      | CDD - ODD                 |
-      | WLM - Sanctions & PEP     |
-      | WLM - Employee            |
-
+      | domain    | custName          |
+      | CDD - ODD | PATRICK CHINAMASA |
 
   @DNBPLATMIG-3361
   Scenario Outline: [AC S5][DNBPLATMIG-3361] The Permission should not change, only the name of Prg-NR_Agrmt_Banks_WLMRT_Payment-DNB

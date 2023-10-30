@@ -50,13 +50,13 @@ Feature: [COMMON][P2][DNBPLATMIG-4595] Permissions - Change in Org structure for
     And I see following values in dropdown field
       | VALUE                   | DROPDOWN FIELD NAME |
       | Inactive Norway Markets | ORGUNIT_ID          |
+      | MINC USA                | ORGUNIT_ID          |
       | Markets                 | ORGUNIT_ID          |
       | Norway Markets          | ORGUNIT_ID          |
       | Shared                  | ORGUNIT_ID          |
       | Singapore Markets       | ORGUNIT_ID          |
       | Sweden Markets          | ORGUNIT_ID          |
       | UK Markets              | ORGUNIT_ID          |
-      | USA MINC                | ORGUNIT_ID          |
       | USA Markets             | ORGUNIT_ID          |
     And I logout from application
 

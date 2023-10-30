@@ -1,7 +1,9 @@
 @all
-@screen
+@ignore
 @P2
 @CDD_SC312dExtScoreContribution
+
+  # ticket unpossible to test anymore due to DNBPLATMIG-5333
 
 Feature: [CDD][P2][DNBPLATMIG-4140] Screen - SC312d - New Score Contribution – Transactions to regulatory high-risk countries
 

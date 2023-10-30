@@ -208,7 +208,7 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I click button with label: "Search"
     Then I see: "1" rows in section: "Audit Log"
     And I see value: "Assign" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    And I see part of value: "[ACTION_DATE_ALERT_TO]" in field: "cell_DNB_AuditAlertActionDate" in row: "1" in section: "Audit Log"
+    And I see value: "[ACTION_DATE_ALERT_TO]" in field: "cell_DNB_AuditAlertActionDate" in row: "1" in section name: "Audit Log"
     When I select value: "Assign To Me" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
     Then I see: "1" rows in section: "EIM_AlertAuditLogResults"
@@ -415,9 +415,9 @@ Feature: [BASE][P2] Workflow - Check Audit Log after workflow action
     And I click button with label: "Save"
 
     Examples:
-      | user  | password |
-      | admin | password |
-      | admin | password |
+      | user      | password  |
+      | wlm_batch | Password1 |
+      | wlm_batch | Password1 |
 
   @DNBPLATMIG-2779
   Scenario: [AC S5][DNBPLATMIG-2779] Mass assign and mass close should only be available where the workflow charts (alert

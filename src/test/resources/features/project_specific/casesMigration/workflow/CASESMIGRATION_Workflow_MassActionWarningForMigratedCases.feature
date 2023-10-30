@@ -37,6 +37,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
   Scenario Outline:  [AC S12] All Cases Page - Clicking rest of icons for mixed cases and Link to Current Case for both variants
     When I select menu option: "My Work->My Cases->My Active Cases" to call screen
     And I select value: "CASE_NAME" from "CASES" where "ROWNUM = 1"
+    And I select value: "CASE_NAME" from "(SELECT ROWNUM RNUM, CASE_NAME FROM CASES)" where "RNUM = 2" and store it as a variable: "secondCaseName"
     And I click on first link in field "CASE_NAME" in section name: "My Cases"
     And I select menu option: "Group Work->All Cases" to call screen
     And I select following checkboxes with identifiers in fieldnames
@@ -55,12 +56,13 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
       | (H) Sletner, Anita | [CASE_NAME] | Create New Task                     | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
       | (H) Sletner, Anita | [CASE_NAME] | Link selected cases to current case | DNBWRN5601 - One of the selected Cases is a Migrated Case. Make sure you select only 7.7 Cases |
       # Only 7.7
-      | CORBERTO, URSULA   | [CASE_NAME] | Link selected cases to current case | CFG-20009 - Workflow action completed.                                                         |
+      | [secondCaseName]   | [CASE_NAME] | Link selected cases to current case | CFG-20009 - Workflow action completed.                                                         |
 
   @DNBPLATMIG-4327_1_SendNotification77
   Scenario Outline: [AC S12] All Cases Page - Send Notification only 7.7
     When I select menu option: "Group Work->All Cases" to call screen
     And I select value: "CASE_NAME" from "CASES" where "ROWNUM = 1"
+    And I select value: "CASE_NAME" from "(SELECT ROWNUM RNUM, CASE_NAME FROM CASES)" where "RNUM = 2" and store it as a variable: "secondCaseName"
     And I select following checkboxes with identifiers in fieldnames
       | IDENTIFIER | FIELDNAME | ITERATOR |
       | <case1>    | CASE_NAME | 1        |
@@ -70,13 +72,14 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I logout from application
 
     Examples:
-      | case1            | case2       |
-      | CORBERTO, URSULA | [CASE_NAME] |
+      | case1          | case2       |
+      | secondCaseName | [CASE_NAME] |
 
   @DNBPLATMIG-4327_1_SendEmail77
   Scenario Outline: [AC S12] All Cases Page - Send Email only 7.7
     When I select menu option: "Group Work->All Cases" to call screen
     And I select value: "CASE_NAME" from "CASES" where "ROWNUM = 1"
+    And I select value: "CASE_NAME" from "(SELECT ROWNUM RNUM, CASE_NAME FROM CASES)" where "RNUM = 2" and store it as a variable: "secondCaseName"
     And I select following checkboxes with identifiers in fieldnames
       | IDENTIFIER | FIELDNAME | ITERATOR |
       | <case1>    | CASE_NAME | 1        |
@@ -86,13 +89,14 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I logout from application
 
     Examples:
-      | case1            | case2       |
-      | CORBERTO, URSULA | [CASE_NAME] |
+      | case1          | case2       |
+      | secondCaseName | [CASE_NAME] |
 
   @DNBPLATMIG-4327_1_CreateNewTask77
   Scenario Outline: [AC S12] All Cases Page - Create New Task only 7.7
     When I select menu option: "Group Work->All Cases" to call screen
     And I select value: "CASE_NAME" from "CASES" where "ROWNUM = 1"
+    And I select value: "CASE_NAME" from "(SELECT ROWNUM RNUM, CASE_NAME FROM CASES)" where "RNUM = 2" and store it as a variable: "secondCaseName"
     And I select following checkboxes with identifiers in fieldnames
       | IDENTIFIER | FIELDNAME | ITERATOR |
       | <case1>    | CASE_NAME | 1        |
@@ -102,8 +106,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I logout from application
 
     Examples:
-      | case1            | case2       |
-      | CORBERTO, URSULA | [CASE_NAME] |
+      | case1          | case2       |
+      | secondCaseName | [CASE_NAME] |
 
     # False failed on first execution. Shows Workflow Action completed. Manually works fine
   @DNBPLATMIG-4327_2_AddNote
