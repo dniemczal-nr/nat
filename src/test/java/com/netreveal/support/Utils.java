@@ -524,4 +524,13 @@ public class Utils extends BasePage<Utils> {
         Select dropdown = new Select(elementDropdown);
         dropdown.selectByVisibleText(value);
     }
+
+    public boolean isElementClickable(WebElement element) {
+        try {
+            waits.waitForElementToBeClickable(element);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }

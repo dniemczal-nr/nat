@@ -838,7 +838,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             if (!isNextPagePresent) {
                 return utils.isElementPresent(By.xpath(path));
             } else {
-                while (isNextPagePresent) {
+                while (isNextPagePresent && utils.isElementClickable(nextPageButton)) {
                     if (utils.isElementPresent(By.xpath(path))) {
                         return utils.isElementPresent(By.xpath(path));
                     }
@@ -1353,12 +1353,12 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
             }
             waits.waitForElementVisibility(firstEntitiesRow);
             String path = "//td[contains(@class,'ASSOC_CASE_NAME')]/a[contains(text(),'" + caseName + "')]";
-            System.out.println(path);
             boolean isNextPagePresent = utils.isElementPresent(nextPageButton);
+            waits.waitForProcessingToFinish(processingTable);
             if (!isNextPagePresent) {
                 return utils.isElementPresent(By.xpath(path));
             } else {
-                while (isNextPagePresent) {
+                while (isNextPagePresent && utils.isElementClickable(nextPageButton)) {
                     waits.waitForProcessingToFinish(processingTable);
                     if (utils.isElementPresent(By.xpath(path))) {
                         return utils.isElementPresent(By.xpath(path));

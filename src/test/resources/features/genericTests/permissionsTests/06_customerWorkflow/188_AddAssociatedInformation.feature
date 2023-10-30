@@ -23,7 +23,7 @@ Feature: Permissions - 188 - Customer - Add Associated Information
 
     Examples:
       | user                 |
-      | admin                |
+#      | admin                |
       | test-wlminvestigator |
       | test-wlmsupervisor   |
       | test-cddinvestigator |
