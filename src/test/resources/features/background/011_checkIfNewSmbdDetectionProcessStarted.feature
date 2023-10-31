@@ -7,7 +7,7 @@
 
 Feature: Check if SMBD detection process started for current ENDOFDAY date
 
-  Scenario Outline: Check if SMBD detection process started for current ENDOFDAY date
+  Scenario: Check if SMBD detection process started for current ENDOFDAY date
     Given I set connection with 1 BATCH server
     And I set SFTP Channel connection with BATCH server
 
@@ -15,7 +15,3 @@ Feature: Check if SMBD detection process started for current ENDOFDAY date
     Then I check if there exists new AML detection process for current ENDOFDAY in amlorch_job_run DB table
 
     And I disconnect from BATCH server
-
-    Examples:
-      | user  |
-      | admin |
