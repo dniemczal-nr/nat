@@ -122,12 +122,21 @@ public class Utils extends BasePage<Utils> {
         return simpleDateFormat.format(calendar.getTime());
     }
 
-    public String getDateIncreasedByDays(String date, String pattern, int days) throws ParseException {
+    public String getDateWithDaysChanged(String date, String pattern, int days) throws ParseException {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Date dateToWorkOn = simpleDateFormat.parse(date);
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(dateToWorkOn);
         calendar.add(Calendar.DAY_OF_YEAR, days);
+        return simpleDateFormat.format(calendar.getTime());
+    }
+
+    public String getDateWithHoursChanged(String date, String pattern, int hours) throws ParseException {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+        Date dateToWorkOn = simpleDateFormat.parse(date);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(dateToWorkOn);
+        calendar.add(Calendar.HOUR_OF_DAY, hours);
         return simpleDateFormat.format(calendar.getTime());
     }
 

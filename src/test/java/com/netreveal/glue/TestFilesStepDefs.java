@@ -321,7 +321,7 @@ public class TestFilesStepDefs {
     public void iSetRememberedDateInEndofdayFileOnBatchServerAsRe(int days) throws SftpException, ParseException {
         String filePath = Config.getTestDataAcquisitionFolderPath();
         String rememberedDate = scenarioDataContainer.getValue("rememberedDate");
-        String increasedDate = utils.getDateIncreasedByDays(rememberedDate, "yyyy-MM-dd", days);
+        String increasedDate = utils.getDateWithDaysChanged(rememberedDate, "yyyy-MM-dd", days);
         increasedDate = increasedDate.replace("-", "");
         testDataHandler.createNewFile(filePath, "endofday.txt", increasedDate);
         remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
