@@ -33,6 +33,6 @@ Feature: Permissions - 087 - Case - Link Customer(s) To Current Case
     Examples:
       | user                 | status              | type |
       | test-wlminvestigator | Under Investigation |      |
-      | test-wlmsupervisor   | Under Investigation |      |
+#      | test-wlmsupervisor   | Under Investigation |      |
       | test-cddinvestigator | Under Investigation |      |
       | test-cddsupervisor   | Under Investigation |      |

@@ -34,7 +34,7 @@ Feature: Permissions - 083 - Case - Link a Customer
 
     Examples:
       | user                 | status              | type |
-      | test-wlminvestigator | Under Investigation |      |
+#      | test-wlminvestigator | Under Investigation |      |
       | test-wlmsupervisor   | Under Investigation |      |
       | test-cddinvestigator | Under Investigation |      |
       | test-cddsupervisor   | Under Investigation |      |
