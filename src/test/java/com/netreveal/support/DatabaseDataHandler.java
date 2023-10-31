@@ -242,7 +242,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
                 + "where AH.subject_id in (" + inCondition + ")\n"
                 + "and source_system = 'WLM BATCH'\n"
-                + "and date(ww_creation_timestamp) >= '" + alertsGenerationDate + "'";
+                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
