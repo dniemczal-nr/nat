@@ -7,43 +7,80 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-613
   @DNBPLATMIG-1033
+  @DNBPLATMIG-3135
+  Scenario: [AC S1] Entity section - Add Entity Links for Altinn Cases - Creating case
+    When I create new Case with narrativeCase: "Test fo Entity Links", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    And I am getting Case ID from main content on Case Details Page
+    And I logout from application
+
+  @DNBPLATMIG-613
+    @DNBPLATMIG-1033
     @DNBPLATMIG-3135
-  Scenario: [AC S1] Entity section - Add Entity Links for Altinn Cases
-    When I log into application by login: "admin" and password: "password"
-    And I create new Case with narrativeCase: "Test fo Entity Links", type: "AML - Manual", organizationUnit: "Norway Eiendom"
-    And I link Case to New Customer as Main Subject with customerName: "%AGNES TAYLOR%"
-    And I link Case to New Customer as Main Subject with customerName: "IRIS SHORT"
-    And I link Case to New Customer as Main Subject with customerName: "%ABD ABD AL HAFIZ%"
+  Scenario Outline: [AC S1] Entity section - Add Entity Links for Altinn Cases - Creating and linking cases
+    When I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
+    And I link Case to New Customer as Main Subject with customerName: "<custName>"
+
+    Examples:
+      | custName                |
+      | %AGNES TAYLOR%          |
+      | IRIS SHORT              |
+      | IRIS %ABD ABD AL HAFIZ% |
+
+  @DNBPLATMIG-613
+  @DNBPLATMIG-1033
+  @DNBPLATMIG-3135
+  Scenario: [AC S1] Entity section - Add Entity Links for Altinn Cases - Creating Altinn report
+    When I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
     And I click element with label: "Case Details"
     And I create Altinn Report with caseReasons: "Annet"
+    And I logout from application
+
+  @DNBPLATMIG-847
+    @DNBPLATMIG-1218
+    @DNBPLATMIG-3135
+    @DNBPLATMIG-474
+  Scenario Outline: [AC S1][DNBPLATMIG-1218][DNBPLATMIG-474] Entity section - Add Entity Links for Altinn Cases - Add Entity Link Page
+    When I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
     And I go to Add Altinn Entity Link
-    And I run test for following jira stories: "DNBPLATMIG-474"
-    And I select value: "13901050000 - TAYLOR, AGNES" from dropdown list with name: "PO_SELECTED_NUMBER_A"
-    And I select value: "13901050000 - TAYLOR, AGNES" from dropdown list with name: "PO_SELECTED_NUMBER_B"
-    And I enter value: "Test" to text field: "PO_DESCRIPTION"
-    And I click button with label: "Save and Continue"
-    And I select value: "13901050000 - TAYLOR, AGNES" from dropdown list with name: "PO_SELECTED_NUMBER_A"
-    And I select value: "16001050000 - SHORT, IRIS" from dropdown list with name: "PO_SELECTED_NUMBER_B"
-    And I enter value: "Test2" to text field: "PO_DESCRIPTION"
-    And I click button with label: "Save and Continue"
-    And I run test for following jira stories: "DNBPLATMIG-847,DNBPLATMIG-474"
-    Then I see header with name: "Internal ID" in field: "cell_DNB_ALT_EntityLinks_InternalNo"
-    When I run test for following jira stories: "DNBPLATMIG-1218"
-    Then I see value: "13901050000 - AGNES, TAYLOR" in field: "cell_DNB_ALT_EntityLinks_PO_NameA" in the table
-    When I click on link with text: "Add Entity Link"
-    Then I see header with name: "Internal ID" in field: "cell_DNB_ALT_EntityLinks_InternalNo"
-    When I run test for following jira stories: "DNBPLATMIG-474"
-    And I select value: "13901050000 - TAYLOR, AGNES" from dropdown list with name: "PO_SELECTED_NUMBER_A"
-    And I select value: "16001050000 - SHORT, IRIS" from dropdown list with name: "PO_SELECTED_NUMBER_B"
-    And I enter value: "Test3" to text field: "PO_DESCRIPTION"
-    And I click button with label: "Save and Continue"
-    And I select value: "10801050000 - ABD AL HAFIZ, ABD" from dropdown list with name: "PO_SELECTED_NUMBER_A"
-    And I select value: "16001050000 - SHORT, IRIS" from dropdown list with name: "PO_SELECTED_NUMBER_B"
-    And I enter value: "Test4" to text field: "PO_DESCRIPTION"
-    And I click button with label: "Save and Exit"
+    And I select value: "<aValue>" from dropdown list with name: "PO_SELECTED_NUMBER_A"
+    And I select value: "<bValue>" from dropdown list with name: "PO_SELECTED_NUMBER_B"
+    And I enter value: "<description>" to text field: "PO_DESCRIPTION"
+    And I click button with label: "Save and <button>"
+    Then I see value: "<valueInTableA>" in field: "cell_DNB_ALT_EntityLinks_PO_NameA" in the table
+    And I see value: "<valueInTableB>" in field: "cell_DNB_ALT_EntityLinks_PO_NameB" in the table
+    And I see value: "<description>" in field: "cell_DNB_ALT_EntityLinks_PO_DescriptionReadOnly" in the table
+    And I logout from application
+
+
+    Examples:
+      | aValue                          | valueInTableA                   | bValue                      | valueInTableB               | description | button   |
+      | 13901050000 - TAYLOR, AGNES     | 13901050000 - AGNES, TAYLOR     | 13901050000 - TAYLOR, AGNES | 13901050000 - AGNES, TAYLOR | Test        | Continue |
+      | 13901050000 - TAYLOR, AGNES     | 13901050000 - AGNES, TAYLOR     | 16001050000 - SHORT, IRIS   | 16001050000 - IRIS, SHORT   | Test2       | Continue |
+      | 13901050000 - TAYLOR, AGNES     | 13901050000 - AGNES, TAYLOR     | 16001050000 - SHORT, IRIS   | 16001050000 - IRIS, SHORT   | Test3       | Continue |
+      | 10801050000 - ABD AL HAFIZ, ABD | 10801050000 - ABD, ABD AL HAFIZ | 16001050000 - SHORT, IRIS   | 16001050000 - IRIS, SHORT   | Test4       | Exit     |
+
+  @DNBPLATMIG-847
+    @DNBPLATMIG-1218
+    @DNBPLATMIG-3135
+    @DNBPLATMIG-474
+  Scenario: [AC S1][DNBPLATMIG-1218][DNBPLATMIG-474] Entity section - Add Entity Links for Altinn Cases - Add Entity Link Page
+    When I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
     And I run test for following jira stories: "DNBPLATMIG-822"
     And I link Case to New Customer with customerName: "%ZULKIFLI MUSA ABDUL HIR%"
     And I go to Add Altinn Entity Link

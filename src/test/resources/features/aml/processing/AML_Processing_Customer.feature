@@ -51,8 +51,8 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
   Scenario Outline: [AC S1][AC S3][DNBPLATMIG-1766][DNBPLATMIG-3118][DNBPLATMIG-3117][DNBPLATMIG-2605][DNBPLATMIG-2875] I check Holistic Customer View - validating Alerts tab
     When I log into application by login: "<user>" and password: "<password>"
     And I go to Customer with id: "<custID>"
-    And I click on tab with label: "<mainTab>"
-    And I click on tab with label: "<tab>"
+    And I click on tab with part of label: "<mainTab>"
+    And I click on tab with part of label: "<tab>"
     And I clear filters on interactive section
     Then I see following values in table
       | VALUE     | FIELD NAME  | ROW NUMBER | SECTION NAME |
@@ -61,27 +61,27 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
     And I logout from application
 
     Examples:
-      | user                | password  | custID      | mainTab           | tab                   | type                      | orgUnit                 | rowNo |
-      | admin               | password  | 0101076079B | Alerts            | All Alerts            | AML - Suspicious Activity | Norway Eiendom          | 1     |
-      | admin               | password  | 0101076079B | Alerts            | All Alerts            | AML - Suspicious Activity | Denmark PB              | 2     |
-      | admin               | password  | 0101076079B | Alerts            | All Alerts            | CDD - Customer Acceptance | Denmark PB              | 3     |
-      | admin               | password  | 0101076079B | Alerts            | All Alerts            | WLM - Sanctions & PEP     | Denmark PB              | 4     |
-      | admin               | password  | 0101076079B | Alerts            | Open AML Alerts       | AML - Suspicious Activity | Norway Eiendom          | 1     |
-      | admin               | password  | 0101076079B | Alerts            | Open AML Alerts       | AML - Suspicious Activity | Denmark PB              | 2     |
-      | admin               | password  | 0101076079B | Alerts            | Open CDD/KYC Alerts   | CDD - Customer Acceptance | Denmark PB              | 1     |
-      | admin               | password  | 0101076079B | Alerts            | WLM - Sanctions & PEP | WLM - Sanctions & PEP     | Denmark PB              | 1     |
-      | holistic_customer   | Password1 | 0101076079B | Alerts            | All Alerts            | AML - Suspicious Activity | Norway Eiendom          | 1     |
-      | holistic_customer   | Password1 | 0101076079B | Alerts            | Open AML Alerts       | AML - Suspicious Activity | Norway Eiendom          | 1     |
-      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | AML - All Orgs        | AML - Suspicious Activity | Denmark PB              | 1     |
-      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | CDD - All Orgs        | CDD - Customer Acceptance | Denmark PB              | 1     |
-      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | WLM - All Orgs        | WLM - Sanctions & PEP     | Denmark PB              | 1     |
-      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | Open AML Alerts       | AML - Suspicious Activity | Denmark PB              | 1     |
-      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | Open CDD/KYC Alerts   | CDD - Customer Acceptance | Denmark PB              | 1     |
-      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | Open CDD/KYC Alerts   | CDD - Customer Acceptance | Denmark PB              | 1     |
-      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | Open WLM Alerts       | WLM - Sanctions & PEP     | Denmark PB              | 1     |
-      | holistic_customer_2 | Password1 | 123456789   | Alerts            | All Alerts            | AML - Suspicious Activity | Norway Asset Management | 1     |
-      | holistic_customer_2 | Password1 | 123456789   | Alerts            | Open AML Alerts       | AML - Suspicious Activity | Norway Asset Management | 1     |
-      | holistic_customer_2 | Password1 | 123456789   | Alerts - All Orgs | AML - All Orgs        | AML - Suspicious Activity | UK LC                   | 1     |
+      | user                | password  | custID      | mainTab           | tab                 | type                      | orgUnit                 | rowNo |
+      | admin               | password  | 0101076079B | Alerts            | All Alerts          | AML - Suspicious Activity | Norway Eiendom          | 1     |
+      | admin               | password  | 0101076079B | Alerts            | All Alerts          | AML - Suspicious Activity | Denmark PB              | 2     |
+      | admin               | password  | 0101076079B | Alerts            | All Alerts          | CDD - Customer Acceptance | Denmark PB              | 3     |
+      | admin               | password  | 0101076079B | Alerts            | All Alerts          | WLM - Sanctions & PEP     | Denmark PB              | 4     |
+      | admin               | password  | 0101076079B | Alerts            | Open AML Alerts     | AML - Suspicious Activity | Norway Eiendom          | 1     |
+      | admin               | password  | 0101076079B | Alerts            | Open AML Alerts     | AML - Suspicious Activity | Denmark PB              | 2     |
+      | admin               | password  | 0101076079B | Alerts            | Open CDD/KYC Alerts | CDD - Customer Acceptance | Denmark PB              | 1     |
+      | admin               | password  | 0101076079B | Alerts            | Open WLM Alerts     | WLM - Sanctions & PEP     | Denmark PB              | 1     |
+      | holistic_customer   | Password1 | 0101076079B | Alerts            | All Alerts          | AML - Suspicious Activity | Norway Eiendom          | 1     |
+      | holistic_customer   | Password1 | 0101076079B | Alerts            | Open AML Alerts     | AML - Suspicious Activity | Norway Eiendom          | 1     |
+      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | AML - All Orgs      | AML - Suspicious Activity | Denmark PB              | 1     |
+      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | CDD - All Orgs      | CDD - Customer Acceptance | Denmark PB              | 1     |
+      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | WLM - All Orgs      | WLM - Sanctions & PEP     | Denmark PB              | 1     |
+      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | Open AML Alerts     | AML - Suspicious Activity | Denmark PB              | 1     |
+      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | Open CDD/KYC Alerts | CDD - Customer Acceptance | Denmark PB              | 1     |
+      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | Open CDD/KYC Alerts | CDD - Customer Acceptance | Denmark PB              | 1     |
+      | holistic_customer   | Password1 | 0101076079B | Alerts - All Orgs | Open WLM Alerts     | WLM - Sanctions & PEP     | Denmark PB              | 1     |
+      | holistic_customer_2 | Password1 | 123456789   | Alerts            | All Alerts          | AML - Suspicious Activity | Norway Asset Management | 1     |
+      | holistic_customer_2 | Password1 | 123456789   | Alerts            | Open AML Alerts     | AML - Suspicious Activity | Norway Asset Management | 1     |
+      | holistic_customer_2 | Password1 | 123456789   | Alerts - All Orgs | AML - All Orgs      | AML - Suspicious Activity | UK LC                   | 1     |
 
   @DNBPLATMIG-1766
     @DNBPLATMIG-3118
@@ -144,7 +144,7 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Customers"
     And I run test for following jira stories: "DNBPLATMIG-870"
-    Then I see value: "Business Sector:" in field: "Business Sector:"
+    Then I see field with label: "Business Sector:" in section: "Biographical Summary"
     When I run test for following jira stories: "DNBPLATMIG-511,DNBPLATMIG-741"
     And I add new Item for Address with address type: "Visiting Address", address: "Baker Street"
     And I run test for following jira stories: "DNBPLATMIG-1109"
@@ -169,7 +169,7 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "Customers"
     And I logout from application
-    And I log into application by login: "holistic" and password: "Password1"
+    And I log into application by login: "holistic_customer_2" and password: "Password1"
     And I go to Customer with id: "<custID>"
     And I click on tab with label: "Alerts - All Orgs"
     And I click on tab with label: "CDD - All Orgs"

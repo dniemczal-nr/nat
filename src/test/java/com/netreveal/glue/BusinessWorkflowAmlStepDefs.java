@@ -382,15 +382,13 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param orgUnit e.g. org_unit="Test Case
      * @throws Throwable exception
      */
-    @And("^I link to new Case with organization unit: \"([^\"]*)\"$")
-    public void iLinkToNewCase(String orgUnit) throws Throwable {
+    @When("^I link to new Case with organization unit: \"([^\"]*)\"$")
+    public void iLinkToNewCaseWithOrganizationUnit(String orgUnit) throws Throwable {
         iClickKeyActionButtonWithLabel("Link To New Case");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iEnterValueToTextField("test", "CASE_NARRATIVE");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iSelectValueFromDropdownListWithName(orgUnit, "ORGANIZATION_UNIT");
-        genericStep.iSelectValueFromMultiChoiceDropdownListWithName("Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763",
-                "DNB_REPORTING_EMPLOYEE");
         genericStep.iClickButtonWithLabel("Save");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iSelectValueFromDropdownListWithName("Low", "CASE_RISK");

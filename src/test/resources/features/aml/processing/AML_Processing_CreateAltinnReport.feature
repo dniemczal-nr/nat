@@ -25,7 +25,7 @@ Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-
     Then I see following values in field
       | VALUE       | FIELD NAME                                             |
       | BA86762     | pairRight fieldspan_DNB_AML_Case_ReportingEmployeeAB   |
-      | 000017      | pairRight fieldspan_DNB_AML_Case_ReportingEmployeeAB   |
+      | 000017      | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID    |
       | BRANCH 0017 | pairRight fieldspan_DNB_AML_Case_ReportingBranchName   |
       | Institution | pairRight fieldspan_DNB_AML_Case_ReportingExternalInst |
     When I click button with label: "Change Reported By"
