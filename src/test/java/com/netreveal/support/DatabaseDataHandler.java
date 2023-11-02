@@ -4,6 +4,7 @@ import com.netreveal.pages.CommonNetRevealPage;
 import com.netreveal.support.pages.Alert;
 import com.netreveal.support.pages.User;
 
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -21,7 +22,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public void storeAllUsersData() {
-        netRevealDatabase.loadQueryResultSet("select * from USERS");
+        netRevealDatabase.loadSingleQueryResultSet("select * from USERS");
 
         ArrayList<String> loginList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "login");
@@ -40,7 +41,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public void storeExampleWlmAlertsData() {
-        netRevealDatabase.loadQueryResultSet("with mrcte as(\n"
+        netRevealDatabase.loadSingleQueryResultSet("with mrcte as(\n"
                 + "select * from (\n"
                 + "select count(distinct ar.REASON_RAISED_ON_REF_ID) as wl_counts\n"
                 + ",ar.ALERT_KEY\n"
@@ -75,7 +76,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "  c.country_code as country_code,\n"
                 + "  c.country_name as country_name\n"
                 + "FROM country c\n";
-        netRevealDatabase.loadQueryResultSet(query);
+        netRevealDatabase.loadSingleQueryResultSet(query);
 
         ArrayList<String> countryCodeList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "country_code");
@@ -142,7 +143,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "where ww_domain_code = 'WLM_PEP'\n"
                 + conditions
                 + "limit 1\n";
-        netRevealDatabase.loadQueryResultSet(query);
+        netRevealDatabase.loadSingleQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> numberOfMatchesList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "wl_counts");
@@ -183,7 +184,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "JOIN alert_reason_context ARC ON AR.alert_reason_key = ARC.alert_reason_key\n"
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
                 + "where AH.at_transaction_group_id in (" + inCondition + ")";
-        netRevealDatabase.loadQueryResultSet(query);
+        netRevealDatabase.loadSingleQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
                 "alert_id");
@@ -220,11 +221,11 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
-    public String getAndStoreCurrentTimeFromDb() {
-        String query = "SHOW TIME ZONE";
-        netRevealDatabase.loadQueryResultSet(query);
-        String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("TimeZone").get(0);
-        System.out.println("current TIME ZONE " + currentDbTime);
+    public String getAndStoreCurrentTimeFromDb() throws ParseException {
+        String queries = "set time zone 'Etc/UTC';SELECT LOCALTIMESTAMP";
+        netRevealDatabase.executeQueriesAndLoadLastResultSet(queries);
+        String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("localtimestamp").get(0);
+        currentDbTime = utils.getDateFormatted(currentDbTime, "yyyy-MM-dd HH:mm");
         scenarioDataContainer.putValue("currentDbTime", currentDbTime);
         return currentDbTime;
     }
@@ -254,7 +255,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "where AH.subject_id in (" + inCondition + ")\n"
                 + "and source_system = 'WLM BATCH'\n"
                 + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
-        netRevealDatabase.loadQueryResultSet(query);
+        netRevealDatabase.loadSingleQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -317,7 +318,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "where AH.subject_id in (" + inCondition + ")\n"
                 + "and source_system = 'WLM BATCH'\n"
                 + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
-        netRevealDatabase.loadQueryResultSet(query);
+        netRevealDatabase.loadSingleQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
         ArrayList<String> alertIdList = netRevealDatabase.getSingleColumnValuesFromResultSet(
@@ -357,18 +358,18 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
 
     public void changeZurichOrgUnitFlags() {
         String query = testDataHandler.readLocalFile("./testFiles/sqlQueries/zic_orgunits_flags.txt");
-        netRevealDatabase.loadQueryResultSet(query);
+        netRevealDatabase.loadSingleQueryResultSet(query);
     }
 
     public String getDateTimeOfLastQaBuild() {
         String query = "select max(last_updated_timestamp) from applications";
-        netRevealDatabase.loadQueryResultSet(query);
+        netRevealDatabase.loadSingleQueryResultSet(query);
         return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
     }
 
     //zurichonly
     public boolean isExampleZurichOrgUnitFlagSetToYes() {
-        netRevealDatabase.loadQueryResultSet("select \n"
+        netRevealDatabase.loadSingleQueryResultSet("select \n"
                 + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"
                 + "WHERE ORGUNIT_CODE IN\n"
                 + "      (\n"

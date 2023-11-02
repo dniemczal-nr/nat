@@ -267,7 +267,7 @@ public class TestFilesStepDefs {
     @When("I check & store CURRENTDAY date in NetReveal DB")
 
     public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
-        netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
+        netRevealDatabase.loadSingleQueryResultSet("select CURRENTDAY from calendar_state");
         String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
         System.out.println("CURRENTDAY: " + currentDay);
         utils.putVariable("CURRENTDAY", currentDay);
