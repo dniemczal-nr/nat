@@ -767,7 +767,7 @@ public class CaseStepDefs {
     public void iCreateTestFileWithContentInTestFilesDirectory(String fileName, String content,
                                                                String destination) throws ParseException {
         String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
-        content = content.equals("CURRENT LOCAL TIME") ? now : content;
+        content = content.equals("CURRENT UTC TIME") ? now : content;
         content = content.equals("CURRENT DB TIME")
                 ? utils.getDateWithHoursChanged(databaseDataHandler.getAndStoreCurrentTimeFromDb(),
                 "yyyy-MM-dd HH:mm", -1) : content;
