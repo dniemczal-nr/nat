@@ -224,6 +224,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         String query = "SELECT CURRENT_TIMESTAMP";
         netRevealDatabase.loadQueryResultSet(query);
         String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("current_timestamp").get(0);
+        System.out.println("current db time " + currentDbTime);
         scenarioDataContainer.putValue("currentDbTime", currentDbTime);
         return currentDbTime;
     }
