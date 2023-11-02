@@ -771,6 +771,7 @@ public class CaseStepDefs {
         content = content.equals("CURRENT DB TIME")
                 ? utils.getDateWithHoursChanged(databaseDataHandler.getAndStoreCurrentTimeFromDb(),
                 "yyyy-MM-dd HH:mm", -1) : content;
+        System.out.println("DB time :" + content);
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         testDataHandler.createNewFile(localTestFilesPath, fileName, content);
     }
