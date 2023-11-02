@@ -744,6 +744,32 @@ public class TestDataHandler {
         return resultList;
     }
 
+    public List<String> doesAllMatchDataContainExpectedValuesFromCustomerBatchwatchFile(
+            String allMatchData,
+            Map<String, String> mappedRowFromFile,
+            String subjectId) {
+        List<String> extractedFieldsNames = extractWatchlistFieldNamesFromSubjectId(subjectId);
+        List<String> resultList = new ArrayList<>();
+        StringBuilder finalMessage = new StringBuilder();
+        String result = "true";
+        for (String watchlistFieldName : extractedFieldsNames) {
+            String fileColumnName = watchlistFieldName;
+            String valueFromFile = mappedRowFromFile.get(fileColumnName);
+            String valueInAllMatchDataFormat = watchlistFieldName + " = <cm>" + valueFromFile + "</cm>";
+            if (!allMatchData.contains(valueInAllMatchDataFormat)) {
+                finalMessage.append(" >>> '").append(watchlistFieldName).append(" - BAD value in 'All match data'.")
+                        .append(" The value from CUSTOMERS BATCHWATCH file is: '")
+                        .append(valueFromFile).append("'\n");
+                result = "false";
+            } else {
+                finalMessage.append(" >>> '").append(watchlistFieldName).append("' IS CORRECT.\n");
+            }
+        }
+        resultList.add(result);
+        resultList.add(finalMessage.toString());
+        return resultList;
+    }
+
     public List<String> doesAllMatchDataContainExpectedValuesFromRtMessagesFile(String allMatchData,
                                                                                 Map<String, String> rowXmlData,
                                                                                 String subjectId) {
@@ -1055,8 +1081,9 @@ public class TestDataHandler {
                         while (iterator.hasNext()) {
                             Alert nextAlert = iterator.next();
                             List<String> resultOfAllMatchDataCheck
-                                    = doesAllMatchDataContainExpectedValuesFromCustomerFile(nextAlert.getAllMatchData(),
-                                    fileDataWithColumnNames.get(currentSubjectId), currentSubjectId);
+                                    = doesAllMatchDataContainExpectedValuesFromCustomerBatchwatchFile(
+                                    nextAlert.getAllMatchData(), fileDataWithColumnNames.get(currentSubjectId),
+                                    currentSubjectId);
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
                             if (!allMatchDataResult) {
@@ -1101,8 +1128,8 @@ public class TestDataHandler {
                         if (!areValuesInAllMatchDataSameAsInFile) {
                             logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCHWATCH alert"
                                             + " associated with the subjectID has not 'All match data' values "
-                                            + "as in CUSTOMERS file. \n- Message from 'All match data' check: \n"
-                                            + messageFromAllMatchDataCheck + "\n"
+                                            + "as in CUSTOMERS BATCHWATCH file. \n- Message from 'All match data' "
+                                            + "check: \n" + messageFromAllMatchDataCheck + "\n"
                                             + "- Found 'All match data' entries:\n"),
                                     currentAllMatchDataList, finalMessage);
                             verificationResult = false;
@@ -1590,7 +1617,7 @@ public class TestDataHandler {
     }
 
     public void writeToConsoleZurichGroupsNames() {
-        String [] list = {"DK_S_ZHA",
+        String[] list = {"DK_S_ZHA",
                 "DK_S_ZHD",
                 "DK_S_ZHC",
                 "DK_S_PRE",

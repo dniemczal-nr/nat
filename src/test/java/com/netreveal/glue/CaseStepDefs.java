@@ -10,6 +10,7 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.text.ParseException;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -762,9 +763,11 @@ public class CaseStepDefs {
 
     @When("I create test file {string} with content {string} in {string} test files directory")
     public void iCreateTestFileWithContentInTestFilesDirectory(String fileName, String content,
-                                                                        String destination) {
-        String now = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
+                                                               String destination) throws ParseException {
+        String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
         content = content.equals("CURRENT TIME") ? now : content;
+        content = content.equals("CURRENT DB TIME")
+                ? utils.getDateWithHoursChanged(now, "yyyy-MM-dd HH:mm", -1) : content;
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         testDataHandler.createNewFile(localTestFilesPath, fileName, content);
     }

@@ -55,7 +55,7 @@ public class SvnStepDefs {
     @When("I get file {string} from SVN {string} folder and put it locally in {string} test files")
     public void iGetFileFromSvnAutomationTestWorkspaceFolderAndPutItLocallyInTestFiles(String fileName,
                                                                                        String svnSource,
-                                                                            String destination) {
+                                                                                       String destination) {
         String sourceSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(svnSource);
         String destinationPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         svnClient.getFileFromSvnRepositoryAndStoreItLocally(sourceSvnDirectory, fileName, destinationPath);
@@ -65,6 +65,14 @@ public class SvnStepDefs {
     public void iPutFileFromLocalTestFilesToSvnAutomationTestWorkspaceFolder(String fileName, String source) {
         String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
         svnClient.putFileOnSvnRepositoryReplacingIfExists(Config.getSvnAutomationTestsWorkspaceDirectory(), fileName,
+                sourcePath, "File put by AutoTestFramework");
+    }
+
+    @When("I put file {string} from {string} local test files to SVN {string} folder")
+    public void iPutFileFromLocalTestFilesToSvnFolder(String fileName, String source, String destination) {
+        String sourcePath = testDataHandler.getSpecifiedTestFilesLocalPath(source);
+        String destinationSvnDirectory = svnClient.getSpecifiedTestFilesSvnPath(destination);
+        svnClient.putFileOnSvnRepositoryReplacingIfExists(destinationSvnDirectory, fileName,
                 sourcePath, "File put by AutoTestFramework");
     }
 
