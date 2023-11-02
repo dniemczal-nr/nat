@@ -223,7 +223,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     public String getAndStoreCurrentTimeFromDb() {
         String query = "SHOW TIME ZONE";
         netRevealDatabase.loadQueryResultSet(query);
-        String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("current_timestamp").get(0);
+        String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("TimeZone").get(0);
         System.out.println("current TIME ZONE " + currentDbTime);
         scenarioDataContainer.putValue("currentDbTime", currentDbTime);
         return currentDbTime;
