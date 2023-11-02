@@ -220,6 +220,14 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         scenarioDataContainer.putAlerts(alertList);
     }
 
+    public String getAndStoreCurrentTimeFromDb() {
+        String query = "SELECT CURRENT_TIMESTAMP";
+        netRevealDatabase.loadQueryResultSet(query);
+        String currentDbTime = netRevealDatabase.getSingleColumnValuesFromResultSet("current_timestamp").get(0);
+        scenarioDataContainer.putValue("currentDbTime", currentDbTime);
+        return currentDbTime;
+    }
+
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
                                                                             String alertsGenerationDate) {
         logger.info("I assume that alerts were generated after: " + alertsGenerationDate);
@@ -284,7 +292,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
     }
 
     public void getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(List<String> subjectIdSourceList,
-                                                                                  String alertsGenerationDate) {
+                                                                                 String alertsGenerationDate) {
         logger.info("I assume that alerts were generated after: " + alertsGenerationDate);
         String inCondition = null;
 

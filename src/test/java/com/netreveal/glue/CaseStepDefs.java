@@ -2,6 +2,7 @@ package com.netreveal.glue;
 
 import com.netreveal.pages.other.CaseAuditLogPage;
 import com.netreveal.pages.other.CaseDetailsPage;
+import com.netreveal.support.DatabaseDataHandler;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
@@ -25,6 +26,7 @@ public class CaseStepDefs {
     private SimpleSupport simpleSupport;
     private CaseAuditLogPage caseAuditLogPage;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
     private Utils utils = Utils.getInstance();
 
     @Then("^I see successfully created Case on case Details Page$")
@@ -765,9 +767,10 @@ public class CaseStepDefs {
     public void iCreateTestFileWithContentInTestFilesDirectory(String fileName, String content,
                                                                String destination) throws ParseException {
         String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
-        content = content.equals("CURRENT TIME") ? now : content;
+        content = content.equals("CURRENT LOCAL TIME") ? now : content;
         content = content.equals("CURRENT DB TIME")
-                ? utils.getDateWithHoursChanged(now, "yyyy-MM-dd HH:mm", -1) : content;
+                ? utils.getDateWithHoursChanged(databaseDataHandler.getAndStoreCurrentTimeFromDb(),
+                "yyyy-MM-dd HH:mm", -1) : content;
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
         testDataHandler.createNewFile(localTestFilesPath, fileName, content);
     }
