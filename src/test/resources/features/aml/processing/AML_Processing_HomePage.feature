@@ -7,7 +7,6 @@ Feature: [AML][P2][DNBPLATMIG-486][DNBPLATMIG-198] Processing - AML Investigator
   Background:
     Given I open environment
 
-
   @DNBPLATMIG-486
     @DNBPLATMIG-198
   Scenario Outline:  Home Page - AML Investigator and Control AML Home Page
