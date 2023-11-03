@@ -1645,11 +1645,13 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param link e.g. link="AML"
      * @throws Throwable exception
      */
-    @And("^I click arrow icon button with hint: \"([^\"]*)\" and choose text link: \"([^\"]*)\"$")
+    @When("^I click arrow icon button with hint: \"([^\"]*)\" and choose text link: \"([^\"]*)\"$")
     public void iClickArrowIconButtonWithHintAndChooseTextLink(String hint, String link) throws Throwable {
         genericStep.iClickArrowIconButtonWithHint(hint);
-        String xpath = String.format("//a[@title='%s']//ancestor::ul//following-sibling::ul"
-                + "//span[contains(text(), '%s')]", hint, link);
+        // span has to be set up as 'equals' because otherwise it selects wrong value i.e. WLM - Sanctions and PEP
+        // instead of WLM. WLM - Sanction and PEP is first in the dropdown list
+        String xpath = String.format("//a[contains(@title,'%s')]//ancestor::ul//following-sibling::ul"
+                + "//span[text()= '%s']", hint, link);
         genericStep.iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
     }
 

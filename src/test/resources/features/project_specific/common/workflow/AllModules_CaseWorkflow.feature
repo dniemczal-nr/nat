@@ -169,7 +169,7 @@ Feature: [AML][P1] All modules - Case workflows
     Examples:
       | value                        |
       | AML - Suspicious Activity    |
-      | WLM - Filtering Transactions |
+      | WLM - Transactions Filtering |
       | WLM                          |
 
 

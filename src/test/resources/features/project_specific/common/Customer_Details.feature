@@ -6,11 +6,11 @@ Feature: [BASE][P1] Customer Details Screen
 
   Background:
     Given I open environment
+    And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-1882
   Scenario: [DNBPLATMIG-1882] Screening of customer contacts disponents and RCAs (close associates)
-    When I log into application by login: "admin" and password: "password"
-    And I click on tab with label: "WLM Batch Alerts"
+    When I click on tab with label: "WLM Batch Alerts"
     And I store value in field: "CUSTOMER_CATEGORY" in row: "1" in section name: "WLM Batch Alerts"
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "WLM Batch Alerts"
     Then I see value: "[CUSTOMER_CATEGORY]" in field: "pairRight fieldspan_EIM_CustomerCategoryDesc"
@@ -21,8 +21,7 @@ Feature: [BASE][P1] Customer Details Screen
   @DNBPLATMIG-2361
   @DNBPLATMIG-3344
   Scenario: [AC S3][DNBPLATMIG-2157][DNBPLATMIG-3200][DNBPLATMIG-2361][DNBPLATMIG-3344] Contributions Pop Up does not have data when Risk is changed
-    When I log into application by login: "admin" and password: "password"
-    And I click on tab with label: "CDD Alerts"
+    When I click on tab with label: "CDD Alerts"
     And I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
     And I enter value: "High" to filter field: "CDD Risk"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
@@ -109,7 +108,7 @@ Feature: [BASE][P1] Customer Details Screen
     When I click icon button with hint: "CDD Risk", in row: "1" in field "CDD_RISK_POPUP" in section name: "CDD Alerts"
     Then I see value: "[cell_CDD_RiskSource]" in field: "RISK_SOURCE" in popup section
     And I see value: "[cell_CDD_AssignedRiskLevel_1]" in field: "CALCULATED_RISK_LEVEL" in popup section
-    When I click icon button with hint: "Close"
+    When I click icon button with hint: "Close" in popup section
     #WLM Alert Details > CDD Risk pop-up OK
     And I click on tab with label: "CDD Alerts"
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
@@ -121,7 +120,7 @@ Feature: [BASE][P1] Customer Details Screen
     And I click icon button with hint: "CDD Risk"
     Then I see value: "[cell_CDD_RiskSource]" in field: "RISK_SOURCE" in popup section
     And I see value: "[cell_CDD_AssignedRiskLevel_1]" in field: "ASSIGNED_RISK_LEVEL" in popup section
-    When I click icon button with hint: "Close"
+    When I click icon button with hint: "Close" in popup section
     #HomePage > WLM Batch Alerts
     And I go to Home Page
     And I click on tab with label: "WLM Batch Alerts"
@@ -131,7 +130,7 @@ Feature: [BASE][P1] Customer Details Screen
     When I click icon button with hint: "CDD Risk", in row: "1" in field "CDD_RISK_POPUP" in section name: "WLM Batch Alerts"
     Then I see value: "System" in field: "RISK_SOURCE" in popup section
     And I see value: "Low" in field: "CALCULATED_RISK_LEVEL" in popup section
-    When I click icon button with hint: "Close"
+    When I click icon button with hint: "Close" in popup section
     #Group Work ->All Alerts
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -141,7 +140,7 @@ Feature: [BASE][P1] Customer Details Screen
     When I click icon button with hint: "CDD Risk", in row: "1" in field "CDD_RISK_POPUP" in section name: "Matching Alerts"
     Then I see value: "System" in field: "RISK_SOURCE" in popup section
     And I see value: "Low" in field: "ASSIGNED_RISK_LEVEL" in popup section
-    When I click icon button with hint: "Close"
+    When I click icon button with hint: "Close" in popup section
     And I logout from application
 
   @DNBPLATMIG-3362

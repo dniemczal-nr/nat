@@ -59,7 +59,7 @@ Feature: [Case][P2][DNBPLATMIG-3120] Case Name processing
     And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from tokenized list with name: "DNB_AML_CreateCase_ReportingEmployeeAB"
     And I click button with label: "Save"
     And I store value in field: "CASE_NAME"
-    Then I see last: "4" characters as text: "BANK" from value: "[CASE_NAME]" in field with name: "CASE_NAME"
+    Then I see last: "4" characters as text: "LCNO" from value: "[CASE_NAME]" in field with name: "CASE_NAME"
     When I select value: "<orgunit>" from dropdown list with name: "ORGANIZATION_UNIT"
     And I click button with label: "Update Case Details"
     Then I see last: "4" characters as text: "<orgunit_code>" from value: "[CASE_NAME]" in field with name: "CASE_NAME"

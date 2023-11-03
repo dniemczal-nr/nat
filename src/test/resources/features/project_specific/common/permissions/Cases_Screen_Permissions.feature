@@ -123,30 +123,24 @@ Feature: [Case][P2] Case Screen Permission
       | dnbplatmig3215  | Workflow action completed.                                                                       | Shared    |
 
   @DNBPLATMIG-2971
-  @DNBPLATMIG-3215
-  Scenario: [AC S4][DNBPLATMIG-2971][DNBPLATMIG-3215] Type/Sub-type to be default set as AML - Manual - dnbplatmig3215a dropdown validation
+    @DNBPLATMIG-3215
+  Scenario Outline: [AC S4][DNBPLATMIG-2971][DNBPLATMIG-3215] Type/Sub-type to be default set as AML - Manual - dnbplatmig3215a dropdown validation
     When I log into application by login: "dnbplatmig3215a" and password: "Password1"
     And I select menu option: "My Work->My Cases->Create AML Case" to call screen
-    When I select value: "CDD - Employee" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE     | FIELD NAME        |
-      | Norway PB | ORGANIZATION_UNIT |
-      | Norway PM | ORGANIZATION_UNIT |
-      | Shared    | ORGANIZATION_UNIT |
-    When I select value: "ODD - Employee" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE     | FIELD NAME        |
-      | Norway PB | ORGANIZATION_UNIT |
-      | Norway PM | ORGANIZATION_UNIT |
-      | Shared    | ORGANIZATION_UNIT |
-    When I select value: "WLM - Employee" from dropdown list with name: "DOMAIN_ID"
-    Then I see following values in field
-      | VALUE     | FIELD NAME        |
-      | Norway PB | ORGANIZATION_UNIT |
-      | Norway PM | ORGANIZATION_UNIT |
-      | Shared    | ORGANIZATION_UNIT |
+    And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
+    Then I see following values in dropdown field
+      | VALUE     | DROPDOWN FIELD NAME |
+      | Norway PB | ORGANIZATION_UNIT   |
+      | Norway PM | ORGANIZATION_UNIT   |
+      | Shared    | ORGANIZATION_UNIT   |
     When I click button with label: "Cancel"
     And I logout from application
+
+    Examples:
+      | domain         |
+      | CDD - Employee |
+      | ODD - Employee |
+      | WLM - Employee |
 
   @DNBPLATMIG-2971
   @DNBPLATMIG-3215
