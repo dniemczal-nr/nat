@@ -90,7 +90,7 @@ public class DatabaseStepDefs {
     }
 
     //zurichonly
-    @When("I run an sql script to change some flags for the purposes of batch processing")
+    @When("I run an sql script to change some flags for the purposes of screening process")
     public void iRunSqlScriptToChangeSomeFlagsForThePurposesOfBatchProcessing() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.changeZurichOrgUnitFlags();
