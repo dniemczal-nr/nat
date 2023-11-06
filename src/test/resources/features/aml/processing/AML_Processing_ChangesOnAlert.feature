@@ -19,6 +19,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     When I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
     And I click button with label: "Clear"
+    And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     Then I see following values in dropdown field
       | VALUE                       | DROPDOWN FIELD NAME |
@@ -108,6 +109,7 @@ Feature: [AML][P2] Processing - Changes on Alert
   Scenario Outline: [DNBPLATMIG-34][DNBPLATMIG-529][DNBPLATMIG-789][DNBPLATMIG-406][DNBPLATMIG-1703] Changes on Alert - <keyAction>
     When I select menu option: "Group Work->All Alerts" to call screen
     And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click AML Key Action button with label: "<keyAction>"
     And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
@@ -164,7 +166,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I select value: "Close" from dropdown list with name: "DNB_ACTION_ALERT"
     And I click button with label: "Search"
     Then I see value: "Close" in field: "cell_EIM_AuditAction" in row: "1" in section name: "Audit Log"
-    And I see value: "Comments Entered: Test, Inspection reveal erroneous customer data: No" in field: "cell_EIM_AuditComment" in the table
+    And I see value: "Comments Entered: Test, Inspection reveal erroneous customer data: No" in text field: "COMMENT_TEXT"
     And I logout from application
 
   @DNBPLATMIG-540
@@ -212,13 +214,20 @@ Feature: [AML][P2] Processing - Changes on Alert
   @DNBPLATMIG-787
   @DNBPLATMIG-778
   @DNBPLATMIG-878
-  Scenario: [DNBPLATMIG-787][DNBPLATMIG-778][DNBPLATMIG-878] Changes on Alert - Awaiting Information
+  Scenario: [DNBPLATMIG-787][DNBPLATMIG-778][DNBPLATMIG-878] Changes on Alert - Open AML Alerts tab validation
     When I select menu option: "Group Work->All Alerts" to call screen
     And I am searching for an alert with a remembered id on All Alerts Page
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click element with label: "Alert Details"
     Then I see at least: "1" rows in section name: "Open AML Alerts"
-    When I click button with label: "Clear"
+    And I logout from application
+
+  @DNBPLATMIG-787
+  @DNBPLATMIG-778
+  @DNBPLATMIG-878
+  Scenario: [DNBPLATMIG-787][DNBPLATMIG-778][DNBPLATMIG-878] Changes on Alert - Awaiting Information
+    When I select menu option: "Group Work->All Alerts" to call screen
+    And I click button with label: "Clear"
     And I enter value: "19/11/2000" to text field: "CREATION_TIMESTAMP_FROM"
     And I select current date to
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"

@@ -75,12 +75,26 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click element with label: "Case Details"
     And I select tab: "Attached files" in Assemble and View Case Information menu
     And I attach document on Case Details Page
+    And I am getting Case ID from main content on Case Details Page
     And I logout from application
-    And I run test for following jira stories: "DNBPLATMIG-1645"
-    And I log into application by login: "test_nor_oddcasereadonly" and password: "Password1"
-    And I go to Case with id: "[CASE_NAME]"
-    And I clear step specific jiras
+
+  @DNBPLATMIG-1645
+  Scenario Outline: [DNBPLATMIG-1645] Delete button should be disabled for read-only users inside attached files
+    When I log into application by login: "<user>" and password: "Password1"
+    And I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
+    And I select tab: "Attached files" in Assemble and View Case Information menu
+    Then I see value: "Permission denied" in field: "cell_DNB_AML_CaseAttachedFile_Delete" in the table
     And I logout from application
+
+    Examples:
+      | user                         |
+      | test_nor_oddcasereadonly     |
+      | test_non_nor_cddcasereadonly |
+      | wlm_case_read_only           |
+      | aml_readonly                 |
 
   @DNBPLATMIG-1077
   @DNBPLATMIG-2335
@@ -116,9 +130,9 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
   @DNBPLATMIG-389
     @DNBPLATMIG-839
     @DNBPLATMIG-959
-  Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959] Case details - Length of case name, containing implicated person
-    When I run test for following jira stories: "DNBPLATMIG-761"
-    And I log into application by login: "admin" and password: "password"
+    @DNBPLATMIG-761
+  Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Creating alert on a customer
+    When I log into application by login: "admin" and password: "password"
     And I go to Customer with name: "<custName>"
     And I click on tab with label: "Alerts"
     And I click icon button with hint: "Create an Alert on this customer"
@@ -127,24 +141,52 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click button with label: "Continue"
     And I enter value: "99" to text field: "ALERT_SCORE"
     And I click button with label: "Save"
+    And I am getting Alert ID from main content on Alert Details Page
+    And I logout from application
+
+    Examples:
+      | custName        |
+      | GUS KOUWENHOVEN |
+
+  @DNBPLATMIG-529
+    @DNBPLATMIG-389
+    @DNBPLATMIG-475
+    @DNBPLATMIG-762
+  Scenario Outline: [AC S2][DNBPLATMIG-529][DNBPLATMIG-389][DNBPLATMIG-475][DNBPLATMIG-762] Case details - Length of case name, containing implicated person - Link To New Case
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
     And I click AML Key Action button with label: "Link To New Case"
-    And I run test for following jira stories: "DNBPLATMIG-389,DNBPLATMIG-987"
     Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
     When I enter value: "TEST" to text field: "CASE_NARRATIVE"
-    And I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-389"
     And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
-    And I run test for following jira stories: "DNBPLATMIG-475,DNBPLATMIG-762"
-    Then I see value: "Further Investigation on Case" in field: "REASONS_FOR_SUSPICIONS_DESC"
+    Then I see value: "Further Investigation on Case" in field: "pairRight fieldspan_DNB_AML_CreateCase_CaseReason"
     When I click button with label: "Save"
-    And I run test for following jira stories: "DNBPLATMIG-389"
+    And I am getting Case ID from main content on Case Details Page
+    And I logout from application
+
+    Examples:
+      | caseName         |
+      | KOUWENHOVEN, GUS |
+
+  @DNBPLATMIG-529
+    @DNBPLATMIG-389
+    @DNBPLATMIG-475
+    @DNBPLATMIG-762
+    @DNBPLATMIG-959
+  Scenario Outline: [AC S2][DNBPLATMIG-529][DNBPLATMIG-389][DNBPLATMIG-475][DNBPLATMIG-762][DNBPLATMIG-959] Case details - Length of case name, containing implicated person - Validating customer's values on Case
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
     Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
-    When I select value: "Low" from dropdown list with name: "CASE_RISK"
-    And I click button with label: "Update Case Details"
-    And I run test for following jira stories: "DNBPLATMIG-959"
-    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
+    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     Then I see following columns in section
       | COLUMN NAME       | SECTION NAME |
       | Linked As         | Customers    |
@@ -154,53 +196,136 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
       | VALUE        | FIELD NAME    | ROW NUMBER | SECTION NAME |
       | Main Subject | LINK_CODE     | 1          | Customers    |
       | Yes          | IS_IMPLICATED | 1          | Customers    |
-    When I click on link in row: "1" in field "CUSTOMER_NAME" in section name: "Customers"
-    And I run test for following jira stories: "DNBPLATMIG-797,DNBPLATMIG-389"
+    And I logout from application
+
+    Examples:
+      | caseName         |
+      | KOUWENHOVEN, GUS |
+
+  @DNBPLATMIG-797
+    @DNBPLATMIG-389
+    @DNBPLATMIG-754
+    @DNBPLATMIG-797
+    @DNBPLATMIG-529
+    @DNBPLATMIG-475
+    @DNBPLATMIG-762
+  Scenario Outline: [AC S2][DNBPLATMIG-797][DNBPLATMIG-389][DNBPLATMIG-754][DNBPLATMIG-797][DNBPLATMIG-529][DNBPLATMIG-475][DNBPLATMIG-762] Case details - Length of case name, containing implicated person - Creating case on a customer
+    When I log into application by login: "admin" and password: "password"
+    And I go to Customer with name: "<custName>"
     And I click icon button with hint: "Create a new AML case on Customer"
     Then I see value: "<caseName>" in field: "CASE_NAME"
-    When I run test for following jira stories: "DNBPLATMIG-754,DNBPLATMIG-797"
     And I enter value: "Test Case" to text field: "CASE_NARRATIVE"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
-    And I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-797"
     And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
-    And I run test for following jira stories: "DNBPLATMIG-475,DNBPLATMIG-797,DNBPLATMIG-762"
     Then I see value: "Further Investigation on Case" in field: "pairRight fieldspan_DNB_AML_CreateCase_CaseReason"
     When I click button with label: "Save"
-    And I run test for following jira stories: "DNBPLATMIG-389"
+    And I am getting Case ID from main content on Case Details Page
+    And I logout from application
+
+    Examples:
+      | custName        | caseName         |
+      | GUS KOUWENHOVEN | KOUWENHOVEN, GUS |
+
+  @DNBPLATMIG-389
+    @DNBPLATMIG-839
+    @DNBPLATMIG-959
+    @DNBPLATMIG-761
+  Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Validating case based on customer
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
     And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     Then I see following values in table
       | VALUE        | FIELD NAME    | ROW NUMBER | SECTION NAME |
       | Main Subject | LINK_CODE     | 1          | Customers    |
       | Yes          | IS_IMPLICATED | 1          | Customers    |
-    When I link Case to New Customer with customerName: "ROBERT DOWNEY JUNIOR"
-    And I wait here for: "5" seconds
+    When I link Case to New Customer as Main Subject with customerName: "<newCustName>"
+    And I am getting Case ID from main content on Case Details Page
+    And I logout from application
+
+    Examples:
+      | newCustName          |
+      | ROBERT DOWNEY JUNIOR |
+
+  @DNBPLATMIG-389
+  @DNBPLATMIG-839
+  @DNBPLATMIG-959
+  @DNBPLATMIG-761
+  Scenario: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Unlinking Customer from Case
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
+    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
-    And I wait here for: "5" seconds
     Then I see following values in table
       | VALUE           | FIELD NAME        | ROW NUMBER | SECTION NAME |
       | Unknown         | LINK_CODE         | 1          | Customers    |
       | No              | IS_IMPLICATED     | 1          | Customers    |
       | Make Implicated | CHANGE_IMPLICATED | 1          | Customers    |
+    And I am getting Case ID from main content on Case Details Page
+    And I logout from application
+
+  @DNBPLATMIG-389
+  @DNBPLATMIG-839
+  @DNBPLATMIG-959
+  @DNBPLATMIG-761
+  Scenario: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Make Implicated validation
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
+    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     When I click on link with text: "Make Implicated"
     Then I see following values in table
       | VALUE        | FIELD NAME    | ROW NUMBER | SECTION NAME |
       | Main Subject | LINK_CODE     | 1          | Customers    |
       | Yes          | IS_IMPLICATED | 1          | Customers    |
-    When I click element with label: "Case Details"
-    Then I see value: "DOWNEY, ROBERT" in field: "pairRight fieldspan_DNB_AML__CaseName "
-    When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I wait here for: "5" seconds
+    And I logout from application
+
+  @DNBPLATMIG-389
+    @DNBPLATMIG-839
+    @DNBPLATMIG-959
+    @DNBPLATMIG-761
+  Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Validating Case Name after Make Implicated action
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
+    Then I see value: "<newCaseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    And I logout from application
+
+    Examples:
+      | newCaseName    |
+      | DOWNEY, ROBERT |
+
+  @DNBPLATMIG-389
+    @DNBPLATMIG-839
+    @DNBPLATMIG-959
+    @DNBPLATMIG-761
+  Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Unlinking customer from a case multiple times
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Cases" to call screen
+    And I search for stored Case ID on All Cases Page
+    And I wait for end of the processing
+    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
+    And I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I wait here for: "5" seconds
     And I click element with label: "Case Details"
     And I store value in field: "pairRight fieldspan_DNB_AML__CaseName"
     And I link Case to New Customer as Main Subject with customerName: "<custName>"
-    And I link Case to New Customer with customerName: "AMOS MIDZI BERNARD"
+    And I link Case to New Customer as Main Subject with customerName: "AMOS MIDZI BERNARD"
     And I click element with label: "Case Details"
     Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName "
     When I select Subjects tab in Assemble and View Case Information menu and go to: "Customers"
-    And I link Case to New Customer with customerName: "AHMAD ZERFAOUI"
-    And I link Case to New Customer with customerName: "AGNES TAYLOR"
+    And I link Case to New Customer as Main Subject with customerName: "AHMAD ZERFAOUI"
+    And I link Case to New Customer as Main Subject with customerName: "AGNES TAYLOR"
     And I enter value: "AHMAD ZERFAOUI" to filter field: "Name"
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I clear filters on interactive section
@@ -222,28 +347,68 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I click element with label: "Case Details"
     And I run test for following jira stories: "DNBPLATMIG-763,DNBPLATMIG-761"
-    Then I see value: "[CASE_NAME]" in field: "CASE_NAME"
+    Then I see value: "[pairRight fieldspan_DNB_AML__CaseName]" in field: "CASE_NAME"
+
+    Examples:
+      | custName        | caseName         |
+      | GUS KOUWENHOVEN | KOUWENHOVEN, GUS |
+
+  @DNBPLATMIG-389
+    @DNBPLATMIG-839
+    @DNBPLATMIG-959
+    @DNBPLATMIG-761
+  Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Linking alert to the case
+    When I log into application by login: "admin" and password: "password"
     When I create new Alert with alertDescription: "Test of customer name in Case", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "<custName>"
     And I link to new Case with organization unit: "Norway Eiendom"
-    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName "
-    When I go to Customer with name: "ABDELGHANI MAZUTI"
-    And I click on tab with label: "Alerts"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    And I logout from application
+
+    Examples:
+      | caseName         |
+      | KOUWENHOVEN, GUS |
+
+  @DNBPLATMIG-389
+    @DNBPLATMIG-839
+    @DNBPLATMIG-959
+    @DNBPLATMIG-761
+  Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Creating alert
+    When I log into application by login: "admin" and password: "password"
+    And I go to Customer with name: "<custName>"
+    And I click on tab with part of label: "Alerts"
     And I click icon button with hint: "Create an Alert on this customer"
     And I enter value: "Test" to text field: "ALERT_TEXT"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGUNIT_ID"
     And I click button with label: "Continue"
     And I enter value: "99" to text field: "ALERT_SCORE"
     And I click button with label: "Save"
-    And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
-    And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
-    And I link to new Case with organization unit: "Norway Eiendom"
-    Then I see value: "MAZUTI, ABDELGHANI" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    And I am getting Alert ID from main content on Alert Details Page
     And I logout from application
 
     Examples:
-      | custName        | caseName         |
-      | GUS KOUWENHOVEN | KOUWENHOVEN, GUS |
+      | custName          |
+      | ABDELGHANI MAZUTI |
+
+  @DNBPLATMIG-389
+    @DNBPLATMIG-839
+    @DNBPLATMIG-959
+    @DNBPLATMIG-761
+  Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Creating alert
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
+    And I click on link in row: "1" in field " CHANGE_MAIN_CUSTOMER" in section name: "Customers"
+    And I link to new Case with organization unit: "Norway Eiendom"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    And I logout from application
+
+    Examples:
+      | caseName           |
+      | MAZUTI, ABDELGHANI |
 
 #  # Known Bug will work when fixed
 #  @DNBPLATMIG-763

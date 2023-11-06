@@ -382,15 +382,13 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param orgUnit e.g. org_unit="Test Case
      * @throws Throwable exception
      */
-    @And("^I link to new Case with organization unit: \"([^\"]*)\"$")
-    public void iLinkToNewCase(String orgUnit) throws Throwable {
+    @When("^I link to new Case with organization unit: \"([^\"]*)\"$")
+    public void iLinkToNewCaseWithOrganizationUnit(String orgUnit) throws Throwable {
         iClickKeyActionButtonWithLabel("Link To New Case");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iEnterValueToTextField("test", "CASE_NARRATIVE");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iSelectValueFromDropdownListWithName(orgUnit, "ORGANIZATION_UNIT");
-        genericStep.iSelectValueFromMultiChoiceDropdownListWithName("Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763",
-                "DNB_REPORTING_EMPLOYEE");
         genericStep.iClickButtonWithLabel("Save");
         genericStep.iWaitHereForSeconds("1");
         genericStep.iSelectValueFromDropdownListWithName("Low", "CASE_RISK");
@@ -1647,11 +1645,13 @@ public class BusinessWorkflowAmlStepDefs extends BasePage<BusinessWorkflowAmlSte
      * @param link e.g. link="AML"
      * @throws Throwable exception
      */
-    @And("^I click arrow icon button with hint: \"([^\"]*)\" and choose text link: \"([^\"]*)\"$")
+    @When("^I click arrow icon button with hint: \"([^\"]*)\" and choose text link: \"([^\"]*)\"$")
     public void iClickArrowIconButtonWithHintAndChooseTextLink(String hint, String link) throws Throwable {
         genericStep.iClickArrowIconButtonWithHint(hint);
-        String xpath = String.format("//a[@title='%s']//ancestor::ul//following-sibling::ul"
-                + "//span[contains(text(), '%s')]", hint, link);
+        // span has to be set up as 'equals' because otherwise it selects wrong value i.e. WLM - Sanctions and PEP
+        // instead of WLM. WLM - Sanction and PEP is first in the dropdown list
+        String xpath = String.format("//a[contains(@title,'%s')]//ancestor::ul//following-sibling::ul"
+                + "//span[text()= '%s']", hint, link);
         genericStep.iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(xpath);
     }
 
