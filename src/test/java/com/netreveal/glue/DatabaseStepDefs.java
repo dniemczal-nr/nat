@@ -6,8 +6,11 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.File;
+import java.text.ParseException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,8 +18,11 @@ import java.util.Map;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class DatabaseStepDefs {
-    private ScenarioDataContainer scenarioDataContainer;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DatabaseDataHandler databaseDataHandler;
+    private static final Logger logger = LogManager.getLogger();
+
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = Utils.getInstance();
 
@@ -76,6 +82,84 @@ public class DatabaseStepDefs {
         String date = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
         scenarioDataContainer = ScenarioDataContainer.getInstance();
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
+    }
+
+    @When("I check & store CURRENTDAY date in NetReveal DB")
+    public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String currentDay = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
+                "select CURRENTDAY from calendar_state", "CURRENTDAY");
+        logger.info("CURRENTDAY: " + currentDay);
+        scenarioDataContainer.putValue("CURRENTDAY", currentDay);
+    }
+
+    @Then("I check if there exists new AML detection process for current ENDOFDAY in amlorch_job_run "
+            + "DB table")
+    public void iCheckIfThereExistsNewAmlDetectionProcessForCurrentEndofdayInAmlorchJobRunDbTable() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String endOfDayFormatted = utils.getDateFromValueWithoutSeparators(
+                scenarioDataContainer.getValue("endofday"));
+        String query = "SELECT amr.START_DATE FROM amlorch_job_run amr\n"
+                + "WHERE 1=1 \n"
+                + "AND amr.START_DATE = '" + endOfDayFormatted + "'\n"
+                + "AND amr.STATUS in ('RUNNING', 'SUCCEEDED')\n"
+                + "AND amr.DOMAIN_CODE = 'SUSPICIOUS_ACTIVITY'\n"
+                + "AND amr.PROCESS_NAME = 'AML_ProcessingAndTagging'";
+        int attempts = 300;
+        String message = "";
+        boolean doesEntryExist = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
+                query, "START_DATE") != null;
+        while (!doesEntryExist && attempts > 0) {
+            utils.waitFor("1");
+            doesEntryExist = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
+                    query, "START_DATE") != null;
+            if (!doesEntryExist) {
+                message = "Waiting to find expected entry in amlorch_job_run. " + --attempts
+                        + " attempts left.";
+                logger.info(message);
+            }
+        }
+        String startDateColumnValue = databaseDataHandler.getFromQueryResultFirstValueOfColumn(
+                query, "START_DATE");
+        message = "I checked if the entry in amlorch_job_run exists for current ENDOFDAY using the query: \n"
+                + query + "\n";
+        if (attempts > 0) {
+            logger.info(message);
+        } else {
+            message += "\nThere is no expected entry in amlorch_job_run.\n";
+            logger.error(message);
+        }
+        assertWithMessage(message).that(startDateColumnValue != null).isTrue();
+    }
+
+    @When("I get and store START_DATE of last AML detection entry from amlorch_job_run DB table")
+    public void iGetLastDateOfEventTimestampFromSmbdDetectionDbTable() throws ParseException {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String query = "SELECT amr.START_DATE FROM amlorch_job_run amr\n"
+                + "WHERE 1=1 \n"
+                + "AND amr.STATUS in ('RUNNING', 'SUCCEEDED')\n"
+                + "AND amr.DOMAIN_CODE = 'SUSPICIOUS_ACTIVITY'\n"
+                + "AND amr.PROCESS_NAME = 'AML_ProcessingAndTagging'"
+                + "ORDER BY amr.CREATED_TIMESTAMP DESC\n"
+                + "FETCH FIRST 1 ROWS ONLY";
+        String startDate = databaseDataHandler.getFromQueryResultFirstValueOfColumn(query, "START_DATE");
+        logger.info("START_DATE of last AML detection entry: '" + startDate + "'\n -> obtained as result of the query:\n"
+                + query + "\n");
+        startDate = utils.getDateFormatted(startDate, "yyyy-MM-dd");
+        scenarioDataContainer.putValue("startDate", startDate);
+    }
+
+    @When("I update CURRENTDAY value in calendar_state DB table if the date is earlier than ENDOFDAY date")
+    public void iUpdateCurrentdayValueInCalendarStateDbTableIfTheDateIsEarlierThanEndofdayDate() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        String endOfDate = scenarioDataContainer.getValue("endofday");
+        String endOfDayFormatted = utils.getDateFromValueWithoutSeparators(endOfDate);
+        String currentDayFormatted = utils.getDateFromValueWithoutSeparators(scenarioDataContainer.getValue("CURRENTDAY"));
+        boolean isCurrentDayEarlierThanEndOfDay = utils.compareTwoStringDates(currentDayFormatted, "yyyy-MM-dd",
+                endOfDayFormatted, "yyyy-MM-dd") < 0;
+        if (isCurrentDayEarlierThanEndOfDay) {
+            databaseDataHandler.updateCurrentdayInDb(endOfDate);
+        }
     }
 
     @Then("I assert that data for generated Batch alert in DB is consistent with values below:")

@@ -28,6 +28,7 @@ public class ScenarioDataContainer {
     private List<Alert> alertList = new ArrayList<>();
     private List<Map<String, String>> listOfMaps = new ArrayList<>();
     private Map<String, Map<String, String>> mapOfMaps = new HashMap<>();
+    private Map<String, Map.Entry<String, String>> mapOfEntries = new HashMap<>();
 
     public void putValue(String key, String value) {
         Thread currentThread = Thread.currentThread();
@@ -63,8 +64,8 @@ public class ScenarioDataContainer {
         return listOfMaps;
     }
 
-    public void putMapOfMaps(String mapName, Map<String, Map<String, String>> mapOfMaps) {
-        mapsContainer.put(mapName, mapOfMaps);
+    public void putMap(String mapName, Map map) {
+        mapsContainer.put(mapName, map);
     }
 
     public Map<String, Map<String, String>> getMapOfMaps(String mapName) {

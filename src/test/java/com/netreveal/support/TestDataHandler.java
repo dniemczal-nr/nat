@@ -98,7 +98,12 @@ public class TestDataHandler {
                                 .getNodeValue(),
                         rowData[i]);
             }
-            mappedData.put(singleRowMappedData.get(entityType.getDefaultTestFileIdName()), singleRowMappedData);
+            String entityTypeIdName = entityType.getDefaultTestFileIdName();
+            if (entityTypeIdName != null) {
+                mappedData.put(singleRowMappedData.get(entityType.getDefaultTestFileIdName()), singleRowMappedData);
+            } else {
+                logger.error("EntityType Id Name CANNOT be null.");
+            }
         }
         return mappedData;
     }
@@ -150,7 +155,7 @@ public class TestDataHandler {
         int counter = 0;
         while (counter <= rowNo) {
             if (!iterator.hasNext()) {
-                logger.info("This is the end of the file - no more rows");
+                logger.info("There are no more rows in the file: '" + sourceFileName + "'");
                 return null;
             }
             Map.Entry<String, LinkedHashMap<String, String>> mappedDataEntry = iterator.next();
@@ -187,6 +192,41 @@ public class TestDataHandler {
             }
         }
         createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+    }
+
+    public void copyTestFileChangingColumnValuesToThoseInList(EntityType entityType, String sourceFileName,
+                                                              String outputFileName, String columnName,
+                                                              List<String> newValuesList) {
+        StringBuilder newFileContent = new StringBuilder();
+        int rowNo = 0;
+        LinkedHashMap<String, String> currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+        while (currentRowMap != null) {
+            newFileContent.append(getSingleRowFromTestFileWithChangedColumnValue(currentRowMap, columnName,
+                    newValuesList.get(rowNo)));
+            rowNo++;
+            currentRowMap = getRowFromTestFile(rowNo, entityType, sourceFileName);
+            if (currentRowMap != null) {
+                newFileContent.append("\n");
+            }
+        }
+        createNewFile(entityType.getDefaultTestFilesPath(), outputFileName, newFileContent.toString());
+    }
+
+    public List<String> createAndStoreRandomIdsLists(int numberOfIds, EntityType entityType) {
+        List<String> randomIdsList = new ArrayList<>();
+
+        while (numberOfIds > 0) {
+            randomIdsList.add(entityType.getRandomEntityTypeId());
+            numberOfIds--;
+        }
+        return randomIdsList;
+    }
+
+    public boolean doFilesHaveTheSameAmountOfNotEmptyRows(String file1LocalPath, String file2LocalPath) {
+        List<String> file1RowList = readLocalFileAndGetNotEmptyRows(file1LocalPath);
+        List<String> file2RowList = readLocalFileAndGetNotEmptyRows(file2LocalPath);
+
+        return file1RowList.size() == file2RowList.size();
     }
 
     public void copyTestFileReplacingCharsetInValueOfSpecifiedColumn(EntityType entityType, String sourceFileName,
@@ -247,7 +287,7 @@ public class TestDataHandler {
             System.out.println(fullInputPath + " RENAMED TO: " + fullOutputPath);
         }
     }
-    
+
     public void copyFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName;
         String fullOutputPath = entityType.getDefaultTestFilesPath() + "/" + newFileName;
@@ -268,11 +308,6 @@ public class TestDataHandler {
         } catch (IOException ex) {
             throw new RuntimeException(ex.getMessage());
         }
-    }
-
-    public String generateRandomCustomerId() {
-        int random = (int) (Math.random() * 1000000 + 1);
-        return "CUSTEST-" + random;
     }
 
     public String getNewTestFileName(EntityType entityType, String newDate) {
@@ -405,7 +440,7 @@ public class TestDataHandler {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        scenarioDataContainer.putMapOfMaps("rtMessagesDataFromFile", resultMap);
+        scenarioDataContainer.putMap("rtMessagesDataFromFile", resultMap);
         return resultMap;
     }
 

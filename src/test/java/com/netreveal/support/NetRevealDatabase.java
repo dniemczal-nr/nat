@@ -64,7 +64,7 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
                     ResultSet.CONCUR_UPDATABLE);
             resultSet = statement.executeQuery(query);
         } catch (Exception e) {
-            ErrHandler.handleErr(e);
+            e.printStackTrace();
         }
     }
 
@@ -78,7 +78,7 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
                 resultList.add(resultSet.getString(columnName));
             }
         } catch (Exception e) {
-            ErrHandler.handleErr(e);
+            e.printStackTrace();
         }
         return resultList;
     }

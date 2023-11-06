@@ -10,6 +10,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.text.ParseException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -61,39 +62,74 @@ public class TestFilesStepDefs {
 
     @When("I put new created EntityType {} test file into a waiting folder")
     public void iPutNewCreatedTestFileIntoWaitingFolder(EntityType entityType) throws SftpException {
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
         String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
-                utils.getVariable("newTestFileName")).getPath();
+                rememberedName).getPath();
         remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                 Config.getAcquisitionWaitingFolderOnBatchServerPath());
     }
 
-    @When("I copy file {string} and name it using orgUnit {string} and stored endofday date and remember it")
+    @When("I copy CUSTOMER file {string} and name it using orgUnit {string} and stored endofday date and remember it")
     public void iCopyFileAndNameItUsingOrgunitAndStoredEndofdayDateAndRememberIt(String fileName, String orgUnitCode) {
         String newFileName = fileName.replace("ORGCODE", orgUnitCode).replace("YYYYMMDD",
-                utils.getVariable("endofday"));
+                scenarioDataContainer.getValue("endofday"));
         testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
-        utils.putVariable("newTestFileName", newFileName);
+        scenarioDataContainer.putValue(EntityType.CUSTOMER.getGenericFileDescription(), newFileName);
     }
 
-    @When("I copy file {string}, name it using stored endofday date and remember it")
-    public void iCopyFileNameItUsingStoredEndofdayDateAndRememberIt(String fileName) {
-        String newFileName = fileName.replace("YYYYMMDD", utils.getVariable("endofday"));
-        testDataHandler.copyFile(EntityType.CUSTOMER, fileName, newFileName);
-        utils.putVariable("newTestFileName", newFileName);
+    @When("I copy file {string} with EntityType {}, name it using stored endofday date and remember it")
+    public void iCopyEntityTypeFileNameItUsingStoredEndofdayDateAndRememberIt(String fileName, EntityType entityType) {
+        String newFileName = fileName.replace("YYYYMMDD", scenarioDataContainer.getValue("endofday"));
+        testDataHandler.copyFile(entityType, fileName, newFileName);
+        scenarioDataContainer.putValue(entityType.getGenericFileDescription(), newFileName);
     }
 
-    @When("I change all RunTimestamp column values using stored endofday in remembered CUSTOMERS file")
-    public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedCustomersFile() {
-        String rememberedName = utils.getVariable("newTestFileName");
-        testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(EntityType.CUSTOMER, rememberedName,
-                rememberedName, "RunTimestamp", utils.getVariable("endofday")
+    @When("I change all RunTimestamp column values using stored endofday in remembered EntityType {} file")
+    public void iChangeAllRunTimestampColumnValuesUsingStoredEndofdayInRememberedEntityTypeFile(EntityType entityType) {
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
+        testDataHandler.copyTestFileChangingAllValuesInSpecifiedColumn(entityType, rememberedName,
+                rememberedName, "RunTimestamp", scenarioDataContainer.getValue("endofday")
                         + "111111");
+    }
+
+    @When("I change all {string} column values adding prefix {string} to them in remembered EntityType {} file")
+    public void iChangeAllColumnValuesAddingPrefixToThemInRememberedEntityTypeFile(String columnNameFromFileSpec,
+                                                                                   String prefix,
+                                                                                   EntityType entityType) {
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
+        testDataHandler.copyTestFileReplacingSubstringInValueOfSpecifiedColumn(entityType, rememberedName,
+                rememberedName, columnNameFromFileSpec, 0, 0, prefix);
+    }
+
+    @When("I create as many random {} IDs as rows in {} file {string} and store them as list with name {string}")
+    public void iCreateAsManyRandomIdentifiersAsRowsInFileAndStoreThem(EntityType entityTypeOfNewIds,
+                                                                       EntityType referenceFileType,
+                                                                       String fileName, String listName) {
+        String localPath = referenceFileType.getFileLocalPath(fileName);
+        int numberOfRowsInReferenceFile = testDataHandler.readLocalFileAndGetNotEmptyRows(localPath).size();
+        List<String> listOfRandomIds = testDataHandler.createAndStoreRandomIdsLists(numberOfRowsInReferenceFile,
+                entityTypeOfNewIds);
+        scenarioDataContainer.putList(listName, listOfRandomIds);
+    }
+
+    @When("I change all {string} column values to those in remembered list in remembered EntityType {} file")
+    public void iChangeAllColumnValuesToThoseInRememberedEntityTypeFile(
+            String columnNameFromFileSpec, EntityType entityType) {
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
+        List<String> rememberedList = scenarioDataContainer.getList("rememberedList");
+        testDataHandler.copyTestFileChangingColumnValuesToThoseInList(entityType, rememberedName, rememberedName,
+                columnNameFromFileSpec, rememberedList);
+    }
+
+    @When("I set remembered list to {string}")
+    public void iSetRememberedListTo(String listName) {
+        scenarioDataContainer.putList("rememberedList", scenarioDataContainer.getList(listName));
     }
 
     @When("I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process")
     public void iChangeSubjectIdsValuesInRememberedCustomersFileIfWereAlreadyEnteredByBatchProcess()
             throws Exception {
-        String rememberedName = utils.getVariable("newTestFileName");
+        String rememberedName = scenarioDataContainer.getValue(EntityType.CUSTOMER.getGenericFileDescription());
         testDataHandler.changeSubjectsIdsInCustomerFileIfWereAlreadyUsed(rememberedName,
                 "subjectsIdsAlreadyEnteredByBatch.txt");
     }
@@ -101,10 +137,10 @@ public class TestFilesStepDefs {
     @When("I save used SubjectIds from remembered CUSTOMERS file "
             + "to remember them until next QA environment cleaning rebuild")
     public void iSaveUsedSubjectsIdsFromRememberedCustomersFileToRememberThemUntilNextQaEnvironmentCleaningRebuild() {
-        String rememberedFileName = utils.getVariable("newTestFileName");
+        String rememberedName = scenarioDataContainer.getValue(EntityType.CUSTOMER.getGenericFileDescription());
         String content = "";
         if (scenarioDataContainer.getValue("customersFilePutWithSuccess").equals("true")) {
-            List<String> subjectsIdsList = testDataHandler.getListOfCustomersIdsFromCustomerFile(rememberedFileName);
+            List<String> subjectsIdsList = testDataHandler.getListOfCustomersIdsFromCustomerFile(rememberedName);
             content = utils.getListAsSingleMultilineValue(subjectsIdsList);
         }
         testDataHandler.mergeExistingFileWithNewContent(Config.getCustomerTestFilesPath(),
@@ -126,11 +162,12 @@ public class TestFilesStepDefs {
     @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
     public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType)
             throws SftpException {
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
         if (!remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
-                utils.getVariable("newTestFileName"), 1)) {
+                rememberedName, 1)) {
 
             String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
-                    utils.getVariable("newTestFileName")).getPath();
+                    rememberedName).getPath();
             remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
                     Config.getAcquisitionWaitingFolderOnBatchServerPath());
             String today = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
@@ -156,21 +193,22 @@ public class TestFilesStepDefs {
                 fileName, seconds);
     }
 
-    @When("I add {string} suffix to file with remembered name in Done folder if exists")
-    public void iAddSuffixToFileWithRememberedNameInDoneFolderIfExists(String suffix) {
+    @When("I add {string} suffix to EntityType {} file with remembered name in Done folder if exists")
+    public void iAddSuffixToEntityTypeFileWithRememberedNameInDoneFolderIfExists(String suffix, EntityType entityType) {
         String doneFolderPath = Config.getAcquisitionDoneFolderOnBatchServerPath();
-
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
         if (remoteServerOperations.waitForFileInRemoteDirectory(doneFolderPath,
-                utils.getVariable("newTestFileName"), 1)) {
-            remoteServerOperations.renameFileInRemoteDirectory(doneFolderPath, utils.getVariable("newTestFileName"),
-                    utils.getVariable("newTestFileName") + utils.getTextWithUniqueTimestamp(suffix));
+                rememberedName, 1)) {
+            remoteServerOperations.renameFileInRemoteDirectory(doneFolderPath, rememberedName,
+                    rememberedName + utils.getTextWithUniqueTimestamp(suffix));
         }
     }
 
-    @When("I wait {int} seconds for new created test file in Acquisition Done folder")
-    public void iWaitSecondsForNewCreatedTestFileInAcquisitionDoneFolder(int seconds) {
+    @When("I wait {int} seconds for new created EntityType {} test file in Acquisition Done folder")
+    public void iWaitSecondsForNewCreatedEntityTypeTestFileInAcquisitionDoneFolder(int seconds, EntityType entityType) {
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
         remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
-                utils.getVariable("newTestFileName"), seconds);
+                rememberedName, seconds);
     }
 
     @When("I remove test file {string} from Acquisition Done folder if exists")
@@ -182,13 +220,14 @@ public class TestFilesStepDefs {
         }
     }
 
-    @When("I remove file with the same name as the newly created one from Acquisition Done folder if exists")
-    public void iRemoveFileWithTheSameNameAsTheNewlyCreatedOneFromAcquisitionDoneFolderIfExists() {
-        String fileName = utils.getVariable("newTestFileName");
+    @When("I remove EntityType {} file with the same name as the newly created one from Acquisition Done folder if exists")
+    public void iRemoveEntityTypeFileWithTheSameNameAsTheNewlyCreatedOneFromAcquisitionDoneFolderIfExists(
+            EntityType entityType) {
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
         if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
-                fileName, 1)) {
+                rememberedName, 1)) {
             remoteServerOperations.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
-                    fileName);
+                    rememberedName);
         }
     }
 
@@ -202,21 +241,22 @@ public class TestFilesStepDefs {
     @When("I get & store {string} column value from row {string} from new created test file with EntityType {}")
     public void iGetAndStoreColumnValueFromNewCreatedTestFileWithEntityType(String columnName, String rowId,
                                                                             EntityType entityType) {
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
         utils.putVariable(columnName, testDataHandler.getColumnValueFromRowOfTestFile(entityType,
-                utils.getVariable("newTestFileName"), columnName, rowId));
+                rememberedName, columnName, rowId));
     }
 
     @When("I create EntityType {} random test file with date on CURRENTDAY and store its name")
     public void iCreateEntityTypeRandomTestFileWithDateOnCurrentDayAndStoreItsName(EntityType entityType) {
         String outputFileName = testDataHandler.getNewTestFileName(entityType, utils.getVariable("CURRENTDAY"));
-        utils.putVariable("newTestFileName", outputFileName);
+        scenarioDataContainer.putValue(entityType.getGenericFileDescription(), outputFileName);
         testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType,
                 entityType.getDefaultTestFileName(),
-                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
-                        .generateRandomCustomerId(), "");
+                outputFileName, entityType.getDefaultTestFileIdName(),
+                entityType.getRandomEntityTypeId(), "");
         testDataHandler.copyTestFileChangingColumnValueInSpecifiedRow(entityType, outputFileName,
-                outputFileName, EntityType.CUSTOMER.getDefaultTestFileIdName(), testDataHandler
-                        .generateRandomCustomerId(), "");
+                outputFileName, entityType.getDefaultTestFileIdName(),
+                entityType.getRandomEntityTypeId(), "");
     }
 
     @When("I search for an Alert related with stored {string} value in {int} attempts")
@@ -260,27 +300,52 @@ public class TestFilesStepDefs {
         alertDetailsManualPage.isCorrectStatusPresent(status);
     }
 
-    @When("I check & store CURRENTDAY date in NetReveal DB")
-    public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
-        netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
-        String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
-        System.out.println("CURRENTDAY: " + currentDay);
-        utils.putVariable("CURRENTDAY", currentDay);
-    }
-
-    @When("I put new date in endofday file on BATCH server")
-    public void iPutNewDateInEndofdayFileOnBatchServer() throws SftpException {
+    @When("I put remembered CURRENTDAY in endofday file on BATCH server")
+    public void iPutRememberedCurrentdayInEndofdayFileOnBatchServer() throws SftpException {
         String filePath = Config.getTestDataAcquisitionFolderPath();
-        testDataHandler.createNewFile(filePath, "endofday.txt", utils.getVariable("CURRENTDAY"));
+        testDataHandler.createNewFile(filePath, "endofday.txt",
+                scenarioDataContainer.getValue("CURRENTDAY"));
         remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
+    }
+
+    @When("I set date {string} in endofday file on BATCH server")
+    public void iSetNewDateInEndofdayFileOnBatchServer(String newDate) throws SftpException {
+        String filePath = Config.getTestDataAcquisitionFolderPath();
+        testDataHandler.createNewFile(filePath, "endofday.txt", newDate);
+        remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
+    }
+
+    @When("I set date to 'remembered date + {int} days' in endofday file on BATCH server and remember new ENDOFDAY")
+    public void iSetRememberedDateInEndofdayFileOnBatchServerAsRe(int days) throws SftpException, ParseException {
+        String filePath = Config.getTestDataAcquisitionFolderPath();
+        String rememberedDate = scenarioDataContainer.getValue("rememberedDate");
+        String increasedDate = utils.getDateWithDaysChanged(rememberedDate, "yyyy-MM-dd", days);
+        increasedDate = increasedDate.replace("-", "");
+        testDataHandler.createNewFile(filePath, "endofday.txt", increasedDate);
+        remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
+        scenarioDataContainer.putValue("endofday", increasedDate);
+    }
+
+    @When("I set remembered date to {string}")
+    public void iSetRememberedDateTo(String rememberedDateName) {
+        scenarioDataContainer.putValue("rememberedDate", scenarioDataContainer.getValue(rememberedDateName));
     }
 
     @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")
     public void iReadAndStoreDateFromEndofdayFileFromBatchServerForOrgUnitCode(String orgUnitCode) {
         String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
                 Config.getAcquisitionFolderOnBatchServerPath());
-        utils.putVariable("endofday", endOfday);
+        scenarioDataContainer.putValue("endofday", endOfday);
+    }
+
+    @When("I read and store date from endofday file from BATCH server")
+    public void iReadDateFromEndofdayFileOnBatchServer() {
+        String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + ".txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
+        scenarioDataContainer.putValue("endofday", endOfday);
     }
 
     @When("I get and store RT messages data from file {string}")
@@ -294,7 +359,7 @@ public class TestFilesStepDefs {
         TestDataHandler testDataHandler = TestDataHandler.getInstance();
         Map<String, Map<String, String>> fileData = testDataHandler.readTestFileWithFirstRowAsHeader(
                 Config.getCustomerTestFilesPath(), fileName, ",", "subject_id");
-        scenarioDataContainer.putMapOfMaps("batchwatchFileData", fileData);
+        scenarioDataContainer.putMap("batchwatchFileData", fileData);
     }
 
     @When("I get and store as list rows of {string} file from local {string} test files directory")
@@ -305,9 +370,20 @@ public class TestFilesStepDefs {
         scenarioDataContainer.putList("rememberedList", contentList);
     }
 
+    @Given("I assert that file {string} with EntityType {} has as many not empty rows as file {string} "
+            + "with EntityType {}")
+    public void iAssertThatFileWithEntityTypeHasTheSameAmountOfNotEmptyRowsAsFileWithEntityType(
+            String fileName1, EntityType entityType1, String fileName2, EntityType entityType2) {
+        String path1 = entityType1.getFileLocalPath(fileName1);
+        String path2 = entityType2.getFileLocalPath(fileName2);
+        assertWithMessage("Files do not have equal number of rows.")
+                .that(testDataHandler.doFilesHaveTheSameAmountOfNotEmptyRows(path1, path2)).isTrue();
+    }
+
     @Then("I remove new created EntityType {} test file")
     public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
-        testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("newTestFileName"));
+        String rememberedName = scenarioDataContainer.getValue(entityType.getGenericFileDescription());
+        testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, rememberedName);
     }
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent from "

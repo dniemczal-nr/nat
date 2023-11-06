@@ -242,7 +242,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "JOIN alert_header AH on AR.alert_key=AH.alert_key\n"
                 + "where AH.subject_id in (" + inCondition + ")\n"
                 + "and source_system = 'WLM BATCH'\n"
-                + "and date(ww_creation_timestamp) >= '" + alertsGenerationDate + "'";
+                + "and to_char(ww_creation_timestamp, 'YYYY-MM-DD HH24:MI:SS') >= '" + alertsGenerationDate + "'";
         netRevealDatabase.loadQueryResultSet(query);
         scenarioDataContainer.putValue("justUsedSqlQuery", query);
 
@@ -305,5 +305,22 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "      )\n"
                 + "limit 1; ");
         return netRevealDatabase.getSingleColumnValuesFromResultSet("SANC_FLAG").get(0).equals("Y");
+    }
+
+    public String getFromQueryResultFirstValueOfColumn(String query, String columnName) {
+        netRevealDatabase.loadQueryResultSet(query);
+        ArrayList<String> resultList = netRevealDatabase.getSingleColumnValuesFromResultSet(columnName);
+        if (resultList.size() == 0) {
+            return null;
+        } else {
+            return netRevealDatabase.getSingleColumnValuesFromResultSet(columnName).get(0);
+        }
+    }
+
+    public void updateCurrentdayInDb(String newCurrentday) {
+        String query = "UPDATE CALENDAR_STATE SET currentday = '" + newCurrentday + "'\n"
+                + "WHERE ROWNUM = 1";
+        netRevealDatabase.loadQueryResultSet(query);
+        logger.info("CURRENTDAY updated in DB to '" + newCurrentday + "'");
     }
 }

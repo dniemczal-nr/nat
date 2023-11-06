@@ -1,9 +1,6 @@
 package com.netreveal.glue;
 
-import com.netreveal.support.ScenarioDataContainer;
-import com.netreveal.support.SvnClient;
-import com.netreveal.support.TestDataHandler;
-import com.netreveal.support.Utils;
+import com.netreveal.support.*;
 import com.util.Config;
 import io.cucumber.java.en.When;
 
@@ -82,7 +79,7 @@ public class SvnStepDefs {
 
     @When("I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder")
     public void iPutRememberedCustomersFileToSvnAutomationTestWorkspaceFolder() {
-        String fileName = utils.getVariable("newTestFileName");
+        String fileName = scenarioDataContainer.getValue(EntityType.CUSTOMER.getGenericFileDescription());
         String sourcePath = Config.getCustomerTestFilesPath();
         svnClient.putFileOnSvnRepositoryReplacingIfExists(Config.getSvnAutomationTestsWorkspaceDirectory(), fileName,
                 sourcePath, "File put by AutoTestFramework");
@@ -90,7 +87,7 @@ public class SvnStepDefs {
 
     @When("I delete remembered CUSTOMERS file from SVN automationTestsWorkspace folder")
     public void iDeleteRememberedCustomersFileFromSvnAutomationTestWorkspaceFolder() {
-        String fileName = utils.getVariable("newTestFileName");
+        String fileName = scenarioDataContainer.getValue(EntityType.CUSTOMER.getGenericFileDescription());
         svnClient.deleteFileFromSvnRepository(Config.getSvnAutomationTestsWorkspaceDirectory(), fileName,
                 "Deleted by AutoTestFramework");
     }
