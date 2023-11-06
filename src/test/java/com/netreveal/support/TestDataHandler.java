@@ -992,7 +992,7 @@ public class TestDataHandler {
 
     public LinkedHashMap<String, String> verifyDbDataOfAllGeneratedBatchwatchAlerts() throws Exception {
         StringBuilder message = new StringBuilder("===== VERIFICATION OF DB DATA FOR BATCHWATCH ALERTS GENERATED ON "
-                + readLocalFile(Config.getCustomerTestFilesPath() + File.separator
+                + readLocalFile(Config.getBatchwatchCustomerTestFilesPath() + File.separator
                 + "lastBatchwatchCustomersPutDate.txt"));
         message = new StringBuilder(message.toString().replace("\n", "") + " =====" + "\n");
         message.append("The conditions we want to meet for each alert: \n"
