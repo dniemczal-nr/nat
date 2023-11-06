@@ -73,20 +73,19 @@ Feature: [BASE][P2] Customer Details Screen
     And I logout from application
 
   @DNBPLATMIG-2689
-  Scenario: [AC S2][DNBPLATMIG-2689] Changes to default view in screens (Alert details screen, Summary page, CDD risk history screen, Risk Score Analysis view)
+    # Requirements changed by DNBPLATMIG-4828
+  Scenario Outline: [AC S2][DNBPLATMIG-2689] Changes to default view in screens (Alert details screen, Summary page, CDD risk history screen, Risk Score Analysis view) - Alert validation
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "CDD Alerts"
-    And I enter value: "Hanna GRONKIEWICZ WALTZ" to filter field: "Customer Name"
+    And I enter value: "<custName>" to filter field: "Customer Name"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     Then I see value: "System" in field: "cell_CDD_RiskSource" in row: "1" in section name: "CDD Score History"
     And I see value: "200" in field: "cell_DNB_CRR_WeightedScore" in section name: "Score Contributions"
-    When I go to Customer with id: "2102115100_TEST_050"
-    And I click on tab with label: "CDD Risk"
-    Then I see value: "200" in field: "cell_DNB_CDD_InitialPillarScore" in the table
-    And I see value: "SC011 Manually Increased AML risk identified" in field: "cell_CDD_ContributionCheckName" in the table
-    And I see value: "0" in field: "cell_CDD_ContributionScore_1" in the table
-    And I see value: "233.25" in field: "cell_CDD_RiskScore" in the table
     And I logout from application
+
+    Examples:
+      | custName                |
+      | Hanna GRONKIEWICZ WALTZ |
 
   @DNBPLATMIG-3239
   Scenario Outline: [AC S3][DNBPLATMIG-3239] Filtering option “Value (>0)” in Transactions-tab is not working as expected.

@@ -180,22 +180,22 @@ Feature: [BAU][P2] Case Altinn
     Then I see case status: "Altinn Review"
     When I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
     Then I see following values in field
-      | VALUE                         | FIELD NAME      |
-      | Korrupsjon                    | IREASON_STRAFF  |
-      | CEO/BEC Fraud                 | IREASON_MODUS   |
-      | Digitalvaluta Kryptovaluta    | IREASON_PRODUKT |
-      | Kontaktet annet finansforetak | IREASON_TILTAK  |
+      | VALUE                         | FIELD NAME                                         |
+      | Korrupsjon                    | pairRight fieldspan_DNB_Altinn_Straffebestemmelser |
+      | CEO/BEC Fraud                 | pairRight fieldspan_DNB_Altinn_Modus               |
+      | Digitalvaluta Kryptovaluta    | pairRight fieldspan_DNB_Altinn_Produkt             |
+      | Kontaktet annet finansforetak | pairRight fieldspan_DNB_Altinn_Tiltak              |
     When I click Key Action button with label: "Return for Update"
     And I click button with label: "Save"
     And I click Key Action button with label: "Create Altinn Report"
     And I click button with label: "Save"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Reporting Institution"
     Then I see following values in field
-      | VALUE                         | FIELD NAME      |
-      | Korrupsjon                    | IREASON_STRAFF  |
-      | CEO/BEC Fraud                 | IREASON_MODUS   |
-      | Digitalvaluta Kryptovaluta    | IREASON_PRODUKT |
-      | Kontaktet annet finansforetak | IREASON_TILTAK  |
+      | VALUE                         | FIELD NAME                                         |
+      | Korrupsjon                    | pairRight fieldspan_DNB_Altinn_Straffebestemmelser |
+      | CEO/BEC Fraud                 | pairRight fieldspan_DNB_Altinn_Modus               |
+      | Digitalvaluta Kryptovaluta    | pairRight fieldspan_DNB_Altinn_Produkt             |
+      | Kontaktet annet finansforetak | pairRight fieldspan_DNB_Altinn_Tiltak              |
     And I logout from application
 
   @DNBES-289

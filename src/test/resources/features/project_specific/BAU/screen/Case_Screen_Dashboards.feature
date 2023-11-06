@@ -24,16 +24,25 @@ Feature: [BAU][P2] Case Dashboard
 
   @DNBES-16
     @DNBES-224
-  Scenario Outline: [DNBES-16][DNBES-224] Extended date range on case dashboard
+  Scenario Outline: [DNBES-16][DNBES-224] Extended date range on case dashboard - creating and validating case
     When I create new Case with narrativeCase: "test", type: "AML - Suspicious Activity", organizationUnit: "Other"
     And I click button with label: "Change Reported By"
     And I enter value: "<branchID>" to text field: "DNB_REPORTING_BRANCH"
     And I click button with label: "Save"
     Then I see following values in field
-      | VALUE        | FIELD NAME                                                     |
-      | <branchID>   | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID            |
-      | <branchName> | pairRight pairRight fieldspan_DNB_AML_Case_ReportingBranchName |
-      | Internal     | pairRight fieldspan_DNB_AML_Case_ReportingExternalInst         |
+      | VALUE        | FIELD NAME                                             |
+      | <branchID>   | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID    |
+      | <branchName> | pairRight fieldspan_DNB_AML_Case_ReportingBranchName   |
+      | Internal     | pairRight fieldspan_DNB_AML_Case_ReportingExternalInst |
+    And I logout from application
+
+    Examples:
+      | branchID | branchName  |
+      | 000018   | BRANCH 0018 |
+
+  @DNBES-16
+    @DNBES-224
+  Scenario Outline: [DNBES-16][DNBES-224] Extended date range on case dashboard - Cases Dashboard Page
     When I select menu option: "Dashboards->Cases dashboards->Cases Dashboard" to call screen
     And I select current date to
     And I select value: "OTHR Other" from tokenized list with name: "CasesDashboardOrgunitId"
@@ -45,8 +54,8 @@ Feature: [BAU][P2] Case Dashboard
       | <branchID> | DNB_REPORTING_BRANCH_ID     | 1          | List View    |
 
     Examples:
-      | branchID | branchName  |
-      | 000018   | BRANCH 0018 |
+      | branchID |
+      | 000018   |
 
   @DNBES-190
   Scenario: [DNBES-190] Search functionality on Altinn Accepted Timestamp in case dashboard

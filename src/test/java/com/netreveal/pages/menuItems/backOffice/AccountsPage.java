@@ -99,6 +99,13 @@ public class AccountsPage extends CommonNetRevealPage<AccountsPage> {
         scenarioDataContainer.putValue(variable, accountNo);
     }
 
+    public void getAccountFromSearchAccountsPageWithoutSelectOptionAsVariable(int row, String variable) {
+        String xpath = String.format("(//td[contains(@class,'ACCOUNT_SOURCE_REF_ID')]/a)[%d]", row);
+        WebElement account = driver.findElement(By.xpath(xpath));
+        waits.waitForElementVisibility(account);
+        scenarioDataContainer.putValue(variable, account.getText());
+    }
+
     public void chooseFirstAccountCheckbox() {
         waits.waitForElementToBeClickable(firstCheckboxButton);
         firstCheckboxButton.click();
