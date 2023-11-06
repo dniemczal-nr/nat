@@ -98,7 +98,12 @@ public class TestDataHandler {
                                 .getNodeValue(),
                         rowData[i]);
             }
-            mappedData.put(singleRowMappedData.get(entityType.getDefaultTestFileIdName()), singleRowMappedData);
+            String entityTypeIdName = entityType.getDefaultTestFileIdName();
+            if (entityTypeIdName != null) {
+                mappedData.put(singleRowMappedData.get(entityType.getDefaultTestFileIdName()), singleRowMappedData);
+            } else {
+                logger.error("EntityType Id Name CANNOT be null");
+            }
         }
         return mappedData;
     }
@@ -150,7 +155,7 @@ public class TestDataHandler {
         int counter = 0;
         while (counter <= rowNo) {
             if (!iterator.hasNext()) {
-                logger.info("This is the end of the file - no more rows");
+                logger.info("There is no more rows in the file: '" + sourceFileName + "'");
                 return null;
             }
             Map.Entry<String, LinkedHashMap<String, String>> mappedDataEntry = iterator.next();
@@ -419,7 +424,7 @@ public class TestDataHandler {
     }
 
     public boolean isApiResponseOfProcessedRtMessagesAsExpected(Map<String, Map<String, String>> expectedResult,
-                                                                     Map<String, Map<String, String>> realResult) {
+                                                                Map<String, Map<String, String>> realResult) {
         boolean finalResult = true;
         String message = "";
         StringBuilder finalMessage = new StringBuilder();
@@ -739,6 +744,32 @@ public class TestDataHandler {
         return resultList;
     }
 
+    public List<String> doesAllMatchDataContainExpectedValuesFromCustomerBatchwatchFile(
+            String allMatchData,
+            Map<String, String> mappedRowFromFile,
+            String subjectId) {
+        List<String> extractedFieldsNames = extractWatchlistFieldNamesFromSubjectId(subjectId);
+        List<String> resultList = new ArrayList<>();
+        StringBuilder finalMessage = new StringBuilder();
+        String result = "true";
+        for (String watchlistFieldName : extractedFieldsNames) {
+            String fileColumnName = watchlistFieldName;
+            String valueFromFile = mappedRowFromFile.get(fileColumnName);
+            String valueInAllMatchDataFormat = watchlistFieldName + " = <cm>" + valueFromFile + "</cm>";
+            if (!allMatchData.contains(valueInAllMatchDataFormat)) {
+                finalMessage.append(" >>> '").append(watchlistFieldName).append(" - BAD value in 'All match data'.")
+                        .append(" The value from CUSTOMERS BATCHWATCH file is: '")
+                        .append(valueFromFile).append("'\n");
+                result = "false";
+            } else {
+                finalMessage.append(" >>> '").append(watchlistFieldName).append("' IS CORRECT.\n");
+            }
+        }
+        resultList.add(result);
+        resultList.add(finalMessage.toString());
+        return resultList;
+    }
+
     public List<String> doesAllMatchDataContainExpectedValuesFromRtMessagesFile(String allMatchData,
                                                                                 Map<String, String> rowXmlData,
                                                                                 String subjectId) {
@@ -961,8 +992,8 @@ public class TestDataHandler {
 
     public LinkedHashMap<String, String> verifyDbDataOfAllGeneratedBatchwatchAlerts() throws Exception {
         StringBuilder message = new StringBuilder("===== VERIFICATION OF DB DATA FOR BATCHWATCH ALERTS GENERATED ON "
-                + readLocalFile(Config.getCustomerTestFilesPath() + File.separator
-                + "lastCustomersPutDate.txt"));
+                + readLocalFile(Config.getBatchwatchCustomerTestFilesPath() + File.separator
+                + "lastBatchwatchCustomersPutDate.txt"));
         message = new StringBuilder(message.toString().replace("\n", "") + " =====" + "\n");
         message.append("The conditions we want to meet for each alert: \n"
                 + "  1. 'All match data' contains every check field embedded in subjectID and it has the same value"
@@ -1050,8 +1081,9 @@ public class TestDataHandler {
                         while (iterator.hasNext()) {
                             Alert nextAlert = iterator.next();
                             List<String> resultOfAllMatchDataCheck
-                                    = doesAllMatchDataContainExpectedValuesFromCustomerFile(nextAlert.getAllMatchData(),
-                                    fileDataWithColumnNames.get(currentSubjectId), currentSubjectId);
+                                    = doesAllMatchDataContainExpectedValuesFromCustomerBatchwatchFile(
+                                    nextAlert.getAllMatchData(), fileDataWithColumnNames.get(currentSubjectId),
+                                    currentSubjectId);
                             boolean allMatchDataResult = Boolean.parseBoolean(resultOfAllMatchDataCheck.get(0));
                             messageFromAllMatchDataCheck = resultOfAllMatchDataCheck.get(1);
                             if (!allMatchDataResult) {
@@ -1096,8 +1128,8 @@ public class TestDataHandler {
                         if (!areValuesInAllMatchDataSameAsInFile) {
                             logErrorAndBuildFinalMessage(new StringBuilder("  >>> BAD NEWS >>> Any BATCHWATCH alert"
                                             + " associated with the subjectID has not 'All match data' values "
-                                            + "as in CUSTOMERS file. \n- Message from 'All match data' check: \n"
-                                            + messageFromAllMatchDataCheck + "\n"
+                                            + "as in CUSTOMERS BATCHWATCH file. \n- Message from 'All match data' "
+                                            + "check: \n" + messageFromAllMatchDataCheck + "\n"
                                             + "- Found 'All match data' entries:\n"),
                                     currentAllMatchDataList, finalMessage);
                             verificationResult = false;
@@ -1584,6 +1616,42 @@ public class TestDataHandler {
         }
     }
 
+    public void writeToConsoleZurichGroupsNames() {
+        String[] list = {"DK_S_ZHA",
+                "DK_S_ZHD",
+                "DK_S_ZHC",
+                "DK_S_PRE",
+                "FI_S_ZHA",
+                "FI_S_ZHD",
+                "FI_S_ZHC",
+                "FI_S_PRE",
+                "FI_P_ZHA",
+                "FI_P_ZHD",
+                "FI_P_ZHC",
+                "NO_S_ZHA",
+                "NO_S_ZHD",
+                "NO_S_ZHC",
+                "NO_S_PRE",
+                "NO_P_ZHA",
+                "NO_P_ZHD",
+                "NO_P_ZHC",
+                "SGP_CLAIMS",
+                "SGP_POLICY",
+                "SE_S_ZHA",
+                "SE_S_ZHD",
+                "SE_S_ZHC",
+                "SE_S_PRE"};
+
+        for (String name : list) {
+            System.out.println(name + "_CMPLNC_PRD");
+            System.out.println(name + "_CMPLNC_STG");
+            System.out.println(name + "_CMPLNC_UAT");
+            System.out.println(name + "_INVSTGTR_PRD");
+            System.out.println(name + "_INVSTGTR_STG");
+            System.out.println(name + "_INVSTGTR_UAT");
+        }
+    }
+
     public Map<String, Map<String, String>> readTestFileWithFirstRowAsHeader(String localPath, String fileName,
                                                                              String separator, String fileRowIdName) {
         String fullPath = localPath + File.separator + fileName;
@@ -1619,8 +1687,8 @@ public class TestDataHandler {
                 resultMap.put(columnNameList.get(v), valuesArray[v]);
             }
         } else {
-            throw new RuntimeException("The size of the passed list of column names is different from the "
-                    + "passed number of values");
+            throw new RuntimeException(" Current subjectId: " + valuesArray[0] + " -> The size of the passed list of "
+                    + "column names is different from the passed number of values.");
         }
         return resultMap;
     }

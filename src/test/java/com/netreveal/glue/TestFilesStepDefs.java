@@ -172,6 +172,11 @@ public class TestFilesStepDefs {
                 utils.getVariable("newTestFileName"), seconds);
     }
 
+    @When("^I write Zurich groups names")
+    public void iWriteZurichGroupNames() {
+        testDataHandler.writeToConsoleZurichGroupsNames();
+    }
+
     @When("I remove test file {string} from Acquisition Done folder if exists")
     public void iRemoveTestFileFromAcquisitionDoneFolderIfExists(String fileName) {
         if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
@@ -262,7 +267,7 @@ public class TestFilesStepDefs {
     @When("I check & store CURRENTDAY date in NetReveal DB")
 
     public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
-        netRevealDatabase.loadQueryResultSet("select CURRENTDAY from calendar_state");
+        netRevealDatabase.loadSingleQueryResultSet("select CURRENTDAY from calendar_state");
         String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
         System.out.println("CURRENTDAY: " + currentDay);
         utils.putVariable("CURRENTDAY", currentDay);

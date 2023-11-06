@@ -43,12 +43,27 @@ public class NetRevealDatabase extends CommonNetRevealPage<NetRevealDatabase> {
                 Config.getDBPassword());
     }
 
-    public void loadQueryResultSet(String query) {
+    public void loadSingleQueryResultSet(String query) {
         try {
             Connection connection = getConnection();
             Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
                     ResultSet.CONCUR_UPDATABLE);
             resultSet = statement.executeQuery(query);
+            connection.close();
+        } catch (Exception e) {
+            ErrHandler.handleErr(e);
+        }
+    }
+
+    public void executeQueriesAndLoadLastResultSet(String queriesSeparatedWithSemicolon) {
+        try {
+            Connection connection = getConnection();
+            Statement statement = connection.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,
+                    ResultSet.CONCUR_UPDATABLE);
+            String[] queries = queriesSeparatedWithSemicolon.split(";");
+            for (String query : queries) {
+                resultSet = statement.execute(query) ? statement.getResultSet() : null;
+            }
             connection.close();
         } catch (Exception e) {
             ErrHandler.handleErr(e);

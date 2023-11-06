@@ -19,6 +19,7 @@ import org.w3c.dom.NodeList;
 import java.io.*;
 import java.nio.file.Path;
 import java.sql.Timestamp;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.*;
@@ -103,6 +104,42 @@ public class Utils extends BasePage<Utils> {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         Calendar c = Calendar.getInstance();
         return simpleDateFormat.format(c.getTime());
+    }
+
+    public String getDateFormatted(String date, String pattern) throws ParseException {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+        Date dateToWorkOn = simpleDateFormat.parse(date);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(dateToWorkOn);
+        return simpleDateFormat.format(calendar.getTime());
+    }
+
+    public String getDateWithDaysChanged(String date, String pattern, int days) throws ParseException {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+        Date dateToWorkOn = simpleDateFormat.parse(date);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(dateToWorkOn);
+        calendar.add(Calendar.DAY_OF_YEAR, days);
+        return simpleDateFormat.format(calendar.getTime());
+    }
+
+    public String getDateWithHoursChanged(String date, String pattern, int hours) throws ParseException {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+        Date dateToWorkOn = simpleDateFormat.parse(date);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(dateToWorkOn);
+        calendar.add(Calendar.HOUR_OF_DAY, hours);
+        return simpleDateFormat.format(calendar.getTime());
+    }
+
+    public int compareTwoStringDates(String date1, String patternOfDate1, String date2, String patternOfDate2) {
+        try {
+            Date dateToCompare1 = new SimpleDateFormat(patternOfDate1).parse(date1);
+            Date dateToCompare2 = new SimpleDateFormat(patternOfDate2).parse(date2);
+            return dateToCompare1.compareTo(dateToCompare2);
+        } catch (ParseException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void goToMainMenuSection() throws InterruptedException {
