@@ -13,7 +13,6 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
     Given I open NetReveal Environment
 
 @BHFS-4024
-  @WIP
   Scenario Outline: Check if KYC Alert Screen accessible and is properly propagated
     When I log into NetReveal as "<user>"
     And I am on Main Menu
