@@ -9,6 +9,7 @@ Feature: [CDD][P1][DNBPLATMIG-5056] Screen - Display unweighted risk score (Init
     Given I open environment
 
   @DNBPLATMIG-5056_1
+    @DNBPLATMIG-1993
   Scenario Outline: CDD Risk tab
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with id: "<custID>"
@@ -32,6 +33,7 @@ Feature: [CDD][P1][DNBPLATMIG-5056] Screen - Display unweighted risk score (Init
       | DNNO5015016 | Other        |
 
   @DNBPLATMIG-5056_2
+    @DNBPLATMIG-1993
   Scenario Outline: Alerts tab
     When I log into application by login: "admin" and password: "password"
     And I go to any Alert with type: "CDD - Customer Acceptance" and with main customer name: "<custName>"

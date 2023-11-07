@@ -141,50 +141,33 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
       | 999999 | Right |
 
   @DNBPLATMIG-1306
-  @DNBPLATMIG-3125
-  Scenario: [AC S1][DNBPLATMIG-1306][DNBPLATMIG-3125] Check Pillar / Overrides risk score
-    When I go to Customer with id: "02096044844_TEST_67"
+    @DNBPLATMIG-3125
+    @DNBPLATMIG-1715
+    @DNBPLATMIG-2263
+    @DNBPLATMIG-1664
+    @DNBPLATMIG-2664
+    @DNBPLATMIG-1710
+    @DNBPLATMIG-1709
+    @DNBPLATMIG-1659
+    @DNBPLATMIG-1712
+    # Requirements changed by DNBPLATMIG-4828
+  Scenario Outline: [AC S1][DNBPLATMIG-1306][DNBPLATMIG-3125][DNBPLATMIG-1715] Check Pillar / Overrides risk score
+    When I go to Customer with id: "<custID>"
     And I click element with label: "CDD Risk"
-    When I run test for following jira stories: "DNBPLATMIG-1993"
-    And I store numeric value from tab with part of the label: "Score Contributions"
-    And I see value: "[Score Contributions]" in text field: "FINAL_RISK_SCORE"
-    And I clear step specific jiras
-    When I run test for following jira stories: "DNBPLATMIG-1715"
-    And I see field with label: "Overrides activated" in section: "Score Contributions"
+    Then I see field with label: "Overrides activated" in section: "Score Contributions"
 #    And I see field: "OVERRIDES_ACTIVATED_NUMBER" - already changed required
-    And I clear step specific jiras
-    When I run test for following jira stories: "DNBPLATMIG-2263,DNBPLATMIG-1664,DNBPLATMIG-2664"
-    And I click column: "Pillar Name" in section: "Score Contributions"
-    And I click column: "Initial Pillar Score" in section: "Score Contributions"
-    And I click column: "Initial Pillar Risk Level" in section: "Score Contributions"
-    And I click column: "Weighted Score" in section: "Score Contributions"
+    When I click column: "Pillar Name" in section: "Score Contributions"
+    And I click column: "Pillar Score" in section: "Score Contributions"
     And I click column: "Overrides" in section: "Score Contributions"
-    When I run test for following jira stories: "DNBPLATMIG-1710,DNBPLATMIG-1709,DNBPLATMIG-1659,DNBPLATMIG-1712"
-    And I see following values in table in section with following id
+    Then I see following values in table in section with following id
       | VALUE     | FIELD NAME              | ROW NUMBER | SECTION ID                                |
-      | Geography | cell_DNB_CDD_PillarName | 1          | DNB_CDDScoreContributionListOvr_listTable |
-      | Customer  | cell_DNB_CDD_PillarName | 2          | DNB_CDDScoreContributionListOvr_listTable |
-      | Channel   | cell_DNB_CDD_PillarName | 3          | DNB_CDDScoreContributionListOvr_listTable |
-      | Product   | cell_DNB_CDD_PillarName | 4          | DNB_CDDScoreContributionListOvr_listTable |
-      | Override  | cell_DNB_CDD_PillarName | 5          | DNB_CDDScoreContributionListOvr_listTable |
-    And I click on tab with part of label: "Geography"
-    And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "1" in section id: "DNB_CDDScoreContributionListOvr_listTable"
-    And I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "SCORE" in section id: "DNB_CDD_PillarGeoDetails"
-    And I click on tab with part of label: "Customer"
-    And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "2" in section id: "DNB_CDDScoreContributionListOvr_listTable"
-    And I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "SCORE" in section id: "DNB_CDD_PillarCusDetails"
-    And I click on tab with part of label: "Channel"
-    And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "3" in section id: "DNB_CDDScoreContributionListOvr_listTable"
-    And I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "SCORE" in section id: "DNB_CDD_PillarChnDetails"
-    And I click on tab with part of label: "Product"
-    And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "4" in section id: "DNB_CDDScoreContributionListOvr_listTable"
-    And I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "SCORE" in section id: "DNB_CDD_PillarPrdDetails"
-    And I click on tab with part of label: "Override"
-    And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "5" in section id: "DNB_CDDScoreContributionListOvr_listTable"
-    And I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "SCORE" in section id: "DNB_CDD_PillarOvrDetails"
-    When I run test for following jira stories: "DNBPLATMIG-1673"
-    And I click on tab with part of label: "Override"
-    And I click column: "Check Name" in section: "Override"
-    And I click column: "Score" in section: "Override"
-    And I clear step specific jiras
+      | Geography | cell_DNB_CDD_PillarName | 1          | DNB_CRRScoreContributionListOvr_listTable |
+      | Customer  | cell_DNB_CDD_PillarName | 2          | DNB_CRRScoreContributionListOvr_listTable |
+      | Channel   | cell_DNB_CDD_PillarName | 3          | DNB_CRRScoreContributionListOvr_listTable |
+      | Product   | cell_DNB_CDD_PillarName | 4          | DNB_CRRScoreContributionListOvr_listTable |
+      | Override  | cell_DNB_CDD_PillarName | 5          | DNB_CRRScoreContributionListOvr_listTable |
     And I logout from application
+
+    Examples:
+      | custID              |
+      | 02096044844_TEST_67 |

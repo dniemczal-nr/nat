@@ -4386,7 +4386,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @And("^I sort and validate sorted values for column: \"([^\"]*)\" with field \"([^\"]*)\" in section: \"([^\"]*)"
+    @When("^I sort and validate sorted values for column: \"([^\"]*)\" with field \"([^\"]*)\" in section: \"([^\"]*)"
             + "\"$")
     public void iSortAndValidateSortedValuesForColumnInSection(String columnName,
                                                                String fieldName, String sectionName)

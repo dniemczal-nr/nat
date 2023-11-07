@@ -124,29 +124,29 @@ Feature: [Dashboard][P1] Dashboard Screen
     When I select menu option: "Dashboards-><menuItem>" to call screen
     And I enter value: "<dateFrom>" to text field: "<fieldFrom>"
     And I enter value: "<dateTo>" to text field: "<fieldTo>"
-    And I click button with label: "Submit"
+    And I click button with label: "<button>"
     Then I see warning containing message: "The allowed difference between Alert Date Between From and To dates is exceeded"
     And I logout from application
 
     Examples:
-      | menuItem                                                  | dateFrom   | fieldFrom                  | dateTo     | fieldTo                  |
+      | menuItem                                                  | dateFrom   | fieldFrom                  | dateTo     | fieldTo                  | button |
       # > 1 year
-      | WLM - Transaction Filtering MIS                           | 01/03/2021 | AT_TXN_UPDATE_DATE_FROM    | 02/03/2022 | AT_TXN_UPDATE_DATE_TO    |
+      | WLM - Transaction Filtering MIS                           | 01/03/2021 | AT_TXN_UPDATE_DATE_FROM    | 02/03/2022 | AT_TXN_UPDATE_DATE_TO    | Submit |
       # = 1 year
-      | WLM - Transaction Filtering MIS                           | 01/03/2021 | AT_TXN_UPDATE_DATE_FROM    | 01/03/2022 | AT_TXN_UPDATE_DATE_TO    |
-      | WLM - Transaction Filtering MIS                           | 28/02/2020 | AT_TXN_UPDATE_DATE_FROM    | 28/02/2021 | AT_TXN_UPDATE_DATE_TO    |
-      | WLM - Transaction Filtering MIS                           | 28/02/2021 | AT_TXN_UPDATE_DATE_FROM    | 28/02/2022 | AT_TXN_UPDATE_DATE_TO    |
-      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO |
-      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 01/03/2022 | WW_CREATION_TIMESTAMP_TO |
-      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2020 | WW_CREATION_TIMESTAMP_FROM | 28/02/2021 | WW_CREATION_TIMESTAMP_TO |
-      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO |
-      # > 1 year
-      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 02/03/2022 | WW_CREATION_TIMESTAMP_TO |
+      | WLM - Transaction Filtering MIS                           | 01/03/2021 | AT_TXN_UPDATE_DATE_FROM    | 01/03/2022 | AT_TXN_UPDATE_DATE_TO    | Submit |
+      | WLM - Transaction Filtering MIS                           | 28/02/2020 | AT_TXN_UPDATE_DATE_FROM    | 28/02/2021 | AT_TXN_UPDATE_DATE_TO    | Submit |
+      | WLM - Transaction Filtering MIS                           | 28/02/2021 | AT_TXN_UPDATE_DATE_FROM    | 28/02/2022 | AT_TXN_UPDATE_DATE_TO    | Submit |
+      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO | Submit |
+      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 01/03/2022 | WW_CREATION_TIMESTAMP_TO | Submit |
+      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2020 | WW_CREATION_TIMESTAMP_FROM | 28/02/2021 | WW_CREATION_TIMESTAMP_TO | Submit |
+      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO | Submit |
+       # > 1 year
+      | Alerts dashboards->WLM - Transaction Filtering MIS Alerts | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 02/03/2022 | WW_CREATION_TIMESTAMP_TO | Submit |
       # = 1 year
-      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 02/03/2022 | WW_CREATION_TIMESTAMP_TO |
-      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 01/03/2022 | WW_CREATION_TIMESTAMP_TO |
-      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 28/02/2020 | WW_CREATION_TIMESTAMP_FROM | 28/02/2021 | WW_CREATION_TIMESTAMP_TO |
-      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO |
+      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 02/03/2022 | WW_CREATION_TIMESTAMP_TO | Search |
+      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 01/03/2021 | WW_CREATION_TIMESTAMP_FROM | 01/03/2022 | WW_CREATION_TIMESTAMP_TO | Search |
+      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 28/02/2020 | WW_CREATION_TIMESTAMP_FROM | 28/02/2021 | WW_CREATION_TIMESTAMP_TO | Search |
+      | Alerts dashboards->WLM - Sanctions & PEP Alerts Dashboard | 28/02/2021 | WW_CREATION_TIMESTAMP_FROM | 28/02/2022 | WW_CREATION_TIMESTAMP_TO | Search |
 
 
     #Test 5
@@ -184,7 +184,6 @@ Feature: [Dashboard][P1] Dashboard Screen
       | menuItem                                                  | fieldName                                             | messageBegin |
       | Customers dashboards->CDD Customer Risk Overview          | DNB_EIM__CustomerDashboardScoredBetweenHelp           | Scored       |
       | Customers dashboards->CDD Customer Risk Contributions     | DNB_EIM__CustomerDashboardScoredBetweenHelp           | Scored       |
-      | Cases dashboards->Cases Dashboard                         | DNB_EIM__CasesDashboardCreatedBetweenHelp             | Created      |
       | Cases dashboards->Case Overview - Case Reason             | DNB_EIM__CasesDashboardCreatedBetweenHelp             | Created      |
       | Cases dashboards->Case Overview - WLM Lists               | DNB_EIM__CasesDashboardCreatedBetweenHelp             | Created      |
       | Alerts dashboards->Alerts Dashboard                       | EIM__AlertsDashboardCreatedBetweenHelp                | Created      |
