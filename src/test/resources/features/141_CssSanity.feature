@@ -209,6 +209,12 @@ Feature: 141 CSS Workflow Sanity actions
 
   Scenario Outline: 141 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 1 to level 2
 
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    Then I open menu item: "Administration->Authentication->Users"
+    And I check if the "<User>" is active
+    And I am on Main Menu
+    And I log out
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -368,6 +374,12 @@ Feature: 141 CSS Workflow Sanity actions
 
   Scenario Outline: 141 Verify that a CSS KYC User with the <User Role> role can perform the Escalate action on level 1 to level 2
 
+    When I log into NetReveal as "admin"
+    And I am on Main Menu
+    Then I open menu item: "Administration->Authentication->Users"
+    And I check if the "<User>" is active
+    And I am on Main Menu
+    And I log out
     When I log into NetReveal as "<User Role>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
