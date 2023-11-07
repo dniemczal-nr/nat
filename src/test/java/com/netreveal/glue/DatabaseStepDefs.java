@@ -101,7 +101,7 @@ public class DatabaseStepDefs {
                 scenarioDataContainer.getValue("endofday"));
         String query = "SELECT amr.START_DATE FROM amlorch_job_run amr\n"
                 + "WHERE 1=1 \n"
-                + "AND amr.START_DATE = '" + endOfDayFormatted + "'\n"
+                + "AND to_char(amr.START_DATE, 'YYYY-MM-DD') = '" + endOfDayFormatted + "'\n"
                 + "AND amr.STATUS in ('RUNNING', 'SUCCEEDED')\n"
                 + "AND amr.DOMAIN_CODE = 'SUSPICIOUS_ACTIVITY'\n"
                 + "AND amr.PROCESS_NAME = 'AML_ProcessingAndTagging'";
