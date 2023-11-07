@@ -42,22 +42,22 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
     When I make sure that select view is set to "Generic" on All Alerts Page
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "<Active/inactive>" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "<Status>" from dropdown list with name: "STATUS_ID"
+    And I select value: "<active/inactive>" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "<status>" from dropdown list with name: "STATUS_ID"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
-    Then I see status: "<Status>"
-    And I see text: "<Action_1>" in section: ""
-    And I see text: "<Action_2>" in section: ""
-    And I see text: "<Action_3>" in section: ""
-    And I see text: "<Action_4>" in section: ""
-    And I see text: "<Action_5>" in section: ""
-    When I run action: "<Perform Action>" with reason: "<Reason>"
+    Then I see status: "<status>"
+    And I see text: "<action_1>" in section: ""
+    And I see text: "<action_2>" in section: ""
+    And I see text: "<action_3>" in section: ""
+    And I see text: "<action_4>" in section: ""
+    And I see text: "<action_5>" in section: ""
+    When I run action: "<performAction>" with reason: "<reason>"
     And I click icon button with hint: "Alert Audit Log"
-    Then I see text: "<Perform Action>" in: " ACTION_RESOURCE_KEY"
+    Then I see text: "<performAction>" in: " ACTION_RESOURCE_KEY"
 
     Examples:
-      | user  | Active/inactive | Status                          | Perform Action    | Reason | Action_1         | Action_2  | Action_3  | Action_4        | Action_5     |
+      | user  | active/inactive | status                          | performAction     | reason | action_1         | action_2  | action_3  | action_4        | action_5     |
       | admin | Active          | New                             | Assign To Me      |        | Assign To Me     | Assign    |           |                 |              |
       | admin | Active          | Business Entity in Review       | Assign To Me      | Other  | Review Completed | Assign    |           |                 |              |
       | admin | Active          | Business Entity Review Complete | Assign To Me      | Other  | Assign To Me     | Assign    | Rework    | Close - Accept  | Close - Fail |

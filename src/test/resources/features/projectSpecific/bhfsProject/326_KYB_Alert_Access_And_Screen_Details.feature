@@ -76,7 +76,3 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
     Examples:
       | user  |
       | admin |
-
-
-
-
