@@ -4,7 +4,7 @@
 @All
 @NetRevealGenericPermissionsCdd
 @326_KYB_Alert_Access_And_Screen_Details
-@BHFS-4024
+@BHFS-3710
 @screenshot
 
 Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
@@ -12,15 +12,11 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
   Background:
     Given I open NetReveal Environment
 
+@BHFS-4024
   Scenario Outline: Check if KYC Alert Screen accessible and is properly propagated
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I make sure that select view is set to "Watch List Manager" on All Alerts Page
-    And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
-    And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
-    And I am searching for all alerts on All Alerts Page
-    Then I am getting Alert ID from first Alert on All Alerts Page
     When I make sure that select view is set to "Generic" on All Alerts Page
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
