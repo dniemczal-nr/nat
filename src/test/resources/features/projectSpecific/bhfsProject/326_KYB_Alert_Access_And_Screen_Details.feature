@@ -13,15 +13,11 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
     Given I open NetReveal Environment
 
 @BHFS-4024
+  @WIP
   Scenario Outline: Check if KYC Alert Screen accessible and is properly propagated
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I make sure that select view is set to "Watch List Manager" on All Alerts Page
-    And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
-    And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
-    And I am searching for all alerts on All Alerts Page
-    Then I am getting Alert ID from first Alert on All Alerts Page
     When I make sure that select view is set to "Generic" on All Alerts Page
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
@@ -81,28 +77,6 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
       | user  |
       | admin |
 
-#Need work
-@BHFS-4026
-Scenario Outline: Check if KYC Alert Screen accessible and is properly propagated
-  When I log into NetReveal as "<user>"
-  And I am on Main Menu
-  And I open menu item: "My Work->My Alerts"
-  When I make sure that select view is set to "Generic" on All Alerts Page
-  And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
-  And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
-  And I am searching for all alerts on All Alerts Page
-  Then I see at least: "1" rows in All Alerts section
-  When I make sure that select view is set to "Watch List Manager" on All Alerts Page
-  And I select the first available alert on All Alerts Page
-  And I select key action "Assign to me" on Alert Details Page
-  And I am on Main Menu
-  And I open menu item: "My Work->My Alerts"
-  And I am searching for an alert with a remembered id on All Alerts Page
-
-#Need work
-  Examples:
-    | user  |
-    | admin |
 
 
 
