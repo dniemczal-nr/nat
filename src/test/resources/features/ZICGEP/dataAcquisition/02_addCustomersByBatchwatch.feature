@@ -17,8 +17,8 @@ Feature: Put Batchwatch data to be processed to give an alert as a result
     When I create test file "<lastPutDateFile>" with content "CURRENT DB TIME" in "Batchwatch CUSTOMERS" test files directory
     And I get file "<file>" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files
     And I get and store Batchwatch CUSTOMERS data from file "<file>"
-    And I assert that CUSTOMERS required for BATCHWATCH processing exist in DB
-    And I get file "<flagFile>" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files
+    Then I assert that CUSTOMERS required for BATCHWATCH processing exist in DB
+    When I get file "<flagFile>" from SVN "Batchwatch CUSTOMERS" folder and put it locally in "Batchwatch CUSTOMERS" test files
     And I put file "<file>" from "Batchwatch CUSTOMERS" local test files into "Batchwatch" remote server folder
     And I put file "<flagFile>" from "Batchwatch CUSTOMERS" local test files into "Batchwatch" remote server folder
     And I put file "<lastPutDateFile>" from "Batchwatch CUSTOMERS" local test files to SVN automationTestsWorkspace folder
