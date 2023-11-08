@@ -420,10 +420,10 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
             }
         }
         if (attempts > 0) {
-            message += "Expected CUSTOMER entries exist in DB.\n";
+            message += "Expected CUSTOMER entries exist in DB.";
             logger.info(message);
         } else {
-            message += "Expected CUSTOMER entries do not exist in DB.\n";
+            message += "Expected CUSTOMER entries do not exist in DB.";
             logger.error(message);
         }
         scenarioDataContainer.appendToTestFinalMessage(message);
