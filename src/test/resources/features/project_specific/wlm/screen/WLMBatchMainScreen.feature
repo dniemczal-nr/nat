@@ -259,7 +259,6 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
     And I wait for end of the processing
-    And I enter value: "Pep" to filter field: "Detection Check"
     And I run test for following jira stories: "DNBPLATMIG-1288"
     Then I see column: "UID" in section: "Matching WLM Alerts"
     When I clear step specific jiras

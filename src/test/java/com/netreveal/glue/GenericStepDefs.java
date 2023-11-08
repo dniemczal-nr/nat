@@ -4408,8 +4408,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             value = element.getText();
             beforeSort.add(value);
         }
-
         iClickOnColumnHeaderWithLabelToSort(columnName);
+        iWaitForProcessingEnd();
 
         for (int i = 1; i < numberOfRows; i++) {
             String xpath = "(" + rowXpath + "//td[contains(@class,'" + fieldName + "')])[" + i + "]";
@@ -4417,7 +4417,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             value = element.getText();
             afterSort.add(value);
         }
-
         assertThat(beforeSort.equals(afterSort)).isFalse();
     }
 

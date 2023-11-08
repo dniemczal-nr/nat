@@ -8,7 +8,6 @@ Feature: [Common][P2][DNBPLATMIG-4107] Screen - Newly created 7.7 case should di
     Given I open environment
 
   @DNBPLATMIG-4107
-    @alamakota1
   Scenario Outline: [AC S12] Newly created 7.7 case should display related alerts
     When I log into application by login: "<user>" and password: "<password>"
     And I go to Customer with name: "<custName>"
