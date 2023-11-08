@@ -25,6 +25,8 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I check if any alerts associated with remembered CustomersIds list still exist in DB
     And I clear file that stores CustomersIDs already entered by batch, if it is just after new QA build and old alerts do not exist in DB
     And I delete all CUSTOMERS files from SVN automationTestsWorkspace folder
+    And I create test file "lastCustomersPutDate.txt" with content "CURRENT DB TIME" in "CUSTOMERS" test files directory
+    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
 
     And I read and store date from endofday file from BATCH server for orgUnit code: "ARG"
     And I get file "CUSTOMERS_ARG_YYYYMMDD.txt" from SVN CUSTOMERS directory and put it locally
@@ -33,7 +35,6 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process
     And I add "_OLD" suffix to file with remembered name in Done folder if exists
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
-    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
     And I save used SubjectIds from remembered CUSTOMERS file to remember them until next QA environment cleaning rebuild
     And I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder
     And I remove new created EntityType CUSTOMER test file
@@ -45,7 +46,6 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process
     And I add "_OLD" suffix to file with remembered name in Done folder if exists
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
-    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
     And I save used SubjectIds from remembered CUSTOMERS file to remember them until next QA environment cleaning rebuild
     And I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder
     And I remove new created EntityType CUSTOMER test file
@@ -61,7 +61,6 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process
     And I add "_OLD" suffix to file with remembered name in Done folder if exists
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
-    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
     And I save used SubjectIds from remembered CUSTOMERS file to remember them until next QA environment cleaning rebuild
     And I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder
     And I remove new created EntityType CUSTOMER test file
@@ -73,7 +72,6 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process
     And I add "_OLD" suffix to file with remembered name in Done folder if exists
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
-    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
     And I save used SubjectIds from remembered CUSTOMERS file to remember them until next QA environment cleaning rebuild
     And I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder
     And I remove new created EntityType CUSTOMER test file
@@ -85,7 +83,6 @@ Feature: Put data to be processed by BatchBridge Data Acquisition
     And I change SubjectIds values in remembered CUSTOMERS file if were already entered by Batch Process
     And I add "_OLD" suffix to file with remembered name in Done folder if exists
     And I put remembered test file with CUSTOMER Entity Type into waiting folder if it does not exist in Done folder
-    And I put file "lastCustomersPutDate.txt" from "CUSTOMERS" local test files to SVN automationTestsWorkspace folder
     And I save used SubjectIds from remembered CUSTOMERS file to remember them until next QA environment cleaning rebuild
     And I put remembered CUSTOMERS file to SVN automationTestsWorkspace folder
     And I remove new created EntityType CUSTOMER test file
