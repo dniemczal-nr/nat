@@ -10,7 +10,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-
 public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler> {
 
     private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
@@ -369,7 +368,6 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
     }
 
-    //zurichonly
     public boolean isExampleZurichOrgUnitFlagSetToYes() {
         netRevealDatabase.loadSingleQueryResultSet("select \n"
                 + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"
@@ -383,6 +381,53 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "      )\n"
                 + "limit 1; ");
         return netRevealDatabase.getSingleColumnValuesFromResultSet("SANC_FLAG").get(0).equals("Y");
+    }
+
+    public List<String> getListOfCustomersThatExistInDb(List<String> customerIdsToFindInDb) {
+        StringBuilder idQueryCondition = new StringBuilder("(");
+        for (String customerId : customerIdsToFindInDb) {
+            idQueryCondition.append("'").append(customerId).append("',");
+        }
+        idQueryCondition.replace(idQueryCondition.lastIndexOf(","), idQueryCondition.lastIndexOf(",") + 1, "")
+                .append(")");
+        String query = "select c.CUSTOMER_SOURCE_REF_ID from CUSTOMERS c "
+                + "\n where c.customer_source_ref_id in " + idQueryCondition;
+        System.out.println(query);
+        netRevealDatabase.loadSingleQueryResultSet(query);
+        List<String> customerIdsFoundInDb
+                = netRevealDatabase.getSingleColumnValuesFromResultSet("customer_source_ref_id");
+        if (customerIdsFoundInDb.size() == 0) {
+            String message = "getListOfCustomersThatExistInDb() -> List of CUSTOMER Ids from DB is empty.";
+            logger.warn(message);
+            scenarioDataContainer.appendToTestFinalMessage(message);
+        }
+        return customerIdsFoundInDb;
+    }
+
+    public boolean doExpectedCustomersExistInDb(List<String> customerIdsToFindInDb) {
+        List<String> customerIdsFoundInDb = getListOfCustomersThatExistInDb(customerIdsToFindInDb);
+        boolean areListsEqual = utils.doListsContainSameElements(customerIdsToFindInDb, customerIdsFoundInDb);
+        int attempts = 300;
+        String message = "";
+        while (!areListsEqual && attempts > 0) {
+            utils.waitFor("1");
+            customerIdsFoundInDb = getListOfCustomersThatExistInDb(customerIdsToFindInDb);
+            areListsEqual = utils.doListsContainSameElements(customerIdsToFindInDb, customerIdsFoundInDb);
+            if (!areListsEqual) {
+                message = "Waiting to find expected CUSTOMERs entries in DB. " + --attempts
+                        + " attempts left.";
+                logger.info(message);
+            }
+        }
+        if (attempts > 0) {
+            message += "Expected CUSTOMER entries exist in DB.\n";
+            logger.info(message);
+        } else {
+            message += "Expected CUSTOMER entries do not exist in DB.\n";
+            logger.error(message);
+        }
+        scenarioDataContainer.appendToTestFinalMessage(message);
+        return areListsEqual;
     }
 }
 

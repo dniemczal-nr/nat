@@ -6,12 +6,10 @@ import com.netreveal.support.DatabaseDataHandler;
 import com.netreveal.support.SimpleSupport;
 import com.netreveal.support.TestDataHandler;
 import com.netreveal.support.Utils;
-import com.util.Config;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
-import java.text.ParseException;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -761,21 +759,6 @@ public class CaseStepDefs {
     public void iWaitRefreshAndCheckStatus(String statusName) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         caseDetailsPage.iWaitRefreshAndCheckStatus(statusName);
-    }
-
-    @When("I create test file {string} with content {string} in {string} test files directory")
-    public void iCreateTestFileWithContentInTestFilesDirectory(String fileName, String content,
-                                                               String destination) throws ParseException {
-        String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
-        content = content.equals("CURRENT LOCAL TIME") ? now : content;
-        content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentTimeFromDb() : content;
-        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
-        testDataHandler.createNewFile(localTestFilesPath, fileName, content);
-    }
-
-    @Then("I remove test file from default test files directory")
-    public void iRemoveTestFileFromDefaultTestFilesDirectory(String fileName) {
-        testDataHandler.removeFileFromLocalDirectory(Config.getTestDataAcquisitionFolderPath(), fileName);
     }
 
     @Then("I edit and save Case Name, Description, Risk, OrgUnit and Alternative Identifier "
