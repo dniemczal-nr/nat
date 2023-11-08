@@ -430,5 +430,3 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         return areListsEqual;
     }
 }
-
-
