@@ -17,7 +17,7 @@ Feature: Check if Batch alerts were generated as expected
       | orgUnit |
       | ITA     |
 
-  @NetRevealAlertFromBatch_DbCheck_ARG
+  @NetRevealAlertFromBatch_DbCheck_CAN
   Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
     When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
     And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
@@ -28,7 +28,7 @@ Feature: Check if Batch alerts were generated as expected
       | orgUnit |
       | CAN     |
 
-  @NetRevealAlertFromBatch_DbCheck_CAN
+  @NetRevealAlertFromBatch_DbCheck_ARG
   Scenario Outline: A test to check if Batch alerts have expected parameters in DB for orgUnit code: "<orgUnit>"
     When I get CUSTOMERS file with orgUnit "<orgUnit>" from SVN automationTestsWorkspace folder, remember its name and put it locally
     And I get file "lastCustomersPutDate.txt" from SVN automationTestsWorkspace folder and put it locally in "CUSTOMERS" test files
