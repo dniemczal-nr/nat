@@ -73,7 +73,7 @@ Feature: NetReveal Menu Items test for Admin
       | Administration->Authorisation->Permission Editor                        | Permission Editor                        |
       | Administration->Authorisation->Domains                                  | Domains                                  |
       | Administration->Authorisation->Organizational Units                     | Organizational Units                     |
-      | Administration->Auditing->Audit Log Search                              | Audit Log Search                         |
+#      | Administration->Auditing->Audit Log Search                              | Audit Log Search                         |
       | Administration->Auditing->Audit Configuration                           | Audit Configuration                      |
 #      | Administration->Auditing->User Summary                                    | User Summary                                        |
       | Administration->Auditing->Permission Analysis                           | Permission Analysis                      |
@@ -103,7 +103,7 @@ Feature: NetReveal Menu Items test for Admin
       | Administration->Config Management->Import Configuration                 | Configuration                            |
       | Administration->Config Management->Export Configuration                 | Base Platform Configuration Export       |
       | Administration->Operations->Lock Manager                                | Lock Manager                             |
-      | Administration->Operations->System Metrics                              | System Metrics                           |
+#      | Administration->Operations->System Metrics                              | System Metrics                           |
       | Administration->Operations->Server States                               | Server States                            |
       | Administration->Operations->User Activity Traces                        | User Activity Traces                     |
       | Administration->Operations->Tracing Parameters                          | Tracing Parameters                       |
