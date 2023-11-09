@@ -4497,6 +4497,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @When("^I click on \"(\\d*)\" checkbox with not migrated cases in field with name: \"([^\"]*)\"$")
+    public void iClickOnCheckBoxWithNotMigratedCasesInFieldWithName(String fieldname, int rowNo)
+            throws Throwable {
+        String xpath = String.format("(//a[not(contains(text(),'(H)'))]/ancestor::td[contains(@class, '%s')]"
+                + "/preceding-sibling::td//input[@type='checkbox'])[%d]", fieldname, rowNo);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+        iWaitForProcessingEnd();
+    }
+
     /**
      * It sees that the checkbox with the given name is selected.
      *
