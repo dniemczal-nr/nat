@@ -537,6 +537,7 @@ public class CustomerDetailsPage extends CommonNetRevealPage<CustomerDetailsPage
 
     public boolean isRememberedAlertDescriptionPresent() {
         waits.waitForElementVisibility(endOfInteractiveTable);
+        alertDescriptionValue.clear();
         alertDescriptionValue.sendKeys(scenarioDataContainer.getValue("sampleText"));
         waits.waitForProcessingToFinish(processingTable);
         String path = "//td[contains(@class,'DESCRIPTION')][contains(text(),'"
