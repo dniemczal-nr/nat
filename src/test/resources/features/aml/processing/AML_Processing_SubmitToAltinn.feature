@@ -19,6 +19,7 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I am getting Alert ID from main content on Alert Details Page
     And I link to new Case with organization unit: "Norway Eiendom"
     And I link Case to New Customer as Main Subject with customerName: "<linkedCust>"
+    And I select tab: "Case Details" in Assemble and View Case Information menu
     And I am getting Case ID from main content on Case Details Page
     And I logout from application
 
@@ -33,7 +34,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
   @DNBPLATMIG-1094
   @DNBPLATMIG-1019
   Scenario: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279][DNBPLATMIG-812][DNBPLATMIG-786][DNBPLATMIG-1094][DNBPLATMIG-1019] Submit to Altinn and Enter Post Submission Data - Create Altinn Report
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -50,7 +52,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
   @DNBPLATMIG-805
   @DNBPLATMIG-996
   Scenario: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279][DNBPLATMIG-1057][DNBPLATMIG-581][DNBPLATMIG-433][DNBPLATMIG-423][DNBPLATMIG-805][DNBPLATMIG-996] Submit to Altinn and Enter Post Submission Data - Submit to Altinn
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -68,7 +71,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
   @DNBPLATMIG-805
   @DNBPLATMIG-1020
   Scenario: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279][DNBPLATMIG-581][DNBPLATMIG-1055][DNBPLATMIG-433][DNBPLATMIG-423][DNBPLATMIG-805][DNBPLATMIG-1020] Submit to Altinn and Enter Post Submission Data - Resubmit
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -96,7 +100,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
   @DNBPLATMIG-3279
   @DNBPLATMIG-2854
   Scenario: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279][DNBPLATMIG-2854] Submit to Altinn and Enter Post Submission Data - Validating Alert status
-    When I select menu option: "Group Work->All Alerts" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -124,7 +129,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
   @DNBPLATMIG-1019
   @DNBPLATMIG-1055
   Scenario: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279][DNBPLATMIG-430][DNBPLATMIG-677][DNBPLATMIG-838][DNBPLATMIG-854][DNBPLATMIG-1001][DNBPLATMIG-1142][DNBPLATMIG-1019][DNBPLATMIG-1055] Submit to Altinn and Enter Post Submission Data - Altinn Form
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -140,7 +146,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
   @DNBPLATMIG-854
   @DNBPLATMIG-891
   Scenario: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279][DNBPLATMIG-809][DNBPLATMIG-838][DNBPLATMIG-854][DNBPLATMIG-891] Submit to Altinn and Enter Post Submission Data - Altinn Status
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -155,7 +162,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
   @DNBPLATMIG-854
   @DNBPLATMIG-715
   Scenario: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279][DNBPLATMIG-544][DNBPLATMIG-838][DNBPLATMIG-854][DNBPLATMIG-715] Submit to Altinn and Enter Post Submission Data - Enter Post Submission Data
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -176,7 +184,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
   @DNBPLATMIG-854
   @DNBPLATMIG-715
   Scenario: [AC S1][AC S3][DNBPLATMIG-2945][DNBPLATMIG-3279][DNBPLATMIG-544][DNBPLATMIG-838][DNBPLATMIG-854][DNBPLATMIG-715] Submit to Altinn and Enter Post Submission Data - Validating Post Submission Data in Audit Log
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -215,7 +224,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
 
   @DNBPLATMIG-1038
   Scenario: [DNBPLATMIG-1038] Altinn case must go to Altinn Review status from Feedback from Submission Failed status - Unlinking Customer from a Case
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -226,7 +236,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
 
   @DNBPLATMIG-1038
   Scenario: [DNBPLATMIG-1038] Altinn case must go to Altinn Review status from Feedback from Submission Failed status - Return for Update Key Action
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -238,7 +249,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
 
   @DNBPLATMIG-1038
   Scenario Outline: [DNBPLATMIG-1038] Altinn case must go to Altinn Review status from Feedback from Submission Failed status - Linking Case to Customer <custName>
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -251,7 +263,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
 
   @DNBPLATMIG-1038
   Scenario: [DNBPLATMIG-1038] Altinn case must go to Altinn Review status from Feedback from Submission Failed status - Submit to Altinn
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"

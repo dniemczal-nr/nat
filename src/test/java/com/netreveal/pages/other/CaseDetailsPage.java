@@ -672,10 +672,10 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         String uniqueText = utils.getTextWithUniqueTimestamp("BEAST text");
         documentNameField.sendKeys(uniqueText);
         scenarioDataContainer.putValue("documentName", uniqueText);
-        File file = new File("testFiles/attachments/BEAST.png");
-        String absolutePath = file.getAbsolutePath();
         WebElement addFile = driver.findElement(By.xpath("//input[contains(@name,'DOCUMENT_URL')]"));
         ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
+        File file = new File("testFiles/attachments/BEAST.png");
+        String absolutePath = file.getAbsolutePath();
         addFile.sendKeys(absolutePath);
     }
 

@@ -55,9 +55,9 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
     And I click on tab with part of label: "<tab>"
     And I clear filters on interactive section
     Then I see following values in table
-      | VALUE     | FIELD NAME  | ROW NUMBER | SECTION NAME |
-      | <type>    | DOMAIN_CODE | <rowNo>    | <tab>        |
-      | <orgUnit> | ORGUNIT     | <rowNo>    | <tab>        |
+      | VALUE     | FIELD NAME | ROW NUMBER | SECTION NAME |
+      | <type>    | DOMAIN     | <rowNo>    | <tab>        |
+      | <orgUnit> | ORGUNIT    | <rowNo>    | <tab>        |
     And I logout from application
 
     Examples:
@@ -178,7 +178,7 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
 
     Examples:
       | custID      |
-      | 0101076079B |
+      | 01010750169 |
 
   @DNBPLATMIG-2875
   Scenario Outline: [AC S3][DNBPLATMIG-2875] Alerts from multiple Org units are not populated under Alerts-All Orgs tab in Customer detail screen

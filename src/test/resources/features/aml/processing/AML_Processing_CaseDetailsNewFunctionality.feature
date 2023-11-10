@@ -75,6 +75,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click element with label: "Case Details"
     And I select tab: "Attached files" in Assemble and View Case Information menu
     And I attach document on Case Details Page
+    And I select tab: "Case Details" in Assemble and View Case Information menu
     And I am getting Case ID from main content on Case Details Page
     And I logout from application
 
@@ -94,7 +95,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
       | test_nor_oddcasereadonly     |
       | test_non_nor_cddcasereadonly |
       | wlm_case_read_only           |
-      | aml_readonly                 |
+      | dnb_norwegian_aml_controller |
 
   @DNBPLATMIG-1077
   @DNBPLATMIG-2335
@@ -213,7 +214,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     When I log into application by login: "admin" and password: "password"
     And I go to Customer with name: "<custName>"
     And I click icon button with hint: "Create a new AML case on Customer"
-    Then I see value: "<caseName>" in field: "CASE_NAME"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML_CreateCaseTC_CaseName_Edit"
     And I enter value: "Test Case" to text field: "CASE_NARRATIVE"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
@@ -366,8 +367,8 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I logout from application
 
     Examples:
-      | caseName         |
-      | KOUWENHOVEN, GUS |
+      | caseName         | custName        |
+      | KOUWENHOVEN, GUS | GUS KOUWENHOVEN |
 
   @DNBPLATMIG-389
     @DNBPLATMIG-839

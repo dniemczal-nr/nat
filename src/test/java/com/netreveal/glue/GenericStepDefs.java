@@ -3852,13 +3852,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param title e.g. title="Select View" or title="[CASE_ID]"
      */
-    @And("^I hove over element with title: \"([^\"]*)\"$")
+    @When("^I hove over element with title: \"([^\"]*)\"$")
     public void iHoveOverElementWithTitle(String title) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ELEMENT_TITLE"), title);
         utils.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
         Actions action = new Actions(driver);
-        action.moveToElement(element).pause(3000).build().perform();
+        try {
+            action.moveToElement(element).pause(3000).build().perform();
+        } catch (ElementNotInteractableException e) {
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].scrollIntoView(true);", element);
+            action.moveToElement(element).pause(3000).build().perform();
+        }
+
     }
 
     /**

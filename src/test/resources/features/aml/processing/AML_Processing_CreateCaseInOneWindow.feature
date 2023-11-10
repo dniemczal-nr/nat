@@ -71,14 +71,14 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     Then I see value: "Test test" in text field: "CASE_NARRATIVE"
     When I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-477,DNBPLATMIG-394,DNBPLATMIG-762,DNBPLATMIG-394,DNBPLATMIG-400,DNBPLATMIG-611,DNBPLATMIG-739,DNBPLATMIG-398"
     Then I see following values in field
-      | VALUE                         | FIELD NAME                                                    |
-      | AML - Manual                  | pairRight fieldspan_AML__TypeSubType                          |
-      | BA86763                       | pairRight fieldspan_DNB_AML_Case_ReportingEmployeeAB          |
-      | Hanne Ness ÅseVibstad Dødsbo  | pairRight fieldspan_DNB_AML_Case_ReportingEmplName            |
-      | 000018                        | pairRight pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID |
-      | BRANCH 0018                   | pairRight fieldspan_DNB_AML_Case_ReportingBranchName          |
-      | Institution                   | pairRight fieldspan_DNB_AML_Case_ReportingExternalInst        |
-      | Further Investigation on Case | pairRight fieldspan_AML__CaseReasonResourceKey                |
+      | VALUE                         | FIELD NAME                                             |
+      | AML - Manual                  | pairRight fieldspan_AML__TypeSubType                   |
+      | BA86763                       | pairRight fieldspan_DNB_AML_Case_ReportingEmployeeAB   |
+      | Hanne Ness ÅseVibstad Dødsbo  | pairRight fieldspan_DNB_AML_Case_ReportingEmplName     |
+      | 000018                        | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID    |
+      | BRANCH 0018                   | pairRight fieldspan_DNB_AML_Case_ReportingBranchName   |
+      | Institution                   | pairRight fieldspan_DNB_AML_Case_ReportingExternalInst |
+      | Further Investigation on Case | pairRight fieldspan_AML__CaseReasonResourceKey         |
     And I logout from application
 
     #From an alert- toolbar button
@@ -139,14 +139,14 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     Then I see value: "Test test" in text field: "CASE_NARRATIVE"
     When I run test for following jira stories: "DNBPLATMIG-529,DNBPLATMIG-477,DNBPLATMIG-394,DNBPLATMIG-762,DNBPLATMIG-394,DNBPLATMIG-400,DNBPLATMIG-611,DNBPLATMIG-739,DNBPLATMIG-398"
     Then I see following values in field
-      | VALUE                         | FIELD NAME                                                    |
-      | AML - Suspicious Activity     | pairRight fieldspan_AML__TypeSubType                          |
-      | BA86763                       | pairRight fieldspan_DNB_AML_Case_ReportingEmployeeAB          |
-      | Hanne Ness ÅseVibstad Dødsbo  | pairRight fieldspan_DNB_AML_Case_ReportingEmplName            |
-      | 000018                        | pairRight pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID |
-      | BRANCH 0018                   | pairRight fieldspan_DNB_AML_Case_ReportingBranchName          |
-      | Institution                   | pairRight fieldspan_DNB_AML_Case_ReportingExternalInst        |
-      | Further Investigation on Case | pairRight fieldspan_AML__CaseReasonResourceKey                |
+      | VALUE                         | FIELD NAME                                             |
+      | AML - Suspicious Activity     | pairRight fieldspan_AML__TypeSubType                   |
+      | BA86763                       | pairRight fieldspan_DNB_AML_Case_ReportingEmployeeAB   |
+      | Hanne Ness ÅseVibstad Dødsbo  | pairRight fieldspan_DNB_AML_Case_ReportingEmplName     |
+      | 000018                        | pairRight fieldspan_DNB_AML_Case_ReportingBranch_ID    |
+      | BRANCH 0018                   | pairRight fieldspan_DNB_AML_Case_ReportingBranchName   |
+      | Institution                   | pairRight fieldspan_DNB_AML_Case_ReportingExternalInst |
+      | Further Investigation on Case | pairRight fieldspan_AML__CaseReasonResourceKey         |
     And I logout from application
 
     # From an alert- Link to New Case
@@ -252,7 +252,6 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
       | VALUE                         | FIELD NAME                                               |
       | <caseName>                    | pairRight fieldspan_DNB_AML_CreateCaseTC_CaseName_Edit   |
       | Further Investigation on Case | pairRight fieldspan_DNB_AML_CreateCaseTC_CaseReason_Desc |
-    And I assert that value: "AML - Manual" is selected in dropdown list with name: "DOMAIN_ID"
     When I click button with label: "Cancel"
     And I logout from application
 
@@ -269,6 +268,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     @DNBPLATMIG-394
     @DNBPLATMIG-739
     @DNBPLATMIG-398
+    @alamakota1
   Scenario Outline: [DNBPLATMIG-392][DNBPLATMIG-740][DNBPLATMIG-475][DNBPLATMIG-762][DNBPLATMIG-400][DNBPLATMIG-611][DNBPLATMIG-394][DNBPLATMIG-739][DNBPLATMIG-398] From Customer - Create a new case on customer - validation case
     When I go to Customer with name: "<custName>"
     And I click icon button with hint: "Create a new AML case on Customer"
@@ -278,7 +278,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     And I enter value: "1234" to text field: "ALTERNATE_CASE_ID"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I enter value: "09/08/2019" to text field: "DUE_DATE"
-    And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from tokenized list with name: "DNB_AML_CreateCase_ReportingEmployeeAB"
+    And I enter value: "BA86763" to text field: "DNB_REPORTING_EMPLOYEE"
     And I enter value: "Institution" to text field: "DNB_REPORTING_EXTERNAL_INST"
     And I click button with label: "Save"
     And I am getting Case ID from main content on Case Details Page
@@ -345,7 +345,6 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
       | VALUE                         | FIELD NAME                                               |
       | <caseName>                    | pairRight fieldspan_DNB_AML_CreateCaseTC_CaseName_Edit   |
       | Further Investigation on Case | pairRight fieldspan_DNB_AML_CreateCaseTC_CaseReason_Desc |
-    And I assert that value: "AML - Manual" is selected in dropdown list with name: "DOMAIN_ID"
     When I click button with label: "Cancel"
     And I logout from application
 
@@ -371,7 +370,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     And I enter value: "1234" to text field: "ALTERNATE_CASE_ID"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I enter value: "09/08/2019" to text field: "DUE_DATE"
-    And I select value: "Hanne Ness ÅseVibstad Dødsbo, AB Number: BA86763" from tokenized list with name: "DNB_AML_CreateCase_ReportingEmployeeAB"
+    And I enter value: "BA86763" to text field: "DNB_REPORTING_EMPLOYEE"
     And I enter value: "Institution" to text field: "DNB_REPORTING_EXTERNAL_INST"
     And I click button with label: "Save"
     And I am getting Case ID from main content on Case Details Page

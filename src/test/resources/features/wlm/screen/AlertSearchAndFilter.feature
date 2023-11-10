@@ -46,7 +46,6 @@ Feature: [WLM][P3][DNBPLATMIG-34] All Alerts - Search_Filter 2
       | 0          | 1        | Number of Matches | Matching WLM Alerts |
 
   @DNBPLATMIG-34
-    @alamakota1
   Scenario Outline:  Filter alerts in All Alerts screen
     When I open section with text: "Supplementary Attributes" if it is not opened
     And I wait here for: "2" seconds
