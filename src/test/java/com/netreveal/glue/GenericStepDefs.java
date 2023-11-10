@@ -4513,7 +4513,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     @When("^I click on \"(\\d*.)\" checkbox with not migrated cases in field with name: \"([^\"]*)\"$")
-    public void iClickOnCheckBoxWithNotMigratedCasesInFieldWithName(String fieldname, int rowNo)
+    public void iClickOnCheckBoxWithNotMigratedCasesInFieldWithName(int rowNo, String fieldname)
             throws Throwable {
         String xpath = String.format("(//a[not(contains(text(),'(H)'))]/ancestor::td[contains(@class, '%s')]"
                 + "/preceding-sibling::td//input[@type='checkbox'])[%d]", fieldname, rowNo);
