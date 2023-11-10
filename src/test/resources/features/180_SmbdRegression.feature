@@ -234,8 +234,8 @@ Feature: 180 Smbd regression
       | *DA03* | DA03 Large cross-border wire transfer on account dormant within previous month  | 1222_RF_ACCT_DA03_04 | 1222-TX20160430000000-DA03-4.2 | Wholesale Banking Dormant Account/Customer Relationships (DA02/DA03) |
       | *DA03* | DA03 Large cross-border wire transfer on account dormant within previous month  | 1222_RF_ACCT_DA03_04 | 1222-TX20160430000000-DA03-4.2 | Wholesale Banking Dormant Account/Customer Relationships (DA02/DA03) |
 
-      #  @180-4
-      #  Scenario Outline: 180-4 Smbd regression EBE000320 alert <Id> should not exist
+      #@180-4
+      #Scenario Outline: 180-4 Smbd regression EBE000320 alert <Id> should not exist
       #    When I log into NetReveal as "admin"
       #    And I am on Main Menu
       #    And I open menu item: "Back Office->Subjects->Customers"
