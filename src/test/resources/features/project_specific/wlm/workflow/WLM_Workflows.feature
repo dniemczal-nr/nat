@@ -14,7 +14,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   @DNBPLATMIG-1832
   @DNBPLATMIG-1202
   @DNBPLATMIG-2448
-  Scenario: [DNBPLATMIG-1254][DNBPLATMIG-1832][DNBPLATMIG-1202][DNBPLATMIG-2448] Check if assign to me/assign works correctly for WLM alerts (admin)
+  Scenario: [DNBPLATMIG-1254][DNBPLATMIG-1832][DNBPLATMIG-1202][DNBPLATMIG-2448] Check if assign to me/assign works correctly for WLM alerts (admin) - alert validation
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -28,27 +28,50 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     Then I see alert status: "New"
     When I run test for following jira stories: "DNBPLATMIG-2448"
-    Then I see value: "Country/Place of Birth:" in field: "WLM_SubjectAlertDetails_Section_EimInt_v47__DNB_EIM_SubjectAlertDetails_COB_POB"
-    And I see value: "Country of Residence:" in field: "WLM_SubjectAlertDetails_Section_EimInt_v47__DNB_EIM_SubjectAlertDetails_CountryOfResidence_Personal"
-    And I see value: "Residence in Foreign Country:" in field: "WLM_SubjectAlertDetails_Section_EimInt_v47__DNB_EIM_SubjectAlertDetails_ResidensInForeign_Personal"
-    When I clear step specific jiras
-    And I run test for following jira stories: "DNBPLATMIG-1759"
+    Then I see value: "Country/Place of Birth:" in field: "pairLeft captionspan_DNB_EIM_SubjectAlertDetails_COB_POB"
+    And I see value: "Country of Residence:" in field: "pairLeft captionspan_DNB_EIM_SubjectAlertDetails_CountryOfResidence_Personal"
+    And I see value: "Residence in Foreign Country:" in field: "pairLeft captionspan_DNB_EIM_SubjectAlertDetails_ResidensInForeign_Personal"
+    When I am getting Alert ID from main content on Alert Details Page
+    And I logout from application
+
+  @DNBPLATMIG-1254
+    @DNBPLATMIG-1832
+    @DNBPLATMIG-1202
+    @DNBPLATMIG-2448
+    @DNBPLATMIG-1759
+  Scenario Outline: [DNBPLATMIG-1254][DNBPLATMIG-1832][DNBPLATMIG-1202][DNBPLATMIG-2448][DNBPLATMIG-1759] Check if assign to me/assign works correctly for WLM alerts (admin) - Assigning to <assignedToUser>
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Assign"
-    And I enter value: "userek test" to text field: "USER_NAME"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
-    And I click button with label: "Save"
-    And I clear step specific jiras
+    And I fulfill Search EIM User page with user: "<assignedToUser>"
     Then I see alert status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.UNDER_INVESTIGATION.ACTIONS"
     When I click on tab with label: "Alert Management"
-    Then I see value: "userek test" in field: "pairRight fieldspan_WLM_assignedToName"
-    When I run test for following jira stories: "DNBPLATMIG-1737"
-    And I run test for following jira stories: "DNBPLATMIG-1922"
+    Then I see value: "<assignedToUser>" in field: "pairRight fieldspan_WLM_assignedToName"
+    And I logout from application
+
+    Examples:
+      | assignedToUser |
+      | userek test    |
+
+  @DNBPLATMIG-1254
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2448
+  @DNBPLATMIG-1737
+  @DNBPLATMIG-1922
+  Scenario: [DNBPLATMIG-1254][DNBPLATMIG-1832][DNBPLATMIG-1202][DNBPLATMIG-2448][DNBPLATMIG-1737][DNBPLATMIG-1922] Check if assign to me/assign works correctly for WLM alerts (admin) - Request For Information key action
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     When I click WLM Key Action button with label: "Request For Information"
     Then I see value: "Investigation in Progress" in dropdown list with name: "REASON_CODE"
     When I click button with label: "Save"
-    And I clear step specific jiras
     Then I see alert status: "Awaiting Information"
     And I logout from application
 
@@ -82,14 +105,14 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click WLM Key Action button with label: "Assign To Me"
     And I clear step specific jiras
     Then I see alert status: "Under Investigation"
-    And I see value: "aml analyst" in field: "ASSIGNED_TO_NAME"
+    And I see value: "aml analyst" in field: "pairRight fieldspan_WLM_assignedToName"
     When I click WLM Key Action button with label: "Assign"
     And I enter value: "userek test" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
     Then I see alert status: "Under Investigation"
-    And I see value: "userek test" in field: "ASSIGNED_TO_NAME"
+    And I see value: "userek test" in field: "pairRight fieldspan_WLM_assignedToName"
     When I click WLM Key Action button with label: "Request For Information"
     And I click button with label: "Save"
     Then I see alert status: "Awaiting Information"
@@ -134,14 +157,14 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click WLM Key Action button with label: "Assign To Me"
     And I clear step specific jiras
     Then I see alert status: "Under Investigation"
-    And I see value: "aml controller" in field: "ASSIGNED_TO_NAME"
+    And I see value: "aml controller" in field: "pairRight fieldspan_WLM_assignedToName"
     When I click WLM Key Action button with label: "Assign"
     And I enter value: "%WLM Batch%" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
     Then I see alert status: "Under Investigation"
-    And I see value: "WLM Batch" in field: "ASSIGNED_TO_NAME"
+    And I see value: "WLM Batch" in field: "pairRight fieldspan_WLM_assignedToName"
     When I click WLM Key Action button with label: "Request For Information"
     And I click button with label: "Save"
     Then I see alert status: "Awaiting Information"
@@ -158,7 +181,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   @DNBPLATMIG-1832
   @DNBPLATMIG-2190
   @DNBPLATMIG-2998
-  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions
+  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - getting proper alert
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Watch List Manager"
@@ -168,30 +191,116 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
+    And I add the "Check Reason" column to the result section on all alerts
+    And I enter value: "PEP" to filter field: "Check Reason"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
+    And I am getting Alert ID from main content on Alert Details Page
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.NEW.ACTIONS"
+    And I logout from application
+
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2190
+  @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - Assign To Me key action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     When I click WLM Key Action button with label: "Assign To Me"
     Then I see alert status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
+    And I logout from application
+
+  @DNBPLATMIG-1202
+    @DNBPLATMIG-2469
+    @DNBPLATMIG-1832
+    @DNBPLATMIG-2190
+    @DNBPLATMIG-2998
+  Scenario Outline: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - Assign To <assignToUser> key action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     When I click WLM Key Action button with label: "Assign"
-    And I enter value: "WLMbatch Investigator" to text field: "USER_NAME"
+    And I enter value: "<assignToUser>" to text field: "USER_NAME"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
     Then I see alert status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.NOT_ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
+    And I logout from application
+
+    Examples:
+      | assignToUser          |
+      | WLMbatch Investigator |
+
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2190
+  @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - Assign To Me key action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     When I click WLM Key Action button with label: "Assign To Me"
     Then I see alert status: "Under Investigation"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
+    And I logout from application
+
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2190
+  @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - Request For Information key action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     When I click WLM Key Action button with label: "Request For Information"
     And I click button with label: "Save"
     Then I see alert status: "Awaiting Information"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.ASSIGNED_AWAITING_INFORMATION.ACTIONS"
-    When I click WLM Key Action button with label: "Information Received"
+    And I logout from application
+
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2190
+  @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - Information Received key action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click WLM Key Action button with label: "Information Received"
     And I enter value: "Information Received Comment" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I run test for following jira stories: "DNBPLATMIG-1916"
+    Then I see alert status: "Under Investigation"
+    And I logout from application
+
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2190
+  @DNBPLATMIG-2998
+  @DNBPLATMIG-1916
+  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998][DNBPLATMIG-1916] Check workflow actions - Disprove key action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Disprove"
-    And I clear step specific jiras
     Then I see warning containing message: "Could not execute Disprove workflow action. All hits shoud be excluded as Not PEP/Not Self PEP/Not Sanctioned/More Information needed list."
     When I select value: "Not PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
     And I select value: "Same person" from dropdown list with name: "CATEGORY"
@@ -199,17 +308,29 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click button with label: "Exclude"
     And I click button with label: "Disprove"
     And I click button with label: "Save"
-    When I run test for following jira stories: "DNBPLATMIG-2998"
     And I click on tab with label: "Alert Management"
     Then I see alert status: "Disproved"
-    When I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.DISPROVED.ACTIONS"
-    And I store value in field: "CLOSED_ON"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.DISPROVED.ACTIONS"
+    And I logout from application
+
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2190
+  @DNBPLATMIG-2998
+  @DNBPLATMIG-1916
+  @DNBPLATMIG-2273
+  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998][DNBPLATMIG-1916][DNBPLATMIG-2273] Check workflow actions - Reopen key action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Reopen"
     And I click button with label: "Save"
     Then I see alert status: "Under Investigation"
-    When I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
-    And I run test for following jira stories: "DNBPLATMIG-2273"
-    And I click on tab with part of label: "PEP Matches"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
+    When I click on tab with part of label: "PEP Matches"
     And I select value: "Confirmed PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
     And I select value: "International PEP" from dropdown list with name: "CATEGORY"
     And I enter value: "Exclude 2" to text field: "COMMENT"
@@ -217,93 +338,132 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click element with label: "PEP Risk Relationship Evaluation"
     And I select value: "HIGH RISK" in row: "1" from dropdown list with name: "ROLE_PEP_TYPE"
     And I click button with label: "Update"
+    And I logout from application
+
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2190
+  @DNBPLATMIG-2998
+  @DNBPLATMIG-1916
+  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998][DNBPLATMIG-1916] Check workflow actions - Match key action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Match"
     Then I see checkbox with name: "PEP_FLAG" is selected
     And Field with name: "PEP_FLAG" is disabled
     And Field with name: "SANCTIONED_FLAG" is disabled
     When I click button with label: "Save"
-    And I clear step specific jiras
     Then I see alert status: "Confirmed"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.CONFIRMED.ACTIONS"
-    When I run test for following jira stories: "DNBPLATMIG-1199"
+    And I logout from application
+
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2190
+  @DNBPLATMIG-2998
+  @DNBPLATMIG-1199
+  Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998][DNBPLATMIG-1199] Check workflow actions - Reopen key action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Reopen"
     And I click button with label: "Save"
-    And I clear step specific jiras
     Then I see alert status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
+    And I logout from application
+
+  @DNBPLATMIG-1847
+    @DNBPLATMIG-1202
+    @DNBPLATMIG-2154
+    @DNBPLATMIG-2917
+    @DNBPLATMIG-2899
+  Scenario Outline: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917][DNBPLATMIG-2899] Check if Link To New/Link to Existing case works correctly for WLM alerts - Error message
+    When I log into application by login: "admin" and password: "password"
+    And I click on tab with label: "<tab>"
+    Then I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
+    And I logout from application
+
+    Examples:
+      | tab                |
+      | WLM Batch Alerts   |
+      | WLM Alerts CDD/ODD |
+
+  @DNBPLATMIG-1847
+    @DNBPLATMIG-1202
+    @DNBPLATMIG-2154
+    @DNBPLATMIG-2917
+    @DNBPLATMIG-2899
+  Scenario: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917][DNBPLATMIG-2899] Check if Link To New/Link to Existing case works correctly for WLM alerts - Assign To Me key action
+    When I log into application by login: "admin" and password: "password"
+    When I click on tab with label: "WLM Alerts CDD/ODD"
+    When I enter value: "New" to filter field: "Status"
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "WLM Alerts CDD/ODD"
+    And I click element with label: "Alert Management"
+    And I store value in field: "ALERT_IDENTIFIER"
+    And I click WLM Key Action button with label: "Assign To Me"
+    And I am getting Alert ID from main content on Alert Details Page
+    Then I see alert status: "Under Investigation"
     And I logout from application
 
   @DNBPLATMIG-1847
   @DNBPLATMIG-1202
   @DNBPLATMIG-2154
   @DNBPLATMIG-2917
-  Scenario: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917] Check if Link To New/Link to Existing case works correctly for WLM alerts
+  @DNBPLATMIG-2899
+    @DNBPLATMIG-1985
+    # Requirements changed by DNBPLATMIG-4880
+  Scenario: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917][DNBPLATMIG-2899][DNBPLATMIG-1985] Check if Link To New/Link to Existing case works correctly for WLM alerts - Link To New Case key action
     When I log into application by login: "admin" and password: "password"
-    And I run test for following jira stories: "DNBPLATMIG-2899"
-    And I click on tab with label: "WLM Batch Alerts"
-    But I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-    When I click on tab with label: "WLM Alerts CDD/ODD"
-    But I do not see warning containing message: "CBP-10200 - System Error! A general error occurred while trying to perform the requested action"
-    And I clear step specific jiras
-    When I enter value: "New" to filter field: "Status"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "WLM Alerts CDD/ODD"
-    And I click element with label: "Alert Management"
-    And I store value in field: "ALERT_IDENTIFIER"
-    And I click WLM Key Action button with label: "Assign To Me"
-    Then I see alert status: "Under Investigation"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     When I click WLM Key Action button with label: "Link To New Case"
-    And I select value: "Cash" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    And I run test for following jira stories: "DNBPLATMIG-2917"
-    Then I see following values in dropdown field
-      | VALUE                           | DROPDOWN FIELD NAME |
-      | Large cash deposit amount(s)    | DOM_REP_REASON_CODE |
-      | Large cash withdrawal amount(s) | DOM_REP_REASON_CODE |
-      | Large volume of cash deposits   | DOM_REP_REASON_CODE |
-      | Multiple cash deposits          | DOM_REP_REASON_CODE |
-      | Multiple cash withdrawals       | DOM_REP_REASON_CODE |
-      | Unusual foreign exchange        | DOM_REP_REASON_CODE |
-    When I clear step specific jiras
-    And I select value: "Cheque" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    Then I see following values in dropdown field
-      | VALUE                                   | DROPDOWN FIELD NAME |
-      | Large cheque transaction amount(s)      | DOM_REP_REASON_CODE |
-      | Large volume of cheque transactions     | DOM_REP_REASON_CODE |
-      | Multiple cheques from different sources | DOM_REP_REASON_CODE |
-    When I select value: "Deposits" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    Then I see following values in dropdown field
-      | VALUE                             | DROPDOWN FIELD NAME |
-      | Deposit(s) from high risk country | DOM_REP_REASON_CODE |
-      | Multiple Branches                 | DOM_REP_REASON_CODE |
-      | Unusual safe deposit box activity | DOM_REP_REASON_CODE |
-      | Unusually high deposit amount(s)  | DOM_REP_REASON_CODE |
-      | Unusually high deposit volume     | DOM_REP_REASON_CODE |
-    When I select value: "Other" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    Then I see following values in dropdown field
-      | VALUE               | DROPDOWN FIELD NAME |
-      | Intended Use breach | DOM_REP_REASON_CODE |
-      | Tip off             | DOM_REP_REASON_CODE |
-    When I select value: "Suspicious Presentation" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
-    Then I see following values in dropdown field
-      | VALUE                                        | DROPDOWN FIELD NAME |
-      | Branch distant from customer address         | DOM_REP_REASON_CODE |
-      | Customer reluctant to provide information    | DOM_REP_REASON_CODE |
-      | Identification concerns                      | DOM_REP_REASON_CODE |
-      | Incomplete/Inconsistent customer information | DOM_REP_REASON_CODE |
-      | Suspicious behaviour                         | DOM_REP_REASON_CODE |
+    And I select value: "ØKOKRIM" from dropdown list with name: "DOM_REP_REASON_CODE_PARENT"
     When I click button with label: "Save"
     And I enter value: "test 1234" to text field: "CASE_NARRATIVE"
     And I run test for following jira stories: "DNBPLATMIG-1850"
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
-    Then I see value: "WLM - Sanctions & PEP" in field: "pairRight fieldspan_AML__TypeSubType"
-    When I clear step specific jiras
-    And I run test for following jira stories: "DNBPLATMIG-1985"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.CASE.STATUS.UNDER_INVESTIGATION.ACTIONS"
-    When I clear step specific jiras
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
     Then I see alert status: "Linked"
+    And I logout from application
+
+  @DNBPLATMIG-1847
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2154
+  @DNBPLATMIG-2917
+  @DNBPLATMIG-2899
+  Scenario: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917][DNBPLATMIG-2899] Check if Link To New/Link to Existing case works correctly for WLM alerts - Unlink key action
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     When I click WLM Key Action button with label: "Unlink"
     And I click button with label: "Save"
+    Then I see alert status: "Under Investigation"
+    And I logout from application
+
+  @DNBPLATMIG-1847
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2154
+  @DNBPLATMIG-2917
+  @DNBPLATMIG-2899
+  Scenario: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917][DNBPLATMIG-2899] Check if Link To New/Link to Existing case works correctly for WLM alerts - Link To Existing Case key action
+    When I log into application by login: "admin" and password: "password"
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Link To Existing Case"
     And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
@@ -311,8 +471,6 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click button with label: "Save"
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Current Alerts"
     Then I see alert status: "Linked"
-    When I click WLM Key Action button with label: "Unlink"
-    And I click button with label: "Save"
     And I logout from application
 
   @DNBPLATMIG-1257
@@ -325,6 +483,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click on tab with label: "WLM Batch Alerts"
     And I enter value: "Under Investigation" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "WLM Batch Alerts"
+    And I store value in field: "ALERT_IDENTIFIER"
     And I click icon button with hint: "WLM - Batch Mass Action"
     And I run test for following jira stories: "DNBPLATMIG-1922"
     And I select value: "Mass Close" from dropdown list with name: "ACTION_CODE" in popup section

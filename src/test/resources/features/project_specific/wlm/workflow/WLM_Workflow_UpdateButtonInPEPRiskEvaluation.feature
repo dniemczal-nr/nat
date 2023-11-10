@@ -16,6 +16,7 @@ Feature: [WLM][P2][DNBPLATMIG-3979] Workflow - Error is showing first click on U
     And I open section with text: "Assignment Attributes" if it is not opened
     And I click radio button with value : "U" on field name: "ASSIGNMENT_STATUS"
     And I click button with label: "Search"
+    And I add the "Check Reason" column to the result section on all alerts
     And I enter value: "<checkReason>" to filter field: "Check Reason"
     And I click on link with text: "Assign To Me"
     Then I see page with title: "EIM: WLM - Sanctions & PEP screening Alert:"

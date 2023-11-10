@@ -2573,6 +2573,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in \"(\\d*)\" row$")
+    public void iSeeValueInFieldInRow(String value, String fieldName, int row) throws Throwable {
+        String xpath = String.format("(//span[contains(@class, '%s') and contains(text(), '%s')])[%d]", fieldName,
+                value, row);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        iWaitForProcessingEnd();
+    }
+
     /**
      * It checks if the given value is in the given field in the table. If no the step (scenario) will fail.
      * The field name is a name of the database column from the field definition. Use this method, when there is a <td>
@@ -4504,7 +4512,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @When("^I click on \"(\\d*)\" checkbox with not migrated cases in field with name: \"([^\"]*)\"$")
+    @When("^I click on \"(\\d*.)\" checkbox with not migrated cases in field with name: \"([^\"]*)\"$")
     public void iClickOnCheckBoxWithNotMigratedCasesInFieldWithName(String fieldname, int rowNo)
             throws Throwable {
         String xpath = String.format("(//a[not(contains(text(),'(H)'))]/ancestor::td[contains(@class, '%s')]"

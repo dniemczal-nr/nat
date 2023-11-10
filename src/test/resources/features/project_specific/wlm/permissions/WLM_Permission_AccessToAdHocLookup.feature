@@ -64,9 +64,7 @@ Feature: [WLM][P2][DNBPLATMIG-4638] Permission - Access to AdHoc lookup
     Then I see value: "50_na" in field: "map-table-key-cell" in the table
     And I see value: "50b" in field: "map-table-key-cell" in the table
     And I see value: "50l" in field: "map-table-key-cell" in the table
-    And I see following values in table
-      | VALUE                         | FIELD NAME          | ROW NUMBER | SECTION NAME  |
-      | REVOLUTIONARY ORGANIZATION 17 | platformHighlighted | 1          | Parsed Fields |
-      | REVOLUTIONARY ORGANIZATION 17 | platformHighlighted | 2          | Parsed Fields |
-      | REVOLUTIONARY ORGANIZATION 17 | platformHighlighted | 3          | Parsed Fields |
+    And I see value: "REVOLUTIONARY ORGANIZATION 17" in field: "platformHighlighted" in "1" row
+    And I see value: "REVOLUTIONARY ORGANIZATION 17" in field: "platformHighlighted" in "2" row
+    And I see value: "REVOLUTIONARY ORGANIZATION 17" in field: "platformHighlighted" in "3" row
     And I logout from application
