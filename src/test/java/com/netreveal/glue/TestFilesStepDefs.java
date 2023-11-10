@@ -10,11 +10,11 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
+import java.text.ParseException;
 import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
-
 
 public class TestFilesStepDefs {
 
@@ -25,9 +25,8 @@ public class TestFilesStepDefs {
     private Waits waits = new Waits();
     private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    private DatabaseDataHandler databaseDataHandler;
-
 
     @Given("I set connection with {int} BATCH server")
     public void iSetConnectionWithBatchServer(int batchServerNo) {
@@ -300,6 +299,16 @@ public class TestFilesStepDefs {
         testDataHandler.getAndStoreBatchwatchFileData(fileName);
     }
 
+    @When("I create test file {string} with content {string} in {string} test files directory")
+    public void iCreateTestFileWithContentInTestFilesDirectory(String fileName, String content,
+                                                               String destination) throws ParseException {
+        String now = utils.getCurrentDateFormatted("yyyy-MM-dd HH:mm");
+        content = content.equals("CURRENT LOCAL TIME") ? now : content;
+        content = content.equals("CURRENT DB TIME") ? databaseDataHandler.getAndStoreCurrentTimeFromDb() : content;
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(destination);
+        testDataHandler.createNewFile(localTestFilesPath, fileName, content);
+    }
+
     @When("I get and store as list rows of {string} file from local {string} test files directory")
     public void iGetAndStoreAsListRowsOfFileFromLocalTestFilesDirectory(String fileName, String sourceLocalFolder) {
         String sourceFileLocalPath = testDataHandler.getSpecifiedTestFilesLocalPath(sourceLocalFolder) + File.separator
@@ -318,7 +327,7 @@ public class TestFilesStepDefs {
     public void iAssertThatSelectedDataForGeneratedRtAlertInDbIsTheSameAsThatInXmlRtMessageSent(String fileName)
             throws Exception {
         boolean result = testDataHandler.verifyDbDataOfAllGeneratedRealTimeAlerts(fileName);
-        assertWithMessage(scenarioDataContainer.getTestFinalMessage().toString()).that(result).isTrue();
+        assertWithMessage(scenarioDataContainer.getTestFinalMessage()).that(result).isTrue();
     }
 
     @Then("I assert that selected data for generated Batch alert"

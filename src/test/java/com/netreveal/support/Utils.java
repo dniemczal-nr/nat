@@ -658,7 +658,7 @@ public class Utils extends BasePage<Utils> {
         }
         StringBuilder numberBuilder = new StringBuilder(initialValue);
         while (numberOfZerosToAdd > 0) {
-            numberBuilder.insert(0,"0");
+            numberBuilder.insert(0, "0");
             numberOfZerosToAdd--;
         }
         return numberBuilder.toString();
@@ -701,5 +701,37 @@ public class Utils extends BasePage<Utils> {
             throw new Exception("There is no next letter in specified range");
         }
         return String.valueOf((char) nextLetter);
+    }
+
+    public void waitFor(String seconds) {
+        try {
+            waits.waitForSeconds(seconds);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public boolean doListsContainSameElements(List<String> list1, List<String> list2) {
+        boolean result = true;
+        if (list1 != null && list2 != null) {
+            list1.sort(Comparator.naturalOrder());
+            list2.sort(Comparator.naturalOrder());
+            if (list1.size() == list2.size()) {
+                int i = 0;
+                for (String element : list1) {
+                    result = list2.get(i).equals(element) && result;
+                    i++;
+                }
+                if (!result) {
+                    logger.warn("doListsContainSameElements() -> Elements of compared lists are not equal");
+                }
+            } else {
+                logger.warn("doListsContainSameElements() -> Compared lists do not have the same size.");
+                result = false;
+            }
+        } else {
+            logger.warn("doListsContainSameElements() -> One of the passed lists has a null value.");
+        }
+        return result;
     }
 }

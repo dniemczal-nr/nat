@@ -35,8 +35,8 @@ public class ScenarioDataContainer {
         valueContainer.put(key + currentThread.getId(), value);
     }
 
-    public StringBuilder getTestFinalMessage() {
-        return testFinalMessage;
+    public String getTestFinalMessage() {
+        return testFinalMessage.toString();
     }
 
     public void appendToTestFinalMessage(String messageToAppend) {

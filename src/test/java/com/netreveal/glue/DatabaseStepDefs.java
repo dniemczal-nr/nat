@@ -16,7 +16,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class DatabaseStepDefs {
-    private ScenarioDataContainer scenarioDataContainer;
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
     private DatabaseDataHandler databaseDataHandler;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = Utils.getInstance();
@@ -42,7 +42,6 @@ public class DatabaseStepDefs {
 
     @When("I get from DB and store list of alerts that have just been generated from RT messages")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
-        scenarioDataContainer = ScenarioDataContainer.getInstance();
         testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(
@@ -81,11 +80,18 @@ public class DatabaseStepDefs {
         }
     }
 
+    @Then("I assert that CUSTOMERS required for BATCHWATCH processing exist in DB")
+    public void iAssertThatCustomersRequiredForBatchwatchProcessingExistInDb() {
+        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+        List<String> customerIdsToFindInDb = testDataHandler.getListOfCustomersIdsFromStoredBatchwatchCustomersFile();
+        boolean doExpectedCustomersExistInDb = databaseDataHandler.doExpectedCustomersExistInDb(customerIdsToFindInDb);
+        assertWithMessage(scenarioDataContainer.getTestFinalMessage()).that(doExpectedCustomersExistInDb).isTrue();
+    }
+
     @When("I get and store the date of the last QA build from the DB")
     public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
         databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String date = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
-        scenarioDataContainer = ScenarioDataContainer.getInstance();
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
     }
 
