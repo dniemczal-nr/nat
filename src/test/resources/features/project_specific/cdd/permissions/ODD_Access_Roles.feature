@@ -77,7 +77,6 @@ Feature: [BASE][P1] ODD Access Roles
     And I select current date to
     And I click button with label: "Search"
     And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
-    And I hove over element with title: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnSummary0_spanicon"
     And I click icon button with hint: "Add Note"
     And I click button with label: "Cancel" in popup section
     And I click icon button with hint: "Export to CSV"
