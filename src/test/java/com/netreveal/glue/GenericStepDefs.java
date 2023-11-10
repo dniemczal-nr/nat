@@ -353,9 +353,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     public void iDoNotSeeAnyActionButtons() {
         String actionsXpath = "//form[contains(@name,'EIM_AlertKeyActionForm')]//span";
         List<WebElement> actions = driver.findElements(By.xpath(actionsXpath));
-        (assertThat(actions.isEmpty())).isTrue();
+        assertThat(actions.isEmpty()).isTrue();
     }
-
 
     @When("^I run action: \"([^\"]*)\" with reason: \"([^\"]*)\"$")
     public void iRunWorkflowActionWithReason(String actionName, String reason) throws Throwable {

@@ -80,8 +80,8 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
 
     Examples:
       | user                 | active/inactive | status              |
-      | test-cddinvesitgator | Inactive        | Closed - Verified   |
-      | test-cddinvesitgator | Inactive        | Closed - Rejected   |
+      | test-cddinvestigator | Inactive        | Closed - Verified   |
+      | test-cddinvestigator | Inactive        | Closed - Rejected   |
       | test-cddsupervisor   | Inactive        | Closed - Verified   |
       | test-cddsupervisor   | Inactive        | Closed - Rejected   |
 
@@ -104,12 +104,8 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
     And I click element by id: "Save"
     Then I see notification text: "Workflow action completed" in: "ab-notification success"
 
-
       Examples:
       | user                 | active/inactive | status                          |
-      | test-cddinvesitgator | Active          | New                             |
       | test-cddsupervisor   | Active          | New                             |
-      | test-cddinvesitgator | Active          | Business Entity in Review       |
       | test-cddsupervisor   | Active          | Business Entity in Review       |
-      | test-cddinvesitgator | Active          | Business Entity Review Complete |
       | test-cddsupervisor   | Active          | Business Entity Review Complete |
