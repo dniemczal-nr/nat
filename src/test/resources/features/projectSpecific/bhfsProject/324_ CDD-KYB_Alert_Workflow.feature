@@ -61,3 +61,51 @@ Feature: Project Specific - 324 - CDD-KYB Alert Workflow
       | admin | Active          | New                             | Assign To Me      |        | Assign To Me     | Assign    |           |                 |              |
       | admin | Active          | Business Entity in Review       | Assign To Me      | Other  | Review Completed | Assign    |           |                 |              |
       | admin | Active          | Business Entity Review Complete | Assign To Me      | Other  | Assign To Me     | Assign    | Rework    | Close - Accept  | Close - Fail |
+
+    @BHFS-4117
+    @Negative
+  Scenario Outline: Check if CDD-KYB closed Alerts actions are not accessible
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
+    And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "<active/inactive>" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "<status>" from dropdown list with name: "STATUS_ID"
+    And I am searching for all alerts on All Alerts Page
+    And I am not able to assign one of alerts to me on All Alerts screen
+    And I select the first available alert on All Alerts Page
+   Then I see status: "<status>"
+    And I do not see any action button
+
+    Examples:
+      | user                 | active/inactive | status              |
+      | test-cddinvestigator | Inactive        | Closed - Verified   |
+      | test-cddinvestigator | Inactive        | Closed - Rejected   |
+      | test-cddsupervisor   | Inactive        | Closed - Verified   |
+      | test-cddsupervisor   | Inactive        | Closed - Rejected   |
+
+    @BHFS-4118
+  Scenario Outline: Check if CDD-KYB Alerts Mass actions are work properly
+    When I log into NetReveal as "<user>"
+    And I am on Main Menu
+    And I open menu item: "Group Work->All Alerts"
+    And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
+    And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "<active/inactive>" from dropdown list with name: "ACTIVE_FLAG"
+    And I select value: "<status>" from dropdown list with name: "STATUS_ID"
+    And I am searching for all alerts on All Alerts Page
+    And I select first alert checkbox on All Alerts Page
+    And I click button with label: "Assign"
+    And I enter value: "test cddinvestigator" to text field: "USER_NAME"
+    And I click element by id: "Search"
+    And I click on link with text: "test cddinvestigator"
+    And I enter value: "test" to text field: "COMMENT"
+    And I click element by id: "Save"
+    Then I see notification text: "Workflow action completed" in: "ab-notification success"
+
+      Examples:
+      | user                 | active/inactive | status                          |
+      | test-cddsupervisor   | Active          | New                             |
+      | test-cddsupervisor   | Active          | Business Entity in Review       |
+      | test-cddsupervisor   | Active          | Business Entity Review Complete |

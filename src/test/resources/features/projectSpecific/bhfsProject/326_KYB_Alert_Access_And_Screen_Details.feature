@@ -7,7 +7,7 @@
 @BHFS-3710
 @screenshot
 
-Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
+Feature: Project Specific - 326 - Check for KYB Alert Screen Details and Access
 
   Background:
     Given I open NetReveal Environment
@@ -49,7 +49,7 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
-    And I make sure that select view is set to "Watch List Manager" on All Alerts Page
+    And I make sure that select view is set to "Generic" on All Alerts Page
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
     And I am searching for all alerts on All Alerts Page
@@ -75,3 +75,4 @@ Feature: Project Specific - 323 - Check for KYB Alert Screen Details and Access
     Examples:
       | user  |
       | admin |
+
