@@ -396,10 +396,10 @@ Feature: [WLM_BATCH][P1] WLM Workflow
       | WLM Alerts CDD/ODD |
 
   @DNBPLATMIG-1847
-    @DNBPLATMIG-1202
-    @DNBPLATMIG-2154
-    @DNBPLATMIG-2917
-    @DNBPLATMIG-2899
+  @DNBPLATMIG-1202
+  @DNBPLATMIG-2154
+  @DNBPLATMIG-2917
+  @DNBPLATMIG-2899
   Scenario: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917][DNBPLATMIG-2899] Check if Link To New/Link to Existing case works correctly for WLM alerts - Assign To Me key action
     When I log into application by login: "admin" and password: "password"
     When I click on tab with label: "WLM Alerts CDD/ODD"
@@ -417,7 +417,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   @DNBPLATMIG-2154
   @DNBPLATMIG-2917
   @DNBPLATMIG-2899
-    @DNBPLATMIG-1985
+  @DNBPLATMIG-1985
     # Requirements changed by DNBPLATMIG-4880
   Scenario: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917][DNBPLATMIG-2899][DNBPLATMIG-1985] Check if Link To New/Link to Existing case works correctly for WLM alerts - Link To New Case key action
     When I log into application by login: "admin" and password: "password"
@@ -510,18 +510,8 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   @DNBPLATMIG-2998
   Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes
     When I log into application by login: "wlm_batch" and password: "Password1"
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Watch List Manager"
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I click button with label: "Search"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I click element with label: "Alert Management"
-    And I store value in field: "ALERT_IDENTIFIER"
+    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER" where "CHECK_NAME NOT LIKE '%Self_Declared_PEP_Bank%' AND ALERT_TEXT NOT LIKE '%SANCTION%' AND ALERT_TEXT NOT LIKE '%Self PEP%' AND SOURCE_SYSTEM = 'WLM BATCH' AND ROWNUM = 1"
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
     Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.NEW.ACTIONS"
     When I click WLM Key Action button with label: "Assign To Me"
     Then I see alert status: "Under Investigation"
@@ -570,7 +560,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "New" from dropdown list with name: "STATUS_ID"
     And I click button with label: "Search"
-    And I enter value: "sanctions" to filter field: "Detection Check"
+    And I enter value: "Sanctions" to filter field: "Detection Check"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     And I click element with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER"
@@ -654,7 +644,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     Then I do not see value: "[firstCaseName]" in field: "pairRight fieldspan_AML__CaseName_Edit"
     But I see value: "[firstCaseName]" in field: "CASE_NAME" in row: "1" in section name: "Related Cases (1)"
     When I click on link in row: "1" in field "ASSOC_CASE_NAME" in section name: "Related Cases (1)"
-    Then I see value: "[firstCaseName]" in field: "CASE_NAME"
+    Then I see value: "[firstCaseName]" in field: "pairRight fieldspan_AML__CaseName_Edit"
     And I logout from application
 
   @DNBPLATMIG-1847
@@ -807,7 +797,17 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I logout from application
 
   @DNBPLATMIG-2819
-  Scenario: [DNBPLATMIG-2819] Test for blank option available under Case reason dropdown
+  Scenario Outline: [DNBPLATMIG-2819] Test for blank option available under Case reason dropdown - creating case to link
+    When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
+    And I create new Case with narrativeCase: "DNBPLATMIG-2819", type: "<type>", organizationUnit: "Norway Eiendom"
+    And I logout from application
+
+    Examples:
+      | type                      |
+      | AML - Suspicious Activity |
+
+  @DNBPLATMIG-2819
+  Scenario Outline: [DNBPLATMIG-2819] Test for blank option available under Case reason dropdown
     When I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
     And I select View with name: "Generic"
@@ -821,31 +821,18 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Link To Existing Case"
     And I enter value: "* " to text field: "CASE_IDENTIFIER"
-    And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
-    Then I see screen ID: "DNB_WLM__SelectReasonCommentFlags"
-    When I click button with label: "Save"
-    Then I see success containing message: "Workflow action completed."
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Generic"
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "Under Investigation" from dropdown list with name: "STATUS_RESOURCE_KEY"
-    And I click button with label: "Search"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I click WLM Key Action button with label: "Link To Existing Case"
-    And I enter value: "* " to text field: "CASE_IDENTIFIER"
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "<type>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     Then I see screen ID: "DNB_WLM__SelectReasonCommentFlags"
     When I click button with label: "Save"
     Then I see success containing message: "Workflow action completed."
     And I logout from application
+
+    Examples:
+      | type                      |
+      | AML - Suspicious Activity |
+      | WLM - Sanctions & PEP     |
 
   @DNBPLATMIG-2215
   @DNBPLATMIG-1878

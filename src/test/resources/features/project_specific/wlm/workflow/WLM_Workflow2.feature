@@ -12,21 +12,10 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
   @DNBPLATMIG-1202
   Scenario: Check status and key actions for WLM Batch Workflow
     When I log into application by login: "admin" and password: "password"
-    And I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Watch List Manager"
-    And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I click button with label: "Search"
-    And I enter value: "WC_PEP" to filter field: "Detection Check"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-#    Then I click on tab with label: "WLM Batch Alerts"
-#    When I enter value: "New" to filter field: "Status"
-#    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Batch Alerts"
-    And I see alert status: "New"
-    And I run test for following jira stories: "DNBPLATMIG-2614"
+    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER" where "FIRST_REASON = 'PEP' AND ALERT_TEXT LIKE '%Self PEP%' AND ALERT_TEXT NOT LIKE '%SANCTION%' AND ROWNUM = 1"
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
+    Then I see alert status: "New"
+    When I run test for following jira stories: "DNBPLATMIG-2614"
     Then I see value: "Unknown" in field: "pairRight fieldspan_EIM_AlertSubjectDetailsPEPDesc"
     And I see value: "Unknown" in field: "pairRight fieldspan_EIM_AlertSubjectDetailsSELFPEPDesc"
     And I see value: "Unknown" in field: "pairRight fieldspan_EIM_AlertSubjectDetailsSanctionedDesc"
