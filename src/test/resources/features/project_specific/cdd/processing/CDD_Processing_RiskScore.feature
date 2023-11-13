@@ -32,6 +32,7 @@ Feature: [CDD][P2][DNBPLATMIG-2765][DNBPLATMIG-2018][DNBPLATMIG-3170][DNBPLATMIG
     When I click icon button with hint: "Close" in popup section
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
 #  CDD Alert Page -> CDD Score History & Score Contributions
+    And I click on tab with label: "CDD Score History"
     Then I see value: "[FINAL_RISK_SCORE]" in field: "cell_CDD_CDDRiskScore" in row: "1" in section name: "CDD Score History"
     When I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"
     And I click on link in row: "1" in field " CUSTOMER_NAME" in section name: "Customers"

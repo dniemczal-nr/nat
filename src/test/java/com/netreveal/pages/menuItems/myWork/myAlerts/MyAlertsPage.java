@@ -17,7 +17,7 @@ public class MyAlertsPage extends CommonNetRevealPage<MyAlertsPage> {
         return new MyAlertsPage().get();
     }
 
-    @FindBy(xpath = "//span[contains(text(),'+/- Columns']")
+    @FindBy(xpath = "//span[contains(text(),'+/- Columns')]")
     private WebElement plusMinusColumns;
 
     @FindBy(xpath = "//select[contains(@id,'ORGUNIT_ID')]")

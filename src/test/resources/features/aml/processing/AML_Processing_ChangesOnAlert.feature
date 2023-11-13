@@ -30,8 +30,8 @@ Feature: [AML][P2] Processing - Changes on Alert
       | New                         | STATUS_RESOURCE_KEY |
       | Pending                     | STATUS_RESOURCE_KEY |
       | Reassigned for Dual Control | STATUS_RESOURCE_KEY |
-      | Recommend to Accept         | STATUS_RESOURCE_KEY |
-      | Recommend to Reject         | STATUS_RESOURCE_KEY |
+      | Recommend To Accept         | STATUS_RESOURCE_KEY |
+      | Recommend To Reject         | STATUS_RESOURCE_KEY |
       | Referred                    | STATUS_RESOURCE_KEY |
       | Reopened                    | STATUS_RESOURCE_KEY |
       | Review Completed            | STATUS_RESOURCE_KEY |
@@ -112,16 +112,16 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click AML Key Action button with label: "<keyAction>"
-    And I select value: "Further Information Required from BU" from dropdown list with name: "REASON_CODE"
+    And I select value: "Further Information <value> from BU" from dropdown list with name: "REASON_CODE"
     And I enter value: "Change status test" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see value: "<status>" in field: "pairRight fieldspan_AML__Status"
     And I logout from application
 
     Examples:
-      | keyAction               | status               |
-      | Request for Information | Awaiting Information |
-      | Information Received    | Triage               |
+      | keyAction               | status               | value    |
+      | Request for Information | Awaiting Information | Required |
+      | Information Received    | Triage               | Received |
 
   @DNBPLATMIG-478
   @DNBPLATMIG-407
@@ -230,6 +230,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I click button with label: "Clear"
     And I enter value: "19/11/2000" to text field: "CREATION_TIMESTAMP_FROM"
     And I select current date to
+    And I open section with text: "Supplementary Attributes" if it is not opened
     And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I select value: "Triage" from dropdown list with name: "STATUS_RESOURCE_KEY"
     And I click button with label: "Search"

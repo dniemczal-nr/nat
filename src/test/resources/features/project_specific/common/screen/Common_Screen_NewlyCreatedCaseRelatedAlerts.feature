@@ -37,7 +37,8 @@ Feature: [Common][P2][DNBPLATMIG-4107] Screen - Newly created 7.7 case should di
     # Workaround - choosing text link Related Alerts opens Related Alerts from Alert perspective and in test case it
     # should be from Case perspective. Choosing text link Cards, and then choosing Related Alerts tab returns the correct
     # table
-    When I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions" and choose text link: "Cards"
+    When I click element by id: "EIM_ViewAssembleCaseInformationCaseDetailsEIM_btnEntities3_spanicon"
+    #When I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions" and choose text link: "Cards"
     And I click on tab with part of label: "Related Alerts"
     Then I assert that number of rows did not change in section "Related Alerts"
     And I logout from application

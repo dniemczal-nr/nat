@@ -1299,12 +1299,13 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         utils.waitForElementVisibility(By.xpath(xpath));
     }
 
-    @And("^I fulfill Search EIM User page with user: \"([^\"]*)\"$")
+    @When("^I fulfill Search EIM User page with user: \"([^\"]*)\"$")
     public void iFulfillSearchEIMUserPageWithUser(String username) throws Throwable {
         genericStep.iSeePageWithTitle("Search EIM User");
         genericStep.iEnterValueToTextField(username, "USER_NAME");
         genericStep.iClickButtonWithLabel("Search");
-        genericStep.iClickOnLinkWithText(username);
+        genericStep.iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(String.format("//a[contains(text(), "
+                + "'%s')]", username));
     }
 
     @And("^I send notification to the user: \"([^\"]*)\" as Mass Action$")

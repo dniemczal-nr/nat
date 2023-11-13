@@ -7,9 +7,11 @@ import com.netreveal.support.Utils;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.remote.LocalFileDetector;
 import org.testng.Assert;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.math.BigInteger;
@@ -438,8 +440,10 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
 
     @When("^I run DB update from file: \"([^\"]*)\"$")
     public void iRunDbUpdateFromFile(String fileName) throws IOException {
+        LocalFileDetector localFileDetector = new LocalFileDetector();
         String path = "testFiles/sqlQueries/" + fileName;
-        String content = new String(Files.readAllBytes(Paths.get(path)));
+        File localFile = localFileDetector.getLocalFile(path);
+        String content = new String(Files.readAllBytes(Paths.get(localFile.getCanonicalPath())));
         try {
             PreparedStatement stm = DatabaseConnection.connection.prepareStatement(content);
             stm.executeUpdate();

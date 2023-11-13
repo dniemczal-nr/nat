@@ -9,12 +9,12 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     And I log into application by login: "admin" and password: "password"
 
   @DNBPLATMIG-2418
-  @DNBPLATMIG-3125
-  @DNBPLATMIG-3279
-  @DNBPLATMIG-3126
-  @DNBPLATMIG-3303
-  Scenario: [AC S1][AC S3] Performed by in the score history should hold the right user name
-    When I go to Customer with id: "0101070010B"
+    @DNBPLATMIG-3125
+    @DNBPLATMIG-3279
+    @DNBPLATMIG-3126
+    @DNBPLATMIG-3303
+  Scenario Outline: [AC S1][AC S3] Performed by in the score history should hold the right user name
+    When I go to Customer with id: "<custID>"
     And I click element with label: "CDD Risk"
     And I run test for following jira stories: "DNBPLATMIG-1865"
     Then I see value: "View" in field: "cell_DNB_XML_Report" in row: "1" in section name: "Customer CDD Risk History"
@@ -33,7 +33,7 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
       | admin lastname | cell_CDD_PerformedBy | 1          | Customer CDD Risk History |
     When I logout from application
     And I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
-    And I go to Customer with id: "0101070010B"
+    And I go to Customer with id: "<custID>"
     And I click element with label: "CDD Risk"
     And I click button with label: "Rescore"
     And I enter value: "New Rescore 2" to text field: "COMMENTS" in popup section
@@ -61,7 +61,6 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     And I enter value: "admin lastname" to text field: "PERFORMED_BY_SUBJECT"
     And I click button with label: "Search"
     Then I see value: "admin lastname" in cell: "4" in row: "1" in section id: "EIM_CustHistoryAuditLogMatchingList"
-    When I logout from application
     And I clear step specific jiras
     And I enter value: "New Rescore" to text field: "COMMENTS" in popup section
     And I click button with label: "Submit" in popup section
@@ -73,7 +72,7 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
       | admin lastname | cell_CDD_PerformedBy | 1          | Customer CDD Risk History |
     When I logout from application
     And I log into application by login: "dnb_norwegian_aml_investigator" and password: "Password1"
-    And I go to Customer with id: "0101070010B"
+    And I go to Customer with id: "<custID>"
     And I click element with label: "CDD Risk"
     And I click button with label: "Rescore"
     And I enter value: "New Rescore 2" to text field: "COMMENTS" in popup section
@@ -102,3 +101,7 @@ Feature: [CDD][P2][DNBPLATMIG-2418][DNBPLATMIG-3125][DNBPLATMIG-3279][DNBPLATMIG
     And I click button with label: "Search"
     Then I see value: "admin lastname" in cell: "4" in row: "1" in section id: "EIM_CustHistoryAuditLogMatchingList"
     And I logout from application
+
+    Examples:
+      | custID      |
+      | 0101070010B |

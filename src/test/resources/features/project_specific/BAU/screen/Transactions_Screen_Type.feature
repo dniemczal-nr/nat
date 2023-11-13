@@ -52,15 +52,14 @@ Feature: [BAU][P2] Transaction Type
     And I click button with label: "Clear"
     And I click icon button with hint: "Transaction Date Between To Calendar Control"
     And I click button with label: "Today"
-    And I select value: "Fondshendelse" from tokenized list with name: "DNB_EIM_CustTransSearch_txType"
+    And I select value: "<value>" from tokenized list with name: "DNB_EIM_CustTransSearch_txType"
     And I click button with label: "Search"
-    # TODO General method for validation filtering
-    Then I see value: "Fondshendelse" in field: "TXN_TYPE_NAME" in row: "1" in section name: "List View - Export"
+    Then I am validating filtering for column with fieldname: "TXN_TYPE_NAME" and value: "<value>"
     And I logout from application
 
     Examples:
-      | accountNo             |
-      | REFACCTEST10320090105 |
+      | accountNo             | value                      |
+      | REFACCTEST10320090105 | Utbetaling/nedbetaling lån |
 
   @DNBES-192
   Scenario: [DNBES-192] Failure in Customers Interface of Tab Transactions

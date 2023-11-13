@@ -64,6 +64,7 @@ Feature: [BASE][P1] CDD Workflow
 
   @DNBPLATMIG-1922
     @DNBPLATMIG-3147
+    # Requirements changed by DNBPLATMIG-3032
   Scenario: [AC S3][DNBPLATMIG-1922][DNBPLATMIG-3147] Updated reason codes for CDD alerts
     When I log into application by login: "admin" and password: "password"
     And I enter value: "New" to filter field: "Status"
@@ -73,7 +74,6 @@ Feature: [BASE][P1] CDD Workflow
     And I click Key Action button with label: "Close Accept"
     Then I see value: "Customer Accepted" in dropdown list with name: "REASON_CODE"
     And I see value: "Erroneous Alert" in dropdown list with name: "REASON_CODE"
-    And I see value: "Red flag identified" in dropdown list with name: "REASON_CODE"
     When I click button with label: "Cancel"
     And I run test for following jira stories: "DNBPLATMIG-3147"
     And I click Key Action button with label: "Recommend To Reject"
@@ -88,7 +88,6 @@ Feature: [BASE][P1] CDD Workflow
     And I see value: "Erroneous Alert" in dropdown list with name: "REASON_CODE"
     When I click button with label: "Cancel"
     And I logout from application
-    Then I am on login page
 
   @DNBPLATMIG-3031
     @DNBPLATMIG-3048

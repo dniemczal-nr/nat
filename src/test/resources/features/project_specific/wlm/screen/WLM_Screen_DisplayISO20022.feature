@@ -17,7 +17,7 @@ Feature: [WLM][P2][DNBPLATMIG-3923] Screen - Display ISO20022 Message Details on
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     Then I see page with title: "EIM: Alert:"
-    And I assert that value "TransactionId" from section "Message Details" is equal to value "transaction_reference" from section "Parsed Fields: 5000"
+    And I assert that value "TransactionId" from section "Message Details" is equal to value "transaction_reference" from section "Parsed Fields"
     And I logout from application
 
     Examples:

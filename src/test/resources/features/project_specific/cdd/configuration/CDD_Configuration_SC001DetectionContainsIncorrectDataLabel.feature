@@ -66,7 +66,7 @@ Feature: [CDD][P1][DNBPLATMIG-4463] Configuration - SC001 Detection contains inc
     And I wait and refresh after rescore
     And I wait and refresh after rescore
     And I click on tab with part of label: "Override"
-    Then I see value: "SC001 AML SAR (Customer)" in field: "ContributionCheckName"
+    Then I see value: "SC001 AML SAR (Customer)" in field: "cell_CDD_ContributionCheckName" in the table
     And I logout from application
 
     Examples:

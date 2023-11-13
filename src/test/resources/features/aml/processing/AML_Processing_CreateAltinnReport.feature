@@ -41,7 +41,7 @@ Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-
     Then I do not see value: "Altinn Review" in field: "ALTINN_STATUS_NAME"
     When I clear step specific jiras
     And I run test for following jira stories: "DNBPLATMIG-783,DNBPLATMIG-576"
-    Then I see value: "Norway Eiendom" in field: "ORGUNIT_NAME"
+    Then I see value: "Norway Eiendom" in field: "pairRight fieldspan_DNB_AML_OrgUnit"
     And I see value: "Nei" in dropdown list with name: "MT2_TERR_FIN"
     When I click button with label: "Save"
     And I run test for following jira stories: "DNBPLATMIG-428,DNBPLATMIG-576"

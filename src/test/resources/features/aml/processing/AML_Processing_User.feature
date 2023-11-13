@@ -146,29 +146,68 @@ Feature: [AML][P2] Processing - AML Investigator and Control Home Pages on User
 
   @DNBPLATMIG-1068
   @DNBPLATMIG-2053
-  Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case
+  Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - Creating 1st alert
     When I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "testControl", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
-    And I store value in field: "ALERT_IDENTIFIER"
+    And I am getting Alert ID from main content on Alert Details Page
     And I logout from application
-    And I log into application by login: "controllertest" and password: "Password1"
-    And I go to Alert with id: "[ALERT_IDENTIFIER]"
-    And I hove over element with title: "Assign"
+
+  @DNBPLATMIG-1068
+  @DNBPLATMIG-2053
+  Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - controllertest user and linking buttons visibility
+    When I log into application by login: "controllertest" and password: "Password1"
+    And I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     Then I do not see button with label: "Link To Existing Case"
     And I do not see button with label: "Link To New Case"
     And I do not see button with label: "Link To Current Case"
-    When I logout from application
+    And I logout from application
+
+  @DNBPLATMIG-1068
+  @DNBPLATMIG-2053
+  Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - Reassigning Alert
+    When I log into application by login: "controllertest" and password: "Password1"
+    And I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click AML Key Action button with label: "Reassign"
+    And I select value: "Alert Ready for Treatment" from dropdown list with name: "REASON_CODE"
+    And I enter value: "AT" to text field: "COMMENT"
+    And I click button with label: "Save"
+    And I fulfill Search EIM User page with user: "aml controller"
+    And I logout from application
+
+  @DNBPLATMIG-1068
+  @DNBPLATMIG-2053
+  Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - Creating a new alert and linking it
     And I log into application by login: "admin" and password: "password"
     And I create new Alert with alertDescription: "testControl2", type: "AML - Suspicious Activity", organizationUnit: "Norway LC", score: "99"
-    And I store value in field: "ALERT_IDENTIFIER"
+    And I am getting Alert ID from main content on Alert Details Page
     And I link Case to Alert
     And I logout from application
-    And I log into application by login: "controllertest" and password: "Password1"
-    And I go to Alert with id: "[ALERT_IDENTIFIER]"
+
+  @DNBPLATMIG-1068
+  @DNBPLATMIG-2053
+  Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - Validating Linking from controltest user
+    When I log into application by login: "controllertest" and password: "Password1"
+    And I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     Then I see value: "Linked" in field: "pairRight fieldspan_AML__Status"
     But I do not see button with label: "Unlink"
-    When I logout from application
-    And I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
+    And I logout from application
+
+  @DNBPLATMIG-1068
+  @DNBPLATMIG-2053
+  Scenario: [DNBPLATMIG-1068][DNBPLATMIG-2053] User - Controller can not link an alert to Existing case - Status Triage validation from dnb_norwegian_aml_controller
+    When I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
     And I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I maximize Search My Alerts section
     And I select value: "AML - Suspicious Activity" from dropdown list with name: "DOMAIN_ID"

@@ -21,7 +21,8 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     @DNBPLATMIG-1033
     @DNBPLATMIG-3135
   Scenario Outline: [AC S1] Entity section - Add Entity Links for Altinn Cases - Creating and linking cases
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -37,7 +38,8 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
   @DNBPLATMIG-1033
   @DNBPLATMIG-3135
   Scenario: [AC S1] Entity section - Add Entity Links for Altinn Cases - Creating Altinn report
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -50,7 +52,8 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     @DNBPLATMIG-3135
     @DNBPLATMIG-474
   Scenario Outline: [AC S1][DNBPLATMIG-1218][DNBPLATMIG-474] Entity section - Add Entity Links for Altinn Cases - Add Entity Link Page
-    When I select menu option: "Group Work->All Cases" to call screen
+    When I unlock all entities
+    And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
@@ -82,7 +85,7 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
     And I run test for following jira stories: "DNBPLATMIG-822"
-    And I link Case to New Customer with customerName: "%ZULKIFLI MUSA ABDUL HIR%"
+    And I link Case to New Customer as Main Subject with customerName: "%ZULKIFLI MUSA ABDUL HIR%"
     And I go to Add Altinn Entity Link
     And I select value: "10801050000 - ABD AL HAFIZ, ABD" from dropdown list with name: "PO_SELECTED_NUMBER_A"
     And I select value: "23801050000 - MUSA ABDUL HIR, ZULKIFLI" from dropdown list with name: "PO_SELECTED_NUMBER_B"

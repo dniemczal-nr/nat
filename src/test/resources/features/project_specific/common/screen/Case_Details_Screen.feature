@@ -45,11 +45,11 @@ Feature: [BASE][P2] Admin Permissions
   Scenario Outline: [AC S1][DNBPLATMIG-3189] Case Name - Case Name is not displayed correctly (Create a new AML Case on Customer via toolbar button)
     When I go to Customer with name: "<customer>"
     And I click icon button with hint: "Create a new AML case on Customer"
-    And I see value: "<caseName>" in field: "CASE_NAME"
-    And I enter value: "Test" to text field: "CASE_NARRATIVE"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML_CreateCaseTC_CaseName_Edit"
+    When I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
-    And I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML_CreateCaseTC_CaseName"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML_CreateCaseTC_CaseName"
     And I logout from application
 
     Examples:
@@ -105,7 +105,7 @@ Feature: [BASE][P2] Admin Permissions
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I link Case to New Customer as Main Subject with customerName: "<custName>"
+    And I link Alert to New Customer as Main Subject with customerName: "<custName>"
     And I logout from application
 
     Examples:

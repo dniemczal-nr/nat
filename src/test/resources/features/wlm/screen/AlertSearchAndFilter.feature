@@ -26,7 +26,6 @@ Feature: [WLM][P3][DNBPLATMIG-34] All Alerts - Search_Filter 2
       | VALUE | COLUMN           | TABLE               |
       | WSR   | Alert Identifier | Matching WLM Alerts |
       | EU    | Description      | Matching WLM Alerts |
-      | WC    | Detection Check  | Matching WLM Alerts |
       | 999   | Amount           | Matching WLM Alerts |
       | EUR   | Currency         | Matching WLM Alerts |
 
@@ -53,6 +52,7 @@ Feature: [WLM][P3][DNBPLATMIG-34] All Alerts - Search_Filter 2
     And I click button with label: "Search"
     And I wait here for: "2" seconds
     And I clear filters on interactive section
+    And I add the "<COLUMN>" column to the result section on all alerts
     And I enter value: "<VALUE>" to filter field: "<COLUMN>"
     And I wait for end of the processing
     And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"

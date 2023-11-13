@@ -2573,6 +2573,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
+    @Then("^I see value: \"([^\"]*)\" in field: \"([^\"]*)\" in \"(\\d*)\" row$")
+    public void iSeeValueInFieldInRow(String value, String fieldName, int row) throws Throwable {
+        String xpath = String.format("(//span[contains(@class, '%s') and contains(text(), '%s')])[%d]", fieldName,
+                value, row);
+        utils.waitForElementVisibility(By.xpath(xpath));
+        iWaitForProcessingEnd();
+    }
+
     /**
      * It checks if the given value is in the given field in the table. If no the step (scenario) will fail.
      * The field name is a name of the database column from the field definition. Use this method, when there is a <td>
@@ -3852,13 +3860,20 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      *
      * @param title e.g. title="Select View" or title="[CASE_ID]"
      */
-    @And("^I hove over element with title: \"([^\"]*)\"$")
+    @When("^I hove over element with title: \"([^\"]*)\"$")
     public void iHoveOverElementWithTitle(String title) {
         String xpath = String.format(utils.getLocatorPropValue("XPATH_ELEMENT_TITLE"), title);
         utils.waitForElementVisibility(By.xpath(xpath));
         WebElement element = driver.findElement(By.xpath(xpath));
         Actions action = new Actions(driver);
-        action.moveToElement(element).pause(3000).build().perform();
+        try {
+            action.moveToElement(element).pause(3000).build().perform();
+        } catch (ElementNotInteractableException e) {
+            JavascriptExecutor executor = (JavascriptExecutor) driver;
+            executor.executeScript("arguments[0].scrollIntoView(true);", element);
+            action.moveToElement(element).pause(3000).build().perform();
+        }
+
     }
 
     /**
@@ -4386,7 +4401,7 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         iWaitForProcessingEnd();
     }
 
-    @And("^I sort and validate sorted values for column: \"([^\"]*)\" with field \"([^\"]*)\" in section: \"([^\"]*)"
+    @When("^I sort and validate sorted values for column: \"([^\"]*)\" with field \"([^\"]*)\" in section: \"([^\"]*)"
             + "\"$")
     public void iSortAndValidateSortedValuesForColumnInSection(String columnName,
                                                                String fieldName, String sectionName)
@@ -4408,8 +4423,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             value = element.getText();
             beforeSort.add(value);
         }
-
         iClickOnColumnHeaderWithLabelToSort(columnName);
+        iWaitForProcessingEnd();
 
         for (int i = 1; i < numberOfRows; i++) {
             String xpath = "(" + rowXpath + "//td[contains(@class,'" + fieldName + "')])[" + i + "]";
@@ -4417,7 +4432,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             value = element.getText();
             afterSort.add(value);
         }
-
         assertThat(beforeSort.equals(afterSort)).isFalse();
     }
 
@@ -4493,6 +4507,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         String xpath = "(//a[contains(text(),'" + utils.getOrConvertValue(identifier) + "')]"
                 + "/ancestor::td[contains(@class, '" + fieldname + "')]/preceding-sibling::td//input[@type='checkbox'])"
                 + "[" + iterator + "]";
+        utils.waitForElementVisibility(By.xpath(xpath));
+        driver.findElement(By.xpath(xpath)).click();
+        iWaitForProcessingEnd();
+    }
+
+    @When("^I click on \"(\\d*.)\" checkbox with not migrated cases in field with name: \"([^\"]*)\"$")
+    public void iClickOnCheckBoxWithNotMigratedCasesInFieldWithName(int rowNo, String fieldname)
+            throws Throwable {
+        String xpath = String.format("(//a[not(contains(text(),'(H)'))]/ancestor::td[contains(@class, '%s')]"
+                + "/preceding-sibling::td//input[@type='checkbox'])[%d]", fieldname, rowNo);
         utils.waitForElementVisibility(By.xpath(xpath));
         driver.findElement(By.xpath(xpath)).click();
         iWaitForProcessingEnd();

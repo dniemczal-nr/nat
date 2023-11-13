@@ -41,155 +41,133 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
     Then I see value: "Norway Eiendom" in field: " ORGUNIT_CODE" in row: "1" in section name: "Matching Customers"
     And I logout from application
 
+    # Requirements changed by DNBPLATMIG-4828
+
   @DNBPLATMIG-34
-  Scenario: [DNBPLATMIG-34] Check functionalities in CDD Risk tab and CDD Risk All Orgs tab
-    When I go to Customer with id: "999999"
-    And I run test for following jira stories: "DNBPLATMIG-1629,DNBPLATMIG-1669"
+    @DNBPLATMIG-1629
+    @DNBPLATMIG-1669
+    @DNBPLATMIG-1570
+    @DNBPLATMIG-1933
+    @DNBPLATMIG-1714
+    @DNBPLATMIG-1354
+  Scenario Outline: [DNBPLATMIG-34][DNBPLATMIG-1629][DNBPLATMIG-1669][DNBPLATMIG-1570][DNBPLATMIG-1933][DNBPLATMIG-1714][DNBPLATMIG-1354] Check functionalities in CDD Risk tab and CDD Risk All Orgs tab - Overrides column visibility
+    When I go to Customer with id: "<custID>"
     And I click on tab with label: "CDD Risk"
-    And I store value in field: "SCENARIO_MODEL_ID"
-    When I run test for following jira stories: "DNBPLATMIG-1570,DNBPLATMIG-1933,DNBPLATMIG-1714,DNBPLATMIG-1354"
-    And I see column: "Overrides" in section: "Score Contributions"
-    And I click on link with text: "Risk Score Analysis"
-    And I see column: "Overrides" in section: "Risk Pillars scores"
-#    Left CDD Risk Score
-    When I run test for following jira stories: "DNBPLATMIG-1841"
-    And I store value in field: "cell_CDD_RiskScore_1" in row: "1" in section id: "CDD_CDDScoreHistoryLeft_listTable"
-    Then I see value: "[cell_CDD_RiskScore_1]" in field: "pairRight fieldspan_CDD_Score" in section id: "CRR_CDDRiskPillarsScoreListLeft"
-    And I see value: "CDD Risk Score:" in field: "DNB_CDD_CDDRiskPillarsScoreListLeft__CDD_Score"
-    When I run test for following jira stories: "DNBPLATMIG-2201"
-#    SM Config Left and Right
-    Then I see value: "[SCENARIO_MODEL_ID]" in field: "SCENARIO_MODEL_ID" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft"
-    And I see value: "[SCENARIO_MODEL_ID]" in field: "SCENARIO_MODEL_ID" in section id: "DNB_CDD_CDDRiskPillarsScoreListRight"
-    And I see value: "[SCENARIO_MODEL_ID]" in field: "SCENARIO_MODEL_ID" in section id: "sectionContent-section3843"
-    And I see value: "[SCENARIO_MODEL_ID]" in field: "SCENARIO_MODEL_ID" in section id: "sectionContent-section3844"
-#    Left Score Date
-    When I store value in field: "cell_CDD_ScoreTimeStamp" in row: "1" in section id: "CDD_CDDScoreHistoryLeft_listTable"
-    And I click on link in row: "1" in field "cell_CDD_ContibutionsLink_1" in section id: "CDD_CDDScoreHistoryLeft_listTable"
-    Then I see value: "[cell_CDD_ScoreTimeStamp]" in field: "SCORE_TIMESTAMP" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft"
-    And I see value: "[cell_CDD_ScoreTimeStamp]" in field: "SCORE_TIMESTAMP" in section id: "sectionContent-section3843"
-    And I see value: "CDD Risk Score:" in field: "DNB_CDD_CDDRiskPillarsScoreListLeft"
-#    Right Score Date
-    When I store value in field: "cell_CDD_ScoreTimeStamp" in row: "1" in section id: "CDD_CDDScoreHistoryRight"
-    And I click on link in row: "1" in field "cell_CDD_ContibutionsLink_2" in section id: "CDD_CDDScoreHistoryRight"
-    Then I see value: "[cell_CDD_ScoreTimeStamp]" in field: "SCORE_TIMESTAMP" in section id: "DNB_CDD_CDDRiskPillarsScoreListRight"
-    And I see value: "[cell_CDD_ScoreTimeStamp]" in field: "SCORE_TIMESTAMP" in section id: "sectionContent-section3844"
-#    Right CDD Risk Score
-    When I store value in field: "cell_CDD_RiskScore_2" in row: "1" in section id: "CDD_CDDScoreHistoryRight"
-    Then I see value: "[cell_CDD_RiskScore_2]" in field: "SCORE" in section id: "DNB_CDD_CDDRiskPillarsScoreListRight"
-#    Compare Left
-    And I see following values in table in section with following id
-      | VALUE     | FIELD NAME                               | ROW NUMBER | SECTION ID                                    |
-      | Override  | cell_DNB_CDD_RiskPillarsScore_PillarName | 1          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | Geography | cell_DNB_CDD_RiskPillarsScore_PillarName | 2          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | Customer  | cell_DNB_CDD_RiskPillarsScore_PillarName | 3          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | Channel   | cell_DNB_CDD_RiskPillarsScore_PillarName | 4          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | Product   | cell_DNB_CDD_RiskPillarsScore_PillarName | 5          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-#  Compare Right
-    And I see following values in table in section with following id
-      | VALUE     | FIELD NAME                               | ROW NUMBER | SECTION ID                                     |
-      | Override  | cell_DNB_CDD_RiskPillarsScore_PillarName | 1          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | Geography | cell_DNB_CDD_RiskPillarsScore_PillarName | 2          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | Customer  | cell_DNB_CDD_RiskPillarsScore_PillarName | 3          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | Channel   | cell_DNB_CDD_RiskPillarsScore_PillarName | 4          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | Product   | cell_DNB_CDD_RiskPillarsScore_PillarName | 5          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-#    Compare Left Initial Pillar Score
-    And I see following values in table in section with following id
-      | VALUE | FIELD NAME                                           | ROW NUMBER | SECTION ID                                    |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 1          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 2          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 3          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | 60    | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 4          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 5          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-    #  Compare Right Initial Pillar Score
-    And I see following values in table in section with following id
-      | VALUE | FIELD NAME                                           | ROW NUMBER | SECTION ID                                     |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 1          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 2          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 3          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | 60    | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 4          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_InitialPillarRiskScore | 5          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-    #    Compare Left Weighted Score
-    And I see following values in table in section with following id
-      | VALUE | FIELD NAME                                  | ROW NUMBER | SECTION ID                                    |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_WeightedScore | 1          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_WeightedScore | 2          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_WeightedScore | 3          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | 6     | cell_DNB_CDD_RiskPillarsScore_WeightedScore | 4          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_WeightedScore | 5          | DNB_CDD_CDDRiskPillarsScoreListLeft_listTable |
-    #  Compare Right Weighted Score
-    And I see following values in table in section with following id
-      | VALUE | FIELD NAME                                  | ROW NUMBER | SECTION ID                                     |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_WeightedScore | 1          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_WeightedScore | 2          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_WeightedScore | 3          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | 6     | cell_DNB_CDD_RiskPillarsScore_WeightedScore | 4          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-      | 0     | cell_DNB_CDD_RiskPillarsScore_WeightedScore | 5          | DNB_CDD_CDDRiskPillarsScoreListRight_listTable |
-#    Red background in Risk Pillars scores
-#    And I see warning background in row: "1" for field: "DNB_CDD_CDDRiskPillarsScoreListLeftrow0" in section id: "DNB_CDD_CDDRiskPillarsScoreListLeft_listTable"
-#    And I see warning background in row: "1" for field: "DNB_CDD_CDDRiskPillarsScoreListRightrow0" in section id: "DNB_CDD_CDDRiskPillarsScoreListRight_listTable"
-    When I click on column header with label: "Check Name" in section with id: "DNB_CDD_PillarOvrAnalysisDetailsLeft" to sort
-#    Override Left
-    Then I see following values in table in section with following id
-      | VALUE                                                                | FIELD NAME                       | ROW NUMBER | SECTION ID                                     |
-      | 0                                                                    | cell_CDD_ContributionScore_1     | 10         | DNB_CDD_PillarOvrAnalysisDetailsLeft_listTable |
-      | SC021 AML SAR Branches (Customer)                                    | cell_CDD_ContributionCheckName_1 | 10         | DNB_CDD_PillarOvrAnalysisDetailsLeft_listTable |
-      | Total number of SARs reported for this customer outside of Norway: 0 | cell_CDD_ContributionInfo_1      | 10         | DNB_CDD_PillarOvrAnalysisDetailsLeft_listTable |
-#    Override Right
-    And I see following values in table in section with following id
-      | VALUE                                               | FIELD NAME                       | ROW NUMBER | SECTION ID                                      |
-      | 0                                                   | cell_CDD_ContributionScore_1     | 1          | DNB_CDD_PillarOvrAnalysisDetailsRight_listTable |
-      | SC001 AML SAR (Customer)                            | cell_CDD_ContributionCheckName_1 | 1          | DNB_CDD_PillarOvrAnalysisDetailsRight_listTable |
-      | Total number of SARs reported for this customer = 1 | cell_CDD_ContributionInfo_1      | 1          | DNB_CDD_PillarOvrAnalysisDetailsRight_listTable |
-#    Red background in Risk Pillars scores
-#    And I see warning background in row: "10" for field: "DNB_CDD_PillarOvrAnalysisDetailsLeftrow9" in section id: "DNB_CDD_PillarOvrAnalysisDetailsLeft_listTable"
-#    And I see warning background in row: "1" for field: "DNB_CDD_PillarOvrAnalysisDetailsRightrow0" in section id: "DNB_CDD_PillarOvrAnalysisDetailsRight_listTable"
+    Then I see column: "Overrides" in section: "Score Contributions"
+    When I click on link with text: "Risk Score Analysis"
+    Then I see column: "Overrides" in section: "Risk Pillars scores"
     And I logout from application
 
-  @DNBPLATMIG-1306
-  @DNBPLATMIG-3125
-  Scenario: [AC S1][DNBPLATMIG-1306][DNBPLATMIG-3125] Check Pillar / Overrides risk score
-    When I go to Customer with id: "02096044844_TEST_67"
-    And I click element with label: "CDD Risk"
-    When I run test for following jira stories: "DNBPLATMIG-1993"
-    And I store numeric value from tab with part of the label: "Score Contributions"
-    And I see value: "[Score Contributions]" in text field: "FINAL_RISK_SCORE"
-    And I clear step specific jiras
-    When I run test for following jira stories: "DNBPLATMIG-1715"
-    And I see field with label: "Overrides activated" in section: "Score Contributions"
-#    And I see field: "OVERRIDES_ACTIVATED_NUMBER" - already changed required
-    And I clear step specific jiras
-    When I run test for following jira stories: "DNBPLATMIG-2263,DNBPLATMIG-1664,DNBPLATMIG-2664"
-    And I click column: "Pillar Name" in section: "Score Contributions"
-    And I click column: "Initial Pillar Score" in section: "Score Contributions"
-    And I click column: "Initial Pillar Risk Level" in section: "Score Contributions"
-    And I click column: "Weighted Score" in section: "Score Contributions"
-    And I click column: "Overrides" in section: "Score Contributions"
-    When I run test for following jira stories: "DNBPLATMIG-1710,DNBPLATMIG-1709,DNBPLATMIG-1659,DNBPLATMIG-1712"
-    And I see following values in table in section with following id
-      | VALUE     | FIELD NAME              | ROW NUMBER | SECTION ID                                |
-      | Geography | cell_DNB_CDD_PillarName | 1          | DNB_CDDScoreContributionListOvr_listTable |
-      | Customer  | cell_DNB_CDD_PillarName | 2          | DNB_CDDScoreContributionListOvr_listTable |
-      | Channel   | cell_DNB_CDD_PillarName | 3          | DNB_CDDScoreContributionListOvr_listTable |
-      | Product   | cell_DNB_CDD_PillarName | 4          | DNB_CDDScoreContributionListOvr_listTable |
-      | Override  | cell_DNB_CDD_PillarName | 5          | DNB_CDDScoreContributionListOvr_listTable |
-    And I click on tab with part of label: "Geography"
-    And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "1" in section id: "DNB_CDDScoreContributionListOvr_listTable"
-    And I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "SCORE" in section id: "DNB_CDD_PillarGeoDetails"
-    And I click on tab with part of label: "Customer"
-    And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "2" in section id: "DNB_CDDScoreContributionListOvr_listTable"
-    And I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "SCORE" in section id: "DNB_CDD_PillarCusDetails"
-    And I click on tab with part of label: "Channel"
-    And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "3" in section id: "DNB_CDDScoreContributionListOvr_listTable"
-    And I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "SCORE" in section id: "DNB_CDD_PillarChnDetails"
-    And I click on tab with part of label: "Product"
-    And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "4" in section id: "DNB_CDDScoreContributionListOvr_listTable"
-    And I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "SCORE" in section id: "DNB_CDD_PillarPrdDetails"
-    And I click on tab with part of label: "Override"
-    And I store value in field: "cell_DNB_CDD_InitialPillarScore" in row: "5" in section id: "DNB_CDDScoreContributionListOvr_listTable"
-    And I see value: "[cell_DNB_CDD_InitialPillarScore]" in field: "SCORE" in section id: "DNB_CDD_PillarOvrDetails"
-    When I run test for following jira stories: "DNBPLATMIG-1673"
-    And I click on tab with part of label: "Override"
-    And I click column: "Check Name" in section: "Override"
-    And I click column: "Score" in section: "Override"
-    And I clear step specific jiras
+    Examples:
+      | custID |
+      | 999999 |
+
+  @DNBPLATMIG-34
+    @DNBPLATMIG-1841
+  Scenario Outline: [DNBPLATMIG-34][DNBPLATMIG-1841] Check functionalities in CDD Risk tab and CDD Risk All Orgs tab - validation of <action>
+    When I go to Customer with id: "<custID>"
+    And I click on tab with label: "CDD Risk"
+    And I click on link with text: "Risk Score Analysis"
+    And I click on link in row: "1" in field "<clickedField>" in section id: "<clickedSection>"
+    And I store value in field: "<storedField>" in row: "1" in section id: "<storedSection>"
+    Then I see value: "[<storedField>]" in field: "<validatedField>" in section id: "<validatedSection>"
     And I logout from application
+
+    Examples:
+      | custID | action               | clickedField                | clickedSection                     | storedField             | storedSection                      | validatedField                               | validatedSection                      |
+      | 999999 | Left CDD Risk Score  | cell_CDD_ContibutionsLink_1 | CDD_CDDScoreHistoryLeft_listTable  | cell_CDD_RiskScore_1    | CDD_CDDScoreHistoryLeft_listTable  | pairRight fieldspan_CDD_Score                | DNB_CRR_RiskPillarsScoreListLeft      |
+      | 999999 | Left Score Date      | cell_CDD_ContibutionsLink_1 | CDD_CDDScoreHistoryLeft_listTable  | cell_CDD_ScoreTimeStamp | CDD_CDDScoreHistoryLeft_listTable  | pairRight fieldspan_CDD_ScoreTimeStamp_Show  | DNB_CRR_RiskPillarsScoreListLeft      |
+      | 999999 | Left Score Date      | cell_CDD_ContibutionsLink_1 | CDD_CDDScoreHistoryLeft_listTable  | cell_CDD_ScoreTimeStamp | CDD_CDDScoreHistoryLeft_listTable  | pairRight fieldspan_CDD_ScoreTimeStamp_Left  | DNB_CRR_PillarOvrAnalysisDetailsLeft  |
+      | 999999 | Right Score Date     | cell_CDD_ContibutionsLink_2 | CDD_CDDScoreHistoryRight_listTable | cell_CDD_ScoreTimeStamp | CDD_CDDScoreHistoryRight_listTable | pairRight fieldspan_CDD_ScoreTimeStamp_Show  | DNB_CDD_CDDRiskPillarsScoreListRight  |
+      | 999999 | Right Score Date     | cell_CDD_ContibutionsLink_2 | CDD_CDDScoreHistoryRight_listTable | cell_CDD_ScoreTimeStamp | CDD_CDDScoreHistoryRight_listTable | pairRight fieldspan_CDD_ScoreTimeStamp_Right | DNB_CRR_PillarOvrAnalysisDetailsRight |
+      | 999999 | Right CDD Risk Score | cell_CDD_ContibutionsLink_2 | CDD_CDDScoreHistoryRight_listTable | cell_CDD_RiskScore_2    | CDD_CDDScoreHistoryRight_listTable | pairRight fieldspan_CDD_Score                | DNB_CRR_RiskPillarsScoreListRight     |
+
+  @DNBPLATMIG-34
+    @DNBPLATMIG-2201
+  Scenario Outline: [DNBPLATMIG-34][DNBPLATMIG-2201] Check functionalities in CDD Risk tab and CDD Risk All Orgs tab - validation of SM Config Left and Right
+    When I go to Customer with id: "<custID>"
+    And I click on tab with label: "CDD Risk"
+    And I store value in field: "SCENARIO_MODEL_ID"
+    And I click on link with text: "Risk Score Analysis"
+    Then I see value: "[SCENARIO_MODEL_ID]" in field: "pairRight fieldspan_CDD_SMConfigId_Show" in section id: "DNB_CRR_RiskPillarsScoreListLeft"
+    And I see value: "[SCENARIO_MODEL_ID]" in field: "pairRight fieldspan_CDD_SMConfigId_Show" in section id: "DNB_CRR_RiskPillarsScoreListRight"
+    And I see value: "[SCENARIO_MODEL_ID]" in field: "pairRight fieldspan_CDD_SMConfigId_Left" in section id: "DNB_CRR_PillarOvrAnalysisDetailsLeft"
+    And I see value: "[SCENARIO_MODEL_ID]" in field: "pairRight fieldspan_CDD_SMConfigId_Right" in section id: "DNB_CRR_PillarOvrAnalysisDetailsRight"
+    And I logout from application
+
+    Examples:
+      | custID |
+      | 999999 |
+
+  @DNBPLATMIG-34
+  Scenario Outline: [DNBPLATMIG-34][DNBPLATMIG-1841] Check functionalities in CDD Risk tab and CDD Risk All Orgs tab - validation of Compare <side>
+    When I go to Customer with id: "<custID>"
+    And I click on tab with label: "CDD Risk"
+    And I click on link with text: "Risk Score Analysis"
+    Then I see following values in table in section with following id
+      | VALUE     | FIELD NAME                               | ROW NUMBER | SECTION ID                                   |
+      | Override  | cell_DNB_CDD_RiskPillarsScore_PillarName | 1          | DNB_CRR_RiskPillarsScoreList<side>_listTable |
+      | Geography | cell_DNB_CDD_RiskPillarsScore_PillarName | 2          | DNB_CRR_RiskPillarsScoreList<side>_listTable |
+      | Customer  | cell_DNB_CDD_RiskPillarsScore_PillarName | 3          | DNB_CRR_RiskPillarsScoreList<side>_listTable |
+      | Channel   | cell_DNB_CDD_RiskPillarsScore_PillarName | 4          | DNB_CRR_RiskPillarsScoreList<side>_listTable |
+      | Product   | cell_DNB_CDD_RiskPillarsScore_PillarName | 5          | DNB_CRR_RiskPillarsScoreList<side>_listTable |
+
+    Examples:
+      | custID | side  |
+      | 999999 | Left  |
+      | 999999 | Right |
+
+  @DNBPLATMIG-34
+  Scenario Outline: [DNBPLATMIG-34][DNBPLATMIG-1841] Check functionalities in CDD Risk tab and CDD Risk All Orgs tab - Sorting by Check Name - <side> side
+    When I go to Customer with id: "<custID>"
+    And I click on tab with label: "CDD Risk"
+    And I click on link with text: "Risk Score Analysis"
+    Then I see following values in table in section with following id
+      | VALUE                                                                | FIELD NAME                       | ROW NUMBER | SECTION ID                                       |
+      | 0                                                                    | cell_CDD_ContributionScore_1     | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
+      | SC001 AML SAR (Customer)                                             | cell_CDD_ContributionCheckName_1 | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
+      | Total number of SARs reported for this customer outside of Norway: 0 | cell_CDD_ContributionInfo_1      | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
+    When I click on column header with label: "Check Name" in section with id: "DNB_CDD_PillarOvrAnalysisDetails<side>" to sort
+    Then I see following values in table in section with following id
+      | VALUE                                                                                    | FIELD NAME                       | ROW NUMBER | SECTION ID                                       |
+      | 0                                                                                        | cell_CDD_ContributionScore_1     | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
+      | SC031 AML SAR Sbanken (Contact Person, Disponent)                                        | cell_CDD_ContributionCheckName_1 | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
+      | Any SARs reported by Sbanken for any Cps/Disponents related to this customer: [Y/N]: No. | cell_CDD_ContributionInfo_1      | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
+    And I logout from application
+
+    Examples:
+      | custID | side  |
+      | 999999 | Left  |
+      | 999999 | Right |
+
+  @DNBPLATMIG-1306
+    @DNBPLATMIG-3125
+    @DNBPLATMIG-1715
+    @DNBPLATMIG-2263
+    @DNBPLATMIG-1664
+    @DNBPLATMIG-2664
+    @DNBPLATMIG-1710
+    @DNBPLATMIG-1709
+    @DNBPLATMIG-1659
+    @DNBPLATMIG-1712
+    # Requirements changed by DNBPLATMIG-4828
+  Scenario Outline: [AC S1][DNBPLATMIG-1306][DNBPLATMIG-3125][DNBPLATMIG-1715] Check Pillar / Overrides risk score
+    When I go to Customer with id: "<custID>"
+    And I click element with label: "CDD Risk"
+    Then I see field with label: "Overrides activated" in section: "Score Contributions"
+#    And I see field: "OVERRIDES_ACTIVATED_NUMBER" - already changed required
+    When I click column: "Pillar Name" in section: "Score Contributions"
+    And I click column: "Pillar Score" in section: "Score Contributions"
+    And I click column: "Overrides" in section: "Score Contributions"
+    Then I see following values in table in section with following id
+      | VALUE     | FIELD NAME              | ROW NUMBER | SECTION ID                                |
+      | Geography | cell_DNB_CDD_PillarName | 1          | DNB_CRRScoreContributionListOvr_listTable |
+      | Customer  | cell_DNB_CDD_PillarName | 2          | DNB_CRRScoreContributionListOvr_listTable |
+      | Channel   | cell_DNB_CDD_PillarName | 3          | DNB_CRRScoreContributionListOvr_listTable |
+      | Product   | cell_DNB_CDD_PillarName | 4          | DNB_CRRScoreContributionListOvr_listTable |
+      | Override  | cell_DNB_CDD_PillarName | 5          | DNB_CRRScoreContributionListOvr_listTable |
+    And I logout from application
+
+    Examples:
+      | custID              |
+      | 02096044844_TEST_67 |
