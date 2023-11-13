@@ -1,20 +1,19 @@
-#mvn clean verify -Dcucumber.filter.tags="@327_Verifying_KYB_Alerts_In_Alert_Section_On_Customer_screen" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
+#mvn clean verify -Dcucumber.filter.tags="@327_Verifying_KYB_Alerts_In_Alert_Section_On_Customer_Screen" rowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @NetRevealGenericPermissions
 @All
 @NetRevealGenericPermissionsCdd
-@327_wordks
+@327_Verifying_KYB_Alerts_In_Alert_Section_On_Customer_Screen
 @BHFS-4053
 @screenshot
 
-Feature: Project Specific - 327 - words
+Feature: Project Specific - 327 - Verifying KYB Alerts In Alert Section On Customer Screen
 
   Background:
     Given I open NetReveal Environment
 
 @BHFS-4116
-  @WIP
-  Scenario Outline: Check if KYC Alert Screen accessible and is properly propagated
+  Scenario Outline: Check if KYC Alerts can be open from Customer Screen
     When I log into NetReveal as "<user>"
     And I am on Main Menu
     And I open menu item: "Group Work->All Alerts"
@@ -44,10 +43,10 @@ Feature: Project Specific - 327 - words
     And I select the first available alert on Customer Page
 
     Examples:
-      | user  | active/inactive   | status                       |
-      | admin | Active            | New                          |
-      | admin | Active            | Business Entity in Review    |
-      | admin | Inactive          | Business Entity Completed    |
-      | admin | Inactive          | Closed - Verified            |
-      | admin | Inactive          | Closed - Rejected            |
+      | user  | active/inactive   | status                          |
+      | admin | Active            | New                             |
+      | admin | Active            | Business Entity in Review       |
+      | admin | Active            | Business Entity Review Complete |
+      | admin | Inactive          | Closed - Verified               |
+      | admin | Inactive          | Closed - Rejected               |
 
