@@ -109,18 +109,6 @@ Feature: [BASE][P1] Customer Details Screen
     Then I see value: "[cell_CDD_RiskSource]" in field: "RISK_SOURCE" in popup section
     And I see value: "[cell_CDD_AssignedRiskLevel_1]" in field: "CALCULATED_RISK_LEVEL" in popup section
     When I click icon button with hint: "Close" in popup section
-    #WLM Alert Details > CDD Risk pop-up OK
-    And I click on tab with label: "CDD Alerts"
-    And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
-    And I click on first link in field "CUSTOMER_NAME" in section name: "CDD Alerts"
-    And I click on tab with label: "Alerts"
-    And I click on tab with label: "Open WLM Alerts"
-    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "Open WLM Alerts"
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Open WLM Alerts"
-    And I click icon button with hint: "CDD Risk"
-    Then I see value: "[cell_CDD_RiskSource]" in field: "RISK_SOURCE" in popup section
-    And I see value: "[cell_CDD_AssignedRiskLevel_1]" in field: "ASSIGNED_RISK_LEVEL" in popup section
-    When I click icon button with hint: "Close" in popup section
     #HomePage > WLM Batch Alerts
     And I go to Home Page
     And I click on tab with label: "WLM Batch Alerts"

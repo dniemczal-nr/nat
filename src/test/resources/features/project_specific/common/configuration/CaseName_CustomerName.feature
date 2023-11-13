@@ -471,8 +471,8 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
       | CDD - Employee            | New    | Yes          | Main Subject |
 #      | CDD - ODD                 | New    |
 #      | ODD - Employee            | New    |
-      | WLM - Sanctions & PEP     | New    | No           | Default      |
-      | WLM - Employee            | New    | No           | Default      |
+      | WLM - Sanctions & PEP     | New    | Yes          | Main Subject |
+      | WLM - Employee            | New    | Yes          | Main Subject |
 #      | WLM - Filtering Transactions | New    |
 
   @DNBPLATMIG-3136

@@ -23,7 +23,7 @@ Feature: [BASE][P1][DNBPLATMIG-3002] Admin Permissions
     And I go to Customer with id: "<custID>"
     Then I see value: "[CASE_NAME]" in field: " CASE_NAME" in row: "1" in section: "Cases"
     When I click on tab with part of label: "Comments from previous investigations"
-    Then I see value: "[CASE_NAME]" in field: "cell_DNB_CaseName" in row: "1" in section: "External Comments"
+    Then I see value: "[CASE_NAME]" in field: "cell_DNB_CaseName" in row: "1" in section: "Comments from previous investigations"
     And I logout from application
 
     Examples:

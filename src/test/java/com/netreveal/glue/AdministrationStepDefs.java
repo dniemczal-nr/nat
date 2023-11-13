@@ -32,8 +32,8 @@ public class AdministrationStepDefs extends BasePage<AdministrationStepDefs> {
         genericStepDefs.iSeePageWithTitle("Lock Manager");
         try {
             genericStepDefs.iClickOnCheckBoxWithName("allbox");
-            genericStepDefs.iSelectValueFromDropdownListWithName("Unlock Entities", "workflowActionId");
-            genericStepDefs.iClickButtonWithLabel("Perform");
+            genericStepDefs.iClickButtonWithLabel("button.DNB_lock_manager_unlock_popup.caption");
+            genericStepDefs.iClickButtonWithLabelinPopup("button.DNB_lock_manager_unlock_popup.caption");
         } catch (org.openqa.selenium.TimeoutException e) {
             System.out.println("No entries to unlock");
         }

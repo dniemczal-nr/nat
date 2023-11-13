@@ -12,15 +12,22 @@ Feature: [DOMAINS][P2][DNBPLATMIG-2981] Processing - Domains permissions
     When I run DB update: "<update>"
 
     Examples:
-      | update                                                                                                                                                                                                                                                                      |
-      | INSERT INTO ASSOCIATED_NAMES (ASSOC_NAME_ID, ORGANISATION_FLAG, PARTY_TYPE_CODE, DELETED_FLAG, ASSOCIATED_NAMES, FIRST_NAME, LAST_NAME, COMPANY_NAME VALUES ((SELECT MAX(ASSOC_NAME_ID)+1 FROM ASSOCIATED_NAMES), 'Y', 'C', 'N', 'Atena', 'Test', 'Testovsky', 'Test Inc.') |
+      | update                                                                                                                                                                                                                                                                              |
+      | INSERT INTO ASSOCIATED_NAMES (ASSOC_NAME_ID, ORGANISATION_FLAG, PARTY_TYPE_CODE, DELETED_FLAG, ASSOCIATED_NAMES, FIRST_NAME, LAST_NAME, COMPANY_NAME) VALUES ((SELECT NVL(MAX(ASSOC_NAME_ID),0)+1 FROM ASSOCIATED_NAMES), 'Y', 'C', 'N', 'Atena', 'Test', 'Testovsky', 'Test Inc.') |
+      # check query; works on SQL Developer but check when environment is ready
+  #INSERT INTO ACCOUNTS (ACCOUNT_ID, ACCOUNT_SOURCE_UNIQUE_ID, ACCOUNT_SOURCE_REF_ID, ACCOUNT_NAME, PRIMARY_CUSTOMER_ID, ACCOUNT_STATUS_CODE,
+  #CURRENCY_CODE, BRANCH_ID, RELATIONSHIP_MGR_ID, PRODUCT_SOURCE_TYPE_CODE, ORG_UNIT_CODE, ORG_UNIT_ID, DATE_OPENED, ACCOUNT_BALANCE, CREDIT_DEBIT_CODE,
+  #OVERDRAFT_LIMIT, PRIMARY_CARD_ID, FULL_ADDRESS, CITY, COUNTRY_CODE, HOLDING_BANK_NAME, CURRENCY_CODE_BASE, ACCOUNT_BALANCE_BASE)
+  #VALUES ('ACCTEST-' || (SELECT TO_CHAR(MAX(TO_NUMBER(REPLACE(REGEXP_SUBSTR(ACCOUNT_ID, '-\d{1,3}-'), '-')))+1) FROM ACCOUNTS) || '-20090105', 'ACCTEST-' || (SELECT TO_CHAR(MAX(TO_NUMBER(REPLACE(REGEXP_SUBSTR(ACCOUNT_SOURCE_UNIQUE_ID, '-\d{1,3}-'), '-')))+1) FROM ACCOUNTS) || '-20090105',
+  #'REFACCTEST' || (SELECT TO_CHAR(MAX(TO_NUMBER(REPLACE(REGEXP_SUBSTR(ACCOUNT_SOURCE_REF_ID, '-\d{1,3}-'), '-')))+1) FROM ACCOUNTS) || '20090105', 'HENRY CAVILL (123)', '0101076080B', 'ACTIVE', 'USD', '11', '4', '13', 'PBDK', '1095', TO_DATE('17-JUL-05'), '26516.51', 'D', '19208.11', 'CARD-' || (SELECT TO_CHAR(MAX(TO_NUMBER(REPLACE(REGEXP_SUBSTR(PRIMARY_CARD_ID, '-\d{1,3}-'), '-')))+1) FROM ACCOUNTS) || '-20090105' ,
+  #'City, TL', 'City', 'TL', 'Southwestern National Bank', 'EUR', '106066.04') |
 
   @DNBPLATMIG-2981
   Scenario Outline: [AC S3] Norinvest and Norcontrol user can see all WLM type in My Alert > watchlist view - <menuItem>
     When I log into application by login: "<user>" and password: "Password1"
     And I select menu option: "<menuItem>" to call screen
-    And I maximise section: "<mainSection>"
     And I select View with name: "Generic"
+    And I maximise section: "<mainSection>"
     And I open section with text: "<section>" if it is not opened
     And I wait here for several seconds
     And I click button with label: "Clear"

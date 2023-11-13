@@ -167,10 +167,10 @@ Feature: [AML][P1] All modules - Case workflows
     And I logout from application
 
     Examples:
-      | value                        |
-      | AML - Suspicious Activity    |
-      | WLM - Transactions Filtering |
-      | WLM                          |
+      | value                       |
+      | AML - Suspicious Activity   |
+      | WLM - Transaction Filtering |
+      | WLM                         |
 
 
   @DNBPLATMIG-2102
