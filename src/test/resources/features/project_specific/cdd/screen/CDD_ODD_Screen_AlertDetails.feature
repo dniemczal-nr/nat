@@ -73,8 +73,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
 #    And I click AML Key Action button with label: "Assign To Me"
 #    And I click AML Key Action button with label: "Link To New Case"
 #    And I enter value: "Test" to text field: "<string>"
-    When I click arrow icon button with hint: "Create a new AML case on Customer" and choose text link: "AML - Manual"
-    And I clear step specific jiras
+    When I click arrow icon button with hint: "Create a new AML case on Customer" and choose text link: "AML - Manual "
     And I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
     And I click AML Key Action button with label: "Report to Regulator"
@@ -91,6 +90,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
     @DNBPLATMIG-3202
     @DNBPLATMIG-3005
   Scenario Outline: [AC S1][DNBPLATMIG-1281][DNBPLATMIG-3125][DNBPLATMIG-3202][DNBPLATMIG-3005] CDD Alert - SAR count (Reported) Validating case status and customer rescoring
+    When I log into application by login: "dnb_aml_analyst" and password: "Password1"
     And I go to Customer with id: "<custID>"
     And I enter value: "Reported" to filter field: "Status"
     Then I see value: "Reported" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Cases"

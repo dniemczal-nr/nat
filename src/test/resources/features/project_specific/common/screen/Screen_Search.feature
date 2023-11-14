@@ -33,11 +33,11 @@ Feature: [BASE][P2] Screen - Check All Alerts/My Active Alerts search screen
     @DNBPLATMIG-3157
   Scenario Outline: [AC S3][DNBPLATMIG-988][DNBPLATMIG-2718][DNBPLATMIG-3157] Check All Alerts/My Active Alerts search screen
     When I select menu option: "<menuItem>" to call screen
-    And I maximise section: "Search <sectionToMaximise>"
     And I select View with name: "<view>"
+    And I maximise section: "Search <sectionToMaximise>"
     And I click button with label: "Clear"
     And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I open section with text: "<sectionWithData>" if it is not opened
     And I select values: "<selectedTypes>" from multi-choice list with name: "DOMAIN_ID"
     And I click button with label: "Search"
     Then I see at least: "1" rows in section name: "<section>"
@@ -47,15 +47,15 @@ Feature: [BASE][P2] Screen - Check All Alerts/My Active Alerts search screen
     And I logout from application
 
     Examples:
-      | menuItem                             | sectionToMaximise | view               | selectedTypes                                    | section             | selectedType              | field |
-      | Group Work->All Alerts               | for Alerts        | Generic            | CDD - Customer Acceptance\|WLM - Sanctions & PEP | Matching Alerts     | CDD - Customer Acceptance | NAME  |
-      | Group Work->All Alerts               | for Alerts        | Generic            | CDD - Customer Acceptance\|WLM - Sanctions & PEP | Matching Alerts     | WLM - Sanctions & PEP     | NAME  |
-      | Group Work->All Alerts               | for WLM Alerts    | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | Matching WLM Alerts | WLM - Employee            | CODE  |
-      | Group Work->All Alerts               | for WLM Alerts    | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | Matching WLM Alerts | WLM - Sanctions & PEP     | CODE  |
-      | My Work->My Alerts->My Active Alerts | My Alerts         | Generic            | CDD - Customer Acceptance\|WLM - Sanctions & PEP | My Alerts           | CDD - Customer Acceptance | NAME  |
-      | My Work->My Alerts->My Active Alerts | My Alerts         | Generic            | CDD - Customer Acceptance\|WLM - Sanctions & PEP | My Alerts           | WLM - Sanctions & PEP     | NAME  |
-      | My Work->My Alerts->My Active Alerts | My WLM Alerts     | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | My WLM Alerts       | WLM - Employee            | CODE  |
-      | My Work->My Alerts->My Active Alerts | My WLM Alerts     | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | My WLM Alerts       | WLM - Sanctions & PEP     | CODE  |
+      | menuItem                             | sectionToMaximise | sectionWithData          | view               | selectedTypes                                    | section             | selectedType              | field |
+      | Group Work->All Alerts               | for Alerts        | Supplementary Attributes | Generic            | CDD - Customer Acceptance\|WLM - Sanctions & PEP | Matching Alerts     | CDD - Customer Acceptance | NAME  |
+      | Group Work->All Alerts               | for Alerts        | Supplementary Attributes | Generic            | CDD - Customer Acceptance\|WLM - Sanctions & PEP | Matching Alerts     | WLM - Sanctions & PEP     | NAME  |
+      | Group Work->All Alerts               | for WLM Alerts    | Supplementary Attributes | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | Matching WLM Alerts | WLM - Employee            | CODE  |
+      | Group Work->All Alerts               | for WLM Alerts    | Supplementary Attributes | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | Matching WLM Alerts | WLM - Sanctions & PEP     | CODE  |
+      | My Work->My Alerts->My Active Alerts | My Alerts         | Core Attributes          | Generic            | CDD - Customer Acceptance\|WLM - Sanctions & PEP | My Alerts           | CDD - Customer Acceptance | NAME  |
+      | My Work->My Alerts->My Active Alerts | My Alerts         | Core Attributes          | Generic            | CDD - Customer Acceptance\|WLM - Sanctions & PEP | My Alerts           | WLM - Sanctions & PEP     | NAME  |
+      | My Work->My Alerts->My Active Alerts | My WLM Alerts     | Core Attributes          | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | My WLM Alerts       | WLM - Employee            | CODE  |
+      | My Work->My Alerts->My Active Alerts | My WLM Alerts     | Core Attributes          | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | My WLM Alerts       | WLM - Sanctions & PEP     | CODE  |
 
   @DNBPLATMIG-3169
   Scenario: [AC S2][DNBPLATMIG-3169] Error message when viewing audit log from alerts through All Alerts, My Active alerts

@@ -57,6 +57,7 @@ Feature: [Case][P2] WLM Case Details
   Scenario Outline: [AC S1][DNBPLATMIG-3065] Create Case: Narrative field should be pre-populated with comment from investigator (WLM) - Validating from <userLogin>
     When I log into application by login: "<userLogin>" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I click button with label: "Clear"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"

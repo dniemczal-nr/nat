@@ -44,12 +44,12 @@ Feature: [BAU][P2] Case Screen Details
     # Button Save
     And I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_SaveAccountLinkToCaseBtn_1_110_spanicon"
     Then I see success containing message: "Workflow action completed."
-    And I see value: "[firstAccount]" in field: "ACCOUNT_SOURCE_REF_ID" in row: "1" in section: "Accounts"
-    And I see value: "[secondAccount]" in field: "ACCOUNT_SOURCE_REF_ID" in row: "2" in section: "Accounts"
+    And I see Account stored as a variable "firstAccount" on Case Details Page
+    And I see Account stored as a variable "secondAccount" on Case Details Page
     When I click icon button with hint: "Link an account to the Case"
     Then I see section with name: "Existing Accounts"
-    And I see value: "[firstAccount]" in field: " ACCOUNT_SOURCE_REF_ID" in row: "1" in section: "Existing Accounts"
-    And I see value: "[secondAccount]" in field: " ACCOUNT_SOURCE_REF_ID" in row: "2" in section: "Existing Accounts"
+    And I see Account stored as a variable "firstAccount" on Case Details Page
+    And I see Account stored as a variable "secondAccount" on Case Details Page
     When I click element by id: "DNB__SearchAccount_SearchResult_ToCase_1DNB_CancelAccountLinkToCaseBtn10_spanicon"
     And I logout from application
 
@@ -74,8 +74,8 @@ Feature: [BAU][P2] Case Screen Details
     And I click on link in row: "1" in field "SELECT_CASE" in section name: "Matching Cases"
     Then I see success containing message: "Workflow action completed."
     When I select Entities tab in Assemble and View Case Information menu and go to: "Accounts"
-    Then I see value: "[firstAccount]" in field: "ACCOUNT_SOURCE_REF_ID" in row: "1" in section: "Accounts"
-    And I see value: "[secondAccount]" in field: "ACCOUNT_SOURCE_REF_ID" in row: "2" in section: "Accounts"
+    Then I see Account stored as a variable "firstAccount" on Case Details Page
+    And I see Account stored as a variable "secondAccount" on Case Details Page
     And I see value: "Showing 1 to 2 records" in field: "dataTables_info"
     And I logout from application
 

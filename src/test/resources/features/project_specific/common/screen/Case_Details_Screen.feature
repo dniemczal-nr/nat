@@ -49,7 +49,7 @@ Feature: [BASE][P2] Admin Permissions
     When I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I select value: "<domain>" from dropdown list with name: "DOMAIN_ID"
     And I click button with label: "Save"
-    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML_CreateCaseTC_CaseName"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_AML__CaseName"
     And I logout from application
 
     Examples:
@@ -72,10 +72,10 @@ Feature: [BASE][P2] Admin Permissions
     When I go to any active Alert with status: "New", type: "CDD - Customer Acceptance" and with main customer name: "PATRICK CHINAMASA"
     And I click Key Action button with label: "Assign To Me"
     And I click Key Action button with label: "Link To New Case"
-    And I see value: "CHINAMASA, PATRICK" in field: "CASE_NAME"
-    And I enter value: "Test" to text field: "CASE_NARRATIVE"
+    Then I see value: "CHINAMASA, PATRICK" in field: "pairRight fieldspan_DNB_AML__CaseName_Edit"
+    When I enter value: "Test" to text field: "CASE_NARRATIVE"
     And I click button with label: "Save"
-    And I see value: "CHINAMASA, PATRICK" in field: "CASE_NAME"
+    Then I see value: "CHINAMASA, PATRICK" in field: "pairRight fieldspan_AML__CaseName"
     And I logout from application
 
   @DNBPLATMIG-2901

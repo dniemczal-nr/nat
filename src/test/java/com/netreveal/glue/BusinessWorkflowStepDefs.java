@@ -1304,8 +1304,8 @@ public class BusinessWorkflowStepDefs extends BasePage<BusinessWorkflowStepDefs>
         genericStep.iSeePageWithTitle("Search EIM User");
         genericStep.iEnterValueToTextField(username, "USER_NAME");
         genericStep.iClickButtonWithLabel("Search");
-        genericStep.iConvertXpathToCssSelectorAndClickOnElementUsingCssSelector(String.format("//a[contains(text(), "
-                + "'%s')]", username));
+        genericStep.iClickOnLinkInRowInFieldInSectionName("1", "cell_EIM_AlertUserNameResults",
+                "Matching Users");
     }
 
     @And("^I send notification to the user: \"([^\"]*)\" as Mass Action$")

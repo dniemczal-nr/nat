@@ -1,5 +1,5 @@
 @all
-@screen
+@aml
 @P2
 @Investigator_HomePage
 Feature: [CDD][P2] Investigator HomePage
