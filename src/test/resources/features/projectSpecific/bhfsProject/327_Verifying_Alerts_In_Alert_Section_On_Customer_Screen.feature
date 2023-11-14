@@ -49,4 +49,3 @@ Feature: Project Specific - 327 - Verifying KYB Alerts In Alert Section On Custo
       | admin | Active            | Business Entity Review Complete |
       | admin | Inactive          | Closed - Verified               |
       | admin | Inactive          | Closed - Rejected               |
-
