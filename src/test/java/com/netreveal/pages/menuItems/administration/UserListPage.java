@@ -70,10 +70,6 @@ public class UserListPage extends CommonNetRevealPage<UserListPage> {
                 userFilterInput.clear();
                 userFilterInput.sendKeys(user);
                 waitProcessingToFinish();
-
-                boolean disabledExist = doesElementExist(disabledTickImg);
-                boolean deletedExist = doesElementExist(deletedTickImg);
-
                 deblockUser();
                 break;
             default:
@@ -100,7 +96,6 @@ public class UserListPage extends CommonNetRevealPage<UserListPage> {
         }
         return true;
     }
-
 
     private void performForDisabledAndDeleted() {
         waits.waitForElementToBeClickableAndClick(firstUserListed);
