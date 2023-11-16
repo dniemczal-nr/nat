@@ -1,6 +1,5 @@
 package com.netreveal.glue;
 
-import bsh.commands.dir;
 import com.jcraft.jsch.SftpException;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
@@ -298,7 +297,8 @@ public class TestFilesStepDefs {
     }
 
     @When("I wait for {int} seconds until file {string} appears in {string} remote server directory")
-    public void iWaitForSecondsUntilFileAppearsInRemoteServerDirectory(int seconds, String fileName, String remoteDirectoryName) {
+    public void iWaitForSecondsUntilFileAppearsInRemoteServerDirectory(int seconds, String fileName,
+                                                                       String remoteDirectoryName) {
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
         remoteServerOperations.waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, seconds);
     }
