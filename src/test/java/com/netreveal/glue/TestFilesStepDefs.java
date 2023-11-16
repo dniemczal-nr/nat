@@ -1,5 +1,6 @@
 package com.netreveal.glue;
 
+import bsh.commands.dir;
 import com.jcraft.jsch.SftpException;
 import com.netreveal.pages.AlertDetailsManualPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
@@ -306,7 +307,9 @@ public class TestFilesStepDefs {
     public void iAssertThatFileDisappearedInRemoteDirectoryWaitingUpToSeconds(String fileName,
                                                                               String remoteDirectoryName, int seconds) {
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
-        remoteServerOperations.waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, seconds);
+        boolean fileDisappeared = remoteServerOperations.waitForFileToDisappearInRemoteDirectory(remoteDirectoryPath,
+                fileName, seconds);
+        assertWithMessage("File " + fileName + " still EXISTS").that(fileDisappeared).isTrue();
     }
 
     @When("I get and store RT messages data from file {string}")
