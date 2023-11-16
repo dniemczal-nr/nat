@@ -2616,9 +2616,9 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * Used for validating ID of the screen
      */
-    @And("^I see screen ID: \"([^\"]*)\"$")
+    @Then("^I see screen ID: \"([^\"]*)\"$")
     public void iSeeScreenId(String fieldName) {
-        String xpath = ".//span[@class='screenID']/a";
+        String xpath = ".//span[@class='screenID']";
         utils.waitForElementVisibility(By.xpath(xpath));
         assertThat(driver.findElement(By.xpath(xpath)).getText()).contains(fieldName);
     }
@@ -4423,7 +4423,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             value = element.getText();
             beforeSort.add(value);
         }
-        iClickOnColumnHeaderWithLabelToSort(columnName);
+        //if there is a caret in the column, column needs to be clicked twice to complete the sorting
+        try {
+            utils.waitForElementVisibility(By.xpath(String.format("//div[contains(text(), '%s')]//span[contains"
+                    + "(@class, 'caret')]", columnName)));
+            iClickOnColumnHeaderWithLabelToSort(columnName);
+            iClickOnColumnHeaderWithLabelToSort(columnName);
+        } catch (NoSuchElementException e) {
+            //otherwise it's set as ascending or descending, so one click is enough
+            iClickOnColumnHeaderWithLabelToSort(columnName);
+        }
         iWaitForProcessingEnd();
 
         for (int i = 1; i < numberOfRows; i++) {

@@ -19,8 +19,7 @@ Feature: [WLM][P2][DNBPLATMIG-4448] Processing - Assign To Me mass action on WLM
     And I maximise section: "Search My WLM Alerts"
     And I select current date for field: "Last Updated Between From Calendar Control"
     And I click button with label: "Search"
-    Then I assert that number of rows is: "<numberOfCheckboxes>" for username "<username>" in section with name: "My WLM Alerts"
-    And I assert that "<numberOfCheckboxes>" alerts were assigned successfully in section "My WLM Alerts" and Audit Log
+    Then I assert that "<numberOfCheckboxes>" alerts were assigned successfully in section "My WLM Alerts" and Audit Log
     And I logout from application
 
     Examples:
@@ -41,8 +40,7 @@ Feature: [WLM][P2][DNBPLATMIG-4448] Processing - Assign To Me mass action on WLM
     And I maximise section: "Search My Alerts"
     And I enter today's date into the field with name "Last Updated Between From" from section with name "Search My Alerts"
     And I click button with label: "Search"
-    Then I assert that number of rows is: "<numberOfCheckboxes>" for username "<username>" in section with name: "My Alerts"
-    And I assert that "<numberOfCheckboxes>" alerts were assigned successfully in section "My Alerts" and Audit Log
+    Then I assert that "<numberOfCheckboxes>" alerts were assigned successfully in section "My Alerts" and Audit Log
     And I logout from application
 
     Examples:

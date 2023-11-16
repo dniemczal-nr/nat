@@ -42,6 +42,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario Outline: [DNBPLATMIG-1254][DNBPLATMIG-1832][DNBPLATMIG-1202][DNBPLATMIG-2448][DNBPLATMIG-1759] Check if assign to me/assign works correctly for WLM alerts (admin) - Assigning to <assignedToUser>
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -66,6 +67,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [DNBPLATMIG-1254][DNBPLATMIG-1832][DNBPLATMIG-1202][DNBPLATMIG-2448][DNBPLATMIG-1737][DNBPLATMIG-1922] Check if assign to me/assign works correctly for WLM alerts (admin) - Request For Information key action
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -206,6 +208,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - Assign To Me key action
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -222,6 +225,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario Outline: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - Assign To <assignToUser> key action
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -246,6 +250,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - Assign To Me key action
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -262,6 +267,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - Request For Information key action
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -279,6 +285,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998] Check workflow actions - Information Received key action
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -297,6 +304,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998][DNBPLATMIG-1916] Check workflow actions - Disprove key action
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -323,6 +331,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998][DNBPLATMIG-1916][DNBPLATMIG-2273] Check workflow actions - Reopen key action
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -349,6 +358,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998][DNBPLATMIG-1916] Check workflow actions - Match key action
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -370,6 +380,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [AC S1][DNBPLATMIG-1202][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2190][DNBPLATMIG-2998][DNBPLATMIG-1199] Check workflow actions - Reopen key action
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -422,6 +433,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917][DNBPLATMIG-2899][DNBPLATMIG-1985] Check if Link To New/Link to Existing case works correctly for WLM alerts - Link To New Case key action
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -445,6 +457,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917][DNBPLATMIG-2899] Check if Link To New/Link to Existing case works correctly for WLM alerts - Unlink key action
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -461,6 +474,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   Scenario: [AC S1][DNBPLATMIG-1847][DNBPLATMIG-1202][DNBPLATMIG-2154][DNBPLATMIG-2917][DNBPLATMIG-2899] Check if Link To New/Link to Existing case works correctly for WLM alerts - Link To Existing Case key action
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -483,7 +497,7 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click on tab with label: "WLM Batch Alerts"
     And I enter value: "Under Investigation" to filter field: "Status"
     And I click on select check box in row: "1" in section name: "WLM Batch Alerts"
-    And I store value in field: "ALERT_IDENTIFIER"
+    And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "WLM Batch Alerts"
     And I click icon button with hint: "WLM - Batch Mass Action"
     And I run test for following jira stories: "DNBPLATMIG-1922"
     And I select value: "Mass Close" from dropdown list with name: "ACTION_CODE" in popup section
@@ -508,34 +522,107 @@ Feature: [WLM_BATCH][P1] WLM Workflow
   @DNBPLATMIG-2469
   @DNBPLATMIG-1832
   @DNBPLATMIG-2998
-  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Assign To Me key action
     When I log into application by login: "wlm_batch" and password: "Password1"
     And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER" where "CHECK_NAME NOT LIKE '%Self_Declared_PEP_Bank%' AND ALERT_TEXT NOT LIKE '%SANCTION%' AND ALERT_TEXT NOT LIKE '%Self PEP%' AND SOURCE_SYSTEM = 'WLM BATCH' AND ROWNUM = 1"
     And I go to Alert with id: "[ALERT_IDENTIFIER]"
-    Then I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.NEW.ACTIONS"
-    When I click WLM Key Action button with label: "Assign To Me"
+    And I am getting Alert ID from main content on Alert Details Page
+    And I click WLM Key Action button with label: "Assign To Me"
     Then I see alert status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
+    And I logout from application
+
+  @DNBPLATMIG-1331
+    @DNBPLATMIG-2469
+    @DNBPLATMIG-1832
+    @DNBPLATMIG-2998
+  Scenario Outline: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Assign key Action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     When I click WLM Key Action button with label: "Assign"
-    And I enter value: "WLMbatch Investigator" to text field: "USER_NAME"
-    And I click button with label: "Search"
-    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
+    And I fulfill Search EIM User page with user: "<assignedToUser>"
     And I click button with label: "Save"
     Then I see alert status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.NOT_ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
-    When I click WLM Key Action button with label: "Assign To Me"
+    And I logout from application
+
+    Examples:
+      | assignedToUser        |
+      | WLMbatch Investigator |
+
+  @DNBPLATMIG-1331
+    @DNBPLATMIG-2469
+    @DNBPLATMIG-1832
+    @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Request For Information key Action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click WLM Key Action button with label: "Assign To Me"
     Then I see alert status: "Under Investigation"
     When I click WLM Key Action button with label: "Request For Information"
     And I click button with label: "Save"
     Then I see alert status: "Awaiting Information"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.ASSIGNED_AWAITING_INFORMATION.ACTIONS"
-    When I click WLM Key Action button with label: "Information Received"
+    And I logout from application
+
+  @DNBPLATMIG-1331
+    @DNBPLATMIG-2469
+    @DNBPLATMIG-1832
+    @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Information Received key Action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
+    And I click WLM Key Action button with label: "Information Received"
     And I enter value: "Information Received Comment" to text field: "COMMENT"
     And I click button with label: "Save"
-    And I run test for following jira stories: "DNBPLATMIG-1916,DNBPLATMIG-2998"
+    Then I see alert status: "Under Investigation"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.NOT_ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
+    And I logout from application
+
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
+    @DNBPLATMIG-1916
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998][DNBPLATMIG-1916]- WLM PEP & Sanctions alerts - workflow changes - Disprove key Action (without PEP fulfilling)
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Disprove"
     Then I see warning containing message: "Could not execute Disprove workflow action. All hits shoud be excluded as Not PEP/Not Self PEP/Not Sanctioned/More Information needed list."
-    When I clear step specific jiras
+    And I logout from application
+
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Disprove key Action (with PEP fulfilling)
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click on tab with part of label: "PEP Matches"
     And I select value: "Not PEP list" from dropdown list with name: "EXCLUSION_LIST_ID"
     And I select value: "Same person" from dropdown list with name: "CATEGORY"
@@ -545,37 +632,59 @@ Feature: [WLM_BATCH][P1] WLM Workflow
     And I click button with label: "Save"
     Then I see alert status: "Disproved"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.DISPROVED.ACTIONS"
-    When I click element with label: "Alert Management"
-    And I store value in field: "CLOSED_ON"
+    And I logout from application
+
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Reopen key Action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Reopen"
     And I click button with label: "Save"
     Then I see alert status: "Under Investigation"
     And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.USER.STATUS.ASSIGNED_UNDER_INVESTIGATION.ACTIONS"
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Watch List Manager"
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
-    And I select value: "New" from dropdown list with name: "STATUS_ID"
-    And I click button with label: "Search"
-    And I enter value: "Sanctions" to filter field: "Detection Check"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I click element with label: "Alert Management"
-    And I store value in field: "ALERT_IDENTIFIER"
+    And I logout from application
+
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
+    @DNBPLATMIG-2273
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998][DNBPLATMIG-2273] WLM PEP & Sanctions alerts - workflow changes - Match key Action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I select value: "ALERT_IDENTIFIER" from "ALERT_HEADER" where "ALERT_TEXT LIKE '%SANCTION%' AND SOURCE_SYSTEM = 'WLM BATCH' AND ROWNUM = 1"
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
+    And I am getting Alert ID from main content on Alert Details Page
     And I click WLM Key Action button with label: "Assign To Me"
     And I click on tab with part of label: "Sanction Matches"
     And I select value: "Confirmed Sanctioned list" from dropdown list with name: "EXCLUSION_LIST_ID"
     And I select value: "Complete sanction" from dropdown list with name: "CATEGORY"
     And I enter value: "Exclude 2" to text field: "COMMENT"
     And I click button with label: "Exclude"
-    And I run test for following jira stories: "DNBPLATMIG-2273"
     And I click WLM Key Action button with label: "Match"
     And I click button with label: "Save"
-    And I clear step specific jiras
     Then I see alert status: "Confirmed"
-    When I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.CONFIRMED.ACTIONS"
+    And I see workflow actions specified by configuration parameter: "WORKFLOW.WLM_BATCH.ALERT.STATUS.CONFIRMED.ACTIONS"
+
+  @DNBPLATMIG-1331
+  @DNBPLATMIG-2469
+  @DNBPLATMIG-1832
+  @DNBPLATMIG-2998
+  Scenario: [AC S1][DNBPLATMIG-1331][DNBPLATMIG-2469][DNBPLATMIG-1832][DNBPLATMIG-2998] WLM PEP & Sanctions alerts - workflow changes - Reopen key Action
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I unlock all entities
+    And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
+    And I am searching for an alert with a remembered id on All Alerts Page
+    And I wait for end of the processing
+    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
     And I click WLM Key Action button with label: "Reopen"
     And I click button with label: "Save"
     Then I see alert status: "Under Investigation"

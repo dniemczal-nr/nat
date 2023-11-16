@@ -64,6 +64,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     Then I see value: "External Comment updated: Change External Comment." in field: "cell_EIM_AuditLog_CommentText" in row: "1" in section id: "EIM_AuditLog"
     When I run test for following jira stories: "DNBPLATMIG-407,DNBPLATMIG-410"
     And I click element with label: "Case Details"
+    And I am getting Case ID from main content on Case Details Page
     And I click AML Key Action button with label: "Close"
     Then I see value: "Not suspicious" in dropdown list with name: "REASON_CODE"
     And I see value: "Other" in dropdown list with name: "REASON_CODE"
@@ -72,11 +73,9 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click button with label: "Save"
     And I run test for following jira stories: "DNBPLATMIG-385,DNBPLATMIG-473"
     # Attach file
-    And I click element with label: "Case Details"
     And I select tab: "Attached files" in Assemble and View Case Information menu
     And I attach document on Case Details Page
     And I select tab: "Case Details" in Assemble and View Case Information menu
-    And I am getting Case ID from main content on Case Details Page
     And I logout from application
 
   @DNBPLATMIG-1645
@@ -218,7 +217,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I enter value: "Test Case" to text field: "CASE_NARRATIVE"
     And I select value: "Norway Eiendom" from dropdown list with name: "ORGANIZATION_UNIT"
     And I select value: "AML - Manual" from dropdown list with name: "DOMAIN_ID"
-    Then I see value: "Further Investigation on Case" in field: "pairRight fieldspan_DNB_AML_CreateCase_CaseReason"
+    Then I see value: "Further Investigation on Case" in field: "pairRight fieldspan_DNB_AML_CreateCaseTC_CaseReason_Desc"
     When I click button with label: "Save"
     And I am getting Case ID from main content on Case Details Page
     And I logout from application
@@ -360,6 +359,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     @DNBPLATMIG-761
   Scenario Outline: [AC S2][DNBPLATMIG-389][DNBPLATMIG-839][DNBPLATMIG-959][DNBPLATMIG-761] Case details - Length of case name, containing implicated person - Linking alert to the case
     When I log into application by login: "admin" and password: "password"
+    And I unlock all entities
     When I create new Alert with alertDescription: "Test of customer name in Case", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "<custName>"
     And I link to new Case with organization unit: "Norway Eiendom"

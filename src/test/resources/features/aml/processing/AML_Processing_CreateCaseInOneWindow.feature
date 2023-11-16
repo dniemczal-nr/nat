@@ -225,7 +225,7 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
   Scenario: [DNBPLATMIG-392][DNBPLATMIG-740][DNBPLATMIG-780][DNBPLATMIG-387][DNBPLATMIG-390][DNBPLATMIG-400][DNBPLATMIG-611][DNBPLATMIG-739][DNBPLATMIG-398] From an alert- Link to New Case - Validation
     When I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
-    And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
+    And I click on link in row: "1" in field "CASE_NAME" in section name: "Matching Cases"
     Then I see following values in field
       | VALUE                         | FIELD NAME                                             |
       | AML - Suspicious Activity     | pairRight fieldspan_AML__TypeSubType                   |
@@ -268,7 +268,6 @@ Feature: [AML][P2] Processing - Check that every basic information are include i
     @DNBPLATMIG-394
     @DNBPLATMIG-739
     @DNBPLATMIG-398
-    @alamakota1
   Scenario Outline: [DNBPLATMIG-392][DNBPLATMIG-740][DNBPLATMIG-475][DNBPLATMIG-762][DNBPLATMIG-400][DNBPLATMIG-611][DNBPLATMIG-394][DNBPLATMIG-739][DNBPLATMIG-398] From Customer - Create a new case on customer - validation case
     When I go to Customer with name: "<custName>"
     And I click icon button with hint: "Create a new AML case on Customer"

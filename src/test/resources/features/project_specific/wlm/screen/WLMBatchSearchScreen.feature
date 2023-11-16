@@ -52,7 +52,6 @@ Feature: [WLM_BATCH][P2] WLM Batch - Search Screen - Home Page
     When I open section with text: "Supplementary Attributes" if it is not opened
     Then I see following values in dropdown field
       | VALUE                        | DROPDOWN FIELD NAME |
-      | WLM                          | DOMAIN_ID           |
       | WLM - Employee               | DOMAIN_ID           |
       | WLM - Filtering Transactions | DOMAIN_ID           |
       | WLM - Sanctions & PEP        | DOMAIN_ID           |

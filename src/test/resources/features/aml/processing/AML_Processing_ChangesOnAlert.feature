@@ -225,6 +225,7 @@ Feature: [AML][P2] Processing - Changes on Alert
   @DNBPLATMIG-787
   @DNBPLATMIG-778
   @DNBPLATMIG-878
+    @alamakota1
   Scenario: [DNBPLATMIG-787][DNBPLATMIG-778][DNBPLATMIG-878] Changes on Alert - Awaiting Information
     When I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"
@@ -246,6 +247,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I click button with label: "Save"
     Then I see value: "Awaiting Information" in field: "pairRight fieldspan_AML__Status"
     When I click icon button with hint: "My Alerts"
+    And I click button with label: "Clear"
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     Then I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "My Alerts"
     And I logout from application

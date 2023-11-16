@@ -177,8 +177,8 @@ Feature: [AML][P2] Processing - check all new functionality on Customer
     And I logout from application
 
     Examples:
-      | custID      |
-      | 01010750169 |
+      | custID    |
+      | 123456789 |
 
   @DNBPLATMIG-2875
   Scenario Outline: [AC S3][DNBPLATMIG-2875] Alerts from multiple Org units are not populated under Alerts-All Orgs tab in Customer detail screen

@@ -1373,7 +1373,7 @@ public class AlertDetailsManualPage extends CommonNetRevealPage<AlertDetailsManu
         List<Map<String, String>> listOfMaps = new ArrayList<>();
         int forLong;
 
-        if (sectionName.equals("My Alerts")) {
+        if (sectionName.equals("My Alerts") || sectionName.equals("My WLM Alerts")) {
             forLong = numberOfRows;
         } else {
             forLong = rows.size();

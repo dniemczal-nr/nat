@@ -296,7 +296,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I run test for following jira stories: "DNBPLATMIG-2688"
     And I click on link in row: "1" in field "cell_DNB_RelEvaluation_CustomerName" in section name: "Active Relationships Evaluation"
     And I click on tab with label: "PEP Risk Evaluation"
-    Then I see value: "[CP_CUSTOMER_SOURCE_REF_ID]" in field: "CP_CUSTOMER_SOURCE_REF_ID"
+    Then I see value: "[CP_CUSTOMER_SOURCE_REF_ID]" in field: "pairRight fieldspan_DNB_Customer_RelEval_CP_CustomerRefID"
     When I select value: "HIGH RISK" from dropdown list with name: "ROLE_PEP_TYPE"
     And I enter value: "Test Exclude" to text field: "COMMENT_TEXT"
     And I click button with label: "Update"

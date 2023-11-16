@@ -41,11 +41,11 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2166][DNBPLATMIG-1202] WLM Batch Workflow
 #    And I click button with label: "Accept"
     When I run test for following jira stories: "DNBPLATMIG-2653"
     Then I see alert status: "Confirmed"
-    And I see value: "Yes" in field: "SUBJECT_PEP_DESC"
-    And I see value: "Yes" in field: "SUBJECT_SELF_PEP_DESC"
-    And I see value: "Unknown" in field: "SUBJECT_SANCTIONED_DESC"
-    And I see value: "National PEP" in field: "SUBJECT_PEP_TYPE_DESC"
-    And I see value: "International PEP" in field: "SUBJECT_SELFPEP_TYPE_DESC"
+    And I see value: "Yes" in field: "pairRight fieldspan_EIM_AlertSubjectDetailsPEPDesc  platformRedBackground"
+    And I see value: "Yes" in field: "pairRight fieldspan_EIM_AlertSubjectDetailsSELFPEPDesc  platformRedBackground"
+    And I see value: "Unknown" in field: "pairRight fieldspan_EIM_AlertSubjectDetailsSanctionedDesc"
+    And I see value: "National PEP" in field: "pairRight fieldspan_EIM_AlertSubjectDetailsPEPTypeDesc"
+    And I see value: "International PEP" in field: "pairRight fieldspan_EIM_AlertSubjectDetailsSELFPEPTypeDesc"
     When I clear step specific jiras
     And I logout from application
 

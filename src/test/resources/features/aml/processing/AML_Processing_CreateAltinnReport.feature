@@ -59,7 +59,7 @@ Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-
       | Implisertes oppførsel                  | MT2_REASON_ID       |
       | Kontante transaksjoner                 | MT2_REASON_ID       |
       | Meldt tidligere                        | MT2_REASON_ID       |
-      | Midlenes                               | MT2_REASON_ID       |
+      | Midlenes opprinnelse                   | MT2_REASON_ID       |
       | Mottakers identitet                    | MT2_REASON_ID       |
       | Overførsler av midler til/fra utlandet | MT2_REASON_ID       |
       | Unormal aktivitet på konto             | MT2_REASON_ID       |

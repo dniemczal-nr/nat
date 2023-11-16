@@ -23,7 +23,6 @@ Feature: [WLM][P2][DNBPLATMIG-3983] Screen - Two new fields related to Swift ISO
       | creditor_account                | GB29NWBK60161331926819               |
       | creditor_address                | GB                                   |
       | creditor_agent_bic              | NWBKGB2L                             |
-      | creditor_ctry                   | GB                                   |
       | creditor_name                   | OSAMA BIN LADEN                      |
       | debtor_account                  | 1234568400                           |
       | debtor_address                  | New York                             |

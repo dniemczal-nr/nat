@@ -674,7 +674,7 @@ public class CaseDetailsPage extends CommonNetRevealPage<CaseDetailsPage> {
         scenarioDataContainer.putValue("documentName", uniqueText);
         WebElement addFile = driver.findElement(By.xpath("//input[contains(@name,'DOCUMENT_URL')]"));
         ((RemoteWebElement) addFile).setFileDetector(new LocalFileDetector());
-        File file = new File("testFiles/attachments/BEAST.png");
+        File file = new File("TestFiles/attachments/BEAST.png");
         String absolutePath = file.getAbsolutePath();
         addFile.sendKeys(absolutePath);
     }

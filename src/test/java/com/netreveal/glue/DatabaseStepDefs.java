@@ -441,7 +441,7 @@ public class DatabaseStepDefs extends BasePage<DatabaseStepDefs> {
     @When("^I run DB update from file: \"([^\"]*)\"$")
     public void iRunDbUpdateFromFile(String fileName) throws IOException {
         LocalFileDetector localFileDetector = new LocalFileDetector();
-        String path = "testFiles/sqlQueries/" + fileName;
+        String path = "TestFiles/sqlQueries/" + fileName;
         File localFile = localFileDetector.getLocalFile(path);
         String content = new String(Files.readAllBytes(Paths.get(localFile.getCanonicalPath())));
         try {

@@ -35,7 +35,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
 
   @DNBPLATMIG-4297_1
   Scenario Outline: [AC S12] Close Action
-    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Watch List Manager" and assigned to: "admin lastname"
+    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I hove over Key Actions
     And I click button with label: "Close"
     And I enter random value to text field: "COMMENT"
@@ -60,7 +60,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
 
   @DNBPLATMIG-4297_2
   Scenario Outline: [AC S12] Disprove Action
-    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Watch List Manager" and assigned to: "admin lastname"
+    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I run PEP Exclusion with data: label: "<label>", PEP Exclusion List: "<exclusionListValue>", Category: "<category>" and Comment
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
@@ -96,7 +96,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
 
   @DNBPLATMIG-4297_3
   Scenario Outline: [AC S12] Match Action
-    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Watch List Manager" and assigned to: "admin lastname"
+    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I run PEP Exclusion with data: label: "PEP Matches", PEP Exclusion List: "Confirmed PEP list", Category: "International PEP" and Comment
     And I run PEP Risk Relationship Evaluation with data: rows: "1" - "1", PEP Risk: "HIGH RISK" and Comment
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
@@ -141,7 +141,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
 
   @DNBPLATMIG-4297_4_And_5_Prerequirements
   Scenario Outline: [AC S12] Running base PEP Match.
-    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Watch List Manager" and assigned to: "admin lastname"
+    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I run PEP Exclusion with data: label: "PEP Matches", PEP Exclusion List: "<exclusionList>", Category: "International PEP" and Comment
     And I logout from application
 
@@ -152,7 +152,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
 
   @DNBPLATMIG-4297_4_And_5_A
   Scenario Outline: [AC S12] Change the Exclusion List and/or category for PEP Matches.
-    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Watch List Manager" and assigned to: "admin lastname"
+    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I run PEP Exclusion with data: label: "PEP Matches", PEP Exclusion List: "<exclusionList>", Category: "<category>" and Comment
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
@@ -188,7 +188,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
 
   @DNBPLATMIG-4297_4_And_5_B
   Scenario Outline: [AC S12] Clearing Exclusion for PEP Matches.
-    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Watch List Manager" and assigned to: "admin lastname"
+    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I clear all exclusions for label: "PEP Matches"
     And I click on tab with part of label: "Audit Logs"
     Then I see following values in table
@@ -223,7 +223,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
 
   @DNBPLATMIG-4297_5_C
   Scenario Outline: [AC S12] Running SELF PEP Match after clearing exclusion
-    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Watch List Manager" and assigned to: "admin lastname"
+    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I run PEP Exclusion with data: label: "PEP Matches", PEP Exclusion List: "Confirmed Self Declared PEP list", Category: "National PEP" and Comment
     And I click on first link in field "pairRight fieldspan_EIM_AlertSubjectDetailsSubjectID " in section name: "Subject Details"
     And I click on tab with part of label: "CDD Risk"
@@ -250,7 +250,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
 
   @DNBPLATMIG-4297_6_A
   Scenario Outline: [AC S12] PEP Risk relationships evaluation
-    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Watch List Manager" and assigned to: "admin lastname"
+    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I run PEP Risk Relationship Evaluation with data: rows: "1" - "1", PEP Risk: "<PEPrisk>" and Comment
     And I click on tab with part of label: "Audit Logs"
     Then I see following values in table
@@ -287,7 +287,7 @@ Feature: [WLM][P2][DNBPLATMIG-4297] Workflow - Change risk score assessed on con
 
   @DNBPLATMIG-4297_6_B
   Scenario Outline: [AC S12] PEP Risk relationships evaluation - no changes; only Update button
-    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Watch List Manager" and assigned to: "admin lastname"
+    When I go to Alert with id: "W*" relating customerId: "<custID>" with view: "Generic" and assigned to: "admin lastname"
     And I click on tab with part of label: "PEP Risk Relationship Evaluation"
     And I click button with label: "Update"
     And I click on tab with part of label: "Audit Logs"

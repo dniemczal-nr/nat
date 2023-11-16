@@ -20,7 +20,7 @@ Feature: [WLM][P2][DNBPLATMIG-4549] Workflow - Create dual control for usd payme
     Then I see page with title: "EIM: Alert: "
     And I see value: "USD" in field: "cell_WLM_MessageDetailsCurrency" in the table
     When I click on tab with label: "Alert Details"
-    And I store value in field: "pairRight fieldspan_WLM_AlertDetails_AlertID "
+    And I store value in field: "ALERT_IDENTIFIER"
     When I select value: "Release" from dropdown list with name: "workflowActionId"
     And I click button with label: "Perform"
     Then I see warning containing message: "DNBWRN0001 - Dual Control is required. Reassign the alert for Dual Control."
@@ -28,7 +28,7 @@ Feature: [WLM][P2][DNBPLATMIG-4549] Workflow - Create dual control for usd payme
     And I click button with label: "Perform"
     Then I see page with title: "Search Approvers for Dual Control"
     When I click on link with text: "<assignedToName>"
-    When I go to Alert with id: "[pairRight fieldspan_WLM_AlertDetails_AlertID ]"
+    When I go to Alert with id: "[ALERT_IDENTIFIER]"
     When I click on tab with label: "Alert Details"
     Then I see following values in field
       | VALUE                       | FIELD NAME                                      |
@@ -36,11 +36,11 @@ Feature: [WLM][P2][DNBPLATMIG-4549] Workflow - Create dual control for usd payme
       | <assignedToName>            | pairRight fieldspan_WLM_AlertDetails_AssignedTo |
     And I logout from application
     When I log into application by login: "<assignedToUser>" and password: "<assignedToPassword>"
-    And I go to Alert with id: "[pairRight fieldspan_WLM_AlertDetails_AlertID ]"
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
     Then I see page with title: "EIM: Alert:"
     When I select value: "Release" from dropdown list with name: "workflowActionId"
     And I click button with label: "Perform"
-    And I go to Alert with id: "[pairRight fieldspan_WLM_AlertDetails_AlertID ]"
+    And I go to Alert with id: "[ALERT_IDENTIFIER]"
     Then I see page with title: "EIM: Alert:"
     When I click on tab with label: "Alert Details"
     Then I see value: "Released" in field: "pairRight fieldspan_WLM_AlertDetails_Status"

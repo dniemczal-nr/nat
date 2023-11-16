@@ -78,7 +78,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
       | 999999 | Left CDD Risk Score  | cell_CDD_ContibutionsLink_1 | CDD_CDDScoreHistoryLeft_listTable  | cell_CDD_RiskScore_1    | CDD_CDDScoreHistoryLeft_listTable  | pairRight fieldspan_CDD_Score                | DNB_CRR_RiskPillarsScoreListLeft      |
       | 999999 | Left Score Date      | cell_CDD_ContibutionsLink_1 | CDD_CDDScoreHistoryLeft_listTable  | cell_CDD_ScoreTimeStamp | CDD_CDDScoreHistoryLeft_listTable  | pairRight fieldspan_CDD_ScoreTimeStamp_Show  | DNB_CRR_RiskPillarsScoreListLeft      |
       | 999999 | Left Score Date      | cell_CDD_ContibutionsLink_1 | CDD_CDDScoreHistoryLeft_listTable  | cell_CDD_ScoreTimeStamp | CDD_CDDScoreHistoryLeft_listTable  | pairRight fieldspan_CDD_ScoreTimeStamp_Left  | DNB_CRR_PillarOvrAnalysisDetailsLeft  |
-      | 999999 | Right Score Date     | cell_CDD_ContibutionsLink_2 | CDD_CDDScoreHistoryRight_listTable | cell_CDD_ScoreTimeStamp | CDD_CDDScoreHistoryRight_listTable | pairRight fieldspan_CDD_ScoreTimeStamp_Show  | DNB_CDD_CDDRiskPillarsScoreListRight  |
+      | 999999 | Right Score Date     | cell_CDD_ContibutionsLink_2 | CDD_CDDScoreHistoryRight_listTable | cell_CDD_ScoreTimeStamp | CDD_CDDScoreHistoryRight_listTable | pairRight fieldspan_CDD_ScoreTimeStamp_Show  | DNB_CRR_RiskPillarsScoreListRight     |
       | 999999 | Right Score Date     | cell_CDD_ContibutionsLink_2 | CDD_CDDScoreHistoryRight_listTable | cell_CDD_ScoreTimeStamp | CDD_CDDScoreHistoryRight_listTable | pairRight fieldspan_CDD_ScoreTimeStamp_Right | DNB_CRR_PillarOvrAnalysisDetailsRight |
       | 999999 | Right CDD Risk Score | cell_CDD_ContibutionsLink_2 | CDD_CDDScoreHistoryRight_listTable | cell_CDD_RiskScore_2    | CDD_CDDScoreHistoryRight_listTable | pairRight fieldspan_CDD_Score                | DNB_CRR_RiskPillarsScoreListRight     |
 
@@ -124,15 +124,15 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
     And I click on link with text: "Risk Score Analysis"
     Then I see following values in table in section with following id
       | VALUE                                                                | FIELD NAME                       | ROW NUMBER | SECTION ID                                       |
-      | 0                                                                    | cell_CDD_ContributionScore_1     | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
-      | SC001 AML SAR (Customer)                                             | cell_CDD_ContributionCheckName_1 | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
-      | Total number of SARs reported for this customer outside of Norway: 0 | cell_CDD_ContributionInfo_1      | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
-    When I click on column header with label: "Check Name" in section with id: "DNB_CDD_PillarOvrAnalysisDetails<side>" to sort
+      | 0                                                                    | cell_DNB_CRR_OriginalScore       | 1          | DNB_CRR_PillarOvrAnalysisDetails<side>_listTable |
+      | SC001 AML SAR (Customer)                                             | cell_CDD_ContributionCheckName_1 | 1          | DNB_CRR_PillarOvrAnalysisDetails<side>_listTable |
+      | Total number of SARs reported for this customer outside of Norway: 0 | cell_CDD_ContributionInfo_1      | 1          | DNB_CRR_PillarOvrAnalysisDetails<side>_listTable |
+    When I click on column header with label: "Check Name" in section with id: "DNB_CRR_PillarOvrAnalysisDetails<side>" to sort
     Then I see following values in table in section with following id
       | VALUE                                                                                    | FIELD NAME                       | ROW NUMBER | SECTION ID                                       |
-      | 0                                                                                        | cell_CDD_ContributionScore_1     | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
-      | SC031 AML SAR Sbanken (Contact Person, Disponent)                                        | cell_CDD_ContributionCheckName_1 | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
-      | Any SARs reported by Sbanken for any Cps/Disponents related to this customer: [Y/N]: No. | cell_CDD_ContributionInfo_1      | 1          | DNB_CDD_PillarOvrAnalysisDetails<side>_listTable |
+      | 0                                                                                        | cell_DNB_CRR_OriginalScore       | 1          | DNB_CRR_PillarOvrAnalysisDetails<side>_listTable |
+      | SC031 AML SAR Sbanken (Contact Person, Disponent)                                        | cell_CDD_ContributionCheckName_1 | 1          | DNB_CRR_PillarOvrAnalysisDetails<side>_listTable |
+      | Any SARs reported by Sbanken for any Cps/Disponents related to this customer: [Y/N]: No. | cell_CDD_ContributionInfo_1      | 1          | DNB_CRR_PillarOvrAnalysisDetails<side>_listTable |
     And I logout from application
 
     Examples:
@@ -160,12 +160,14 @@ Feature: [CDD_ODD][P2] CDD_ODD - Customer changes
     And I click column: "Pillar Score" in section: "Score Contributions"
     And I click column: "Overrides" in section: "Score Contributions"
     Then I see following values in table in section with following id
-      | VALUE     | FIELD NAME              | ROW NUMBER | SECTION ID                                |
-      | Geography | cell_DNB_CDD_PillarName | 1          | DNB_CRRScoreContributionListOvr_listTable |
-      | Customer  | cell_DNB_CDD_PillarName | 2          | DNB_CRRScoreContributionListOvr_listTable |
-      | Channel   | cell_DNB_CDD_PillarName | 3          | DNB_CRRScoreContributionListOvr_listTable |
-      | Product   | cell_DNB_CDD_PillarName | 4          | DNB_CRRScoreContributionListOvr_listTable |
-      | Override  | cell_DNB_CDD_PillarName | 5          | DNB_CRRScoreContributionListOvr_listTable |
+      | VALUE        | FIELD NAME              | ROW NUMBER | SECTION ID                                |
+      | Geography    | cell_DNB_CDD_PillarName | 1          | DNB_CRRScoreContributionListOvr_listTable |
+      | Customer     | cell_DNB_CDD_PillarName | 2          | DNB_CRRScoreContributionListOvr_listTable |
+      | Channel      | cell_DNB_CDD_PillarName | 3          | DNB_CRRScoreContributionListOvr_listTable |
+      | Product      | cell_DNB_CDD_PillarName | 4          | DNB_CRRScoreContributionListOvr_listTable |
+      | Transactions | cell_DNB_CDD_PillarName | 5          | DNB_CRRScoreContributionListOvr_listTable |
+      | Other        | cell_DNB_CDD_PillarName | 6          | DNB_CRRScoreContributionListOvr_listTable |
+      | Override     | cell_DNB_CDD_PillarName | 7          | DNB_CRRScoreContributionListOvr_listTable |
     And I logout from application
 
     Examples:

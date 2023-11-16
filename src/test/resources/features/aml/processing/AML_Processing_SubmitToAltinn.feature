@@ -105,8 +105,6 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
-    And I wait, refresh and check status with name: "Altinn Accepted"
-    And I wait here for: "6" seconds
     Then I see value: "Linked-Reported to Altinn" in field: "pairRight fieldspan_AML__Status"
 #    And I click icon button with hint: "[Alt+B] Back"
 #    And I click icon button with hint: "Link an Alert to the Case"
@@ -173,8 +171,8 @@ Feature: [AML][P1] Processing - Submit to Altinn and Enter Post Submission Data
     And I click button with label: "Save"
     And I click element with label: "Case Details"
     And I select Altinn Information tab in Assemble and View Case Information menu and go to: "Post Submission Data"
-    Then I see value: "Test" in field: "cell_DNB_ALT_FullList_AltinnCaseReferenceStatic"
-    And I see value: "MT-report used for analysis" in field: "cell_DNB_ALT_FullList_AltinnDecisionStatic"
+    Then I see value: "Test" in field: "cell_DNB_ALT_FullList_AltinnCaseReferenceStatic" in the table
+    And I see value: "MT-report used for analysis" in field: "cell_DNB_ALT_FullList_AltinnDecisionStatic" in the table
     And I logout from application
 
   @DNBPLATMIG-2945

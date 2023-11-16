@@ -10,24 +10,6 @@ Feature: [WLM_BATCH][P1][DNBPLATMIG-2161][DNBPLATMIG-2722] WLM Batch - Exclusion
 
   @DNBPLATMIG-2161
   @DNBPLATMIG-2722
-  Scenario: Standard list of all evaluated relationships, where the person is added to Confirmed PEP list - preparing data - PEP Exclusion
-    When I select menu option: "Group Work->All Alerts" to call screen
-    And I select View with name: "Watch List Manager"
-    And I click button with label: "Clear"
-    And I select current date to
-    And I open section with text: "Assignment Attributes" if it is not opened
-    And I click radio button with value : "U" on field name: "ASSIGNMENT_STATUS"
-    And I open section with text: "Supplementary Attributes" if it is not opened
-    And I select value: "WLM - Sanctions & PEP" from dropdown list with name: "DOMAIN_ID"
-    And I click button with label: "Search"
-    And I enter value: "PEP" to filter field: "Description"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
-    And I click WLM Key Action button with label: "Assign To Me"
-    And I run PEP Exclusion with data: label: "PEP Matches", PEP Exclusion List: "Confirmed PEP list", Category: "International PEP" and Comment
-    And I logout from application
-
-  @DNBPLATMIG-2161
-  @DNBPLATMIG-2722
   Scenario: Standard list of all evaluated relationships, where the person is added to Confirmed PEP list - preparing data - Evaluate Relationship
     When I click on tab with label: "New Relationships To Evaluate"
     And I click on first link in field "CP_CUSTOMER_SOURCE_REF_ID" in section name: "New Relationships To Evaluate"

@@ -29,7 +29,7 @@ Feature: [WLM][P3][DNBPLATMIG-198] General alert screen search configuration
     And I select View with name: "Generic"
     And I maximise section: "<sectionToMaximise>"
     And I click button with label: "Clear"
-    And I open section with text: "Supplementary Attributes" if it is not opened
+    And I open section with text: "<sectionToOpen>" if it is not opened
     And I select current date to
     Then I see following values in dropdown field
       | VALUE                        | DROPDOWN FIELD NAME |
@@ -43,10 +43,10 @@ Feature: [WLM][P3][DNBPLATMIG-198] General alert screen search configuration
     When I logout from application
 
     Examples:
-      | menuOption                           | sectionToMaximise | value                        |
-      | Group Work->All Alerts               | Search for Alerts | WLM - Employee               |
-      | Group Work->All Alerts               | Search for Alerts | WLM - Filtering Transactions |
-      | Group Work->All Alerts               | Search for Alerts | WLM - Sanctions & PEP        |
-      | My Work->My Alerts->My Active Alerts | Search My Alerts  | WLM - Employee               |
-      | My Work->My Alerts->My Active Alerts | Search My Alerts  | WLM - Filtering Transactions |
-      | My Work->My Alerts->My Active Alerts | Search My Alerts  | WLM - Sanctions & PEP        |
+      | menuOption                           | sectionToMaximise | value                        | sectionToOpen            |
+      | Group Work->All Alerts               | Search for Alerts | WLM - Employee               | Supplementary Attributes |
+      | Group Work->All Alerts               | Search for Alerts | WLM - Filtering Transactions | Supplementary Attributes |
+      | Group Work->All Alerts               | Search for Alerts | WLM - Sanctions & PEP        | Supplementary Attributes |
+      | My Work->My Alerts->My Active Alerts | Search My Alerts  | WLM - Employee               | Core Attributes          |
+      | My Work->My Alerts->My Active Alerts | Search My Alerts  | WLM - Filtering Transactions | Core Attributes          |
+      | My Work->My Alerts->My Active Alerts | Search My Alerts  | WLM - Sanctions & PEP        | Core Attributes          |

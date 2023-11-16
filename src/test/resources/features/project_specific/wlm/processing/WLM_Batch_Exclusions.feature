@@ -281,7 +281,7 @@ Feature: [WLM_BATCH][P2] WLM Batch - Exclusions
       | VALUE     | DROPDOWN FIELD NAME |
       | HIGH RISK | ROLE_PEP_TYPE       |
       | LOW RISK  | ROLE_PEP_TYPE       |
-      | NO PEP    | ROLE_PEP_TYPE       |
+      | NO RISK   | ROLE_PEP_TYPE       |
       | UNKNOWN   | ROLE_PEP_TYPE       |
     When I select value: "HIGH RISK" from dropdown list with name: "ROLE_PEP_TYPE"
     And I click button with label: "Update"
