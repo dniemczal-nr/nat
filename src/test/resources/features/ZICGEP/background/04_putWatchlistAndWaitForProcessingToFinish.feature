@@ -1,9 +1,9 @@
 #mvn clean verify -Dcucumber.filter.tags="@ImportTestUsers" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @ZurichBackground
-@PublishModelRepositoryForMultinode
+@PutWatchlistToIgsServer
 
-Feature: Put WATCHLIST on IGS server and wait for it to be processed
+Feature: Put WATCHLIST to IGS server and wait for it to be processed
 
   Scenario Outline: Put WATCHLIST on IGS server and wait for it to be processed
     Given I set connection with 1 BATCH server
