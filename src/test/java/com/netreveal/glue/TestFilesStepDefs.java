@@ -297,13 +297,13 @@ public class TestFilesStepDefs {
         utils.putVariable("endofday", endOfday);
     }
 
-    @When("I wait for {int} seconds until file {string} appears in the remote server {string} directory")
-    public void iWaitUntilFileAppearsInRemoteServerDirectory(int seconds, String fileName, String remoteDirectoryName) {
+    @When("I wait for {int} seconds until file {string} appears in {string} remote server directory")
+    public void iWaitForSecondsUntilFileAppearsInRemoteServerDirectory(int seconds, String fileName, String remoteDirectoryName) {
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
         remoteServerOperations.waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, seconds);
     }
 
-    @Then("I assert that file {string} disappeared in remote server {string} directory waiting up to {int} seconds")
+    @Then("I assert that file {string} disappeared in {string} remote server directory waiting up to {int} seconds")
     public void iAssertThatFileDisappearedInRemoteDirectoryWaitingUpToSeconds(String fileName,
                                                                               String remoteDirectoryName, int seconds) {
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
@@ -347,15 +347,22 @@ public class TestFilesStepDefs {
         testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("newTestFileName"));
     }
 
-    @Then("I read {string} file to decide whether {string} list or {string} list should be put in the system")
+    @When("I read {string} file to decide whether {string} list or {string} list should be put in the system")
     public void iReadFileToDecideWhetherListOrListShouldBePlacedInTheSystem(String lastWatchlistNameFile,
                                                                             String watchlistName1,
                                                                             String watchlistName2) {
-        String path = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST")
+        String fullPath = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST")
                 + File.separator + lastWatchlistNameFile;
-        String lastWatchlistName = testDataHandler.readLocalFile(path);
+        String lastWatchlistName = testDataHandler.readLocalFile(fullPath);
         scenarioDataContainer.putValue("rememberedWatchlist", lastWatchlistName.equals(watchlistName1)
                 ? watchlistName1 : watchlistName2);
+    }
+
+    @When("I save remembered watchlist name to {string} file")
+    public void iSaveRememberedWatchlistNameToFile(String lastWatchlistNameFile) {
+        String path = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");
+        testDataHandler.createNewFile(path, lastWatchlistNameFile,
+                scenarioDataContainer.getValue("rememberedWatchlist"));
     }
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent from "
