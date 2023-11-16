@@ -35,17 +35,24 @@ public class TestFilesStepDefs {
                 Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
     }
 
-    @Given("I set SFTP Channel connection with BATCH server")
+    @Given("I set connection with IGS server")
+    public void iSetConnectionWithBatchServer() {
+        remoteServerOperations.setConnection(Config.getIgsServerUserName(),
+                Config.getIgsServerHost(), Integer.parseInt(Config.getIgsServerPort()),
+                Config.getIgsServerPrivateKeyLocalPath());
+    }
+
+    @Given("I set SFTP Channel connection with connected REMOTE server")
     public void iSetSftpChannelConnectionWithBatchServer() {
         remoteServerOperations.setSftpChannelConnection();
     }
 
-    @Then("I disconnect from BATCH server")
-    public void iDisconnectFromBatchServer() {
+    @Then("I disconnect from REMOTE server")
+    public void iDisconnectFromRemoteServer() {
         remoteServerOperations.disconnectSession();
     }
 
-    @Then("I disconnect SFTP Channel from BATCH server")
+    @Then("I disconnect SFTP Channel from REMOTE server")
     public void iDisconnectSftpChannelFromBatchServer() {
         remoteServerOperations.disconnectSftpChannel();
     }
@@ -143,6 +150,8 @@ public class TestFilesStepDefs {
     @When("I put file {string} from {string} local test files into {string} remote server folder")
     public void iPutFileFromLocalTestFilesIntoRemoteServerFolder(String fileName, String localSource,
                                                                  String remoteDestination) throws SftpException {
+        fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
+                : fileName;
         String sourceFullPath = testDataHandler.getSpecifiedTestFilesLocalPath(localSource) + File.separator + fileName;
         String destinationPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDestination);
         remoteServerOperations.putFileInRemoteDirectory(sourceFullPath, destinationPath);
@@ -287,6 +296,19 @@ public class TestFilesStepDefs {
         utils.putVariable("endofday", endOfday);
     }
 
+    @When("I wait for {int} seconds until file {string} appears in the remote server {string} directory")
+    public void iWaitUntilFileAppearsInRemoteServerDirectory(int seconds, String fileName, String remoteDirectoryName) {
+        String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
+        remoteServerOperations.waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, seconds);
+    }
+
+    @Then("I assert that file {string} disappeared in remote server {string} directory waiting up to {int} seconds")
+    public void iAssertThatFileDisappearedInRemoteDirectoryWaitingUpToSeconds(String fileName,
+                                                                              String remoteDirectoryName, int seconds) {
+        String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
+        remoteServerOperations.waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, seconds);
+    }
+
     @When("I get and store RT messages data from file {string}")
     public void iGetAndStoreRtMessagesDataFromFile(String messagesFileName) {
         TestDataHandler testDataHandler = TestDataHandler.getInstance();
@@ -320,6 +342,17 @@ public class TestFilesStepDefs {
     @Then("I remove new created EntityType {} test file")
     public void iRemoveNewCreatedEntityTypeTestFile(EntityType entityType) {
         testDataHandler.removeEntityTypeFileFromLocalDirectory(entityType, utils.getVariable("newTestFileName"));
+    }
+
+    @Then("I read {string} file to decide whether {string} list or {string} list should be put in the system")
+    public void iReadFileToDecideWhetherListOrListShouldBePlacedInTheSystem(String lastWatchlistNameFile,
+                                                                            String watchlistName1,
+                                                                            String watchlistName2) {
+        String path = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST")
+                + File.separator + lastWatchlistNameFile;
+        String lastWatchlistName = testDataHandler.readLocalFile(path);
+        scenarioDataContainer.putValue("rememberedWatchlist", lastWatchlistName.equals(watchlistName1)
+                ? watchlistName1 : watchlistName2);
     }
 
     @Then("I assert that selected data for generated RT alert in DB is the same as that in XML RT message sent from "

@@ -33,6 +33,8 @@ public class Constants {
             + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329";
     public static final String sSvnBatchwatchCustomersFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/WLM/ZIC-329/BATCHWATCH_DETECTION";
+    public static final String sSvnWatchlistFileDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
+            + "zurich_ic__zurich_90/testData/Worldcheck/Packages/Week/";
     public static final String sSvnSqlFilesDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
             + "zurich_ic__zurich_90/testData/QA/WLM/DetectionUnitTest";
     public static final String sSvnAutomationTestsWorkspaceDirectory = "http://svn.fs.caws.local/svn/norkom/NEST/Projects/"
@@ -52,9 +54,17 @@ public class Constants {
     public static final String sBatchServerHost2 = "batchServerHost2";
     public static final String sBatchServerPrivateKeyLocalPath2 = "batchServerPrivateKeyLocalPath2";
     public static final String sBatchServerPort2 = "batchServerPort2";
+
+    public static final String sIgsServerUserName = "igsServerUserName";
+    public static final String sIgsServerHost = "igsServerHost";
+    public static final String sIgsServerPrivateKeyLocalPath = "igsServerPrivateKeyLocalPath";
+    public static final String sIgsServerPort = "igsServerPort";
+
     public static final String sAcquisitionFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/data/acquisition";
     public static final String sBatchwatchFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/batchwatch/"
             + "Subject@GSV";
+    public static final String sWatchlistFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/worldcheck";
+    public static final String sModelIdFolderOnRemoteServerPath = "/opt/wlm24_7_shared";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";
@@ -65,6 +75,7 @@ public class Constants {
     public static final String sCustomerTestFilesPath = sTestDataAcquisitionFolderPath + "/CUSTOMERS";
     public static final String sBatchwatchCustomerTestFilesPath = sTestDataAcquisitionFolderPath
             + "/batchwatch/CUSTOMERS";
+    public static final String sWatchlistTestFilesPath = sTestDataFolderPath + "/watchlist/worldcheck";
     public static final String sGroupsTestFilesFolderPath = "./testFiles/groups";
     public static final String sUsersTestFilesFolderPath = "./testFiles/users";
     public static final String sAttachmentsTestFilesFolderPath = "./testFiles/attachments";

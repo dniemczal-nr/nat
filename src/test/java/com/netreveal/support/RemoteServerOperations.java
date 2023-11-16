@@ -23,6 +23,7 @@ public class RemoteServerOperations {
     private Session session = null;
     private ChannelSftp sftpChannel = null;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
 
     public void setConnection(String username, String host, int port, String privKeyPath) {
         try {
@@ -115,6 +116,30 @@ public class RemoteServerOperations {
         return result;
     }
 
+    public boolean waitForFileToDisappearInRemoteDirectory(String remoteDirectoryPath, String fileName,
+                                                           int maxWaitTimeInSeconds) {
+        String fullPath = remoteDirectoryPath + "/" + fileName;
+        boolean stillExists = waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, 1);
+        int count = 0;
+        while (stillExists && count <= maxWaitTimeInSeconds) {
+            stillExists = waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, 1);
+            if (count == maxWaitTimeInSeconds) {
+                logger.warn("Remote Server Connection: {}", "Waiting for file to disappear: "
+                        + fullPath + "\n -> waitForFileToDisappearInRemoteDirectory(): file STILL EXISTS");
+            } else {
+                logger.info("Remote Server Connection: {}", "Waiting for file to disappear: "
+                        + fullPath + " - attempt No: " + count);
+
+            }
+            count++;
+        }
+        if (!stillExists) {
+            logger.warn("Remote Server Connection: {}", "Waiting for file to disappear: "
+                    + fullPath + "\n -> waitForFileToDisappearInRemoteDirectory(): file DISAPPEARED");
+        }
+        return !stillExists;
+    }
+
     public boolean waitForFileInRemoteDirectory(String remoteDirectoryPath, String fileName, int maxWaitTimeInSeconds) {
         String fullPath = remoteDirectoryPath + "/" + fileName;
         for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
@@ -122,11 +147,13 @@ public class RemoteServerOperations {
                 sftpChannel.cd(remoteDirectoryPath);
                 System.out.println(sftpChannel.lstat(fullPath).getSize());
                 count = maxWaitTimeInSeconds + 1;
+                logger.info("Remote Server Connection: {}", "Checking if the file exists: "
+                        + fullPath + "\nwaitForFileInRemoteDirectory() -> file EXISTS");
                 return true;
             } catch (SftpException e) {
                 if (count == maxWaitTimeInSeconds) {
-                    logger.info("Remote Server Connection: {}", "Checking if the file exists: "
-                            + fullPath + " INFO MESSAGE: " + e.getMessage());
+                    logger.warn("Remote Server Connection: {}", "Checking if the file exists: "
+                            + fullPath + " waitForFileInRemoteDirectory(): " + e.getMessage());
                 } else {
                     logger.info("Remote Server Connection: {}", "Checking if the file exists: "
                             + fullPath + " - attempt No: " + count);
@@ -140,6 +167,7 @@ public class RemoteServerOperations {
         }
         return false;
     }
+
 
     public void removeFileFromRemoteDirectory(String remoteDirectoryPath, String fileName) {
         try {
@@ -213,6 +241,10 @@ public class RemoteServerOperations {
         switch (directoryName) {
             case "Batchwatch":
                 return Config.getBatchwatchFolderOnBatchServerPath();
+            case "WATCHLIST":
+                return Config.getWatchlistFolderOnBatchServerPath();
+            case "Currently used Model Id":
+                return Config.getModelIdFolderOnRemoteServerPath(databaseDataHandler.getCurrentlyUsedWlmModelId());
             default:
                 return null;
         }
