@@ -71,31 +71,26 @@ public class UserListPage extends CommonNetRevealPage<UserListPage> {
                 userFilterInput.sendKeys(user);
                 waitProcessingToFinish();
                 deblockUser();
-                break;
+                return true;
             default:
                 System.out.println("User does not exist");
         }
-        return true;
+        return false;
     }
 
-    private boolean deblockUser() {
+    private void deblockUser() {
         boolean disabledExist = doesElementExist(disabledTickImg);
         boolean deletedExist = doesElementExist(deletedTickImg);
 
         if (disabledExist && deletedExist) {
             performForDisabledAndDeleted();
-            return true;
-        } else if (!disabledExist && !deletedExist) {
-            return true;
         } else if (disabledExist) {
             performForDisabledAndNotDeleted();
-            return true;
         } else if (deletedExist) {
             performForNotDisabledAndDeleted();
-            return true;
         }
-        return true;
     }
+
 
     private void performForDisabledAndDeleted() {
         waits.waitForElementToBeClickableAndClick(firstUserListed);
