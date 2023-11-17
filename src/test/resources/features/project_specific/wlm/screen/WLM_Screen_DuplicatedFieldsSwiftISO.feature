@@ -18,28 +18,7 @@ Feature: [WLM][P2][DNBPLATMIG-3983] Screen - Two new fields related to Swift ISO
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching WLM Alerts"
     Then I see page with title: "EIM: Alert: WSR"
     When I click on tab with part of label: "Parsed Fields"
-    Then I assert that following values are not duplicated
-      | FIELD NAME                      | VALUE                                |
-      | creditor_account                | GB29NWBK60161331926819               |
-      | creditor_address                | GB                                   |
-      | creditor_agent_bic              | NWBKGB2L                             |
-      | creditor_name                   | OSAMA BIN LADEN                      |
-      | debtor_account                  | 1234568400                           |
-      | debtor_address                  | New York                             |
-      | debtor_agent_bic                | CRESUS33                             |
-      | debtor_ctry                     | US                                   |
-      | debtor_name                     | ABC Corporation                      |
-      | end_to_end_id                   | gww77777                             |
-      | header_msg_id                   | NONREF                               |
-      | instructed_agent_bic            | DNBAGB2L                             |
-      | instructing_agent_bic           | CRESUS33                             |
-      | interbank_settlement_amount     | EUR                                  |
-      | interbank_settlement_currency   | EUR                                  |
-      | intermediary_parties_currencies | EUR                                  |
-      | mti                             | FIToFICstmrCdtTrf                    |
-      | remittance_info                 | CINV/ABCD1234                        |
-      | transaction_reference           | 20220613002                          |
-      | uetr_supplementary_info         | 8a562c67-ca16-48ba-b074-63481be6f011 |
+    Then I assert that values in the section: "Parsed Fields" are not duplicated
     And I logout from application
 
 

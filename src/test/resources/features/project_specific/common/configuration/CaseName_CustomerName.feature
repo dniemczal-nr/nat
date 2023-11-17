@@ -31,11 +31,10 @@ Feature: [BASE][P2] Case Name related to the Linked Customer - Created a Case on
     And I logout from application
 
     Examples:
-      | domain                    | customer        |
-      | AML - Suspicious Activity | SAMI ELSSEID    |
-      | AML - Manual              | URSULA CORBERTO |
-      | AML - Employee            | JEREMY CLARCSON |
-
+      | domain                    | customer                    |
+      | AML - Suspicious Activity | SAMI ELSSEID                |
+      | AML - Manual              | URSULA CORBERTO             |
+      | AML - Employee            | NICHOLAS GOCHE TASUNUNGURWA |
 
   @DNBPLATMIG-3136
     @DNBPLATMIG-3206

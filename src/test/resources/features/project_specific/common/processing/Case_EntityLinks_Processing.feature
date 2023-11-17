@@ -21,6 +21,20 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
       | AML - Manual              | SAMI ELSSEID |
       | AML - Employee            | SAMI ELSSEID |
 
+  @DNBPLATMIG-3174
+  Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed before
+  Create Altinn Report) - Linking <type> Alert to <customer>
+    When I go to any active alert with type: "<type>" and status: "New"
+    And I link Alert to New Customer as Main Subject with customerName: "<customer>"
+    And I logout from application
+
+    Examples:
+      | type                      | customer         |
+      | AML - External            | SAMI ELSSEID     |
+      | CDD - Customer Acceptance | CHARLES TAYLOR   |
+      | CDD - Employee            | Jens Stoltenberg |
+      | WLM - Employee            | Jens Stoltenberg |
+      | CDD - Employee            | TOM HOLLAND      |
 
   @DNBPLATMIG-3174
   Scenario Outline: Case Entity Links - Customer removed from AML Case but still visible in Entity link (removed before
@@ -108,7 +122,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
 
     Examples:
       | domain                    | status | customer         | customer2          | poSelectedNumberA_B               |
-      | CDD - Customer Acceptance | New    | GEORGE CLOONEY   | IRIS SHORT         | 16001050000 - SHORT, IRIS         |
+      | CDD - Customer Acceptance | New    | CHARLES TAYLOR   | IRIS SHORT         | 16001050000 - SHORT, IRIS         |
       | CDD - Employee            | New    | Jens Stoltenberg | SELINA POTE SELINA | 18201050000 - POTE SELINA, SELINA |
 
   @DNBPLATMIG-3174
@@ -256,7 +270,7 @@ Feature: [BASE][P1][DNBPLATMIG-3174] Case Entity Links
 
     Examples:
       | domain                    | status | customer         |
-      | CDD - Customer Acceptance | New    | JEREMY CLARCSON  |
+      | CDD - Customer Acceptance | New    | CHARLES TAYLOR   |
       | CDD - Employee            | New    | Jens Stoltenberg |
 
   @DNBPLATMIG-3174

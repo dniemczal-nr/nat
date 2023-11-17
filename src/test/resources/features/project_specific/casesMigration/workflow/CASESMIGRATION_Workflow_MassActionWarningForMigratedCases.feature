@@ -23,7 +23,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
   @DNBPLATMIG-4327_1_AddNoteMixed
   Scenario Outline: [AC S12] All Cases Page - Add Note - Mixed
     And I select menu option: "Group Work->All Cases" to call screen
-    And I click on checkbox with Identifier: "<case1>" in Field with Name: "CASE_NAME"
+    And I click on "1" checkbox with Identifier: "<case1>" in Field with Name: "CASE_NAME"
     And I click on "1" checkbox with not migrated cases in field with name: "CASE_NAME"
     And I click icon button with hint: "Add Note"
     And I enter value: "AT Comment" to text field: "COMMENT_TEXT" in popup section
@@ -57,7 +57,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     When I select menu option: "My Work->My Cases->My Active Cases" to call screen
     And I click on first link in field "CASE_NAME" in section name: "My Cases"
     And I select menu option: "Group Work->All Cases" to call screen
-    And I click on checkbox with Identifier: "<case1>" in Field with Name: "CASE_NAME"
+    And I click on "1" checkbox with Identifier: "<case1>" in Field with Name: "CASE_NAME"
     And I click on "1" checkbox with not migrated cases in field with name: "CASE_NAME"
     And I click icon button with hint: "<icon>"
     Then I see message with text: "<message>"
@@ -142,7 +142,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I click on first link in field "CASE_NAME" in section name: "My Cases"
     When I go to Case with name: "<baseCaseName>"
     And I click on tab with part of label: "Related Cases"
-    And I click on checkbox with Identifier: "<case1>" in Field with Name: "ASSOC_CASE_NAME"
+    And I click on "1" checkbox with Identifier: "<case1>" in Field with Name: "ASSOC_CASE_NAME"
     And I click on "1" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
     And I click icon button with hint: "<icon>"
     Then I see message with text: "<message>"
@@ -241,7 +241,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     When I go to Case with name: "<baseCaseName>"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
-    And I click on checkbox with Identifier: "<case1>" in Field with Name: "ASSOC_CASE_NAME"
+    And I click on "1" checkbox with Identifier: "<case1>" in Field with Name: "ASSOC_CASE_NAME"
     And I click on "1" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
     And I click icon button with hint: "Add Note"
     And I enter value: "AT Comment" to text field: "COMMENT_TEXT" in popup section
@@ -262,7 +262,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I go to Case with name: "<baseCaseName>"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
-    And I click on checkbox with Identifier: "<case1>" in Field with Name: "ASSOC_CASE_NAME"
+    And I click on "1" checkbox with Identifier: "<case1>" in Field with Name: "ASSOC_CASE_NAME"
     And I click on "1" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
     And I click icon button with hint: "<icon>"
     Then I see message with text: "<message>"
@@ -365,7 +365,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
-    And I click on checkbox with Identifier: "<case1>" in Field with Name: "ASSOC_CASE_NAME"
+    And I click on "1" checkbox with Identifier: "<case1>" in Field with Name: "ASSOC_CASE_NAME"
     And I click on "1" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
     And I click icon button with hint: "Add Note"
     And I enter value: "AT Comment" to text field: "COMMENT_TEXT" in popup section
@@ -385,7 +385,7 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
     And I click element in assemeble and view information with label: "Entities"
     And I click on tab with part of label: "Related Cases"
-    And I click on checkbox with Identifier: "<case1>" in Field with Name: "ASSOC_CASE_NAME"
+    And I click on "1" checkbox with Identifier: "<case1>" in Field with Name: "ASSOC_CASE_NAME"
     And I click on "1" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
     And I click icon button with hint: "<icon>"
     Then I see message with text: "<message>"

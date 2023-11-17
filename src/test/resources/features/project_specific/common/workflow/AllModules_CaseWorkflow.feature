@@ -160,17 +160,17 @@ Feature: [AML][P1] All modules - Case workflows
   Scenario Outline: [DNBPLATMIG-1651] Toolbar button - Create <value> Case by toolbar button
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
-    And I click arrow icon button with hint: "Create New Case" and choose text link: "<value>"
+    And I click arrow icon button with hint: "Create New Case" and choose text link: "<textLink>"
     Then I see value: "New Case" in field: "pairRight fieldspan_DNB_AML__CaseName_Edit"
-    And I assert that value: "<value>" is selected in dropdown list with name: "DOMAIN_ID"
+    And I assert that value: "<caseValue>" is selected in dropdown list with name: "DOMAIN_ID"
     When I click button with label: "Cancel"
     And I logout from application
 
     Examples:
-      | value                       |
-      | AML - Suspicious Activity   |
-      | WLM - Transaction Filtering |
-      | WLM                         |
+      | textLink                    | caseValue                    |
+      | AML - Suspicious Activity   | AML - Suspicious Activity    |
+      | WLM - Transaction Filtering | WLM - Filtering Transactions |
+      | WLM                         | WLM                          |
 
 
   @DNBPLATMIG-2102
@@ -188,27 +188,26 @@ Feature: [AML][P1] All modules - Case workflows
     And I link Case to New Customer as Main Subject with customerName: "<customer>"
     And I create Altinn Report with caseReasons: "Annet"
     And I click Key Action button with label: "Close"
-    And I see following values in dropdown field
+    Then I see following values in dropdown field
       | VALUE               | DROPDOWN FIELD NAME |
       | Not suspicious      | REASON_CODE         |
       | Other               | REASON_CODE         |
       | Previously reported | REASON_CODE         |
-    And I clear step specific jiras
-    And I click button with label: "Save"
-    And I see case status: "Closed"
-    Then I logout from application
+    When I click button with label: "Save"
+    Then I see case status: "Closed"
+    And I logout from application
 
     Examples:
-      | domain                       | customer          |
-      | AML                          | JEREMY CLARCSON   |
-      | AML - Suspicious Activity    | CYRIL ALLEN CYRIL |
-      | AML - Manual                 | PAUL RUDD         |
-      | AML - External               | HENRY CAVILL      |
-      | AML - External Employee      | IRIS SHORT        |
-      | CDD - Customer Acceptance    | JEREMY CLARCSON   |
-      | CDD - Employee               | CYRIL ALLEN CYRIL |
-      | ODD - Employee               | PAUL RUDD         |
-      | CDD - ODD                    | HENRY CAVILL      |
-      | WLM - Employee               | IRIS SHORT        |
-      | WLM - Sanctions & PEP        | JEREMY CLARCSON   |
-      | WLM - Filtering Transactions | CYRIL ALLEN CYRIL |
+      | domain                       | customer                    |
+      | AML                          | NICHOLAS GOCHE TASUNUNGURWA |
+      | AML - Suspicious Activity    | CYRIL ALLEN CYRIL           |
+      | AML - Manual                 | PAUL RUDD                   |
+      | AML - External               | HENRY CAVILL                |
+      | AML - External Employee      | IRIS SHORT                  |
+      | CDD - Customer Acceptance    | NICHOLAS GOCHE TASUNUNGURWA |
+      | CDD - Employee               | CYRIL ALLEN CYRIL           |
+      | ODD - Employee               | PAUL RUDD                   |
+      | CDD - ODD                    | HENRY CAVILL                |
+      | WLM - Employee               | IRIS SHORT                  |
+      | WLM - Sanctions & PEP        | NICHOLAS GOCHE TASUNUNGURWA |
+      | WLM - Filtering Transactions | CYRIL ALLEN CYRIL           |

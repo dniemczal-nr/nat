@@ -225,7 +225,6 @@ Feature: [AML][P2] Processing - Changes on Alert
   @DNBPLATMIG-787
   @DNBPLATMIG-778
   @DNBPLATMIG-878
-    @alamakota1
   Scenario: [DNBPLATMIG-787][DNBPLATMIG-778][DNBPLATMIG-878] Changes on Alert - Awaiting Information
     When I select menu option: "Group Work->All Alerts" to call screen
     And I click button with label: "Clear"

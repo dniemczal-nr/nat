@@ -22,9 +22,9 @@ Feature: [BASE][P1] Customer Details Screen
   @DNBPLATMIG-3344
   Scenario: [AC S3][DNBPLATMIG-2157][DNBPLATMIG-3200][DNBPLATMIG-2361][DNBPLATMIG-3344] Contributions Pop Up does not have data when Risk is changed
     When I click on tab with label: "CDD Alerts"
-    And I enter value: "PATRICK CHINAMASA" to filter field: "Customer Name"
     And I enter value: "High" to filter field: "CDD Risk"
-    And I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
+    Then I see any value in field: " CUSTOMER_ID" in row: "1" in section: "CDD Alerts"
+    When I click on first link in field "ALERT_IDENTIFIER" in section name: "CDD Alerts"
     And I click element with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER"
     And I select Subjects tab in Assemble and View Alert Information menu and go to: "Customers"

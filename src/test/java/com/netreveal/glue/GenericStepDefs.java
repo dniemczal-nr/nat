@@ -15,6 +15,7 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -3355,15 +3356,16 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * mti | x
      * | x
      */
-    @And("^I assert that value \"([^\"]*)\" in field \"([^\"]*)\" is not duplicated$")
-    public void iAssertThatValueInFieldIsNotDuplicated(String fieldName, String value) {
-        String elementXpath = "//td[text()='" + fieldName + "']/following-sibling::td|/span[text()='" + value + "']";
-        String[] element = driver.findElement(By.xpath(elementXpath)).getText().split("\\s+");
+    @Then("^I assert that values in the section: \"([^\"]*)\" are not duplicated$")
+    public void iAssertThatValuesInTheSectionAreNotDuplicated(String sectionName) {
+        String elementXpath = String.format("//a[contains(text(), '%s')]//ancestor::div//span//td", sectionName);
+        List<WebElement> elements = driver.findElements(By.xpath(elementXpath));
 
-        for (int i = 0; i < element.length; i++) {
-            if (element.length > 1) {
-                if (element[0].equals(element[1]) || element[element.length - 1].equals(element[element.length - 2])) {
-                    Assert.fail("Value " + fieldName + " is duplicated");
+        for (int i = 0; i < elements.size(); i++) {
+            if (elements.size() > 1) {
+                if (elements.get(0).equals(elements.get(1)) || elements.get(elements.size() - 1).equals(elements.get(
+                        elements.size() - 2))) {
+                    Assert.fail("Value " + elements.get(i) + " is duplicated");
                 }
             }
         }
@@ -4510,8 +4512,8 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      * @param iterator   e.g. used when there are more than one the same identifiers. We select which one we want to
      *                   use. Default value is 1.
      */
-    @When("^I click on checkbox with Identifier: \"([^\"]*)\" in Field with Name: \"([^\"]*)\"$")
-    public void iClickOnCheckBoxWithIdentifierInFieldWithName(String identifier, String fieldname, String iterator)
+    @When("^I click on \"(\\d*.)\" checkbox with Identifier: \"([^\"]*)\" in Field with Name: \"([^\"]*)\"$")
+    public void iClickOnCheckBoxWithIdentifierInFieldWithName(String iterator, String identifier, String fieldname)
             throws Throwable {
         String xpath = "(//a[contains(text(),'" + utils.getOrConvertValue(identifier) + "')]"
                 + "/ancestor::td[contains(@class, '" + fieldname + "')]/preceding-sibling::td//input[@type='checkbox'])"
@@ -5538,33 +5540,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     }
 
     /**
-     * It checks if value is not duplicated. Step (scenario) will fail if value is duplicated i.e.following
-     * configuration:
-     * mti | valuex
-     * valuex
-     * Step bases on dataTable so first row is treated as header and it is omitted, e.g.
-     * | FIELD NAME               | IS EDITABLE |-- this row will be omitted
-     * |cell_EIM_AuditComment    | Y            |
-     * | STATUS_ID               | N            |
-     *
-     * @param valueList e.g. single row= "|New | STATUS_ID |"
-     * @throws Throwable exception
-     */
-
-    @And("^I assert that following values are not duplicated$")
-    public void iAssertThatFollowingValuesAreNotDuplicated(List<Map<String, String>> valueList) throws Throwable {
-        for (Map<String, String> valueRow : valueList) {
-            try {
-                iAssertThatValueInFieldIsNotDuplicated(valueRow.get("FIELD NAME"),
-                        utils.getOrConvertValue(valueRow.get("VALUE")));
-            } catch (org.openqa.selenium.StaleElementReferenceException ex) {
-                iAssertThatValueInFieldIsNotDuplicated(valueRow.get("FIELD NAME"),
-                        utils.getOrConvertValue(valueRow.get("VALUE")));
-            }
-        }
-    }
-
-    /**
      * It checks if the value is editable in the given table. Step (scenario) will fail if value is not displayed. Step
      * bases on dataTable so first row is treated as header and it is omitted, e.g.
      * | FIELD NAME               | IS EDITABLE |ROW NUMBER | SECTION NAME |-- this row will be omitted
@@ -6145,13 +6120,14 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
     /**
      * It switches to the different tab, when it's opened by a particular action.
      */
-    @And("^I switch to the newly opened tab")
+    @When("^I switch to the newly opened tab")
     public void iSwitchToTheNewlyOpenedTab() {
-        Set<String> handles = driver.getWindowHandles();
-        String currentHandle = driver.getWindowHandle();
+        RemoteWebDriver remoteWebDriver = (RemoteWebDriver) driver;
+        Set<String> handles = remoteWebDriver.getWindowHandles();
+        String currentHandle = remoteWebDriver.getWindowHandle();
         for (String actual : handles) {
             if (!actual.equalsIgnoreCase(currentHandle)) {
-                driver.switchTo().window(actual);
+                remoteWebDriver.switchTo().window(actual);
             }
         }
     }
