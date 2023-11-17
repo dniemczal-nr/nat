@@ -23,6 +23,9 @@ Feature: Put WATCHLIST to IGS server and wait for it to be processed
     Then I assert that file "rememberedWatchlist" appeared in "WATCHLIST" remote server directory waiting up to 1 seconds
     And I assert that file "<aliasesFile>" appeared in "WATCHLIST" remote server directory waiting up to 1 seconds
     And I assert that file "flag.txt" appeared in "WATCHLIST" remote server directory waiting up to 1 seconds
+    And I assert that file "rememberedWatchlist" disappeared in "WATCHLIST" remote server directory waiting up to 3000 seconds
+    And I assert that file "<aliasesFile>" disappeared in "WATCHLIST" remote server directory waiting up to 3000 seconds
+    And I assert that file "flag.txt" disappeared in "WATCHLIST" remote server directory waiting up to 3000 seconds
     When I save remembered watchlist name to "<saveFile>" file
     And I put file "<saveFile>" from "WATCHLIST" local test files to SVN automationTestsWorkspace folder
 
