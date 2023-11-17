@@ -1,15 +1,12 @@
 package com.netreveal.pages.menuItems.watchlistManager;
 
-import com.google.common.base.Splitter;
 import com.netreveal.pages.CommonNetRevealPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
@@ -73,7 +70,6 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
                 }
             }
         }
-        waits.waitForElementToBeClickableAndClick(performButton);
     }
 
     private void selectValueFromDataSourceField(String fieldName, String value) {
@@ -160,28 +156,37 @@ public class AdHocLookupPage extends CommonNetRevealPage<AdHocLookupPage> {
         return alertScoresIndexes;
     }
 
-    public Map<String, String> getFirstValueFromMatchesColumn() {
+    public String getFirstValueFromMatchesColumn() {
         waits.waitForElementVisibility(resultsTable);
-        List<String> results = resultsTable.findElements(By.xpath("(.//td[contains(@class,'atches')])[1]"))
+        List<String> results = resultsTable.findElements(By.xpath("(.//td[contains(@class,'Matches')])[1]"))
                 .stream()
                 .map(WebElement::getText)
                 .collect(Collectors.toList());
         if (results.get(0).endsWith(";")) {
-            results.set(0, results.get(0).substring(0, results.get(0).lastIndexOf(";") - 1 ));
+            results.set(0, results.get(0).substring(0, results.get(0).lastIndexOf(";") - 1));
         }
-        return splitMatchesColumnValue(results.get(0));
+        return results.get(0);
     }
 
-    public Map<String, String> splitMatchesColumnValue(String value) {
-        Map<String, String> fieldsValues = Splitter.on(";")
-                .withKeyValueSeparator(" = ").split(value);
-        return fieldsValues;
+    public Map<String, List<String>> splitMatchesColumnValue(String value) {
+        List<String> fieldValuePairs = new ArrayList<>(Arrays.asList(value.split(";")));
+        Map<String, List<String>> allMatchesColumnFieldsValues = new LinkedHashMap<>();
+        for (String fieldValuePair : fieldValuePairs) {
+            String[] pair = fieldValuePair.trim().split(" = ");
+            if (!allMatchesColumnFieldsValues.containsKey(pair[0])) {
+                allMatchesColumnFieldsValues.put(pair[0], new ArrayList<>(List.of(pair[1])));
+            } else {
+                allMatchesColumnFieldsValues.get(pair[0]).add(pair[1]);
+            }
+        }
+        return allMatchesColumnFieldsValues;
     }
 
     public boolean isValueVisibleInMatchesColumn(String value, String fieldName) {
-        for (Map.Entry<String,String> entry : getFirstValueFromMatchesColumn().entrySet()) {
-            if (entry.getKey().equals(fieldName)) {
-                return entry.getValue().equals(value);
+        List<String> listOfFieldVariants = splitMatchesColumnValue(getFirstValueFromMatchesColumn()).get(fieldName);
+        for (String variant : listOfFieldVariants) {
+            if (variant.equals(value)) {
+                return true;
             }
         }
         return false;

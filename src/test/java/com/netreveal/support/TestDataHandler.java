@@ -15,8 +15,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.*;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -1503,18 +1501,8 @@ public class TestDataHandler {
         String lastQaBuildDate = scenarioDataContainer.getValue("dateOfLastQaBuild");
         String lastCustomersPutDate = readLocalFile(Config.getCustomerTestFilesPath() + File.separator
                 + "lastCustomersPutDate.txt");
-        try {
-            Date dateOfLastQaBuild = new SimpleDateFormat("yyyy-MM-dd hh:mm").parse(lastQaBuildDate);
-            Date dateOfLastCustomersPut = new SimpleDateFormat("yyyy-MM-dd hh:mm")
-                    .parse(lastCustomersPutDate.replace("\n", ""));
-
-            if (dateOfLastCustomersPut.compareTo(dateOfLastQaBuild) < 0) {
-                return true;
-            }
-            return false;
-        } catch (ParseException e) {
-            throw new RuntimeException(e);
-        }
+        return utils.compareTwoStringDates(lastCustomersPutDate, "yyyy-MM-dd hh:mm",
+                lastQaBuildDate, "yyyy-MM-dd hh:mm") < 0;
     }
 
     public void mergeExistingFileWithNewContent(String filePath, String fileName, String contentToAdd) {
@@ -1611,6 +1599,8 @@ public class TestDataHandler {
                 return Config.getSqlQueriesFolderPath();
             case "Batchwatch CUSTOMERS":
                 return Config.getBatchwatchCustomerTestFilesPath();
+            case "WATCHLIST":
+                return Config.getWatchlistTestFilesPath();
             default:
                 return null;
         }

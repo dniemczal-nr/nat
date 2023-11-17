@@ -368,6 +368,22 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         return netRevealDatabase.getSingleColumnValuesFromResultSet("max").get(0);
     }
 
+    public String getCurrentlyUsedWlmModelId() {
+        String query = "select id from wlm_model wm \n"
+                + "where wm.status = '-4'";
+        netRevealDatabase.loadSingleQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("id").get(0);
+    }
+
+    public String getLastDateTimeWorldcheckWatchlistWasPut() {
+        String query = "select wlr.import_completed_timestamp \n"
+                + "from wlm_list_report wlr \n"
+                + "where wlr.list_name = 'WORLDCHECK'\n"
+                + "order by wlr.import_completed_timestamp desc";
+        netRevealDatabase.loadSingleQueryResultSet(query);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("import_completed_timestamp").get(0);
+    }
+
     public boolean isExampleZurichOrgUnitFlagSetToYes() {
         netRevealDatabase.loadSingleQueryResultSet("select \n"
                 + "SANC_FLAG from ZIC_ORGUNITS_FLAGS\n"

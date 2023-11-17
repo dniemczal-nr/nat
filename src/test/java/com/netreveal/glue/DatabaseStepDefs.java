@@ -17,33 +17,29 @@ import static com.google.common.truth.Truth.assertWithMessage;
 
 public class DatabaseStepDefs {
     private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
-    private DatabaseDataHandler databaseDataHandler;
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private Utils utils = Utils.getInstance();
 
     @Given("I get and store NetReveal users data from DB")
     public void iGetAndStoreNetRevealUsersDataFromDb() {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.storeAllUsersData();
     }
 
     @Given("I get and store example WLM alerts from DB")
     public void iGetAndStoreExampleWlmAlertsFromDb() {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.storeExampleWlmAlertsData();
     }
 
     @When("I search in DB and store an Alert Id that meets the following conditions:")
     public void iSearchInDbAndStoreAlertsThatMeetsTheFollowingConditions(DataTable dataTable) {
         List<Map<String, String>> listOfConditionMaps = dataTable.asMaps(String.class, String.class);
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getAndStoreWlmAlertIdThatMeetsConditions(listOfConditionMaps);
     }
 
     @When("I get from DB and store list of alerts that have just been generated from RT messages")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromRtMessages() {
         testDataHandler.getAndStoreListOfAtTransactionGroupIdsFromResponseInfo();
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsFromAtTransactionGroupIdList(
                 scenarioDataContainer.getList("atTransactionGroupIdList"));
     }
@@ -51,7 +47,6 @@ public class DatabaseStepDefs {
     @When("I get from DB and store list of alerts that have just been generated from stored batchwatch "
             + "CUSTOMERS file data")
     public void iGetFromDbAndStoreListOfAlertsThatHaveJustBeenGeneratedFromStoredBatchwatchCustomersFileData() {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchwatchProcessAfterDate(
                 testDataHandler.getListOfCustomersIdsFromStoredBatchwatchCustomersFile(), testDataHandler.readLocalFile(
                         Config.getBatchwatchCustomerTestFilesPath() + File.separator
@@ -61,7 +56,6 @@ public class DatabaseStepDefs {
     @When("I get from DB and store list of alerts that have been generated from remembered CUSTOMERS file")
     public void iGetFromDbAndStoreListOfAlertsThatHaveBeenGeneratedFromRememberedCustomersFile() {
         String fileName = utils.getVariable("rememberedFileName");
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
                 testDataHandler.getListOfCustomersIdsFromCustomersFile(fileName), testDataHandler.readLocalFile(
                         Config.getCustomerTestFilesPath() + File.separator
@@ -70,7 +64,6 @@ public class DatabaseStepDefs {
 
     @When("I check if any alerts associated with remembered CustomersIds list still exist in DB")
     public void iGetFromDbAndStoreListOfAlertsAssociatedWithRememberedCustomersIdsListThatHaveEverBeenGenerated() {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(
                 scenarioDataContainer.getList("rememberedList"), "1999-09-09");
         if (scenarioDataContainer.getAlerts().size() > 0) {
@@ -82,7 +75,6 @@ public class DatabaseStepDefs {
 
     @Then("I assert that CUSTOMERS required for BATCHWATCH processing exist in DB")
     public void iAssertThatCustomersRequiredForBatchwatchProcessingExistInDb() {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         List<String> customerIdsToFindInDb = testDataHandler.getListOfCustomersIdsFromStoredBatchwatchCustomersFile();
         boolean doExpectedCustomersExistInDb = databaseDataHandler.doExpectedCustomersExistInDb(customerIdsToFindInDb);
         assertWithMessage(scenarioDataContainer.getTestFinalMessage()).that(doExpectedCustomersExistInDb).isTrue();
@@ -90,15 +82,23 @@ public class DatabaseStepDefs {
 
     @When("I get and store the date of the last QA build from the DB")
     public void iGetFromDbAndStoreTheDateOfTheLastQaBuildFromDb() {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         String date = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
         scenarioDataContainer.putValue("dateOfLastQaBuild", date);
+    }
+
+    @Given("I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build")
+    public void iAssertThatWorldcheckWatchlistHasAlreadyBeenImportedAfterTheLastQaBuild() {
+        String qaBuildDate = databaseDataHandler.getDateTimeOfLastQaBuild().substring(0, 16);
+        String watchlistImportDate = databaseDataHandler.getLastDateTimeWorldcheckWatchlistWasPut().substring(0, 16);
+        boolean result = utils.compareTwoStringDates(watchlistImportDate, "yyyy-MM-dd hh:mm",
+                qaBuildDate, "yyyy-MM-dd hh:mm") > 0;
+        assertWithMessage("There is no WORLDCHECK list that was imported after last QA build.")
+                .that(result).isTrue();
     }
 
     //zurichonly
     @When("I run an sql script to change some flags for the purposes of screening process")
     public void iRunSqlScriptToChangeSomeFlagsForThePurposesOfBatchProcessing() {
-        databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
         databaseDataHandler.changeZurichOrgUnitFlags();
     }
 

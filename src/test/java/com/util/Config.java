@@ -83,6 +83,14 @@ public class Config {
         return sBatchwatchFolderOnBatchServerPath;
     }
 
+    public static String getWatchlistFolderOnBatchServerPath() {
+        return sWatchlistFolderOnBatchServerPath;
+    }
+
+    public static String getModelIdFolderOnRemoteServerPath(String modelId) {
+        return sModelIdFolderOnRemoteServerPath + File.separator + modelId;
+    }
+
     public static String getAcquisitionWaitingFolderOnBatchServerPath() {
         return sAcquisitionWaitingFolderOnBatchServerPath;
     }
@@ -109,6 +117,10 @@ public class Config {
 
     public static String getBatchwatchCustomerTestFilesPath() {
         return sBatchwatchCustomerTestFilesPath + File.separator + appTestEnvironment;
+    }
+
+    public static String getWatchlistTestFilesPath() {
+        return sWatchlistTestFilesPath + File.separator + appTestEnvironment;
     }
 
     public static String getSqlQueriesFolderPath() {
@@ -205,6 +217,10 @@ public class Config {
         return sSvnBatchwatchCustomersFileDirectory;
     }
 
+    public static String getSvnWatchlistFileDirectory() {
+        return sSvnWatchlistFileDirectory;
+    }
+
     public static String getSvnAutomationTestsWorkspaceDirectory() {
         return sSvnAutomationTestsWorkspaceDirectory + File.separator + appTestEnvironment;
     }
@@ -267,5 +283,21 @@ public class Config {
             default:
                 return getProperty(sBatchServerPort, false);
         }
+    }
+
+    public static String getIgsServerUserName() {
+        return getProperty(sIgsServerUserName, false);
+    }
+
+    public static String getIgsServerHost() {
+        return getProperty(sIgsServerHost, false);
+    }
+
+    public static String getIgsServerPrivateKeyLocalPath() {
+        return getProperty(sIgsServerPrivateKeyLocalPath, false);
+    }
+
+    public static String getIgsServerPort() {
+        return getProperty(sIgsServerPort, false);
     }
 }

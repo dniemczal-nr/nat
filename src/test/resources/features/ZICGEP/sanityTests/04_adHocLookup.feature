@@ -22,8 +22,8 @@ Feature: Check if Ad Hoc Lookup works properly
     And I assert that value "<value>" is contained in Matches column on Ad Hoc Lookup Page
 
     Examples:
-      | data source | fields:values                                                                                                                    | value             |
-      | Subject     | delta_record_flag:Y,subject_advm_screen:Y,subject_name:Michael SPILLAN,subject_pep_screen:Y,subject_sanc_screen:Y,subject_type:P | Michael S SPILLAN |
+      | data source | fields:values                                                                                                                                                                                                                                                                                                                   | value            |
+      | Subject     | delta_record_flag:Y,subject_advm_screen:N,subject_name:Arkady Svistunov,organization:IT_COLLETR,subject_pep_screen:N,subject_sanc_screen:Y,subject_type:X,subject_id:329M10_I_SANCT_NAMXXXXXX_0813798,subject_country_of_residence:BELARUS,subject_country_of_origin:BELARUS,subject_dob:24/08/1964,subject_nationality:BELARUS | Arkady Svistunov |
 
   @AdHocLookupWithStoring
   Scenario Outline: Verify that Ad Hoc Lookup returns matches with storing Alert
@@ -40,6 +40,5 @@ Feature: Check if Ad Hoc Lookup works properly
     Then I assert that I see the Alert link on List Of Alerts on Ad Hoc Lookup Page
 
     Examples:
-      | data source | fields:values                                                                                                                    | value             |
-      | Subject     | delta_record_flag:Y,subject_advm_screen:Y,subject_name:Michael SPILLAN,subject_pep_screen:Y,subject_sanc_screen:Y,subject_type:P | Michael S SPILLAN |
-
+      | data source | fields:values                                                                                                                                                                                                                                                                                                                   | value            |
+      | Subject     | delta_record_flag:Y,subject_advm_screen:N,subject_name:Arkady Svistunov,organization:IT_COLLETR,subject_pep_screen:N,subject_sanc_screen:Y,subject_type:X,subject_id:329M10_I_SANCT_NAMXXXXXX_0813798,subject_country_of_residence:BELARUS,subject_country_of_origin:BELARUS,subject_dob:24/08/1964,subject_nationality:BELARUS | Arkady Svistunov |
