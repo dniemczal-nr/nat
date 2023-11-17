@@ -11,20 +11,27 @@ Feature: Put WATCHLIST to IGS server and wait for it to be processed
     And I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build
     When I get file "<watchlistName1>" from SVN "WATCHLIST" folder and put it locally in "WATCHLIST" test files
     And I get file "<watchlistName2>" from SVN "WATCHLIST" folder and put it locally in "WATCHLIST" test files
+    And I get file "<aliasesFile>" from SVN "WATCHLIST" folder and put it locally in "WATCHLIST" test files
     And I create test file "<saveFile>" with content "<watchlistName2>" in "WATCHLIST" test files directory
     And I put file "<saveFile>" from "WATCHLIST" local test files to SVN automationTestsWorkspace folder if it does not exist there
     And I get file "<saveFile>" from SVN automationTestsWorkspace folder and put it locally in "WATCHLIST" test files
     And I read "<saveFile>" file to decide whether "<watchlistName1>" list or "<watchlistName2>" list should be put in the system
+    And I create flag file needed for watchlist files to be processed using "<aliasesFile>" aliases file
     And I put file "rememberedWatchlist" from "WATCHLIST" local test files into "WATCHLIST" remote server folder
-    And I save remembered watchlist name to "<saveFile>" file
+    And I put file "<aliasesFile>" from "WATCHLIST" local test files into "WATCHLIST" remote server folder
+    And I put file "flag.txt" from "WATCHLIST" local test files into "WATCHLIST" remote server folder
+    Then I assert that file "rememberedWatchlist" appeared in "WATCHLIST" remote server directory waiting up to 1 seconds
+    And I assert that file "<aliasesFile>" appeared in "WATCHLIST" remote server directory waiting up to 1 seconds
+    And I assert that file "flag.txt" appeared in "WATCHLIST" remote server directory waiting up to 1 seconds
+    When I save remembered watchlist name to "<saveFile>" file
     And I put file "<saveFile>" from "WATCHLIST" local test files to SVN automationTestsWorkspace folder
 
     Given I set connection with IGS server
     And I set SFTP Channel connection with connected REMOTE server
-    When I wait for 120 seconds until file "igs.lock" appears in "Currently used Model Id" remote server directory
-    Then I assert that file "igs.lock" disappeared in "Currently used Model Id" remote server directory waiting up to 1100 seconds
+    Then I assert that file "igs.lock" appeared in "Currently used Model Id" remote server directory waiting up to 3000 seconds
+    And I assert that file "igs.lock" disappeared in "Currently used Model Id" remote server directory waiting up to 3000 seconds
     Then I disconnect from REMOTE server
 
     Examples:
-      | saveFile                                | watchlistName1                            | watchlistName2                            |
-      | lastImportedDeltaWorldcheckListName.txt | premium-world-check-week_sfp-update-1.txt | premium-world-check-week_sfp-update-2.txt |
+      | saveFile                                | watchlistName1                            | watchlistName2                            | aliasesFile                                        |
+      | lastImportedDeltaWorldcheckListName.txt | premium-world-check-week_sfp-update-1.csv | premium-world-check-week_sfp-update-2.csv | world-check-native-character-names-week-update.csv |

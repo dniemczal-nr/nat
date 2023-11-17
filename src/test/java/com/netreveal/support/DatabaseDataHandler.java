@@ -381,7 +381,7 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
                 + "where wlr.list_name = 'WORLDCHECK'\n"
                 + "order by wlr.import_completed_timestamp desc";
         netRevealDatabase.loadSingleQueryResultSet(query);
-        return netRevealDatabase.getSingleColumnValuesFromResultSet("event_date").get(0);
+        return netRevealDatabase.getSingleColumnValuesFromResultSet("import_completed_timestamp").get(0);
     }
 
     public boolean isExampleZurichOrgUnitFlagSetToYes() {

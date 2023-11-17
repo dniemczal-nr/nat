@@ -185,6 +185,14 @@ public class TestFilesStepDefs {
         testDataHandler.writeToConsoleZurichGroupsNames();
     }
 
+    @When("I create flag file needed for watchlist files to be processed using {string} aliases file")
+    public void iCreateFlagFileNeededForWatchlistFilesToBeProcessed(String nativeAliasesFileName) {
+        String path = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST");
+        String content = scenarioDataContainer.getValue("rememberedWatchlist") + "~"
+                + nativeAliasesFileName + "~4";
+        testDataHandler.createNewFile(path, "flag.txt", content);
+    }
+
     @When("I remove test file {string} from Acquisition Done folder if exists")
     public void iRemoveTestFileFromAcquisitionDoneFolderIfExists(String fileName) {
         if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
@@ -296,20 +304,27 @@ public class TestFilesStepDefs {
         utils.putVariable("endofday", endOfday);
     }
 
-    @When("I wait for {int} seconds until file {string} appears in {string} remote server directory")
-    public void iWaitForSecondsUntilFileAppearsInRemoteServerDirectory(int seconds, String fileName,
-                                                                       String remoteDirectoryName) {
+    @When("I assert that file {string} appeared in {string} remote server directory waiting up to {int} seconds")
+    public void iAssertThatFileAppearedInRemoteServerDirectoryWaitingUpToSeconds(String fileName,
+                                                                                 String remoteDirectoryName,
+                                                                                 int seconds) {
+        fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
+                : fileName;
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
-        remoteServerOperations.waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, seconds);
+
+        boolean fileAppeared = remoteServerOperations.waitForFileInRemoteDirectory(remoteDirectoryPath, fileName,
+                seconds);
+        assertWithMessage("File " + fileName + " does not EXIST.").that(fileAppeared).isTrue();
     }
 
     @Then("I assert that file {string} disappeared in {string} remote server directory waiting up to {int} seconds")
-    public void iAssertThatFileDisappearedInRemoteDirectoryWaitingUpToSeconds(String fileName,
-                                                                              String remoteDirectoryName, int seconds) {
+    public void iAssertThatFileDisappearedInRemoteServerDirectoryWaitingUpToSeconds(String fileName,
+                                                                                    String remoteDirectoryName,
+                                                                                    int seconds) {
         String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
         boolean fileDisappeared = remoteServerOperations.waitForFileToDisappearInRemoteDirectory(remoteDirectoryPath,
                 fileName, seconds);
-        assertWithMessage("File " + fileName + " still EXISTS").that(fileDisappeared).isTrue();
+        assertWithMessage("File " + fileName + " still EXISTS.").that(fileDisappeared).isTrue();
     }
 
     @When("I get and store RT messages data from file {string}")
@@ -353,9 +368,9 @@ public class TestFilesStepDefs {
                                                                             String watchlistName2) {
         String fullPath = testDataHandler.getSpecifiedTestFilesLocalPath("WATCHLIST")
                 + File.separator + lastWatchlistNameFile;
-        String lastWatchlistName = testDataHandler.readLocalFile(fullPath);
+        String lastWatchlistName = testDataHandler.readLocalFile(fullPath).trim();
         scenarioDataContainer.putValue("rememberedWatchlist", lastWatchlistName.equals(watchlistName1)
-                ? watchlistName1 : watchlistName2);
+                ? watchlistName2 : watchlistName1);
     }
 
     @When("I save remembered watchlist name to {string} file")

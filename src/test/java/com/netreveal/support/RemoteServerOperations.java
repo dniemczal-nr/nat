@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import java.util.Vector;
-import java.util.concurrent.TimeUnit;
 
 public class RemoteServerOperations {
 
@@ -24,6 +23,7 @@ public class RemoteServerOperations {
     private ChannelSftp sftpChannel = null;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+    private Utils utils = Utils.getInstance();
 
     public void setConnection(String username, String host, int port, String privKeyPath) {
         try {
@@ -120,6 +120,11 @@ public class RemoteServerOperations {
                                                            int maxWaitTimeInSeconds) {
         String fullPath = remoteDirectoryPath + "/" + fileName;
         boolean stillExists = waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, 1);
+        if (!stillExists) {
+            logger.warn("Remote Server Connection: {}", "Waiting for file to disappear: "
+                    + fullPath
+                    + "\n -> waitForFileToDisappearInRemoteDirectory(): file no longer existed when first checked.");
+        }
         int count = 0;
         while (stillExists && count <= maxWaitTimeInSeconds) {
             stillExists = waitForFileInRemoteDirectory(remoteDirectoryPath, fileName, 1);
@@ -132,9 +137,10 @@ public class RemoteServerOperations {
 
             }
             count++;
+            utils.waitFor("1");
         }
         if (!stillExists) {
-            logger.warn("Remote Server Connection: {}", "Waiting for file to disappear: "
+            logger.info("Remote Server Connection: {}", "Waiting for file to disappear: "
                     + fullPath + "\n -> waitForFileToDisappearInRemoteDirectory(): file DISAPPEARED");
         }
         return !stillExists;
@@ -145,7 +151,7 @@ public class RemoteServerOperations {
         for (int count = 0; count <= maxWaitTimeInSeconds; count++) {
             try {
                 sftpChannel.cd(remoteDirectoryPath);
-                System.out.println(sftpChannel.lstat(fullPath).getSize());
+                logger.info(sftpChannel.lstat(fullPath).getSize());
                 count = maxWaitTimeInSeconds + 1;
                 logger.info("Remote Server Connection: {}", "Checking if the file exists: "
                         + fullPath + "\nwaitForFileInRemoteDirectory() -> file EXISTS");
@@ -158,11 +164,7 @@ public class RemoteServerOperations {
                     logger.info("Remote Server Connection: {}", "Checking if the file exists: "
                             + fullPath + " - attempt No: " + count);
                 }
-                try {
-                    TimeUnit.SECONDS.sleep(1);
-                } catch (InterruptedException ex) {
-                    throw new RuntimeException(ex);
-                }
+                utils.waitFor("1");
             }
         }
         return false;
