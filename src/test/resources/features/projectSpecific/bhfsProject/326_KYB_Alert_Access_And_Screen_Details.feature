@@ -20,6 +20,7 @@ Feature: Project Specific - 326 - Check for KYB Alert Screen Details and Access
     When I make sure that select view is set to "Generic" on All Alerts Page
     And I make sure that supplementary view is set to "ab-collapse collapsed" on All Alerts Page
     And I select value: "CDD - KYB" from dropdown list with name: "DOMAIN_ID"
+    And I select value: "Active" from dropdown list with name: "ACTIVE_FLAG"
     And I am searching for all alerts on All Alerts Page
     And I select the first available alert on All Alerts Page
     Then I see page with title: "CDD - KYB Alert"
