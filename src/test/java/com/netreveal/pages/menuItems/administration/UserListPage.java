@@ -64,27 +64,33 @@ public class UserListPage extends CommonNetRevealPage<UserListPage> {
      * check and solve the user disability
      */
     public boolean checkUserDisability(String user) {
-        userFilterInput.clear();
-        userFilterInput.sendKeys(user);
-        waitProcessingToFinish();
+        switch (user) {
+            case "qa_l1_css_investigator":
+            case "qa_wlm_user_administration":
+                userFilterInput.clear();
+                userFilterInput.sendKeys(user);
+                waitProcessingToFinish();
+                deblockUser();
+                return true;
+            default:
+                System.out.println("User does not exist");
+        }
+        return false;
+    }
 
+    private void deblockUser() {
         boolean disabledExist = doesElementExist(disabledTickImg);
         boolean deletedExist = doesElementExist(deletedTickImg);
 
         if (disabledExist && deletedExist) {
             performForDisabledAndDeleted();
-            return true;
-        } else if (!disabledExist && !deletedExist) {
-            return true;
         } else if (disabledExist) {
             performForDisabledAndNotDeleted();
-            return true;
         } else if (deletedExist) {
             performForNotDisabledAndDeleted();
-            return true;
         }
-        return false;
     }
+
 
     private void performForDisabledAndDeleted() {
         waits.waitForElementToBeClickableAndClick(firstUserListed);
