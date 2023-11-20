@@ -1,0 +1,219 @@
+package com.netreveal.glue;
+
+import com.jcraft.jsch.SftpException;
+import com.netreveal.pages.AlertDetailsManualPage;
+import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
+import com.netreveal.support.*;
+import com.util.Config;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import java.io.File;
+import java.text.ParseException;
+import java.util.List;
+
+import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
+
+public class RemoteServerStepDefs {
+
+    private AllAlertsPage allAlertsPage;
+    private AlertDetailsManualPage alertDetailsManualPage;
+    private NetRevealDatabase netRevealDatabase = NetRevealDatabase.initNetRevealDatabase();
+    private Utils utils = Utils.getInstance();
+    private Waits waits = new Waits();
+    private RemoteServerOperations remoteServerOperations = new RemoteServerOperations();
+    private TestDataHandler testDataHandler = TestDataHandler.getInstance();
+    private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
+    private ScenarioDataContainer scenarioDataContainer = ScenarioDataContainer.getInstance();
+
+    @Given("I set connection with {int} BATCH server")
+    public void iSetConnectionWithBatchServer(int batchServerNo) {
+        remoteServerOperations.setConnection(Config.getBatchServerUserName(batchServerNo),
+                Config.getBatchServerHost(batchServerNo), Integer.parseInt(Config.getBatchServerPort(batchServerNo)),
+                Config.getBatchServerPrivateKeyLocalPath(batchServerNo));
+    }
+
+    @Given("I set connection with IGS server")
+    public void iSetConnectionWithBatchServer() {
+        remoteServerOperations.setConnection(Config.getIgsServerUserName(),
+                Config.getIgsServerHost(), Integer.parseInt(Config.getIgsServerPort()),
+                Config.getIgsServerPrivateKeyLocalPath());
+    }
+
+    @Given("I set SFTP Channel connection with connected REMOTE server")
+    public void iSetSftpChannelConnectionWithBatchServer() {
+        remoteServerOperations.setSftpChannelConnection();
+    }
+
+    @Given("I set EXEC Channel connection with connected REMOTE server")
+    public void iSetExecChannelConnectionWithBatchServer() {
+        remoteServerOperations.setExecChannelConnection();
+    }
+
+    @Then("I disconnect from REMOTE server")
+    public void iDisconnectFromRemoteServer() {
+        remoteServerOperations.disconnectSession();
+    }
+
+    @Then("I disconnect SFTP Channel from REMOTE server")
+    public void iDisconnectSftpChannelFromBatchServer() {
+        remoteServerOperations.disconnectSftpChannel();
+    }
+
+    @When("I reboot REMOTE server and wait up to {int} seconds until it starts working again")
+    public void iRebootRemoteServerAndWaitSecondsUntilItStartsWorkingAgain() {
+        remoteServerOperations.execCommandOnConnectedServer("sudo reboot");
+    }
+
+    @Then("I assert that REMOTE server is running, waiting up to {int} seconds for its response")
+    public void iAssertThatRemoteServerIsRunningWaiting(String fileName,
+                                                                                 String remoteDirectoryName,
+                                                                                 int seconds) {
+        fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
+                : fileName;
+        String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
+
+        boolean fileAppeared = remoteServerOperations.waitForFileInRemoteDirectory(remoteDirectoryPath, fileName,
+                seconds);
+        assertWithMessage("File " + fileName + " does not EXIST.").that(fileAppeared).isTrue();
+    }
+
+
+    @When("I put test file {string} with Entity Type {} into a waiting folder")
+    public void iPutTestFileWithEntityTypeIntoWaitingFolder(String fileName, EntityType entity) throws
+            SftpException {
+        String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entity, fileName).getPath();
+        remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
+
+    @When("I put new created EntityType {} test file into a waiting folder")
+    public void iPutNewCreatedTestFileIntoWaitingFolder(EntityType entityType) throws SftpException {
+        String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
+                utils.getVariable("newTestFileName")).getPath();
+        remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
+                Config.getAcquisitionWaitingFolderOnBatchServerPath());
+    }
+
+    @When("I put remembered test file with {} Entity Type into waiting folder if it does not exist in Done folder")
+    public void iPutRememberedTestFileWithEntityTypeIntoWaitingFolderIfDoesNotExistInDoneFolder(EntityType entityType)
+            throws SftpException {
+        if (!remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                utils.getVariable("newTestFileName"), 1)) {
+
+            String testFileLocalPath = testDataHandler.getEntityTypeTestFile(entityType,
+                    utils.getVariable("newTestFileName")).getPath();
+            remoteServerOperations.putFileInRemoteDirectory(testFileLocalPath,
+                    Config.getAcquisitionWaitingFolderOnBatchServerPath());
+            String now = utils.getCurrentDateFormatted("YYYY-MM-dd hh:mm");
+            testDataHandler.createNewFile(Config.getCustomerTestFilesPath(),
+                    "lastCustomersPutDate.txt", now);
+            scenarioDataContainer.putValue("customersFilePutWithSuccess", "true");
+        } else {
+            scenarioDataContainer.putValue("customersFilePutWithSuccess", "false");
+        }
+    }
+
+    @When("I put file {string} from {string} local test files into {string} remote server folder")
+    public void iPutFileFromLocalTestFilesIntoRemoteServerFolder(String fileName, String localSource,
+                                                                 String remoteDestination) throws SftpException {
+        fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
+                : fileName;
+        String sourceFullPath = testDataHandler.getSpecifiedTestFilesLocalPath(localSource) + File.separator + fileName;
+        String destinationPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDestination);
+        remoteServerOperations.putFileInRemoteDirectory(sourceFullPath, destinationPath);
+    }
+
+    @When("I wait {int} seconds for a test file {string} in Acquisition Done folder")
+    public void iWaitSecondsForATestFileInAcquisitionDoneFolder(int seconds, String fileName) {
+        remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                fileName, seconds);
+    }
+
+    @When("I add {string} suffix to file with remembered name in Done folder if exists")
+    public void iAddSuffixToFileWithRememberedNameInDoneFolderIfExists(String suffix) {
+        String doneFolderPath = Config.getAcquisitionDoneFolderOnBatchServerPath();
+
+        if (remoteServerOperations.waitForFileInRemoteDirectory(doneFolderPath,
+                utils.getVariable("newTestFileName"), 1)) {
+            remoteServerOperations.renameFileInRemoteDirectory(doneFolderPath, utils.getVariable("newTestFileName"),
+                    utils.getVariable("newTestFileName") + utils.getTextWithUniqueTimestamp(suffix));
+        }
+    }
+
+    @When("I wait {int} seconds for new created test file in Acquisition Done folder")
+    public void iWaitSecondsForNewCreatedTestFileInAcquisitionDoneFolder(int seconds) {
+        remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                utils.getVariable("newTestFileName"), seconds);
+    }
+
+    @When("I remove test file {string} from Acquisition Done folder if exists")
+    public void iRemoveTestFileFromAcquisitionDoneFolderIfExists(String fileName) {
+        if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                fileName, 1)) {
+            remoteServerOperations.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                    fileName);
+        }
+    }
+
+    @When("I remove new created test file from Acquisition Done folder if exists")
+    public void iRemoveNewCreatedTestFileFromAcquisitionDoneFolderIfExists() {
+        String fileName = utils.getVariable("newTestFileName");
+        if (remoteServerOperations.waitForFileInRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                fileName, 1)) {
+            remoteServerOperations.removeFileFromRemoteDirectory(Config.getAcquisitionDoneFolderOnBatchServerPath(),
+                    fileName);
+        }
+    }
+
+    @When("I put new date in endofday file on BATCH server")
+    public void iPutNewDateInEndofdayFileOnBatchServer() throws SftpException {
+        String filePath = Config.getTestDataAcquisitionFolderPath();
+        testDataHandler.createNewFile(filePath, "endofday.txt",
+                scenarioDataContainer.getValue("CURRENTDAY"));
+        remoteServerOperations.putFileInRemoteDirectory(filePath + '/' + "endofday.txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
+    }
+
+    @When("I read and store date from endofday file from BATCH server for orgUnit code: {string}")
+    public void iReadDateFromEndofdayFileOnBatchServer(String orgUnitCode) {
+        String endOfday = remoteServerOperations.readFileFromRemoteDirectory("endofday" + orgUnitCode + ".txt",
+                Config.getAcquisitionFolderOnBatchServerPath());
+        utils.putVariable("endofday", endOfday);
+    }
+
+    @When("I get file {string} from {string} REMOTE server directory and save it in local {string} test files directory")
+    public void iGetFileFromRemoteServerDirectoryAndSaveItInLocalTestFilesDirectory(String filename,
+                                                                                    String remoteSource,
+                                                                                    String localDestination) {
+        String sourcePath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteSource);
+        String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(localDestination);
+        String fileContent = remoteServerOperations.readFileFromRemoteDirectory(filename, sourcePath);
+        testDataHandler.createNewFile(localTestFilesPath, filename, fileContent);
+    }
+
+    @When("I assert that file {string} appeared in {string} remote server directory waiting up to {int} seconds")
+    public void iAssertThatFileAppearedInRemoteServerDirectoryWaitingUpToSeconds(String fileName,
+                                                                                 String remoteDirectoryName,
+                                                                                 int seconds) {
+        fileName = fileName.equals("rememberedWatchlist") ? scenarioDataContainer.getValue("rememberedWatchlist")
+                : fileName;
+        String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
+
+        boolean fileAppeared = remoteServerOperations.waitForFileInRemoteDirectory(remoteDirectoryPath, fileName,
+                seconds);
+        assertWithMessage("File " + fileName + " does not EXIST.").that(fileAppeared).isTrue();
+    }
+
+    @Then("I assert that file {string} disappeared in {string} remote server directory waiting up to {int} seconds")
+    public void iAssertThatFileDisappearedInRemoteServerDirectoryWaitingUpToSeconds(String fileName,
+                                                                                    String remoteDirectoryName,
+                                                                                    int seconds) {
+        String remoteDirectoryPath = remoteServerOperations.getSpecifiedRemoteServerPath(remoteDirectoryName);
+        boolean fileDisappeared = remoteServerOperations.waitForFileToDisappearInRemoteDirectory(remoteDirectoryPath,
+                fileName, seconds);
+        assertWithMessage("File " + fileName + " still EXISTS.").that(fileDisappeared).isTrue();
+    }
+}

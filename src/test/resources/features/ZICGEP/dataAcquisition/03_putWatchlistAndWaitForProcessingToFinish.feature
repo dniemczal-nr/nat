@@ -1,11 +1,11 @@
 #mvn clean verify -Dcucumber.filter.tags="@ImportTestUsers" -Dbrowser=chrome -DcustomBrowserImpl=com.util.ChromeOptionsImpl -Dmaximise=true
 
 @ZurichBackground
-@PutWatchlistToIgsServer
+@PutWatchlistToBatchServer
 
-Feature: Put WATCHLIST to IGS server and wait for it to be processed
+Feature: Put WATCHLIST to BATCH server and wait for it to be processed by IGS server
 
-  Scenario Outline: Put WATCHLIST on IGS server and wait for it to be processed
+  Scenario Outline: Put WATCHLIST to BATCH server and wait for it to be processed by IGS server
     Given I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
     And I assert that WORLDCHECK WATCHLIST has already been imported after the last QA build

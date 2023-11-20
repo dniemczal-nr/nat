@@ -6,8 +6,10 @@ import com.netreveal.pages.alert.CreateAlertStepTwoPage;
 import com.netreveal.pages.alert.SearchEimUserToAssignAlertPage;
 import com.netreveal.pages.menuItems.groupWork.AllAlertsPage;
 import com.netreveal.pages.other.AlertAuditLogPage;
+import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import jdk.jshell.execution.Util;
 
 import static com.google.common.truth.Truth.assertThat;
 
@@ -18,6 +20,7 @@ public class AlertStepDefs {
     private CreateAlertStepTwoPage createAlertStepTwoPage;
     private SearchEimUserToAssignAlertPage searchEimUserToAssignAlertPage;
     private AlertAuditLogPage alertAuditLogPage;
+    private Utils utils = Utils.getInstance();
 
     @When("^I choose group: \"(.*)\", fill description: \"(.*)\" and score: \"(.*)\"")
     public void iChooseGroupFillDescriptionAndScore(String group, String description, String score) {
@@ -121,6 +124,41 @@ public class AlertStepDefs {
     public void iAssertThatDescriptionAreaContainsTextEnteredDuringTheEditionOnAlertDetailsPage() {
         alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
         assertThat(alertDetailsManualPage.isTextEnteredDuringEditionPresent()).isTrue();
+    }
+
+    @Then("I assert that the alert has {string} status")
+    public void iAssertThatAlertHasStatus(String status) {
+        alertDetailsManualPage = AlertDetailsManualPage.initAlertDetailsManualPage();
+        alertDetailsManualPage.isCorrectStatusPresent(status);
+    }
+
+    @When("I search for an Alert related with stored {string} value in {int} attempts")
+    public void iSearchForAnAlertRelatedWithStoredValueInAttempts(String storedValue, int attempts) {
+        allAlertsPage = AllAlertsPage.initAllAlertsPage();
+        allAlertsPage.expandAllSearchFilters();
+        String value = utils.getVariable(storedValue);
+        switch (storedValue) {
+            case "CustomerSourceRefId":
+                allAlertsPage.fillDateFromField("01/05/2009");
+                allAlertsPage.fillSearchMainCustomerIdField(value);
+                allAlertsPage.fillSubTypeField("Sanctions & PEP");
+                break;
+            default:
+                break;
+        }
+        for (int count = 0; count <= attempts; count++) {
+            try {
+                allAlertsPage.clickSearch();
+                allAlertsPage.selectFirstAvailableAlertWaitingForSeconds(0);
+                count = attempts + 1;
+            } catch (RuntimeException e) {
+                if (count == attempts) {
+                    throw new RuntimeException(e.getMessage());
+                } else {
+                    System.out.println("Searching an alert: - attempt No: " + count);
+                }
+            }
+        }
     }
 
     @Then("^I assert that I can not Update Alert on Alert Details Page$")

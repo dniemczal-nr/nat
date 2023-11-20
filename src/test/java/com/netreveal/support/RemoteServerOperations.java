@@ -3,8 +3,10 @@ package com.netreveal.support;
 import com.jcraft.jsch.*;
 import com.util.Config;
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.tools.ant.taskdefs.Exec;
 
 import java.io.File;
 import java.io.IOException;
@@ -21,6 +23,7 @@ public class RemoteServerOperations {
     private static final Logger logger = LogManager.getLogger();
     private Session session = null;
     private ChannelSftp sftpChannel = null;
+    private ChannelExec execChannel = null;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
     private Utils utils = Utils.getInstance();
@@ -36,7 +39,6 @@ public class RemoteServerOperations {
         } catch (JSchException e) {
             throw new RuntimeException("Failed to create Jsch Session object.", e);
         }
-
         try {
             session.connect();
         } catch (JSchException e) {
@@ -58,8 +60,38 @@ public class RemoteServerOperations {
         }
     }
 
+    public void setExecChannelConnection() {
+        try {
+            execChannel = (ChannelExec) session.openChannel("exec");
+            execChannel.connect();
+            logger.info("Remote Server Connection: {}", "EXEC CHANNEL CONNECTED");
+        } catch (JSchException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public String execCommandOnConnectedServer(String command) {
+        String result;
+        if (execChannel != null) {
+            execChannel.setCommand(command);
+            try {
+                result = IOUtils.toString(execChannel.getInputStream());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        } else {
+            throw new RuntimeException("execChannel object cannot be null. Use setExecChannelConnection() first.");
+        }
+        logger.info("Remote Server Connection: {}", result);
+        return result;
+    }
+
     public void disconnectSftpChannel() {
         sftpChannel.disconnect();
+    }
+
+    public void disconnectExecChannel() {
+        execChannel.disconnect();
     }
 
     public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) throws SftpException {
@@ -218,20 +250,18 @@ public class RemoteServerOperations {
         setConnection(username, host, port, privateKeyPath);
         try {
             session.connect();
-            ChannelExec execChannel = (ChannelExec) session.openChannel("exec");
+            execChannel = (ChannelExec) session.openChannel("exec");
             execChannel.setCommand(command);
             execChannel.setPty(false);
             execChannel.connect();
             StringBuilder outputBuffer = new StringBuilder();
-            ((ChannelExec) execChannel).setCommand(command);
+            execChannel.setCommand(command);
             InputStream commandOutput = execChannel.getInputStream();
             int readByte = commandOutput.read();
             while (readByte != 0xffffffff) {
                 outputBuffer.append((char) readByte);
                 readByte = commandOutput.read();
             }
-            execChannel.disconnect();
-            session.disconnect();
             return outputBuffer.toString();
         } catch (JSchException | IOException ex) {
             ex.printStackTrace();
@@ -247,6 +277,8 @@ public class RemoteServerOperations {
                 return Config.getWatchlistFolderOnBatchServerPath();
             case "Currently used Model Id":
                 return Config.getModelIdFolderOnRemoteServerPath(databaseDataHandler.getCurrentlyUsedWlmModelId());
+            case "Acquisition schedule":
+                return Config.getAcquisitionScheduleFolderOnRemoteServerPath();
             default:
                 return null;
         }

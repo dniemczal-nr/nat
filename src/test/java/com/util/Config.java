@@ -90,6 +90,9 @@ public class Config {
     public static String getModelIdFolderOnRemoteServerPath(String modelId) {
         return sModelIdFolderOnRemoteServerPath + File.separator + modelId;
     }
+    public static String getAcquisitionScheduleFolderOnRemoteServerPath() {
+        return sAcquisitionScheduleFolderOnRemoteServerPath;
+    }
 
     public static String getAcquisitionWaitingFolderOnBatchServerPath() {
         return sAcquisitionWaitingFolderOnBatchServerPath;

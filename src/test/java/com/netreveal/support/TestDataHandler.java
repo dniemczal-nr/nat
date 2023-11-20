@@ -242,6 +242,19 @@ public class TestDataHandler {
         return new File(entityType.getDefaultTestFilesPath() + "/" + fileName);
     }
 
+    public void replaceSequenceInLocalFile(String localFilePath, String localFileName, String oldSequence,
+                                           String newSequence) {
+        String localTestFilePath = localFilePath + File.separator + localFileName;
+        String fileContent = readLocalFile(localTestFilePath);
+        if (fileContent.contains(oldSequence)) {
+            fileContent = fileContent.replace(oldSequence, newSequence);
+            createNewFile(localFilePath, localFileName, fileContent);
+        } else {
+            logger.warn("replaceSequenceInLocalFile() -> The sequence to be replaced was not found in the file. "
+                    + "Nothing was replaced.");
+        }
+    }
+
 
     public void renameTestFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName + ".txt";
