@@ -17,8 +17,10 @@ Feature: [Common][P3][DNBPLATMIG-4295] Screen - Add hyperlink CDD risk functiona
     And I switch to the newly opened tab
     And I wait here for: "30" seconds
     Then I see field with label: "Current View:" in section: "CDD Risk"
+    When I logout from application
+    And I switch to the newly opened tab
     And I logout from application
-    And I logout from application
+
 
     Examples:
       | user  | password | custName         |
