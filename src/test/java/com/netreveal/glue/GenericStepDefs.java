@@ -15,7 +15,6 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.LocalFileDetector;
-import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -6122,13 +6121,23 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
      */
     @When("^I switch to the newly opened tab")
     public void iSwitchToTheNewlyOpenedTab() {
-        RemoteWebDriver remoteWebDriver = (RemoteWebDriver) driver;
-        Set<String> handles = remoteWebDriver.getWindowHandles();
-        String currentHandle = remoteWebDriver.getWindowHandle();
+        Set<String> handles = driver.getWindowHandles();
+        String currentHandle = driver.getWindowHandle();
         for (String actual : handles) {
             if (!actual.equalsIgnoreCase(currentHandle)) {
-                remoteWebDriver.switchTo().window(actual);
+                driver.switchTo().window(actual);
             }
+        }
+    }
+
+    /** It closes current tab if there are more than one. On Jenkins iLogOutFromApplication() closes only one tab and
+     * first one is still opened, what cause the next test failure. */
+    @When("^I close current tab if there are more than one$")
+    public void iCloseCurrentTabIfThereAreMoreThanOne() {
+        Set<String> handles = driver.getWindowHandles();
+        if (handles.size() > 1) {
+            driver.close();
+            driver.switchTo().window(driver.getWindowHandle());
         }
     }
 }

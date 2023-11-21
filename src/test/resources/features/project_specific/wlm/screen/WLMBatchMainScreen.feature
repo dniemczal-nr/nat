@@ -10,15 +10,14 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     Given I open environment
 
   @DNBPLATMIG-3046
-  @DNBPLATMIG-1256
-  @DNBPLATMIG-3102
-  Scenario: [AC S1][AC S3][DNBPLATMIG-3046][DNBPLATMIG-1256][DNBPLATMIG-3102] WLM Open Alert Assign To Me button is not working properly - status remain NEW
+    @DNBPLATMIG-1256
+    @DNBPLATMIG-3102
+  Scenario Outline: [AC S1][AC S3][DNBPLATMIG-3046][DNBPLATMIG-1256][DNBPLATMIG-3102] WLM Open Alert Assign To Me button is not working properly - status remain NEW - Status: New -> Under Investigation
     When I log into application by login: "admin" and password: "password"
     And I click on tab with label: "WLM Alerts CDD/ODD"
     And I enter value: "New" to filter field: "Status"
-    And I enter value: "MARK RUFFALO" to filter field: "Customer Name"
+    And I enter value: "<custName>" to filter field: "Customer Name"
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "WLM Alerts CDD/ODD"
-    And I run test for following jira stories: "DNBPLATMIG-3102"
     And I store value in field: "SUBJECT_SRC_REF_ID" in section name: "Subject Details"
     And I click element with label: "Alert Management"
     And I store value in field: "ALERT_IDENTIFIER"
@@ -28,18 +27,24 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     Then I see column with name: "Customer ID"
     When I wait for end of the processing
     Then I see value: "[SUBJECT_SRC_REF_ID]" in field: "CUSTOMER_SOURCE_REF_ID" in row: "1" in section name: "WLM Alerts CDD/ODD"
-    When I clear step specific jiras
-    And I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Alerts CDD/ODD"
+    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "WLM Alerts CDD/ODD"
     And I click on select check box in row: "1" in section name: "Open WLM Alerts"
     And I click icon button with hint: "Assign To Me" in section with name: "Open WLM Alerts"
 #    And I see success containing message: "Workflow action completed."
     Then I see value: "admin lastname" in field: " ASSIGNED_TO" in row: "1" in section: "Open WLM Alerts"
     And I see value: "Under Investigation" in field: " STATUS_RESOURCE_KEY" in row: "1" in section: "Open WLM Alerts"
-    When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Open WLM Alerts"
-    Then I see value: "New" in field: " STATUS_RESOURCE_KEY" in row: "1" in section: "Open WLM Alerts"
     And I logout from application
-    And I log into application by login: "wlm_batch" and password: "Password1"
-    And I go to Customer with name: "MARK RUFFALO"
+
+    Examples:
+      | custName       |
+      | VALENTIN CORIC |
+
+  @DNBPLATMIG-3046
+    @DNBPLATMIG-1256
+    @DNBPLATMIG-3102
+  Scenario Outline: [AC S1][AC S3][DNBPLATMIG-3046][DNBPLATMIG-1256][DNBPLATMIG-3102] WLM Open Alert Assign To Me button is not working properly - status remain NEW - Assigning to <assignedToUser>
+    When I log into application by login: "wlm_batch" and password: "Password1"
+    And I go to Customer with name: "<custName>"
     And I click element with label: "Alerts"
     And I enter value: "Under Investigation" to filter field: "Status"
     And I store value in field: "ALERT_IDENTIFIER" in row: "1" in section name: "All Alerts"
@@ -56,7 +61,8 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I see value: "Under Investigation" in field: " STATUS_RESOURCE_KEY" in row: "1" in section: "Open WLM Alerts"
     When I click on link in row: "1" in field "ALERT_IDENTIFIER" in section name: "Open WLM Alerts"
     And I click WLM Key Action button with label: "Assign"
-    And I enter value: "Aml Investigator" to text field: "USER_NAME"
+    And I enter value: "<assignedToUser>" to text field: "USER_NAME"
+    And I select value: "<distinguishGroup>" from dropdown list with name: "GROUP_ID"
     And I click button with label: "Search"
     And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I click button with label: "Save"
@@ -74,8 +80,17 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I enter value: "Information Received Comment" to text field: "COMMENT"
     And I click button with label: "Save"
     And I logout from application
+
+    Examples:
+      | custName       | assignedToUser   | distinguishGroup         |
+      | VALENTIN CORIC | Aml Investigator | Prg-NR_Norway_PB_ODD-DNB |
+
+  @DNBPLATMIG-3046
+    @DNBPLATMIG-1256
+    @DNBPLATMIG-3102
+  Scenario Outline: [AC S1][AC S3][DNBPLATMIG-3046][DNBPLATMIG-1256][DNBPLATMIG-3102] WLM Open Alert Assign To Me button is not working properly - status remain NEW - Assigning to <assignedToUser>
     And I log into application by login: "dnb_norwegian_aml_controller" and password: "Password1"
-    And I go to Customer with name: "MARK RUFFALO"
+    And I go to Customer with name: "<custName>"
     And I click element with label: "Alerts"
     And I enter value: "WLM - Sanctions & PEP" to filter field: "Type/Sub-Type"
     And I enter value: "Under Investigation" to filter field: "Status"
@@ -93,6 +108,10 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     And I click icon button with hint: "Assign To Me" in section with name: "Open WLM Alerts"
     Then I see warning containing message: "WRN5608 - You can only mass assign WLM alerts in a status of 'New' or 'Under Investigation'."
     And I logout from application
+
+    Examples:
+      | custName       |
+      | VALENTIN CORIC |
 
   @DNBPLATMIG-1202
   @DNBPLATMIG-1207
@@ -307,14 +326,14 @@ Feature: [WLM_BATCH][P2] WLM Batch - Main Alert Screen
     When I click on link in row: "1" in field " CP_CUSTOMER_SOURCE_REF_ID" in section name: "Results"
     And I click on link in row: "1" in field "cell_DNB_ActiveWLM_PEP_Alerts_AlertID_1" in section name: "Active WLM PEP Alerts"
     And I click element with label: "PEP Risk Relationship Evaluation"
-    Then I see value: "HIGH_RISK" in dropdown list with name: "ROLE_PEP_TYPE"
+    Then I assert that value: "HIGH RISK" is selected in dropdown list with name: "ROLE_PEP_TYPE"
     When I click on link in row: "1" in field "cell_DNB_WLM_PEPRiskRelEv_CustomerName_1" in section name: "PEP Risk Relationship Evaluation"
     And I click element with label: "PEP Risk Evaluation"
     And I select value: "LOW RISK" in row: "1" from dropdown list with name: "ROLE_PEP_TYPE"
     And I click button with label: "Update"
     And I click on link in row: "1" in field "cell_DNB_EIM_ActiveWLM_PEP_Alerts_AlertID_1" in section name: "Active WLM PEP Alerts"
     And I click element with label: "PEP Risk Relationship Evaluation"
-    Then I see value: "LOW_RISK" in dropdown list with name: "ROLE_PEP_TYPE"
+    Then I assert that value: "LOW RISK" is selected in dropdown list with name: "ROLE_PEP_TYPE"
     When I run test for following jira stories: "DNBPLATMIG-3087"
     And I click on tab with part of label: "PEP Matches"
     And I click on link in row: "1" in field "cell_DNB_WLM_CustomerName_RealTime_1_1" in section name: "PEP Matches"

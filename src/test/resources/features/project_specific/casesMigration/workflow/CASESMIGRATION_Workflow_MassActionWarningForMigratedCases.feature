@@ -346,8 +346,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
-    And I click on "1" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
-    And I click on "2" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
+    And I click on "1" checkbox with not migrated cases in field with name: "CASE_NAME"
+    And I click on "2" checkbox with not migrated cases in field with name: "CASE_NAME"
     And I click icon button with hint: "Add Note"
     And I enter value: "AT Comment" to text field: "COMMENT_TEXT" in popup section
     And I click button with label: "Save" in popup section
@@ -406,8 +406,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     And I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
     And I click element in assemeble and view information with label: "Entities"
     And I click on tab with part of label: "Related Cases"
-    And I click on "1" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
-    And I click on "2" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
+    And I click on "1" checkbox with not migrated cases in field with name: "CASE_NAME"
+    And I click on "2" checkbox with not migrated cases in field with name: "CASE_NAME"
     And I click icon button with hint: "<icon>"
     Then I see message with text: "<message>"
     And I logout from application
@@ -422,8 +422,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     When I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
-    And I click on "1" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
-    And I click on "2" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
+    And I click on "1" checkbox with not migrated cases in field with name: "CASE_NAME"
+    And I click on "2" checkbox with not migrated cases in field with name: "CASE_NAME"
     And I send notification to the user: "admin lastname" as Mass Action
     Then I see message with text: "CFG-20009 - Workflow action completed."
     And I logout from application
@@ -437,8 +437,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     When I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
-    And I click on "1" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
-    And I click on "2" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
+    And I click on "1" checkbox with not migrated cases in field with name: "CASE_NAME"
+    And I click on "2" checkbox with not migrated cases in field with name: "CASE_NAME"
     And I click icon button with hint: "Send Email"
     Then I see page with title: "EIM: Create Email"
     And I logout from application
@@ -452,8 +452,8 @@ Feature: [CasesMigration][P2][DNBPLATMIG-4327] Workflow - Mass Actions should gi
     When I go to Alert with id: "A2*" relating customerId: "<custID>" with view: "Generic"
     And I click arrow icon button with hint: "Alerts, Accounts, Cards and Transactions"
     And I click button with label: "Related Cases"
-    And I click on "1" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
-    And I click on "2" checkbox with not migrated cases in field with name: "ASSOC_CASE_NAME"
+    And I click on "1" checkbox with not migrated cases in field with name: "CASE_NAME"
+    And I click on "2" checkbox with not migrated cases in field with name: "CASE_NAME"
     And I create a new task from All Cases Page
     Then I see message with text: "CFG-20009 - Workflow action completed."
     And I logout from application

@@ -63,7 +63,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
     @DNBPLATMIG-3202
     @DNBPLATMIG-3005
   Scenario Outline: [AC S1][DNBPLATMIG-1281][DNBPLATMIG-3125][DNBPLATMIG-3202][DNBPLATMIG-3005] CDD Alert - SAR count (Reported) - Generating Case with status: Reported
-    When I log into application by login: "dnb_aml_analyst" and password: "Password1"
+    When I log into application by login: "dnb_ne_invest_control" and password: "Password1"
     And I go to Customer with id: "<custID>"
     Then I see value: "Denmark SME" in field: "pairRight fieldspan_EIM_BioSummary_orgUnit"
 #    And I click element with label: "Alerts"
@@ -90,7 +90,7 @@ Feature: [CDD_ODD][P2] CDD_ODD - Alert Details
     @DNBPLATMIG-3202
     @DNBPLATMIG-3005
   Scenario Outline: [AC S1][DNBPLATMIG-1281][DNBPLATMIG-3125][DNBPLATMIG-3202][DNBPLATMIG-3005] CDD Alert - SAR count (Reported) Validating case status and customer rescoring
-    When I log into application by login: "dnb_aml_analyst" and password: "Password1"
+    When I log into application by login: "dnb_ne_invest_control" and password: "Password1"
     And I go to Customer with id: "<custID>"
     And I enter value: "Reported" to filter field: "Status"
     Then I see value: "Reported" in field: " STATUS_RESOURCE_KEY" in row: "1" in section name: "Cases"

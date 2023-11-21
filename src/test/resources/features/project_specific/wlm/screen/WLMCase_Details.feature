@@ -39,7 +39,12 @@ Feature: [Case][P2] WLM Case Details
     And I click element with label: "Alert Management"
     And I am getting Alert ID from main content on Alert Details Page
     And I click WLM Key Action button with label: "Assign"
-    And I fulfill Search EIM User page with user: "<userName>"
+    # Search EIM User Page
+    And I enter value: "<userName>" to text field: "USER_NAME"
+    # It returns a few Alm Investigator users, so choose any Norway group to distinguish the proper one
+    And I select value: "Prg-NR_Norway_LC_Altinn_Case-DNB" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "cell_EIM_AlertUserNameResults" in section name: "Matching Users"
     And I enter value: "Assign to <userLogin>" to text field: "COMMENT"
     And I click button with label: "Save"
     And I click on tab with label: "Audit Logs"
@@ -50,8 +55,8 @@ Feature: [Case][P2] WLM Case Details
     When I logout from application
 
     Examples:
-      | userLogin            | userName             |
-      | dnb_wlm_investigator | DNB WLM Investigator |
+      | userLogin                      | userName         |
+      | dnb_norwegian_aml_investigator | Aml Investigator |
 
   @DNBPLATMIG-3065
   Scenario Outline: [AC S1][DNBPLATMIG-3065] Create Case: Narrative field should be pre-populated with comment from investigator (WLM) - Validating from <userLogin>
@@ -70,5 +75,5 @@ Feature: [Case][P2] WLM Case Details
     And I logout from application
 
     Examples:
-      | userLogin            | userName             |
-      | dnb_wlm_investigator | DNB WLM Investigator |
+      | userLogin                      | userName         |
+      | dnb_norwegian_aml_investigator | Aml Investigator |

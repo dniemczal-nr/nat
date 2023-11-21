@@ -50,7 +50,7 @@ Feature: [BAU][P2] Case Screen Details
     Then I see section with name: "Existing Accounts"
     And I see Account stored as a variable "firstAccount" on Case Details Page
     And I see Account stored as a variable "secondAccount" on Case Details Page
-    When I click element by id: "DNB__SearchAccount_SearchResult_ToCase_1DNB_CancelAccountLinkToCaseBtn10_spanicon"
+    When I click element by id: "DNB__SearchAccount_SearchResult_ToCaseGenericListDNB_CancelAccountLinkToCaseBtn_110_spanicon"
     And I logout from application
 
   @DNBES-15

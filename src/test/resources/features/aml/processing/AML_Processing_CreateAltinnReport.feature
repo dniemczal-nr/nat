@@ -65,11 +65,11 @@ Feature: [AML][P2][DNBPLATMIG-576][DNBPLATMIG-2633][DNBPLATMIG-3056][DNBPLATMIG-
       | Unormal aktivitet på konto             | MT2_REASON_ID       |
       | Unormal bruk av bankkort/smartkort el. | MT2_REASON_ID       |
     When I select value: "BM - 07700" from dropdown list with name: "MT2_BUS_AREA"
-    Then I see value: "65133 - BRANCH 0018" in field: "BRANCH_NAME"
-    And I see value: "BA86763 - Hanne Ness ÅseVibstad Dødsbo" in field: "EMPLOYEE_NAME"
+    Then I see value: "65133 - BRANCH 0018" in field: "pairRight fieldspan_DNB_AML_BranchName"
+    And I see value: "BA86763 - Hanne Ness ÅseVibstad Dødsbo" in field: "pairRight fieldspan_DNB_AML_ABEmployeeName"
     When I run test for following jira stories: "DNBPLATMIG-3124"
-    Then I see following values in field
-      | VALUE                                             | FIELD NAME                   |
+    Then I see following values in dropdown field
+      | VALUE                                             | DROPDOWN FIELD NAME          |
       | Økonomisk Utroskap                                | INTERNAL_CASE_REASON_STRAFF  |
       | Arbeidslivskriminalitet                           | INTERNAL_CASE_REASON_STRAFF  |
       | Brudd på Aksjeloven                               | INTERNAL_CASE_REASON_STRAFF  |

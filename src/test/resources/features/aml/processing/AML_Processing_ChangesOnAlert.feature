@@ -36,7 +36,6 @@ Feature: [AML][P2] Processing - Changes on Alert
       | Reopened                    | STATUS_RESOURCE_KEY |
       | Review Completed            | STATUS_RESOURCE_KEY |
       | Review Requested            | STATUS_RESOURCE_KEY |
-      | Suspected                   | STATUS_RESOURCE_KEY |
       | Triage                      | STATUS_RESOURCE_KEY |
       | Under Investigation         | STATUS_RESOURCE_KEY |
     And I logout from application
@@ -134,10 +133,12 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I click AML Key Action button with label: "Close"
     Then I see following values in dropdown field
       | VALUE                                                          | DROPDOWN FIELD NAME |
+      | Activity that warrants close follow-up.                        | REASON_CODE         |
+      | Awaiting further activity.                                     | REASON_CODE         |
       | Customer behavior appears normal.                              | REASON_CODE         |
-      | Suspicious activity. Sent to AMLU for further investigation.   | REASON_CODE         |
       | Previously MT-reported. Awaiting submitting additional report. | REASON_CODE         |
-      | High-risk customer that warrants close follow-up.              | REASON_CODE         |
+      | Sent BU - unrelated to scenario triggers.                      | REASON_CODE         |
+      | Suspicious activity. Sent to AMLU for further investigation.   | REASON_CODE         |
     And I see selected value: "N" in radio button with name: "DNB_ERROR_IN_CUST_DATA"
     When I click button with label: "Cancel"
     And I logout from application
@@ -245,8 +246,7 @@ Feature: [AML][P2] Processing - Changes on Alert
     And I enter value: "Change status Test" to text field: "COMMENT"
     And I click button with label: "Save"
     Then I see value: "Awaiting Information" in field: "pairRight fieldspan_AML__Status"
-    When I click icon button with hint: "My Alerts"
-    And I click button with label: "Clear"
+    When I select menu option: "My Work->My Alerts->My Active Alerts" to call screen
     And I enter value: "[ALERT_IDENTIFIER]" to filter field: "Alert Identifier"
     Then I see value: "[ALERT_IDENTIFIER]" in field: "ALERT_IDENTIFIER" in row: "1" in section name: "My Alerts"
     And I logout from application

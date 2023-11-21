@@ -6,6 +6,9 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.WebElement;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static com.google.common.truth.Truth.assertThat;
 
 public class CaseStepDefs {
@@ -54,9 +57,11 @@ public class CaseStepDefs {
     public void iSeeAccountStoredAsAVariableOnCaseDetailsPage(String variable) {
         caseDetailsPage = CaseDetailsPage.initCaseDetailsPage();
         accountsPage = AccountsPage.initAccountsPage();
+        List<String> accounts = new ArrayList<>();
         for (WebElement e: caseDetailsPage.getAccountFields()) {
-            assertThat(e.getText().equals(accountsPage.scenarioDataContainer.getValue(variable))).isTrue();
+            accounts.add(e.getText());
         }
+        assertThat(accounts.contains(accountsPage.scenarioDataContainer.getValue(variable))).isTrue();
     }
 
     @Then("^I check if Case has appropriate Alert with correct status \"(.*)\" in Current Alerts tab on Case Details "

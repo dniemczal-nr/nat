@@ -27,7 +27,8 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I select value: "Assign To Me" from dropdown list with name: "DNB_ACTION_CASE"
     And I click button with label: "Search"
     Then I see value: "Assign To Me" in field: "cell_EIM_AuditLog_Action" in row: "1" in section id: "EIM_AuditLog"
-    When I create new Case with narrativeCase: "Test Test", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    # All checked read-only users have access to Shared Org Unit
+    When I create new Case with narrativeCase: "Test Test", type: "AML - Manual", organizationUnit: "Shared"
     And I run test for following jira stories: "DNBPLATMIG-762,DNBPLATMIG-790"
     And I run test for following jira stories: "DNBPLATMIG-386,DNBPLATMIG-769,DNBPLATMIG-952"
     And I click on tab with part of label: "Related Cases"
@@ -81,12 +82,13 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
   @DNBPLATMIG-1645
   Scenario Outline: [DNBPLATMIG-1645] Delete button should be disabled for read-only users inside attached files
     When I log into application by login: "<user>" and password: "Password1"
+    And I am on login page
     And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
     And I select tab: "Attached files" in Assemble and View Case Information menu
-    Then I see value: "Permission denied" in field: "cell_DNB_AML_CaseAttachedFile_Delete" in the table
+    Then I see value: "Permission denied" in field: " UNLINK_IMG_SRC" in the table
     And I logout from application
 
     Examples:
@@ -155,6 +157,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
   Scenario Outline: [AC S2][DNBPLATMIG-529][DNBPLATMIG-389][DNBPLATMIG-475][DNBPLATMIG-762] Case details - Length of case name, containing implicated person - Link To New Case
     When I log into application by login: "admin" and password: "password"
     And I select menu option: "Group Work->All Alerts" to call screen
+    And I select View with name: "Generic"
     And I am searching for an alert with a remembered id on All Alerts Page
     And I wait for end of the processing
     And I click on first link in field "ALERT_IDENTIFIER" in section name: "Matching Alerts"
@@ -242,6 +245,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
       | Main Subject | LINK_CODE     | 1          | Customers    |
       | Yes          | IS_IMPLICATED | 1          | Customers    |
     When I link Case to New Customer as Main Subject with customerName: "<newCustName>"
+    And I select tab: "Case Details" in Assemble and View Case Information menu
     And I am getting Case ID from main content on Case Details Page
     And I logout from application
 
@@ -266,6 +270,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
       | Unknown         | LINK_CODE         | 1          | Customers    |
       | No              | IS_IMPLICATED     | 1          | Customers    |
       | Make Implicated | CHANGE_IMPLICATED | 1          | Customers    |
+    And I select tab: "Case Details" in Assemble and View Case Information menu
     And I am getting Case ID from main content on Case Details Page
     And I logout from application
 
@@ -297,7 +302,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
     And I click on first link in field "CASE_NAME" in section name: "Matching Cases"
-    Then I see value: "<newCaseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    Then I see value: "<newCaseName>" in field: "pairRight fieldspan_AML__CaseName"
     And I logout from application
 
     Examples:
@@ -318,7 +323,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I wait here for: "5" seconds
     And I click element with label: "Case Details"
-    And I store value in field: "pairRight fieldspan_DNB_AML__CaseName"
+    And I store value in field: "CASE_NAME"
     And I link Case to New Customer as Main Subject with customerName: "<custName>"
     And I link Case to New Customer as Main Subject with customerName: "AMOS MIDZI BERNARD"
     And I click element with label: "Case Details"
@@ -347,7 +352,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click icon button with hint: "Unlink Customer from Case", in row: "1" in field " UNLINK_IMG_SRC" in section name: "Customers"
     And I click element with label: "Case Details"
     And I run test for following jira stories: "DNBPLATMIG-763,DNBPLATMIG-761"
-    Then I see value: "[pairRight fieldspan_DNB_AML__CaseName]" in field: "CASE_NAME"
+    Then I see value: "[CASE_NAME]" in field: "CASE_NAME"
 
     Examples:
       | custName        | caseName         |
@@ -363,7 +368,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     When I create new Alert with alertDescription: "Test of customer name in Case", type: "AML - Manual", organizationUnit: "Norway Eiendom", score: "99"
     And I link Alert to New Customer as Main Subject with customerName: "<custName>"
     And I link to new Case with organization unit: "Norway Eiendom"
-    Then I see value: "<caseName>" in field: "pairRight fieldspan_DNB_AML__CaseName"
+    Then I see value: "<caseName>" in field: "pairRight fieldspan_AML__CaseName"
     And I logout from application
 
     Examples:
@@ -384,6 +389,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
     And I click button with label: "Continue"
     And I enter value: "99" to text field: "ALERT_SCORE"
     And I click button with label: "Save"
+    And I click on link with text: "Alert Details"
     And I am getting Alert ID from main content on Alert Details Page
     And I logout from application
 

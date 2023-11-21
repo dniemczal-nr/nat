@@ -54,8 +54,8 @@ Feature: [BASE][P2] Screen - Check All Alerts/My Active Alerts search screen
       | Group Work->All Alerts               | for WLM Alerts    | Supplementary Attributes | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | Matching WLM Alerts | WLM - Sanctions & PEP     | CODE  |
       | My Work->My Alerts->My Active Alerts | My Alerts         | Core Attributes          | Generic            | CDD - Customer Acceptance\|WLM - Sanctions & PEP | My Alerts           | CDD - Customer Acceptance | NAME  |
       | My Work->My Alerts->My Active Alerts | My Alerts         | Core Attributes          | Generic            | CDD - Customer Acceptance\|WLM - Sanctions & PEP | My Alerts           | WLM - Sanctions & PEP     | NAME  |
-      | My Work->My Alerts->My Active Alerts | My WLM Alerts     | Core Attributes          | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | My WLM Alerts       | WLM - Employee            | CODE  |
-      | My Work->My Alerts->My Active Alerts | My WLM Alerts     | Core Attributes          | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | My WLM Alerts       | WLM - Sanctions & PEP     | CODE  |
+      | My Work->My Alerts->My Active Alerts | My WLM Alerts     | Supplementary Attributes | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | My WLM Alerts       | WLM - Employee            | CODE  |
+      | My Work->My Alerts->My Active Alerts | My WLM Alerts     | Supplementary Attributes | Watch List Manager | WLM - Employee\|WLM - Sanctions & PEP            | My WLM Alerts       | WLM - Sanctions & PEP     | CODE  |
 
   @DNBPLATMIG-3169
   Scenario: [AC S2][DNBPLATMIG-3169] Error message when viewing audit log from alerts through All Alerts, My Active alerts

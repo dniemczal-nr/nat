@@ -18,12 +18,17 @@ Feature: [CASESMIGRATION][P2][DNBPLATMIG-4330] Screen - Assign the selected aler
     And I click on tab with part of label: "Cases"
     And I create new Case from Customer by toolbar button with caseNarrative: "AT COMMENT", type: "<caseType>", organizationUnit: "Norway PM"
     Then I see page with title: "EIM: <caseType> Case:"
-    When I assign case to the user: "AML Investigator" from Case Details Page
+    When I click Key Action button with label: "Assign"
+    And I enter value: "<assignedToUser>" to text field: "USER_NAME"
+    And I select value: "<distinguishedGroup>" from dropdown list with name: "GROUP_ID"
+    And I click button with label: "Search"
+    And I click on link in row: "1" in field "cell_EIM_UserNameResults" in section name: "Matching Users"
+    And I click button with label: "Save"
     And I logout from application
 
     Examples:
-      | custID      | caseType     |
-      | 11104804278 | AML - Manual |
+      | custID      | caseType     | assignedToUser   | distinguishedGroup               |
+      | 11104804278 | AML - Manual | Aml Investigator | Prg-NR_Norway_LC_Altinn_Case-DNB |
 
   @DNBPLATMIG-4330_2
   Scenario Outline: [AC S12] Validating in All Alerts Page
