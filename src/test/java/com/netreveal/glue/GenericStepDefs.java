@@ -6129,15 +6129,4 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
             }
         }
     }
-
-    /** It closes current tab if there are more than one. On Jenkins iLogOutFromApplication() closes only one tab and
-     * first one is still opened, what cause the next test failure. */
-    @When("^I close current tab if there are more than one$")
-    public void iCloseCurrentTabIfThereAreMoreThanOne() {
-        Set<String> handles = driver.getWindowHandles();
-        if (handles.size() > 1) {
-            driver.close();
-            driver.switchTo().window(driver.getWindowHandle());
-        }
-    }
 }
