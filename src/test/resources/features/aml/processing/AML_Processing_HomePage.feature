@@ -26,7 +26,8 @@ Feature: [AML][P2][DNBPLATMIG-486][DNBPLATMIG-198] Processing - AML Investigator
     When I create new Case from Customer: "<custID>" by toolbar button with caseNarrative, type: "AML - Manual", organizationUnit: "UK LC"
     And I go to Home Page
     And I click on tab with label: "AML Alerts"
-    And I hove over element with title: "Related Cases"
+    # Related Cases icon - workaround because there are shown invisible elements
+    And I hove over icon element with id: "popup_DNB_AML_HMPG_AllAlertsrow0__DNB_AML_AlertRelatedCase__EIM_AlertListAlertMayRelatedCases"
     Then I see following values in table in popup section
       | VALUE                                 | FIELD NAME                                           | ROW NUMBER |
       | Under Investigation                   | cell_EIM_AlertListAlertMayRelatedCases_CaseStatus    | 1          |
