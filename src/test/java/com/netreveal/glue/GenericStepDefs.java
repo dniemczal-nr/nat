@@ -200,7 +200,6 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         } catch (TimeoutException e) {
             System.out.println("User successfully logged");
         }
-
     }
 
     // ----------- MENU OPTION METHODS -----------
