@@ -124,10 +124,10 @@ public class TestFilesStepDefs {
     }
 
     @When("I replace {string} with {string} in file {string} from local {string} test files directory")
-    public void iGetFileFromRemoteServerDirectoryAndSaveItInLocalTestFilesDirectory(String oldSequence,
-                                                                                    String newSequence,
-                                                                                    String filename,
-                                                                                    String localDirectory) {
+    public void iReplaceWithInFileFromLocalTestFilesDirectory(String oldSequence,
+                                                              String newSequence,
+                                                              String filename,
+                                                              String localDirectory) {
         String localTestFilesPath = testDataHandler.getSpecifiedTestFilesLocalPath(localDirectory);
         testDataHandler.replaceSequenceInLocalFile(localTestFilesPath, filename, oldSequence, newSequence);
     }
