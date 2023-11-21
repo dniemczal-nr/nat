@@ -9,7 +9,6 @@ import com.netreveal.pages.other.AlertAuditLogPage;
 import com.netreveal.support.Utils;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import jdk.jshell.execution.Util;
 
 import static com.google.common.truth.Truth.assertThat;
 

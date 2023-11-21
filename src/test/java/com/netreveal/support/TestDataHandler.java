@@ -666,16 +666,23 @@ public class TestDataHandler {
     }
 
     public String readLocalFile(String localFilePath) {
-        InputStream inputStream = null;
         try {
-            String result = "";
-            inputStream = new FileInputStream(new File(localFilePath));
-            Scanner s = new Scanner(inputStream);
+            InputStream inputStream = new FileInputStream(localFilePath);
+            return readFile(inputStream);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public String readFile(InputStream inputStream) throws IOException {
+        Scanner s = new Scanner(inputStream);
+        StringBuilder result = new StringBuilder();
+        try {
             while (s.hasNextLine()) {
-                result = result + s.nextLine() + "\n";
+                result.append(s.nextLine()).append("\n");
             }
             inputStream.close();
-            return result.equals("") ? "" : result;
+            return result.toString();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

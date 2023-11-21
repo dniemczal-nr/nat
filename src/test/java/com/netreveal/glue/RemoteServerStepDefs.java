@@ -10,10 +10,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 import java.io.File;
-import java.text.ParseException;
-import java.util.List;
 
-import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 public class RemoteServerStepDefs {
@@ -47,24 +44,17 @@ public class RemoteServerStepDefs {
         remoteServerOperations.setSftpChannelConnection();
     }
 
-    @Given("I set EXEC Channel connection with connected REMOTE server")
-    public void iSetExecChannelConnectionWithBatchServer() {
-        remoteServerOperations.setExecChannelConnection();
-    }
-
     @Then("I disconnect from REMOTE server")
     public void iDisconnectFromRemoteServer() {
         remoteServerOperations.disconnectSession();
     }
 
-    @Then("I disconnect SFTP Channel from REMOTE server")
-    public void iDisconnectSftpChannelFromBatchServer() {
-        remoteServerOperations.disconnectSftpChannel();
-    }
-
-    @When("I reboot REMOTE server and wait up to {int} seconds until it starts working again")
-    public void iRebootRemoteServerAndWaitSecondsUntilItStartsWorkingAgain() {
-        remoteServerOperations.execCommandOnConnectedServer("sudo reboot");
+    @When("I reboot BATCH 1 server and wait up to {int} attempts until it starts working again")
+    public void iRebootRemoteServerAndWaitSecondsUntilItStartsWorkingAgain(int attempts) {
+        remoteServerOperations.sendCommandToRemoteServer("sudo reboot", false);
+        remoteServerOperations.tryToConnectWithRemoteServerInAttempts(Config.getBatchServerUserName(1),
+                Config.getBatchServerHost(1), Integer.parseInt(Config.getBatchServerPort(1)),
+                Config.getBatchServerPrivateKeyLocalPath(1), attempts);
     }
 
     @Then("I assert that REMOTE server is running, waiting up to {int} seconds for its response")
@@ -184,7 +174,8 @@ public class RemoteServerStepDefs {
         utils.putVariable("endofday", endOfday);
     }
 
-    @When("I get file {string} from {string} REMOTE server directory and save it in local {string} test files directory")
+    @When("I get file {string} from {string} REMOTE server directory and save it in local {string} test "
+            + "files directory")
     public void iGetFileFromRemoteServerDirectoryAndSaveItInLocalTestFilesDirectory(String filename,
                                                                                     String remoteSource,
                                                                                     String localDestination) {

@@ -3,10 +3,8 @@ package com.netreveal.support;
 import com.jcraft.jsch.*;
 import com.util.Config;
 import org.apache.commons.io.FileUtils;
-import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.apache.tools.ant.taskdefs.Exec;
 
 import java.io.File;
 import java.io.IOException;
@@ -14,7 +12,6 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 import java.util.Vector;
 
 public class RemoteServerOperations {
@@ -60,38 +57,38 @@ public class RemoteServerOperations {
         }
     }
 
-    public void setExecChannelConnection() {
+    public String sendCommandToRemoteServer(String command, boolean isResponseExpected) {
         try {
             execChannel = (ChannelExec) session.openChannel("exec");
-            execChannel.connect();
-            logger.info("Remote Server Connection: {}", "EXEC CHANNEL CONNECTED");
-        } catch (JSchException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public String execCommandOnConnectedServer(String command) {
-        String result;
-        if (execChannel != null) {
             execChannel.setCommand(command);
-            try {
-                result = IOUtils.toString(execChannel.getInputStream());
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+            execChannel.setInputStream(null);
+            execChannel.setErrStream(System.err);
+            execChannel.connect();
+            logger.info("Remote Server Connection: {}", "EXEC CHANNEL CONNECTED with command set to: '"
+                    + command + "'");
+
+            if (isResponseExpected) {
+                InputStream commandOutput = execChannel.getInputStream();
+                StringBuilder outputBuffer = new StringBuilder();
+                byte[] buffer = new byte[1024];
+                int bytesRead;
+
+                while ((bytesRead = commandOutput.read(buffer)) > 0) {
+                    outputBuffer.append(new String(buffer, 0, bytesRead));
+                }
+
+                return outputBuffer.toString();
+            } else {
+                return "NO RESPONSE";
             }
-        } else {
-            throw new RuntimeException("execChannel object cannot be null. Use setExecChannelConnection() first.");
+        } catch (IOException | JSchException e) {
+            e.printStackTrace();
+            return null;
+        } finally {
+            if (execChannel != null && execChannel.isConnected()) {
+                execChannel.disconnect();
+            }
         }
-        logger.info("Remote Server Connection: {}", result);
-        return result;
-    }
-
-    public void disconnectSftpChannel() {
-        sftpChannel.disconnect();
-    }
-
-    public void disconnectExecChannel() {
-        execChannel.disconnect();
     }
 
     public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) throws SftpException {
@@ -105,7 +102,7 @@ public class RemoteServerOperations {
             sftpChannel.cd(remoteDirectoryPath);
             InputStream inputStream = sftpChannel.get(remoteDirectoryPath + "/" + fileName);
             logger.info("Remote Server Connection: {}", "Read file from a remote directory - SUCCESS");
-            return readRemoteFile(inputStream);
+            return testDataHandler.readFile(inputStream);
         } catch (SftpException e) {
             throw new RuntimeException(e.getMessage());
         } catch (IOException e) {
@@ -138,13 +135,6 @@ public class RemoteServerOperations {
         } catch (SftpException | IOException e) {
             throw new RuntimeException(e);
         }
-        return result;
-    }
-
-    private String readRemoteFile(InputStream inputStream) throws IOException {
-        Scanner s = new Scanner(inputStream);
-        String result = s.hasNext() ? s.next() : "";
-        inputStream.close();
         return result;
     }
 
@@ -202,6 +192,31 @@ public class RemoteServerOperations {
         return false;
     }
 
+    public boolean tryToConnectWithRemoteServerInAttempts(String username, String host, int port, String privKeyPath,
+                                                          int maxAttempts) {
+        for (int count = 0; count <= maxAttempts; count++) {
+            try {
+                if (session.isConnected()) {
+                    logger.info("no ehehehehe");
+                }
+                setConnection(username, host, port, privKeyPath);
+                logger.info("Remote Server Connection: {}", "Connection attempt to '" + host
+                        + "' SUCCESSFULLY completed.");
+                return true;
+            } catch (Exception e) {
+                if (count == maxAttempts) {
+                    logger.warn("Remote Server Connection: {}", "Connection attempt to '"
+                            + host + "' FAILED.");
+                } else {
+                    logger.info("Remote Server Connection: {}", "Trying to connect to the server: '"
+                            + host + "' - attempt No: " + count);
+                }
+                utils.waitFor("1");
+            }
+        }
+        return false;
+    }
+
 
     public void removeFileFromRemoteDirectory(String remoteDirectoryPath, String fileName) {
         try {
@@ -244,29 +259,6 @@ public class RemoteServerOperations {
             }
         }
         return filesNameList;
-    }
-
-    public String sendSshCommand(String username, String host, int port, String privateKeyPath, String command) {
-        setConnection(username, host, port, privateKeyPath);
-        try {
-            session.connect();
-            execChannel = (ChannelExec) session.openChannel("exec");
-            execChannel.setCommand(command);
-            execChannel.setPty(false);
-            execChannel.connect();
-            StringBuilder outputBuffer = new StringBuilder();
-            execChannel.setCommand(command);
-            InputStream commandOutput = execChannel.getInputStream();
-            int readByte = commandOutput.read();
-            while (readByte != 0xffffffff) {
-                outputBuffer.append((char) readByte);
-                readByte = commandOutput.read();
-            }
-            return outputBuffer.toString();
-        } catch (JSchException | IOException ex) {
-            ex.printStackTrace();
-            return null;
-        }
     }
 
     public String getSpecifiedRemoteServerPath(String directoryName) {
