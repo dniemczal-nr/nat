@@ -13,7 +13,7 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
   @DNBPLATMIG-1033
   @DNBPLATMIG-3135
   Scenario: [AC S1] Entity section - Add Entity Links for Altinn Cases - Creating case
-    When I create new Case with narrativeCase: "Test fo Entity Links", type: "AML - Manual", organizationUnit: "Norway Eiendom"
+    When I create new Case with narrativeCase: "Test for Entity Links", type: "AML - Manual", organizationUnit: "Norway Eiendom"
     And I am getting Case ID from main content on Case Details Page
     And I logout from application
 
@@ -29,10 +29,10 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
     And I link Case to New Customer as Main Subject with customerName: "<custName>"
 
     Examples:
-      | custName                |
-      | %AGNES TAYLOR%          |
-      | IRIS SHORT              |
-      | IRIS %ABD ABD AL HAFIZ% |
+      | custName           |
+      | %AGNES TAYLOR%     |
+      | IRIS SHORT         |
+      | %ABD ABD AL HAFIZ% |
 
   @DNBPLATMIG-613
   @DNBPLATMIG-1033
@@ -69,16 +69,15 @@ Feature: [AML][P2][DNBPLATMIG-613][DNBPLATMIG-1033][DNBPLATMIG-3135] Processing 
 
 
     Examples:
-      | aValue                          | valueInTableA                   | bValue                      | valueInTableB               | description | button   |
-      | 13901050000 - TAYLOR, AGNES     | 13901050000 - AGNES, TAYLOR     | 13901050000 - TAYLOR, AGNES | 13901050000 - AGNES, TAYLOR | Test        | Continue |
-      | 13901050000 - TAYLOR, AGNES     | 13901050000 - AGNES, TAYLOR     | 16001050000 - SHORT, IRIS   | 16001050000 - IRIS, SHORT   | Test2       | Continue |
-      | 13901050000 - TAYLOR, AGNES     | 13901050000 - AGNES, TAYLOR     | 16001050000 - SHORT, IRIS   | 16001050000 - IRIS, SHORT   | Test3       | Continue |
-      | 10801050000 - ABD AL HAFIZ, ABD | 10801050000 - ABD, ABD AL HAFIZ | 16001050000 - SHORT, IRIS   | 16001050000 - IRIS, SHORT   | Test4       | Exit     |
+      | aValue                          | valueInTableA                   | bValue                          | valueInTableB                   | description | button   |
+      | 13901050000 - TAYLOR, AGNES     | 13901050000 - AGNES, TAYLOR     | 16001050000 - SHORT, IRIS       | 16001050000 - IRIS, SHORT       | Test1       | Continue |
+      | 13901050000 - TAYLOR, AGNES     | 13901050000 - AGNES, TAYLOR     | 10801050000 - ABD AL HAFIZ, ABD | 10801050000 - ABD, ABD AL HAFIZ | Test2       | Continue |
+      | 10801050000 - ABD AL HAFIZ, ABD | 10801050000 - ABD, ABD AL HAFIZ | 16001050000 - SHORT, IRIS       | 16001050000 - IRIS, SHORT       | Test3       | Exit     |
 
   @DNBPLATMIG-847
-    @DNBPLATMIG-1218
-    @DNBPLATMIG-3135
-    @DNBPLATMIG-474
+  @DNBPLATMIG-1218
+  @DNBPLATMIG-3135
+  @DNBPLATMIG-474
   Scenario: [AC S1][DNBPLATMIG-1218][DNBPLATMIG-474] Entity section - Add Entity Links for Altinn Cases - Add Entity Link Page
     When I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page

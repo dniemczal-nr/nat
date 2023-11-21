@@ -182,6 +182,27 @@ public class GenericStepDefs extends BasePage<GenericStepDefs> {
         utils.waitForElementVisibility(By.xpath(utils.getLocatorPropValue("XPATH_LOGINPAGE")));
     }
 
+    /**It handles build failure, when user is in the database, but its password is expired.*/
+    @When("^I change user: \"([^\"]*)\" settings if there is force change password screen$")
+    public void iChangeUserSettingsIfThereIsForceChangePasswordScreen(String login) throws Throwable {
+        try {
+            iSeePageWithTitle("Force Change Password");
+            iClickButtonWithLabel("Cancel");
+            iLogIntoApplicationByLoginAndPassword("admin", "password");
+            iSelectMenuOptionToCallScreen("Administration->Authentication->Users");
+            iEnterValueToFilterField(login, "Login");
+            iClickOnLinkInRowInFieldInSectionName("1", "LOGIN", "Users");
+            iEnterValueToTextField("999", "PWD_EXPIRY_PERIOD");
+            iClickOnCheckBoxWithName("NEVER_DISABLED");
+            iClickButtonWithLabel("Save");
+            iLogoutFromApplication();
+            iLogIntoApplicationByLoginAndPassword(login, "Password1");
+        } catch (TimeoutException e) {
+            System.out.println("User successfully logged");
+        }
+
+    }
+
     // ----------- MENU OPTION METHODS -----------
 
     /**

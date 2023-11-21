@@ -82,7 +82,7 @@ Feature: [AML][P2] Processing - Check new functionality in Case: counter, Subjec
   @DNBPLATMIG-1645
   Scenario Outline: [DNBPLATMIG-1645] Delete button should be disabled for read-only users inside attached files
     When I log into application by login: "<user>" and password: "Password1"
-    And I am on login page
+    And I change user: "<user>" settings if there is force change password screen
     And I select menu option: "Group Work->All Cases" to call screen
     And I search for stored Case ID on All Cases Page
     And I wait for end of the processing
