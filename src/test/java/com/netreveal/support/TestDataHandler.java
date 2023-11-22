@@ -242,6 +242,19 @@ public class TestDataHandler {
         return new File(entityType.getDefaultTestFilesPath() + "/" + fileName);
     }
 
+    public void replaceSequenceInLocalFile(String localFilePath, String localFileName, String oldSequence,
+                                           String newSequence) {
+        String localTestFilePath = localFilePath + File.separator + localFileName;
+        String fileContent = readLocalFile(localTestFilePath);
+        if (fileContent.contains(oldSequence)) {
+            fileContent = fileContent.replace(oldSequence, newSequence);
+            createNewFile(localFilePath, localFileName, fileContent);
+        } else {
+            logger.warn("replaceSequenceInLocalFile() -> The sequence to be replaced was not found in the file. "
+                    + "Nothing was replaced.");
+        }
+    }
+
 
     public void renameTestFile(EntityType entityType, String sourceFileName, String newFileName) {
         String fullInputPath = entityType.getDefaultTestFilesPath() + "/" + sourceFileName + ".txt";
@@ -653,16 +666,23 @@ public class TestDataHandler {
     }
 
     public String readLocalFile(String localFilePath) {
-        InputStream inputStream = null;
         try {
-            String result = "";
-            inputStream = new FileInputStream(new File(localFilePath));
-            Scanner s = new Scanner(inputStream);
+            InputStream inputStream = new FileInputStream(localFilePath);
+            return readFile(inputStream);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public String readFile(InputStream inputStream) throws IOException {
+        Scanner s = new Scanner(inputStream);
+        StringBuilder result = new StringBuilder();
+        try {
             while (s.hasNextLine()) {
-                result = result + s.nextLine() + "\n";
+                result.append(s.nextLine()).append("\n");
             }
             inputStream.close();
-            return result.equals("") ? "" : result;
+            return result.toString();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

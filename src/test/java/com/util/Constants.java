@@ -65,6 +65,8 @@ public class Constants {
             + "Subject@GSV";
     public static final String sWatchlistFolderOnBatchServerPath = "/opt/netreveal/ZURICH_BATCH/conf/wlm/worldcheck";
     public static final String sModelIdFolderOnRemoteServerPath = "/opt/wlm24_7_shared";
+    public static final String sAcquisitionScheduleFolderOnRemoteServerPath = "/opt/netreveal/ZURICH_BATCH/conf/"
+            + "acquisition/Compliance-ACQ/";
     public static final String sAcquisitionWaitingFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath
             + "/waiting";
     public static final String sAcquisitionDoneFolderOnBatchServerPath = sAcquisitionFolderOnBatchServerPath + "/done";

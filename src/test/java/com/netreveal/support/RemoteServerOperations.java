@@ -12,7 +12,6 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 import java.util.Vector;
 
 public class RemoteServerOperations {
@@ -21,6 +20,7 @@ public class RemoteServerOperations {
     private static final Logger logger = LogManager.getLogger();
     private Session session = null;
     private ChannelSftp sftpChannel = null;
+    private ChannelExec execChannel = null;
     private TestDataHandler testDataHandler = TestDataHandler.getInstance();
     private DatabaseDataHandler databaseDataHandler = DatabaseDataHandler.initDatabaseDataHandler();
     private Utils utils = Utils.getInstance();
@@ -36,7 +36,6 @@ public class RemoteServerOperations {
         } catch (JSchException e) {
             throw new RuntimeException("Failed to create Jsch Session object.", e);
         }
-
         try {
             session.connect();
         } catch (JSchException e) {
@@ -58,8 +57,38 @@ public class RemoteServerOperations {
         }
     }
 
-    public void disconnectSftpChannel() {
-        sftpChannel.disconnect();
+    public String sendCommandToRemoteServer(String command, boolean isResponseExpected) {
+        try {
+            execChannel = (ChannelExec) session.openChannel("exec");
+            execChannel.setCommand(command);
+            execChannel.setInputStream(null);
+            execChannel.setErrStream(System.err);
+            execChannel.connect();
+            logger.info("Remote Server Connection: {}", "EXEC CHANNEL CONNECTED with command set to: '"
+                    + command + "'");
+
+            if (isResponseExpected) {
+                InputStream commandOutput = execChannel.getInputStream();
+                StringBuilder outputBuffer = new StringBuilder();
+                byte[] buffer = new byte[1024];
+                int bytesRead;
+
+                while ((bytesRead = commandOutput.read(buffer)) > 0) {
+                    outputBuffer.append(new String(buffer, 0, bytesRead));
+                }
+
+                return outputBuffer.toString();
+            } else {
+                return "NO RESPONSE";
+            }
+        } catch (IOException | JSchException e) {
+            e.printStackTrace();
+            return null;
+        } finally {
+            if (execChannel != null && execChannel.isConnected()) {
+                execChannel.disconnect();
+            }
+        }
     }
 
     public void putFileInRemoteDirectory(String sourceFilePath, String remoteDirectoryPath) throws SftpException {
@@ -73,7 +102,7 @@ public class RemoteServerOperations {
             sftpChannel.cd(remoteDirectoryPath);
             InputStream inputStream = sftpChannel.get(remoteDirectoryPath + "/" + fileName);
             logger.info("Remote Server Connection: {}", "Read file from a remote directory - SUCCESS");
-            return readRemoteFile(inputStream);
+            return testDataHandler.readFile(inputStream);
         } catch (SftpException e) {
             throw new RuntimeException(e.getMessage());
         } catch (IOException e) {
@@ -106,13 +135,6 @@ public class RemoteServerOperations {
         } catch (SftpException | IOException e) {
             throw new RuntimeException(e);
         }
-        return result;
-    }
-
-    private String readRemoteFile(InputStream inputStream) throws IOException {
-        Scanner s = new Scanner(inputStream);
-        String result = s.hasNext() ? s.next() : "";
-        inputStream.close();
         return result;
     }
 
@@ -170,6 +192,31 @@ public class RemoteServerOperations {
         return false;
     }
 
+    public boolean tryToConnectWithRemoteServerInAttempts(String username, String host, int port, String privKeyPath,
+                                                          int maxAttempts) {
+        for (int count = 0; count <= maxAttempts; count++) {
+            try {
+                if (session.isConnected()) {
+                    logger.info("no ehehehehe");
+                }
+                setConnection(username, host, port, privKeyPath);
+                logger.info("Remote Server Connection: {}", "Connection attempt to '" + host
+                        + "' SUCCESSFULLY completed.");
+                return true;
+            } catch (Exception e) {
+                if (count == maxAttempts) {
+                    logger.warn("Remote Server Connection: {}", "Connection attempt to '"
+                            + host + "' FAILED.");
+                } else {
+                    logger.info("Remote Server Connection: {}", "Trying to connect to the server: '"
+                            + host + "' - attempt No: " + count);
+                }
+                utils.waitFor("1");
+            }
+        }
+        return false;
+    }
+
 
     public void removeFileFromRemoteDirectory(String remoteDirectoryPath, String fileName) {
         try {
@@ -214,31 +261,6 @@ public class RemoteServerOperations {
         return filesNameList;
     }
 
-    public String sendSshCommand(String username, String host, int port, String privateKeyPath, String command) {
-        setConnection(username, host, port, privateKeyPath);
-        try {
-            session.connect();
-            ChannelExec execChannel = (ChannelExec) session.openChannel("exec");
-            execChannel.setCommand(command);
-            execChannel.setPty(false);
-            execChannel.connect();
-            StringBuilder outputBuffer = new StringBuilder();
-            ((ChannelExec) execChannel).setCommand(command);
-            InputStream commandOutput = execChannel.getInputStream();
-            int readByte = commandOutput.read();
-            while (readByte != 0xffffffff) {
-                outputBuffer.append((char) readByte);
-                readByte = commandOutput.read();
-            }
-            execChannel.disconnect();
-            session.disconnect();
-            return outputBuffer.toString();
-        } catch (JSchException | IOException ex) {
-            ex.printStackTrace();
-            return null;
-        }
-    }
-
     public String getSpecifiedRemoteServerPath(String directoryName) {
         switch (directoryName) {
             case "Batchwatch":
@@ -247,6 +269,8 @@ public class RemoteServerOperations {
                 return Config.getWatchlistFolderOnBatchServerPath();
             case "Currently used Model Id":
                 return Config.getModelIdFolderOnRemoteServerPath(databaseDataHandler.getCurrentlyUsedWlmModelId());
+            case "Acquisition schedule":
+                return Config.getAcquisitionScheduleFolderOnRemoteServerPath();
             default:
                 return null;
         }

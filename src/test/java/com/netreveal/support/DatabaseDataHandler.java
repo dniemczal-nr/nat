@@ -229,6 +229,13 @@ public class DatabaseDataHandler extends CommonNetRevealPage<DatabaseDataHandler
         return currentDbTime;
     }
 
+    public void iCheckAndStoreCurrentDayDateInDb() {
+        netRevealDatabase.loadSingleQueryResultSet("select CURRENTDAY from calendar_state");
+        String currentDay = netRevealDatabase.getSingleColumnValuesFromResultSet("CURRENTDAY").get(0);
+        logger.info("CURRENTDAY: " + currentDay);
+        scenarioDataContainer.putValue("CURRENTDAY", currentDay);
+    }
+
     public void getFromDbAndStoreAlertsDataGeneratedInBatchProcessAfterDate(List<String> subjectIdSourceList,
                                                                             String alertsGenerationDate) {
         logger.info("I assume that alerts were generated after: " + alertsGenerationDate);

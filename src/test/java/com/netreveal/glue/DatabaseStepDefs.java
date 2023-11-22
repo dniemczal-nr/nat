@@ -96,6 +96,11 @@ public class DatabaseStepDefs {
                 .that(result).isTrue();
     }
 
+    @When("I check & store CURRENTDAY date in NetReveal DB")
+    public void iCheckAndStoreCurrentDayDateInNetRevealDb() {
+        databaseDataHandler.iCheckAndStoreCurrentDayDateInDb();
+    }
+
     //zurichonly
     @When("I run an sql script to change some flags for the purposes of screening process")
     public void iRunSqlScriptToChangeSomeFlagsForThePurposesOfBatchProcessing() {

@@ -11,7 +11,7 @@ Feature: WLM - S&P - 001 - Alert - Generate an Alert from data provided by Batch
 
   Background:
     Given I open NetReveal Environment
-    And I set connection with BATCH server
+    And I set connection with 1 BATCH server
     And I set SFTP Channel connection with connected REMOTE server
 
   Scenario Outline: Check if New Alert is generated from data provided by BatchBridge Data Acquisition
